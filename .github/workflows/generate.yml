@@ -52,6 +52,14 @@ jobs:
         working-directory: ./cangen-sw-tools
         run: poetry install --no-interaction --no-root
 
+      - name: Clean old generated files
+        working-directory: ./master
+        run: |
+          rm -rf ./networks/**/
+          rm -rf ./include/**/
+          rm -rf .src/**/
+          rm -rf ./dbc/**/
+
       - name: Generate library
         working-directory: ./cangen-sw-tools
         run: python cangen.py run -i ../can-definitions/networks -o ../master/
@@ -63,10 +71,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
           git add .
-          git add ../can-definitions/networks/
-
-          git reset ../can-definitions/networks/README.md 2>/dev/null || true
-          git reset ../can-definitions/networks/schema.json 2>/dev/null || true
+          git add ../can-definitions/networks/*/
 
           if git diff --staged --quiet; then
             echo "No changes to commit"
