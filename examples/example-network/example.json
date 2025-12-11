@@ -1,0 +1,18 @@
+{
+  "messages": [
+    {
+      "name": "ECU_STATUS",
+      "topic": "ecu",
+      "priority": 1,
+      "sending": ["ECU"],
+      "receiving": ["VCU", "TLM"],
+      "contents": {
+        "voltage": "uint16",
+        "temperature": {
+          "type": "float32",
+          "range": [-40, 120]
+        }
+      }
+    }
+  ]
+}

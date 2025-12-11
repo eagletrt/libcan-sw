@@ -1,0 +1,76 @@
+name: Generate Library
+
+on:
+  push:
+    paths:
+      - "networks/**/*"
+      - "!networks/README.md"
+      - "!networks/schema.json"
+      - ".github/**"
+    branches:
+      - can-definitions
+
+permissions:
+  contents: write
+
+jobs:
+  generate-library:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout can-definitions branch
+        uses: actions/checkout@v4
+        with:
+          ref: can-definitions
+          path: can-definitions
+
+      - name: Checkout master branch
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          path: master
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Configure SSH key
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.CANGEN_SSH_KEY }}
+
+      - name: Clone cangen repository
+        run: git clone --branch dev --depth 1 git@github.com:eagletrt/cangen-sw-tools.git
+
+      - name: Install Poetry
+        uses: snok/install-poetry@v1
+        with:
+          version: latest
+
+      - name: Install dependencies
+        working-directory: ./cangen-sw-tools
+        run: poetry install --no-interaction --no-root
+
+      - name: Generate library
+        working-directory: ./cangen-sw-tools
+        run: python cangen.py run -i ../can-definitions/networks -o ../master/
+
+      - name: Commit and push changes
+        working-directory: ./master
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add .
+          git add ../can-definitions/networks/
+
+          git reset ../can-definitions/networks/README.md 2>/dev/null || true
+          git reset ../can-definitions/networks/schema.json 2>/dev/null || true
+
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: auto-generated library update"
+            git push origin master
+          fi

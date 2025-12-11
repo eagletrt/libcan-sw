@@ -1,0 +1,21 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: ECU1 ECU2
+
+BO_ 100 EngineData: 8 ECU1
+ SG_ EngineSpeed : 0|16@1+ (0.1,0) [0|6500] "rpm" ECU2
+ SG_ EngineTemp : 16|8@1+ (1,-40) [-40|215] "C" ECU2
+ SG_ ThrottlePos : 24|8@1+ (0.4,0) [0|100] "%" ECU2
+
+BO_ 200 VehicleStatus: 4 ECU2
+ SG_ VehicleSpeed : 0|16@1+ (0.01,0) [0|300] "km/h" ECU1
+ SG_ BrakePressed : 16|1@1+ (1,0) [0|1] "" ECU1
+ SG_ GearPosition : 17|3@1+ (1,0) [0|7] "" ECU1
+
+CM_ BO_ 100 "Engine sensor data message";
+CM_ SG_ 100 EngineSpeed "Engine rotational speed";
+CM_ BO_ 200 "Vehicle status message";

@@ -1,0 +1,205 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CAN Message Database Schema",
+  "type": "object",
+  "required": ["messages"],
+  "properties": {
+    "types": {
+      "type": "object",
+      "description": "Custom type definitions for enums and bitsets",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["type", "items"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "enum",
+                "description": "Enumeration type"
+              },
+              "items": {
+                "type": "array",
+                "description": "List of enumeration values",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": ["type", "items"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "bitset",
+                "description": "Bitset type"
+              },
+              "items": {
+                "type": "array",
+                "description": "List of bit names",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "messages": {
+      "type": "array",
+      "description": "Array of CAN messages",
+      "items": {
+        "type": "object",
+        "required": ["name", "sending", "receiving", "contents"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Message name"
+          },
+          "topic": {
+            "type": "string",
+            "description": "Topic name for automatic ID generation"
+          },
+          "fixed_id": {
+            "type": "integer",
+            "description": "Fixed CAN ID (alternative to topic-based ID)"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3,
+            "description": "Message priority (0=highest, 3=lowest)"
+          },
+          "sending": {
+            "type": "array",
+            "description": "List of sending nodes",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "receiving": {
+            "type": "array",
+            "description": "List of receiving nodes",
+            "items": {
+              "type": "string"
+            }
+          },
+          "interval": {
+            "description": "Transmission interval in milliseconds or 'oneshot'",
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "string",
+                "const": "oneshot"
+              }
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Message description/comment"
+          },
+          "endianness": {
+            "type": "string",
+            "enum": ["bigAss"],
+            "description": "Byte order (omit for little endian, use 'bigAss' for big endian)"
+          },
+          "contents": {
+            "type": "object",
+            "description": "Message signals",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "bool",
+                    "uint8",
+                    "int8",
+                    "uint16",
+                    "int16",
+                    "uint32",
+                    "int32",
+                    "uint64",
+                    "int64",
+                    "float32",
+                    "float64"
+                  ],
+                  "description": "Built-in primitive type"
+                },
+                {
+                  "type": "string",
+                  "description": "Custom type name (defined in types)"
+                },
+                {
+                  "type": "object",
+                  "description": "Signal with detailed configuration",
+                  "required": ["type"],
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "Signal data type"
+                    },
+                    "range": {
+                      "type": "array",
+                      "description": "Value range [maximum, minimum]",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "precision": {
+                      "type": "number",
+                      "description": "Decimal precision/resolution"
+                    },
+                    "optimize": {
+                      "type": "boolean",
+                      "description": "Enable automatic precision optimization (default: true)"
+                    },
+                    "signed": {
+                      "type": "boolean",
+                      "description": "Treat as signed integer (default: false)"
+                    },
+                    "force": {
+                      "type": "string",
+                      "enum": [
+                        "bool",
+                        "uint8",
+                        "int8",
+                        "uint16",
+                        "int16",
+                        "uint32",
+                        "int32",
+                        "uint64",
+                        "int64",
+                        "float32",
+                        "float64"
+                      ],
+                      "description": "Force a specific bit width"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "oneOf": [
+          {
+            "required": ["topic", "priority"],
+            "description": "Topic-based message with automatic ID generation"
+          },
+          {
+            "required": ["fixed_id"],
+            "description": "Message with fixed CAN ID"
+          }
+        ]
+      }
+    }
+  }
+}
