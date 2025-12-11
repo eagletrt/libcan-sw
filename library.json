@@ -1,31 +1,53 @@
 {
   "$schema": "https://raw.githubusercontent.com/platformio/platformio-core/develop/platformio/assets/schema/library.json",
-  "name": "LibraryTemplate",
-  "version": "1.0.0",
-  "description": "Templates for libraries compatible with the PlatformIO ecosystem",
+  "name": "libcan-sw",
+  "version": "0.0.1",
+  "description": "Can-bus software library for network serialization and deserialization",
   "keywords": [
-    "template"
+    "can-bus", "network", "serialization", "deserialization"
   ],
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "https://github.com/eagletrt/libcan-sw.git"
   },
   "authors": [
     {
-      "name": "Antonio Gelain",
-      "email": "antonio.gelain2@gmail.com",
-      "maintainer": true
+      "name": "Valerio Cancemi",
+      "email": "valerio.cancemi04@gmail.com"
+    },
+    {
+      "name": "Mattia Santaniello",
+      "email": ""
+    },
+    {
+      "name": "Thomas Moretti",
+      "email": ""
     }
   ],
   "license": "AGPL-3.0-only",
   "frameworks": "*",
   "platforms": "*",
-  "headers": [],
+  "headers": [
+    "secondary/secondary-network-api.h",
+    "primary/primary-network-api.h",
+    "bms/bms-network-api.h",
+    "inverters/inverters-network-api.h",
+    "simulator/simulator-network-api.h"
+    ],
   "examples": [],
   "export": {
     "include": [
       "src/**",
       "include/**"
+    ]
+  },
+  "build": {
+    "flags": [
+    "-I include/secondary",
+    "-I include/primary",
+    "-I include/bms",
+    "-I include/inverters",
+    "-I include/simulator"
     ]
   }
 }
