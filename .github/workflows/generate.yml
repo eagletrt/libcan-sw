@@ -6,9 +6,9 @@ on:
       - "networks/**/*"
       - "!networks/README.md"
       - "!networks/schema.json"
-      - ".github/**"
+      - ".github/**/*"
     branches:
-      - can-definitions
+      - generator
 
 permissions:
   contents: write
@@ -18,11 +18,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout can-definitions branch
+      - name: Checkout generator branch
         uses: actions/checkout@v4
         with:
-          ref: can-definitions
-          path: can-definitions
+          ref: generator
+          path: generator
 
       - name: Checkout master branch
         uses: actions/checkout@v4
@@ -62,7 +62,7 @@ jobs:
 
       - name: Generate library
         working-directory: ./cangen-sw-tools
-        run: python cangen.py run -i ../can-definitions/networks -o ../master/
+        run: python cangen.py run -i ../generator/networks -o ../master/
 
       - name: Commit and push changes
         working-directory: ./master
@@ -71,7 +71,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
           git add .
-          git add ../can-definitions/networks/*/
+          git add ../generator/networks/*/
 
           if git diff --staged --quiet; then
             echo "No changes to commit"
