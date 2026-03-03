@@ -4,6 +4,7 @@
 #define SIMULATOR_NETWORK_H
 
 #include "can-internal.h"
+#include "can-version.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -105,82 +106,85 @@ enum SimulatorMessageIndex {
 
 /*! @} */
 
-/*! \defgroup CAN_Signal_Choices Signal Choice Macros
- *  \brief Enumerated values for specific signals.
- *  @{ */
-#define SIMULATOR_CONTROL_STATUS_SC_STATE_OFF_CHOICE (0u)
-#define SIMULATOR_CONTROL_STATUS_SC_STATE_ON_CHOICE (1u)
-
-#define SIMULATOR_CONTROL_STATUS_TV_STATE_OFF_CHOICE (0u)
-#define SIMULATOR_CONTROL_STATUS_TV_STATE_ON_CHOICE (1u)
-
-#define SIMULATOR_CONTROL_STATUS_REG_STATE_OFF_CHOICE (0u)
-#define SIMULATOR_CONTROL_STATUS_REG_STATE_ON_CHOICE (1u)
-
-#define SIMULATOR_AS_COMMANDS_STATUS_STEERSTATUS_OFF_CHOICE (0u)
-#define SIMULATOR_AS_COMMANDS_STATUS_STEERSTATUS_ON_CHOICE (1u)
-
-#define SIMULATOR_AS_COMMANDS_STATUS_THROTTLESTATUS_OFF_CHOICE (0u)
-#define SIMULATOR_AS_COMMANDS_STATUS_THROTTLESTATUS_ON_CHOICE (1u)
-
-#define SIMULATOR_AS_COMMANDS_STATUS_BRAKESTATUS_OFF_CHOICE (0u)
-#define SIMULATOR_AS_COMMANDS_STATUS_BRAKESTATUS_ON_CHOICE (1u)
-
-#define SIMULATOR_AS_COMMANDS_SET_STATUS_STEERSTATUS_OFF_CHOICE (0u)
-#define SIMULATOR_AS_COMMANDS_SET_STATUS_STEERSTATUS_ON_CHOICE (1u)
-
-#define SIMULATOR_AS_COMMANDS_SET_STATUS_THROTTLESTATUS_OFF_CHOICE (0u)
-#define SIMULATOR_AS_COMMANDS_SET_STATUS_THROTTLESTATUS_ON_CHOICE (1u)
-
-#define SIMULATOR_AS_COMMANDS_SET_STATUS_BRAKESTATUS_OFF_CHOICE (0u)
-#define SIMULATOR_AS_COMMANDS_SET_STATUS_BRAKESTATUS_ON_CHOICE (1u)
-
-/*! @} */
-
 /*! \defgroup CAN_Signal_Enums Signal Choice Enums
  *  \brief Enum types for signal values.
  *  @{ */
-
+/*!
+ * \brief Enum for signal 'sc_state' in message 'CONTROL_STATUS'
+ *
+ */
 enum SimulatorControlStatusScState {
     SIMULATOR_CONTROL_STATUS_SC_STATE_OFF = 0,
     SIMULATOR_CONTROL_STATUS_SC_STATE_ON = 1,
 };
 
+/*!
+ * \brief Enum for signal 'tv_state' in message 'CONTROL_STATUS'
+ *
+ */
 enum SimulatorControlStatusTvState {
     SIMULATOR_CONTROL_STATUS_TV_STATE_OFF = 0,
     SIMULATOR_CONTROL_STATUS_TV_STATE_ON = 1,
 };
 
+/*!
+ * \brief Enum for signal 'reg_state' in message 'CONTROL_STATUS'
+ *
+ */
 enum SimulatorControlStatusRegState {
     SIMULATOR_CONTROL_STATUS_REG_STATE_OFF = 0,
     SIMULATOR_CONTROL_STATUS_REG_STATE_ON = 1,
 };
 
+/*!
+ * \brief Enum for signal 'steerStatus' in message 'AS_COMMANDS_STATUS'
+ *
+ */
 enum SimulatorAsCommandsStatusSteerstatus {
     SIMULATOR_AS_COMMANDS_STATUS_STEERSTATUS_OFF = 0,
     SIMULATOR_AS_COMMANDS_STATUS_STEERSTATUS_ON = 1,
 };
 
+/*!
+ * \brief Enum for signal 'throttleStatus' in message 'AS_COMMANDS_STATUS'
+ *
+ */
 enum SimulatorAsCommandsStatusThrottlestatus {
     SIMULATOR_AS_COMMANDS_STATUS_THROTTLESTATUS_OFF = 0,
     SIMULATOR_AS_COMMANDS_STATUS_THROTTLESTATUS_ON = 1,
 };
 
+/*!
+ * \brief Enum for signal 'brakeStatus' in message 'AS_COMMANDS_STATUS'
+ *
+ */
 enum SimulatorAsCommandsStatusBrakestatus {
     SIMULATOR_AS_COMMANDS_STATUS_BRAKESTATUS_OFF = 0,
     SIMULATOR_AS_COMMANDS_STATUS_BRAKESTATUS_ON = 1,
 };
 
+/*!
+ * \brief Enum for signal 'steerStatus' in message 'AS_COMMANDS_SET_STATUS'
+ *
+ */
 enum SimulatorAsCommandsSetStatusSteerstatus {
     SIMULATOR_AS_COMMANDS_SET_STATUS_STEERSTATUS_OFF = 0,
     SIMULATOR_AS_COMMANDS_SET_STATUS_STEERSTATUS_ON = 1,
 };
 
+/*!
+ * \brief Enum for signal 'throttleStatus' in message 'AS_COMMANDS_SET_STATUS'
+ *
+ */
 enum SimulatorAsCommandsSetStatusThrottlestatus {
     SIMULATOR_AS_COMMANDS_SET_STATUS_THROTTLESTATUS_OFF = 0,
     SIMULATOR_AS_COMMANDS_SET_STATUS_THROTTLESTATUS_ON = 1,
 };
 
+/*!
+ * \brief Enum for signal 'brakeStatus' in message 'AS_COMMANDS_SET_STATUS'
+ *
+ */
 enum SimulatorAsCommandsSetStatusBrakestatus {
     SIMULATOR_AS_COMMANDS_SET_STATUS_BRAKESTATUS_OFF = 0,
     SIMULATOR_AS_COMMANDS_SET_STATUS_BRAKESTATUS_ON = 1,
@@ -200,27 +204,29 @@ enum SimulatorAsCommandsSetStatusBrakestatus {
 /*!
  * \brief Signals in CAN message: IMU_ANGULAR_RATE
  *
+ * \details Inertial Measurement Unit [x,y,z]-axis angular rate value. 0.01dps per bit, Big-Endian, 16bit Total, signed
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SimulatorImuAngularRate {
 
     /*!
  * \brief x
- * \details
+ *
  *  Scale: 0.1, Offset: 7
  */
     float x;
 
     /*!
  * \brief y
- * \details
+ *
  *  Scale: 0.1, Offset: 23
  */
     float y;
 
     /*!
  * \brief z
- * \details
+ *
  *  Scale: 0.1, Offset: 39
  */
     float z;
@@ -232,34 +238,36 @@ struct CANLIB_PACKING SimulatorImuAngularRate {
 /*!
  * \brief Signals in CAN message: IMU_ACCELERATION
  *
+ * \details Inertial Measurement Unit [x,y,z]-axis acceleration value. 0.01g per bit, Big-Endian, 16bit Total, signed
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SimulatorImuAcceleration {
 
     /*!
  * \brief x
- * \details
+ *
  *  Scale: 0.01, Offset: 7
  */
     float x;
 
     /*!
  * \brief y
- * \details
+ *
  *  Scale: 0.01, Offset: 23
  */
     float y;
 
     /*!
  * \brief z
- * \details
+ *
  *  Scale: 0.01, Offset: 39
  */
     float z;
 
     /*!
  * \brief imu_temperature
- * \details
+ *
  *  Scale: 1.0, Offset: 55
  */
     int16_t imu_temperature;
@@ -271,16 +279,18 @@ struct CANLIB_PACKING SimulatorImuAcceleration {
 /*!
  * \brief Signals in CAN message: PEDAL_THROTTLE
  *
+ * \details Pedal Throttle , already calibrated
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SimulatorPedalThrottle {
 
     /*!
  * \brief throttle
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 1.5259021896696422e-05, Offset: 0
  */
-    uint16_t throttle;
+    float throttle;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -289,23 +299,25 @@ struct CANLIB_PACKING SimulatorPedalThrottle {
 /*!
  * \brief Signals in CAN message: PEDAL_BRAKES_PRESSURE
  *
+ * \details Pedal brakes pressures in bar, already calibrated
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SimulatorPedalBrakesPressure {
 
     /*!
  * \brief front
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.0015259021896696422, Offset: 0
  */
-    uint16_t front;
+    float front;
 
     /*!
  * \brief rear
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.0015259021896696422, Offset: 16
  */
-    uint16_t rear;
+    float rear;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -314,16 +326,18 @@ struct CANLIB_PACKING SimulatorPedalBrakesPressure {
 /*!
  * \brief Signals in CAN message: STEER_ANGLE
  *
+ * \details Steering angle in degrees
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SimulatorSteerAngle {
 
     /*!
  * \brief angle
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 8.38190317349087e-08, Offset: 0
  */
-    uint32_t angle;
+    float angle;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -332,44 +346,46 @@ struct CANLIB_PACKING SimulatorSteerAngle {
 /*!
  * \brief Signals in CAN message: CONTROL_OUTPUT
  *
+ * \details Torques and signals calculated by the controls algorithms
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SimulatorControlOutput {
 
     /*!
  * \brief estimated_velocity
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.000686655985351339, Offset: 0
  */
-    uint16_t estimated_velocity;
+    float estimated_velocity;
 
     /*!
  * \brief torque_max_l
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.7843137254901961, Offset: 16
  */
-    uint8_t torque_max_l;
+    float torque_max_l;
 
     /*!
  * \brief torque_max_r
- * \details
- *  Scale: 1.0, Offset: 24
+ *
+ *  Scale: 0.7843137254901961, Offset: 24
  */
-    uint8_t torque_max_r;
+    float torque_max_r;
 
     /*!
  * \brief torque_l
- * \details
- *  Scale: 1.0, Offset: 32
+ *
+ *  Scale: 0.0030518043793392844, Offset: 32
  */
-    uint16_t torque_l;
+    float torque_l;
 
     /*!
  * \brief torque_r
- * \details
- *  Scale: 1.0, Offset: 48
+ *
+ *  Scale: 0.0030518043793392844, Offset: 48
  */
-    uint16_t torque_r;
+    float torque_r;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -378,34 +394,36 @@ struct CANLIB_PACKING SimulatorControlOutput {
 /*!
  * \brief Signals in CAN message: CONTROL_STATUS
  *
+ * \details Power maps used by the control algotirhm. (ECU checks if are coherent with the ones in the ECU)
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SimulatorControlStatus {
 
     /*!
  * \brief map_pw
- * \details
+ *
  *  Scale: 0.01, Offset: 0
  */
     float map_pw;
 
     /*!
  * \brief sc_state
- * \details
+ *
  *  Scale: 1.0, Offset: 8
  */
     uint8_t sc_state;
 
     /*!
  * \brief tv_state
- * \details
+ *
  *  Scale: 1.0, Offset: 9
  */
     uint8_t tv_state;
 
     /*!
  * \brief reg_state
- * \details
+ *
  *  Scale: 1.0, Offset: 10
  */
     uint8_t reg_state;
@@ -417,23 +435,25 @@ struct CANLIB_PACKING SimulatorControlStatus {
 /*!
  * \brief Signals in CAN message: FRONT_ANGULAR_VELOCITY
  *
+ * \details Encoder and inverter speed in rad/sec
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SimulatorFrontAngularVelocity {
 
     /*!
  * \brief fl
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.006103608758678569, Offset: 0
  */
-    uint16_t fl;
+    float fl;
 
     /*!
  * \brief fr
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.006103608758678569, Offset: 16
  */
-    uint16_t fr;
+    float fr;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -442,37 +462,39 @@ struct CANLIB_PACKING SimulatorFrontAngularVelocity {
 /*!
  * \brief Signals in CAN message: DEBUG_SIGNAL_2
  *
+ * \details Debug signals
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SimulatorDebugSignal2 {
 
     /*!
  * \brief field_1
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 3.0518043793392844e-05, Offset: 0
  */
-    uint16_t field_1;
+    float field_1;
 
     /*!
  * \brief field_2
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 3.0518043793392844e-05, Offset: 16
  */
-    uint16_t field_2;
+    float field_2;
 
     /*!
  * \brief field_3
- * \details
- *  Scale: 1.0, Offset: 32
+ *
+ *  Scale: 3.0518043793392844e-05, Offset: 32
  */
-    uint16_t field_3;
+    float field_3;
 
     /*!
  * \brief field_4
- * \details
- *  Scale: 1.0, Offset: 48
+ *
+ *  Scale: 3.0518043793392844e-05, Offset: 48
  */
-    uint16_t field_4;
+    float field_4;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -481,23 +503,25 @@ struct CANLIB_PACKING SimulatorDebugSignal2 {
 /*!
  * \brief Signals in CAN message: INV_L_RCV
  *
+ * \details Output from simulator, inverter torques and speed
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SimulatorInvLRcv {
 
     /*!
  * \brief N_Actual_Filt
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.006103608758678569, Offset: 0
  */
-    uint16_t n_actual_filt;
+    float n_actual_filt;
 
     /*!
  * \brief M_setdig__Iq
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.0030518043793392844, Offset: 16
  */
-    uint16_t m_setdig__iq;
+    float m_setdig__iq;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -506,23 +530,25 @@ struct CANLIB_PACKING SimulatorInvLRcv {
 /*!
  * \brief Signals in CAN message: INV_R_RCV
  *
+ * \details Output from simulator, inverter torques and speed
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SimulatorInvRRcv {
 
     /*!
  * \brief N_Actual_Filt
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.006103608758678569, Offset: 0
  */
-    uint16_t n_actual_filt;
+    float n_actual_filt;
 
     /*!
  * \brief M_setdig__Iq
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.0030518043793392844, Offset: 16
  */
-    uint16_t m_setdig__iq;
+    float m_setdig__iq;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -537,21 +563,21 @@ struct CANLIB_PACKING SimulatorAsCommandsStatus {
 
     /*!
  * \brief steerStatus
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint8_t steerstatus;
 
     /*!
  * \brief throttleStatus
- * \details
+ *
  *  Scale: 1.0, Offset: 1
  */
     uint8_t throttlestatus;
 
     /*!
  * \brief brakeStatus
- * \details
+ *
  *  Scale: 1.0, Offset: 2
  */
     uint8_t brakestatus;
@@ -569,21 +595,21 @@ struct CANLIB_PACKING SimulatorAsCommandsSetStatus {
 
     /*!
  * \brief steerStatus
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint8_t steerstatus;
 
     /*!
  * \brief throttleStatus
- * \details
+ *
  *  Scale: 1.0, Offset: 1
  */
     uint8_t throttlestatus;
 
     /*!
  * \brief brakeStatus
- * \details
+ *
  *  Scale: 1.0, Offset: 2
  */
     uint8_t brakestatus;
@@ -601,24 +627,24 @@ struct CANLIB_PACKING SimulatorAsCommandsSetValue {
 
     /*!
  * \brief steerAngle
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.005493247882810712, Offset: 0
  */
-    uint16_t steerangle;
+    float steerangle;
 
     /*!
  * \brief throttle
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 1.5259021896696422e-05, Offset: 16
  */
-    uint16_t throttle;
+    float throttle;
 
     /*!
  * \brief brake
- * \details
- *  Scale: 1.0, Offset: 32
+ *
+ *  Scale: 1.5259021896696422e-05, Offset: 32
  */
-    uint16_t brake;
+    float brake;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -627,30 +653,32 @@ struct CANLIB_PACKING SimulatorAsCommandsSetValue {
 /*!
  * \brief Signals in CAN message: VEHICLE_POSITION
  *
+ * \details Vehicle position in meters and heading in radians
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SimulatorVehiclePosition {
 
     /*!
  * \brief x
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.030518043793392843, Offset: 0
  */
-    uint16_t x;
+    float x;
 
     /*!
  * \brief y
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.030518043793392843, Offset: 16
  */
-    uint16_t y;
+    float y;
 
     /*!
  * \brief heading
- * \details
- *  Scale: 1.0, Offset: 32
+ *
+ *  Scale: 9.587518120088503e-05, Offset: 32
  */
-    uint16_t heading;
+    float heading;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -659,23 +687,25 @@ struct CANLIB_PACKING SimulatorVehiclePosition {
 /*!
  * \brief Signals in CAN message: VEHICLE_SPEED
  *
+ * \details Vehicle speed in m/s
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SimulatorVehicleSpeed {
 
     /*!
  * \brief u
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.0006103608758678569, Offset: 0
  */
-    uint16_t u;
+    float u;
 
     /*!
  * \brief v
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.0006103608758678569, Offset: 16
  */
-    uint16_t v;
+    float v;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif

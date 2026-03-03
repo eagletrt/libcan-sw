@@ -680,631 +680,1567 @@ int secondary_id_from_index(enum SecondaryMessageIndex index) {
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_imu_angular_rate_x_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.01f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_imu_angular_rate_x_encode(float value) {
+    int16_t raw = (int16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.01,
+        -(double)32768,
+        (double)32767);
+    return (uint16_t)((int32_t)raw + 32768);
 }
-
 /*!
  * \brief Encode y signal from IMU_ANGULAR_RATE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_imu_angular_rate_y_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.01f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_imu_angular_rate_y_encode(float value) {
+    int16_t raw = (int16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.01,
+        -(double)32768,
+        (double)32767);
+    return (uint16_t)((int32_t)raw + 32768);
 }
-
 /*!
  * \brief Encode z signal from IMU_ANGULAR_RATE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_imu_angular_rate_z_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.01f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_imu_angular_rate_z_encode(float value) {
+    int16_t raw = (int16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.01,
+        -(double)32768,
+        (double)32767);
+    return (uint16_t)((int32_t)raw + 32768);
 }
-
 /*!
  * \brief Encode x signal from IMU_ACCELERATION message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_imu_acceleration_x_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.01f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_imu_acceleration_x_encode(float value) {
+    int16_t raw = (int16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.01,
+        -(double)32768,
+        (double)32767);
+    return (uint16_t)((int32_t)raw + 32768);
 }
-
 /*!
  * \brief Encode y signal from IMU_ACCELERATION message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_imu_acceleration_y_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.01f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_imu_acceleration_y_encode(float value) {
+    int16_t raw = (int16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.01,
+        -(double)32768,
+        (double)32767);
+    return (uint16_t)((int32_t)raw + 32768);
 }
-
 /*!
  * \brief Encode z signal from IMU_ACCELERATION message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_imu_acceleration_z_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.01f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_imu_acceleration_z_encode(float value) {
+    int16_t raw = (int16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.01,
+        -(double)32768,
+        (double)32767);
+    return (uint16_t)((int32_t)raw + 32768);
 }
-
 /*!
  * \brief Encode channel1 signal from IRTS_FL_0 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fl_0_channel1_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fl_0_channel1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel2 signal from IRTS_FL_0 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fl_0_channel2_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fl_0_channel2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel3 signal from IRTS_FL_0 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fl_0_channel3_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fl_0_channel3_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel4 signal from IRTS_FL_0 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fl_0_channel4_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fl_0_channel4_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel5 signal from IRTS_FL_1 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fl_1_channel5_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fl_1_channel5_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel6 signal from IRTS_FL_1 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fl_1_channel6_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fl_1_channel6_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel7 signal from IRTS_FL_1 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fl_1_channel7_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fl_1_channel7_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel8 signal from IRTS_FL_1 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fl_1_channel8_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fl_1_channel8_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel9 signal from IRTS_FL_2 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fl_2_channel9_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fl_2_channel9_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel10 signal from IRTS_FL_2 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fl_2_channel10_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fl_2_channel10_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel11 signal from IRTS_FL_2 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fl_2_channel11_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fl_2_channel11_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel12 signal from IRTS_FL_2 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fl_2_channel12_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fl_2_channel12_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel13 signal from IRTS_FL_3 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fl_3_channel13_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fl_3_channel13_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel14 signal from IRTS_FL_3 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fl_3_channel14_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fl_3_channel14_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel15 signal from IRTS_FL_3 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fl_3_channel15_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fl_3_channel15_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel16 signal from IRTS_FL_3 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fl_3_channel16_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fl_3_channel16_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel1 signal from IRTS_FR_0 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fr_0_channel1_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fr_0_channel1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel2 signal from IRTS_FR_0 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fr_0_channel2_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fr_0_channel2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel3 signal from IRTS_FR_0 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fr_0_channel3_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fr_0_channel3_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel4 signal from IRTS_FR_0 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fr_0_channel4_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fr_0_channel4_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel5 signal from IRTS_FR_1 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fr_1_channel5_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fr_1_channel5_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel6 signal from IRTS_FR_1 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fr_1_channel6_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fr_1_channel6_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel7 signal from IRTS_FR_1 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fr_1_channel7_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fr_1_channel7_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel8 signal from IRTS_FR_1 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fr_1_channel8_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fr_1_channel8_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel9 signal from IRTS_FR_2 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fr_2_channel9_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fr_2_channel9_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel10 signal from IRTS_FR_2 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fr_2_channel10_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fr_2_channel10_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel11 signal from IRTS_FR_2 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fr_2_channel11_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fr_2_channel11_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel12 signal from IRTS_FR_2 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fr_2_channel12_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fr_2_channel12_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel13 signal from IRTS_FR_3 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fr_3_channel13_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fr_3_channel13_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel14 signal from IRTS_FR_3 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fr_3_channel14_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fr_3_channel14_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel15 signal from IRTS_FR_3 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fr_3_channel15_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fr_3_channel15_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel16 signal from IRTS_FR_3 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_fr_3_channel16_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_fr_3_channel16_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel1 signal from IRTS_RL_0 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rl_0_channel1_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rl_0_channel1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel2 signal from IRTS_RL_0 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rl_0_channel2_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rl_0_channel2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel3 signal from IRTS_RL_0 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rl_0_channel3_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rl_0_channel3_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel4 signal from IRTS_RL_0 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rl_0_channel4_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rl_0_channel4_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel5 signal from IRTS_RL_1 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rl_1_channel5_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rl_1_channel5_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel6 signal from IRTS_RL_1 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rl_1_channel6_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rl_1_channel6_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel7 signal from IRTS_RL_1 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rl_1_channel7_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rl_1_channel7_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel8 signal from IRTS_RL_1 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rl_1_channel8_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rl_1_channel8_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel9 signal from IRTS_RL_2 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rl_2_channel9_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rl_2_channel9_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel10 signal from IRTS_RL_2 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rl_2_channel10_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rl_2_channel10_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel11 signal from IRTS_RL_2 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rl_2_channel11_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rl_2_channel11_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel12 signal from IRTS_RL_2 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rl_2_channel12_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rl_2_channel12_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel13 signal from IRTS_RL_3 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rl_3_channel13_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rl_3_channel13_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel14 signal from IRTS_RL_3 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rl_3_channel14_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rl_3_channel14_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel15 signal from IRTS_RL_3 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rl_3_channel15_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rl_3_channel15_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel16 signal from IRTS_RL_3 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rl_3_channel16_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rl_3_channel16_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel1 signal from IRTS_RR_0 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rr_0_channel1_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rr_0_channel1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel2 signal from IRTS_RR_0 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rr_0_channel2_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rr_0_channel2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel3 signal from IRTS_RR_0 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rr_0_channel3_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rr_0_channel3_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel4 signal from IRTS_RR_0 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rr_0_channel4_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rr_0_channel4_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel5 signal from IRTS_RR_1 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rr_1_channel5_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rr_1_channel5_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel6 signal from IRTS_RR_1 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rr_1_channel6_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rr_1_channel6_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel7 signal from IRTS_RR_1 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rr_1_channel7_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rr_1_channel7_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel8 signal from IRTS_RR_1 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rr_1_channel8_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rr_1_channel8_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel9 signal from IRTS_RR_2 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rr_2_channel9_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rr_2_channel9_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel10 signal from IRTS_RR_2 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rr_2_channel10_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rr_2_channel10_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel11 signal from IRTS_RR_2 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rr_2_channel11_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rr_2_channel11_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel12 signal from IRTS_RR_2 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rr_2_channel12_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rr_2_channel12_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel13 signal from IRTS_RR_3 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rr_3_channel13_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rr_3_channel13_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel14 signal from IRTS_RR_3 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rr_3_channel14_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rr_3_channel14_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel15 signal from IRTS_RR_3 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rr_3_channel15_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rr_3_channel15_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode channel16 signal from IRTS_RR_3 message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_irts_rr_3_channel16_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -100.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_irts_rr_3_channel16_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
+/*!
+ * \brief Encode x signal from VEHICLE_POSITION message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_vehicle_position_x_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1000.0) / 0.030518043793392843,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode y signal from VEHICLE_POSITION message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_vehicle_position_y_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1000.0) / 0.030518043793392843,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode heading signal from VEHICLE_POSITION message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_vehicle_position_heading_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -3.14159) / 9.587518120088503e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode u signal from VEHICLE_SPEED message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_vehicle_speed_u_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.0006103608758678569,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode v signal from VEHICLE_SPEED message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_vehicle_speed_v_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.0006103608758678569,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode s signal from VEHICLE_CURVILINEAR_COORDINATES message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint32_t
+ */
+EAGLETRT_STATIC_INLINE uint32_t
+prv_vehicle_curvilinear_coordinates_s_encode(float value) {
+    return (uint32_t)EAGLETRT_API_CLAMP(
+        (double)value / 1.1641532185403987e-06,
+        0,
+        (double)UINT32_MAX);
+}
+/*!
+ * \brief Encode n signal from VEHICLE_CURVILINEAR_COORDINATES message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_vehicle_curvilinear_coordinates_n_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -10.0) / 0.00030518043793392844,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode fl signal from FRONT_ANGULAR_VELOCITY message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_front_angular_velocity_fl_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -200.0) / 0.006103608758678569,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode fr signal from FRONT_ANGULAR_VELOCITY message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_front_angular_velocity_fr_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -200.0) / 0.006103608758678569,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode rl signal from REAR_ANGULAR_VELOCITY message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_rear_angular_velocity_rl_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -200.0) / 0.006103608758678569,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode rr signal from REAR_ANGULAR_VELOCITY message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_rear_angular_velocity_rr_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -200.0) / 0.006103608758678569,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode soc signal from HV_SOC_ESTIMATION_STATE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_soc_estimation_state_soc_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 1.5259021896696422e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode rc1 signal from HV_SOC_ESTIMATION_STATE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_soc_estimation_state_rc1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 6.86655985351339e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode rc2 signal from HV_SOC_ESTIMATION_STATE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_soc_estimation_state_rc2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 6.86655985351339e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode soc signal from HV_SOC_ESTIMATION_COVARIANCE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_soc_estimation_covariance_soc_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.00015259021896696422,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode rc1 signal from HV_SOC_ESTIMATION_COVARIANCE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_soc_estimation_covariance_rc1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.0015259021896696422,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode rc2 signal from HV_SOC_ESTIMATION_COVARIANCE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_soc_estimation_covariance_rc2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.0015259021896696422,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode soc signal from LV_SOC_ESTIMATION_STATE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_soc_estimation_state_soc_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 1.5259021896696422e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode rc1 signal from LV_SOC_ESTIMATION_STATE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_soc_estimation_state_rc1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 6.86655985351339e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode rc2 signal from LV_SOC_ESTIMATION_STATE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_soc_estimation_state_rc2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 6.86655985351339e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode soc signal from LV_SOC_ESTIMATION_COVARIANCE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_soc_estimation_covariance_soc_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.00015259021896696422,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode rc1 signal from LV_SOC_ESTIMATION_COVARIANCE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_soc_estimation_covariance_rc1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.0015259021896696422,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode rc2 signal from LV_SOC_ESTIMATION_COVARIANCE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_soc_estimation_covariance_rc2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.0015259021896696422,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode throttle signal from PEDAL_THROTTLE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_pedal_throttle_throttle_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 1.5259021896696422e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode front signal from PEDAL_BRAKES_PRESSURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_pedal_brakes_pressure_front_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.0015259021896696422,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode rear signal from PEDAL_BRAKES_PRESSURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_pedal_brakes_pressure_rear_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.0015259021896696422,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode angle signal from STEER_ANGLE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint32_t
+ */
+EAGLETRT_STATIC_INLINE uint32_t
+prv_steer_angle_angle_encode(float value) {
+    return (uint32_t)EAGLETRT_API_CLAMP(
+        ((double)value - -180.0) / 8.38190317349087e-08,
+        0,
+        (double)UINT32_MAX);
+}
+/*!
+ * \brief Encode kilometers signal from ODOMETER message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint32_t
+ */
+EAGLETRT_STATIC_INLINE uint32_t
+prv_odometer_kilometers_encode(float value) {
+    return (uint32_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.00023283064370807974,
+        0,
+        (double)UINT32_MAX);
+}
+/*!
+ * \brief Encode lap_time signal from TLM_LAP_TIME message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_tlm_lap_time_lap_time_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.015259021896696421,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode best_time signal from TLM_LAPS_STATS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_tlm_laps_stats_best_time_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.015259021896696421,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode last_time signal from TLM_LAPS_STATS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_tlm_laps_stats_last_time_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.015259021896696421,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode fl signal from FRONT_AMMO_COMPRESSION message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_front_ammo_compression_fl_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.0030518043793392844,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode fr signal from FRONT_AMMO_COMPRESSION message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_front_ammo_compression_fr_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.0030518043793392844,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode rl signal from REAR_AMMO_COMPRESSION message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_rear_ammo_compression_rl_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.0030518043793392844,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode rr signal from REAR_AMMO_COMPRESSION message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_rear_ammo_compression_rr_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.0030518043793392844,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode offset1 signal from ACQUISINATOR_CALIBRATIONS_OFFSETS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_acquisinator_calibrations_offsets_offset1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.0030518043793392844,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode offset2 signal from ACQUISINATOR_CALIBRATIONS_OFFSETS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint32_t
+ */
+EAGLETRT_STATIC_INLINE uint32_t
+prv_acquisinator_calibrations_offsets_offset2_encode(float value) {
+    return (uint32_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 4.656612874161595e-08,
+        0,
+        (double)UINT32_MAX);
+}
+/*!
+ * \brief Encode raw_voltage signal from LINK_DEFORMATION_DEBUG_VOLTAGES message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint32_t
+ */
+EAGLETRT_STATIC_INLINE uint32_t
+prv_link_deformation_debug_voltages_raw_voltage_encode(float value) {
+    return (uint32_t)EAGLETRT_API_CLAMP(
+        (double)value / 8.149072529782791e-10,
+        0,
+        (double)UINT32_MAX);
+}
+/*!
+ * \brief Encode deformation signal from LINK_DEFORMATION_FL_WHEEL message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint32_t
+ */
+EAGLETRT_STATIC_INLINE uint32_t
+prv_link_deformation_fl_wheel_deformation_encode(float value) {
+    return (uint32_t)EAGLETRT_API_CLAMP(
+        ((double)value - -0.01) / 4.656612874161595e-12,
+        0,
+        (double)UINT32_MAX);
+}
+/*!
+ * \brief Encode deformation signal from LINK_DEFORMATION_FR_WHEEL message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint32_t
+ */
+EAGLETRT_STATIC_INLINE uint32_t
+prv_link_deformation_fr_wheel_deformation_encode(float value) {
+    return (uint32_t)EAGLETRT_API_CLAMP(
+        ((double)value - -0.01) / 4.656612874161595e-12,
+        0,
+        (double)UINT32_MAX);
+}
+/*!
+ * \brief Encode deformation signal from LINK_DEFORMATION_RL_WHEEL message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint32_t
+ */
+EAGLETRT_STATIC_INLINE uint32_t
+prv_link_deformation_rl_wheel_deformation_encode(float value) {
+    return (uint32_t)EAGLETRT_API_CLAMP(
+        ((double)value - -0.01) / 4.656612874161595e-12,
+        0,
+        (double)UINT32_MAX);
+}
+/*!
+ * \brief Encode deformation signal from LINK_DEFORMATION_RR_WHEEL message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint32_t
+ */
+EAGLETRT_STATIC_INLINE uint32_t
+prv_link_deformation_rr_wheel_deformation_encode(float value) {
+    return (uint32_t)EAGLETRT_API_CLAMP(
+        ((double)value - -0.01) / 4.656612874161595e-12,
+        0,
+        (double)UINT32_MAX);
+}
+/*!
+ * \brief Encode field_1 signal from DEBUG_SIGNAL_5 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_5_field_1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_2 signal from DEBUG_SIGNAL_5 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_5_field_2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_3 signal from DEBUG_SIGNAL_5 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_5_field_3_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_1 signal from DEBUG_SIGNAL_6 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_6_field_1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_2 signal from DEBUG_SIGNAL_6 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_6_field_2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_3 signal from DEBUG_SIGNAL_6 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_6_field_3_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_1 signal from DEBUG_SIGNAL_7 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_7_field_1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_2 signal from DEBUG_SIGNAL_7 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_7_field_2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_3 signal from DEBUG_SIGNAL_7 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_7_field_3_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_1 signal from DEBUG_SIGNAL_8 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_8_field_1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_2 signal from DEBUG_SIGNAL_8 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_8_field_2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_3 signal from DEBUG_SIGNAL_8 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_8_field_3_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode input signal from COOLING_TEMP_PUMPS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_cooling_temp_pumps_input_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -10.0) / 0.0018310826276035706,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode output signal from COOLING_TEMP_PUMPS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_cooling_temp_pumps_output_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -10.0) / 0.0018310826276035706,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode air_temp signal from COOLING_TEMP_RADIATORS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_cooling_temp_radiators_air_temp_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -10.0) / 0.0018310826276035706,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode heading signal from LATERAL_CONTROLLER_PREVIEW_POINT_ERRORS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lateral_controller_preview_point_errors_heading_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -3.14159) / 9.587518120088503e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode distance signal from LATERAL_CONTROLLER_PREVIEW_POINT_ERRORS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lateral_controller_preview_point_errors_distance_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -10.0) / 0.00030518043793392844,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode com_distance signal from LATERAL_CONTROLLER_ERRORS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lateral_controller_errors_com_distance_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -10.0) / 0.00030518043793392844,
+        0,
+        (double)UINT16_MAX);
+}
 /*! @} */
 
 /*! \defgroup CAN_Decode_Functions Signal Decoding Functions
@@ -1317,8 +2253,10 @@ static uint16_t prv_irts_rr_3_channel16_encode(float value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_imu_angular_rate_x_decode(uint16_t value) {
-    return (float)value * 0.01f;
+EAGLETRT_STATIC_INLINE float
+prv_imu_angular_rate_x_decode(uint16_t value) {
+    int16_t raw = (int16_t)(value - 32768U);
+    return (float)((double)raw * 0.01);
 }
 
 /*!
@@ -1326,8 +2264,10 @@ static float prv_imu_angular_rate_x_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_imu_angular_rate_y_decode(uint16_t value) {
-    return (float)value * 0.01f;
+EAGLETRT_STATIC_INLINE float
+prv_imu_angular_rate_y_decode(uint16_t value) {
+    int16_t raw = (int16_t)(value - 32768U);
+    return (float)((double)raw * 0.01);
 }
 
 /*!
@@ -1335,8 +2275,10 @@ static float prv_imu_angular_rate_y_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_imu_angular_rate_z_decode(uint16_t value) {
-    return (float)value * 0.01f;
+EAGLETRT_STATIC_INLINE float
+prv_imu_angular_rate_z_decode(uint16_t value) {
+    int16_t raw = (int16_t)(value - 32768U);
+    return (float)((double)raw * 0.01);
 }
 
 /*!
@@ -1344,8 +2286,10 @@ static float prv_imu_angular_rate_z_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_imu_acceleration_x_decode(uint16_t value) {
-    return (float)value * 0.01f;
+EAGLETRT_STATIC_INLINE float
+prv_imu_acceleration_x_decode(uint16_t value) {
+    int16_t raw = (int16_t)(value - 32768U);
+    return (float)((double)raw * 0.01);
 }
 
 /*!
@@ -1353,8 +2297,10 @@ static float prv_imu_acceleration_x_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_imu_acceleration_y_decode(uint16_t value) {
-    return (float)value * 0.01f;
+EAGLETRT_STATIC_INLINE float
+prv_imu_acceleration_y_decode(uint16_t value) {
+    int16_t raw = (int16_t)(value - 32768U);
+    return (float)((double)raw * 0.01);
 }
 
 /*!
@@ -1362,8 +2308,10 @@ static float prv_imu_acceleration_y_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_imu_acceleration_z_decode(uint16_t value) {
-    return (float)value * 0.01f;
+EAGLETRT_STATIC_INLINE float
+prv_imu_acceleration_z_decode(uint16_t value) {
+    int16_t raw = (int16_t)(value - 32768U);
+    return (float)((double)raw * 0.01);
 }
 
 /*!
@@ -1371,8 +2319,9 @@ static float prv_imu_acceleration_z_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fl_0_channel1_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fl_0_channel1_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1380,8 +2329,9 @@ static float prv_irts_fl_0_channel1_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fl_0_channel2_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fl_0_channel2_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1389,8 +2339,9 @@ static float prv_irts_fl_0_channel2_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fl_0_channel3_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fl_0_channel3_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1398,8 +2349,9 @@ static float prv_irts_fl_0_channel3_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fl_0_channel4_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fl_0_channel4_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1407,8 +2359,9 @@ static float prv_irts_fl_0_channel4_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fl_1_channel5_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fl_1_channel5_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1416,8 +2369,9 @@ static float prv_irts_fl_1_channel5_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fl_1_channel6_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fl_1_channel6_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1425,8 +2379,9 @@ static float prv_irts_fl_1_channel6_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fl_1_channel7_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fl_1_channel7_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1434,8 +2389,9 @@ static float prv_irts_fl_1_channel7_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fl_1_channel8_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fl_1_channel8_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1443,8 +2399,9 @@ static float prv_irts_fl_1_channel8_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fl_2_channel9_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fl_2_channel9_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1452,8 +2409,9 @@ static float prv_irts_fl_2_channel9_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fl_2_channel10_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fl_2_channel10_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1461,8 +2419,9 @@ static float prv_irts_fl_2_channel10_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fl_2_channel11_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fl_2_channel11_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1470,8 +2429,9 @@ static float prv_irts_fl_2_channel11_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fl_2_channel12_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fl_2_channel12_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1479,8 +2439,9 @@ static float prv_irts_fl_2_channel12_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fl_3_channel13_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fl_3_channel13_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1488,8 +2449,9 @@ static float prv_irts_fl_3_channel13_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fl_3_channel14_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fl_3_channel14_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1497,8 +2459,9 @@ static float prv_irts_fl_3_channel14_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fl_3_channel15_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fl_3_channel15_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1506,8 +2469,9 @@ static float prv_irts_fl_3_channel15_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fl_3_channel16_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fl_3_channel16_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1515,8 +2479,9 @@ static float prv_irts_fl_3_channel16_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fr_0_channel1_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fr_0_channel1_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1524,8 +2489,9 @@ static float prv_irts_fr_0_channel1_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fr_0_channel2_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fr_0_channel2_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1533,8 +2499,9 @@ static float prv_irts_fr_0_channel2_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fr_0_channel3_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fr_0_channel3_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1542,8 +2509,9 @@ static float prv_irts_fr_0_channel3_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fr_0_channel4_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fr_0_channel4_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1551,8 +2519,9 @@ static float prv_irts_fr_0_channel4_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fr_1_channel5_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fr_1_channel5_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1560,8 +2529,9 @@ static float prv_irts_fr_1_channel5_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fr_1_channel6_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fr_1_channel6_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1569,8 +2539,9 @@ static float prv_irts_fr_1_channel6_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fr_1_channel7_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fr_1_channel7_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1578,8 +2549,9 @@ static float prv_irts_fr_1_channel7_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fr_1_channel8_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fr_1_channel8_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1587,8 +2559,9 @@ static float prv_irts_fr_1_channel8_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fr_2_channel9_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fr_2_channel9_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1596,8 +2569,9 @@ static float prv_irts_fr_2_channel9_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fr_2_channel10_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fr_2_channel10_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1605,8 +2579,9 @@ static float prv_irts_fr_2_channel10_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fr_2_channel11_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fr_2_channel11_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1614,8 +2589,9 @@ static float prv_irts_fr_2_channel11_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fr_2_channel12_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fr_2_channel12_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1623,8 +2599,9 @@ static float prv_irts_fr_2_channel12_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fr_3_channel13_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fr_3_channel13_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1632,8 +2609,9 @@ static float prv_irts_fr_3_channel13_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fr_3_channel14_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fr_3_channel14_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1641,8 +2619,9 @@ static float prv_irts_fr_3_channel14_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fr_3_channel15_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fr_3_channel15_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1650,8 +2629,9 @@ static float prv_irts_fr_3_channel15_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_fr_3_channel16_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_fr_3_channel16_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1659,8 +2639,9 @@ static float prv_irts_fr_3_channel16_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rl_0_channel1_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rl_0_channel1_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1668,8 +2649,9 @@ static float prv_irts_rl_0_channel1_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rl_0_channel2_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rl_0_channel2_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1677,8 +2659,9 @@ static float prv_irts_rl_0_channel2_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rl_0_channel3_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rl_0_channel3_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1686,8 +2669,9 @@ static float prv_irts_rl_0_channel3_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rl_0_channel4_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rl_0_channel4_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1695,8 +2679,9 @@ static float prv_irts_rl_0_channel4_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rl_1_channel5_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rl_1_channel5_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1704,8 +2689,9 @@ static float prv_irts_rl_1_channel5_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rl_1_channel6_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rl_1_channel6_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1713,8 +2699,9 @@ static float prv_irts_rl_1_channel6_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rl_1_channel7_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rl_1_channel7_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1722,8 +2709,9 @@ static float prv_irts_rl_1_channel7_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rl_1_channel8_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rl_1_channel8_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1731,8 +2719,9 @@ static float prv_irts_rl_1_channel8_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rl_2_channel9_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rl_2_channel9_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1740,8 +2729,9 @@ static float prv_irts_rl_2_channel9_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rl_2_channel10_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rl_2_channel10_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1749,8 +2739,9 @@ static float prv_irts_rl_2_channel10_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rl_2_channel11_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rl_2_channel11_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1758,8 +2749,9 @@ static float prv_irts_rl_2_channel11_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rl_2_channel12_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rl_2_channel12_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1767,8 +2759,9 @@ static float prv_irts_rl_2_channel12_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rl_3_channel13_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rl_3_channel13_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1776,8 +2769,9 @@ static float prv_irts_rl_3_channel13_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rl_3_channel14_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rl_3_channel14_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1785,8 +2779,9 @@ static float prv_irts_rl_3_channel14_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rl_3_channel15_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rl_3_channel15_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1794,8 +2789,9 @@ static float prv_irts_rl_3_channel15_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rl_3_channel16_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rl_3_channel16_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1803,8 +2799,9 @@ static float prv_irts_rl_3_channel16_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rr_0_channel1_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rr_0_channel1_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1812,8 +2809,9 @@ static float prv_irts_rr_0_channel1_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rr_0_channel2_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rr_0_channel2_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1821,8 +2819,9 @@ static float prv_irts_rr_0_channel2_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rr_0_channel3_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rr_0_channel3_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1830,8 +2829,9 @@ static float prv_irts_rr_0_channel3_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rr_0_channel4_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rr_0_channel4_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1839,8 +2839,9 @@ static float prv_irts_rr_0_channel4_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rr_1_channel5_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rr_1_channel5_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1848,8 +2849,9 @@ static float prv_irts_rr_1_channel5_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rr_1_channel6_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rr_1_channel6_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1857,8 +2859,9 @@ static float prv_irts_rr_1_channel6_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rr_1_channel7_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rr_1_channel7_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1866,8 +2869,9 @@ static float prv_irts_rr_1_channel7_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rr_1_channel8_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rr_1_channel8_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1875,8 +2879,9 @@ static float prv_irts_rr_1_channel8_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rr_2_channel9_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rr_2_channel9_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1884,8 +2889,9 @@ static float prv_irts_rr_2_channel9_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rr_2_channel10_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rr_2_channel10_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1893,8 +2899,9 @@ static float prv_irts_rr_2_channel10_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rr_2_channel11_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rr_2_channel11_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1902,8 +2909,9 @@ static float prv_irts_rr_2_channel11_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rr_2_channel12_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rr_2_channel12_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1911,8 +2919,9 @@ static float prv_irts_rr_2_channel12_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rr_3_channel13_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rr_3_channel13_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1920,8 +2929,9 @@ static float prv_irts_rr_3_channel13_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rr_3_channel14_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rr_3_channel14_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1929,8 +2939,9 @@ static float prv_irts_rr_3_channel14_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rr_3_channel15_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rr_3_channel15_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
 }
 
 /*!
@@ -1938,8 +2949,609 @@ static float prv_irts_rr_3_channel15_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_irts_rr_3_channel16_decode(uint16_t value) {
-    return (float)value * 0.1f + -100.0f;
+EAGLETRT_STATIC_INLINE float
+prv_irts_rr_3_channel16_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + -100.0);
+}
+
+/*!
+ * \brief Decode x signal from VEHICLE_POSITION message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_vehicle_position_x_decode(uint16_t value) {
+    return (float)((double)value * 0.030518043793392843 + -1000.0);
+}
+
+/*!
+ * \brief Decode y signal from VEHICLE_POSITION message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_vehicle_position_y_decode(uint16_t value) {
+    return (float)((double)value * 0.030518043793392843 + -1000.0);
+}
+
+/*!
+ * \brief Decode heading signal from VEHICLE_POSITION message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_vehicle_position_heading_decode(uint16_t value) {
+    return (float)((double)value * 9.587518120088503e-05 + -3.14159);
+}
+
+/*!
+ * \brief Decode u signal from VEHICLE_SPEED message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_vehicle_speed_u_decode(uint16_t value) {
+    return (float)((double)value * 0.0006103608758678569 + 0.0);
+}
+
+/*!
+ * \brief Decode v signal from VEHICLE_SPEED message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_vehicle_speed_v_decode(uint16_t value) {
+    return (float)((double)value * 0.0006103608758678569 + -20.0);
+}
+
+/*!
+ * \brief Decode s signal from VEHICLE_CURVILINEAR_COORDINATES message
+ * \param[in] value Encoded value as uint32_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_vehicle_curvilinear_coordinates_s_decode(uint32_t value) {
+    return (float)((double)value * 1.1641532185403987e-06 + 0.0);
+}
+
+/*!
+ * \brief Decode n signal from VEHICLE_CURVILINEAR_COORDINATES message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_vehicle_curvilinear_coordinates_n_decode(uint16_t value) {
+    return (float)((double)value * 0.00030518043793392844 + -10.0);
+}
+
+/*!
+ * \brief Decode fl signal from FRONT_ANGULAR_VELOCITY message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_front_angular_velocity_fl_decode(uint16_t value) {
+    return (float)((double)value * 0.006103608758678569 + -200.0);
+}
+
+/*!
+ * \brief Decode fr signal from FRONT_ANGULAR_VELOCITY message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_front_angular_velocity_fr_decode(uint16_t value) {
+    return (float)((double)value * 0.006103608758678569 + -200.0);
+}
+
+/*!
+ * \brief Decode rl signal from REAR_ANGULAR_VELOCITY message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_rear_angular_velocity_rl_decode(uint16_t value) {
+    return (float)((double)value * 0.006103608758678569 + -200.0);
+}
+
+/*!
+ * \brief Decode rr signal from REAR_ANGULAR_VELOCITY message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_rear_angular_velocity_rr_decode(uint16_t value) {
+    return (float)((double)value * 0.006103608758678569 + -200.0);
+}
+
+/*!
+ * \brief Decode soc signal from HV_SOC_ESTIMATION_STATE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_soc_estimation_state_soc_decode(uint16_t value) {
+    return (float)((double)value * 1.5259021896696422e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode rc1 signal from HV_SOC_ESTIMATION_STATE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_soc_estimation_state_rc1_decode(uint16_t value) {
+    return (float)((double)value * 6.86655985351339e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode rc2 signal from HV_SOC_ESTIMATION_STATE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_soc_estimation_state_rc2_decode(uint16_t value) {
+    return (float)((double)value * 6.86655985351339e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode soc signal from HV_SOC_ESTIMATION_COVARIANCE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_soc_estimation_covariance_soc_decode(uint16_t value) {
+    return (float)((double)value * 0.00015259021896696422 + 0.0);
+}
+
+/*!
+ * \brief Decode rc1 signal from HV_SOC_ESTIMATION_COVARIANCE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_soc_estimation_covariance_rc1_decode(uint16_t value) {
+    return (float)((double)value * 0.0015259021896696422 + 0.0);
+}
+
+/*!
+ * \brief Decode rc2 signal from HV_SOC_ESTIMATION_COVARIANCE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_soc_estimation_covariance_rc2_decode(uint16_t value) {
+    return (float)((double)value * 0.0015259021896696422 + 0.0);
+}
+
+/*!
+ * \brief Decode soc signal from LV_SOC_ESTIMATION_STATE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_lv_soc_estimation_state_soc_decode(uint16_t value) {
+    return (float)((double)value * 1.5259021896696422e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode rc1 signal from LV_SOC_ESTIMATION_STATE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_lv_soc_estimation_state_rc1_decode(uint16_t value) {
+    return (float)((double)value * 6.86655985351339e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode rc2 signal from LV_SOC_ESTIMATION_STATE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_lv_soc_estimation_state_rc2_decode(uint16_t value) {
+    return (float)((double)value * 6.86655985351339e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode soc signal from LV_SOC_ESTIMATION_COVARIANCE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_lv_soc_estimation_covariance_soc_decode(uint16_t value) {
+    return (float)((double)value * 0.00015259021896696422 + 0.0);
+}
+
+/*!
+ * \brief Decode rc1 signal from LV_SOC_ESTIMATION_COVARIANCE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_lv_soc_estimation_covariance_rc1_decode(uint16_t value) {
+    return (float)((double)value * 0.0015259021896696422 + 0.0);
+}
+
+/*!
+ * \brief Decode rc2 signal from LV_SOC_ESTIMATION_COVARIANCE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_lv_soc_estimation_covariance_rc2_decode(uint16_t value) {
+    return (float)((double)value * 0.0015259021896696422 + 0.0);
+}
+
+/*!
+ * \brief Decode throttle signal from PEDAL_THROTTLE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_pedal_throttle_throttle_decode(uint16_t value) {
+    return (float)((double)value * 1.5259021896696422e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode front signal from PEDAL_BRAKES_PRESSURE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_pedal_brakes_pressure_front_decode(uint16_t value) {
+    return (float)((double)value * 0.0015259021896696422 + 0.0);
+}
+
+/*!
+ * \brief Decode rear signal from PEDAL_BRAKES_PRESSURE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_pedal_brakes_pressure_rear_decode(uint16_t value) {
+    return (float)((double)value * 0.0015259021896696422 + 0.0);
+}
+
+/*!
+ * \brief Decode angle signal from STEER_ANGLE message
+ * \param[in] value Encoded value as uint32_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_steer_angle_angle_decode(uint32_t value) {
+    return (float)((double)value * 8.38190317349087e-08 + -180.0);
+}
+
+/*!
+ * \brief Decode kilometers signal from ODOMETER message
+ * \param[in] value Encoded value as uint32_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_odometer_kilometers_decode(uint32_t value) {
+    return (float)((double)value * 0.00023283064370807974 + 0.0);
+}
+
+/*!
+ * \brief Decode lap_time signal from TLM_LAP_TIME message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_tlm_lap_time_lap_time_decode(uint16_t value) {
+    return (float)((double)value * 0.015259021896696421 + 0.0);
+}
+
+/*!
+ * \brief Decode best_time signal from TLM_LAPS_STATS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_tlm_laps_stats_best_time_decode(uint16_t value) {
+    return (float)((double)value * 0.015259021896696421 + 0.0);
+}
+
+/*!
+ * \brief Decode last_time signal from TLM_LAPS_STATS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_tlm_laps_stats_last_time_decode(uint16_t value) {
+    return (float)((double)value * 0.015259021896696421 + 0.0);
+}
+
+/*!
+ * \brief Decode fl signal from FRONT_AMMO_COMPRESSION message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_front_ammo_compression_fl_decode(uint16_t value) {
+    return (float)((double)value * 0.0030518043793392844 + -100.0);
+}
+
+/*!
+ * \brief Decode fr signal from FRONT_AMMO_COMPRESSION message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_front_ammo_compression_fr_decode(uint16_t value) {
+    return (float)((double)value * 0.0030518043793392844 + -100.0);
+}
+
+/*!
+ * \brief Decode rl signal from REAR_AMMO_COMPRESSION message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_rear_ammo_compression_rl_decode(uint16_t value) {
+    return (float)((double)value * 0.0030518043793392844 + -100.0);
+}
+
+/*!
+ * \brief Decode rr signal from REAR_AMMO_COMPRESSION message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_rear_ammo_compression_rr_decode(uint16_t value) {
+    return (float)((double)value * 0.0030518043793392844 + -100.0);
+}
+
+/*!
+ * \brief Decode offset1 signal from ACQUISINATOR_CALIBRATIONS_OFFSETS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_acquisinator_calibrations_offsets_offset1_decode(uint16_t value) {
+    return (float)((double)value * 0.0030518043793392844 + -100.0);
+}
+
+/*!
+ * \brief Decode offset2 signal from ACQUISINATOR_CALIBRATIONS_OFFSETS message
+ * \param[in] value Encoded value as uint32_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_acquisinator_calibrations_offsets_offset2_decode(uint32_t value) {
+    return (float)((double)value * 4.656612874161595e-08 + -100.0);
+}
+
+/*!
+ * \brief Decode raw_voltage signal from LINK_DEFORMATION_DEBUG_VOLTAGES message
+ * \param[in] value Encoded value as uint32_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_link_deformation_debug_voltages_raw_voltage_decode(uint32_t value) {
+    return (float)((double)value * 8.149072529782791e-10 + 0.0);
+}
+
+/*!
+ * \brief Decode deformation signal from LINK_DEFORMATION_FL_WHEEL message
+ * \param[in] value Encoded value as uint32_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_link_deformation_fl_wheel_deformation_decode(uint32_t value) {
+    return (float)((double)value * 4.656612874161595e-12 + -0.01);
+}
+
+/*!
+ * \brief Decode deformation signal from LINK_DEFORMATION_FR_WHEEL message
+ * \param[in] value Encoded value as uint32_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_link_deformation_fr_wheel_deformation_decode(uint32_t value) {
+    return (float)((double)value * 4.656612874161595e-12 + -0.01);
+}
+
+/*!
+ * \brief Decode deformation signal from LINK_DEFORMATION_RL_WHEEL message
+ * \param[in] value Encoded value as uint32_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_link_deformation_rl_wheel_deformation_decode(uint32_t value) {
+    return (float)((double)value * 4.656612874161595e-12 + -0.01);
+}
+
+/*!
+ * \brief Decode deformation signal from LINK_DEFORMATION_RR_WHEEL message
+ * \param[in] value Encoded value as uint32_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_link_deformation_rr_wheel_deformation_decode(uint32_t value) {
+    return (float)((double)value * 4.656612874161595e-12 + -0.01);
+}
+
+/*!
+ * \brief Decode field_1 signal from DEBUG_SIGNAL_5 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_5_field_1_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_2 signal from DEBUG_SIGNAL_5 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_5_field_2_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_3 signal from DEBUG_SIGNAL_5 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_5_field_3_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_1 signal from DEBUG_SIGNAL_6 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_6_field_1_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_2 signal from DEBUG_SIGNAL_6 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_6_field_2_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_3 signal from DEBUG_SIGNAL_6 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_6_field_3_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_1 signal from DEBUG_SIGNAL_7 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_7_field_1_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_2 signal from DEBUG_SIGNAL_7 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_7_field_2_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_3 signal from DEBUG_SIGNAL_7 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_7_field_3_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_1 signal from DEBUG_SIGNAL_8 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_8_field_1_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_2 signal from DEBUG_SIGNAL_8 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_8_field_2_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_3 signal from DEBUG_SIGNAL_8 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_8_field_3_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode input signal from COOLING_TEMP_PUMPS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_cooling_temp_pumps_input_decode(uint16_t value) {
+    return (float)((double)value * 0.0018310826276035706 + -10.0);
+}
+
+/*!
+ * \brief Decode output signal from COOLING_TEMP_PUMPS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_cooling_temp_pumps_output_decode(uint16_t value) {
+    return (float)((double)value * 0.0018310826276035706 + -10.0);
+}
+
+/*!
+ * \brief Decode air_temp signal from COOLING_TEMP_RADIATORS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_cooling_temp_radiators_air_temp_decode(uint16_t value) {
+    return (float)((double)value * 0.0018310826276035706 + -10.0);
+}
+
+/*!
+ * \brief Decode heading signal from LATERAL_CONTROLLER_PREVIEW_POINT_ERRORS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_lateral_controller_preview_point_errors_heading_decode(uint16_t value) {
+    return (float)((double)value * 9.587518120088503e-05 + -3.14159);
+}
+
+/*!
+ * \brief Decode distance signal from LATERAL_CONTROLLER_PREVIEW_POINT_ERRORS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_lateral_controller_preview_point_errors_distance_decode(uint16_t value) {
+    return (float)((double)value * 0.00030518043793392844 + -10.0);
+}
+
+/*!
+ * \brief Decode com_distance signal from LATERAL_CONTROLLER_ERRORS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_lateral_controller_errors_com_distance_decode(uint16_t value) {
+    return (float)((double)value * 0.00030518043793392844 + -10.0);
 }
 
 /*! @} */
@@ -2356,10 +3968,10 @@ int secondary_serialize_from_index(
 
             memset(dst_p, 0, 5);
             dst_p[0] |= int_pack_left_shift_u8(data->acquisinator_version.acquisinator_id, 0u, 0xffu);
-            dst_p[1] |= int_pack_right_shift_u32(data->acquisinator_version.canlib_build_time, 24u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u32(data->acquisinator_version.canlib_build_time, 16u, 0xffu);
-            dst_p[3] |= int_pack_right_shift_u32(data->acquisinator_version.canlib_build_time, 8u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u32(data->acquisinator_version.canlib_build_time, 0u, 0xffu);
+            dst_p[1] |= int_pack_left_shift_u32(data->acquisinator_version.canlib_build_time, 0u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u32(data->acquisinator_version.canlib_build_time, 8u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u32(data->acquisinator_version.canlib_build_time, 16u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u32(data->acquisinator_version.canlib_build_time, 24u, 0xffu);
             return SECONDARY_ACQUISINATOR_VERSION_BYTE_SIZE;
         }
 
@@ -2686,142 +4298,170 @@ int secondary_serialize_from_index(
         }
 
         case SECONDARY_VEHICLE_POSITION_INDEX: {
+            uint16_t x = prv_vehicle_position_x_encode(data->vehicle_position.x);
+            uint16_t y = prv_vehicle_position_y_encode(data->vehicle_position.y);
+            uint16_t heading = prv_vehicle_position_heading_encode(data->vehicle_position.heading);
 
             memset(dst_p, 0, 6);
-            dst_p[0] |= int_pack_right_shift_u16(data->vehicle_position.x, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->vehicle_position.x, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->vehicle_position.y, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->vehicle_position.y, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(data->vehicle_position.heading, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(data->vehicle_position.heading, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(x, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(x, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(y, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(y, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(heading, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(heading, 8u, 0xffu);
             return SECONDARY_VEHICLE_POSITION_BYTE_SIZE;
         }
 
         case SECONDARY_VEHICLE_SPEED_INDEX: {
+            uint16_t u = prv_vehicle_speed_u_encode(data->vehicle_speed.u);
+            uint16_t v = prv_vehicle_speed_v_encode(data->vehicle_speed.v);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_right_shift_u16(data->vehicle_speed.u, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->vehicle_speed.u, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->vehicle_speed.v, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->vehicle_speed.v, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(u, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(u, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(v, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(v, 8u, 0xffu);
             return SECONDARY_VEHICLE_SPEED_BYTE_SIZE;
         }
 
         case SECONDARY_VEHICLE_CURVILINEAR_COORDINATES_INDEX: {
+            uint32_t s = prv_vehicle_curvilinear_coordinates_s_encode(data->vehicle_curvilinear_coordinates.s);
+            uint16_t n = prv_vehicle_curvilinear_coordinates_n_encode(data->vehicle_curvilinear_coordinates.n);
 
             memset(dst_p, 0, 6);
-            dst_p[0] |= int_pack_right_shift_u32(data->vehicle_curvilinear_coordinates.s, 24u, 0xffu);
-            dst_p[1] |= int_pack_right_shift_u32(data->vehicle_curvilinear_coordinates.s, 16u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u32(data->vehicle_curvilinear_coordinates.s, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u32(data->vehicle_curvilinear_coordinates.s, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(data->vehicle_curvilinear_coordinates.n, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(data->vehicle_curvilinear_coordinates.n, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u32(s, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u32(s, 8u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u32(s, 16u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u32(s, 24u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(n, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(n, 8u, 0xffu);
             return SECONDARY_VEHICLE_CURVILINEAR_COORDINATES_BYTE_SIZE;
         }
 
         case SECONDARY_FRONT_ANGULAR_VELOCITY_INDEX: {
+            uint16_t fl = prv_front_angular_velocity_fl_encode(data->front_angular_velocity.fl);
+            uint16_t fr = prv_front_angular_velocity_fr_encode(data->front_angular_velocity.fr);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_right_shift_u16(data->front_angular_velocity.fl, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->front_angular_velocity.fl, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->front_angular_velocity.fr, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->front_angular_velocity.fr, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(fl, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(fl, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(fr, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(fr, 8u, 0xffu);
             return SECONDARY_FRONT_ANGULAR_VELOCITY_BYTE_SIZE;
         }
 
         case SECONDARY_REAR_ANGULAR_VELOCITY_INDEX: {
+            uint16_t rl = prv_rear_angular_velocity_rl_encode(data->rear_angular_velocity.rl);
+            uint16_t rr = prv_rear_angular_velocity_rr_encode(data->rear_angular_velocity.rr);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_right_shift_u16(data->rear_angular_velocity.rl, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->rear_angular_velocity.rl, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->rear_angular_velocity.rr, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->rear_angular_velocity.rr, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(rl, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(rl, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(rr, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(rr, 8u, 0xffu);
             return SECONDARY_REAR_ANGULAR_VELOCITY_BYTE_SIZE;
         }
 
         case SECONDARY_HV_SOC_ESTIMATION_STATE_INDEX: {
+            uint16_t soc = prv_hv_soc_estimation_state_soc_encode(data->hv_soc_estimation_state.soc);
+            uint16_t rc1 = prv_hv_soc_estimation_state_rc1_encode(data->hv_soc_estimation_state.rc1);
+            uint16_t rc2 = prv_hv_soc_estimation_state_rc2_encode(data->hv_soc_estimation_state.rc2);
 
             memset(dst_p, 0, 6);
-            dst_p[0] |= int_pack_right_shift_u16(data->hv_soc_estimation_state.soc, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->hv_soc_estimation_state.soc, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->hv_soc_estimation_state.rc1, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->hv_soc_estimation_state.rc1, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(data->hv_soc_estimation_state.rc2, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(data->hv_soc_estimation_state.rc2, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(soc, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(soc, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(rc1, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(rc1, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(rc2, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(rc2, 8u, 0xffu);
             return SECONDARY_HV_SOC_ESTIMATION_STATE_BYTE_SIZE;
         }
 
         case SECONDARY_HV_SOC_ESTIMATION_COVARIANCE_INDEX: {
+            uint16_t soc = prv_hv_soc_estimation_covariance_soc_encode(data->hv_soc_estimation_covariance.soc);
+            uint16_t rc1 = prv_hv_soc_estimation_covariance_rc1_encode(data->hv_soc_estimation_covariance.rc1);
+            uint16_t rc2 = prv_hv_soc_estimation_covariance_rc2_encode(data->hv_soc_estimation_covariance.rc2);
 
             memset(dst_p, 0, 6);
-            dst_p[0] |= int_pack_right_shift_u16(data->hv_soc_estimation_covariance.soc, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->hv_soc_estimation_covariance.soc, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->hv_soc_estimation_covariance.rc1, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->hv_soc_estimation_covariance.rc1, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(data->hv_soc_estimation_covariance.rc2, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(data->hv_soc_estimation_covariance.rc2, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(soc, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(soc, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(rc1, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(rc1, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(rc2, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(rc2, 8u, 0xffu);
             return SECONDARY_HV_SOC_ESTIMATION_COVARIANCE_BYTE_SIZE;
         }
 
         case SECONDARY_LV_SOC_ESTIMATION_STATE_INDEX: {
+            uint16_t soc = prv_lv_soc_estimation_state_soc_encode(data->lv_soc_estimation_state.soc);
+            uint16_t rc1 = prv_lv_soc_estimation_state_rc1_encode(data->lv_soc_estimation_state.rc1);
+            uint16_t rc2 = prv_lv_soc_estimation_state_rc2_encode(data->lv_soc_estimation_state.rc2);
 
             memset(dst_p, 0, 6);
-            dst_p[0] |= int_pack_right_shift_u16(data->lv_soc_estimation_state.soc, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->lv_soc_estimation_state.soc, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->lv_soc_estimation_state.rc1, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->lv_soc_estimation_state.rc1, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(data->lv_soc_estimation_state.rc2, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(data->lv_soc_estimation_state.rc2, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(soc, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(soc, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(rc1, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(rc1, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(rc2, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(rc2, 8u, 0xffu);
             return SECONDARY_LV_SOC_ESTIMATION_STATE_BYTE_SIZE;
         }
 
         case SECONDARY_LV_SOC_ESTIMATION_COVARIANCE_INDEX: {
+            uint16_t soc = prv_lv_soc_estimation_covariance_soc_encode(data->lv_soc_estimation_covariance.soc);
+            uint16_t rc1 = prv_lv_soc_estimation_covariance_rc1_encode(data->lv_soc_estimation_covariance.rc1);
+            uint16_t rc2 = prv_lv_soc_estimation_covariance_rc2_encode(data->lv_soc_estimation_covariance.rc2);
 
             memset(dst_p, 0, 6);
-            dst_p[0] |= int_pack_right_shift_u16(data->lv_soc_estimation_covariance.soc, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->lv_soc_estimation_covariance.soc, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->lv_soc_estimation_covariance.rc1, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->lv_soc_estimation_covariance.rc1, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(data->lv_soc_estimation_covariance.rc2, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(data->lv_soc_estimation_covariance.rc2, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(soc, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(soc, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(rc1, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(rc1, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(rc2, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(rc2, 8u, 0xffu);
             return SECONDARY_LV_SOC_ESTIMATION_COVARIANCE_BYTE_SIZE;
         }
 
         case SECONDARY_PEDAL_THROTTLE_INDEX: {
+            uint16_t throttle = prv_pedal_throttle_throttle_encode(data->pedal_throttle.throttle);
 
             memset(dst_p, 0, 2);
-            dst_p[0] |= int_pack_right_shift_u16(data->pedal_throttle.throttle, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->pedal_throttle.throttle, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(throttle, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(throttle, 8u, 0xffu);
             return SECONDARY_PEDAL_THROTTLE_BYTE_SIZE;
         }
 
         case SECONDARY_PEDAL_BRAKES_PRESSURE_INDEX: {
+            uint16_t front = prv_pedal_brakes_pressure_front_encode(data->pedal_brakes_pressure.front);
+            uint16_t rear = prv_pedal_brakes_pressure_rear_encode(data->pedal_brakes_pressure.rear);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_right_shift_u16(data->pedal_brakes_pressure.front, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->pedal_brakes_pressure.front, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->pedal_brakes_pressure.rear, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->pedal_brakes_pressure.rear, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(front, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(front, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(rear, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(rear, 8u, 0xffu);
             return SECONDARY_PEDAL_BRAKES_PRESSURE_BYTE_SIZE;
         }
 
         case SECONDARY_STEER_ANGLE_INDEX: {
+            uint32_t angle = prv_steer_angle_angle_encode(data->steer_angle.angle);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_right_shift_u32(data->steer_angle.angle, 24u, 0xffu);
-            dst_p[1] |= int_pack_right_shift_u32(data->steer_angle.angle, 16u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u32(data->steer_angle.angle, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u32(data->steer_angle.angle, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u32(angle, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u32(angle, 8u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u32(angle, 16u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u32(angle, 24u, 0xffu);
             return SECONDARY_STEER_ANGLE_BYTE_SIZE;
         }
 
         case SECONDARY_ODOMETER_INDEX: {
+            uint32_t kilometers = prv_odometer_kilometers_encode(data->odometer.kilometers);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_right_shift_u32(data->odometer.kilometers, 24u, 0xffu);
-            dst_p[1] |= int_pack_right_shift_u32(data->odometer.kilometers, 16u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u32(data->odometer.kilometers, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u32(data->odometer.kilometers, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u32(kilometers, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u32(kilometers, 8u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u32(kilometers, 16u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u32(kilometers, 24u, 0xffu);
             return SECONDARY_ODOMETER_BYTE_SIZE;
         }
 
@@ -2848,36 +4488,39 @@ int secondary_serialize_from_index(
         case SECONDARY_TLM_UNIX_TIMESTAMP_INDEX: {
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_right_shift_u64(data->tlm_unix_timestamp.timestamp, 56u, 0xffu);
-            dst_p[1] |= int_pack_right_shift_u64(data->tlm_unix_timestamp.timestamp, 48u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u64(data->tlm_unix_timestamp.timestamp, 40u, 0xffu);
-            dst_p[3] |= int_pack_right_shift_u64(data->tlm_unix_timestamp.timestamp, 32u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u64(data->tlm_unix_timestamp.timestamp, 24u, 0xffu);
-            dst_p[5] |= int_pack_right_shift_u64(data->tlm_unix_timestamp.timestamp, 16u, 0xffu);
-            dst_p[6] |= int_pack_right_shift_u64(data->tlm_unix_timestamp.timestamp, 8u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u64(data->tlm_unix_timestamp.timestamp, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u64(data->tlm_unix_timestamp.timestamp, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u64(data->tlm_unix_timestamp.timestamp, 8u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u64(data->tlm_unix_timestamp.timestamp, 16u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u64(data->tlm_unix_timestamp.timestamp, 24u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u64(data->tlm_unix_timestamp.timestamp, 32u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u64(data->tlm_unix_timestamp.timestamp, 40u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u64(data->tlm_unix_timestamp.timestamp, 48u, 0xffu);
+            dst_p[7] |= int_pack_right_shift_u64(data->tlm_unix_timestamp.timestamp, 56u, 0xffu);
             return SECONDARY_TLM_UNIX_TIMESTAMP_BYTE_SIZE;
         }
 
         case SECONDARY_TLM_LAP_TIME_INDEX: {
+            uint16_t lap_time = prv_tlm_lap_time_lap_time_encode(data->tlm_lap_time.lap_time);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_right_shift_u16(data->tlm_lap_time.lap_count, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->tlm_lap_time.lap_count, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->tlm_lap_time.lap_time, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->tlm_lap_time.lap_time, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(data->tlm_lap_time.lap_count, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(data->tlm_lap_time.lap_count, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(lap_time, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(lap_time, 8u, 0xffu);
             return SECONDARY_TLM_LAP_TIME_BYTE_SIZE;
         }
 
         case SECONDARY_TLM_LAPS_STATS_INDEX: {
+            uint16_t best_time = prv_tlm_laps_stats_best_time_encode(data->tlm_laps_stats.best_time);
+            uint16_t last_time = prv_tlm_laps_stats_last_time_encode(data->tlm_laps_stats.last_time);
 
             memset(dst_p, 0, 6);
-            dst_p[0] |= int_pack_right_shift_u16(data->tlm_laps_stats.lap_number, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->tlm_laps_stats.lap_number, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->tlm_laps_stats.best_time, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->tlm_laps_stats.best_time, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(data->tlm_laps_stats.last_time, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(data->tlm_laps_stats.last_time, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(data->tlm_laps_stats.lap_number, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(data->tlm_laps_stats.lap_number, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(best_time, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(best_time, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(last_time, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(last_time, 8u, 0xffu);
             return SECONDARY_TLM_LAPS_STATS_BYTE_SIZE;
         }
 
@@ -2888,43 +4531,49 @@ int secondary_serialize_from_index(
             dst_p[1] |= int_pack_left_shift_u8(data->tlm_network_interface.iname_1, 0u, 0xffu);
             dst_p[2] |= int_pack_left_shift_u8(data->tlm_network_interface.iname_2, 0u, 0xffu);
             dst_p[3] |= int_pack_left_shift_u8(data->tlm_network_interface.iname_3, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u32(data->tlm_network_interface.ip_address, 24u, 0xffu);
-            dst_p[5] |= int_pack_right_shift_u32(data->tlm_network_interface.ip_address, 16u, 0xffu);
-            dst_p[6] |= int_pack_right_shift_u32(data->tlm_network_interface.ip_address, 8u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u32(data->tlm_network_interface.ip_address, 0u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u32(data->tlm_network_interface.ip_address, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u32(data->tlm_network_interface.ip_address, 8u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u32(data->tlm_network_interface.ip_address, 16u, 0xffu);
+            dst_p[7] |= int_pack_right_shift_u32(data->tlm_network_interface.ip_address, 24u, 0xffu);
             return SECONDARY_TLM_NETWORK_INTERFACE_BYTE_SIZE;
         }
 
         case SECONDARY_FRONT_AMMO_COMPRESSION_INDEX: {
+            uint16_t fl = prv_front_ammo_compression_fl_encode(data->front_ammo_compression.fl);
+            uint16_t fr = prv_front_ammo_compression_fr_encode(data->front_ammo_compression.fr);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_right_shift_u16(data->front_ammo_compression.fl, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->front_ammo_compression.fl, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->front_ammo_compression.fr, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->front_ammo_compression.fr, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(fl, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(fl, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(fr, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(fr, 8u, 0xffu);
             return SECONDARY_FRONT_AMMO_COMPRESSION_BYTE_SIZE;
         }
 
         case SECONDARY_REAR_AMMO_COMPRESSION_INDEX: {
+            uint16_t rl = prv_rear_ammo_compression_rl_encode(data->rear_ammo_compression.rl);
+            uint16_t rr = prv_rear_ammo_compression_rr_encode(data->rear_ammo_compression.rr);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_right_shift_u16(data->rear_ammo_compression.rl, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->rear_ammo_compression.rl, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->rear_ammo_compression.rr, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->rear_ammo_compression.rr, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(rl, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(rl, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(rr, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(rr, 8u, 0xffu);
             return SECONDARY_REAR_AMMO_COMPRESSION_BYTE_SIZE;
         }
 
         case SECONDARY_ACQUISINATOR_CALIBRATIONS_OFFSETS_INDEX: {
+            uint16_t offset1 = prv_acquisinator_calibrations_offsets_offset1_encode(data->acquisinator_calibrations_offsets.offset1);
+            uint32_t offset2 = prv_acquisinator_calibrations_offsets_offset2_encode(data->acquisinator_calibrations_offsets.offset2);
 
             memset(dst_p, 0, 7);
             dst_p[0] |= int_pack_left_shift_u8(data->acquisinator_calibrations_offsets.acquisinator_id, 0u, 0xffu);
-            dst_p[1] |= int_pack_right_shift_u16(data->acquisinator_calibrations_offsets.offset1, 8u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(data->acquisinator_calibrations_offsets.offset1, 0u, 0xffu);
-            dst_p[3] |= int_pack_right_shift_u32(data->acquisinator_calibrations_offsets.offset2, 24u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u32(data->acquisinator_calibrations_offsets.offset2, 16u, 0xffu);
-            dst_p[5] |= int_pack_right_shift_u32(data->acquisinator_calibrations_offsets.offset2, 8u, 0xffu);
-            dst_p[6] |= int_pack_left_shift_u32(data->acquisinator_calibrations_offsets.offset2, 0u, 0xffu);
+            dst_p[1] |= int_pack_left_shift_u16(offset1, 0u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(offset1, 8u, 0xffu);
+            dst_p[3] |= int_pack_left_shift_u32(offset2, 0u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u32(offset2, 8u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u32(offset2, 16u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u32(offset2, 24u, 0xffu);
             return SECONDARY_ACQUISINATOR_CALIBRATIONS_OFFSETS_BYTE_SIZE;
         }
 
@@ -2940,63 +4589,68 @@ int secondary_serialize_from_index(
         }
 
         case SECONDARY_LINK_DEFORMATION_DEBUG_VOLTAGES_INDEX: {
+            uint32_t raw_voltage = prv_link_deformation_debug_voltages_raw_voltage_encode(data->link_deformation_debug_voltages.raw_voltage);
 
             memset(dst_p, 0, 5);
             dst_p[0] |= int_pack_left_shift_u8(data->link_deformation_debug_voltages.wheel_id, 0u, 0x03u);
             dst_p[0] |= int_pack_left_shift_u8(data->link_deformation_debug_voltages.rod_id, 2u, 0x1cu);
-            dst_p[0] |= int_pack_right_shift_u32(data->link_deformation_debug_voltages.raw_voltage, 29u, 0xe0u);
-            dst_p[1] |= int_pack_right_shift_u32(data->link_deformation_debug_voltages.raw_voltage, 21u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u32(data->link_deformation_debug_voltages.raw_voltage, 13u, 0xffu);
-            dst_p[3] |= int_pack_right_shift_u32(data->link_deformation_debug_voltages.raw_voltage, 5u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u32(data->link_deformation_debug_voltages.raw_voltage, 0u, 0x1fu);
+            dst_p[0] |= int_pack_left_shift_u32(raw_voltage, 5u, 0xe0u);
+            dst_p[1] |= int_pack_right_shift_u32(raw_voltage, 3u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u32(raw_voltage, 11u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u32(raw_voltage, 19u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u32(raw_voltage, 27u, 0x1fu);
             return SECONDARY_LINK_DEFORMATION_DEBUG_VOLTAGES_BYTE_SIZE;
         }
 
         case SECONDARY_LINK_DEFORMATION_FL_WHEEL_INDEX: {
+            uint32_t deformation = prv_link_deformation_fl_wheel_deformation_encode(data->link_deformation_fl_wheel.deformation);
 
             memset(dst_p, 0, 5);
             dst_p[0] |= int_pack_left_shift_u8(data->link_deformation_fl_wheel.rod_id, 0u, 0x07u);
-            dst_p[0] |= int_pack_right_shift_u32(data->link_deformation_fl_wheel.deformation, 27u, 0xf8u);
-            dst_p[1] |= int_pack_right_shift_u32(data->link_deformation_fl_wheel.deformation, 19u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u32(data->link_deformation_fl_wheel.deformation, 11u, 0xffu);
-            dst_p[3] |= int_pack_right_shift_u32(data->link_deformation_fl_wheel.deformation, 3u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u32(data->link_deformation_fl_wheel.deformation, 0u, 0x07u);
+            dst_p[0] |= int_pack_left_shift_u32(deformation, 3u, 0xf8u);
+            dst_p[1] |= int_pack_right_shift_u32(deformation, 5u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u32(deformation, 13u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u32(deformation, 21u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u32(deformation, 29u, 0x07u);
             return SECONDARY_LINK_DEFORMATION_FL_WHEEL_BYTE_SIZE;
         }
 
         case SECONDARY_LINK_DEFORMATION_FR_WHEEL_INDEX: {
+            uint32_t deformation = prv_link_deformation_fr_wheel_deformation_encode(data->link_deformation_fr_wheel.deformation);
 
             memset(dst_p, 0, 5);
             dst_p[0] |= int_pack_left_shift_u8(data->link_deformation_fr_wheel.rod_id, 0u, 0x07u);
-            dst_p[0] |= int_pack_right_shift_u32(data->link_deformation_fr_wheel.deformation, 27u, 0xf8u);
-            dst_p[1] |= int_pack_right_shift_u32(data->link_deformation_fr_wheel.deformation, 19u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u32(data->link_deformation_fr_wheel.deformation, 11u, 0xffu);
-            dst_p[3] |= int_pack_right_shift_u32(data->link_deformation_fr_wheel.deformation, 3u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u32(data->link_deformation_fr_wheel.deformation, 0u, 0x07u);
+            dst_p[0] |= int_pack_left_shift_u32(deformation, 3u, 0xf8u);
+            dst_p[1] |= int_pack_right_shift_u32(deformation, 5u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u32(deformation, 13u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u32(deformation, 21u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u32(deformation, 29u, 0x07u);
             return SECONDARY_LINK_DEFORMATION_FR_WHEEL_BYTE_SIZE;
         }
 
         case SECONDARY_LINK_DEFORMATION_RL_WHEEL_INDEX: {
+            uint32_t deformation = prv_link_deformation_rl_wheel_deformation_encode(data->link_deformation_rl_wheel.deformation);
 
             memset(dst_p, 0, 5);
             dst_p[0] |= int_pack_left_shift_u8(data->link_deformation_rl_wheel.rod_id, 0u, 0x07u);
-            dst_p[0] |= int_pack_right_shift_u32(data->link_deformation_rl_wheel.deformation, 27u, 0xf8u);
-            dst_p[1] |= int_pack_right_shift_u32(data->link_deformation_rl_wheel.deformation, 19u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u32(data->link_deformation_rl_wheel.deformation, 11u, 0xffu);
-            dst_p[3] |= int_pack_right_shift_u32(data->link_deformation_rl_wheel.deformation, 3u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u32(data->link_deformation_rl_wheel.deformation, 0u, 0x07u);
+            dst_p[0] |= int_pack_left_shift_u32(deformation, 3u, 0xf8u);
+            dst_p[1] |= int_pack_right_shift_u32(deformation, 5u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u32(deformation, 13u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u32(deformation, 21u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u32(deformation, 29u, 0x07u);
             return SECONDARY_LINK_DEFORMATION_RL_WHEEL_BYTE_SIZE;
         }
 
         case SECONDARY_LINK_DEFORMATION_RR_WHEEL_INDEX: {
+            uint32_t deformation = prv_link_deformation_rr_wheel_deformation_encode(data->link_deformation_rr_wheel.deformation);
 
             memset(dst_p, 0, 5);
             dst_p[0] |= int_pack_left_shift_u8(data->link_deformation_rr_wheel.rod_id, 0u, 0x07u);
-            dst_p[0] |= int_pack_right_shift_u32(data->link_deformation_rr_wheel.deformation, 27u, 0xf8u);
-            dst_p[1] |= int_pack_right_shift_u32(data->link_deformation_rr_wheel.deformation, 19u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u32(data->link_deformation_rr_wheel.deformation, 11u, 0xffu);
-            dst_p[3] |= int_pack_right_shift_u32(data->link_deformation_rr_wheel.deformation, 3u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u32(data->link_deformation_rr_wheel.deformation, 0u, 0x07u);
+            dst_p[0] |= int_pack_left_shift_u32(deformation, 3u, 0xf8u);
+            dst_p[1] |= int_pack_right_shift_u32(deformation, 5u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u32(deformation, 13u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u32(deformation, 21u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u32(deformation, 29u, 0x07u);
             return SECONDARY_LINK_DEFORMATION_RR_WHEEL_BYTE_SIZE;
         }
 
@@ -3013,102 +4667,120 @@ int secondary_serialize_from_index(
         }
 
         case SECONDARY_DEBUG_SIGNAL_5_INDEX: {
+            uint16_t field_1 = prv_debug_signal_5_field_1_encode(data->debug_signal_5.field_1);
+            uint16_t field_2 = prv_debug_signal_5_field_2_encode(data->debug_signal_5.field_2);
+            uint16_t field_3 = prv_debug_signal_5_field_3_encode(data->debug_signal_5.field_3);
 
             memset(dst_p, 0, 7);
             dst_p[0] |= int_pack_left_shift_u8(data->debug_signal_5.device_id, 0u, 0x0fu);
-            dst_p[0] |= int_pack_right_shift_u16(data->debug_signal_5.field_1, 12u, 0xf0u);
-            dst_p[1] |= int_pack_right_shift_u16(data->debug_signal_5.field_1, 4u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(data->debug_signal_5.field_1, 0u, 0x0fu);
-            dst_p[2] |= int_pack_right_shift_u16(data->debug_signal_5.field_2, 12u, 0xf0u);
-            dst_p[3] |= int_pack_right_shift_u16(data->debug_signal_5.field_2, 4u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u16(data->debug_signal_5.field_2, 0u, 0x0fu);
-            dst_p[4] |= int_pack_right_shift_u16(data->debug_signal_5.field_3, 12u, 0xf0u);
-            dst_p[5] |= int_pack_right_shift_u16(data->debug_signal_5.field_3, 4u, 0xffu);
-            dst_p[6] |= int_pack_left_shift_u16(data->debug_signal_5.field_3, 0u, 0x0fu);
+            dst_p[0] |= int_pack_left_shift_u16(field_1, 4u, 0xf0u);
+            dst_p[1] |= int_pack_right_shift_u16(field_1, 4u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(field_1, 12u, 0x0fu);
+            dst_p[2] |= int_pack_left_shift_u16(field_2, 4u, 0xf0u);
+            dst_p[3] |= int_pack_right_shift_u16(field_2, 4u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u16(field_2, 12u, 0x0fu);
+            dst_p[4] |= int_pack_left_shift_u16(field_3, 4u, 0xf0u);
+            dst_p[5] |= int_pack_right_shift_u16(field_3, 4u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u16(field_3, 12u, 0x0fu);
             return SECONDARY_DEBUG_SIGNAL_5_BYTE_SIZE;
         }
 
         case SECONDARY_DEBUG_SIGNAL_6_INDEX: {
+            uint16_t field_1 = prv_debug_signal_6_field_1_encode(data->debug_signal_6.field_1);
+            uint16_t field_2 = prv_debug_signal_6_field_2_encode(data->debug_signal_6.field_2);
+            uint16_t field_3 = prv_debug_signal_6_field_3_encode(data->debug_signal_6.field_3);
 
             memset(dst_p, 0, 7);
             dst_p[0] |= int_pack_left_shift_u8(data->debug_signal_6.device_id, 0u, 0x0fu);
-            dst_p[0] |= int_pack_right_shift_u16(data->debug_signal_6.field_1, 12u, 0xf0u);
-            dst_p[1] |= int_pack_right_shift_u16(data->debug_signal_6.field_1, 4u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(data->debug_signal_6.field_1, 0u, 0x0fu);
-            dst_p[2] |= int_pack_right_shift_u16(data->debug_signal_6.field_2, 12u, 0xf0u);
-            dst_p[3] |= int_pack_right_shift_u16(data->debug_signal_6.field_2, 4u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u16(data->debug_signal_6.field_2, 0u, 0x0fu);
-            dst_p[4] |= int_pack_right_shift_u16(data->debug_signal_6.field_3, 12u, 0xf0u);
-            dst_p[5] |= int_pack_right_shift_u16(data->debug_signal_6.field_3, 4u, 0xffu);
-            dst_p[6] |= int_pack_left_shift_u16(data->debug_signal_6.field_3, 0u, 0x0fu);
+            dst_p[0] |= int_pack_left_shift_u16(field_1, 4u, 0xf0u);
+            dst_p[1] |= int_pack_right_shift_u16(field_1, 4u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(field_1, 12u, 0x0fu);
+            dst_p[2] |= int_pack_left_shift_u16(field_2, 4u, 0xf0u);
+            dst_p[3] |= int_pack_right_shift_u16(field_2, 4u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u16(field_2, 12u, 0x0fu);
+            dst_p[4] |= int_pack_left_shift_u16(field_3, 4u, 0xf0u);
+            dst_p[5] |= int_pack_right_shift_u16(field_3, 4u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u16(field_3, 12u, 0x0fu);
             return SECONDARY_DEBUG_SIGNAL_6_BYTE_SIZE;
         }
 
         case SECONDARY_DEBUG_SIGNAL_7_INDEX: {
+            uint16_t field_1 = prv_debug_signal_7_field_1_encode(data->debug_signal_7.field_1);
+            uint16_t field_2 = prv_debug_signal_7_field_2_encode(data->debug_signal_7.field_2);
+            uint16_t field_3 = prv_debug_signal_7_field_3_encode(data->debug_signal_7.field_3);
 
             memset(dst_p, 0, 7);
             dst_p[0] |= int_pack_left_shift_u8(data->debug_signal_7.device_id, 0u, 0x0fu);
-            dst_p[0] |= int_pack_right_shift_u16(data->debug_signal_7.field_1, 12u, 0xf0u);
-            dst_p[1] |= int_pack_right_shift_u16(data->debug_signal_7.field_1, 4u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(data->debug_signal_7.field_1, 0u, 0x0fu);
-            dst_p[2] |= int_pack_right_shift_u16(data->debug_signal_7.field_2, 12u, 0xf0u);
-            dst_p[3] |= int_pack_right_shift_u16(data->debug_signal_7.field_2, 4u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u16(data->debug_signal_7.field_2, 0u, 0x0fu);
-            dst_p[4] |= int_pack_right_shift_u16(data->debug_signal_7.field_3, 12u, 0xf0u);
-            dst_p[5] |= int_pack_right_shift_u16(data->debug_signal_7.field_3, 4u, 0xffu);
-            dst_p[6] |= int_pack_left_shift_u16(data->debug_signal_7.field_3, 0u, 0x0fu);
+            dst_p[0] |= int_pack_left_shift_u16(field_1, 4u, 0xf0u);
+            dst_p[1] |= int_pack_right_shift_u16(field_1, 4u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(field_1, 12u, 0x0fu);
+            dst_p[2] |= int_pack_left_shift_u16(field_2, 4u, 0xf0u);
+            dst_p[3] |= int_pack_right_shift_u16(field_2, 4u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u16(field_2, 12u, 0x0fu);
+            dst_p[4] |= int_pack_left_shift_u16(field_3, 4u, 0xf0u);
+            dst_p[5] |= int_pack_right_shift_u16(field_3, 4u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u16(field_3, 12u, 0x0fu);
             return SECONDARY_DEBUG_SIGNAL_7_BYTE_SIZE;
         }
 
         case SECONDARY_DEBUG_SIGNAL_8_INDEX: {
+            uint16_t field_1 = prv_debug_signal_8_field_1_encode(data->debug_signal_8.field_1);
+            uint16_t field_2 = prv_debug_signal_8_field_2_encode(data->debug_signal_8.field_2);
+            uint16_t field_3 = prv_debug_signal_8_field_3_encode(data->debug_signal_8.field_3);
 
             memset(dst_p, 0, 7);
             dst_p[0] |= int_pack_left_shift_u8(data->debug_signal_8.device_id, 0u, 0x0fu);
-            dst_p[0] |= int_pack_right_shift_u16(data->debug_signal_8.field_1, 12u, 0xf0u);
-            dst_p[1] |= int_pack_right_shift_u16(data->debug_signal_8.field_1, 4u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(data->debug_signal_8.field_1, 0u, 0x0fu);
-            dst_p[2] |= int_pack_right_shift_u16(data->debug_signal_8.field_2, 12u, 0xf0u);
-            dst_p[3] |= int_pack_right_shift_u16(data->debug_signal_8.field_2, 4u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u16(data->debug_signal_8.field_2, 0u, 0x0fu);
-            dst_p[4] |= int_pack_right_shift_u16(data->debug_signal_8.field_3, 12u, 0xf0u);
-            dst_p[5] |= int_pack_right_shift_u16(data->debug_signal_8.field_3, 4u, 0xffu);
-            dst_p[6] |= int_pack_left_shift_u16(data->debug_signal_8.field_3, 0u, 0x0fu);
+            dst_p[0] |= int_pack_left_shift_u16(field_1, 4u, 0xf0u);
+            dst_p[1] |= int_pack_right_shift_u16(field_1, 4u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(field_1, 12u, 0x0fu);
+            dst_p[2] |= int_pack_left_shift_u16(field_2, 4u, 0xf0u);
+            dst_p[3] |= int_pack_right_shift_u16(field_2, 4u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u16(field_2, 12u, 0x0fu);
+            dst_p[4] |= int_pack_left_shift_u16(field_3, 4u, 0xf0u);
+            dst_p[5] |= int_pack_right_shift_u16(field_3, 4u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u16(field_3, 12u, 0x0fu);
             return SECONDARY_DEBUG_SIGNAL_8_BYTE_SIZE;
         }
 
         case SECONDARY_COOLING_TEMP_PUMPS_INDEX: {
+            uint16_t input = prv_cooling_temp_pumps_input_encode(data->cooling_temp_pumps.input);
+            uint16_t output = prv_cooling_temp_pumps_output_encode(data->cooling_temp_pumps.output);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_right_shift_u16(data->cooling_temp_pumps.input, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->cooling_temp_pumps.input, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->cooling_temp_pumps.output, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->cooling_temp_pumps.output, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(input, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(input, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(output, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(output, 8u, 0xffu);
             return SECONDARY_COOLING_TEMP_PUMPS_BYTE_SIZE;
         }
 
         case SECONDARY_COOLING_TEMP_RADIATORS_INDEX: {
+            uint16_t air_temp = prv_cooling_temp_radiators_air_temp_encode(data->cooling_temp_radiators.air_temp);
 
             memset(dst_p, 0, 2);
-            dst_p[0] |= int_pack_right_shift_u16(data->cooling_temp_radiators.air_temp, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->cooling_temp_radiators.air_temp, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(air_temp, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(air_temp, 8u, 0xffu);
             return SECONDARY_COOLING_TEMP_RADIATORS_BYTE_SIZE;
         }
 
         case SECONDARY_LATERAL_CONTROLLER_PREVIEW_POINT_ERRORS_INDEX: {
+            uint16_t heading = prv_lateral_controller_preview_point_errors_heading_encode(data->lateral_controller_preview_point_errors.heading);
+            uint16_t distance = prv_lateral_controller_preview_point_errors_distance_encode(data->lateral_controller_preview_point_errors.distance);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_right_shift_u16(data->lateral_controller_preview_point_errors.heading, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->lateral_controller_preview_point_errors.heading, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->lateral_controller_preview_point_errors.distance, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->lateral_controller_preview_point_errors.distance, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(heading, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(heading, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(distance, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(distance, 8u, 0xffu);
             return SECONDARY_LATERAL_CONTROLLER_PREVIEW_POINT_ERRORS_BYTE_SIZE;
         }
 
         case SECONDARY_LATERAL_CONTROLLER_ERRORS_INDEX: {
+            uint16_t com_distance = prv_lateral_controller_errors_com_distance_encode(data->lateral_controller_errors.com_distance);
 
             memset(dst_p, 0, 2);
-            dst_p[0] |= int_pack_right_shift_u16(data->lateral_controller_errors.com_distance, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->lateral_controller_errors.com_distance, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(com_distance, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(com_distance, 8u, 0xffu);
             return SECONDARY_LATERAL_CONTROLLER_ERRORS_BYTE_SIZE;
         }
 
@@ -3456,10 +5128,10 @@ int secondary_deserialize_from_index(
         }
         case SECONDARY_ACQUISINATOR_VERSION_INDEX: {
             dst_p->acquisinator_version.acquisinator_id = int_unpack_right_shift_u8(data[0], 0u, 0xffu);
-            dst_p->acquisinator_version.canlib_build_time = int_unpack_left_shift_u32(data[1], 24u, 0xffu);
-            dst_p->acquisinator_version.canlib_build_time |= int_unpack_left_shift_u32(data[2], 16u, 0xffu);
-            dst_p->acquisinator_version.canlib_build_time |= int_unpack_left_shift_u32(data[3], 8u, 0xffu);
-            dst_p->acquisinator_version.canlib_build_time |= int_unpack_right_shift_u32(data[4], 0u, 0xffu);
+            dst_p->acquisinator_version.canlib_build_time = int_unpack_right_shift_u32(data[1], 0u, 0xffu);
+            dst_p->acquisinator_version.canlib_build_time |= int_unpack_left_shift_u32(data[2], 8u, 0xffu);
+            dst_p->acquisinator_version.canlib_build_time |= int_unpack_left_shift_u32(data[3], 16u, 0xffu);
+            dst_p->acquisinator_version.canlib_build_time |= int_unpack_left_shift_u32(data[4], 24u, 0xffu);
             return 0;
         }
         case SECONDARY_IMU_ANGULAR_RATE_INDEX: {
@@ -3801,104 +5473,160 @@ int secondary_deserialize_from_index(
             return 0;
         }
         case SECONDARY_VEHICLE_POSITION_INDEX: {
-            dst_p->vehicle_position.x = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->vehicle_position.x |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->vehicle_position.y = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->vehicle_position.y |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
-            dst_p->vehicle_position.heading = int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            dst_p->vehicle_position.heading |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            uint16_t x_raw = 0;
+            x_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            x_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->vehicle_position.x = prv_vehicle_position_x_decode(x_raw);
+            uint16_t y_raw = 0;
+            y_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            y_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->vehicle_position.y = prv_vehicle_position_y_decode(y_raw);
+            uint16_t heading_raw = 0;
+            heading_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            heading_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
+            dst_p->vehicle_position.heading = prv_vehicle_position_heading_decode(heading_raw);
             return 0;
         }
         case SECONDARY_VEHICLE_SPEED_INDEX: {
-            dst_p->vehicle_speed.u = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->vehicle_speed.u |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->vehicle_speed.v = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->vehicle_speed.v |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            uint16_t u_raw = 0;
+            u_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            u_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->vehicle_speed.u = prv_vehicle_speed_u_decode(u_raw);
+            uint16_t v_raw = 0;
+            v_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            v_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->vehicle_speed.v = prv_vehicle_speed_v_decode(v_raw);
             return 0;
         }
         case SECONDARY_VEHICLE_CURVILINEAR_COORDINATES_INDEX: {
-            dst_p->vehicle_curvilinear_coordinates.s = int_unpack_left_shift_u32(data[0], 24u, 0xffu);
-            dst_p->vehicle_curvilinear_coordinates.s |= int_unpack_left_shift_u32(data[1], 16u, 0xffu);
-            dst_p->vehicle_curvilinear_coordinates.s |= int_unpack_left_shift_u32(data[2], 8u, 0xffu);
-            dst_p->vehicle_curvilinear_coordinates.s |= int_unpack_right_shift_u32(data[3], 0u, 0xffu);
-            dst_p->vehicle_curvilinear_coordinates.n = int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            dst_p->vehicle_curvilinear_coordinates.n |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            uint32_t s_raw = 0;
+            s_raw |= int_unpack_right_shift_u32(data[0], 0u, 0xffu);
+            s_raw |= int_unpack_left_shift_u32(data[1], 8u, 0xffu);
+            s_raw |= int_unpack_left_shift_u32(data[2], 16u, 0xffu);
+            s_raw |= int_unpack_left_shift_u32(data[3], 24u, 0xffu);
+            dst_p->vehicle_curvilinear_coordinates.s = prv_vehicle_curvilinear_coordinates_s_decode(s_raw);
+            uint16_t n_raw = 0;
+            n_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            n_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
+            dst_p->vehicle_curvilinear_coordinates.n = prv_vehicle_curvilinear_coordinates_n_decode(n_raw);
             return 0;
         }
         case SECONDARY_FRONT_ANGULAR_VELOCITY_INDEX: {
-            dst_p->front_angular_velocity.fl = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->front_angular_velocity.fl |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->front_angular_velocity.fr = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->front_angular_velocity.fr |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            uint16_t fl_raw = 0;
+            fl_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            fl_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->front_angular_velocity.fl = prv_front_angular_velocity_fl_decode(fl_raw);
+            uint16_t fr_raw = 0;
+            fr_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            fr_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->front_angular_velocity.fr = prv_front_angular_velocity_fr_decode(fr_raw);
             return 0;
         }
         case SECONDARY_REAR_ANGULAR_VELOCITY_INDEX: {
-            dst_p->rear_angular_velocity.rl = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->rear_angular_velocity.rl |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->rear_angular_velocity.rr = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->rear_angular_velocity.rr |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            uint16_t rl_raw = 0;
+            rl_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            rl_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->rear_angular_velocity.rl = prv_rear_angular_velocity_rl_decode(rl_raw);
+            uint16_t rr_raw = 0;
+            rr_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            rr_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->rear_angular_velocity.rr = prv_rear_angular_velocity_rr_decode(rr_raw);
             return 0;
         }
         case SECONDARY_HV_SOC_ESTIMATION_STATE_INDEX: {
-            dst_p->hv_soc_estimation_state.soc = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->hv_soc_estimation_state.soc |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->hv_soc_estimation_state.rc1 = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->hv_soc_estimation_state.rc1 |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
-            dst_p->hv_soc_estimation_state.rc2 = int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            dst_p->hv_soc_estimation_state.rc2 |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            uint16_t soc_raw = 0;
+            soc_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            soc_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->hv_soc_estimation_state.soc = prv_hv_soc_estimation_state_soc_decode(soc_raw);
+            uint16_t rc1_raw = 0;
+            rc1_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            rc1_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->hv_soc_estimation_state.rc1 = prv_hv_soc_estimation_state_rc1_decode(rc1_raw);
+            uint16_t rc2_raw = 0;
+            rc2_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            rc2_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
+            dst_p->hv_soc_estimation_state.rc2 = prv_hv_soc_estimation_state_rc2_decode(rc2_raw);
             return 0;
         }
         case SECONDARY_HV_SOC_ESTIMATION_COVARIANCE_INDEX: {
-            dst_p->hv_soc_estimation_covariance.soc = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->hv_soc_estimation_covariance.soc |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->hv_soc_estimation_covariance.rc1 = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->hv_soc_estimation_covariance.rc1 |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
-            dst_p->hv_soc_estimation_covariance.rc2 = int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            dst_p->hv_soc_estimation_covariance.rc2 |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            uint16_t soc_raw = 0;
+            soc_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            soc_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->hv_soc_estimation_covariance.soc = prv_hv_soc_estimation_covariance_soc_decode(soc_raw);
+            uint16_t rc1_raw = 0;
+            rc1_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            rc1_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->hv_soc_estimation_covariance.rc1 = prv_hv_soc_estimation_covariance_rc1_decode(rc1_raw);
+            uint16_t rc2_raw = 0;
+            rc2_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            rc2_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
+            dst_p->hv_soc_estimation_covariance.rc2 = prv_hv_soc_estimation_covariance_rc2_decode(rc2_raw);
             return 0;
         }
         case SECONDARY_LV_SOC_ESTIMATION_STATE_INDEX: {
-            dst_p->lv_soc_estimation_state.soc = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->lv_soc_estimation_state.soc |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->lv_soc_estimation_state.rc1 = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->lv_soc_estimation_state.rc1 |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
-            dst_p->lv_soc_estimation_state.rc2 = int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            dst_p->lv_soc_estimation_state.rc2 |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            uint16_t soc_raw = 0;
+            soc_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            soc_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->lv_soc_estimation_state.soc = prv_lv_soc_estimation_state_soc_decode(soc_raw);
+            uint16_t rc1_raw = 0;
+            rc1_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            rc1_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->lv_soc_estimation_state.rc1 = prv_lv_soc_estimation_state_rc1_decode(rc1_raw);
+            uint16_t rc2_raw = 0;
+            rc2_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            rc2_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
+            dst_p->lv_soc_estimation_state.rc2 = prv_lv_soc_estimation_state_rc2_decode(rc2_raw);
             return 0;
         }
         case SECONDARY_LV_SOC_ESTIMATION_COVARIANCE_INDEX: {
-            dst_p->lv_soc_estimation_covariance.soc = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->lv_soc_estimation_covariance.soc |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->lv_soc_estimation_covariance.rc1 = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->lv_soc_estimation_covariance.rc1 |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
-            dst_p->lv_soc_estimation_covariance.rc2 = int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            dst_p->lv_soc_estimation_covariance.rc2 |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            uint16_t soc_raw = 0;
+            soc_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            soc_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->lv_soc_estimation_covariance.soc = prv_lv_soc_estimation_covariance_soc_decode(soc_raw);
+            uint16_t rc1_raw = 0;
+            rc1_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            rc1_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->lv_soc_estimation_covariance.rc1 = prv_lv_soc_estimation_covariance_rc1_decode(rc1_raw);
+            uint16_t rc2_raw = 0;
+            rc2_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            rc2_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
+            dst_p->lv_soc_estimation_covariance.rc2 = prv_lv_soc_estimation_covariance_rc2_decode(rc2_raw);
             return 0;
         }
         case SECONDARY_PEDAL_THROTTLE_INDEX: {
-            dst_p->pedal_throttle.throttle = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->pedal_throttle.throttle |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
+            uint16_t throttle_raw = 0;
+            throttle_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            throttle_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->pedal_throttle.throttle = prv_pedal_throttle_throttle_decode(throttle_raw);
             return 0;
         }
         case SECONDARY_PEDAL_BRAKES_PRESSURE_INDEX: {
-            dst_p->pedal_brakes_pressure.front = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->pedal_brakes_pressure.front |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->pedal_brakes_pressure.rear = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->pedal_brakes_pressure.rear |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            uint16_t front_raw = 0;
+            front_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            front_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->pedal_brakes_pressure.front = prv_pedal_brakes_pressure_front_decode(front_raw);
+            uint16_t rear_raw = 0;
+            rear_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            rear_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->pedal_brakes_pressure.rear = prv_pedal_brakes_pressure_rear_decode(rear_raw);
             return 0;
         }
         case SECONDARY_STEER_ANGLE_INDEX: {
-            dst_p->steer_angle.angle = int_unpack_left_shift_u32(data[0], 24u, 0xffu);
-            dst_p->steer_angle.angle |= int_unpack_left_shift_u32(data[1], 16u, 0xffu);
-            dst_p->steer_angle.angle |= int_unpack_left_shift_u32(data[2], 8u, 0xffu);
-            dst_p->steer_angle.angle |= int_unpack_right_shift_u32(data[3], 0u, 0xffu);
+            uint32_t angle_raw = 0;
+            angle_raw |= int_unpack_right_shift_u32(data[0], 0u, 0xffu);
+            angle_raw |= int_unpack_left_shift_u32(data[1], 8u, 0xffu);
+            angle_raw |= int_unpack_left_shift_u32(data[2], 16u, 0xffu);
+            angle_raw |= int_unpack_left_shift_u32(data[3], 24u, 0xffu);
+            dst_p->steer_angle.angle = prv_steer_angle_angle_decode(angle_raw);
             return 0;
         }
         case SECONDARY_ODOMETER_INDEX: {
-            dst_p->odometer.kilometers = int_unpack_left_shift_u32(data[0], 24u, 0xffu);
-            dst_p->odometer.kilometers |= int_unpack_left_shift_u32(data[1], 16u, 0xffu);
-            dst_p->odometer.kilometers |= int_unpack_left_shift_u32(data[2], 8u, 0xffu);
-            dst_p->odometer.kilometers |= int_unpack_right_shift_u32(data[3], 0u, 0xffu);
+            uint32_t kilometers_raw = 0;
+            kilometers_raw |= int_unpack_right_shift_u32(data[0], 0u, 0xffu);
+            kilometers_raw |= int_unpack_left_shift_u32(data[1], 8u, 0xffu);
+            kilometers_raw |= int_unpack_left_shift_u32(data[2], 16u, 0xffu);
+            kilometers_raw |= int_unpack_left_shift_u32(data[3], 24u, 0xffu);
+            dst_p->odometer.kilometers = prv_odometer_kilometers_decode(kilometers_raw);
             return 0;
         }
         case SECONDARY_TPMS_PRESSURE_INDEX: {
@@ -3916,30 +5644,36 @@ int secondary_deserialize_from_index(
             return 0;
         }
         case SECONDARY_TLM_UNIX_TIMESTAMP_INDEX: {
-            dst_p->tlm_unix_timestamp.timestamp = int_unpack_left_shift_u64(data[0], 56u, 0xffu);
-            dst_p->tlm_unix_timestamp.timestamp |= int_unpack_left_shift_u64(data[1], 48u, 0xffu);
-            dst_p->tlm_unix_timestamp.timestamp |= int_unpack_left_shift_u64(data[2], 40u, 0xffu);
-            dst_p->tlm_unix_timestamp.timestamp |= int_unpack_left_shift_u64(data[3], 32u, 0xffu);
-            dst_p->tlm_unix_timestamp.timestamp |= int_unpack_left_shift_u64(data[4], 24u, 0xffu);
-            dst_p->tlm_unix_timestamp.timestamp |= int_unpack_left_shift_u64(data[5], 16u, 0xffu);
-            dst_p->tlm_unix_timestamp.timestamp |= int_unpack_left_shift_u64(data[6], 8u, 0xffu);
-            dst_p->tlm_unix_timestamp.timestamp |= int_unpack_right_shift_u64(data[7], 0u, 0xffu);
+            dst_p->tlm_unix_timestamp.timestamp = int_unpack_right_shift_u64(data[0], 0u, 0xffu);
+            dst_p->tlm_unix_timestamp.timestamp |= int_unpack_left_shift_u64(data[1], 8u, 0xffu);
+            dst_p->tlm_unix_timestamp.timestamp |= int_unpack_left_shift_u64(data[2], 16u, 0xffu);
+            dst_p->tlm_unix_timestamp.timestamp |= int_unpack_left_shift_u64(data[3], 24u, 0xffu);
+            dst_p->tlm_unix_timestamp.timestamp |= int_unpack_left_shift_u64(data[4], 32u, 0xffu);
+            dst_p->tlm_unix_timestamp.timestamp |= int_unpack_left_shift_u64(data[5], 40u, 0xffu);
+            dst_p->tlm_unix_timestamp.timestamp |= int_unpack_left_shift_u64(data[6], 48u, 0xffu);
+            dst_p->tlm_unix_timestamp.timestamp |= int_unpack_left_shift_u64(data[7], 56u, 0xffu);
             return 0;
         }
         case SECONDARY_TLM_LAP_TIME_INDEX: {
-            dst_p->tlm_lap_time.lap_count = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->tlm_lap_time.lap_count |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->tlm_lap_time.lap_time = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->tlm_lap_time.lap_time |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            dst_p->tlm_lap_time.lap_count = int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            dst_p->tlm_lap_time.lap_count |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            uint16_t lap_time_raw = 0;
+            lap_time_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            lap_time_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->tlm_lap_time.lap_time = prv_tlm_lap_time_lap_time_decode(lap_time_raw);
             return 0;
         }
         case SECONDARY_TLM_LAPS_STATS_INDEX: {
-            dst_p->tlm_laps_stats.lap_number = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->tlm_laps_stats.lap_number |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->tlm_laps_stats.best_time = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->tlm_laps_stats.best_time |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
-            dst_p->tlm_laps_stats.last_time = int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            dst_p->tlm_laps_stats.last_time |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            dst_p->tlm_laps_stats.lap_number = int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            dst_p->tlm_laps_stats.lap_number |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            uint16_t best_time_raw = 0;
+            best_time_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            best_time_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->tlm_laps_stats.best_time = prv_tlm_laps_stats_best_time_decode(best_time_raw);
+            uint16_t last_time_raw = 0;
+            last_time_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            last_time_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
+            dst_p->tlm_laps_stats.last_time = prv_tlm_laps_stats_last_time_decode(last_time_raw);
             return 0;
         }
         case SECONDARY_TLM_NETWORK_INTERFACE_INDEX: {
@@ -3947,34 +5681,46 @@ int secondary_deserialize_from_index(
             dst_p->tlm_network_interface.iname_1 = int_unpack_right_shift_u8(data[1], 0u, 0xffu);
             dst_p->tlm_network_interface.iname_2 = int_unpack_right_shift_u8(data[2], 0u, 0xffu);
             dst_p->tlm_network_interface.iname_3 = int_unpack_right_shift_u8(data[3], 0u, 0xffu);
-            dst_p->tlm_network_interface.ip_address = int_unpack_left_shift_u32(data[4], 24u, 0xffu);
-            dst_p->tlm_network_interface.ip_address |= int_unpack_left_shift_u32(data[5], 16u, 0xffu);
-            dst_p->tlm_network_interface.ip_address |= int_unpack_left_shift_u32(data[6], 8u, 0xffu);
-            dst_p->tlm_network_interface.ip_address |= int_unpack_right_shift_u32(data[7], 0u, 0xffu);
+            dst_p->tlm_network_interface.ip_address = int_unpack_right_shift_u32(data[4], 0u, 0xffu);
+            dst_p->tlm_network_interface.ip_address |= int_unpack_left_shift_u32(data[5], 8u, 0xffu);
+            dst_p->tlm_network_interface.ip_address |= int_unpack_left_shift_u32(data[6], 16u, 0xffu);
+            dst_p->tlm_network_interface.ip_address |= int_unpack_left_shift_u32(data[7], 24u, 0xffu);
             return 0;
         }
         case SECONDARY_FRONT_AMMO_COMPRESSION_INDEX: {
-            dst_p->front_ammo_compression.fl = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->front_ammo_compression.fl |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->front_ammo_compression.fr = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->front_ammo_compression.fr |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            uint16_t fl_raw = 0;
+            fl_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            fl_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->front_ammo_compression.fl = prv_front_ammo_compression_fl_decode(fl_raw);
+            uint16_t fr_raw = 0;
+            fr_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            fr_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->front_ammo_compression.fr = prv_front_ammo_compression_fr_decode(fr_raw);
             return 0;
         }
         case SECONDARY_REAR_AMMO_COMPRESSION_INDEX: {
-            dst_p->rear_ammo_compression.rl = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->rear_ammo_compression.rl |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->rear_ammo_compression.rr = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->rear_ammo_compression.rr |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            uint16_t rl_raw = 0;
+            rl_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            rl_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->rear_ammo_compression.rl = prv_rear_ammo_compression_rl_decode(rl_raw);
+            uint16_t rr_raw = 0;
+            rr_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            rr_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->rear_ammo_compression.rr = prv_rear_ammo_compression_rr_decode(rr_raw);
             return 0;
         }
         case SECONDARY_ACQUISINATOR_CALIBRATIONS_OFFSETS_INDEX: {
             dst_p->acquisinator_calibrations_offsets.acquisinator_id = int_unpack_right_shift_u8(data[0], 0u, 0xffu);
-            dst_p->acquisinator_calibrations_offsets.offset1 = int_unpack_left_shift_u16(data[1], 8u, 0xffu);
-            dst_p->acquisinator_calibrations_offsets.offset1 |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
-            dst_p->acquisinator_calibrations_offsets.offset2 = int_unpack_left_shift_u32(data[3], 24u, 0xffu);
-            dst_p->acquisinator_calibrations_offsets.offset2 |= int_unpack_left_shift_u32(data[4], 16u, 0xffu);
-            dst_p->acquisinator_calibrations_offsets.offset2 |= int_unpack_left_shift_u32(data[5], 8u, 0xffu);
-            dst_p->acquisinator_calibrations_offsets.offset2 |= int_unpack_right_shift_u32(data[6], 0u, 0xffu);
+            uint16_t offset1_raw = 0;
+            offset1_raw |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
+            offset1_raw |= int_unpack_left_shift_u16(data[2], 8u, 0xffu);
+            dst_p->acquisinator_calibrations_offsets.offset1 = prv_acquisinator_calibrations_offsets_offset1_decode(offset1_raw);
+            uint32_t offset2_raw = 0;
+            offset2_raw |= int_unpack_right_shift_u32(data[3], 0u, 0xffu);
+            offset2_raw |= int_unpack_left_shift_u32(data[4], 8u, 0xffu);
+            offset2_raw |= int_unpack_left_shift_u32(data[5], 16u, 0xffu);
+            offset2_raw |= int_unpack_left_shift_u32(data[6], 24u, 0xffu);
+            dst_p->acquisinator_calibrations_offsets.offset2 = prv_acquisinator_calibrations_offsets_offset2_decode(offset2_raw);
             return 0;
         }
         case SECONDARY_ACQUISINATOR_ERRORS_INDEX: {
@@ -3988,47 +5734,57 @@ int secondary_deserialize_from_index(
         case SECONDARY_LINK_DEFORMATION_DEBUG_VOLTAGES_INDEX: {
             dst_p->link_deformation_debug_voltages.wheel_id = int_unpack_right_shift_u8(data[0], 0u, 0x03u);
             dst_p->link_deformation_debug_voltages.rod_id = int_unpack_right_shift_u8(data[0], 2u, 0x1cu);
-            dst_p->link_deformation_debug_voltages.raw_voltage = int_unpack_left_shift_u32(data[0], 29u, 0xe0u);
-            dst_p->link_deformation_debug_voltages.raw_voltage |= int_unpack_left_shift_u32(data[1], 21u, 0xffu);
-            dst_p->link_deformation_debug_voltages.raw_voltage |= int_unpack_left_shift_u32(data[2], 13u, 0xffu);
-            dst_p->link_deformation_debug_voltages.raw_voltage |= int_unpack_left_shift_u32(data[3], 5u, 0xffu);
-            dst_p->link_deformation_debug_voltages.raw_voltage |= int_unpack_right_shift_u32(data[4], 0u, 0x1fu);
+            uint32_t raw_voltage_raw = 0;
+            raw_voltage_raw |= int_unpack_right_shift_u32(data[0], 5u, 0xe0u);
+            raw_voltage_raw |= int_unpack_left_shift_u32(data[1], 3u, 0xffu);
+            raw_voltage_raw |= int_unpack_left_shift_u32(data[2], 11u, 0xffu);
+            raw_voltage_raw |= int_unpack_left_shift_u32(data[3], 19u, 0xffu);
+            raw_voltage_raw |= int_unpack_left_shift_u32(data[4], 27u, 0x1fu);
+            dst_p->link_deformation_debug_voltages.raw_voltage = prv_link_deformation_debug_voltages_raw_voltage_decode(raw_voltage_raw);
             return 0;
         }
         case SECONDARY_LINK_DEFORMATION_FL_WHEEL_INDEX: {
             dst_p->link_deformation_fl_wheel.rod_id = int_unpack_right_shift_u8(data[0], 0u, 0x07u);
-            dst_p->link_deformation_fl_wheel.deformation = int_unpack_left_shift_u32(data[0], 27u, 0xf8u);
-            dst_p->link_deformation_fl_wheel.deformation |= int_unpack_left_shift_u32(data[1], 19u, 0xffu);
-            dst_p->link_deformation_fl_wheel.deformation |= int_unpack_left_shift_u32(data[2], 11u, 0xffu);
-            dst_p->link_deformation_fl_wheel.deformation |= int_unpack_left_shift_u32(data[3], 3u, 0xffu);
-            dst_p->link_deformation_fl_wheel.deformation |= int_unpack_right_shift_u32(data[4], 0u, 0x07u);
+            uint32_t deformation_raw = 0;
+            deformation_raw |= int_unpack_right_shift_u32(data[0], 3u, 0xf8u);
+            deformation_raw |= int_unpack_left_shift_u32(data[1], 5u, 0xffu);
+            deformation_raw |= int_unpack_left_shift_u32(data[2], 13u, 0xffu);
+            deformation_raw |= int_unpack_left_shift_u32(data[3], 21u, 0xffu);
+            deformation_raw |= int_unpack_left_shift_u32(data[4], 29u, 0x07u);
+            dst_p->link_deformation_fl_wheel.deformation = prv_link_deformation_fl_wheel_deformation_decode(deformation_raw);
             return 0;
         }
         case SECONDARY_LINK_DEFORMATION_FR_WHEEL_INDEX: {
             dst_p->link_deformation_fr_wheel.rod_id = int_unpack_right_shift_u8(data[0], 0u, 0x07u);
-            dst_p->link_deformation_fr_wheel.deformation = int_unpack_left_shift_u32(data[0], 27u, 0xf8u);
-            dst_p->link_deformation_fr_wheel.deformation |= int_unpack_left_shift_u32(data[1], 19u, 0xffu);
-            dst_p->link_deformation_fr_wheel.deformation |= int_unpack_left_shift_u32(data[2], 11u, 0xffu);
-            dst_p->link_deformation_fr_wheel.deformation |= int_unpack_left_shift_u32(data[3], 3u, 0xffu);
-            dst_p->link_deformation_fr_wheel.deformation |= int_unpack_right_shift_u32(data[4], 0u, 0x07u);
+            uint32_t deformation_raw = 0;
+            deformation_raw |= int_unpack_right_shift_u32(data[0], 3u, 0xf8u);
+            deformation_raw |= int_unpack_left_shift_u32(data[1], 5u, 0xffu);
+            deformation_raw |= int_unpack_left_shift_u32(data[2], 13u, 0xffu);
+            deformation_raw |= int_unpack_left_shift_u32(data[3], 21u, 0xffu);
+            deformation_raw |= int_unpack_left_shift_u32(data[4], 29u, 0x07u);
+            dst_p->link_deformation_fr_wheel.deformation = prv_link_deformation_fr_wheel_deformation_decode(deformation_raw);
             return 0;
         }
         case SECONDARY_LINK_DEFORMATION_RL_WHEEL_INDEX: {
             dst_p->link_deformation_rl_wheel.rod_id = int_unpack_right_shift_u8(data[0], 0u, 0x07u);
-            dst_p->link_deformation_rl_wheel.deformation = int_unpack_left_shift_u32(data[0], 27u, 0xf8u);
-            dst_p->link_deformation_rl_wheel.deformation |= int_unpack_left_shift_u32(data[1], 19u, 0xffu);
-            dst_p->link_deformation_rl_wheel.deformation |= int_unpack_left_shift_u32(data[2], 11u, 0xffu);
-            dst_p->link_deformation_rl_wheel.deformation |= int_unpack_left_shift_u32(data[3], 3u, 0xffu);
-            dst_p->link_deformation_rl_wheel.deformation |= int_unpack_right_shift_u32(data[4], 0u, 0x07u);
+            uint32_t deformation_raw = 0;
+            deformation_raw |= int_unpack_right_shift_u32(data[0], 3u, 0xf8u);
+            deformation_raw |= int_unpack_left_shift_u32(data[1], 5u, 0xffu);
+            deformation_raw |= int_unpack_left_shift_u32(data[2], 13u, 0xffu);
+            deformation_raw |= int_unpack_left_shift_u32(data[3], 21u, 0xffu);
+            deformation_raw |= int_unpack_left_shift_u32(data[4], 29u, 0x07u);
+            dst_p->link_deformation_rl_wheel.deformation = prv_link_deformation_rl_wheel_deformation_decode(deformation_raw);
             return 0;
         }
         case SECONDARY_LINK_DEFORMATION_RR_WHEEL_INDEX: {
             dst_p->link_deformation_rr_wheel.rod_id = int_unpack_right_shift_u8(data[0], 0u, 0x07u);
-            dst_p->link_deformation_rr_wheel.deformation = int_unpack_left_shift_u32(data[0], 27u, 0xf8u);
-            dst_p->link_deformation_rr_wheel.deformation |= int_unpack_left_shift_u32(data[1], 19u, 0xffu);
-            dst_p->link_deformation_rr_wheel.deformation |= int_unpack_left_shift_u32(data[2], 11u, 0xffu);
-            dst_p->link_deformation_rr_wheel.deformation |= int_unpack_left_shift_u32(data[3], 3u, 0xffu);
-            dst_p->link_deformation_rr_wheel.deformation |= int_unpack_right_shift_u32(data[4], 0u, 0x07u);
+            uint32_t deformation_raw = 0;
+            deformation_raw |= int_unpack_right_shift_u32(data[0], 3u, 0xf8u);
+            deformation_raw |= int_unpack_left_shift_u32(data[1], 5u, 0xffu);
+            deformation_raw |= int_unpack_left_shift_u32(data[2], 13u, 0xffu);
+            deformation_raw |= int_unpack_left_shift_u32(data[3], 21u, 0xffu);
+            deformation_raw |= int_unpack_left_shift_u32(data[4], 29u, 0x07u);
+            dst_p->link_deformation_rr_wheel.deformation = prv_link_deformation_rr_wheel_deformation_decode(deformation_raw);
             return 0;
         }
         case SECONDARY_LINK_DEFORMATION_SET_CALIBRATION_INDEX: {
@@ -4043,78 +5799,114 @@ int secondary_deserialize_from_index(
         }
         case SECONDARY_DEBUG_SIGNAL_5_INDEX: {
             dst_p->debug_signal_5.device_id = int_unpack_right_shift_u8(data[0], 0u, 0x0fu);
-            dst_p->debug_signal_5.field_1 = int_unpack_left_shift_u16(data[0], 12u, 0xf0u);
-            dst_p->debug_signal_5.field_1 |= int_unpack_left_shift_u16(data[1], 4u, 0xffu);
-            dst_p->debug_signal_5.field_1 |= int_unpack_right_shift_u16(data[2], 0u, 0x0fu);
-            dst_p->debug_signal_5.field_2 = int_unpack_left_shift_u16(data[2], 12u, 0xf0u);
-            dst_p->debug_signal_5.field_2 |= int_unpack_left_shift_u16(data[3], 4u, 0xffu);
-            dst_p->debug_signal_5.field_2 |= int_unpack_right_shift_u16(data[4], 0u, 0x0fu);
-            dst_p->debug_signal_5.field_3 = int_unpack_left_shift_u16(data[4], 12u, 0xf0u);
-            dst_p->debug_signal_5.field_3 |= int_unpack_left_shift_u16(data[5], 4u, 0xffu);
-            dst_p->debug_signal_5.field_3 |= int_unpack_right_shift_u16(data[6], 0u, 0x0fu);
+            uint16_t field_1_raw = 0;
+            field_1_raw |= int_unpack_right_shift_u16(data[0], 4u, 0xf0u);
+            field_1_raw |= int_unpack_left_shift_u16(data[1], 4u, 0xffu);
+            field_1_raw |= int_unpack_left_shift_u16(data[2], 12u, 0x0fu);
+            dst_p->debug_signal_5.field_1 = prv_debug_signal_5_field_1_decode(field_1_raw);
+            uint16_t field_2_raw = 0;
+            field_2_raw |= int_unpack_right_shift_u16(data[2], 4u, 0xf0u);
+            field_2_raw |= int_unpack_left_shift_u16(data[3], 4u, 0xffu);
+            field_2_raw |= int_unpack_left_shift_u16(data[4], 12u, 0x0fu);
+            dst_p->debug_signal_5.field_2 = prv_debug_signal_5_field_2_decode(field_2_raw);
+            uint16_t field_3_raw = 0;
+            field_3_raw |= int_unpack_right_shift_u16(data[4], 4u, 0xf0u);
+            field_3_raw |= int_unpack_left_shift_u16(data[5], 4u, 0xffu);
+            field_3_raw |= int_unpack_left_shift_u16(data[6], 12u, 0x0fu);
+            dst_p->debug_signal_5.field_3 = prv_debug_signal_5_field_3_decode(field_3_raw);
             return 0;
         }
         case SECONDARY_DEBUG_SIGNAL_6_INDEX: {
             dst_p->debug_signal_6.device_id = int_unpack_right_shift_u8(data[0], 0u, 0x0fu);
-            dst_p->debug_signal_6.field_1 = int_unpack_left_shift_u16(data[0], 12u, 0xf0u);
-            dst_p->debug_signal_6.field_1 |= int_unpack_left_shift_u16(data[1], 4u, 0xffu);
-            dst_p->debug_signal_6.field_1 |= int_unpack_right_shift_u16(data[2], 0u, 0x0fu);
-            dst_p->debug_signal_6.field_2 = int_unpack_left_shift_u16(data[2], 12u, 0xf0u);
-            dst_p->debug_signal_6.field_2 |= int_unpack_left_shift_u16(data[3], 4u, 0xffu);
-            dst_p->debug_signal_6.field_2 |= int_unpack_right_shift_u16(data[4], 0u, 0x0fu);
-            dst_p->debug_signal_6.field_3 = int_unpack_left_shift_u16(data[4], 12u, 0xf0u);
-            dst_p->debug_signal_6.field_3 |= int_unpack_left_shift_u16(data[5], 4u, 0xffu);
-            dst_p->debug_signal_6.field_3 |= int_unpack_right_shift_u16(data[6], 0u, 0x0fu);
+            uint16_t field_1_raw = 0;
+            field_1_raw |= int_unpack_right_shift_u16(data[0], 4u, 0xf0u);
+            field_1_raw |= int_unpack_left_shift_u16(data[1], 4u, 0xffu);
+            field_1_raw |= int_unpack_left_shift_u16(data[2], 12u, 0x0fu);
+            dst_p->debug_signal_6.field_1 = prv_debug_signal_6_field_1_decode(field_1_raw);
+            uint16_t field_2_raw = 0;
+            field_2_raw |= int_unpack_right_shift_u16(data[2], 4u, 0xf0u);
+            field_2_raw |= int_unpack_left_shift_u16(data[3], 4u, 0xffu);
+            field_2_raw |= int_unpack_left_shift_u16(data[4], 12u, 0x0fu);
+            dst_p->debug_signal_6.field_2 = prv_debug_signal_6_field_2_decode(field_2_raw);
+            uint16_t field_3_raw = 0;
+            field_3_raw |= int_unpack_right_shift_u16(data[4], 4u, 0xf0u);
+            field_3_raw |= int_unpack_left_shift_u16(data[5], 4u, 0xffu);
+            field_3_raw |= int_unpack_left_shift_u16(data[6], 12u, 0x0fu);
+            dst_p->debug_signal_6.field_3 = prv_debug_signal_6_field_3_decode(field_3_raw);
             return 0;
         }
         case SECONDARY_DEBUG_SIGNAL_7_INDEX: {
             dst_p->debug_signal_7.device_id = int_unpack_right_shift_u8(data[0], 0u, 0x0fu);
-            dst_p->debug_signal_7.field_1 = int_unpack_left_shift_u16(data[0], 12u, 0xf0u);
-            dst_p->debug_signal_7.field_1 |= int_unpack_left_shift_u16(data[1], 4u, 0xffu);
-            dst_p->debug_signal_7.field_1 |= int_unpack_right_shift_u16(data[2], 0u, 0x0fu);
-            dst_p->debug_signal_7.field_2 = int_unpack_left_shift_u16(data[2], 12u, 0xf0u);
-            dst_p->debug_signal_7.field_2 |= int_unpack_left_shift_u16(data[3], 4u, 0xffu);
-            dst_p->debug_signal_7.field_2 |= int_unpack_right_shift_u16(data[4], 0u, 0x0fu);
-            dst_p->debug_signal_7.field_3 = int_unpack_left_shift_u16(data[4], 12u, 0xf0u);
-            dst_p->debug_signal_7.field_3 |= int_unpack_left_shift_u16(data[5], 4u, 0xffu);
-            dst_p->debug_signal_7.field_3 |= int_unpack_right_shift_u16(data[6], 0u, 0x0fu);
+            uint16_t field_1_raw = 0;
+            field_1_raw |= int_unpack_right_shift_u16(data[0], 4u, 0xf0u);
+            field_1_raw |= int_unpack_left_shift_u16(data[1], 4u, 0xffu);
+            field_1_raw |= int_unpack_left_shift_u16(data[2], 12u, 0x0fu);
+            dst_p->debug_signal_7.field_1 = prv_debug_signal_7_field_1_decode(field_1_raw);
+            uint16_t field_2_raw = 0;
+            field_2_raw |= int_unpack_right_shift_u16(data[2], 4u, 0xf0u);
+            field_2_raw |= int_unpack_left_shift_u16(data[3], 4u, 0xffu);
+            field_2_raw |= int_unpack_left_shift_u16(data[4], 12u, 0x0fu);
+            dst_p->debug_signal_7.field_2 = prv_debug_signal_7_field_2_decode(field_2_raw);
+            uint16_t field_3_raw = 0;
+            field_3_raw |= int_unpack_right_shift_u16(data[4], 4u, 0xf0u);
+            field_3_raw |= int_unpack_left_shift_u16(data[5], 4u, 0xffu);
+            field_3_raw |= int_unpack_left_shift_u16(data[6], 12u, 0x0fu);
+            dst_p->debug_signal_7.field_3 = prv_debug_signal_7_field_3_decode(field_3_raw);
             return 0;
         }
         case SECONDARY_DEBUG_SIGNAL_8_INDEX: {
             dst_p->debug_signal_8.device_id = int_unpack_right_shift_u8(data[0], 0u, 0x0fu);
-            dst_p->debug_signal_8.field_1 = int_unpack_left_shift_u16(data[0], 12u, 0xf0u);
-            dst_p->debug_signal_8.field_1 |= int_unpack_left_shift_u16(data[1], 4u, 0xffu);
-            dst_p->debug_signal_8.field_1 |= int_unpack_right_shift_u16(data[2], 0u, 0x0fu);
-            dst_p->debug_signal_8.field_2 = int_unpack_left_shift_u16(data[2], 12u, 0xf0u);
-            dst_p->debug_signal_8.field_2 |= int_unpack_left_shift_u16(data[3], 4u, 0xffu);
-            dst_p->debug_signal_8.field_2 |= int_unpack_right_shift_u16(data[4], 0u, 0x0fu);
-            dst_p->debug_signal_8.field_3 = int_unpack_left_shift_u16(data[4], 12u, 0xf0u);
-            dst_p->debug_signal_8.field_3 |= int_unpack_left_shift_u16(data[5], 4u, 0xffu);
-            dst_p->debug_signal_8.field_3 |= int_unpack_right_shift_u16(data[6], 0u, 0x0fu);
+            uint16_t field_1_raw = 0;
+            field_1_raw |= int_unpack_right_shift_u16(data[0], 4u, 0xf0u);
+            field_1_raw |= int_unpack_left_shift_u16(data[1], 4u, 0xffu);
+            field_1_raw |= int_unpack_left_shift_u16(data[2], 12u, 0x0fu);
+            dst_p->debug_signal_8.field_1 = prv_debug_signal_8_field_1_decode(field_1_raw);
+            uint16_t field_2_raw = 0;
+            field_2_raw |= int_unpack_right_shift_u16(data[2], 4u, 0xf0u);
+            field_2_raw |= int_unpack_left_shift_u16(data[3], 4u, 0xffu);
+            field_2_raw |= int_unpack_left_shift_u16(data[4], 12u, 0x0fu);
+            dst_p->debug_signal_8.field_2 = prv_debug_signal_8_field_2_decode(field_2_raw);
+            uint16_t field_3_raw = 0;
+            field_3_raw |= int_unpack_right_shift_u16(data[4], 4u, 0xf0u);
+            field_3_raw |= int_unpack_left_shift_u16(data[5], 4u, 0xffu);
+            field_3_raw |= int_unpack_left_shift_u16(data[6], 12u, 0x0fu);
+            dst_p->debug_signal_8.field_3 = prv_debug_signal_8_field_3_decode(field_3_raw);
             return 0;
         }
         case SECONDARY_COOLING_TEMP_PUMPS_INDEX: {
-            dst_p->cooling_temp_pumps.input = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->cooling_temp_pumps.input |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->cooling_temp_pumps.output = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->cooling_temp_pumps.output |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            uint16_t input_raw = 0;
+            input_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            input_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->cooling_temp_pumps.input = prv_cooling_temp_pumps_input_decode(input_raw);
+            uint16_t output_raw = 0;
+            output_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            output_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->cooling_temp_pumps.output = prv_cooling_temp_pumps_output_decode(output_raw);
             return 0;
         }
         case SECONDARY_COOLING_TEMP_RADIATORS_INDEX: {
-            dst_p->cooling_temp_radiators.air_temp = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->cooling_temp_radiators.air_temp |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
+            uint16_t air_temp_raw = 0;
+            air_temp_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            air_temp_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->cooling_temp_radiators.air_temp = prv_cooling_temp_radiators_air_temp_decode(air_temp_raw);
             return 0;
         }
         case SECONDARY_LATERAL_CONTROLLER_PREVIEW_POINT_ERRORS_INDEX: {
-            dst_p->lateral_controller_preview_point_errors.heading = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->lateral_controller_preview_point_errors.heading |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->lateral_controller_preview_point_errors.distance = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->lateral_controller_preview_point_errors.distance |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            uint16_t heading_raw = 0;
+            heading_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            heading_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->lateral_controller_preview_point_errors.heading = prv_lateral_controller_preview_point_errors_heading_decode(heading_raw);
+            uint16_t distance_raw = 0;
+            distance_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            distance_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->lateral_controller_preview_point_errors.distance = prv_lateral_controller_preview_point_errors_distance_decode(distance_raw);
             return 0;
         }
         case SECONDARY_LATERAL_CONTROLLER_ERRORS_INDEX: {
-            dst_p->lateral_controller_errors.com_distance = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->lateral_controller_errors.com_distance |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
+            uint16_t com_distance_raw = 0;
+            com_distance_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            com_distance_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->lateral_controller_errors.com_distance = prv_lateral_controller_errors_com_distance_decode(com_distance_raw);
             return 0;
         }
 

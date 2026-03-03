@@ -150,64 +150,415 @@ int simulator_id_from_index(enum SimulatorMessageIndex index) {
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_imu_angular_rate_x_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_imu_angular_rate_x_encode(float value) {
+    int16_t raw = (int16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.1,
+        -(double)32768,
+        (double)32767);
+    return (uint16_t)((int32_t)raw + 32768);
 }
-
 /*!
  * \brief Encode y signal from IMU_ANGULAR_RATE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_imu_angular_rate_y_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_imu_angular_rate_y_encode(float value) {
+    int16_t raw = (int16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.1,
+        -(double)32768,
+        (double)32767);
+    return (uint16_t)((int32_t)raw + 32768);
 }
-
 /*!
  * \brief Encode z signal from IMU_ANGULAR_RATE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_imu_angular_rate_z_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_imu_angular_rate_z_encode(float value) {
+    int16_t raw = (int16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.1,
+        -(double)32768,
+        (double)32767);
+    return (uint16_t)((int32_t)raw + 32768);
 }
-
 /*!
  * \brief Encode x signal from IMU_ACCELERATION message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_imu_acceleration_x_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.01f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_imu_acceleration_x_encode(float value) {
+    int16_t raw = (int16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.01,
+        -(double)32768,
+        (double)32767);
+    return (uint16_t)((int32_t)raw + 32768);
 }
-
 /*!
  * \brief Encode y signal from IMU_ACCELERATION message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_imu_acceleration_y_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.01f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_imu_acceleration_y_encode(float value) {
+    int16_t raw = (int16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.01,
+        -(double)32768,
+        (double)32767);
+    return (uint16_t)((int32_t)raw + 32768);
 }
-
 /*!
  * \brief Encode z signal from IMU_ACCELERATION message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_imu_acceleration_z_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.01f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_imu_acceleration_z_encode(float value) {
+    int16_t raw = (int16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.01,
+        -(double)32768,
+        (double)32767);
+    return (uint16_t)((int32_t)raw + 32768);
 }
-
+/*!
+ * \brief Encode throttle signal from PEDAL_THROTTLE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_pedal_throttle_throttle_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 1.5259021896696422e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode front signal from PEDAL_BRAKES_PRESSURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_pedal_brakes_pressure_front_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.0015259021896696422,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode rear signal from PEDAL_BRAKES_PRESSURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_pedal_brakes_pressure_rear_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.0015259021896696422,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode angle signal from STEER_ANGLE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint32_t
+ */
+EAGLETRT_STATIC_INLINE uint32_t
+prv_steer_angle_angle_encode(float value) {
+    return (uint32_t)EAGLETRT_API_CLAMP(
+        ((double)value - -180.0) / 8.38190317349087e-08,
+        0,
+        (double)UINT32_MAX);
+}
+/*!
+ * \brief Encode estimated_velocity signal from CONTROL_OUTPUT message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_control_output_estimated_velocity_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -10.0) / 0.000686655985351339,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode torque_max_l signal from CONTROL_OUTPUT message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_control_output_torque_max_l_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.7843137254901961,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode torque_max_r signal from CONTROL_OUTPUT message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_control_output_torque_max_r_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.7843137254901961,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode torque_l signal from CONTROL_OUTPUT message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_control_output_torque_l_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.0030518043793392844,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode torque_r signal from CONTROL_OUTPUT message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_control_output_torque_r_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.0030518043793392844,
+        0,
+        (double)UINT16_MAX);
+}
 /*!
  * \brief Encode map_pw signal from CONTROL_STATUS message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint8_t
  */
-static uint8_t prv_control_status_map_pw_encode(float value) {
-    return (uint8_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 7) - 1, (value - -0.5f) / 0.01f)));
+EAGLETRT_STATIC_INLINE uint8_t
+prv_control_status_map_pw_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -0.5) / 0.01,
+        0,
+        (double)UINT8_MAX);
 }
-
+/*!
+ * \brief Encode fl signal from FRONT_ANGULAR_VELOCITY message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_front_angular_velocity_fl_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -200.0) / 0.006103608758678569,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode fr signal from FRONT_ANGULAR_VELOCITY message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_front_angular_velocity_fr_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -200.0) / 0.006103608758678569,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_1 signal from DEBUG_SIGNAL_2 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_2_field_1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_2 signal from DEBUG_SIGNAL_2 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_2_field_2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_3 signal from DEBUG_SIGNAL_2 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_2_field_3_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_4 signal from DEBUG_SIGNAL_2 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_2_field_4_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode N_Actual_Filt signal from INV_L_RCV message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_inv_l_rcv_n_actual_filt_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -200.0) / 0.006103608758678569,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode M_setdig__Iq signal from INV_L_RCV message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_inv_l_rcv_m_setdig__iq_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.0030518043793392844,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode N_Actual_Filt signal from INV_R_RCV message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_inv_r_rcv_n_actual_filt_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -200.0) / 0.006103608758678569,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode M_setdig__Iq signal from INV_R_RCV message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_inv_r_rcv_m_setdig__iq_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.0030518043793392844,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode steerAngle signal from AS_COMMANDS_SET_VALUE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_as_commands_set_value_steerangle_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -180.0) / 0.005493247882810712,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode throttle signal from AS_COMMANDS_SET_VALUE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_as_commands_set_value_throttle_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 1.5259021896696422e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode brake signal from AS_COMMANDS_SET_VALUE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_as_commands_set_value_brake_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 1.5259021896696422e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode x signal from VEHICLE_POSITION message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_vehicle_position_x_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1000.0) / 0.030518043793392843,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode y signal from VEHICLE_POSITION message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_vehicle_position_y_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1000.0) / 0.030518043793392843,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode heading signal from VEHICLE_POSITION message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_vehicle_position_heading_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -3.14159) / 9.587518120088503e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode u signal from VEHICLE_SPEED message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_vehicle_speed_u_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.0006103608758678569,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode v signal from VEHICLE_SPEED message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_vehicle_speed_v_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.0006103608758678569,
+        0,
+        (double)UINT16_MAX);
+}
 /*! @} */
 
 /*! \defgroup CAN_Decode_Functions Signal Decoding Functions
@@ -220,8 +571,10 @@ static uint8_t prv_control_status_map_pw_encode(float value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_imu_angular_rate_x_decode(uint16_t value) {
-    return (float)value * 0.1f;
+EAGLETRT_STATIC_INLINE float
+prv_imu_angular_rate_x_decode(uint16_t value) {
+    int16_t raw = (int16_t)(value - 32768U);
+    return (float)((double)raw * 0.1);
 }
 
 /*!
@@ -229,8 +582,10 @@ static float prv_imu_angular_rate_x_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_imu_angular_rate_y_decode(uint16_t value) {
-    return (float)value * 0.1f;
+EAGLETRT_STATIC_INLINE float
+prv_imu_angular_rate_y_decode(uint16_t value) {
+    int16_t raw = (int16_t)(value - 32768U);
+    return (float)((double)raw * 0.1);
 }
 
 /*!
@@ -238,8 +593,10 @@ static float prv_imu_angular_rate_y_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_imu_angular_rate_z_decode(uint16_t value) {
-    return (float)value * 0.1f;
+EAGLETRT_STATIC_INLINE float
+prv_imu_angular_rate_z_decode(uint16_t value) {
+    int16_t raw = (int16_t)(value - 32768U);
+    return (float)((double)raw * 0.1);
 }
 
 /*!
@@ -247,8 +604,10 @@ static float prv_imu_angular_rate_z_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_imu_acceleration_x_decode(uint16_t value) {
-    return (float)value * 0.01f;
+EAGLETRT_STATIC_INLINE float
+prv_imu_acceleration_x_decode(uint16_t value) {
+    int16_t raw = (int16_t)(value - 32768U);
+    return (float)((double)raw * 0.01);
 }
 
 /*!
@@ -256,8 +615,10 @@ static float prv_imu_acceleration_x_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_imu_acceleration_y_decode(uint16_t value) {
-    return (float)value * 0.01f;
+EAGLETRT_STATIC_INLINE float
+prv_imu_acceleration_y_decode(uint16_t value) {
+    int16_t raw = (int16_t)(value - 32768U);
+    return (float)((double)raw * 0.01);
 }
 
 /*!
@@ -265,8 +626,100 @@ static float prv_imu_acceleration_y_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_imu_acceleration_z_decode(uint16_t value) {
-    return (float)value * 0.01f;
+EAGLETRT_STATIC_INLINE float
+prv_imu_acceleration_z_decode(uint16_t value) {
+    int16_t raw = (int16_t)(value - 32768U);
+    return (float)((double)raw * 0.01);
+}
+
+/*!
+ * \brief Decode throttle signal from PEDAL_THROTTLE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_pedal_throttle_throttle_decode(uint16_t value) {
+    return (float)((double)value * 1.5259021896696422e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode front signal from PEDAL_BRAKES_PRESSURE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_pedal_brakes_pressure_front_decode(uint16_t value) {
+    return (float)((double)value * 0.0015259021896696422 + 0.0);
+}
+
+/*!
+ * \brief Decode rear signal from PEDAL_BRAKES_PRESSURE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_pedal_brakes_pressure_rear_decode(uint16_t value) {
+    return (float)((double)value * 0.0015259021896696422 + 0.0);
+}
+
+/*!
+ * \brief Decode angle signal from STEER_ANGLE message
+ * \param[in] value Encoded value as uint32_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_steer_angle_angle_decode(uint32_t value) {
+    return (float)((double)value * 8.38190317349087e-08 + -180.0);
+}
+
+/*!
+ * \brief Decode estimated_velocity signal from CONTROL_OUTPUT message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_control_output_estimated_velocity_decode(uint16_t value) {
+    return (float)((double)value * 0.000686655985351339 + -10.0);
+}
+
+/*!
+ * \brief Decode torque_max_l signal from CONTROL_OUTPUT message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_control_output_torque_max_l_decode(uint8_t value) {
+    return (float)((double)value * 0.7843137254901961 + -100.0);
+}
+
+/*!
+ * \brief Decode torque_max_r signal from CONTROL_OUTPUT message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_control_output_torque_max_r_decode(uint8_t value) {
+    return (float)((double)value * 0.7843137254901961 + -100.0);
+}
+
+/*!
+ * \brief Decode torque_l signal from CONTROL_OUTPUT message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_control_output_torque_l_decode(uint16_t value) {
+    return (float)((double)value * 0.0030518043793392844 + -100.0);
+}
+
+/*!
+ * \brief Decode torque_r signal from CONTROL_OUTPUT message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_control_output_torque_r_decode(uint16_t value) {
+    return (float)((double)value * 0.0030518043793392844 + -100.0);
 }
 
 /*!
@@ -274,8 +727,189 @@ static float prv_imu_acceleration_z_decode(uint16_t value) {
  * \param[in] value Encoded value as uint8_t
  * \return Decoded floating point value
  */
-static float prv_control_status_map_pw_decode(uint8_t value) {
-    return (float)value * 0.01f + -0.5f;
+EAGLETRT_STATIC_INLINE float
+prv_control_status_map_pw_decode(uint8_t value) {
+    return (float)((double)value * 0.01 + -0.5);
+}
+
+/*!
+ * \brief Decode fl signal from FRONT_ANGULAR_VELOCITY message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_front_angular_velocity_fl_decode(uint16_t value) {
+    return (float)((double)value * 0.006103608758678569 + -200.0);
+}
+
+/*!
+ * \brief Decode fr signal from FRONT_ANGULAR_VELOCITY message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_front_angular_velocity_fr_decode(uint16_t value) {
+    return (float)((double)value * 0.006103608758678569 + -200.0);
+}
+
+/*!
+ * \brief Decode field_1 signal from DEBUG_SIGNAL_2 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_2_field_1_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_2 signal from DEBUG_SIGNAL_2 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_2_field_2_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_3 signal from DEBUG_SIGNAL_2 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_2_field_3_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_4 signal from DEBUG_SIGNAL_2 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_2_field_4_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode N_Actual_Filt signal from INV_L_RCV message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_inv_l_rcv_n_actual_filt_decode(uint16_t value) {
+    return (float)((double)value * 0.006103608758678569 + -200.0);
+}
+
+/*!
+ * \brief Decode M_setdig__Iq signal from INV_L_RCV message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_inv_l_rcv_m_setdig__iq_decode(uint16_t value) {
+    return (float)((double)value * 0.0030518043793392844 + -100.0);
+}
+
+/*!
+ * \brief Decode N_Actual_Filt signal from INV_R_RCV message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_inv_r_rcv_n_actual_filt_decode(uint16_t value) {
+    return (float)((double)value * 0.006103608758678569 + -200.0);
+}
+
+/*!
+ * \brief Decode M_setdig__Iq signal from INV_R_RCV message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_inv_r_rcv_m_setdig__iq_decode(uint16_t value) {
+    return (float)((double)value * 0.0030518043793392844 + -100.0);
+}
+
+/*!
+ * \brief Decode steerAngle signal from AS_COMMANDS_SET_VALUE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_as_commands_set_value_steerangle_decode(uint16_t value) {
+    return (float)((double)value * 0.005493247882810712 + -180.0);
+}
+
+/*!
+ * \brief Decode throttle signal from AS_COMMANDS_SET_VALUE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_as_commands_set_value_throttle_decode(uint16_t value) {
+    return (float)((double)value * 1.5259021896696422e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode brake signal from AS_COMMANDS_SET_VALUE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_as_commands_set_value_brake_decode(uint16_t value) {
+    return (float)((double)value * 1.5259021896696422e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode x signal from VEHICLE_POSITION message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_vehicle_position_x_decode(uint16_t value) {
+    return (float)((double)value * 0.030518043793392843 + -1000.0);
+}
+
+/*!
+ * \brief Decode y signal from VEHICLE_POSITION message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_vehicle_position_y_decode(uint16_t value) {
+    return (float)((double)value * 0.030518043793392843 + -1000.0);
+}
+
+/*!
+ * \brief Decode heading signal from VEHICLE_POSITION message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_vehicle_position_heading_decode(uint16_t value) {
+    return (float)((double)value * 9.587518120088503e-05 + -3.14159);
+}
+
+/*!
+ * \brief Decode u signal from VEHICLE_SPEED message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_vehicle_speed_u_decode(uint16_t value) {
+    return (float)((double)value * 0.0006103608758678569 + 0.0);
+}
+
+/*!
+ * \brief Decode v signal from VEHICLE_SPEED message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_vehicle_speed_v_decode(uint16_t value) {
+    return (float)((double)value * 0.0006103608758678569 + -20.0);
 }
 
 /*! @} */
@@ -332,44 +966,53 @@ int simulator_serialize_from_index(
         }
 
         case SIMULATOR_PEDAL_THROTTLE_INDEX: {
+            uint16_t throttle = prv_pedal_throttle_throttle_encode(data->pedal_throttle.throttle);
 
             memset(dst_p, 0, 2);
-            dst_p[0] |= int_pack_right_shift_u16(data->pedal_throttle.throttle, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->pedal_throttle.throttle, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(throttle, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(throttle, 8u, 0xffu);
             return SIMULATOR_PEDAL_THROTTLE_BYTE_SIZE;
         }
 
         case SIMULATOR_PEDAL_BRAKES_PRESSURE_INDEX: {
+            uint16_t front = prv_pedal_brakes_pressure_front_encode(data->pedal_brakes_pressure.front);
+            uint16_t rear = prv_pedal_brakes_pressure_rear_encode(data->pedal_brakes_pressure.rear);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_right_shift_u16(data->pedal_brakes_pressure.front, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->pedal_brakes_pressure.front, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->pedal_brakes_pressure.rear, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->pedal_brakes_pressure.rear, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(front, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(front, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(rear, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(rear, 8u, 0xffu);
             return SIMULATOR_PEDAL_BRAKES_PRESSURE_BYTE_SIZE;
         }
 
         case SIMULATOR_STEER_ANGLE_INDEX: {
+            uint32_t angle = prv_steer_angle_angle_encode(data->steer_angle.angle);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_right_shift_u32(data->steer_angle.angle, 24u, 0xffu);
-            dst_p[1] |= int_pack_right_shift_u32(data->steer_angle.angle, 16u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u32(data->steer_angle.angle, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u32(data->steer_angle.angle, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u32(angle, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u32(angle, 8u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u32(angle, 16u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u32(angle, 24u, 0xffu);
             return SIMULATOR_STEER_ANGLE_BYTE_SIZE;
         }
 
         case SIMULATOR_CONTROL_OUTPUT_INDEX: {
+            uint16_t estimated_velocity = prv_control_output_estimated_velocity_encode(data->control_output.estimated_velocity);
+            uint8_t torque_max_l = prv_control_output_torque_max_l_encode(data->control_output.torque_max_l);
+            uint8_t torque_max_r = prv_control_output_torque_max_r_encode(data->control_output.torque_max_r);
+            uint16_t torque_l = prv_control_output_torque_l_encode(data->control_output.torque_l);
+            uint16_t torque_r = prv_control_output_torque_r_encode(data->control_output.torque_r);
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_right_shift_u16(data->control_output.estimated_velocity, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->control_output.estimated_velocity, 0u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u8(data->control_output.torque_max_l, 0u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u8(data->control_output.torque_max_r, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(data->control_output.torque_l, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(data->control_output.torque_l, 0u, 0xffu);
-            dst_p[6] |= int_pack_right_shift_u16(data->control_output.torque_r, 8u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u16(data->control_output.torque_r, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(estimated_velocity, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(estimated_velocity, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u8(torque_max_l, 0u, 0xffu);
+            dst_p[3] |= int_pack_left_shift_u8(torque_max_r, 0u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(torque_l, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(torque_l, 8u, 0xffu);
+            dst_p[6] |= int_pack_left_shift_u16(torque_r, 0u, 0xffu);
+            dst_p[7] |= int_pack_right_shift_u16(torque_r, 8u, 0xffu);
             return SIMULATOR_CONTROL_OUTPUT_BYTE_SIZE;
         }
 
@@ -385,46 +1028,56 @@ int simulator_serialize_from_index(
         }
 
         case SIMULATOR_FRONT_ANGULAR_VELOCITY_INDEX: {
+            uint16_t fl = prv_front_angular_velocity_fl_encode(data->front_angular_velocity.fl);
+            uint16_t fr = prv_front_angular_velocity_fr_encode(data->front_angular_velocity.fr);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_right_shift_u16(data->front_angular_velocity.fl, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->front_angular_velocity.fl, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->front_angular_velocity.fr, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->front_angular_velocity.fr, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(fl, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(fl, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(fr, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(fr, 8u, 0xffu);
             return SIMULATOR_FRONT_ANGULAR_VELOCITY_BYTE_SIZE;
         }
 
         case SIMULATOR_DEBUG_SIGNAL_2_INDEX: {
+            uint16_t field_1 = prv_debug_signal_2_field_1_encode(data->debug_signal_2.field_1);
+            uint16_t field_2 = prv_debug_signal_2_field_2_encode(data->debug_signal_2.field_2);
+            uint16_t field_3 = prv_debug_signal_2_field_3_encode(data->debug_signal_2.field_3);
+            uint16_t field_4 = prv_debug_signal_2_field_4_encode(data->debug_signal_2.field_4);
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_right_shift_u16(data->debug_signal_2.field_1, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->debug_signal_2.field_1, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->debug_signal_2.field_2, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->debug_signal_2.field_2, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(data->debug_signal_2.field_3, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(data->debug_signal_2.field_3, 0u, 0xffu);
-            dst_p[6] |= int_pack_right_shift_u16(data->debug_signal_2.field_4, 8u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u16(data->debug_signal_2.field_4, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(field_1, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(field_1, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(field_2, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(field_2, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(field_3, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(field_3, 8u, 0xffu);
+            dst_p[6] |= int_pack_left_shift_u16(field_4, 0u, 0xffu);
+            dst_p[7] |= int_pack_right_shift_u16(field_4, 8u, 0xffu);
             return SIMULATOR_DEBUG_SIGNAL_2_BYTE_SIZE;
         }
 
         case SIMULATOR_INV_L_RCV_INDEX: {
+            uint16_t n_actual_filt = prv_inv_l_rcv_n_actual_filt_encode(data->inv_l_rcv.n_actual_filt);
+            uint16_t m_setdig__iq = prv_inv_l_rcv_m_setdig__iq_encode(data->inv_l_rcv.m_setdig__iq);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_right_shift_u16(data->inv_l_rcv.n_actual_filt, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->inv_l_rcv.n_actual_filt, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->inv_l_rcv.m_setdig__iq, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->inv_l_rcv.m_setdig__iq, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(n_actual_filt, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(n_actual_filt, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(m_setdig__iq, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(m_setdig__iq, 8u, 0xffu);
             return SIMULATOR_INV_L_RCV_BYTE_SIZE;
         }
 
         case SIMULATOR_INV_R_RCV_INDEX: {
+            uint16_t n_actual_filt = prv_inv_r_rcv_n_actual_filt_encode(data->inv_r_rcv.n_actual_filt);
+            uint16_t m_setdig__iq = prv_inv_r_rcv_m_setdig__iq_encode(data->inv_r_rcv.m_setdig__iq);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_right_shift_u16(data->inv_r_rcv.n_actual_filt, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->inv_r_rcv.n_actual_filt, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->inv_r_rcv.m_setdig__iq, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->inv_r_rcv.m_setdig__iq, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(n_actual_filt, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(n_actual_filt, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(m_setdig__iq, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(m_setdig__iq, 8u, 0xffu);
             return SIMULATOR_INV_R_RCV_BYTE_SIZE;
         }
 
@@ -447,36 +1100,44 @@ int simulator_serialize_from_index(
         }
 
         case SIMULATOR_AS_COMMANDS_SET_VALUE_INDEX: {
+            uint16_t steerangle = prv_as_commands_set_value_steerangle_encode(data->as_commands_set_value.steerangle);
+            uint16_t throttle = prv_as_commands_set_value_throttle_encode(data->as_commands_set_value.throttle);
+            uint16_t brake = prv_as_commands_set_value_brake_encode(data->as_commands_set_value.brake);
 
             memset(dst_p, 0, 6);
-            dst_p[0] |= int_pack_right_shift_u16(data->as_commands_set_value.steerangle, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->as_commands_set_value.steerangle, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->as_commands_set_value.throttle, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->as_commands_set_value.throttle, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(data->as_commands_set_value.brake, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(data->as_commands_set_value.brake, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(steerangle, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(steerangle, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(throttle, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(throttle, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(brake, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(brake, 8u, 0xffu);
             return SIMULATOR_AS_COMMANDS_SET_VALUE_BYTE_SIZE;
         }
 
         case SIMULATOR_VEHICLE_POSITION_INDEX: {
+            uint16_t x = prv_vehicle_position_x_encode(data->vehicle_position.x);
+            uint16_t y = prv_vehicle_position_y_encode(data->vehicle_position.y);
+            uint16_t heading = prv_vehicle_position_heading_encode(data->vehicle_position.heading);
 
             memset(dst_p, 0, 6);
-            dst_p[0] |= int_pack_right_shift_u16(data->vehicle_position.x, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->vehicle_position.x, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->vehicle_position.y, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->vehicle_position.y, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(data->vehicle_position.heading, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(data->vehicle_position.heading, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(x, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(x, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(y, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(y, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(heading, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(heading, 8u, 0xffu);
             return SIMULATOR_VEHICLE_POSITION_BYTE_SIZE;
         }
 
         case SIMULATOR_VEHICLE_SPEED_INDEX: {
+            uint16_t u = prv_vehicle_speed_u_encode(data->vehicle_speed.u);
+            uint16_t v = prv_vehicle_speed_v_encode(data->vehicle_speed.v);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_right_shift_u16(data->vehicle_speed.u, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->vehicle_speed.u, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->vehicle_speed.v, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->vehicle_speed.v, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(u, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(u, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(v, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(v, 8u, 0xffu);
             return SIMULATOR_VEHICLE_SPEED_BYTE_SIZE;
         }
 
@@ -533,33 +1194,51 @@ int simulator_deserialize_from_index(
             return 0;
         }
         case SIMULATOR_PEDAL_THROTTLE_INDEX: {
-            dst_p->pedal_throttle.throttle = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->pedal_throttle.throttle |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
+            uint16_t throttle_raw = 0;
+            throttle_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            throttle_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->pedal_throttle.throttle = prv_pedal_throttle_throttle_decode(throttle_raw);
             return 0;
         }
         case SIMULATOR_PEDAL_BRAKES_PRESSURE_INDEX: {
-            dst_p->pedal_brakes_pressure.front = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->pedal_brakes_pressure.front |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->pedal_brakes_pressure.rear = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->pedal_brakes_pressure.rear |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            uint16_t front_raw = 0;
+            front_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            front_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->pedal_brakes_pressure.front = prv_pedal_brakes_pressure_front_decode(front_raw);
+            uint16_t rear_raw = 0;
+            rear_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            rear_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->pedal_brakes_pressure.rear = prv_pedal_brakes_pressure_rear_decode(rear_raw);
             return 0;
         }
         case SIMULATOR_STEER_ANGLE_INDEX: {
-            dst_p->steer_angle.angle = int_unpack_left_shift_u32(data[0], 24u, 0xffu);
-            dst_p->steer_angle.angle |= int_unpack_left_shift_u32(data[1], 16u, 0xffu);
-            dst_p->steer_angle.angle |= int_unpack_left_shift_u32(data[2], 8u, 0xffu);
-            dst_p->steer_angle.angle |= int_unpack_right_shift_u32(data[3], 0u, 0xffu);
+            uint32_t angle_raw = 0;
+            angle_raw |= int_unpack_right_shift_u32(data[0], 0u, 0xffu);
+            angle_raw |= int_unpack_left_shift_u32(data[1], 8u, 0xffu);
+            angle_raw |= int_unpack_left_shift_u32(data[2], 16u, 0xffu);
+            angle_raw |= int_unpack_left_shift_u32(data[3], 24u, 0xffu);
+            dst_p->steer_angle.angle = prv_steer_angle_angle_decode(angle_raw);
             return 0;
         }
         case SIMULATOR_CONTROL_OUTPUT_INDEX: {
-            dst_p->control_output.estimated_velocity = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->control_output.estimated_velocity |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->control_output.torque_max_l = int_unpack_right_shift_u8(data[2], 0u, 0xffu);
-            dst_p->control_output.torque_max_r = int_unpack_right_shift_u8(data[3], 0u, 0xffu);
-            dst_p->control_output.torque_l = int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            dst_p->control_output.torque_l |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
-            dst_p->control_output.torque_r = int_unpack_left_shift_u16(data[6], 8u, 0xffu);
-            dst_p->control_output.torque_r |= int_unpack_right_shift_u16(data[7], 0u, 0xffu);
+            uint16_t estimated_velocity_raw = 0;
+            estimated_velocity_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            estimated_velocity_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->control_output.estimated_velocity = prv_control_output_estimated_velocity_decode(estimated_velocity_raw);
+            uint8_t torque_max_l_raw = 0;
+            torque_max_l_raw |= int_unpack_right_shift_u8(data[2], 0u, 0xffu);
+            dst_p->control_output.torque_max_l = prv_control_output_torque_max_l_decode(torque_max_l_raw);
+            uint8_t torque_max_r_raw = 0;
+            torque_max_r_raw |= int_unpack_right_shift_u8(data[3], 0u, 0xffu);
+            dst_p->control_output.torque_max_r = prv_control_output_torque_max_r_decode(torque_max_r_raw);
+            uint16_t torque_l_raw = 0;
+            torque_l_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            torque_l_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
+            dst_p->control_output.torque_l = prv_control_output_torque_l_decode(torque_l_raw);
+            uint16_t torque_r_raw = 0;
+            torque_r_raw |= int_unpack_right_shift_u16(data[6], 0u, 0xffu);
+            torque_r_raw |= int_unpack_left_shift_u16(data[7], 8u, 0xffu);
+            dst_p->control_output.torque_r = prv_control_output_torque_r_decode(torque_r_raw);
             return 0;
         }
         case SIMULATOR_CONTROL_STATUS_INDEX: {
@@ -572,35 +1251,55 @@ int simulator_deserialize_from_index(
             return 0;
         }
         case SIMULATOR_FRONT_ANGULAR_VELOCITY_INDEX: {
-            dst_p->front_angular_velocity.fl = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->front_angular_velocity.fl |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->front_angular_velocity.fr = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->front_angular_velocity.fr |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            uint16_t fl_raw = 0;
+            fl_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            fl_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->front_angular_velocity.fl = prv_front_angular_velocity_fl_decode(fl_raw);
+            uint16_t fr_raw = 0;
+            fr_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            fr_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->front_angular_velocity.fr = prv_front_angular_velocity_fr_decode(fr_raw);
             return 0;
         }
         case SIMULATOR_DEBUG_SIGNAL_2_INDEX: {
-            dst_p->debug_signal_2.field_1 = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->debug_signal_2.field_1 |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->debug_signal_2.field_2 = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->debug_signal_2.field_2 |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
-            dst_p->debug_signal_2.field_3 = int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            dst_p->debug_signal_2.field_3 |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
-            dst_p->debug_signal_2.field_4 = int_unpack_left_shift_u16(data[6], 8u, 0xffu);
-            dst_p->debug_signal_2.field_4 |= int_unpack_right_shift_u16(data[7], 0u, 0xffu);
+            uint16_t field_1_raw = 0;
+            field_1_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            field_1_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->debug_signal_2.field_1 = prv_debug_signal_2_field_1_decode(field_1_raw);
+            uint16_t field_2_raw = 0;
+            field_2_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            field_2_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->debug_signal_2.field_2 = prv_debug_signal_2_field_2_decode(field_2_raw);
+            uint16_t field_3_raw = 0;
+            field_3_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            field_3_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
+            dst_p->debug_signal_2.field_3 = prv_debug_signal_2_field_3_decode(field_3_raw);
+            uint16_t field_4_raw = 0;
+            field_4_raw |= int_unpack_right_shift_u16(data[6], 0u, 0xffu);
+            field_4_raw |= int_unpack_left_shift_u16(data[7], 8u, 0xffu);
+            dst_p->debug_signal_2.field_4 = prv_debug_signal_2_field_4_decode(field_4_raw);
             return 0;
         }
         case SIMULATOR_INV_L_RCV_INDEX: {
-            dst_p->inv_l_rcv.n_actual_filt = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->inv_l_rcv.n_actual_filt |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->inv_l_rcv.m_setdig__iq = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->inv_l_rcv.m_setdig__iq |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            uint16_t n_actual_filt_raw = 0;
+            n_actual_filt_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            n_actual_filt_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->inv_l_rcv.n_actual_filt = prv_inv_l_rcv_n_actual_filt_decode(n_actual_filt_raw);
+            uint16_t m_setdig__iq_raw = 0;
+            m_setdig__iq_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            m_setdig__iq_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->inv_l_rcv.m_setdig__iq = prv_inv_l_rcv_m_setdig__iq_decode(m_setdig__iq_raw);
             return 0;
         }
         case SIMULATOR_INV_R_RCV_INDEX: {
-            dst_p->inv_r_rcv.n_actual_filt = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->inv_r_rcv.n_actual_filt |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->inv_r_rcv.m_setdig__iq = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->inv_r_rcv.m_setdig__iq |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            uint16_t n_actual_filt_raw = 0;
+            n_actual_filt_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            n_actual_filt_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->inv_r_rcv.n_actual_filt = prv_inv_r_rcv_n_actual_filt_decode(n_actual_filt_raw);
+            uint16_t m_setdig__iq_raw = 0;
+            m_setdig__iq_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            m_setdig__iq_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->inv_r_rcv.m_setdig__iq = prv_inv_r_rcv_m_setdig__iq_decode(m_setdig__iq_raw);
             return 0;
         }
         case SIMULATOR_AS_COMMANDS_STATUS_INDEX: {
@@ -616,28 +1315,44 @@ int simulator_deserialize_from_index(
             return 0;
         }
         case SIMULATOR_AS_COMMANDS_SET_VALUE_INDEX: {
-            dst_p->as_commands_set_value.steerangle = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->as_commands_set_value.steerangle |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->as_commands_set_value.throttle = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->as_commands_set_value.throttle |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
-            dst_p->as_commands_set_value.brake = int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            dst_p->as_commands_set_value.brake |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            uint16_t steerangle_raw = 0;
+            steerangle_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            steerangle_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->as_commands_set_value.steerangle = prv_as_commands_set_value_steerangle_decode(steerangle_raw);
+            uint16_t throttle_raw = 0;
+            throttle_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            throttle_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->as_commands_set_value.throttle = prv_as_commands_set_value_throttle_decode(throttle_raw);
+            uint16_t brake_raw = 0;
+            brake_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            brake_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
+            dst_p->as_commands_set_value.brake = prv_as_commands_set_value_brake_decode(brake_raw);
             return 0;
         }
         case SIMULATOR_VEHICLE_POSITION_INDEX: {
-            dst_p->vehicle_position.x = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->vehicle_position.x |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->vehicle_position.y = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->vehicle_position.y |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
-            dst_p->vehicle_position.heading = int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            dst_p->vehicle_position.heading |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            uint16_t x_raw = 0;
+            x_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            x_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->vehicle_position.x = prv_vehicle_position_x_decode(x_raw);
+            uint16_t y_raw = 0;
+            y_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            y_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->vehicle_position.y = prv_vehicle_position_y_decode(y_raw);
+            uint16_t heading_raw = 0;
+            heading_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            heading_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
+            dst_p->vehicle_position.heading = prv_vehicle_position_heading_decode(heading_raw);
             return 0;
         }
         case SIMULATOR_VEHICLE_SPEED_INDEX: {
-            dst_p->vehicle_speed.u = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->vehicle_speed.u |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->vehicle_speed.v = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->vehicle_speed.v |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            uint16_t u_raw = 0;
+            u_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            u_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->vehicle_speed.u = prv_vehicle_speed_u_decode(u_raw);
+            uint16_t v_raw = 0;
+            v_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            v_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->vehicle_speed.v = prv_vehicle_speed_v_decode(v_raw);
             return 0;
         }
 

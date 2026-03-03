@@ -275,64 +275,338 @@ int bms_id_from_index(enum BmsMessageIndex index) {
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint32_t
  */
-static uint32_t prv_ivt_msg_result_t_ivt_result_t_encode(float value) {
-    return (uint32_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 31) - 1, (value - -2147483648.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint32_t
+prv_ivt_msg_result_t_ivt_result_t_encode(float value) {
+    int32_t raw = (int32_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.1,
+        -(double)2147483648,
+        (double)2147483647);
+    return (uint32_t)((int64_t)raw + 2147483648);
 }
-
+/*!
+ * \brief Encode min_temp signal from TEMPERATURES_INFO message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_temperatures_info_min_temp_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.0015259021896696422,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode max_temp signal from TEMPERATURES_INFO message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_temperatures_info_max_temp_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.0015259021896696422,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode avg_temp signal from TEMPERATURES_INFO message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_temperatures_info_avg_temp_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.0015259021896696422,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode temp0 signal from TEMPERATURES message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_temperatures_temp0_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.39215686274509803,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temp1 signal from TEMPERATURES message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_temperatures_temp1_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.39215686274509803,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temp2 signal from TEMPERATURES message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_temperatures_temp2_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.39215686274509803,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temp3 signal from TEMPERATURES message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_temperatures_temp3_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.39215686274509803,
+        0,
+        (double)UINT8_MAX);
+}
 /*!
  * \brief Encode min_voltage signal from VOLTAGES_INFO message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_voltages_info_min_voltage_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 7.629510948348211e-05f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_voltages_info_min_voltage_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode max_voltage signal from VOLTAGES_INFO message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_voltages_info_max_voltage_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 7.629510948348211e-05f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_voltages_info_max_voltage_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode avg_voltage signal from VOLTAGES_INFO message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_voltages_info_avg_voltage_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 7.629510948348211e-05f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_voltages_info_avg_voltage_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode voltage0 signal from VOLTAGES message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_voltages_voltage0_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 7.629510948348211e-05f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_voltages_voltage0_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode voltage1 signal from VOLTAGES message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_voltages_voltage1_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 7.629510948348211e-05f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_voltages_voltage1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode voltage2 signal from VOLTAGES message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_voltages_voltage2_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 7.629510948348211e-05f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_voltages_voltage2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
 }
-
+/*!
+ * \brief Encode voltage_0 signal from CELLBOARD_CELLS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_cellboard_cells_voltage_voltage_0_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode voltage_1 signal from CELLBOARD_CELLS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_cellboard_cells_voltage_voltage_1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode voltage_2 signal from CELLBOARD_CELLS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_cellboard_cells_voltage_voltage_2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode temperature_0 signal from CELLBOARD_CELLS_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_cellboard_cells_temperature_temperature_0_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temperature_1 signal from CELLBOARD_CELLS_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_cellboard_cells_temperature_temperature_1_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temperature_2 signal from CELLBOARD_CELLS_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_cellboard_cells_temperature_temperature_2_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temperature_3 signal from CELLBOARD_CELLS_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_cellboard_cells_temperature_temperature_3_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temperature_0 signal from CELLBOARD_DISCHARGE_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_cellboard_discharge_temperature_temperature_0_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temperature_1 signal from CELLBOARD_DISCHARGE_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_cellboard_discharge_temperature_temperature_1_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temperature_2 signal from CELLBOARD_DISCHARGE_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_cellboard_discharge_temperature_temperature_2_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temperature_3 signal from CELLBOARD_DISCHARGE_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_cellboard_discharge_temperature_temperature_3_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temperature_4 signal from CELLBOARD_DISCHARGE_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_cellboard_discharge_temperature_temperature_4_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode target signal from CELLBOARD_SET_BALANCING_STATUS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_cellboard_set_balancing_status_target_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - 2.8) / 2.1362630655374995e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode threshold signal from CELLBOARD_SET_BALANCING_STATUS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_cellboard_set_balancing_status_threshold_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - 0.005) / 2.9755092698558025e-06,
+        0,
+        (double)UINT16_MAX);
+}
 /*! @} */
 
 /*! \defgroup CAN_Decode_Functions Signal Decoding Functions
@@ -345,8 +619,80 @@ static uint16_t prv_voltages_voltage2_encode(float value) {
  * \param[in] value Encoded value as uint32_t
  * \return Decoded floating point value
  */
-static float prv_ivt_msg_result_t_ivt_result_t_decode(uint32_t value) {
-    return (float)value * 0.1f + -2147483648.0f;
+EAGLETRT_STATIC_INLINE float
+prv_ivt_msg_result_t_ivt_result_t_decode(uint32_t value) {
+    int32_t raw = (int32_t)(value - 2147483648U);
+    return (float)((double)raw * 0.1);
+}
+
+/*!
+ * \brief Decode min_temp signal from TEMPERATURES_INFO message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_temperatures_info_min_temp_decode(uint16_t value) {
+    return (float)((double)value * 0.0015259021896696422 + -20.0);
+}
+
+/*!
+ * \brief Decode max_temp signal from TEMPERATURES_INFO message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_temperatures_info_max_temp_decode(uint16_t value) {
+    return (float)((double)value * 0.0015259021896696422 + -20.0);
+}
+
+/*!
+ * \brief Decode avg_temp signal from TEMPERATURES_INFO message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_temperatures_info_avg_temp_decode(uint16_t value) {
+    return (float)((double)value * 0.0015259021896696422 + -20.0);
+}
+
+/*!
+ * \brief Decode temp0 signal from TEMPERATURES message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_temperatures_temp0_decode(uint8_t value) {
+    return (float)((double)value * 0.39215686274509803 + -20.0);
+}
+
+/*!
+ * \brief Decode temp1 signal from TEMPERATURES message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_temperatures_temp1_decode(uint8_t value) {
+    return (float)((double)value * 0.39215686274509803 + -20.0);
+}
+
+/*!
+ * \brief Decode temp2 signal from TEMPERATURES message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_temperatures_temp2_decode(uint8_t value) {
+    return (float)((double)value * 0.39215686274509803 + -20.0);
+}
+
+/*!
+ * \brief Decode temp3 signal from TEMPERATURES message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_temperatures_temp3_decode(uint8_t value) {
+    return (float)((double)value * 0.39215686274509803 + -20.0);
 }
 
 /*!
@@ -354,8 +700,9 @@ static float prv_ivt_msg_result_t_ivt_result_t_decode(uint32_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_voltages_info_min_voltage_decode(uint16_t value) {
-    return (float)value * 7.629510948348211e-05f;
+EAGLETRT_STATIC_INLINE float
+prv_voltages_info_min_voltage_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
 }
 
 /*!
@@ -363,8 +710,9 @@ static float prv_voltages_info_min_voltage_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_voltages_info_max_voltage_decode(uint16_t value) {
-    return (float)value * 7.629510948348211e-05f;
+EAGLETRT_STATIC_INLINE float
+prv_voltages_info_max_voltage_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
 }
 
 /*!
@@ -372,8 +720,9 @@ static float prv_voltages_info_max_voltage_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_voltages_info_avg_voltage_decode(uint16_t value) {
-    return (float)value * 7.629510948348211e-05f;
+EAGLETRT_STATIC_INLINE float
+prv_voltages_info_avg_voltage_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
 }
 
 /*!
@@ -381,8 +730,9 @@ static float prv_voltages_info_avg_voltage_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_voltages_voltage0_decode(uint16_t value) {
-    return (float)value * 7.629510948348211e-05f;
+EAGLETRT_STATIC_INLINE float
+prv_voltages_voltage0_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
 }
 
 /*!
@@ -390,8 +740,9 @@ static float prv_voltages_voltage0_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_voltages_voltage1_decode(uint16_t value) {
-    return (float)value * 7.629510948348211e-05f;
+EAGLETRT_STATIC_INLINE float
+prv_voltages_voltage1_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
 }
 
 /*!
@@ -399,8 +750,149 @@ static float prv_voltages_voltage1_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_voltages_voltage2_decode(uint16_t value) {
-    return (float)value * 7.629510948348211e-05f;
+EAGLETRT_STATIC_INLINE float
+prv_voltages_voltage2_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode voltage_0 signal from CELLBOARD_CELLS_VOLTAGE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_cellboard_cells_voltage_voltage_0_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode voltage_1 signal from CELLBOARD_CELLS_VOLTAGE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_cellboard_cells_voltage_voltage_1_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode voltage_2 signal from CELLBOARD_CELLS_VOLTAGE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_cellboard_cells_voltage_voltage_2_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode temperature_0 signal from CELLBOARD_CELLS_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_cellboard_cells_temperature_temperature_0_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode temperature_1 signal from CELLBOARD_CELLS_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_cellboard_cells_temperature_temperature_1_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode temperature_2 signal from CELLBOARD_CELLS_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_cellboard_cells_temperature_temperature_2_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode temperature_3 signal from CELLBOARD_CELLS_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_cellboard_cells_temperature_temperature_3_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode temperature_0 signal from CELLBOARD_DISCHARGE_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_cellboard_discharge_temperature_temperature_0_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode temperature_1 signal from CELLBOARD_DISCHARGE_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_cellboard_discharge_temperature_temperature_1_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode temperature_2 signal from CELLBOARD_DISCHARGE_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_cellboard_discharge_temperature_temperature_2_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode temperature_3 signal from CELLBOARD_DISCHARGE_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_cellboard_discharge_temperature_temperature_3_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode temperature_4 signal from CELLBOARD_DISCHARGE_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_cellboard_discharge_temperature_temperature_4_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode target signal from CELLBOARD_SET_BALANCING_STATUS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_cellboard_set_balancing_status_target_decode(uint16_t value) {
+    return (float)((double)value * 2.1362630655374995e-05 + 2.8);
+}
+
+/*!
+ * \brief Decode threshold signal from CELLBOARD_SET_BALANCING_STATUS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_cellboard_set_balancing_status_threshold_decode(uint16_t value) {
+    return (float)((double)value * 2.9755092698558025e-06 + 0.005);
 }
 
 /*! @} */
@@ -1297,35 +1789,42 @@ int bms_serialize_from_index(
         }
 
         case BMS_TEMPERATURES_INFO_INDEX: {
+            uint16_t min_temp = prv_temperatures_info_min_temp_encode(data->temperatures_info.min_temp);
+            uint16_t max_temp = prv_temperatures_info_max_temp_encode(data->temperatures_info.max_temp);
+            uint16_t avg_temp = prv_temperatures_info_avg_temp_encode(data->temperatures_info.avg_temp);
 
             memset(dst_p, 0, 7);
             dst_p[0] |= int_pack_left_shift_u8(data->temperatures_info.cellboard_id, 0u, 0x07u);
-            dst_p[0] |= int_pack_right_shift_u16(data->temperatures_info.min_temp, 11u, 0xf8u);
-            dst_p[1] |= int_pack_right_shift_u16(data->temperatures_info.min_temp, 3u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(data->temperatures_info.min_temp, 0u, 0x07u);
-            dst_p[2] |= int_pack_right_shift_u16(data->temperatures_info.max_temp, 11u, 0xf8u);
-            dst_p[3] |= int_pack_right_shift_u16(data->temperatures_info.max_temp, 3u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u16(data->temperatures_info.max_temp, 0u, 0x07u);
-            dst_p[4] |= int_pack_right_shift_u16(data->temperatures_info.avg_temp, 11u, 0xf8u);
-            dst_p[5] |= int_pack_right_shift_u16(data->temperatures_info.avg_temp, 3u, 0xffu);
-            dst_p[6] |= int_pack_left_shift_u16(data->temperatures_info.avg_temp, 0u, 0x07u);
+            dst_p[0] |= int_pack_left_shift_u16(min_temp, 3u, 0xf8u);
+            dst_p[1] |= int_pack_right_shift_u16(min_temp, 5u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(min_temp, 13u, 0x07u);
+            dst_p[2] |= int_pack_left_shift_u16(max_temp, 3u, 0xf8u);
+            dst_p[3] |= int_pack_right_shift_u16(max_temp, 5u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u16(max_temp, 13u, 0x07u);
+            dst_p[4] |= int_pack_left_shift_u16(avg_temp, 3u, 0xf8u);
+            dst_p[5] |= int_pack_right_shift_u16(avg_temp, 5u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u16(avg_temp, 13u, 0x07u);
             return BMS_TEMPERATURES_INFO_BYTE_SIZE;
         }
 
         case BMS_TEMPERATURES_INDEX: {
+            uint8_t temp0 = prv_temperatures_temp0_encode(data->temperatures.temp0);
+            uint8_t temp1 = prv_temperatures_temp1_encode(data->temperatures.temp1);
+            uint8_t temp2 = prv_temperatures_temp2_encode(data->temperatures.temp2);
+            uint8_t temp3 = prv_temperatures_temp3_encode(data->temperatures.temp3);
 
             memset(dst_p, 0, 6);
             dst_p[0] |= int_pack_left_shift_u8(data->temperatures.cellboard_id, 0u, 0x07u);
             dst_p[0] |= int_pack_left_shift_u8(data->temperatures.start_index, 3u, 0xf8u);
-            dst_p[1] |= int_pack_left_shift_u8(data->temperatures.start_index, 0u, 0x07u);
-            dst_p[1] |= int_pack_left_shift_u8(data->temperatures.temp0, 3u, 0xf8u);
-            dst_p[2] |= int_pack_left_shift_u8(data->temperatures.temp0, 0u, 0x07u);
-            dst_p[2] |= int_pack_left_shift_u8(data->temperatures.temp1, 3u, 0xf8u);
-            dst_p[3] |= int_pack_left_shift_u8(data->temperatures.temp1, 0u, 0x07u);
-            dst_p[3] |= int_pack_left_shift_u8(data->temperatures.temp2, 3u, 0xf8u);
-            dst_p[4] |= int_pack_left_shift_u8(data->temperatures.temp2, 0u, 0x07u);
-            dst_p[4] |= int_pack_left_shift_u8(data->temperatures.temp3, 3u, 0xf8u);
-            dst_p[5] |= int_pack_left_shift_u8(data->temperatures.temp3, 0u, 0x07u);
+            dst_p[1] |= int_pack_right_shift_u8(data->temperatures.start_index, 5u, 0x07u);
+            dst_p[1] |= int_pack_left_shift_u8(temp0, 3u, 0xf8u);
+            dst_p[2] |= int_pack_right_shift_u8(temp0, 5u, 0x07u);
+            dst_p[2] |= int_pack_left_shift_u8(temp1, 3u, 0xf8u);
+            dst_p[3] |= int_pack_right_shift_u8(temp1, 5u, 0x07u);
+            dst_p[3] |= int_pack_left_shift_u8(temp2, 3u, 0xf8u);
+            dst_p[4] |= int_pack_right_shift_u8(temp2, 5u, 0x07u);
+            dst_p[4] |= int_pack_left_shift_u8(temp3, 3u, 0xf8u);
+            dst_p[5] |= int_pack_right_shift_u8(temp3, 5u, 0x07u);
             return BMS_TEMPERATURES_BYTE_SIZE;
         }
 
@@ -1336,15 +1835,15 @@ int bms_serialize_from_index(
 
             memset(dst_p, 0, 7);
             dst_p[0] |= int_pack_left_shift_u8(data->voltages_info.cellboard_id, 0u, 0x07u);
-            dst_p[0] |= int_pack_right_shift_u16(min_voltage, 11u, 0xf8u);
-            dst_p[1] |= int_pack_right_shift_u16(min_voltage, 3u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(min_voltage, 0u, 0x07u);
-            dst_p[2] |= int_pack_right_shift_u16(max_voltage, 11u, 0xf8u);
-            dst_p[3] |= int_pack_right_shift_u16(max_voltage, 3u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u16(max_voltage, 0u, 0x07u);
-            dst_p[4] |= int_pack_right_shift_u16(avg_voltage, 11u, 0xf8u);
-            dst_p[5] |= int_pack_right_shift_u16(avg_voltage, 3u, 0xffu);
-            dst_p[6] |= int_pack_left_shift_u16(avg_voltage, 0u, 0x07u);
+            dst_p[0] |= int_pack_left_shift_u16(min_voltage, 3u, 0xf8u);
+            dst_p[1] |= int_pack_right_shift_u16(min_voltage, 5u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(min_voltage, 13u, 0x07u);
+            dst_p[2] |= int_pack_left_shift_u16(max_voltage, 3u, 0xf8u);
+            dst_p[3] |= int_pack_right_shift_u16(max_voltage, 5u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u16(max_voltage, 13u, 0x07u);
+            dst_p[4] |= int_pack_left_shift_u16(avg_voltage, 3u, 0xf8u);
+            dst_p[5] |= int_pack_right_shift_u16(avg_voltage, 5u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u16(avg_voltage, 13u, 0x07u);
             return BMS_VOLTAGES_INFO_BYTE_SIZE;
         }
 
@@ -1356,26 +1855,26 @@ int bms_serialize_from_index(
             memset(dst_p, 0, 8);
             dst_p[0] |= int_pack_left_shift_u8(data->voltages.cellboard_id, 0u, 0x07u);
             dst_p[0] |= int_pack_left_shift_u8(data->voltages.start_index, 3u, 0xf8u);
-            dst_p[1] |= int_pack_left_shift_u8(data->voltages.start_index, 0u, 0x07u);
-            dst_p[1] |= int_pack_right_shift_u16(voltage0, 11u, 0xf8u);
-            dst_p[2] |= int_pack_right_shift_u16(voltage0, 3u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(voltage0, 0u, 0x07u);
-            dst_p[3] |= int_pack_right_shift_u16(voltage1, 11u, 0xf8u);
-            dst_p[4] |= int_pack_right_shift_u16(voltage1, 3u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(voltage1, 0u, 0x07u);
-            dst_p[5] |= int_pack_right_shift_u16(voltage2, 11u, 0xf8u);
-            dst_p[6] |= int_pack_right_shift_u16(voltage2, 3u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u16(voltage2, 0u, 0x07u);
+            dst_p[1] |= int_pack_right_shift_u8(data->voltages.start_index, 5u, 0x07u);
+            dst_p[1] |= int_pack_left_shift_u16(voltage0, 3u, 0xf8u);
+            dst_p[2] |= int_pack_right_shift_u16(voltage0, 5u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(voltage0, 13u, 0x07u);
+            dst_p[3] |= int_pack_left_shift_u16(voltage1, 3u, 0xf8u);
+            dst_p[4] |= int_pack_right_shift_u16(voltage1, 5u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(voltage1, 13u, 0x07u);
+            dst_p[5] |= int_pack_left_shift_u16(voltage2, 3u, 0xf8u);
+            dst_p[6] |= int_pack_right_shift_u16(voltage2, 5u, 0xffu);
+            dst_p[7] |= int_pack_right_shift_u16(voltage2, 13u, 0x07u);
             return BMS_VOLTAGES_BYTE_SIZE;
         }
 
         case BMS_SET_BALANCING_STATUS_INDEX: {
 
             memset(dst_p, 0, 5);
-            dst_p[0] |= int_pack_right_shift_u16(data->set_balancing_status.threshold, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->set_balancing_status.threshold, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->set_balancing_status.target, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->set_balancing_status.target, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(data->set_balancing_status.threshold, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(data->set_balancing_status.threshold, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(data->set_balancing_status.target, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(data->set_balancing_status.target, 8u, 0xffu);
             dst_p[4] |= int_pack_left_shift_u8(data->set_balancing_status.balancing_status, 0u, 0x01u);
             return BMS_SET_BALANCING_STATUS_BYTE_SIZE;
         }
@@ -1452,7 +1951,7 @@ int bms_serialize_from_index(
             dst_p[0] |= int_pack_left_shift_u8(data->cellboard_flash.start, 0u, 0x01u);
             dst_p[0] |= int_pack_left_shift_u8(data->cellboard_flash.cellboard_id, 1u, 0x0eu);
             dst_p[0] |= int_pack_left_shift_u8(data->cellboard_flash.board_index, 4u, 0xf0u);
-            dst_p[1] |= int_pack_left_shift_u8(data->cellboard_flash.board_index, 0u, 0x0fu);
+            dst_p[1] |= int_pack_right_shift_u8(data->cellboard_flash.board_index, 4u, 0x0fu);
             return BMS_CELLBOARD_FLASH_BYTE_SIZE;
         }
 
@@ -1495,15 +1994,15 @@ int bms_serialize_from_index(
 
             memset(dst_p, 0, 8);
             dst_p[0] |= int_pack_left_shift_u8(data->cellboard_version.cellboard_id, 0u, 0x07u);
-            dst_p[0] |= int_pack_right_shift_u32(data->cellboard_version.canlib_build_time, 27u, 0xf8u);
-            dst_p[1] |= int_pack_right_shift_u32(data->cellboard_version.canlib_build_time, 19u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u32(data->cellboard_version.canlib_build_time, 11u, 0xffu);
-            dst_p[3] |= int_pack_right_shift_u32(data->cellboard_version.canlib_build_time, 3u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u32(data->cellboard_version.canlib_build_time, 0u, 0x07u);
-            dst_p[4] |= int_pack_right_shift_u32(data->cellboard_version.component_build_time, 24u, 0xf8u);
-            dst_p[5] |= int_pack_right_shift_u32(data->cellboard_version.component_build_time, 16u, 0xffu);
-            dst_p[6] |= int_pack_right_shift_u32(data->cellboard_version.component_build_time, 8u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u32(data->cellboard_version.component_build_time, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u32(data->cellboard_version.canlib_build_time, 3u, 0xf8u);
+            dst_p[1] |= int_pack_right_shift_u32(data->cellboard_version.canlib_build_time, 5u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u32(data->cellboard_version.canlib_build_time, 13u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u32(data->cellboard_version.canlib_build_time, 21u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u32(data->cellboard_version.canlib_build_time, 29u, 0x07u);
+            dst_p[4] |= int_pack_left_shift_u32(data->cellboard_version.component_build_time, 3u, 0xf8u);
+            dst_p[5] |= int_pack_right_shift_u32(data->cellboard_version.component_build_time, 5u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u32(data->cellboard_version.component_build_time, 13u, 0xffu);
+            dst_p[7] |= int_pack_right_shift_u32(data->cellboard_version.component_build_time, 21u, 0xffu);
             return BMS_CELLBOARD_VERSION_BYTE_SIZE;
         }
 
@@ -1516,63 +2015,77 @@ int bms_serialize_from_index(
         }
 
         case BMS_CELLBOARD_CELLS_VOLTAGE_INDEX: {
+            uint16_t voltage_0 = prv_cellboard_cells_voltage_voltage_0_encode(data->cellboard_cells_voltage.voltage_0);
+            uint16_t voltage_1 = prv_cellboard_cells_voltage_voltage_1_encode(data->cellboard_cells_voltage.voltage_1);
+            uint16_t voltage_2 = prv_cellboard_cells_voltage_voltage_2_encode(data->cellboard_cells_voltage.voltage_2);
 
             memset(dst_p, 0, 7);
             dst_p[0] |= int_pack_left_shift_u8(data->cellboard_cells_voltage.cellboard_id, 0u, 0x07u);
             dst_p[0] |= int_pack_left_shift_u8(data->cellboard_cells_voltage.offset, 3u, 0xf8u);
-            dst_p[1] |= int_pack_right_shift_u16(data->cellboard_cells_voltage.voltage_0, 8u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(data->cellboard_cells_voltage.voltage_0, 0u, 0xffu);
-            dst_p[3] |= int_pack_right_shift_u16(data->cellboard_cells_voltage.voltage_1, 8u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u16(data->cellboard_cells_voltage.voltage_1, 0u, 0xffu);
-            dst_p[5] |= int_pack_right_shift_u16(data->cellboard_cells_voltage.voltage_2, 8u, 0xffu);
-            dst_p[6] |= int_pack_left_shift_u16(data->cellboard_cells_voltage.voltage_2, 0u, 0xffu);
+            dst_p[1] |= int_pack_left_shift_u16(voltage_0, 0u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(voltage_0, 8u, 0xffu);
+            dst_p[3] |= int_pack_left_shift_u16(voltage_1, 0u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u16(voltage_1, 8u, 0xffu);
+            dst_p[5] |= int_pack_left_shift_u16(voltage_2, 0u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u16(voltage_2, 8u, 0xffu);
             return BMS_CELLBOARD_CELLS_VOLTAGE_BYTE_SIZE;
         }
 
         case BMS_CELLBOARD_CELLS_TEMPERATURE_INDEX: {
+            uint8_t temperature_0 = prv_cellboard_cells_temperature_temperature_0_encode(data->cellboard_cells_temperature.temperature_0);
+            uint8_t temperature_1 = prv_cellboard_cells_temperature_temperature_1_encode(data->cellboard_cells_temperature.temperature_1);
+            uint8_t temperature_2 = prv_cellboard_cells_temperature_temperature_2_encode(data->cellboard_cells_temperature.temperature_2);
+            uint8_t temperature_3 = prv_cellboard_cells_temperature_temperature_3_encode(data->cellboard_cells_temperature.temperature_3);
 
             memset(dst_p, 0, 6);
             dst_p[0] |= int_pack_left_shift_u8(data->cellboard_cells_temperature.cellboard_id, 0u, 0x07u);
             dst_p[0] |= int_pack_left_shift_u8(data->cellboard_cells_temperature.offset, 3u, 0xf8u);
-            dst_p[1] |= int_pack_left_shift_u8(data->cellboard_cells_temperature.offset, 0u, 0x01u);
-            dst_p[1] |= int_pack_left_shift_u8(data->cellboard_cells_temperature.temperature_0, 1u, 0xfeu);
-            dst_p[2] |= int_pack_left_shift_u8(data->cellboard_cells_temperature.temperature_0, 0u, 0x01u);
-            dst_p[2] |= int_pack_left_shift_u8(data->cellboard_cells_temperature.temperature_1, 1u, 0xfeu);
-            dst_p[3] |= int_pack_left_shift_u8(data->cellboard_cells_temperature.temperature_1, 0u, 0x01u);
-            dst_p[3] |= int_pack_left_shift_u8(data->cellboard_cells_temperature.temperature_2, 1u, 0xfeu);
-            dst_p[4] |= int_pack_left_shift_u8(data->cellboard_cells_temperature.temperature_2, 0u, 0x01u);
-            dst_p[4] |= int_pack_left_shift_u8(data->cellboard_cells_temperature.temperature_3, 1u, 0xfeu);
-            dst_p[5] |= int_pack_left_shift_u8(data->cellboard_cells_temperature.temperature_3, 0u, 0x01u);
+            dst_p[1] |= int_pack_right_shift_u8(data->cellboard_cells_temperature.offset, 5u, 0x01u);
+            dst_p[1] |= int_pack_left_shift_u8(temperature_0, 1u, 0xfeu);
+            dst_p[2] |= int_pack_right_shift_u8(temperature_0, 7u, 0x01u);
+            dst_p[2] |= int_pack_left_shift_u8(temperature_1, 1u, 0xfeu);
+            dst_p[3] |= int_pack_right_shift_u8(temperature_1, 7u, 0x01u);
+            dst_p[3] |= int_pack_left_shift_u8(temperature_2, 1u, 0xfeu);
+            dst_p[4] |= int_pack_right_shift_u8(temperature_2, 7u, 0x01u);
+            dst_p[4] |= int_pack_left_shift_u8(temperature_3, 1u, 0xfeu);
+            dst_p[5] |= int_pack_right_shift_u8(temperature_3, 7u, 0x01u);
             return BMS_CELLBOARD_CELLS_TEMPERATURE_BYTE_SIZE;
         }
 
         case BMS_CELLBOARD_DISCHARGE_TEMPERATURE_INDEX: {
+            uint8_t temperature_0 = prv_cellboard_discharge_temperature_temperature_0_encode(data->cellboard_discharge_temperature.temperature_0);
+            uint8_t temperature_1 = prv_cellboard_discharge_temperature_temperature_1_encode(data->cellboard_discharge_temperature.temperature_1);
+            uint8_t temperature_2 = prv_cellboard_discharge_temperature_temperature_2_encode(data->cellboard_discharge_temperature.temperature_2);
+            uint8_t temperature_3 = prv_cellboard_discharge_temperature_temperature_3_encode(data->cellboard_discharge_temperature.temperature_3);
+            uint8_t temperature_4 = prv_cellboard_discharge_temperature_temperature_4_encode(data->cellboard_discharge_temperature.temperature_4);
 
             memset(dst_p, 0, 6);
             dst_p[0] |= int_pack_left_shift_u8(data->cellboard_discharge_temperature.cellboard_id, 0u, 0x07u);
-            dst_p[0] |= int_pack_left_shift_u8(data->cellboard_discharge_temperature.temperature_0, 3u, 0xf8u);
-            dst_p[1] |= int_pack_left_shift_u8(data->cellboard_discharge_temperature.temperature_0, 0u, 0x07u);
-            dst_p[1] |= int_pack_left_shift_u8(data->cellboard_discharge_temperature.temperature_1, 3u, 0xf8u);
-            dst_p[2] |= int_pack_left_shift_u8(data->cellboard_discharge_temperature.temperature_1, 0u, 0x07u);
-            dst_p[2] |= int_pack_left_shift_u8(data->cellboard_discharge_temperature.temperature_2, 3u, 0xf8u);
-            dst_p[3] |= int_pack_left_shift_u8(data->cellboard_discharge_temperature.temperature_2, 0u, 0x07u);
-            dst_p[3] |= int_pack_left_shift_u8(data->cellboard_discharge_temperature.temperature_3, 3u, 0xf8u);
-            dst_p[4] |= int_pack_left_shift_u8(data->cellboard_discharge_temperature.temperature_3, 0u, 0x07u);
-            dst_p[4] |= int_pack_left_shift_u8(data->cellboard_discharge_temperature.temperature_4, 3u, 0xf8u);
-            dst_p[5] |= int_pack_left_shift_u8(data->cellboard_discharge_temperature.temperature_4, 0u, 0x07u);
+            dst_p[0] |= int_pack_left_shift_u8(temperature_0, 3u, 0xf8u);
+            dst_p[1] |= int_pack_right_shift_u8(temperature_0, 5u, 0x07u);
+            dst_p[1] |= int_pack_left_shift_u8(temperature_1, 3u, 0xf8u);
+            dst_p[2] |= int_pack_right_shift_u8(temperature_1, 5u, 0x07u);
+            dst_p[2] |= int_pack_left_shift_u8(temperature_2, 3u, 0xf8u);
+            dst_p[3] |= int_pack_right_shift_u8(temperature_2, 5u, 0x07u);
+            dst_p[3] |= int_pack_left_shift_u8(temperature_3, 3u, 0xf8u);
+            dst_p[4] |= int_pack_right_shift_u8(temperature_3, 5u, 0x07u);
+            dst_p[4] |= int_pack_left_shift_u8(temperature_4, 3u, 0xf8u);
+            dst_p[5] |= int_pack_right_shift_u8(temperature_4, 5u, 0x07u);
             return BMS_CELLBOARD_DISCHARGE_TEMPERATURE_BYTE_SIZE;
         }
 
         case BMS_CELLBOARD_SET_BALANCING_STATUS_INDEX: {
+            uint16_t target = prv_cellboard_set_balancing_status_target_encode(data->cellboard_set_balancing_status.target);
+            uint16_t threshold = prv_cellboard_set_balancing_status_threshold_encode(data->cellboard_set_balancing_status.threshold);
 
             memset(dst_p, 0, 5);
             dst_p[0] |= int_pack_left_shift_u8(data->cellboard_set_balancing_status.start, 0u, 0x01u);
-            dst_p[0] |= int_pack_right_shift_u16(data->cellboard_set_balancing_status.target, 9u, 0xfeu);
-            dst_p[1] |= int_pack_right_shift_u16(data->cellboard_set_balancing_status.target, 1u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(data->cellboard_set_balancing_status.target, 0u, 0x01u);
-            dst_p[2] |= int_pack_right_shift_u16(data->cellboard_set_balancing_status.threshold, 9u, 0xfeu);
-            dst_p[3] |= int_pack_right_shift_u16(data->cellboard_set_balancing_status.threshold, 1u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u16(data->cellboard_set_balancing_status.threshold, 0u, 0x01u);
+            dst_p[0] |= int_pack_left_shift_u16(target, 1u, 0xfeu);
+            dst_p[1] |= int_pack_right_shift_u16(target, 7u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(target, 15u, 0x01u);
+            dst_p[2] |= int_pack_left_shift_u16(threshold, 1u, 0xfeu);
+            dst_p[3] |= int_pack_right_shift_u16(threshold, 7u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u16(threshold, 15u, 0x01u);
             return BMS_CELLBOARD_SET_BALANCING_STATUS_BYTE_SIZE;
         }
 
@@ -1613,9 +2126,9 @@ int bms_serialize_from_index(
             memset(dst_p, 0, 3);
             dst_p[0] |= int_pack_left_shift_u8(data->cellboard_error.cellboard_id, 0u, 0x07u);
             dst_p[0] |= int_pack_left_shift_u8(data->cellboard_error.group, 3u, 0x78u);
-            dst_p[0] |= int_pack_right_shift_u16(data->cellboard_error.instance, 15u, 0x80u);
-            dst_p[1] |= int_pack_right_shift_u16(data->cellboard_error.instance, 7u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(data->cellboard_error.instance, 0u, 0x7fu);
+            dst_p[0] |= int_pack_left_shift_u16(data->cellboard_error.instance, 7u, 0x80u);
+            dst_p[1] |= int_pack_right_shift_u16(data->cellboard_error.instance, 1u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(data->cellboard_error.instance, 9u, 0x7fu);
             return BMS_CELLBOARD_ERROR_BYTE_SIZE;
         }
 
@@ -2502,76 +3015,90 @@ int bms_deserialize_from_index(
         }
         case BMS_TEMPERATURES_INFO_INDEX: {
             dst_p->temperatures_info.cellboard_id = int_unpack_right_shift_u8(data[0], 0u, 0x07u);
-            dst_p->temperatures_info.min_temp = int_unpack_left_shift_u16(data[0], 11u, 0xf8u);
-            dst_p->temperatures_info.min_temp |= int_unpack_left_shift_u16(data[1], 3u, 0xffu);
-            dst_p->temperatures_info.min_temp |= int_unpack_right_shift_u16(data[2], 0u, 0x07u);
-            dst_p->temperatures_info.max_temp = int_unpack_left_shift_u16(data[2], 11u, 0xf8u);
-            dst_p->temperatures_info.max_temp |= int_unpack_left_shift_u16(data[3], 3u, 0xffu);
-            dst_p->temperatures_info.max_temp |= int_unpack_right_shift_u16(data[4], 0u, 0x07u);
-            dst_p->temperatures_info.avg_temp = int_unpack_left_shift_u16(data[4], 11u, 0xf8u);
-            dst_p->temperatures_info.avg_temp |= int_unpack_left_shift_u16(data[5], 3u, 0xffu);
-            dst_p->temperatures_info.avg_temp |= int_unpack_right_shift_u16(data[6], 0u, 0x07u);
+            uint16_t min_temp_raw = 0;
+            min_temp_raw |= int_unpack_right_shift_u16(data[0], 3u, 0xf8u);
+            min_temp_raw |= int_unpack_left_shift_u16(data[1], 5u, 0xffu);
+            min_temp_raw |= int_unpack_left_shift_u16(data[2], 13u, 0x07u);
+            dst_p->temperatures_info.min_temp = prv_temperatures_info_min_temp_decode(min_temp_raw);
+            uint16_t max_temp_raw = 0;
+            max_temp_raw |= int_unpack_right_shift_u16(data[2], 3u, 0xf8u);
+            max_temp_raw |= int_unpack_left_shift_u16(data[3], 5u, 0xffu);
+            max_temp_raw |= int_unpack_left_shift_u16(data[4], 13u, 0x07u);
+            dst_p->temperatures_info.max_temp = prv_temperatures_info_max_temp_decode(max_temp_raw);
+            uint16_t avg_temp_raw = 0;
+            avg_temp_raw |= int_unpack_right_shift_u16(data[4], 3u, 0xf8u);
+            avg_temp_raw |= int_unpack_left_shift_u16(data[5], 5u, 0xffu);
+            avg_temp_raw |= int_unpack_left_shift_u16(data[6], 13u, 0x07u);
+            dst_p->temperatures_info.avg_temp = prv_temperatures_info_avg_temp_decode(avg_temp_raw);
             return 0;
         }
         case BMS_TEMPERATURES_INDEX: {
             dst_p->temperatures.cellboard_id = int_unpack_right_shift_u8(data[0], 0u, 0x07u);
             dst_p->temperatures.start_index = int_unpack_right_shift_u8(data[0], 3u, 0xf8u);
-            dst_p->temperatures.start_index |= int_unpack_right_shift_u8(data[1], 0u, 0x07u);
-            dst_p->temperatures.temp0 = int_unpack_right_shift_u8(data[1], 3u, 0xf8u);
-            dst_p->temperatures.temp0 |= int_unpack_right_shift_u8(data[2], 0u, 0x07u);
-            dst_p->temperatures.temp1 = int_unpack_right_shift_u8(data[2], 3u, 0xf8u);
-            dst_p->temperatures.temp1 |= int_unpack_right_shift_u8(data[3], 0u, 0x07u);
-            dst_p->temperatures.temp2 = int_unpack_right_shift_u8(data[3], 3u, 0xf8u);
-            dst_p->temperatures.temp2 |= int_unpack_right_shift_u8(data[4], 0u, 0x07u);
-            dst_p->temperatures.temp3 = int_unpack_right_shift_u8(data[4], 3u, 0xf8u);
-            dst_p->temperatures.temp3 |= int_unpack_right_shift_u8(data[5], 0u, 0x07u);
+            dst_p->temperatures.start_index |= int_unpack_left_shift_u8(data[1], 5u, 0x07u);
+            uint8_t temp0_raw = 0;
+            temp0_raw |= int_unpack_right_shift_u8(data[1], 3u, 0xf8u);
+            temp0_raw |= int_unpack_left_shift_u8(data[2], 5u, 0x07u);
+            dst_p->temperatures.temp0 = prv_temperatures_temp0_decode(temp0_raw);
+            uint8_t temp1_raw = 0;
+            temp1_raw |= int_unpack_right_shift_u8(data[2], 3u, 0xf8u);
+            temp1_raw |= int_unpack_left_shift_u8(data[3], 5u, 0x07u);
+            dst_p->temperatures.temp1 = prv_temperatures_temp1_decode(temp1_raw);
+            uint8_t temp2_raw = 0;
+            temp2_raw |= int_unpack_right_shift_u8(data[3], 3u, 0xf8u);
+            temp2_raw |= int_unpack_left_shift_u8(data[4], 5u, 0x07u);
+            dst_p->temperatures.temp2 = prv_temperatures_temp2_decode(temp2_raw);
+            uint8_t temp3_raw = 0;
+            temp3_raw |= int_unpack_right_shift_u8(data[4], 3u, 0xf8u);
+            temp3_raw |= int_unpack_left_shift_u8(data[5], 5u, 0x07u);
+            dst_p->temperatures.temp3 = prv_temperatures_temp3_decode(temp3_raw);
             return 0;
         }
         case BMS_VOLTAGES_INFO_INDEX: {
             dst_p->voltages_info.cellboard_id = int_unpack_right_shift_u8(data[0], 0u, 0x07u);
             uint16_t min_voltage_raw = 0;
-            min_voltage_raw |= int_unpack_left_shift_u16(data[0], 11u, 0xf8u);
-            min_voltage_raw |= int_unpack_left_shift_u16(data[1], 3u, 0xffu);
-            min_voltage_raw |= int_unpack_right_shift_u16(data[2], 0u, 0x07u);
+            min_voltage_raw |= int_unpack_right_shift_u16(data[0], 3u, 0xf8u);
+            min_voltage_raw |= int_unpack_left_shift_u16(data[1], 5u, 0xffu);
+            min_voltage_raw |= int_unpack_left_shift_u16(data[2], 13u, 0x07u);
             dst_p->voltages_info.min_voltage = prv_voltages_info_min_voltage_decode(min_voltage_raw);
             uint16_t max_voltage_raw = 0;
-            max_voltage_raw |= int_unpack_left_shift_u16(data[2], 11u, 0xf8u);
-            max_voltage_raw |= int_unpack_left_shift_u16(data[3], 3u, 0xffu);
-            max_voltage_raw |= int_unpack_right_shift_u16(data[4], 0u, 0x07u);
+            max_voltage_raw |= int_unpack_right_shift_u16(data[2], 3u, 0xf8u);
+            max_voltage_raw |= int_unpack_left_shift_u16(data[3], 5u, 0xffu);
+            max_voltage_raw |= int_unpack_left_shift_u16(data[4], 13u, 0x07u);
             dst_p->voltages_info.max_voltage = prv_voltages_info_max_voltage_decode(max_voltage_raw);
             uint16_t avg_voltage_raw = 0;
-            avg_voltage_raw |= int_unpack_left_shift_u16(data[4], 11u, 0xf8u);
-            avg_voltage_raw |= int_unpack_left_shift_u16(data[5], 3u, 0xffu);
-            avg_voltage_raw |= int_unpack_right_shift_u16(data[6], 0u, 0x07u);
+            avg_voltage_raw |= int_unpack_right_shift_u16(data[4], 3u, 0xf8u);
+            avg_voltage_raw |= int_unpack_left_shift_u16(data[5], 5u, 0xffu);
+            avg_voltage_raw |= int_unpack_left_shift_u16(data[6], 13u, 0x07u);
             dst_p->voltages_info.avg_voltage = prv_voltages_info_avg_voltage_decode(avg_voltage_raw);
             return 0;
         }
         case BMS_VOLTAGES_INDEX: {
             dst_p->voltages.cellboard_id = int_unpack_right_shift_u8(data[0], 0u, 0x07u);
             dst_p->voltages.start_index = int_unpack_right_shift_u8(data[0], 3u, 0xf8u);
-            dst_p->voltages.start_index |= int_unpack_right_shift_u8(data[1], 0u, 0x07u);
+            dst_p->voltages.start_index |= int_unpack_left_shift_u8(data[1], 5u, 0x07u);
             uint16_t voltage0_raw = 0;
-            voltage0_raw |= int_unpack_left_shift_u16(data[1], 11u, 0xf8u);
-            voltage0_raw |= int_unpack_left_shift_u16(data[2], 3u, 0xffu);
-            voltage0_raw |= int_unpack_right_shift_u16(data[3], 0u, 0x07u);
+            voltage0_raw |= int_unpack_right_shift_u16(data[1], 3u, 0xf8u);
+            voltage0_raw |= int_unpack_left_shift_u16(data[2], 5u, 0xffu);
+            voltage0_raw |= int_unpack_left_shift_u16(data[3], 13u, 0x07u);
             dst_p->voltages.voltage0 = prv_voltages_voltage0_decode(voltage0_raw);
             uint16_t voltage1_raw = 0;
-            voltage1_raw |= int_unpack_left_shift_u16(data[3], 11u, 0xf8u);
-            voltage1_raw |= int_unpack_left_shift_u16(data[4], 3u, 0xffu);
-            voltage1_raw |= int_unpack_right_shift_u16(data[5], 0u, 0x07u);
+            voltage1_raw |= int_unpack_right_shift_u16(data[3], 3u, 0xf8u);
+            voltage1_raw |= int_unpack_left_shift_u16(data[4], 5u, 0xffu);
+            voltage1_raw |= int_unpack_left_shift_u16(data[5], 13u, 0x07u);
             dst_p->voltages.voltage1 = prv_voltages_voltage1_decode(voltage1_raw);
             uint16_t voltage2_raw = 0;
-            voltage2_raw |= int_unpack_left_shift_u16(data[5], 11u, 0xf8u);
-            voltage2_raw |= int_unpack_left_shift_u16(data[6], 3u, 0xffu);
-            voltage2_raw |= int_unpack_right_shift_u16(data[7], 0u, 0x07u);
+            voltage2_raw |= int_unpack_right_shift_u16(data[5], 3u, 0xf8u);
+            voltage2_raw |= int_unpack_left_shift_u16(data[6], 5u, 0xffu);
+            voltage2_raw |= int_unpack_left_shift_u16(data[7], 13u, 0x07u);
             dst_p->voltages.voltage2 = prv_voltages_voltage2_decode(voltage2_raw);
             return 0;
         }
         case BMS_SET_BALANCING_STATUS_INDEX: {
-            dst_p->set_balancing_status.threshold = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->set_balancing_status.threshold |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->set_balancing_status.target = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->set_balancing_status.target |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            dst_p->set_balancing_status.threshold = int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            dst_p->set_balancing_status.threshold |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->set_balancing_status.target = int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            dst_p->set_balancing_status.target |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
             dst_p->set_balancing_status.balancing_status = int_unpack_right_shift_u8(data[4], 0u, 0x01u);
             return 0;
         }
@@ -2634,7 +3161,7 @@ int bms_deserialize_from_index(
             dst_p->cellboard_flash.start = int_unpack_right_shift_u8(data[0], 0u, 0x01u);
             dst_p->cellboard_flash.cellboard_id = int_unpack_right_shift_u8(data[0], 1u, 0x0eu);
             dst_p->cellboard_flash.board_index = int_unpack_right_shift_u8(data[0], 4u, 0xf0u);
-            dst_p->cellboard_flash.board_index |= int_unpack_right_shift_u8(data[1], 0u, 0x0fu);
+            dst_p->cellboard_flash.board_index |= int_unpack_left_shift_u8(data[1], 4u, 0x0fu);
             return 0;
         }
         case BMS_CELLBOARD_FLASH_TX_INDEX: {
@@ -2663,15 +3190,15 @@ int bms_deserialize_from_index(
         }
         case BMS_CELLBOARD_VERSION_INDEX: {
             dst_p->cellboard_version.cellboard_id = int_unpack_right_shift_u8(data[0], 0u, 0x07u);
-            dst_p->cellboard_version.canlib_build_time = int_unpack_left_shift_u32(data[0], 27u, 0xf8u);
-            dst_p->cellboard_version.canlib_build_time |= int_unpack_left_shift_u32(data[1], 19u, 0xffu);
-            dst_p->cellboard_version.canlib_build_time |= int_unpack_left_shift_u32(data[2], 11u, 0xffu);
-            dst_p->cellboard_version.canlib_build_time |= int_unpack_left_shift_u32(data[3], 3u, 0xffu);
-            dst_p->cellboard_version.canlib_build_time |= int_unpack_right_shift_u32(data[4], 0u, 0x07u);
-            dst_p->cellboard_version.component_build_time = int_unpack_left_shift_u32(data[4], 24u, 0xf8u);
-            dst_p->cellboard_version.component_build_time |= int_unpack_left_shift_u32(data[5], 16u, 0xffu);
-            dst_p->cellboard_version.component_build_time |= int_unpack_left_shift_u32(data[6], 8u, 0xffu);
-            dst_p->cellboard_version.component_build_time |= int_unpack_right_shift_u32(data[7], 0u, 0xffu);
+            dst_p->cellboard_version.canlib_build_time = int_unpack_right_shift_u32(data[0], 3u, 0xf8u);
+            dst_p->cellboard_version.canlib_build_time |= int_unpack_left_shift_u32(data[1], 5u, 0xffu);
+            dst_p->cellboard_version.canlib_build_time |= int_unpack_left_shift_u32(data[2], 13u, 0xffu);
+            dst_p->cellboard_version.canlib_build_time |= int_unpack_left_shift_u32(data[3], 21u, 0xffu);
+            dst_p->cellboard_version.canlib_build_time |= int_unpack_left_shift_u32(data[4], 29u, 0x07u);
+            dst_p->cellboard_version.component_build_time = int_unpack_right_shift_u32(data[4], 3u, 0xf8u);
+            dst_p->cellboard_version.component_build_time |= int_unpack_left_shift_u32(data[5], 5u, 0xffu);
+            dst_p->cellboard_version.component_build_time |= int_unpack_left_shift_u32(data[6], 13u, 0xffu);
+            dst_p->cellboard_version.component_build_time |= int_unpack_left_shift_u32(data[7], 21u, 0xffu);
             return 0;
         }
         case BMS_CELLBOARD_STATUS_INDEX: {
@@ -2682,50 +3209,78 @@ int bms_deserialize_from_index(
         case BMS_CELLBOARD_CELLS_VOLTAGE_INDEX: {
             dst_p->cellboard_cells_voltage.cellboard_id = int_unpack_right_shift_u8(data[0], 0u, 0x07u);
             dst_p->cellboard_cells_voltage.offset = int_unpack_right_shift_u8(data[0], 3u, 0xf8u);
-            dst_p->cellboard_cells_voltage.voltage_0 = int_unpack_left_shift_u16(data[1], 8u, 0xffu);
-            dst_p->cellboard_cells_voltage.voltage_0 |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
-            dst_p->cellboard_cells_voltage.voltage_1 = int_unpack_left_shift_u16(data[3], 8u, 0xffu);
-            dst_p->cellboard_cells_voltage.voltage_1 |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
-            dst_p->cellboard_cells_voltage.voltage_2 = int_unpack_left_shift_u16(data[5], 8u, 0xffu);
-            dst_p->cellboard_cells_voltage.voltage_2 |= int_unpack_right_shift_u16(data[6], 0u, 0xffu);
+            uint16_t voltage_0_raw = 0;
+            voltage_0_raw |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
+            voltage_0_raw |= int_unpack_left_shift_u16(data[2], 8u, 0xffu);
+            dst_p->cellboard_cells_voltage.voltage_0 = prv_cellboard_cells_voltage_voltage_0_decode(voltage_0_raw);
+            uint16_t voltage_1_raw = 0;
+            voltage_1_raw |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            voltage_1_raw |= int_unpack_left_shift_u16(data[4], 8u, 0xffu);
+            dst_p->cellboard_cells_voltage.voltage_1 = prv_cellboard_cells_voltage_voltage_1_decode(voltage_1_raw);
+            uint16_t voltage_2_raw = 0;
+            voltage_2_raw |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            voltage_2_raw |= int_unpack_left_shift_u16(data[6], 8u, 0xffu);
+            dst_p->cellboard_cells_voltage.voltage_2 = prv_cellboard_cells_voltage_voltage_2_decode(voltage_2_raw);
             return 0;
         }
         case BMS_CELLBOARD_CELLS_TEMPERATURE_INDEX: {
             dst_p->cellboard_cells_temperature.cellboard_id = int_unpack_right_shift_u8(data[0], 0u, 0x07u);
             dst_p->cellboard_cells_temperature.offset = int_unpack_right_shift_u8(data[0], 3u, 0xf8u);
-            dst_p->cellboard_cells_temperature.offset |= int_unpack_right_shift_u8(data[1], 0u, 0x01u);
-            dst_p->cellboard_cells_temperature.temperature_0 = int_unpack_right_shift_u8(data[1], 1u, 0xfeu);
-            dst_p->cellboard_cells_temperature.temperature_0 |= int_unpack_right_shift_u8(data[2], 0u, 0x01u);
-            dst_p->cellboard_cells_temperature.temperature_1 = int_unpack_right_shift_u8(data[2], 1u, 0xfeu);
-            dst_p->cellboard_cells_temperature.temperature_1 |= int_unpack_right_shift_u8(data[3], 0u, 0x01u);
-            dst_p->cellboard_cells_temperature.temperature_2 = int_unpack_right_shift_u8(data[3], 1u, 0xfeu);
-            dst_p->cellboard_cells_temperature.temperature_2 |= int_unpack_right_shift_u8(data[4], 0u, 0x01u);
-            dst_p->cellboard_cells_temperature.temperature_3 = int_unpack_right_shift_u8(data[4], 1u, 0xfeu);
-            dst_p->cellboard_cells_temperature.temperature_3 |= int_unpack_right_shift_u8(data[5], 0u, 0x01u);
+            dst_p->cellboard_cells_temperature.offset |= int_unpack_left_shift_u8(data[1], 5u, 0x01u);
+            uint8_t temperature_0_raw = 0;
+            temperature_0_raw |= int_unpack_right_shift_u8(data[1], 1u, 0xfeu);
+            temperature_0_raw |= int_unpack_left_shift_u8(data[2], 7u, 0x01u);
+            dst_p->cellboard_cells_temperature.temperature_0 = prv_cellboard_cells_temperature_temperature_0_decode(temperature_0_raw);
+            uint8_t temperature_1_raw = 0;
+            temperature_1_raw |= int_unpack_right_shift_u8(data[2], 1u, 0xfeu);
+            temperature_1_raw |= int_unpack_left_shift_u8(data[3], 7u, 0x01u);
+            dst_p->cellboard_cells_temperature.temperature_1 = prv_cellboard_cells_temperature_temperature_1_decode(temperature_1_raw);
+            uint8_t temperature_2_raw = 0;
+            temperature_2_raw |= int_unpack_right_shift_u8(data[3], 1u, 0xfeu);
+            temperature_2_raw |= int_unpack_left_shift_u8(data[4], 7u, 0x01u);
+            dst_p->cellboard_cells_temperature.temperature_2 = prv_cellboard_cells_temperature_temperature_2_decode(temperature_2_raw);
+            uint8_t temperature_3_raw = 0;
+            temperature_3_raw |= int_unpack_right_shift_u8(data[4], 1u, 0xfeu);
+            temperature_3_raw |= int_unpack_left_shift_u8(data[5], 7u, 0x01u);
+            dst_p->cellboard_cells_temperature.temperature_3 = prv_cellboard_cells_temperature_temperature_3_decode(temperature_3_raw);
             return 0;
         }
         case BMS_CELLBOARD_DISCHARGE_TEMPERATURE_INDEX: {
             dst_p->cellboard_discharge_temperature.cellboard_id = int_unpack_right_shift_u8(data[0], 0u, 0x07u);
-            dst_p->cellboard_discharge_temperature.temperature_0 = int_unpack_right_shift_u8(data[0], 3u, 0xf8u);
-            dst_p->cellboard_discharge_temperature.temperature_0 |= int_unpack_right_shift_u8(data[1], 0u, 0x07u);
-            dst_p->cellboard_discharge_temperature.temperature_1 = int_unpack_right_shift_u8(data[1], 3u, 0xf8u);
-            dst_p->cellboard_discharge_temperature.temperature_1 |= int_unpack_right_shift_u8(data[2], 0u, 0x07u);
-            dst_p->cellboard_discharge_temperature.temperature_2 = int_unpack_right_shift_u8(data[2], 3u, 0xf8u);
-            dst_p->cellboard_discharge_temperature.temperature_2 |= int_unpack_right_shift_u8(data[3], 0u, 0x07u);
-            dst_p->cellboard_discharge_temperature.temperature_3 = int_unpack_right_shift_u8(data[3], 3u, 0xf8u);
-            dst_p->cellboard_discharge_temperature.temperature_3 |= int_unpack_right_shift_u8(data[4], 0u, 0x07u);
-            dst_p->cellboard_discharge_temperature.temperature_4 = int_unpack_right_shift_u8(data[4], 3u, 0xf8u);
-            dst_p->cellboard_discharge_temperature.temperature_4 |= int_unpack_right_shift_u8(data[5], 0u, 0x07u);
+            uint8_t temperature_0_raw = 0;
+            temperature_0_raw |= int_unpack_right_shift_u8(data[0], 3u, 0xf8u);
+            temperature_0_raw |= int_unpack_left_shift_u8(data[1], 5u, 0x07u);
+            dst_p->cellboard_discharge_temperature.temperature_0 = prv_cellboard_discharge_temperature_temperature_0_decode(temperature_0_raw);
+            uint8_t temperature_1_raw = 0;
+            temperature_1_raw |= int_unpack_right_shift_u8(data[1], 3u, 0xf8u);
+            temperature_1_raw |= int_unpack_left_shift_u8(data[2], 5u, 0x07u);
+            dst_p->cellboard_discharge_temperature.temperature_1 = prv_cellboard_discharge_temperature_temperature_1_decode(temperature_1_raw);
+            uint8_t temperature_2_raw = 0;
+            temperature_2_raw |= int_unpack_right_shift_u8(data[2], 3u, 0xf8u);
+            temperature_2_raw |= int_unpack_left_shift_u8(data[3], 5u, 0x07u);
+            dst_p->cellboard_discharge_temperature.temperature_2 = prv_cellboard_discharge_temperature_temperature_2_decode(temperature_2_raw);
+            uint8_t temperature_3_raw = 0;
+            temperature_3_raw |= int_unpack_right_shift_u8(data[3], 3u, 0xf8u);
+            temperature_3_raw |= int_unpack_left_shift_u8(data[4], 5u, 0x07u);
+            dst_p->cellboard_discharge_temperature.temperature_3 = prv_cellboard_discharge_temperature_temperature_3_decode(temperature_3_raw);
+            uint8_t temperature_4_raw = 0;
+            temperature_4_raw |= int_unpack_right_shift_u8(data[4], 3u, 0xf8u);
+            temperature_4_raw |= int_unpack_left_shift_u8(data[5], 5u, 0x07u);
+            dst_p->cellboard_discharge_temperature.temperature_4 = prv_cellboard_discharge_temperature_temperature_4_decode(temperature_4_raw);
             return 0;
         }
         case BMS_CELLBOARD_SET_BALANCING_STATUS_INDEX: {
             dst_p->cellboard_set_balancing_status.start = int_unpack_right_shift_u8(data[0], 0u, 0x01u);
-            dst_p->cellboard_set_balancing_status.target = int_unpack_left_shift_u16(data[0], 9u, 0xfeu);
-            dst_p->cellboard_set_balancing_status.target |= int_unpack_left_shift_u16(data[1], 1u, 0xffu);
-            dst_p->cellboard_set_balancing_status.target |= int_unpack_right_shift_u16(data[2], 0u, 0x01u);
-            dst_p->cellboard_set_balancing_status.threshold = int_unpack_left_shift_u16(data[2], 9u, 0xfeu);
-            dst_p->cellboard_set_balancing_status.threshold |= int_unpack_left_shift_u16(data[3], 1u, 0xffu);
-            dst_p->cellboard_set_balancing_status.threshold |= int_unpack_right_shift_u16(data[4], 0u, 0x01u);
+            uint16_t target_raw = 0;
+            target_raw |= int_unpack_right_shift_u16(data[0], 1u, 0xfeu);
+            target_raw |= int_unpack_left_shift_u16(data[1], 7u, 0xffu);
+            target_raw |= int_unpack_left_shift_u16(data[2], 15u, 0x01u);
+            dst_p->cellboard_set_balancing_status.target = prv_cellboard_set_balancing_status_target_decode(target_raw);
+            uint16_t threshold_raw = 0;
+            threshold_raw |= int_unpack_right_shift_u16(data[2], 1u, 0xfeu);
+            threshold_raw |= int_unpack_left_shift_u16(data[3], 7u, 0xffu);
+            threshold_raw |= int_unpack_left_shift_u16(data[4], 15u, 0x01u);
+            dst_p->cellboard_set_balancing_status.threshold = prv_cellboard_set_balancing_status_threshold_decode(threshold_raw);
             return 0;
         }
         case BMS_CELLBOARD_BALANCING_STATUS_INDEX: {
@@ -2760,9 +3315,9 @@ int bms_deserialize_from_index(
         case BMS_CELLBOARD_ERROR_INDEX: {
             dst_p->cellboard_error.cellboard_id = int_unpack_right_shift_u8(data[0], 0u, 0x07u);
             dst_p->cellboard_error.group = int_unpack_right_shift_u8(data[0], 3u, 0x78u);
-            dst_p->cellboard_error.instance = int_unpack_left_shift_u16(data[0], 15u, 0x80u);
-            dst_p->cellboard_error.instance |= int_unpack_left_shift_u16(data[1], 7u, 0xffu);
-            dst_p->cellboard_error.instance |= int_unpack_right_shift_u16(data[2], 0u, 0x7fu);
+            dst_p->cellboard_error.instance = int_unpack_right_shift_u16(data[0], 7u, 0x80u);
+            dst_p->cellboard_error.instance |= int_unpack_left_shift_u16(data[1], 1u, 0xffu);
+            dst_p->cellboard_error.instance |= int_unpack_left_shift_u16(data[2], 9u, 0x7fu);
             return 0;
         }
 

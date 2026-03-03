@@ -4,6 +4,7 @@
 #define SECONDARY_NETWORK_H
 
 #include "can-internal.h"
+#include "can-version.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -529,95 +530,13 @@ enum SecondaryMessageIndex {
 
 /*! @} */
 
-/*! \defgroup CAN_Signal_Choices Signal Choice Macros
- *  \brief Enumerated values for specific signals.
- *  @{ */
-#define SECONDARY_LINK_DEFORMATION_DEBUG_VOLTAGES_WHEEL_ID_FL_CHOICE (0u)
-#define SECONDARY_LINK_DEFORMATION_DEBUG_VOLTAGES_WHEEL_ID_FR_CHOICE (1u)
-#define SECONDARY_LINK_DEFORMATION_DEBUG_VOLTAGES_WHEEL_ID_RL_CHOICE (2u)
-#define SECONDARY_LINK_DEFORMATION_DEBUG_VOLTAGES_WHEEL_ID_RR_CHOICE (3u)
-
-#define SECONDARY_LINK_DEFORMATION_DEBUG_VOLTAGES_ROD_ID_F1011_CHOICE (0u)
-#define SECONDARY_LINK_DEFORMATION_DEBUG_VOLTAGES_ROD_ID_F36_CHOICE (1u)
-#define SECONDARY_LINK_DEFORMATION_DEBUG_VOLTAGES_ROD_ID_F46_CHOICE (2u)
-#define SECONDARY_LINK_DEFORMATION_DEBUG_VOLTAGES_ROD_ID_F27_CHOICE (3u)
-#define SECONDARY_LINK_DEFORMATION_DEBUG_VOLTAGES_ROD_ID_F17_CHOICE (4u)
-#define SECONDARY_LINK_DEFORMATION_DEBUG_VOLTAGES_ROD_ID_F58_CHOICE (5u)
-
-#define SECONDARY_LINK_DEFORMATION_FL_WHEEL_ROD_ID_F1011_CHOICE (0u)
-#define SECONDARY_LINK_DEFORMATION_FL_WHEEL_ROD_ID_F36_CHOICE (1u)
-#define SECONDARY_LINK_DEFORMATION_FL_WHEEL_ROD_ID_F46_CHOICE (2u)
-#define SECONDARY_LINK_DEFORMATION_FL_WHEEL_ROD_ID_F27_CHOICE (3u)
-#define SECONDARY_LINK_DEFORMATION_FL_WHEEL_ROD_ID_F17_CHOICE (4u)
-#define SECONDARY_LINK_DEFORMATION_FL_WHEEL_ROD_ID_F58_CHOICE (5u)
-
-#define SECONDARY_LINK_DEFORMATION_FR_WHEEL_ROD_ID_F1011_CHOICE (0u)
-#define SECONDARY_LINK_DEFORMATION_FR_WHEEL_ROD_ID_F36_CHOICE (1u)
-#define SECONDARY_LINK_DEFORMATION_FR_WHEEL_ROD_ID_F46_CHOICE (2u)
-#define SECONDARY_LINK_DEFORMATION_FR_WHEEL_ROD_ID_F27_CHOICE (3u)
-#define SECONDARY_LINK_DEFORMATION_FR_WHEEL_ROD_ID_F17_CHOICE (4u)
-#define SECONDARY_LINK_DEFORMATION_FR_WHEEL_ROD_ID_F58_CHOICE (5u)
-
-#define SECONDARY_LINK_DEFORMATION_RL_WHEEL_ROD_ID_F1011_CHOICE (0u)
-#define SECONDARY_LINK_DEFORMATION_RL_WHEEL_ROD_ID_F36_CHOICE (1u)
-#define SECONDARY_LINK_DEFORMATION_RL_WHEEL_ROD_ID_F46_CHOICE (2u)
-#define SECONDARY_LINK_DEFORMATION_RL_WHEEL_ROD_ID_F27_CHOICE (3u)
-#define SECONDARY_LINK_DEFORMATION_RL_WHEEL_ROD_ID_F17_CHOICE (4u)
-#define SECONDARY_LINK_DEFORMATION_RL_WHEEL_ROD_ID_F58_CHOICE (5u)
-
-#define SECONDARY_LINK_DEFORMATION_RR_WHEEL_ROD_ID_F1011_CHOICE (0u)
-#define SECONDARY_LINK_DEFORMATION_RR_WHEEL_ROD_ID_F36_CHOICE (1u)
-#define SECONDARY_LINK_DEFORMATION_RR_WHEEL_ROD_ID_F46_CHOICE (2u)
-#define SECONDARY_LINK_DEFORMATION_RR_WHEEL_ROD_ID_F27_CHOICE (3u)
-#define SECONDARY_LINK_DEFORMATION_RR_WHEEL_ROD_ID_F17_CHOICE (4u)
-#define SECONDARY_LINK_DEFORMATION_RR_WHEEL_ROD_ID_F58_CHOICE (5u)
-
-#define SECONDARY_DEBUG_SIGNAL_5_DEVICE_ID_HV_MAINBOARD_CHOICE (0u)
-#define SECONDARY_DEBUG_SIGNAL_5_DEVICE_ID_HV_CELLBOARD_CHOICE (1u)
-#define SECONDARY_DEBUG_SIGNAL_5_DEVICE_ID_LV_CHOICE (2u)
-#define SECONDARY_DEBUG_SIGNAL_5_DEVICE_ID_ECU_CHOICE (3u)
-#define SECONDARY_DEBUG_SIGNAL_5_DEVICE_ID_TLM_CHOICE (4u)
-#define SECONDARY_DEBUG_SIGNAL_5_DEVICE_ID_TRACTION_CONTROL_CHOICE (5u)
-#define SECONDARY_DEBUG_SIGNAL_5_DEVICE_ID_STEEERING_WHEEL_CHOICE (6u)
-#define SECONDARY_DEBUG_SIGNAL_5_DEVICE_ID_HANDCART_CHOICE (7u)
-#define SECONDARY_DEBUG_SIGNAL_5_DEVICE_ID_ACQUISINATOR_CHOICE (8u)
-
-#define SECONDARY_DEBUG_SIGNAL_6_DEVICE_ID_HV_MAINBOARD_CHOICE (0u)
-#define SECONDARY_DEBUG_SIGNAL_6_DEVICE_ID_HV_CELLBOARD_CHOICE (1u)
-#define SECONDARY_DEBUG_SIGNAL_6_DEVICE_ID_LV_CHOICE (2u)
-#define SECONDARY_DEBUG_SIGNAL_6_DEVICE_ID_ECU_CHOICE (3u)
-#define SECONDARY_DEBUG_SIGNAL_6_DEVICE_ID_TLM_CHOICE (4u)
-#define SECONDARY_DEBUG_SIGNAL_6_DEVICE_ID_TRACTION_CONTROL_CHOICE (5u)
-#define SECONDARY_DEBUG_SIGNAL_6_DEVICE_ID_STEEERING_WHEEL_CHOICE (6u)
-#define SECONDARY_DEBUG_SIGNAL_6_DEVICE_ID_HANDCART_CHOICE (7u)
-#define SECONDARY_DEBUG_SIGNAL_6_DEVICE_ID_ACQUISINATOR_CHOICE (8u)
-
-#define SECONDARY_DEBUG_SIGNAL_7_DEVICE_ID_HV_MAINBOARD_CHOICE (0u)
-#define SECONDARY_DEBUG_SIGNAL_7_DEVICE_ID_HV_CELLBOARD_CHOICE (1u)
-#define SECONDARY_DEBUG_SIGNAL_7_DEVICE_ID_LV_CHOICE (2u)
-#define SECONDARY_DEBUG_SIGNAL_7_DEVICE_ID_ECU_CHOICE (3u)
-#define SECONDARY_DEBUG_SIGNAL_7_DEVICE_ID_TLM_CHOICE (4u)
-#define SECONDARY_DEBUG_SIGNAL_7_DEVICE_ID_TRACTION_CONTROL_CHOICE (5u)
-#define SECONDARY_DEBUG_SIGNAL_7_DEVICE_ID_STEEERING_WHEEL_CHOICE (6u)
-#define SECONDARY_DEBUG_SIGNAL_7_DEVICE_ID_HANDCART_CHOICE (7u)
-#define SECONDARY_DEBUG_SIGNAL_7_DEVICE_ID_ACQUISINATOR_CHOICE (8u)
-
-#define SECONDARY_DEBUG_SIGNAL_8_DEVICE_ID_HV_MAINBOARD_CHOICE (0u)
-#define SECONDARY_DEBUG_SIGNAL_8_DEVICE_ID_HV_CELLBOARD_CHOICE (1u)
-#define SECONDARY_DEBUG_SIGNAL_8_DEVICE_ID_LV_CHOICE (2u)
-#define SECONDARY_DEBUG_SIGNAL_8_DEVICE_ID_ECU_CHOICE (3u)
-#define SECONDARY_DEBUG_SIGNAL_8_DEVICE_ID_TLM_CHOICE (4u)
-#define SECONDARY_DEBUG_SIGNAL_8_DEVICE_ID_TRACTION_CONTROL_CHOICE (5u)
-#define SECONDARY_DEBUG_SIGNAL_8_DEVICE_ID_STEEERING_WHEEL_CHOICE (6u)
-#define SECONDARY_DEBUG_SIGNAL_8_DEVICE_ID_HANDCART_CHOICE (7u)
-#define SECONDARY_DEBUG_SIGNAL_8_DEVICE_ID_ACQUISINATOR_CHOICE (8u)
-
-/*! @} */
-
 /*! \defgroup CAN_Signal_Enums Signal Choice Enums
  *  \brief Enum types for signal values.
  *  @{ */
-
+/*!
+ * \brief Enum for signal 'wheel_id' in message 'LINK_DEFORMATION_DEBUG_VOLTAGES'
+ *
+ */
 enum SecondaryLinkDeformationDebugVoltagesWheelId {
     SECONDARY_LINK_DEFORMATION_DEBUG_VOLTAGES_WHEEL_ID_FL = 0,
     SECONDARY_LINK_DEFORMATION_DEBUG_VOLTAGES_WHEEL_ID_FR = 1,
@@ -625,6 +544,10 @@ enum SecondaryLinkDeformationDebugVoltagesWheelId {
     SECONDARY_LINK_DEFORMATION_DEBUG_VOLTAGES_WHEEL_ID_RR = 3,
 };
 
+/*!
+ * \brief Enum for signal 'rod_id' in message 'LINK_DEFORMATION_DEBUG_VOLTAGES'
+ *
+ */
 enum SecondaryLinkDeformationDebugVoltagesRodId {
     SECONDARY_LINK_DEFORMATION_DEBUG_VOLTAGES_ROD_ID_F1011 = 0,
     SECONDARY_LINK_DEFORMATION_DEBUG_VOLTAGES_ROD_ID_F36 = 1,
@@ -634,6 +557,10 @@ enum SecondaryLinkDeformationDebugVoltagesRodId {
     SECONDARY_LINK_DEFORMATION_DEBUG_VOLTAGES_ROD_ID_F58 = 5,
 };
 
+/*!
+ * \brief Enum for signal 'rod_id' in message 'LINK_DEFORMATION_FL_WHEEL'
+ *
+ */
 enum SecondaryLinkDeformationFlWheelRodId {
     SECONDARY_LINK_DEFORMATION_FL_WHEEL_ROD_ID_F1011 = 0,
     SECONDARY_LINK_DEFORMATION_FL_WHEEL_ROD_ID_F36 = 1,
@@ -643,6 +570,10 @@ enum SecondaryLinkDeformationFlWheelRodId {
     SECONDARY_LINK_DEFORMATION_FL_WHEEL_ROD_ID_F58 = 5,
 };
 
+/*!
+ * \brief Enum for signal 'rod_id' in message 'LINK_DEFORMATION_FR_WHEEL'
+ *
+ */
 enum SecondaryLinkDeformationFrWheelRodId {
     SECONDARY_LINK_DEFORMATION_FR_WHEEL_ROD_ID_F1011 = 0,
     SECONDARY_LINK_DEFORMATION_FR_WHEEL_ROD_ID_F36 = 1,
@@ -652,6 +583,10 @@ enum SecondaryLinkDeformationFrWheelRodId {
     SECONDARY_LINK_DEFORMATION_FR_WHEEL_ROD_ID_F58 = 5,
 };
 
+/*!
+ * \brief Enum for signal 'rod_id' in message 'LINK_DEFORMATION_RL_WHEEL'
+ *
+ */
 enum SecondaryLinkDeformationRlWheelRodId {
     SECONDARY_LINK_DEFORMATION_RL_WHEEL_ROD_ID_F1011 = 0,
     SECONDARY_LINK_DEFORMATION_RL_WHEEL_ROD_ID_F36 = 1,
@@ -661,6 +596,10 @@ enum SecondaryLinkDeformationRlWheelRodId {
     SECONDARY_LINK_DEFORMATION_RL_WHEEL_ROD_ID_F58 = 5,
 };
 
+/*!
+ * \brief Enum for signal 'rod_id' in message 'LINK_DEFORMATION_RR_WHEEL'
+ *
+ */
 enum SecondaryLinkDeformationRrWheelRodId {
     SECONDARY_LINK_DEFORMATION_RR_WHEEL_ROD_ID_F1011 = 0,
     SECONDARY_LINK_DEFORMATION_RR_WHEEL_ROD_ID_F36 = 1,
@@ -670,6 +609,10 @@ enum SecondaryLinkDeformationRrWheelRodId {
     SECONDARY_LINK_DEFORMATION_RR_WHEEL_ROD_ID_F58 = 5,
 };
 
+/*!
+ * \brief Enum for signal 'device_id' in message 'DEBUG_SIGNAL_5'
+ *
+ */
 enum SecondaryDebugSignal5DeviceId {
     SECONDARY_DEBUG_SIGNAL_5_DEVICE_ID_HV_MAINBOARD = 0,
     SECONDARY_DEBUG_SIGNAL_5_DEVICE_ID_HV_CELLBOARD = 1,
@@ -682,6 +625,10 @@ enum SecondaryDebugSignal5DeviceId {
     SECONDARY_DEBUG_SIGNAL_5_DEVICE_ID_ACQUISINATOR = 8,
 };
 
+/*!
+ * \brief Enum for signal 'device_id' in message 'DEBUG_SIGNAL_6'
+ *
+ */
 enum SecondaryDebugSignal6DeviceId {
     SECONDARY_DEBUG_SIGNAL_6_DEVICE_ID_HV_MAINBOARD = 0,
     SECONDARY_DEBUG_SIGNAL_6_DEVICE_ID_HV_CELLBOARD = 1,
@@ -694,6 +641,10 @@ enum SecondaryDebugSignal6DeviceId {
     SECONDARY_DEBUG_SIGNAL_6_DEVICE_ID_ACQUISINATOR = 8,
 };
 
+/*!
+ * \brief Enum for signal 'device_id' in message 'DEBUG_SIGNAL_7'
+ *
+ */
 enum SecondaryDebugSignal7DeviceId {
     SECONDARY_DEBUG_SIGNAL_7_DEVICE_ID_HV_MAINBOARD = 0,
     SECONDARY_DEBUG_SIGNAL_7_DEVICE_ID_HV_CELLBOARD = 1,
@@ -706,6 +657,10 @@ enum SecondaryDebugSignal7DeviceId {
     SECONDARY_DEBUG_SIGNAL_7_DEVICE_ID_ACQUISINATOR = 8,
 };
 
+/*!
+ * \brief Enum for signal 'device_id' in message 'DEBUG_SIGNAL_8'
+ *
+ */
 enum SecondaryDebugSignal8DeviceId {
     SECONDARY_DEBUG_SIGNAL_8_DEVICE_ID_HV_MAINBOARD = 0,
     SECONDARY_DEBUG_SIGNAL_8_DEVICE_ID_HV_CELLBOARD = 1,
@@ -738,7 +693,7 @@ struct CANLIB_PACKING SecondaryAcquisinatorJmpToBlt {
 
     /*!
  * \brief acquisinatore_id
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint8_t acquisinatore_id;
@@ -1652,14 +1607,14 @@ struct CANLIB_PACKING SecondaryAcquisinatorVersion {
 
     /*!
  * \brief acquisinator_id
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint8_t acquisinator_id;
 
     /*!
  * \brief canlib_build_time
- * \details
+ *
  *  Scale: 1.0, Offset: 8
  */
     uint32_t canlib_build_time;
@@ -1671,27 +1626,29 @@ struct CANLIB_PACKING SecondaryAcquisinatorVersion {
 /*!
  * \brief Signals in CAN message: IMU_ANGULAR_RATE
  *
+ * \details Inertial Measurement Unit [x,y,z]-axis angular rate value. 0.01dps per bit, Big-Endian, 16bit Total, signed
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryImuAngularRate {
 
     /*!
  * \brief x
- * \details
+ *
  *  Scale: 0.01, Offset: 7
  */
     float x;
 
     /*!
  * \brief y
- * \details
+ *
  *  Scale: 0.01, Offset: 23
  */
     float y;
 
     /*!
  * \brief z
- * \details
+ *
  *  Scale: 0.01, Offset: 39
  */
     float z;
@@ -1703,34 +1660,36 @@ struct CANLIB_PACKING SecondaryImuAngularRate {
 /*!
  * \brief Signals in CAN message: IMU_ACCELERATION
  *
+ * \details Inertial Measurement Unit [x,y,z]-axis acceleration value. 0.01g per bit, Big-Endian, 16bit Total, signed
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryImuAcceleration {
 
     /*!
  * \brief x
- * \details
+ *
  *  Scale: 0.01, Offset: 7
  */
     float x;
 
     /*!
  * \brief y
- * \details
+ *
  *  Scale: 0.01, Offset: 23
  */
     float y;
 
     /*!
  * \brief z
- * \details
+ *
  *  Scale: 0.01, Offset: 39
  */
     float z;
 
     /*!
  * \brief imu_temperature
- * \details
+ *
  *  Scale: 1.0, Offset: 55
  */
     int16_t imu_temperature;
@@ -1742,34 +1701,36 @@ struct CANLIB_PACKING SecondaryImuAcceleration {
 /*!
  * \brief Signals in CAN message: IRTS_FL_0
  *
+ * \details Front Left wheel InfraRed Temperature Sensor data, channels 1 through 4. 0.1˚C per bit, -100˚C offset, Big-Endian, 16bit Total, unsigned.
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryIrtsFl0 {
 
     /*!
  * \brief channel1
- * \details
+ *
  *  Scale: 0.1, Offset: 7
  */
     float channel1;
 
     /*!
  * \brief channel2
- * \details
+ *
  *  Scale: 0.1, Offset: 23
  */
     float channel2;
 
     /*!
  * \brief channel3
- * \details
+ *
  *  Scale: 0.1, Offset: 39
  */
     float channel3;
 
     /*!
  * \brief channel4
- * \details
+ *
  *  Scale: 0.1, Offset: 55
  */
     float channel4;
@@ -1781,34 +1742,36 @@ struct CANLIB_PACKING SecondaryIrtsFl0 {
 /*!
  * \brief Signals in CAN message: IRTS_FL_1
  *
+ * \details Front Left wheel InfraRed Temperature Sensor data, channels 5 through 8. 0.1˚C per bit, -100˚C offset, Big-Endian, 16bit Total, unsigned.
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryIrtsFl1 {
 
     /*!
  * \brief channel5
- * \details
+ *
  *  Scale: 0.1, Offset: 7
  */
     float channel5;
 
     /*!
  * \brief channel6
- * \details
+ *
  *  Scale: 0.1, Offset: 23
  */
     float channel6;
 
     /*!
  * \brief channel7
- * \details
+ *
  *  Scale: 0.1, Offset: 39
  */
     float channel7;
 
     /*!
  * \brief channel8
- * \details
+ *
  *  Scale: 0.1, Offset: 55
  */
     float channel8;
@@ -1820,34 +1783,36 @@ struct CANLIB_PACKING SecondaryIrtsFl1 {
 /*!
  * \brief Signals in CAN message: IRTS_FL_2
  *
+ * \details Front Left wheel InfraRed Temperature Sensor data, channels 9 through 12. 0.1˚C per bit, -100˚C offset, Big-Endian, 16bit Total, unsigned.
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryIrtsFl2 {
 
     /*!
  * \brief channel9
- * \details
+ *
  *  Scale: 0.1, Offset: 7
  */
     float channel9;
 
     /*!
  * \brief channel10
- * \details
+ *
  *  Scale: 0.1, Offset: 23
  */
     float channel10;
 
     /*!
  * \brief channel11
- * \details
+ *
  *  Scale: 0.1, Offset: 39
  */
     float channel11;
 
     /*!
  * \brief channel12
- * \details
+ *
  *  Scale: 0.1, Offset: 55
  */
     float channel12;
@@ -1859,34 +1824,36 @@ struct CANLIB_PACKING SecondaryIrtsFl2 {
 /*!
  * \brief Signals in CAN message: IRTS_FL_3
  *
+ * \details Front Left wheel InfraRed Temperature Sensor data, channels 13 through 16. 0.1˚C per bit, -100˚C offset, Big-Endian, 16bit Total, unsigned.
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryIrtsFl3 {
 
     /*!
  * \brief channel13
- * \details
+ *
  *  Scale: 0.1, Offset: 7
  */
     float channel13;
 
     /*!
  * \brief channel14
- * \details
+ *
  *  Scale: 0.1, Offset: 23
  */
     float channel14;
 
     /*!
  * \brief channel15
- * \details
+ *
  *  Scale: 0.1, Offset: 39
  */
     float channel15;
 
     /*!
  * \brief channel16
- * \details
+ *
  *  Scale: 0.1, Offset: 55
  */
     float channel16;
@@ -1898,34 +1865,36 @@ struct CANLIB_PACKING SecondaryIrtsFl3 {
 /*!
  * \brief Signals in CAN message: IRTS_FR_0
  *
+ * \details Front Right wheel InfraRed Temperature Sensor data, channels 1 through 4. 0.1˚C per bit, -100˚C offset, Big-Endian, 16bit Total, unsigned.
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryIrtsFr0 {
 
     /*!
  * \brief channel1
- * \details
+ *
  *  Scale: 0.1, Offset: 7
  */
     float channel1;
 
     /*!
  * \brief channel2
- * \details
+ *
  *  Scale: 0.1, Offset: 23
  */
     float channel2;
 
     /*!
  * \brief channel3
- * \details
+ *
  *  Scale: 0.1, Offset: 39
  */
     float channel3;
 
     /*!
  * \brief channel4
- * \details
+ *
  *  Scale: 0.1, Offset: 55
  */
     float channel4;
@@ -1937,34 +1906,36 @@ struct CANLIB_PACKING SecondaryIrtsFr0 {
 /*!
  * \brief Signals in CAN message: IRTS_FR_1
  *
+ * \details Front Right wheel InfraRed Temperature Sensor data, channels 5 through 8. 0.1˚C per bit, -100˚C offset, Big-Endian, 16bit Total, unsigned.
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryIrtsFr1 {
 
     /*!
  * \brief channel5
- * \details
+ *
  *  Scale: 0.1, Offset: 7
  */
     float channel5;
 
     /*!
  * \brief channel6
- * \details
+ *
  *  Scale: 0.1, Offset: 23
  */
     float channel6;
 
     /*!
  * \brief channel7
- * \details
+ *
  *  Scale: 0.1, Offset: 39
  */
     float channel7;
 
     /*!
  * \brief channel8
- * \details
+ *
  *  Scale: 0.1, Offset: 55
  */
     float channel8;
@@ -1976,34 +1947,36 @@ struct CANLIB_PACKING SecondaryIrtsFr1 {
 /*!
  * \brief Signals in CAN message: IRTS_FR_2
  *
+ * \details Front Right wheel InfraRed Temperature Sensor data, channels 9 through 12. 0.1˚C per bit, -100˚C offset, Big-Endian, 16bit Total, unsigned.
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryIrtsFr2 {
 
     /*!
  * \brief channel9
- * \details
+ *
  *  Scale: 0.1, Offset: 7
  */
     float channel9;
 
     /*!
  * \brief channel10
- * \details
+ *
  *  Scale: 0.1, Offset: 23
  */
     float channel10;
 
     /*!
  * \brief channel11
- * \details
+ *
  *  Scale: 0.1, Offset: 39
  */
     float channel11;
 
     /*!
  * \brief channel12
- * \details
+ *
  *  Scale: 0.1, Offset: 55
  */
     float channel12;
@@ -2015,34 +1988,36 @@ struct CANLIB_PACKING SecondaryIrtsFr2 {
 /*!
  * \brief Signals in CAN message: IRTS_FR_3
  *
+ * \details Front Right wheel InfraRed Temperature Sensor data, channels 13 through 16. 0.1˚C per bit, -100˚C offset, Big-Endian, 16bit Total, unsigned.
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryIrtsFr3 {
 
     /*!
  * \brief channel13
- * \details
+ *
  *  Scale: 0.1, Offset: 7
  */
     float channel13;
 
     /*!
  * \brief channel14
- * \details
+ *
  *  Scale: 0.1, Offset: 23
  */
     float channel14;
 
     /*!
  * \brief channel15
- * \details
+ *
  *  Scale: 0.1, Offset: 39
  */
     float channel15;
 
     /*!
  * \brief channel16
- * \details
+ *
  *  Scale: 0.1, Offset: 55
  */
     float channel16;
@@ -2054,34 +2029,36 @@ struct CANLIB_PACKING SecondaryIrtsFr3 {
 /*!
  * \brief Signals in CAN message: IRTS_RL_0
  *
+ * \details Rear Left wheel InfraRed Temperature Sensor data, channels 1 through 4. 0.1˚C per bit, -100˚C offset, Big-Endian, 16bit Total, unsigned.
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryIrtsRl0 {
 
     /*!
  * \brief channel1
- * \details
+ *
  *  Scale: 0.1, Offset: 7
  */
     float channel1;
 
     /*!
  * \brief channel2
- * \details
+ *
  *  Scale: 0.1, Offset: 23
  */
     float channel2;
 
     /*!
  * \brief channel3
- * \details
+ *
  *  Scale: 0.1, Offset: 39
  */
     float channel3;
 
     /*!
  * \brief channel4
- * \details
+ *
  *  Scale: 0.1, Offset: 55
  */
     float channel4;
@@ -2093,34 +2070,36 @@ struct CANLIB_PACKING SecondaryIrtsRl0 {
 /*!
  * \brief Signals in CAN message: IRTS_RL_1
  *
+ * \details Rear Left wheel InfraRed Temperature Sensor data, channels 5 through 8. 0.1˚C per bit, -100˚C offset, Big-Endian, 16bit Total, unsigned.
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryIrtsRl1 {
 
     /*!
  * \brief channel5
- * \details
+ *
  *  Scale: 0.1, Offset: 7
  */
     float channel5;
 
     /*!
  * \brief channel6
- * \details
+ *
  *  Scale: 0.1, Offset: 23
  */
     float channel6;
 
     /*!
  * \brief channel7
- * \details
+ *
  *  Scale: 0.1, Offset: 39
  */
     float channel7;
 
     /*!
  * \brief channel8
- * \details
+ *
  *  Scale: 0.1, Offset: 55
  */
     float channel8;
@@ -2132,34 +2111,36 @@ struct CANLIB_PACKING SecondaryIrtsRl1 {
 /*!
  * \brief Signals in CAN message: IRTS_RL_2
  *
+ * \details Rear Left wheel InfraRed Temperature Sensor data, channels 9 through 12. 0.1˚C per bit, -100˚C offset, Big-Endian, 16bit Total, unsigned.
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryIrtsRl2 {
 
     /*!
  * \brief channel9
- * \details
+ *
  *  Scale: 0.1, Offset: 7
  */
     float channel9;
 
     /*!
  * \brief channel10
- * \details
+ *
  *  Scale: 0.1, Offset: 23
  */
     float channel10;
 
     /*!
  * \brief channel11
- * \details
+ *
  *  Scale: 0.1, Offset: 39
  */
     float channel11;
 
     /*!
  * \brief channel12
- * \details
+ *
  *  Scale: 0.1, Offset: 55
  */
     float channel12;
@@ -2171,34 +2152,36 @@ struct CANLIB_PACKING SecondaryIrtsRl2 {
 /*!
  * \brief Signals in CAN message: IRTS_RL_3
  *
+ * \details Rear Left wheel InfraRed Temperature Sensor data, channels 13 through 16. 0.1˚C per bit, -100˚C offset, Big-Endian, 16bit Total, unsigned.
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryIrtsRl3 {
 
     /*!
  * \brief channel13
- * \details
+ *
  *  Scale: 0.1, Offset: 7
  */
     float channel13;
 
     /*!
  * \brief channel14
- * \details
+ *
  *  Scale: 0.1, Offset: 23
  */
     float channel14;
 
     /*!
  * \brief channel15
- * \details
+ *
  *  Scale: 0.1, Offset: 39
  */
     float channel15;
 
     /*!
  * \brief channel16
- * \details
+ *
  *  Scale: 0.1, Offset: 55
  */
     float channel16;
@@ -2210,34 +2193,36 @@ struct CANLIB_PACKING SecondaryIrtsRl3 {
 /*!
  * \brief Signals in CAN message: IRTS_RR_0
  *
+ * \details Rear Right wheel InfraRed Temperature Sensor data, channels 1 through 4. 0.1˚C per bit, -100˚C offset, Big-Endian, 16bit Total, unsigned.
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryIrtsRr0 {
 
     /*!
  * \brief channel1
- * \details
+ *
  *  Scale: 0.1, Offset: 7
  */
     float channel1;
 
     /*!
  * \brief channel2
- * \details
+ *
  *  Scale: 0.1, Offset: 23
  */
     float channel2;
 
     /*!
  * \brief channel3
- * \details
+ *
  *  Scale: 0.1, Offset: 39
  */
     float channel3;
 
     /*!
  * \brief channel4
- * \details
+ *
  *  Scale: 0.1, Offset: 55
  */
     float channel4;
@@ -2249,34 +2234,36 @@ struct CANLIB_PACKING SecondaryIrtsRr0 {
 /*!
  * \brief Signals in CAN message: IRTS_RR_1
  *
+ * \details Rear Right wheel InfraRed Temperature Sensor data, channels 5 through 8. 0.1˚C per bit, -100˚C offset, Big-Endian, 16bit Total, unsigned.
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryIrtsRr1 {
 
     /*!
  * \brief channel5
- * \details
+ *
  *  Scale: 0.1, Offset: 7
  */
     float channel5;
 
     /*!
  * \brief channel6
- * \details
+ *
  *  Scale: 0.1, Offset: 23
  */
     float channel6;
 
     /*!
  * \brief channel7
- * \details
+ *
  *  Scale: 0.1, Offset: 39
  */
     float channel7;
 
     /*!
  * \brief channel8
- * \details
+ *
  *  Scale: 0.1, Offset: 55
  */
     float channel8;
@@ -2288,34 +2275,36 @@ struct CANLIB_PACKING SecondaryIrtsRr1 {
 /*!
  * \brief Signals in CAN message: IRTS_RR_2
  *
+ * \details Rear Right wheel InfraRed Temperature Sensor data, channels 9 through 12. 0.1˚C per bit, -100˚C offset, Big-Endian, 16bit Total, unsigned.
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryIrtsRr2 {
 
     /*!
  * \brief channel9
- * \details
+ *
  *  Scale: 0.1, Offset: 7
  */
     float channel9;
 
     /*!
  * \brief channel10
- * \details
+ *
  *  Scale: 0.1, Offset: 23
  */
     float channel10;
 
     /*!
  * \brief channel11
- * \details
+ *
  *  Scale: 0.1, Offset: 39
  */
     float channel11;
 
     /*!
  * \brief channel12
- * \details
+ *
  *  Scale: 0.1, Offset: 55
  */
     float channel12;
@@ -2327,34 +2316,36 @@ struct CANLIB_PACKING SecondaryIrtsRr2 {
 /*!
  * \brief Signals in CAN message: IRTS_RR_3
  *
+ * \details Rear Right wheel InfraRed Temperature Sensor data, channels 13 through 16. 0.1˚C per bit, -100˚C offset, Big-Endian, 16bit Total, unsigned.
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryIrtsRr3 {
 
     /*!
  * \brief channel13
- * \details
+ *
  *  Scale: 0.1, Offset: 7
  */
     float channel13;
 
     /*!
  * \brief channel14
- * \details
+ *
  *  Scale: 0.1, Offset: 23
  */
     float channel14;
 
     /*!
  * \brief channel15
- * \details
+ *
  *  Scale: 0.1, Offset: 39
  */
     float channel15;
 
     /*!
  * \brief channel16
- * \details
+ *
  *  Scale: 0.1, Offset: 55
  */
     float channel16;
@@ -2366,30 +2357,32 @@ struct CANLIB_PACKING SecondaryIrtsRr3 {
 /*!
  * \brief Signals in CAN message: VEHICLE_POSITION
  *
+ * \details Vehicle position in meters and heading in radians
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryVehiclePosition {
 
     /*!
  * \brief x
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.030518043793392843, Offset: 0
  */
-    uint16_t x;
+    float x;
 
     /*!
  * \brief y
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.030518043793392843, Offset: 16
  */
-    uint16_t y;
+    float y;
 
     /*!
  * \brief heading
- * \details
- *  Scale: 1.0, Offset: 32
+ *
+ *  Scale: 9.587518120088503e-05, Offset: 32
  */
-    uint16_t heading;
+    float heading;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -2398,23 +2391,25 @@ struct CANLIB_PACKING SecondaryVehiclePosition {
 /*!
  * \brief Signals in CAN message: VEHICLE_SPEED
  *
+ * \details Vehicle speed in m/s
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryVehicleSpeed {
 
     /*!
  * \brief u
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.0006103608758678569, Offset: 0
  */
-    uint16_t u;
+    float u;
 
     /*!
  * \brief v
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.0006103608758678569, Offset: 16
  */
-    uint16_t v;
+    float v;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -2423,23 +2418,25 @@ struct CANLIB_PACKING SecondaryVehicleSpeed {
 /*!
  * \brief Signals in CAN message: VEHICLE_CURVILINEAR_COORDINATES
  *
+ * \details Vehicle curvilinear coordinates wrt baseline
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryVehicleCurvilinearCoordinates {
 
     /*!
  * \brief s
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 1.1641532185403987e-06, Offset: 0
  */
-    uint32_t s;
+    float s;
 
     /*!
  * \brief n
- * \details
- *  Scale: 1.0, Offset: 32
+ *
+ *  Scale: 0.00030518043793392844, Offset: 32
  */
-    uint16_t n;
+    float n;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -2448,23 +2445,25 @@ struct CANLIB_PACKING SecondaryVehicleCurvilinearCoordinates {
 /*!
  * \brief Signals in CAN message: FRONT_ANGULAR_VELOCITY
  *
+ * \details Front encoder speed in rad/sec
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryFrontAngularVelocity {
 
     /*!
  * \brief fl
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.006103608758678569, Offset: 0
  */
-    uint16_t fl;
+    float fl;
 
     /*!
  * \brief fr
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.006103608758678569, Offset: 16
  */
-    uint16_t fr;
+    float fr;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -2473,23 +2472,25 @@ struct CANLIB_PACKING SecondaryFrontAngularVelocity {
 /*!
  * \brief Signals in CAN message: REAR_ANGULAR_VELOCITY
  *
+ * \details Rear encoders speed in rad/sec
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryRearAngularVelocity {
 
     /*!
  * \brief rl
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.006103608758678569, Offset: 0
  */
-    uint16_t rl;
+    float rl;
 
     /*!
  * \brief rr
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.006103608758678569, Offset: 16
  */
-    uint16_t rr;
+    float rr;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -2498,30 +2499,32 @@ struct CANLIB_PACKING SecondaryRearAngularVelocity {
 /*!
  * \brief Signals in CAN message: HV_SOC_ESTIMATION_STATE
  *
+ * \details State of Charge estimation state
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryHvSocEstimationState {
 
     /*!
  * \brief soc
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 1.5259021896696422e-05, Offset: 0
  */
-    uint16_t soc;
+    float soc;
 
     /*!
  * \brief rc1
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 6.86655985351339e-05, Offset: 16
  */
-    uint16_t rc1;
+    float rc1;
 
     /*!
  * \brief rc2
- * \details
- *  Scale: 1.0, Offset: 32
+ *
+ *  Scale: 6.86655985351339e-05, Offset: 32
  */
-    uint16_t rc2;
+    float rc2;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -2530,30 +2533,32 @@ struct CANLIB_PACKING SecondaryHvSocEstimationState {
 /*!
  * \brief Signals in CAN message: HV_SOC_ESTIMATION_COVARIANCE
  *
+ * \details State of Charge estimation covariance of the state
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryHvSocEstimationCovariance {
 
     /*!
  * \brief soc
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.00015259021896696422, Offset: 0
  */
-    uint16_t soc;
+    float soc;
 
     /*!
  * \brief rc1
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.0015259021896696422, Offset: 16
  */
-    uint16_t rc1;
+    float rc1;
 
     /*!
  * \brief rc2
- * \details
- *  Scale: 1.0, Offset: 32
+ *
+ *  Scale: 0.0015259021896696422, Offset: 32
  */
-    uint16_t rc2;
+    float rc2;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -2562,30 +2567,32 @@ struct CANLIB_PACKING SecondaryHvSocEstimationCovariance {
 /*!
  * \brief Signals in CAN message: LV_SOC_ESTIMATION_STATE
  *
+ * \details State of Charge estimation state
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryLvSocEstimationState {
 
     /*!
  * \brief soc
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 1.5259021896696422e-05, Offset: 0
  */
-    uint16_t soc;
+    float soc;
 
     /*!
  * \brief rc1
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 6.86655985351339e-05, Offset: 16
  */
-    uint16_t rc1;
+    float rc1;
 
     /*!
  * \brief rc2
- * \details
- *  Scale: 1.0, Offset: 32
+ *
+ *  Scale: 6.86655985351339e-05, Offset: 32
  */
-    uint16_t rc2;
+    float rc2;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -2594,30 +2601,32 @@ struct CANLIB_PACKING SecondaryLvSocEstimationState {
 /*!
  * \brief Signals in CAN message: LV_SOC_ESTIMATION_COVARIANCE
  *
+ * \details State of Charge estimation covariance of the state
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryLvSocEstimationCovariance {
 
     /*!
  * \brief soc
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.00015259021896696422, Offset: 0
  */
-    uint16_t soc;
+    float soc;
 
     /*!
  * \brief rc1
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.0015259021896696422, Offset: 16
  */
-    uint16_t rc1;
+    float rc1;
 
     /*!
  * \brief rc2
- * \details
- *  Scale: 1.0, Offset: 32
+ *
+ *  Scale: 0.0015259021896696422, Offset: 32
  */
-    uint16_t rc2;
+    float rc2;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -2626,16 +2635,18 @@ struct CANLIB_PACKING SecondaryLvSocEstimationCovariance {
 /*!
  * \brief Signals in CAN message: PEDAL_THROTTLE
  *
+ * \details Pedal Throttle , already calibrated
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryPedalThrottle {
 
     /*!
  * \brief throttle
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 1.5259021896696422e-05, Offset: 0
  */
-    uint16_t throttle;
+    float throttle;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -2644,23 +2655,25 @@ struct CANLIB_PACKING SecondaryPedalThrottle {
 /*!
  * \brief Signals in CAN message: PEDAL_BRAKES_PRESSURE
  *
+ * \details Pedal brakes pressures in bar, already calibrated
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryPedalBrakesPressure {
 
     /*!
  * \brief front
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.0015259021896696422, Offset: 0
  */
-    uint16_t front;
+    float front;
 
     /*!
  * \brief rear
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.0015259021896696422, Offset: 16
  */
-    uint16_t rear;
+    float rear;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -2669,16 +2682,18 @@ struct CANLIB_PACKING SecondaryPedalBrakesPressure {
 /*!
  * \brief Signals in CAN message: STEER_ANGLE
  *
+ * \details Steering angle in degrees
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondarySteerAngle {
 
     /*!
  * \brief angle
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 8.38190317349087e-08, Offset: 0
  */
-    uint32_t angle;
+    float angle;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -2687,16 +2702,18 @@ struct CANLIB_PACKING SecondarySteerAngle {
 /*!
  * \brief Signals in CAN message: ODOMETER
  *
+ * \details Cumulative kilometers count
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryOdometer {
 
     /*!
  * \brief kilometers
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.00023283064370807974, Offset: 0
  */
-    uint32_t kilometers;
+    float kilometers;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -2705,34 +2722,36 @@ struct CANLIB_PACKING SecondaryOdometer {
 /*!
  * \brief Signals in CAN message: TPMS_PRESSURE
  *
+ * \details Tire Pressure Monitoring System, pressure of each tire
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryTpmsPressure {
 
     /*!
  * \brief fl
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint8_t fl;
 
     /*!
  * \brief fr
- * \details
+ *
  *  Scale: 1.0, Offset: 8
  */
     uint8_t fr;
 
     /*!
  * \brief rl
- * \details
+ *
  *  Scale: 1.0, Offset: 16
  */
     uint8_t rl;
 
     /*!
  * \brief rr
- * \details
+ *
  *  Scale: 1.0, Offset: 24
  */
     uint8_t rr;
@@ -2744,34 +2763,36 @@ struct CANLIB_PACKING SecondaryTpmsPressure {
 /*!
  * \brief Signals in CAN message: TPMS_TEMPERATURE
  *
+ * \details Tire Pressure Monitoring System, temperature of each tire
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryTpmsTemperature {
 
     /*!
  * \brief fl
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint8_t fl;
 
     /*!
  * \brief fr
- * \details
+ *
  *  Scale: 1.0, Offset: 8
  */
     uint8_t fr;
 
     /*!
  * \brief rl
- * \details
+ *
  *  Scale: 1.0, Offset: 16
  */
     uint8_t rl;
 
     /*!
  * \brief rr
- * \details
+ *
  *  Scale: 1.0, Offset: 24
  */
     uint8_t rr;
@@ -2789,7 +2810,7 @@ struct CANLIB_PACKING SecondaryTlmUnixTimestamp {
 
     /*!
  * \brief timestamp
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint64_t timestamp;
@@ -2807,17 +2828,17 @@ struct CANLIB_PACKING SecondaryTlmLapTime {
 
     /*!
  * \brief lap_count
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint16_t lap_count;
 
     /*!
  * \brief lap_time
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.015259021896696421, Offset: 16
  */
-    uint16_t lap_time;
+    float lap_time;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -2832,24 +2853,24 @@ struct CANLIB_PACKING SecondaryTlmLapsStats {
 
     /*!
  * \brief lap_number
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint16_t lap_number;
 
     /*!
  * \brief best_time
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.015259021896696421, Offset: 16
  */
-    uint16_t best_time;
+    float best_time;
 
     /*!
  * \brief last_time
- * \details
- *  Scale: 1.0, Offset: 32
+ *
+ *  Scale: 0.015259021896696421, Offset: 32
  */
-    uint16_t last_time;
+    float last_time;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -2858,41 +2879,43 @@ struct CANLIB_PACKING SecondaryTlmLapsStats {
 /*!
  * \brief Signals in CAN message: TLM_NETWORK_INTERFACE
  *
+ * \details Network interface from telemetry device, only IPV4
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryTlmNetworkInterface {
 
     /*!
  * \brief iname_0
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint8_t iname_0;
 
     /*!
  * \brief iname_1
- * \details
+ *
  *  Scale: 1.0, Offset: 8
  */
     uint8_t iname_1;
 
     /*!
  * \brief iname_2
- * \details
+ *
  *  Scale: 1.0, Offset: 16
  */
     uint8_t iname_2;
 
     /*!
  * \brief iname_3
- * \details
+ *
  *  Scale: 1.0, Offset: 24
  */
     uint8_t iname_3;
 
     /*!
  * \brief ip_address
- * \details
+ *
  *  Scale: 1.0, Offset: 32
  */
     uint32_t ip_address;
@@ -2904,23 +2927,25 @@ struct CANLIB_PACKING SecondaryTlmNetworkInterface {
 /*!
  * \brief Signals in CAN message: FRONT_AMMO_COMPRESSION
  *
+ * \details Front ammo compressions
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryFrontAmmoCompression {
 
     /*!
  * \brief fl
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.0030518043793392844, Offset: 0
  */
-    uint16_t fl;
+    float fl;
 
     /*!
  * \brief fr
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.0030518043793392844, Offset: 16
  */
-    uint16_t fr;
+    float fr;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -2929,23 +2954,25 @@ struct CANLIB_PACKING SecondaryFrontAmmoCompression {
 /*!
  * \brief Signals in CAN message: REAR_AMMO_COMPRESSION
  *
+ * \details Rear ammo compressions
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryRearAmmoCompression {
 
     /*!
  * \brief rl
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.0030518043793392844, Offset: 0
  */
-    uint16_t rl;
+    float rl;
 
     /*!
  * \brief rr
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.0030518043793392844, Offset: 16
  */
-    uint16_t rr;
+    float rr;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -2954,30 +2981,32 @@ struct CANLIB_PACKING SecondaryRearAmmoCompression {
 /*!
  * \brief Signals in CAN message: ACQUISINATOR_CALIBRATIONS_OFFSETS
  *
+ * \details Calibration offsets for acquisinators
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryAcquisinatorCalibrationsOffsets {
 
     /*!
  * \brief acquisinator_id
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint8_t acquisinator_id;
 
     /*!
  * \brief offset1
- * \details
- *  Scale: 1.0, Offset: 8
+ *
+ *  Scale: 0.0030518043793392844, Offset: 8
  */
-    uint16_t offset1;
+    float offset1;
 
     /*!
  * \brief offset2
- * \details
- *  Scale: 1.0, Offset: 24
+ *
+ *  Scale: 4.656612874161595e-08, Offset: 24
  */
-    uint32_t offset2;
+    float offset2;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -2986,41 +3015,43 @@ struct CANLIB_PACKING SecondaryAcquisinatorCalibrationsOffsets {
 /*!
  * \brief Signals in CAN message: ACQUISINATOR_ERRORS
  *
+ * \details Acquisinator errors
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryAcquisinatorErrors {
 
     /*!
  * \brief acquisinator_id
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint8_t acquisinator_id;
 
     /*!
  * \brief acquisinator_errors_acquisinatore_led_code_can_not_working
- * \details
+ *
  *  Scale: 1.0, Offset: 8
  */
     uint8_t acquisinator_errors_acquisinatore_led_code_can_not_working;
 
     /*!
  * \brief acquisinator_errors_acquisinatore_led_code_spi_error
- * \details
+ *
  *  Scale: 1.0, Offset: 9
  */
     uint8_t acquisinator_errors_acquisinatore_led_code_spi_error;
 
     /*!
  * \brief acquisinator_errors_acquisinatore_led_code_read_write_flash
- * \details
+ *
  *  Scale: 1.0, Offset: 10
  */
     uint8_t acquisinator_errors_acquisinatore_led_code_read_write_flash;
 
     /*!
  * \brief acquisinator_errors_acquisinatore_led_code_flashed_firmware_with_wrong_id
- * \details
+ *
  *  Scale: 1.0, Offset: 11
  */
     uint8_t acquisinator_errors_acquisinatore_led_code_flashed_firmware_with_wrong_id;
@@ -3032,30 +3063,32 @@ struct CANLIB_PACKING SecondaryAcquisinatorErrors {
 /*!
  * \brief Signals in CAN message: LINK_DEFORMATION_DEBUG_VOLTAGES
  *
+ * \details Debug message with raw voltages from strain gauges
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryLinkDeformationDebugVoltages {
 
     /*!
  * \brief wheel_id
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint8_t wheel_id;
 
     /*!
  * \brief rod_id
- * \details
+ *
  *  Scale: 1.0, Offset: 2
  */
     uint8_t rod_id;
 
     /*!
  * \brief raw_voltage
- * \details
- *  Scale: 1.0, Offset: 5
+ *
+ *  Scale: 8.149072529782791e-10, Offset: 5
  */
-    uint32_t raw_voltage;
+    float raw_voltage;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -3064,23 +3097,25 @@ struct CANLIB_PACKING SecondaryLinkDeformationDebugVoltages {
 /*!
  * \brief Signals in CAN message: LINK_DEFORMATION_FL_WHEEL
  *
+ * \details Message for the arm deformation for the front left wheel
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryLinkDeformationFlWheel {
 
     /*!
  * \brief rod_id
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint8_t rod_id;
 
     /*!
  * \brief deformation
- * \details
- *  Scale: 1.0, Offset: 3
+ *
+ *  Scale: 4.656612874161595e-12, Offset: 3
  */
-    uint32_t deformation;
+    float deformation;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -3089,23 +3124,25 @@ struct CANLIB_PACKING SecondaryLinkDeformationFlWheel {
 /*!
  * \brief Signals in CAN message: LINK_DEFORMATION_FR_WHEEL
  *
+ * \details Message for the arm deformation for the front right wheel
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryLinkDeformationFrWheel {
 
     /*!
  * \brief rod_id
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint8_t rod_id;
 
     /*!
  * \brief deformation
- * \details
- *  Scale: 1.0, Offset: 3
+ *
+ *  Scale: 4.656612874161595e-12, Offset: 3
  */
-    uint32_t deformation;
+    float deformation;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -3114,23 +3151,25 @@ struct CANLIB_PACKING SecondaryLinkDeformationFrWheel {
 /*!
  * \brief Signals in CAN message: LINK_DEFORMATION_RL_WHEEL
  *
+ * \details Message for the arm deformation for the rear left wheel
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryLinkDeformationRlWheel {
 
     /*!
  * \brief rod_id
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint8_t rod_id;
 
     /*!
  * \brief deformation
- * \details
- *  Scale: 1.0, Offset: 3
+ *
+ *  Scale: 4.656612874161595e-12, Offset: 3
  */
-    uint32_t deformation;
+    float deformation;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -3139,23 +3178,25 @@ struct CANLIB_PACKING SecondaryLinkDeformationRlWheel {
 /*!
  * \brief Signals in CAN message: LINK_DEFORMATION_RR_WHEEL
  *
+ * \details Message for the arm deformation for the rear right wheel
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryLinkDeformationRrWheel {
 
     /*!
  * \brief rod_id
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint8_t rod_id;
 
     /*!
  * \brief deformation
- * \details
- *  Scale: 1.0, Offset: 3
+ *
+ *  Scale: 4.656612874161595e-12, Offset: 3
  */
-    uint32_t deformation;
+    float deformation;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -3163,6 +3204,8 @@ struct CANLIB_PACKING SecondaryLinkDeformationRrWheel {
 
 /*!
  * \brief Signals in CAN message: LINK_DEFORMATION_SET_CALIBRATION
+ *
+ * \details Calibration command for link deformation
  *
  * All signal values are as on the CAN bus.
  */
@@ -3178,6 +3221,8 @@ struct CANLIB_PACKING SecondaryLinkDeformationSetCalibration {
 /*!
  * \brief Signals in CAN message: AMMO_COMPRESSION_SET_CALIBRATION
  *
+ * \details Calibration command for ammo compression
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryAmmoCompressionSetCalibration {
@@ -3192,37 +3237,39 @@ struct CANLIB_PACKING SecondaryAmmoCompressionSetCalibration {
 /*!
  * \brief Signals in CAN message: DEBUG_SIGNAL_5
  *
+ * \details Debug signals
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryDebugSignal5 {
 
     /*!
  * \brief device_id
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint8_t device_id;
 
     /*!
  * \brief field_1
- * \details
- *  Scale: 1.0, Offset: 4
+ *
+ *  Scale: 3.0518043793392844e-05, Offset: 4
  */
-    uint16_t field_1;
+    float field_1;
 
     /*!
  * \brief field_2
- * \details
- *  Scale: 1.0, Offset: 20
+ *
+ *  Scale: 3.0518043793392844e-05, Offset: 20
  */
-    uint16_t field_2;
+    float field_2;
 
     /*!
  * \brief field_3
- * \details
- *  Scale: 1.0, Offset: 36
+ *
+ *  Scale: 3.0518043793392844e-05, Offset: 36
  */
-    uint16_t field_3;
+    float field_3;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -3231,37 +3278,39 @@ struct CANLIB_PACKING SecondaryDebugSignal5 {
 /*!
  * \brief Signals in CAN message: DEBUG_SIGNAL_6
  *
+ * \details Debug signals
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryDebugSignal6 {
 
     /*!
  * \brief device_id
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint8_t device_id;
 
     /*!
  * \brief field_1
- * \details
- *  Scale: 1.0, Offset: 4
+ *
+ *  Scale: 3.0518043793392844e-05, Offset: 4
  */
-    uint16_t field_1;
+    float field_1;
 
     /*!
  * \brief field_2
- * \details
- *  Scale: 1.0, Offset: 20
+ *
+ *  Scale: 3.0518043793392844e-05, Offset: 20
  */
-    uint16_t field_2;
+    float field_2;
 
     /*!
  * \brief field_3
- * \details
- *  Scale: 1.0, Offset: 36
+ *
+ *  Scale: 3.0518043793392844e-05, Offset: 36
  */
-    uint16_t field_3;
+    float field_3;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -3270,37 +3319,39 @@ struct CANLIB_PACKING SecondaryDebugSignal6 {
 /*!
  * \brief Signals in CAN message: DEBUG_SIGNAL_7
  *
+ * \details Debug signals
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryDebugSignal7 {
 
     /*!
  * \brief device_id
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint8_t device_id;
 
     /*!
  * \brief field_1
- * \details
- *  Scale: 1.0, Offset: 4
+ *
+ *  Scale: 3.0518043793392844e-05, Offset: 4
  */
-    uint16_t field_1;
+    float field_1;
 
     /*!
  * \brief field_2
- * \details
- *  Scale: 1.0, Offset: 20
+ *
+ *  Scale: 3.0518043793392844e-05, Offset: 20
  */
-    uint16_t field_2;
+    float field_2;
 
     /*!
  * \brief field_3
- * \details
- *  Scale: 1.0, Offset: 36
+ *
+ *  Scale: 3.0518043793392844e-05, Offset: 36
  */
-    uint16_t field_3;
+    float field_3;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -3309,37 +3360,39 @@ struct CANLIB_PACKING SecondaryDebugSignal7 {
 /*!
  * \brief Signals in CAN message: DEBUG_SIGNAL_8
  *
+ * \details Debug signals
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryDebugSignal8 {
 
     /*!
  * \brief device_id
- * \details
+ *
  *  Scale: 1.0, Offset: 0
  */
     uint8_t device_id;
 
     /*!
  * \brief field_1
- * \details
- *  Scale: 1.0, Offset: 4
+ *
+ *  Scale: 3.0518043793392844e-05, Offset: 4
  */
-    uint16_t field_1;
+    float field_1;
 
     /*!
  * \brief field_2
- * \details
- *  Scale: 1.0, Offset: 20
+ *
+ *  Scale: 3.0518043793392844e-05, Offset: 20
  */
-    uint16_t field_2;
+    float field_2;
 
     /*!
  * \brief field_3
- * \details
- *  Scale: 1.0, Offset: 36
+ *
+ *  Scale: 3.0518043793392844e-05, Offset: 36
  */
-    uint16_t field_3;
+    float field_3;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -3348,23 +3401,25 @@ struct CANLIB_PACKING SecondaryDebugSignal8 {
 /*!
  * \brief Signals in CAN message: COOLING_TEMP_PUMPS
  *
+ * \details Temperature of pumps input to the radiator and output
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryCoolingTempPumps {
 
     /*!
  * \brief input
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.0018310826276035706, Offset: 0
  */
-    uint16_t input;
+    float input;
 
     /*!
  * \brief output
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.0018310826276035706, Offset: 16
  */
-    uint16_t output;
+    float output;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -3373,16 +3428,18 @@ struct CANLIB_PACKING SecondaryCoolingTempPumps {
 /*!
  * \brief Signals in CAN message: COOLING_TEMP_RADIATORS
  *
+ * \details Air temperature outside the radiator
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryCoolingTempRadiators {
 
     /*!
  * \brief air_temp
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.0018310826276035706, Offset: 0
  */
-    uint16_t air_temp;
+    float air_temp;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -3391,23 +3448,25 @@ struct CANLIB_PACKING SecondaryCoolingTempRadiators {
 /*!
  * \brief Signals in CAN message: LATERAL_CONTROLLER_PREVIEW_POINT_ERRORS
  *
+ * \details Lateral controller (preview point) controller errors
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryLateralControllerPreviewPointErrors {
 
     /*!
  * \brief heading
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 9.587518120088503e-05, Offset: 0
  */
-    uint16_t heading;
+    float heading;
 
     /*!
  * \brief distance
- * \details
- *  Scale: 1.0, Offset: 16
+ *
+ *  Scale: 0.00030518043793392844, Offset: 16
  */
-    uint16_t distance;
+    float distance;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -3416,16 +3475,18 @@ struct CANLIB_PACKING SecondaryLateralControllerPreviewPointErrors {
 /*!
  * \brief Signals in CAN message: LATERAL_CONTROLLER_ERRORS
  *
+ * \details Lateral controller errors
+ *
  * All signal values are as on the CAN bus.
  */
 struct CANLIB_PACKING SecondaryLateralControllerErrors {
 
     /*!
  * \brief com_distance
- * \details
- *  Scale: 1.0, Offset: 0
+ *
+ *  Scale: 0.00030518043793392844, Offset: 0
  */
-    uint16_t com_distance;
+    float com_distance;
 #ifdef CANLIB_TIMESTAMP
     uint64_t *timestamp;
 #endif

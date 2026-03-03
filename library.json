@@ -28,11 +28,11 @@
   "frameworks": "*",
   "platforms": "*",
   "headers": [
-    "secondary/secondary-network-api.h",
-    "primary/primary-network-api.h",
-    "bms/bms-network-api.h",
     "inverters/inverters-network-api.h",
-    "simulator/simulator-network-api.h"
+    "bms/bms-network-api.h",
+    "simulator/simulator-network-api.h",
+    "secondary/secondary-network-api.h",
+    "primary/primary-network-api.h"
     ],
   "examples": [],
   "export": {
@@ -43,11 +43,14 @@
   },
   "build": {
     "flags": [
-    "-I include/secondary",
-    "-I include/primary",
-    "-I include/bms",
     "-I include/inverters",
-    "-I include/simulator"
+    "-I include/bms",
+    "-I include/simulator",
+    "-I include/secondary",
+    "-I include/primary"
     ]
+  },
+  "dependencies": {
+    "libeagletrt-sw": "https://github.com/eagletrt/libeagletrt-sw.git"
   }
 }

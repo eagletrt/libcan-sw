@@ -815,514 +815,1903 @@ int primary_id_from_index(enum PrimaryMessageIndex index) {
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_nlg5_temp_nlg5_p_tmp_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -40.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_nlg5_temp_nlg5_p_tmp_encode(float value) {
+    int16_t raw = (int16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.1,
+        -(double)32768,
+        (double)32767);
+    return (uint16_t)((int32_t)raw + 32768);
 }
-
 /*!
  * \brief Encode NLG5_TMP_EXT1 signal from NLG5_TEMP message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_nlg5_temp_nlg5_tmp_ext1_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -40.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_nlg5_temp_nlg5_tmp_ext1_encode(float value) {
+    int16_t raw = (int16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.1,
+        -(double)32768,
+        (double)32767);
+    return (uint16_t)((int32_t)raw + 32768);
 }
-
 /*!
  * \brief Encode NLG5_TEMP_EXT2 signal from NLG5_TEMP message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_nlg5_temp_nlg5_temp_ext2_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -40.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_nlg5_temp_nlg5_temp_ext2_encode(float value) {
+    int16_t raw = (int16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.1,
+        -(double)32768,
+        (double)32767);
+    return (uint16_t)((int32_t)raw + 32768);
 }
-
 /*!
  * \brief Encode NLG5_TMP_EXT3 signal from NLG5_TEMP message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_nlg5_temp_nlg5_tmp_ext3_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -40.0f) / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_nlg5_temp_nlg5_tmp_ext3_encode(float value) {
+    int16_t raw = (int16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.1,
+        -(double)32768,
+        (double)32767);
+    return (uint16_t)((int32_t)raw + 32768);
 }
-
 /*!
  * \brief Encode NLG5_S_MC_M_CP signal from NLG5_ACT_II message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_nlg5_act_ii_nlg5_s_mc_m_cp_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_nlg5_act_ii_nlg5_s_mc_m_cp_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode NLG5_S_MC_M_PI signal from NLG5_ACT_II message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint8_t
  */
-static uint8_t prv_nlg5_act_ii_nlg5_s_mc_m_pi_encode(float value) {
-    return (uint8_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 7) - 1, value / 0.1f)));
+EAGLETRT_STATIC_INLINE uint8_t
+prv_nlg5_act_ii_nlg5_s_mc_m_pi_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.1,
+        0,
+        (double)UINT8_MAX);
 }
-
 /*!
  * \brief Encode NLG5_ABV signal from NLG5_ACT_II message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint8_t
  */
-static uint8_t prv_nlg5_act_ii_nlg5_abv_encode(float value) {
-    return (uint8_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 7) - 1, value / 0.1f)));
+EAGLETRT_STATIC_INLINE uint8_t
+prv_nlg5_act_ii_nlg5_abv_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.1,
+        0,
+        (double)UINT8_MAX);
 }
-
 /*!
  * \brief Encode NLG5_AHC_EXT signal from NLG5_ACT_II message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_nlg5_act_ii_nlg5_ahc_ext_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -327.68f) / 0.01f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_nlg5_act_ii_nlg5_ahc_ext_encode(float value) {
+    int16_t raw = (int16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.01,
+        -(double)32768,
+        (double)32767);
+    return (uint16_t)((int32_t)raw + 32768);
 }
-
 /*!
  * \brief Encode NLG5_OC_BO signal from NLG5_ACT_II message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_nlg5_act_ii_nlg5_oc_bo_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.01f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_nlg5_act_ii_nlg5_oc_bo_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.01,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode NLG5_MC_ACT signal from NLG5_ACT_I message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_nlg5_act_i_nlg5_mc_act_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.01f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_nlg5_act_i_nlg5_mc_act_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.01,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode NLG5_MV_ACT signal from NLG5_ACT_I message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_nlg5_act_i_nlg5_mv_act_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_nlg5_act_i_nlg5_mv_act_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode NLG5_OV_ACT signal from NLG5_ACT_I message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_nlg5_act_i_nlg5_ov_act_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_nlg5_act_i_nlg5_ov_act_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode NLG5_OC_ACT signal from NLG5_ACT_I message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_nlg5_act_i_nlg5_oc_act_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.01f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_nlg5_act_i_nlg5_oc_act_encode(float value) {
+    int16_t raw = (int16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.01,
+        -(double)32768,
+        (double)32767);
+    return (uint16_t)((int32_t)raw + 32768);
 }
-
 /*!
  * \brief Encode NLG5_MC_MAX signal from NLG5_CTL message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_nlg5_ctl_nlg5_mc_max_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_nlg5_ctl_nlg5_mc_max_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode NLG5_OV_COM signal from NLG5_CTL message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_nlg5_ctl_nlg5_ov_com_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_nlg5_ctl_nlg5_ov_com_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode NLG5_OC_COM signal from NLG5_CTL message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_nlg5_ctl_nlg5_oc_com_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.1f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_nlg5_ctl_nlg5_oc_com_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.1,
+        0,
+        (double)UINT16_MAX);
 }
-
+/*!
+ * \brief Encode fans_speed signal from HV_FANS_STATUS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_fans_status_fans_speed_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 1.5259021896696422e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode fans_speed signal from HV_SET_FANS_STATUS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_set_fans_status_fans_speed_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 1.5259021896696422e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode ts_over_60v_status signal from HV_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_ts_voltage_ts_over_60v_status_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode airn_status signal from HV_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_ts_voltage_airn_status_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode airp_status signal from HV_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_ts_voltage_airp_status_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode airp_gate signal from HV_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_ts_voltage_airp_gate_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode airn_gate signal from HV_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_ts_voltage_airn_gate_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode precharge_status signal from HV_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_ts_voltage_precharge_status_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode tsp_over_60v_status signal from HV_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_ts_voltage_tsp_over_60v_status_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode implausibility_detected signal from HV_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_misc_voltage_implausibility_detected_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode imd_cockpit signal from HV_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_misc_voltage_imd_cockpit_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode tsal_green_fault_latched signal from HV_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_misc_voltage_tsal_green_fault_latched_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode bms_cockpit signal from HV_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_misc_voltage_bms_cockpit_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode ext_latched signal from HV_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_misc_voltage_ext_latched_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode tsal_green signal from HV_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_misc_voltage_tsal_green_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode imd_fault signal from HV_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_misc_voltage_imd_fault_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode check_mux signal from HV_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_misc_voltage_check_mux_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode sd_end signal from HV_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_sd_voltage_sd_end_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode sd_out signal from HV_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_sd_voltage_sd_out_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode sd_in signal from HV_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_sd_voltage_sd_in_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode sd_bms signal from HV_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_sd_voltage_sd_bms_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode sd_imd signal from HV_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_sd_voltage_sd_imd_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode frequency signal from HV_IMD_STATUS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_imd_status_frequency_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.23529411764705882,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode duty_cycle signal from HV_IMD_STATUS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_imd_status_duty_cycle_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.00392156862745098,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode threshold signal from HV_SET_BALANCING_STATUS_STEERING_WHEEL message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_set_balancing_status_steering_wheel_threshold_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - 0.005) / 2.9755092698558025e-06,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode threshold signal from HV_SET_BALANCING_STATUS_HANDCART message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_set_balancing_status_handcart_threshold_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - 0.005) / 2.9755092698558025e-06,
+        0,
+        (double)UINT16_MAX);
+}
 /*!
  * \brief Encode radiator_speed signal from LV_RADIATOR_SPEED message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint8_t
  */
-static uint8_t prv_lv_radiator_speed_radiator_speed_encode(float value) {
-    return (uint8_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 7) - 1, value / 0.007874015748031496f)));
+EAGLETRT_STATIC_INLINE uint8_t
+prv_lv_radiator_speed_radiator_speed_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.007874015748031496,
+        0,
+        (double)UINT8_MAX);
 }
-
 /*!
  * \brief Encode pumps_speed signal from LV_PUMPS_SPEED message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint8_t
  */
-static uint8_t prv_lv_pumps_speed_pumps_speed_encode(float value) {
-    return (uint8_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 7) - 1, value / 0.007874015748031496f)));
+EAGLETRT_STATIC_INLINE uint8_t
+prv_lv_pumps_speed_pumps_speed_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.007874015748031496,
+        0,
+        (double)UINT8_MAX);
 }
-
 /*!
  * \brief Encode radiator_speed signal from LV_SET_RADIATOR_SPEED message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint8_t
  */
-static uint8_t prv_lv_set_radiator_speed_radiator_speed_encode(float value) {
-    return (uint8_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 7) - 1, value / 0.007874015748031496f)));
+EAGLETRT_STATIC_INLINE uint8_t
+prv_lv_set_radiator_speed_radiator_speed_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.007874015748031496,
+        0,
+        (double)UINT8_MAX);
 }
-
 /*!
  * \brief Encode pumps_speed signal from LV_SET_PUMPS_SPEED message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint8_t
  */
-static uint8_t prv_lv_set_pumps_speed_pumps_speed_encode(float value) {
-    return (uint8_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 7) - 1, value / 0.007874015748031496f)));
+EAGLETRT_STATIC_INLINE uint8_t
+prv_lv_set_pumps_speed_pumps_speed_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.007874015748031496,
+        0,
+        (double)UINT8_MAX);
 }
-
 /*!
  * \brief Encode bspd signal from LV_FEEDBACK_TS_VOLTAGE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_feedback_ts_voltage_bspd_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.003418803418803419f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_feedback_ts_voltage_bspd_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.003418803418803419,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode hvd signal from LV_FEEDBACK_TS_VOLTAGE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_feedback_ts_voltage_hvd_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.003418803418803419f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_feedback_ts_voltage_hvd_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.003418803418803419,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode invc_interlock signal from LV_FEEDBACK_TS_VOLTAGE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_feedback_ts_voltage_invc_interlock_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.003418803418803419f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_feedback_ts_voltage_invc_interlock_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.003418803418803419,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode ams signal from LV_FEEDBACK_TS_VOLTAGE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_feedback_ts_voltage_ams_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.003418803418803419f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_feedback_ts_voltage_ams_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.003418803418803419,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode sd_end signal from LV_FEEDBACK_SD_VOLTAGE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_feedback_sd_voltage_sd_end_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.003418803418803419f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_feedback_sd_voltage_sd_end_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.003418803418803419,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode lvms signal from LV_FEEDBACK_SD_VOLTAGE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_feedback_sd_voltage_lvms_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.003418803418803419f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_feedback_sd_voltage_lvms_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.003418803418803419,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode interlock signal from LV_FEEDBACK_SD_VOLTAGE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_feedback_sd_voltage_interlock_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.003418803418803419f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_feedback_sd_voltage_interlock_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.003418803418803419,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode sd_start signal from LV_FEEDBACK_SD_VOLTAGE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_feedback_sd_voltage_sd_start_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.003418803418803419f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_feedback_sd_voltage_sd_start_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.003418803418803419,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode lv_encl signal from LV_FEEDBACK_ENCLOSURE_VOLTAGE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_feedback_enclosure_voltage_lv_encl_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.003418803418803419f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_feedback_enclosure_voltage_lv_encl_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.003418803418803419,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode invc_lid signal from LV_FEEDBACK_ENCLOSURE_VOLTAGE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_feedback_enclosure_voltage_invc_lid_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.003418803418803419f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_feedback_enclosure_voltage_invc_lid_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.003418803418803419,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode hv_encl_2 signal from LV_FEEDBACK_ENCLOSURE_VOLTAGE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_feedback_enclosure_voltage_hv_encl_2_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.003418803418803419f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_feedback_enclosure_voltage_hv_encl_2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.003418803418803419,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode backplate signal from LV_FEEDBACK_ENCLOSURE_VOLTAGE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_feedback_enclosure_voltage_backplate_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.003418803418803419f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_feedback_enclosure_voltage_backplate_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.003418803418803419,
+        0,
+        (double)UINT16_MAX);
 }
-
+/*!
+ * \brief Encode target_voltage signal from HANDCART_SETTINGS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_handcart_settings_target_voltage_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - 300.0) / 0.6039215686274509,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode fans_speed signal from HANDCART_SETTINGS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_handcart_settings_fans_speed_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.00392156862745098,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode acc_charge_current signal from HANDCART_SETTINGS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_handcart_settings_acc_charge_current_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - 1.0) / 0.058823529411764705,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode grid_max_current signal from HANDCART_SETTINGS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_handcart_settings_grid_max_current_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - 1.0) / 0.058823529411764705,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode target_voltage signal from HANDCART_SET_SETTINGS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_handcart_set_settings_target_voltage_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - 300.0) / 0.6039215686274509,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode fans_speed signal from HANDCART_SET_SETTINGS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_handcart_set_settings_fans_speed_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.00392156862745098,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode acc_charge_current signal from HANDCART_SET_SETTINGS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_handcart_set_settings_acc_charge_current_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - 1.0) / 0.058823529411764705,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode grid_max_current signal from HANDCART_SET_SETTINGS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_handcart_set_settings_grid_max_current_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - 1.0) / 0.058823529411764705,
+        0,
+        (double)UINT8_MAX);
+}
 /*!
  * \brief Encode map_power signal from ECU_POWER_MAPS message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint8_t
  */
-static uint8_t prv_ecu_power_maps_map_power_encode(float value) {
-    return (uint8_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 7) - 1, (value - -0.5f) / 0.01f)));
+EAGLETRT_STATIC_INLINE uint8_t
+prv_ecu_power_maps_map_power_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -0.5) / 0.01,
+        0,
+        (double)UINT8_MAX);
 }
-
 /*!
  * \brief Encode map_power signal from ECU_SET_POWER_MAPS message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint8_t
  */
-static uint8_t prv_ecu_set_power_maps_map_power_encode(float value) {
-    return (uint8_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 7) - 1, (value - -0.5f) / 0.01f)));
+EAGLETRT_STATIC_INLINE uint8_t
+prv_ecu_set_power_maps_map_power_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -0.5) / 0.01,
+        0,
+        (double)UINT8_MAX);
 }
-
+/*!
+ * \brief Encode estimated_velocity signal from CONTROL_OUTPUT message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_control_output_estimated_velocity_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -10.0) / 0.000686655985351339,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode torque_max_l signal from CONTROL_OUTPUT message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_control_output_torque_max_l_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.7843137254901961,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode torque_max_r signal from CONTROL_OUTPUT message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_control_output_torque_max_r_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.7843137254901961,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode torque_l signal from CONTROL_OUTPUT message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_control_output_torque_l_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.0030518043793392844,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode torque_r signal from CONTROL_OUTPUT message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_control_output_torque_r_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.0030518043793392844,
+        0,
+        (double)UINT16_MAX);
+}
 /*!
  * \brief Encode map_power signal from CONTROL_STATUS message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint8_t
  */
-static uint8_t prv_control_status_map_power_encode(float value) {
-    return (uint8_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 7) - 1, (value - -0.5f) / 0.01f)));
+EAGLETRT_STATIC_INLINE uint8_t
+prv_control_status_map_power_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -0.5) / 0.01,
+        0,
+        (double)UINT8_MAX);
 }
-
 /*!
  * \brief Encode lv_current signal from LV_CURRENT_BATTERY message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_current_battery_lv_current_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -20.0f) / 0.07827788649706457f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_current_battery_lv_current_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.07827788649706457,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode charger_current signal from LV_CURRENT_CHARGER message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_current_charger_charger_current_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -20.0f) / 0.07827788649706457f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_current_charger_charger_current_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.07827788649706457,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode total signal from LV_TOTAL_VOLTAGE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint32_t
  */
-static uint32_t prv_lv_total_voltage_total_encode(float value) {
-    return (uint32_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 31) - 1, value / 9.918250725748923e-05f)));
+EAGLETRT_STATIC_INLINE uint32_t
+prv_lv_total_voltage_total_encode(float value) {
+    return (uint32_t)EAGLETRT_API_CLAMP(
+        (double)value / 9.918250725748923e-05,
+        0,
+        (double)UINT32_MAX);
 }
-
 /*!
  * \brief Encode voltage_0 signal from LV_CELLS_VOLTAGE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_cells_voltage_voltage_0_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 7.629510948348211e-05f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_cells_voltage_voltage_0_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode voltage_1 signal from LV_CELLS_VOLTAGE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_cells_voltage_voltage_1_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 7.629510948348211e-05f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_cells_voltage_voltage_1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode voltage_2 signal from LV_CELLS_VOLTAGE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_cells_voltage_voltage_2_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 7.629510948348211e-05f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_cells_voltage_voltage_2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
 }
-
+/*!
+ * \brief Encode max signal from LV_CELLS_VOLTAGE_STATS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_cells_voltage_stats_max_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode min signal from LV_CELLS_VOLTAGE_STATS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_cells_voltage_stats_min_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode delta signal from LV_CELLS_VOLTAGE_STATS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_cells_voltage_stats_delta_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode avg signal from LV_CELLS_VOLTAGE_STATS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_cells_voltage_stats_avg_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
+}
 /*!
  * \brief Encode temp_0 signal from LV_CELLS_TEMP message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_cells_temp_temp_0_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -20.0f) / 0.0061038881767686015f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_cells_temp_temp_0_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.0061038881767686015,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode temp_1 signal from LV_CELLS_TEMP message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_cells_temp_temp_1_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -20.0f) / 0.0061038881767686015f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_cells_temp_temp_1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.0061038881767686015,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode temp_2 signal from LV_CELLS_TEMP message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_cells_temp_temp_2_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -20.0f) / 0.0061038881767686015f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_cells_temp_temp_2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.0061038881767686015,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode max signal from LV_CELLS_TEMP_STATS message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_cells_temp_stats_max_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -20.0f) / 0.0061038881767686015f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_cells_temp_stats_max_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.0061038881767686015,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode min signal from LV_CELLS_TEMP_STATS message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_cells_temp_stats_min_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -20.0f) / 0.0061038881767686015f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_cells_temp_stats_min_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.0061038881767686015,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode avg signal from LV_CELLS_TEMP_STATS message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_lv_cells_temp_stats_avg_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -20.0f) / 0.0061038881767686015f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lv_cells_temp_stats_avg_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.0061038881767686015,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode current signal from HV_CURRENT message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint32_t
  */
-static uint32_t prv_hv_current_current_encode(float value) {
-    return (uint32_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 31) - 1, (value - -39.0f) / 0.0006637598562616587f)));
+EAGLETRT_STATIC_INLINE uint32_t
+prv_hv_current_current_encode(float value) {
+    return (uint32_t)EAGLETRT_API_CLAMP(
+        ((double)value - -39.0) / 0.0006637598562616587,
+        0,
+        (double)UINT32_MAX);
 }
-
+/*!
+ * \brief Encode power signal from HV_POWER message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_power_power_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -100.0) / 0.0030518043793392844,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode energy signal from HV_ENERGY message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_energy_energy_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.10681315327687495,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode soc signal from HV_SOC message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_soc_soc_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.00392156862745098,
+        0,
+        (double)UINT8_MAX);
+}
 /*!
  * \brief Encode pack signal from HV_TOTAL_VOLTAGE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_hv_total_voltage_pack_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.9001956947162426f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_total_voltage_pack_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.9001956947162426,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode sum_cell signal from HV_TOTAL_VOLTAGE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_hv_total_voltage_sum_cell_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.9001956947162426f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_total_voltage_sum_cell_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.9001956947162426,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode bus signal from HV_TOTAL_VOLTAGE message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_hv_total_voltage_bus_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.9001956947162426f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_total_voltage_bus_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.9001956947162426,
+        0,
+        (double)UINT16_MAX);
 }
-
+/*!
+ * \brief Encode offset signal from HV_CELLS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_cells_voltage_offset_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.08235294117647059,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode voltage_0 signal from HV_CELLS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_cells_voltage_voltage_0_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode voltage_1 signal from HV_CELLS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_cells_voltage_voltage_1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode voltage_2 signal from HV_CELLS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_cells_voltage_voltage_2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode max signal from HV_CELLS_VOLTAGE_STATS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_cells_voltage_stats_max_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode min signal from HV_CELLS_VOLTAGE_STATS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_cells_voltage_stats_min_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode delta signal from HV_CELLS_VOLTAGE_STATS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_cells_voltage_stats_delta_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.007019150072480354,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode avg signal from HV_CELLS_VOLTAGE_STATS message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_cells_voltage_stats_avg_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 7.629510948348211e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode temp_0 signal from HV_CELLS_TEMP message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_cells_temp_temp_0_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.39215686274509803,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temp_1 signal from HV_CELLS_TEMP message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_cells_temp_temp_1_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.39215686274509803,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temp_2 signal from HV_CELLS_TEMP message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_cells_temp_temp_2_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.39215686274509803,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temp_3 signal from HV_CELLS_TEMP message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_cells_temp_temp_3_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.39215686274509803,
+        0,
+        (double)UINT8_MAX);
+}
 /*!
  * \brief Encode max signal from HV_CELLS_TEMP_STATS message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_hv_cells_temp_stats_max_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -20.0f) / 0.0061038881767686015f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_cells_temp_stats_max_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.0061038881767686015,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode min signal from HV_CELLS_TEMP_STATS message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_hv_cells_temp_stats_min_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -20.0f) / 0.0061038881767686015f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_cells_temp_stats_min_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.0061038881767686015,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode avg signal from HV_CELLS_TEMP_STATS message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_hv_cells_temp_stats_avg_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, (value - -20.0f) / 0.0061038881767686015f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_cells_temp_stats_avg_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -20.0) / 0.0061038881767686015,
+        0,
+        (double)UINT16_MAX);
 }
-
+/*!
+ * \brief Encode steerAngle signal from AS_COMMANDS_SET_VALUE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_as_commands_set_value_steerangle_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -180.0) / 0.005493247882810712,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode throttle signal from AS_COMMANDS_SET_VALUE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_as_commands_set_value_throttle_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 1.5259021896696422e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode brake signal from AS_COMMANDS_SET_VALUE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_as_commands_set_value_brake_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 1.5259021896696422e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode current signal from ECU_STEER_ACTUATOR_CURRENT message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_ecu_steer_actuator_current_current_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.19607843137254902,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode field_1 signal from DEBUG_SIGNAL_1 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_1_field_1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_2 signal from DEBUG_SIGNAL_1 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_1_field_2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_3 signal from DEBUG_SIGNAL_1 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_1_field_3_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_1 signal from DEBUG_SIGNAL_2 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_2_field_1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_2 signal from DEBUG_SIGNAL_2 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_2_field_2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_3 signal from DEBUG_SIGNAL_2 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_2_field_3_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_1 signal from DEBUG_SIGNAL_3 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_3_field_1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_2 signal from DEBUG_SIGNAL_3 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_3_field_2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_3 signal from DEBUG_SIGNAL_3 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_3_field_3_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_1 signal from DEBUG_SIGNAL_4 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_4_field_1_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_2 signal from DEBUG_SIGNAL_4 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_4_field_2_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode field_3 signal from DEBUG_SIGNAL_4 message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_debug_signal_4_field_3_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        ((double)value - -1.0) / 3.0518043793392844e-05,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode ts signal from HV_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_ts_voltage_ts_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.009231708247501335,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode pack signal from HV_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_ts_voltage_pack_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.009231708247501335,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode cells_sum signal from HV_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_ts_voltage_cells_sum_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.009231708247501335,
+        0,
+        (double)UINT16_MAX);
+}
+/*!
+ * \brief Encode temperature_0 signal from HV_CELLS_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_cells_temperature_temperature_0_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temperature_1 signal from HV_CELLS_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_cells_temperature_temperature_1_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temperature_2 signal from HV_CELLS_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_cells_temperature_temperature_2_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temperature_3 signal from HV_CELLS_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_cells_temperature_temperature_3_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temperature_0 signal from HV_DISCHARGE_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_discharge_temperature_temperature_0_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temperature_1 signal from HV_DISCHARGE_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_discharge_temperature_temperature_1_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temperature_2 signal from HV_DISCHARGE_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_discharge_temperature_temperature_2_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temperature_3 signal from HV_DISCHARGE_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_discharge_temperature_temperature_3_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode temperature_4 signal from HV_DISCHARGE_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_discharge_temperature_temperature_4_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode inlet signal from HV_COOLING_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_cooling_temperature_inlet_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode outlet_0 signal from HV_COOLING_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_cooling_temperature_outlet_0_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode outlet_1 signal from HV_COOLING_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_cooling_temperature_outlet_1_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode outlet_2 signal from HV_COOLING_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_cooling_temperature_outlet_2_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode outlet_3 signal from HV_COOLING_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_cooling_temperature_outlet_3_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode outlet_4 signal from HV_COOLING_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_cooling_temperature_outlet_4_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode outlet_5 signal from HV_COOLING_TEMPERATURE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_cooling_temperature_outlet_5_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        ((double)value - -25.0) / 0.49019607843137253,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode analog_airn_open_mec signal from HV_FEEDBACK_ANALOG message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_analog_analog_airn_open_mec_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode analog_airp_open_mec signal from HV_FEEDBACK_ANALOG message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_analog_analog_airp_open_mec_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode analog_imd_ok signal from HV_FEEDBACK_ANALOG message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_analog_analog_imd_ok_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode analog_plausible_state_rc signal from HV_FEEDBACK_ANALOG message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_analog_analog_plausible_state_rc_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode analog_tsal_green signal from HV_FEEDBACK_ANALOG message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_analog_analog_tsal_green_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode analog_probing_3v3 signal from HV_FEEDBACK_ANALOG message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_analog_analog_probing_3v3_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.012941176470588235,
+        0,
+        (double)UINT8_MAX);
+}
+/*!
+ * \brief Encode analog_v5_mcu signal from HV_FEEDBACK_ANALOG message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_feedback_analog_analog_v5_mcu_encode(float value) {
+    return (uint8_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.0196078431372549,
+        0,
+        (double)UINT8_MAX);
+}
 /*!
  * \brief Encode sd_out signal from HV_FEEDBACK_ANALOG_SD message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_hv_feedback_analog_sd_sd_out_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.0007324665812122322f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_feedback_analog_sd_sd_out_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.0007324665812122322,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode sd_in signal from HV_FEEDBACK_ANALOG_SD message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_hv_feedback_analog_sd_sd_in_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.0007324665812122322f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_feedback_analog_sd_sd_in_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.0007324665812122322,
+        0,
+        (double)UINT16_MAX);
 }
-
 /*!
  * \brief Encode sd_end signal from HV_FEEDBACK_ANALOG_SD message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
-static uint16_t prv_hv_feedback_analog_sd_sd_end_encode(float value) {
-    return (uint16_t)(EAGLETRT_API_MAX(0, EAGLETRT_API_MIN((1u << 15) - 1, value / 0.0007324665812122322f)));
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_feedback_analog_sd_sd_end_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 0.0007324665812122322,
+        0,
+        (double)UINT16_MAX);
 }
-
+/*!
+ * \brief Encode analog signal from HV_FEEDBACK_ENZOMMA message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_feedback_enzomma_analog_encode(float value) {
+    return (uint16_t)EAGLETRT_API_CLAMP(
+        (double)value / 5.035477225909819e-05,
+        0,
+        (double)UINT16_MAX);
+}
 /*! @} */
 
 /*! \defgroup CAN_Decode_Functions Signal Decoding Functions
@@ -1335,8 +2724,10 @@ static uint16_t prv_hv_feedback_analog_sd_sd_end_encode(float value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_nlg5_temp_nlg5_p_tmp_decode(uint16_t value) {
-    return (float)value * 0.1f + -40.0f;
+EAGLETRT_STATIC_INLINE float
+prv_nlg5_temp_nlg5_p_tmp_decode(uint16_t value) {
+    int16_t raw = (int16_t)(value - 32768U);
+    return (float)((double)raw * 0.1);
 }
 
 /*!
@@ -1344,8 +2735,10 @@ static float prv_nlg5_temp_nlg5_p_tmp_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_nlg5_temp_nlg5_tmp_ext1_decode(uint16_t value) {
-    return (float)value * 0.1f + -40.0f;
+EAGLETRT_STATIC_INLINE float
+prv_nlg5_temp_nlg5_tmp_ext1_decode(uint16_t value) {
+    int16_t raw = (int16_t)(value - 32768U);
+    return (float)((double)raw * 0.1);
 }
 
 /*!
@@ -1353,8 +2746,10 @@ static float prv_nlg5_temp_nlg5_tmp_ext1_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_nlg5_temp_nlg5_temp_ext2_decode(uint16_t value) {
-    return (float)value * 0.1f + -40.0f;
+EAGLETRT_STATIC_INLINE float
+prv_nlg5_temp_nlg5_temp_ext2_decode(uint16_t value) {
+    int16_t raw = (int16_t)(value - 32768U);
+    return (float)((double)raw * 0.1);
 }
 
 /*!
@@ -1362,8 +2757,10 @@ static float prv_nlg5_temp_nlg5_temp_ext2_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_nlg5_temp_nlg5_tmp_ext3_decode(uint16_t value) {
-    return (float)value * 0.1f + -40.0f;
+EAGLETRT_STATIC_INLINE float
+prv_nlg5_temp_nlg5_tmp_ext3_decode(uint16_t value) {
+    int16_t raw = (int16_t)(value - 32768U);
+    return (float)((double)raw * 0.1);
 }
 
 /*!
@@ -1371,8 +2768,9 @@ static float prv_nlg5_temp_nlg5_tmp_ext3_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_nlg5_act_ii_nlg5_s_mc_m_cp_decode(uint16_t value) {
-    return (float)value * 0.1f;
+EAGLETRT_STATIC_INLINE float
+prv_nlg5_act_ii_nlg5_s_mc_m_cp_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + 0.0);
 }
 
 /*!
@@ -1380,8 +2778,9 @@ static float prv_nlg5_act_ii_nlg5_s_mc_m_cp_decode(uint16_t value) {
  * \param[in] value Encoded value as uint8_t
  * \return Decoded floating point value
  */
-static float prv_nlg5_act_ii_nlg5_s_mc_m_pi_decode(uint8_t value) {
-    return (float)value * 0.1f;
+EAGLETRT_STATIC_INLINE float
+prv_nlg5_act_ii_nlg5_s_mc_m_pi_decode(uint8_t value) {
+    return (float)((double)value * 0.1 + 0.0);
 }
 
 /*!
@@ -1389,8 +2788,9 @@ static float prv_nlg5_act_ii_nlg5_s_mc_m_pi_decode(uint8_t value) {
  * \param[in] value Encoded value as uint8_t
  * \return Decoded floating point value
  */
-static float prv_nlg5_act_ii_nlg5_abv_decode(uint8_t value) {
-    return (float)value * 0.1f;
+EAGLETRT_STATIC_INLINE float
+prv_nlg5_act_ii_nlg5_abv_decode(uint8_t value) {
+    return (float)((double)value * 0.1 + 0.0);
 }
 
 /*!
@@ -1398,8 +2798,10 @@ static float prv_nlg5_act_ii_nlg5_abv_decode(uint8_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_nlg5_act_ii_nlg5_ahc_ext_decode(uint16_t value) {
-    return (float)value * 0.01f + -327.68f;
+EAGLETRT_STATIC_INLINE float
+prv_nlg5_act_ii_nlg5_ahc_ext_decode(uint16_t value) {
+    int16_t raw = (int16_t)(value - 32768U);
+    return (float)((double)raw * 0.01);
 }
 
 /*!
@@ -1407,8 +2809,9 @@ static float prv_nlg5_act_ii_nlg5_ahc_ext_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_nlg5_act_ii_nlg5_oc_bo_decode(uint16_t value) {
-    return (float)value * 0.01f;
+EAGLETRT_STATIC_INLINE float
+prv_nlg5_act_ii_nlg5_oc_bo_decode(uint16_t value) {
+    return (float)((double)value * 0.01 + 0.0);
 }
 
 /*!
@@ -1416,8 +2819,9 @@ static float prv_nlg5_act_ii_nlg5_oc_bo_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_nlg5_act_i_nlg5_mc_act_decode(uint16_t value) {
-    return (float)value * 0.01f;
+EAGLETRT_STATIC_INLINE float
+prv_nlg5_act_i_nlg5_mc_act_decode(uint16_t value) {
+    return (float)((double)value * 0.01 + 0.0);
 }
 
 /*!
@@ -1425,8 +2829,9 @@ static float prv_nlg5_act_i_nlg5_mc_act_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_nlg5_act_i_nlg5_mv_act_decode(uint16_t value) {
-    return (float)value * 0.1f;
+EAGLETRT_STATIC_INLINE float
+prv_nlg5_act_i_nlg5_mv_act_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + 0.0);
 }
 
 /*!
@@ -1434,8 +2839,9 @@ static float prv_nlg5_act_i_nlg5_mv_act_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_nlg5_act_i_nlg5_ov_act_decode(uint16_t value) {
-    return (float)value * 0.1f;
+EAGLETRT_STATIC_INLINE float
+prv_nlg5_act_i_nlg5_ov_act_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + 0.0);
 }
 
 /*!
@@ -1443,8 +2849,10 @@ static float prv_nlg5_act_i_nlg5_ov_act_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_nlg5_act_i_nlg5_oc_act_decode(uint16_t value) {
-    return (float)value * 0.01f;
+EAGLETRT_STATIC_INLINE float
+prv_nlg5_act_i_nlg5_oc_act_decode(uint16_t value) {
+    int16_t raw = (int16_t)(value - 32768U);
+    return (float)((double)raw * 0.01);
 }
 
 /*!
@@ -1452,8 +2860,9 @@ static float prv_nlg5_act_i_nlg5_oc_act_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_nlg5_ctl_nlg5_mc_max_decode(uint16_t value) {
-    return (float)value * 0.1f;
+EAGLETRT_STATIC_INLINE float
+prv_nlg5_ctl_nlg5_mc_max_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + 0.0);
 }
 
 /*!
@@ -1461,8 +2870,9 @@ static float prv_nlg5_ctl_nlg5_mc_max_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_nlg5_ctl_nlg5_ov_com_decode(uint16_t value) {
-    return (float)value * 0.1f;
+EAGLETRT_STATIC_INLINE float
+prv_nlg5_ctl_nlg5_ov_com_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + 0.0);
 }
 
 /*!
@@ -1470,8 +2880,269 @@ static float prv_nlg5_ctl_nlg5_ov_com_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_nlg5_ctl_nlg5_oc_com_decode(uint16_t value) {
-    return (float)value * 0.1f;
+EAGLETRT_STATIC_INLINE float
+prv_nlg5_ctl_nlg5_oc_com_decode(uint16_t value) {
+    return (float)((double)value * 0.1 + 0.0);
+}
+
+/*!
+ * \brief Decode fans_speed signal from HV_FANS_STATUS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_fans_status_fans_speed_decode(uint16_t value) {
+    return (float)((double)value * 1.5259021896696422e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode fans_speed signal from HV_SET_FANS_STATUS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_set_fans_status_fans_speed_decode(uint16_t value) {
+    return (float)((double)value * 1.5259021896696422e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode ts_over_60v_status signal from HV_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_ts_voltage_ts_over_60v_status_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode airn_status signal from HV_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_ts_voltage_airn_status_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode airp_status signal from HV_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_ts_voltage_airp_status_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode airp_gate signal from HV_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_ts_voltage_airp_gate_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode airn_gate signal from HV_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_ts_voltage_airn_gate_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode precharge_status signal from HV_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_ts_voltage_precharge_status_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode tsp_over_60v_status signal from HV_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_ts_voltage_tsp_over_60v_status_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode implausibility_detected signal from HV_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_misc_voltage_implausibility_detected_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode imd_cockpit signal from HV_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_misc_voltage_imd_cockpit_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode tsal_green_fault_latched signal from HV_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_misc_voltage_tsal_green_fault_latched_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode bms_cockpit signal from HV_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_misc_voltage_bms_cockpit_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode ext_latched signal from HV_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_misc_voltage_ext_latched_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode tsal_green signal from HV_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_misc_voltage_tsal_green_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode imd_fault signal from HV_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_misc_voltage_imd_fault_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode check_mux signal from HV_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_misc_voltage_check_mux_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode sd_end signal from HV_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_sd_voltage_sd_end_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode sd_out signal from HV_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_sd_voltage_sd_out_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode sd_in signal from HV_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_sd_voltage_sd_in_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode sd_bms signal from HV_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_sd_voltage_sd_bms_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode sd_imd signal from HV_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_sd_voltage_sd_imd_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode frequency signal from HV_IMD_STATUS message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_imd_status_frequency_decode(uint8_t value) {
+    return (float)((double)value * 0.23529411764705882 + 0.0);
+}
+
+/*!
+ * \brief Decode duty_cycle signal from HV_IMD_STATUS message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_imd_status_duty_cycle_decode(uint8_t value) {
+    return (float)((double)value * 0.00392156862745098 + 0.0);
+}
+
+/*!
+ * \brief Decode threshold signal from HV_SET_BALANCING_STATUS_STEERING_WHEEL message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_set_balancing_status_steering_wheel_threshold_decode(uint16_t value) {
+    return (float)((double)value * 2.9755092698558025e-06 + 0.005);
+}
+
+/*!
+ * \brief Decode threshold signal from HV_SET_BALANCING_STATUS_HANDCART message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_set_balancing_status_handcart_threshold_decode(uint16_t value) {
+    return (float)((double)value * 2.9755092698558025e-06 + 0.005);
 }
 
 /*!
@@ -1479,8 +3150,9 @@ static float prv_nlg5_ctl_nlg5_oc_com_decode(uint16_t value) {
  * \param[in] value Encoded value as uint8_t
  * \return Decoded floating point value
  */
-static float prv_lv_radiator_speed_radiator_speed_decode(uint8_t value) {
-    return (float)value * 0.007874015748031496f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_radiator_speed_radiator_speed_decode(uint8_t value) {
+    return (float)((double)value * 0.007874015748031496 + 0.0);
 }
 
 /*!
@@ -1488,8 +3160,9 @@ static float prv_lv_radiator_speed_radiator_speed_decode(uint8_t value) {
  * \param[in] value Encoded value as uint8_t
  * \return Decoded floating point value
  */
-static float prv_lv_pumps_speed_pumps_speed_decode(uint8_t value) {
-    return (float)value * 0.007874015748031496f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_pumps_speed_pumps_speed_decode(uint8_t value) {
+    return (float)((double)value * 0.007874015748031496 + 0.0);
 }
 
 /*!
@@ -1497,8 +3170,9 @@ static float prv_lv_pumps_speed_pumps_speed_decode(uint8_t value) {
  * \param[in] value Encoded value as uint8_t
  * \return Decoded floating point value
  */
-static float prv_lv_set_radiator_speed_radiator_speed_decode(uint8_t value) {
-    return (float)value * 0.007874015748031496f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_set_radiator_speed_radiator_speed_decode(uint8_t value) {
+    return (float)((double)value * 0.007874015748031496 + 0.0);
 }
 
 /*!
@@ -1506,8 +3180,9 @@ static float prv_lv_set_radiator_speed_radiator_speed_decode(uint8_t value) {
  * \param[in] value Encoded value as uint8_t
  * \return Decoded floating point value
  */
-static float prv_lv_set_pumps_speed_pumps_speed_decode(uint8_t value) {
-    return (float)value * 0.007874015748031496f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_set_pumps_speed_pumps_speed_decode(uint8_t value) {
+    return (float)((double)value * 0.007874015748031496 + 0.0);
 }
 
 /*!
@@ -1515,8 +3190,9 @@ static float prv_lv_set_pumps_speed_pumps_speed_decode(uint8_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_feedback_ts_voltage_bspd_decode(uint16_t value) {
-    return (float)value * 0.003418803418803419f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_feedback_ts_voltage_bspd_decode(uint16_t value) {
+    return (float)((double)value * 0.003418803418803419 + 0.0);
 }
 
 /*!
@@ -1524,8 +3200,9 @@ static float prv_lv_feedback_ts_voltage_bspd_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_feedback_ts_voltage_hvd_decode(uint16_t value) {
-    return (float)value * 0.003418803418803419f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_feedback_ts_voltage_hvd_decode(uint16_t value) {
+    return (float)((double)value * 0.003418803418803419 + 0.0);
 }
 
 /*!
@@ -1533,8 +3210,9 @@ static float prv_lv_feedback_ts_voltage_hvd_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_feedback_ts_voltage_invc_interlock_decode(uint16_t value) {
-    return (float)value * 0.003418803418803419f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_feedback_ts_voltage_invc_interlock_decode(uint16_t value) {
+    return (float)((double)value * 0.003418803418803419 + 0.0);
 }
 
 /*!
@@ -1542,8 +3220,9 @@ static float prv_lv_feedback_ts_voltage_invc_interlock_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_feedback_ts_voltage_ams_decode(uint16_t value) {
-    return (float)value * 0.003418803418803419f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_feedback_ts_voltage_ams_decode(uint16_t value) {
+    return (float)((double)value * 0.003418803418803419 + 0.0);
 }
 
 /*!
@@ -1551,8 +3230,9 @@ static float prv_lv_feedback_ts_voltage_ams_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_feedback_sd_voltage_sd_end_decode(uint16_t value) {
-    return (float)value * 0.003418803418803419f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_feedback_sd_voltage_sd_end_decode(uint16_t value) {
+    return (float)((double)value * 0.003418803418803419 + 0.0);
 }
 
 /*!
@@ -1560,8 +3240,9 @@ static float prv_lv_feedback_sd_voltage_sd_end_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_feedback_sd_voltage_lvms_decode(uint16_t value) {
-    return (float)value * 0.003418803418803419f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_feedback_sd_voltage_lvms_decode(uint16_t value) {
+    return (float)((double)value * 0.003418803418803419 + 0.0);
 }
 
 /*!
@@ -1569,8 +3250,9 @@ static float prv_lv_feedback_sd_voltage_lvms_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_feedback_sd_voltage_interlock_decode(uint16_t value) {
-    return (float)value * 0.003418803418803419f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_feedback_sd_voltage_interlock_decode(uint16_t value) {
+    return (float)((double)value * 0.003418803418803419 + 0.0);
 }
 
 /*!
@@ -1578,8 +3260,9 @@ static float prv_lv_feedback_sd_voltage_interlock_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_feedback_sd_voltage_sd_start_decode(uint16_t value) {
-    return (float)value * 0.003418803418803419f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_feedback_sd_voltage_sd_start_decode(uint16_t value) {
+    return (float)((double)value * 0.003418803418803419 + 0.0);
 }
 
 /*!
@@ -1587,8 +3270,9 @@ static float prv_lv_feedback_sd_voltage_sd_start_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_feedback_enclosure_voltage_lv_encl_decode(uint16_t value) {
-    return (float)value * 0.003418803418803419f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_feedback_enclosure_voltage_lv_encl_decode(uint16_t value) {
+    return (float)((double)value * 0.003418803418803419 + 0.0);
 }
 
 /*!
@@ -1596,8 +3280,9 @@ static float prv_lv_feedback_enclosure_voltage_lv_encl_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_feedback_enclosure_voltage_invc_lid_decode(uint16_t value) {
-    return (float)value * 0.003418803418803419f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_feedback_enclosure_voltage_invc_lid_decode(uint16_t value) {
+    return (float)((double)value * 0.003418803418803419 + 0.0);
 }
 
 /*!
@@ -1605,8 +3290,9 @@ static float prv_lv_feedback_enclosure_voltage_invc_lid_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_feedback_enclosure_voltage_hv_encl_2_decode(uint16_t value) {
-    return (float)value * 0.003418803418803419f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_feedback_enclosure_voltage_hv_encl_2_decode(uint16_t value) {
+    return (float)((double)value * 0.003418803418803419 + 0.0);
 }
 
 /*!
@@ -1614,8 +3300,89 @@ static float prv_lv_feedback_enclosure_voltage_hv_encl_2_decode(uint16_t value) 
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_feedback_enclosure_voltage_backplate_decode(uint16_t value) {
-    return (float)value * 0.003418803418803419f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_feedback_enclosure_voltage_backplate_decode(uint16_t value) {
+    return (float)((double)value * 0.003418803418803419 + 0.0);
+}
+
+/*!
+ * \brief Decode target_voltage signal from HANDCART_SETTINGS message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_handcart_settings_target_voltage_decode(uint8_t value) {
+    return (float)((double)value * 0.6039215686274509 + 300.0);
+}
+
+/*!
+ * \brief Decode fans_speed signal from HANDCART_SETTINGS message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_handcart_settings_fans_speed_decode(uint8_t value) {
+    return (float)((double)value * 0.00392156862745098 + 0.0);
+}
+
+/*!
+ * \brief Decode acc_charge_current signal from HANDCART_SETTINGS message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_handcart_settings_acc_charge_current_decode(uint8_t value) {
+    return (float)((double)value * 0.058823529411764705 + 1.0);
+}
+
+/*!
+ * \brief Decode grid_max_current signal from HANDCART_SETTINGS message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_handcart_settings_grid_max_current_decode(uint8_t value) {
+    return (float)((double)value * 0.058823529411764705 + 1.0);
+}
+
+/*!
+ * \brief Decode target_voltage signal from HANDCART_SET_SETTINGS message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_handcart_set_settings_target_voltage_decode(uint8_t value) {
+    return (float)((double)value * 0.6039215686274509 + 300.0);
+}
+
+/*!
+ * \brief Decode fans_speed signal from HANDCART_SET_SETTINGS message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_handcart_set_settings_fans_speed_decode(uint8_t value) {
+    return (float)((double)value * 0.00392156862745098 + 0.0);
+}
+
+/*!
+ * \brief Decode acc_charge_current signal from HANDCART_SET_SETTINGS message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_handcart_set_settings_acc_charge_current_decode(uint8_t value) {
+    return (float)((double)value * 0.058823529411764705 + 1.0);
+}
+
+/*!
+ * \brief Decode grid_max_current signal from HANDCART_SET_SETTINGS message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_handcart_set_settings_grid_max_current_decode(uint8_t value) {
+    return (float)((double)value * 0.058823529411764705 + 1.0);
 }
 
 /*!
@@ -1623,8 +3390,9 @@ static float prv_lv_feedback_enclosure_voltage_backplate_decode(uint16_t value) 
  * \param[in] value Encoded value as uint8_t
  * \return Decoded floating point value
  */
-static float prv_ecu_power_maps_map_power_decode(uint8_t value) {
-    return (float)value * 0.01f + -0.5f;
+EAGLETRT_STATIC_INLINE float
+prv_ecu_power_maps_map_power_decode(uint8_t value) {
+    return (float)((double)value * 0.01 + -0.5);
 }
 
 /*!
@@ -1632,8 +3400,59 @@ static float prv_ecu_power_maps_map_power_decode(uint8_t value) {
  * \param[in] value Encoded value as uint8_t
  * \return Decoded floating point value
  */
-static float prv_ecu_set_power_maps_map_power_decode(uint8_t value) {
-    return (float)value * 0.01f + -0.5f;
+EAGLETRT_STATIC_INLINE float
+prv_ecu_set_power_maps_map_power_decode(uint8_t value) {
+    return (float)((double)value * 0.01 + -0.5);
+}
+
+/*!
+ * \brief Decode estimated_velocity signal from CONTROL_OUTPUT message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_control_output_estimated_velocity_decode(uint16_t value) {
+    return (float)((double)value * 0.000686655985351339 + -10.0);
+}
+
+/*!
+ * \brief Decode torque_max_l signal from CONTROL_OUTPUT message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_control_output_torque_max_l_decode(uint8_t value) {
+    return (float)((double)value * 0.7843137254901961 + -100.0);
+}
+
+/*!
+ * \brief Decode torque_max_r signal from CONTROL_OUTPUT message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_control_output_torque_max_r_decode(uint8_t value) {
+    return (float)((double)value * 0.7843137254901961 + -100.0);
+}
+
+/*!
+ * \brief Decode torque_l signal from CONTROL_OUTPUT message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_control_output_torque_l_decode(uint16_t value) {
+    return (float)((double)value * 0.0030518043793392844 + -100.0);
+}
+
+/*!
+ * \brief Decode torque_r signal from CONTROL_OUTPUT message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_control_output_torque_r_decode(uint16_t value) {
+    return (float)((double)value * 0.0030518043793392844 + -100.0);
 }
 
 /*!
@@ -1641,8 +3460,9 @@ static float prv_ecu_set_power_maps_map_power_decode(uint8_t value) {
  * \param[in] value Encoded value as uint8_t
  * \return Decoded floating point value
  */
-static float prv_control_status_map_power_decode(uint8_t value) {
-    return (float)value * 0.01f + -0.5f;
+EAGLETRT_STATIC_INLINE float
+prv_control_status_map_power_decode(uint8_t value) {
+    return (float)((double)value * 0.01 + -0.5);
 }
 
 /*!
@@ -1650,8 +3470,9 @@ static float prv_control_status_map_power_decode(uint8_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_current_battery_lv_current_decode(uint16_t value) {
-    return (float)value * 0.07827788649706457f + -20.0f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_current_battery_lv_current_decode(uint16_t value) {
+    return (float)((double)value * 0.07827788649706457 + -20.0);
 }
 
 /*!
@@ -1659,8 +3480,9 @@ static float prv_lv_current_battery_lv_current_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_current_charger_charger_current_decode(uint16_t value) {
-    return (float)value * 0.07827788649706457f + -20.0f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_current_charger_charger_current_decode(uint16_t value) {
+    return (float)((double)value * 0.07827788649706457 + -20.0);
 }
 
 /*!
@@ -1668,8 +3490,9 @@ static float prv_lv_current_charger_charger_current_decode(uint16_t value) {
  * \param[in] value Encoded value as uint32_t
  * \return Decoded floating point value
  */
-static float prv_lv_total_voltage_total_decode(uint32_t value) {
-    return (float)value * 9.918250725748923e-05f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_total_voltage_total_decode(uint32_t value) {
+    return (float)((double)value * 9.918250725748923e-05 + 0.0);
 }
 
 /*!
@@ -1677,8 +3500,9 @@ static float prv_lv_total_voltage_total_decode(uint32_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_cells_voltage_voltage_0_decode(uint16_t value) {
-    return (float)value * 7.629510948348211e-05f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_cells_voltage_voltage_0_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
 }
 
 /*!
@@ -1686,8 +3510,9 @@ static float prv_lv_cells_voltage_voltage_0_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_cells_voltage_voltage_1_decode(uint16_t value) {
-    return (float)value * 7.629510948348211e-05f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_cells_voltage_voltage_1_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
 }
 
 /*!
@@ -1695,8 +3520,49 @@ static float prv_lv_cells_voltage_voltage_1_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_cells_voltage_voltage_2_decode(uint16_t value) {
-    return (float)value * 7.629510948348211e-05f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_cells_voltage_voltage_2_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode max signal from LV_CELLS_VOLTAGE_STATS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_lv_cells_voltage_stats_max_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode min signal from LV_CELLS_VOLTAGE_STATS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_lv_cells_voltage_stats_min_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode delta signal from LV_CELLS_VOLTAGE_STATS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_lv_cells_voltage_stats_delta_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode avg signal from LV_CELLS_VOLTAGE_STATS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_lv_cells_voltage_stats_avg_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
 }
 
 /*!
@@ -1704,8 +3570,9 @@ static float prv_lv_cells_voltage_voltage_2_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_cells_temp_temp_0_decode(uint16_t value) {
-    return (float)value * 0.0061038881767686015f + -20.0f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_cells_temp_temp_0_decode(uint16_t value) {
+    return (float)((double)value * 0.0061038881767686015 + -20.0);
 }
 
 /*!
@@ -1713,8 +3580,9 @@ static float prv_lv_cells_temp_temp_0_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_cells_temp_temp_1_decode(uint16_t value) {
-    return (float)value * 0.0061038881767686015f + -20.0f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_cells_temp_temp_1_decode(uint16_t value) {
+    return (float)((double)value * 0.0061038881767686015 + -20.0);
 }
 
 /*!
@@ -1722,8 +3590,9 @@ static float prv_lv_cells_temp_temp_1_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_cells_temp_temp_2_decode(uint16_t value) {
-    return (float)value * 0.0061038881767686015f + -20.0f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_cells_temp_temp_2_decode(uint16_t value) {
+    return (float)((double)value * 0.0061038881767686015 + -20.0);
 }
 
 /*!
@@ -1731,8 +3600,9 @@ static float prv_lv_cells_temp_temp_2_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_cells_temp_stats_max_decode(uint16_t value) {
-    return (float)value * 0.0061038881767686015f + -20.0f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_cells_temp_stats_max_decode(uint16_t value) {
+    return (float)((double)value * 0.0061038881767686015 + -20.0);
 }
 
 /*!
@@ -1740,8 +3610,9 @@ static float prv_lv_cells_temp_stats_max_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_cells_temp_stats_min_decode(uint16_t value) {
-    return (float)value * 0.0061038881767686015f + -20.0f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_cells_temp_stats_min_decode(uint16_t value) {
+    return (float)((double)value * 0.0061038881767686015 + -20.0);
 }
 
 /*!
@@ -1749,8 +3620,9 @@ static float prv_lv_cells_temp_stats_min_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_lv_cells_temp_stats_avg_decode(uint16_t value) {
-    return (float)value * 0.0061038881767686015f + -20.0f;
+EAGLETRT_STATIC_INLINE float
+prv_lv_cells_temp_stats_avg_decode(uint16_t value) {
+    return (float)((double)value * 0.0061038881767686015 + -20.0);
 }
 
 /*!
@@ -1758,8 +3630,39 @@ static float prv_lv_cells_temp_stats_avg_decode(uint16_t value) {
  * \param[in] value Encoded value as uint32_t
  * \return Decoded floating point value
  */
-static float prv_hv_current_current_decode(uint32_t value) {
-    return (float)value * 0.0006637598562616587f + -39.0f;
+EAGLETRT_STATIC_INLINE float
+prv_hv_current_current_decode(uint32_t value) {
+    return (float)((double)value * 0.0006637598562616587 + -39.0);
+}
+
+/*!
+ * \brief Decode power signal from HV_POWER message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_power_power_decode(uint16_t value) {
+    return (float)((double)value * 0.0030518043793392844 + -100.0);
+}
+
+/*!
+ * \brief Decode energy signal from HV_ENERGY message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_energy_energy_decode(uint16_t value) {
+    return (float)((double)value * 0.10681315327687495 + 0.0);
+}
+
+/*!
+ * \brief Decode soc signal from HV_SOC message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_soc_soc_decode(uint8_t value) {
+    return (float)((double)value * 0.00392156862745098 + 0.0);
 }
 
 /*!
@@ -1767,8 +3670,9 @@ static float prv_hv_current_current_decode(uint32_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_hv_total_voltage_pack_decode(uint16_t value) {
-    return (float)value * 0.9001956947162426f;
+EAGLETRT_STATIC_INLINE float
+prv_hv_total_voltage_pack_decode(uint16_t value) {
+    return (float)((double)value * 0.9001956947162426 + 0.0);
 }
 
 /*!
@@ -1776,8 +3680,9 @@ static float prv_hv_total_voltage_pack_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_hv_total_voltage_sum_cell_decode(uint16_t value) {
-    return (float)value * 0.9001956947162426f;
+EAGLETRT_STATIC_INLINE float
+prv_hv_total_voltage_sum_cell_decode(uint16_t value) {
+    return (float)((double)value * 0.9001956947162426 + 0.0);
 }
 
 /*!
@@ -1785,8 +3690,129 @@ static float prv_hv_total_voltage_sum_cell_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_hv_total_voltage_bus_decode(uint16_t value) {
-    return (float)value * 0.9001956947162426f;
+EAGLETRT_STATIC_INLINE float
+prv_hv_total_voltage_bus_decode(uint16_t value) {
+    return (float)((double)value * 0.9001956947162426 + 0.0);
+}
+
+/*!
+ * \brief Decode offset signal from HV_CELLS_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cells_voltage_offset_decode(uint8_t value) {
+    return (float)((double)value * 0.08235294117647059 + 0.0);
+}
+
+/*!
+ * \brief Decode voltage_0 signal from HV_CELLS_VOLTAGE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cells_voltage_voltage_0_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode voltage_1 signal from HV_CELLS_VOLTAGE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cells_voltage_voltage_1_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode voltage_2 signal from HV_CELLS_VOLTAGE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cells_voltage_voltage_2_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode max signal from HV_CELLS_VOLTAGE_STATS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cells_voltage_stats_max_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode min signal from HV_CELLS_VOLTAGE_STATS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cells_voltage_stats_min_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode delta signal from HV_CELLS_VOLTAGE_STATS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cells_voltage_stats_delta_decode(uint16_t value) {
+    return (float)((double)value * 0.007019150072480354 + 0.0);
+}
+
+/*!
+ * \brief Decode avg signal from HV_CELLS_VOLTAGE_STATS message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cells_voltage_stats_avg_decode(uint16_t value) {
+    return (float)((double)value * 7.629510948348211e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode temp_0 signal from HV_CELLS_TEMP message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cells_temp_temp_0_decode(uint8_t value) {
+    return (float)((double)value * 0.39215686274509803 + -20.0);
+}
+
+/*!
+ * \brief Decode temp_1 signal from HV_CELLS_TEMP message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cells_temp_temp_1_decode(uint8_t value) {
+    return (float)((double)value * 0.39215686274509803 + -20.0);
+}
+
+/*!
+ * \brief Decode temp_2 signal from HV_CELLS_TEMP message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cells_temp_temp_2_decode(uint8_t value) {
+    return (float)((double)value * 0.39215686274509803 + -20.0);
+}
+
+/*!
+ * \brief Decode temp_3 signal from HV_CELLS_TEMP message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cells_temp_temp_3_decode(uint8_t value) {
+    return (float)((double)value * 0.39215686274509803 + -20.0);
 }
 
 /*!
@@ -1794,8 +3820,9 @@ static float prv_hv_total_voltage_bus_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_hv_cells_temp_stats_max_decode(uint16_t value) {
-    return (float)value * 0.0061038881767686015f + -20.0f;
+EAGLETRT_STATIC_INLINE float
+prv_hv_cells_temp_stats_max_decode(uint16_t value) {
+    return (float)((double)value * 0.0061038881767686015 + -20.0);
 }
 
 /*!
@@ -1803,8 +3830,9 @@ static float prv_hv_cells_temp_stats_max_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_hv_cells_temp_stats_min_decode(uint16_t value) {
-    return (float)value * 0.0061038881767686015f + -20.0f;
+EAGLETRT_STATIC_INLINE float
+prv_hv_cells_temp_stats_min_decode(uint16_t value) {
+    return (float)((double)value * 0.0061038881767686015 + -20.0);
 }
 
 /*!
@@ -1812,8 +3840,429 @@ static float prv_hv_cells_temp_stats_min_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_hv_cells_temp_stats_avg_decode(uint16_t value) {
-    return (float)value * 0.0061038881767686015f + -20.0f;
+EAGLETRT_STATIC_INLINE float
+prv_hv_cells_temp_stats_avg_decode(uint16_t value) {
+    return (float)((double)value * 0.0061038881767686015 + -20.0);
+}
+
+/*!
+ * \brief Decode steerAngle signal from AS_COMMANDS_SET_VALUE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_as_commands_set_value_steerangle_decode(uint16_t value) {
+    return (float)((double)value * 0.005493247882810712 + -180.0);
+}
+
+/*!
+ * \brief Decode throttle signal from AS_COMMANDS_SET_VALUE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_as_commands_set_value_throttle_decode(uint16_t value) {
+    return (float)((double)value * 1.5259021896696422e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode brake signal from AS_COMMANDS_SET_VALUE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_as_commands_set_value_brake_decode(uint16_t value) {
+    return (float)((double)value * 1.5259021896696422e-05 + 0.0);
+}
+
+/*!
+ * \brief Decode current signal from ECU_STEER_ACTUATOR_CURRENT message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_ecu_steer_actuator_current_current_decode(uint8_t value) {
+    return (float)((double)value * 0.19607843137254902 + -25.0);
+}
+
+/*!
+ * \brief Decode field_1 signal from DEBUG_SIGNAL_1 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_1_field_1_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_2 signal from DEBUG_SIGNAL_1 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_1_field_2_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_3 signal from DEBUG_SIGNAL_1 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_1_field_3_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_1 signal from DEBUG_SIGNAL_2 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_2_field_1_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_2 signal from DEBUG_SIGNAL_2 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_2_field_2_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_3 signal from DEBUG_SIGNAL_2 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_2_field_3_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_1 signal from DEBUG_SIGNAL_3 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_3_field_1_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_2 signal from DEBUG_SIGNAL_3 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_3_field_2_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_3 signal from DEBUG_SIGNAL_3 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_3_field_3_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_1 signal from DEBUG_SIGNAL_4 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_4_field_1_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_2 signal from DEBUG_SIGNAL_4 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_4_field_2_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode field_3 signal from DEBUG_SIGNAL_4 message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_debug_signal_4_field_3_decode(uint16_t value) {
+    return (float)((double)value * 3.0518043793392844e-05 + -1.0);
+}
+
+/*!
+ * \brief Decode ts signal from HV_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_ts_voltage_ts_decode(uint16_t value) {
+    return (float)((double)value * 0.009231708247501335 + 0.0);
+}
+
+/*!
+ * \brief Decode pack signal from HV_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_ts_voltage_pack_decode(uint16_t value) {
+    return (float)((double)value * 0.009231708247501335 + 0.0);
+}
+
+/*!
+ * \brief Decode cells_sum signal from HV_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_ts_voltage_cells_sum_decode(uint16_t value) {
+    return (float)((double)value * 0.009231708247501335 + 0.0);
+}
+
+/*!
+ * \brief Decode temperature_0 signal from HV_CELLS_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cells_temperature_temperature_0_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode temperature_1 signal from HV_CELLS_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cells_temperature_temperature_1_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode temperature_2 signal from HV_CELLS_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cells_temperature_temperature_2_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode temperature_3 signal from HV_CELLS_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cells_temperature_temperature_3_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode temperature_0 signal from HV_DISCHARGE_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_discharge_temperature_temperature_0_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode temperature_1 signal from HV_DISCHARGE_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_discharge_temperature_temperature_1_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode temperature_2 signal from HV_DISCHARGE_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_discharge_temperature_temperature_2_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode temperature_3 signal from HV_DISCHARGE_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_discharge_temperature_temperature_3_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode temperature_4 signal from HV_DISCHARGE_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_discharge_temperature_temperature_4_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode inlet signal from HV_COOLING_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cooling_temperature_inlet_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode outlet_0 signal from HV_COOLING_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cooling_temperature_outlet_0_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode outlet_1 signal from HV_COOLING_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cooling_temperature_outlet_1_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode outlet_2 signal from HV_COOLING_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cooling_temperature_outlet_2_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode outlet_3 signal from HV_COOLING_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cooling_temperature_outlet_3_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode outlet_4 signal from HV_COOLING_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cooling_temperature_outlet_4_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode outlet_5 signal from HV_COOLING_TEMPERATURE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_cooling_temperature_outlet_5_decode(uint8_t value) {
+    return (float)((double)value * 0.49019607843137253 + -25.0);
+}
+
+/*!
+ * \brief Decode analog_airn_open_mec signal from HV_FEEDBACK_ANALOG message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_analog_analog_airn_open_mec_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode analog_airp_open_mec signal from HV_FEEDBACK_ANALOG message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_analog_analog_airp_open_mec_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode analog_imd_ok signal from HV_FEEDBACK_ANALOG message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_analog_analog_imd_ok_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode analog_plausible_state_rc signal from HV_FEEDBACK_ANALOG message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_analog_analog_plausible_state_rc_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode analog_tsal_green signal from HV_FEEDBACK_ANALOG message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_analog_analog_tsal_green_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode analog_probing_3v3 signal from HV_FEEDBACK_ANALOG message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_analog_analog_probing_3v3_decode(uint8_t value) {
+    return (float)((double)value * 0.012941176470588235 + 0.0);
+}
+
+/*!
+ * \brief Decode analog_v5_mcu signal from HV_FEEDBACK_ANALOG message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_analog_analog_v5_mcu_decode(uint8_t value) {
+    return (float)((double)value * 0.0196078431372549 + 0.0);
 }
 
 /*!
@@ -1821,8 +4270,9 @@ static float prv_hv_cells_temp_stats_avg_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_hv_feedback_analog_sd_sd_out_decode(uint16_t value) {
-    return (float)value * 0.0007324665812122322f;
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_analog_sd_sd_out_decode(uint16_t value) {
+    return (float)((double)value * 0.0007324665812122322 + 0.0);
 }
 
 /*!
@@ -1830,8 +4280,9 @@ static float prv_hv_feedback_analog_sd_sd_out_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_hv_feedback_analog_sd_sd_in_decode(uint16_t value) {
-    return (float)value * 0.0007324665812122322f;
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_analog_sd_sd_in_decode(uint16_t value) {
+    return (float)((double)value * 0.0007324665812122322 + 0.0);
 }
 
 /*!
@@ -1839,8 +4290,19 @@ static float prv_hv_feedback_analog_sd_sd_in_decode(uint16_t value) {
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
-static float prv_hv_feedback_analog_sd_sd_end_decode(uint16_t value) {
-    return (float)value * 0.0007324665812122322f;
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_analog_sd_sd_end_decode(uint16_t value) {
+    return (float)((double)value * 0.0007324665812122322 + 0.0);
+}
+
+/*!
+ * \brief Decode analog signal from HV_FEEDBACK_ENZOMMA message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+EAGLETRT_STATIC_INLINE float
+prv_hv_feedback_enzomma_analog_decode(uint16_t value) {
+    return (float)((double)value * 5.035477225909819e-05 + 0.0);
 }
 
 /*! @} */
@@ -2188,70 +4650,70 @@ int primary_serialize_from_index(
         case PRIMARY_STEERING_WHEEL_VERSION_INDEX: {
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_right_shift_u32(data->steering_wheel_version.component_build_time, 24u, 0xffu);
-            dst_p[1] |= int_pack_right_shift_u32(data->steering_wheel_version.component_build_time, 16u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u32(data->steering_wheel_version.component_build_time, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u32(data->steering_wheel_version.component_build_time, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u32(data->steering_wheel_version.canlib_build_time, 24u, 0xffu);
-            dst_p[5] |= int_pack_right_shift_u32(data->steering_wheel_version.canlib_build_time, 16u, 0xffu);
-            dst_p[6] |= int_pack_right_shift_u32(data->steering_wheel_version.canlib_build_time, 8u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u32(data->steering_wheel_version.canlib_build_time, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u32(data->steering_wheel_version.component_build_time, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u32(data->steering_wheel_version.component_build_time, 8u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u32(data->steering_wheel_version.component_build_time, 16u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u32(data->steering_wheel_version.component_build_time, 24u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u32(data->steering_wheel_version.canlib_build_time, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u32(data->steering_wheel_version.canlib_build_time, 8u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u32(data->steering_wheel_version.canlib_build_time, 16u, 0xffu);
+            dst_p[7] |= int_pack_right_shift_u32(data->steering_wheel_version.canlib_build_time, 24u, 0xffu);
             return PRIMARY_STEERING_WHEEL_VERSION_BYTE_SIZE;
         }
 
         case PRIMARY_ECU_VERSION_INDEX: {
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_right_shift_u32(data->ecu_version.component_build_time, 24u, 0xffu);
-            dst_p[1] |= int_pack_right_shift_u32(data->ecu_version.component_build_time, 16u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u32(data->ecu_version.component_build_time, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u32(data->ecu_version.component_build_time, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u32(data->ecu_version.canlib_build_time, 24u, 0xffu);
-            dst_p[5] |= int_pack_right_shift_u32(data->ecu_version.canlib_build_time, 16u, 0xffu);
-            dst_p[6] |= int_pack_right_shift_u32(data->ecu_version.canlib_build_time, 8u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u32(data->ecu_version.canlib_build_time, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u32(data->ecu_version.component_build_time, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u32(data->ecu_version.component_build_time, 8u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u32(data->ecu_version.component_build_time, 16u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u32(data->ecu_version.component_build_time, 24u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u32(data->ecu_version.canlib_build_time, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u32(data->ecu_version.canlib_build_time, 8u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u32(data->ecu_version.canlib_build_time, 16u, 0xffu);
+            dst_p[7] |= int_pack_right_shift_u32(data->ecu_version.canlib_build_time, 24u, 0xffu);
             return PRIMARY_ECU_VERSION_BYTE_SIZE;
         }
 
         case PRIMARY_LV_VERSION_INDEX: {
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_right_shift_u32(data->lv_version.component_build_time, 24u, 0xffu);
-            dst_p[1] |= int_pack_right_shift_u32(data->lv_version.component_build_time, 16u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u32(data->lv_version.component_build_time, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u32(data->lv_version.component_build_time, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u32(data->lv_version.canlib_build_time, 24u, 0xffu);
-            dst_p[5] |= int_pack_right_shift_u32(data->lv_version.canlib_build_time, 16u, 0xffu);
-            dst_p[6] |= int_pack_right_shift_u32(data->lv_version.canlib_build_time, 8u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u32(data->lv_version.canlib_build_time, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u32(data->lv_version.component_build_time, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u32(data->lv_version.component_build_time, 8u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u32(data->lv_version.component_build_time, 16u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u32(data->lv_version.component_build_time, 24u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u32(data->lv_version.canlib_build_time, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u32(data->lv_version.canlib_build_time, 8u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u32(data->lv_version.canlib_build_time, 16u, 0xffu);
+            dst_p[7] |= int_pack_right_shift_u32(data->lv_version.canlib_build_time, 24u, 0xffu);
             return PRIMARY_LV_VERSION_BYTE_SIZE;
         }
 
         case PRIMARY_TLM_VERSION_INDEX: {
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_right_shift_u32(data->tlm_version.component_build_time, 24u, 0xffu);
-            dst_p[1] |= int_pack_right_shift_u32(data->tlm_version.component_build_time, 16u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u32(data->tlm_version.component_build_time, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u32(data->tlm_version.component_build_time, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u32(data->tlm_version.canlib_build_time, 24u, 0xffu);
-            dst_p[5] |= int_pack_right_shift_u32(data->tlm_version.canlib_build_time, 16u, 0xffu);
-            dst_p[6] |= int_pack_right_shift_u32(data->tlm_version.canlib_build_time, 8u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u32(data->tlm_version.canlib_build_time, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u32(data->tlm_version.component_build_time, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u32(data->tlm_version.component_build_time, 8u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u32(data->tlm_version.component_build_time, 16u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u32(data->tlm_version.component_build_time, 24u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u32(data->tlm_version.canlib_build_time, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u32(data->tlm_version.canlib_build_time, 8u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u32(data->tlm_version.canlib_build_time, 16u, 0xffu);
+            dst_p[7] |= int_pack_right_shift_u32(data->tlm_version.canlib_build_time, 24u, 0xffu);
             return PRIMARY_TLM_VERSION_BYTE_SIZE;
         }
 
         case PRIMARY_HV_MAINBOARD_VERSION_INDEX: {
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_right_shift_u32(data->hv_mainboard_version.component_build_time, 24u, 0xffu);
-            dst_p[1] |= int_pack_right_shift_u32(data->hv_mainboard_version.component_build_time, 16u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u32(data->hv_mainboard_version.component_build_time, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u32(data->hv_mainboard_version.component_build_time, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u32(data->hv_mainboard_version.canlib_build_time, 24u, 0xffu);
-            dst_p[5] |= int_pack_right_shift_u32(data->hv_mainboard_version.canlib_build_time, 16u, 0xffu);
-            dst_p[6] |= int_pack_right_shift_u32(data->hv_mainboard_version.canlib_build_time, 8u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u32(data->hv_mainboard_version.canlib_build_time, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u32(data->hv_mainboard_version.component_build_time, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u32(data->hv_mainboard_version.component_build_time, 8u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u32(data->hv_mainboard_version.component_build_time, 16u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u32(data->hv_mainboard_version.component_build_time, 24u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u32(data->hv_mainboard_version.canlib_build_time, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u32(data->hv_mainboard_version.canlib_build_time, 8u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u32(data->hv_mainboard_version.canlib_build_time, 16u, 0xffu);
+            dst_p[7] |= int_pack_right_shift_u32(data->hv_mainboard_version.canlib_build_time, 24u, 0xffu);
             return PRIMARY_HV_MAINBOARD_VERSION_BYTE_SIZE;
         }
 
@@ -2259,15 +4721,15 @@ int primary_serialize_from_index(
 
             memset(dst_p, 0, 8);
             dst_p[0] |= int_pack_left_shift_u8(data->hv_cellboard_version.cellboard_id, 0u, 0x07u);
-            dst_p[0] |= int_pack_right_shift_u32(data->hv_cellboard_version.canlib_build_time, 27u, 0xf8u);
-            dst_p[1] |= int_pack_right_shift_u32(data->hv_cellboard_version.canlib_build_time, 19u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u32(data->hv_cellboard_version.canlib_build_time, 11u, 0xffu);
-            dst_p[3] |= int_pack_right_shift_u32(data->hv_cellboard_version.canlib_build_time, 3u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u32(data->hv_cellboard_version.canlib_build_time, 0u, 0x07u);
-            dst_p[4] |= int_pack_right_shift_u32(data->hv_cellboard_version.component_build_time, 24u, 0xf8u);
-            dst_p[5] |= int_pack_right_shift_u32(data->hv_cellboard_version.component_build_time, 16u, 0xffu);
-            dst_p[6] |= int_pack_right_shift_u32(data->hv_cellboard_version.component_build_time, 8u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u32(data->hv_cellboard_version.component_build_time, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u32(data->hv_cellboard_version.canlib_build_time, 3u, 0xf8u);
+            dst_p[1] |= int_pack_right_shift_u32(data->hv_cellboard_version.canlib_build_time, 5u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u32(data->hv_cellboard_version.canlib_build_time, 13u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u32(data->hv_cellboard_version.canlib_build_time, 21u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u32(data->hv_cellboard_version.canlib_build_time, 29u, 0x07u);
+            dst_p[4] |= int_pack_left_shift_u32(data->hv_cellboard_version.component_build_time, 3u, 0xf8u);
+            dst_p[5] |= int_pack_right_shift_u32(data->hv_cellboard_version.component_build_time, 5u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u32(data->hv_cellboard_version.component_build_time, 13u, 0xffu);
+            dst_p[7] |= int_pack_right_shift_u32(data->hv_cellboard_version.component_build_time, 21u, 0xffu);
             return PRIMARY_HV_CELLBOARD_VERSION_BYTE_SIZE;
         }
 
@@ -2334,22 +4796,24 @@ int primary_serialize_from_index(
         }
 
         case PRIMARY_HV_FANS_STATUS_INDEX: {
+            uint16_t fans_speed = prv_hv_fans_status_fans_speed_encode(data->hv_fans_status.fans_speed);
 
             memset(dst_p, 0, 3);
             dst_p[0] |= int_pack_left_shift_u8(data->hv_fans_status.fans_override, 0u, 0x01u);
-            dst_p[0] |= int_pack_right_shift_u16(data->hv_fans_status.fans_speed, 9u, 0xfeu);
-            dst_p[1] |= int_pack_right_shift_u16(data->hv_fans_status.fans_speed, 1u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(data->hv_fans_status.fans_speed, 0u, 0x01u);
+            dst_p[0] |= int_pack_left_shift_u16(fans_speed, 1u, 0xfeu);
+            dst_p[1] |= int_pack_right_shift_u16(fans_speed, 7u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(fans_speed, 15u, 0x01u);
             return PRIMARY_HV_FANS_STATUS_BYTE_SIZE;
         }
 
         case PRIMARY_HV_SET_FANS_STATUS_INDEX: {
+            uint16_t fans_speed = prv_hv_set_fans_status_fans_speed_encode(data->hv_set_fans_status.fans_speed);
 
             memset(dst_p, 0, 3);
             dst_p[0] |= int_pack_left_shift_u8(data->hv_set_fans_status.fans_override, 0u, 0x01u);
-            dst_p[0] |= int_pack_right_shift_u16(data->hv_set_fans_status.fans_speed, 9u, 0xfeu);
-            dst_p[1] |= int_pack_right_shift_u16(data->hv_set_fans_status.fans_speed, 1u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(data->hv_set_fans_status.fans_speed, 0u, 0x01u);
+            dst_p[0] |= int_pack_left_shift_u16(fans_speed, 1u, 0xfeu);
+            dst_p[1] |= int_pack_right_shift_u16(fans_speed, 7u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(fans_speed, 15u, 0x01u);
             return PRIMARY_HV_SET_FANS_STATUS_BYTE_SIZE;
         }
 
@@ -2392,56 +4856,78 @@ int primary_serialize_from_index(
         }
 
         case PRIMARY_HV_FEEDBACK_TS_VOLTAGE_INDEX: {
+            uint8_t ts_over_60v_status = prv_hv_feedback_ts_voltage_ts_over_60v_status_encode(data->hv_feedback_ts_voltage.ts_over_60v_status);
+            uint8_t airn_status = prv_hv_feedback_ts_voltage_airn_status_encode(data->hv_feedback_ts_voltage.airn_status);
+            uint8_t airp_status = prv_hv_feedback_ts_voltage_airp_status_encode(data->hv_feedback_ts_voltage.airp_status);
+            uint8_t airp_gate = prv_hv_feedback_ts_voltage_airp_gate_encode(data->hv_feedback_ts_voltage.airp_gate);
+            uint8_t airn_gate = prv_hv_feedback_ts_voltage_airn_gate_encode(data->hv_feedback_ts_voltage.airn_gate);
+            uint8_t precharge_status = prv_hv_feedback_ts_voltage_precharge_status_encode(data->hv_feedback_ts_voltage.precharge_status);
+            uint8_t tsp_over_60v_status = prv_hv_feedback_ts_voltage_tsp_over_60v_status_encode(data->hv_feedback_ts_voltage.tsp_over_60v_status);
 
             memset(dst_p, 0, 7);
-            dst_p[0] |= int_pack_left_shift_u8(data->hv_feedback_ts_voltage.ts_over_60v_status, 0u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u8(data->hv_feedback_ts_voltage.airn_status, 0u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u8(data->hv_feedback_ts_voltage.airp_status, 0u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u8(data->hv_feedback_ts_voltage.airp_gate, 0u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u8(data->hv_feedback_ts_voltage.airn_gate, 0u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u8(data->hv_feedback_ts_voltage.precharge_status, 0u, 0xffu);
-            dst_p[6] |= int_pack_left_shift_u8(data->hv_feedback_ts_voltage.tsp_over_60v_status, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u8(ts_over_60v_status, 0u, 0xffu);
+            dst_p[1] |= int_pack_left_shift_u8(airn_status, 0u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u8(airp_status, 0u, 0xffu);
+            dst_p[3] |= int_pack_left_shift_u8(airp_gate, 0u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u8(airn_gate, 0u, 0xffu);
+            dst_p[5] |= int_pack_left_shift_u8(precharge_status, 0u, 0xffu);
+            dst_p[6] |= int_pack_left_shift_u8(tsp_over_60v_status, 0u, 0xffu);
             return PRIMARY_HV_FEEDBACK_TS_VOLTAGE_BYTE_SIZE;
         }
 
         case PRIMARY_HV_FEEDBACK_MISC_VOLTAGE_INDEX: {
+            uint8_t implausibility_detected = prv_hv_feedback_misc_voltage_implausibility_detected_encode(data->hv_feedback_misc_voltage.implausibility_detected);
+            uint8_t imd_cockpit = prv_hv_feedback_misc_voltage_imd_cockpit_encode(data->hv_feedback_misc_voltage.imd_cockpit);
+            uint8_t tsal_green_fault_latched = prv_hv_feedback_misc_voltage_tsal_green_fault_latched_encode(data->hv_feedback_misc_voltage.tsal_green_fault_latched);
+            uint8_t bms_cockpit = prv_hv_feedback_misc_voltage_bms_cockpit_encode(data->hv_feedback_misc_voltage.bms_cockpit);
+            uint8_t ext_latched = prv_hv_feedback_misc_voltage_ext_latched_encode(data->hv_feedback_misc_voltage.ext_latched);
+            uint8_t tsal_green = prv_hv_feedback_misc_voltage_tsal_green_encode(data->hv_feedback_misc_voltage.tsal_green);
+            uint8_t imd_fault = prv_hv_feedback_misc_voltage_imd_fault_encode(data->hv_feedback_misc_voltage.imd_fault);
+            uint8_t check_mux = prv_hv_feedback_misc_voltage_check_mux_encode(data->hv_feedback_misc_voltage.check_mux);
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_left_shift_u8(data->hv_feedback_misc_voltage.implausibility_detected, 0u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u8(data->hv_feedback_misc_voltage.imd_cockpit, 0u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u8(data->hv_feedback_misc_voltage.tsal_green_fault_latched, 0u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u8(data->hv_feedback_misc_voltage.bms_cockpit, 0u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u8(data->hv_feedback_misc_voltage.ext_latched, 0u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u8(data->hv_feedback_misc_voltage.tsal_green, 0u, 0xffu);
-            dst_p[6] |= int_pack_left_shift_u8(data->hv_feedback_misc_voltage.imd_fault, 0u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u8(data->hv_feedback_misc_voltage.check_mux, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u8(implausibility_detected, 0u, 0xffu);
+            dst_p[1] |= int_pack_left_shift_u8(imd_cockpit, 0u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u8(tsal_green_fault_latched, 0u, 0xffu);
+            dst_p[3] |= int_pack_left_shift_u8(bms_cockpit, 0u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u8(ext_latched, 0u, 0xffu);
+            dst_p[5] |= int_pack_left_shift_u8(tsal_green, 0u, 0xffu);
+            dst_p[6] |= int_pack_left_shift_u8(imd_fault, 0u, 0xffu);
+            dst_p[7] |= int_pack_left_shift_u8(check_mux, 0u, 0xffu);
             return PRIMARY_HV_FEEDBACK_MISC_VOLTAGE_BYTE_SIZE;
         }
 
         case PRIMARY_HV_FEEDBACK_SD_VOLTAGE_INDEX: {
+            uint8_t sd_end = prv_hv_feedback_sd_voltage_sd_end_encode(data->hv_feedback_sd_voltage.sd_end);
+            uint8_t sd_out = prv_hv_feedback_sd_voltage_sd_out_encode(data->hv_feedback_sd_voltage.sd_out);
+            uint8_t sd_in = prv_hv_feedback_sd_voltage_sd_in_encode(data->hv_feedback_sd_voltage.sd_in);
+            uint8_t sd_bms = prv_hv_feedback_sd_voltage_sd_bms_encode(data->hv_feedback_sd_voltage.sd_bms);
+            uint8_t sd_imd = prv_hv_feedback_sd_voltage_sd_imd_encode(data->hv_feedback_sd_voltage.sd_imd);
 
             memset(dst_p, 0, 5);
-            dst_p[0] |= int_pack_left_shift_u8(data->hv_feedback_sd_voltage.sd_end, 0u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u8(data->hv_feedback_sd_voltage.sd_out, 0u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u8(data->hv_feedback_sd_voltage.sd_in, 0u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u8(data->hv_feedback_sd_voltage.sd_bms, 0u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u8(data->hv_feedback_sd_voltage.sd_imd, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u8(sd_end, 0u, 0xffu);
+            dst_p[1] |= int_pack_left_shift_u8(sd_out, 0u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u8(sd_in, 0u, 0xffu);
+            dst_p[3] |= int_pack_left_shift_u8(sd_bms, 0u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u8(sd_imd, 0u, 0xffu);
             return PRIMARY_HV_FEEDBACK_SD_VOLTAGE_BYTE_SIZE;
         }
 
         case PRIMARY_HV_IMD_STATUS_INDEX: {
+            uint8_t frequency = prv_hv_imd_status_frequency_encode(data->hv_imd_status.frequency);
+            uint8_t duty_cycle = prv_hv_imd_status_duty_cycle_encode(data->hv_imd_status.duty_cycle);
 
             memset(dst_p, 0, 6);
             dst_p[0] |= int_pack_left_shift_u8(data->hv_imd_status.status, 0u, 0x07u);
-            dst_p[0] |= int_pack_left_shift_u8(data->hv_imd_status.frequency, 3u, 0xf8u);
-            dst_p[1] |= int_pack_left_shift_u8(data->hv_imd_status.frequency, 0u, 0x07u);
-            dst_p[1] |= int_pack_left_shift_u8(data->hv_imd_status.duty_cycle, 3u, 0xf8u);
-            dst_p[2] |= int_pack_left_shift_u8(data->hv_imd_status.duty_cycle, 0u, 0x07u);
+            dst_p[0] |= int_pack_left_shift_u8(frequency, 3u, 0xf8u);
+            dst_p[1] |= int_pack_right_shift_u8(frequency, 5u, 0x07u);
+            dst_p[1] |= int_pack_left_shift_u8(duty_cycle, 3u, 0xf8u);
+            dst_p[2] |= int_pack_right_shift_u8(duty_cycle, 5u, 0x07u);
             dst_p[2] |= int_pack_left_shift_u8(data->hv_imd_status.feedback_not_imd_fault_cockpit_led, 3u, 0x18u);
             dst_p[2] |= int_pack_left_shift_u8(data->hv_imd_status.feedback_not_imd_fault_latched, 5u, 0x60u);
             dst_p[2] |= int_pack_left_shift_u8(data->hv_imd_status.imd_fault, 7u, 0x80u);
-            dst_p[3] |= int_pack_right_shift_u16(data->hv_imd_status.imd_details, 8u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u16(data->hv_imd_status.imd_details, 0u, 0xffu);
+            dst_p[3] |= int_pack_left_shift_u16(data->hv_imd_status.imd_details, 0u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u16(data->hv_imd_status.imd_details, 8u, 0xffu);
             dst_p[5] |= int_pack_left_shift_u8(data->hv_imd_status.imd_period, 0u, 0xffu);
             return PRIMARY_HV_IMD_STATUS_BYTE_SIZE;
         }
@@ -2452,7 +4938,7 @@ int primary_serialize_from_index(
             dst_p[0] |= int_pack_left_shift_u8(data->hv_status.status, 0u, 0x0fu);
             dst_p[0] |= int_pack_left_shift_u8(data->hv_status.cellboard_0, 4u, 0x70u);
             dst_p[0] |= int_pack_left_shift_u8(data->hv_status.cellboard_1, 7u, 0x80u);
-            dst_p[1] |= int_pack_left_shift_u8(data->hv_status.cellboard_1, 0u, 0x03u);
+            dst_p[1] |= int_pack_right_shift_u8(data->hv_status.cellboard_1, 1u, 0x03u);
             dst_p[1] |= int_pack_left_shift_u8(data->hv_status.cellboard_2, 2u, 0x1cu);
             dst_p[1] |= int_pack_left_shift_u8(data->hv_status.cellboard_3, 5u, 0xe0u);
             dst_p[2] |= int_pack_left_shift_u8(data->hv_status.cellboard_4, 0u, 0x07u);
@@ -2509,7 +4995,7 @@ int primary_serialize_from_index(
             dst_p[3] |= int_pack_left_shift_u8(data->hv_balancing_status.balancing_cells_cell16, 5u, 0x20u);
             dst_p[3] |= int_pack_left_shift_u8(data->hv_balancing_status.balancing_cells_cell17, 6u, 0x40u);
             dst_p[3] |= int_pack_left_shift_u8(data->hv_balancing_status.status, 7u, 0x80u);
-            dst_p[4] |= int_pack_left_shift_u8(data->hv_balancing_status.status, 0u, 0x01u);
+            dst_p[4] |= int_pack_right_shift_u8(data->hv_balancing_status.status, 1u, 0x01u);
             dst_p[4] |= int_pack_left_shift_u8(data->hv_balancing_status.discharging_cell_0, 1u, 0x02u);
             dst_p[4] |= int_pack_left_shift_u8(data->hv_balancing_status.discharging_cell_1, 2u, 0x04u);
             dst_p[4] |= int_pack_left_shift_u8(data->hv_balancing_status.discharging_cell_2, 3u, 0x08u);
@@ -2538,28 +5024,30 @@ int primary_serialize_from_index(
         }
 
         case PRIMARY_HV_SET_BALANCING_STATUS_STEERING_WHEEL_INDEX: {
+            uint16_t threshold = prv_hv_set_balancing_status_steering_wheel_threshold_encode(data->hv_set_balancing_status_steering_wheel.threshold);
 
             memset(dst_p, 0, 4);
             dst_p[0] |= int_pack_left_shift_u8(data->hv_set_balancing_status_steering_wheel.status, 0u, 0x01u);
-            dst_p[0] |= int_pack_right_shift_u16(data->hv_set_balancing_status_steering_wheel.threshold, 9u, 0xfeu);
-            dst_p[1] |= int_pack_right_shift_u16(data->hv_set_balancing_status_steering_wheel.threshold, 1u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(data->hv_set_balancing_status_steering_wheel.threshold, 0u, 0x01u);
+            dst_p[0] |= int_pack_left_shift_u16(threshold, 1u, 0xfeu);
+            dst_p[1] |= int_pack_right_shift_u16(threshold, 7u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(threshold, 15u, 0x01u);
             dst_p[2] |= int_pack_left_shift_u8(data->hv_set_balancing_status_steering_wheel.set_balancing_status, 1u, 0x02u);
             dst_p[2] |= int_pack_left_shift_u8(data->hv_set_balancing_status_steering_wheel.balancing_threshold, 2u, 0xfcu);
-            dst_p[3] |= int_pack_left_shift_u8(data->hv_set_balancing_status_steering_wheel.balancing_threshold, 0u, 0x03u);
+            dst_p[3] |= int_pack_right_shift_u8(data->hv_set_balancing_status_steering_wheel.balancing_threshold, 6u, 0x03u);
             return PRIMARY_HV_SET_BALANCING_STATUS_STEERING_WHEEL_BYTE_SIZE;
         }
 
         case PRIMARY_HV_SET_BALANCING_STATUS_HANDCART_INDEX: {
+            uint16_t threshold = prv_hv_set_balancing_status_handcart_threshold_encode(data->hv_set_balancing_status_handcart.threshold);
 
             memset(dst_p, 0, 4);
             dst_p[0] |= int_pack_left_shift_u8(data->hv_set_balancing_status_handcart.status, 0u, 0x01u);
-            dst_p[0] |= int_pack_right_shift_u16(data->hv_set_balancing_status_handcart.threshold, 9u, 0xfeu);
-            dst_p[1] |= int_pack_right_shift_u16(data->hv_set_balancing_status_handcart.threshold, 1u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(data->hv_set_balancing_status_handcart.threshold, 0u, 0x01u);
+            dst_p[0] |= int_pack_left_shift_u16(threshold, 1u, 0xfeu);
+            dst_p[1] |= int_pack_right_shift_u16(threshold, 7u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(threshold, 15u, 0x01u);
             dst_p[2] |= int_pack_left_shift_u8(data->hv_set_balancing_status_handcart.set_balancing_status, 1u, 0x02u);
             dst_p[2] |= int_pack_left_shift_u8(data->hv_set_balancing_status_handcart.balancing_threshold, 2u, 0xfcu);
-            dst_p[3] |= int_pack_left_shift_u8(data->hv_set_balancing_status_handcart.balancing_threshold, 0u, 0x03u);
+            dst_p[3] |= int_pack_right_shift_u8(data->hv_set_balancing_status_handcart.balancing_threshold, 6u, 0x03u);
             return PRIMARY_HV_SET_BALANCING_STATUS_HANDCART_BYTE_SIZE;
         }
 
@@ -2597,7 +5085,7 @@ int primary_serialize_from_index(
             memset(dst_p, 0, 2);
             dst_p[0] |= int_pack_left_shift_u8(data->lv_radiator_speed.status, 0u, 0x03u);
             dst_p[0] |= int_pack_left_shift_u8(radiator_speed, 2u, 0xfcu);
-            dst_p[1] |= int_pack_left_shift_u8(radiator_speed, 0u, 0x03u);
+            dst_p[1] |= int_pack_right_shift_u8(radiator_speed, 6u, 0x03u);
             return PRIMARY_LV_RADIATOR_SPEED_BYTE_SIZE;
         }
 
@@ -2607,7 +5095,7 @@ int primary_serialize_from_index(
             memset(dst_p, 0, 2);
             dst_p[0] |= int_pack_left_shift_u8(data->lv_pumps_speed.status, 0u, 0x03u);
             dst_p[0] |= int_pack_left_shift_u8(pumps_speed, 2u, 0xfcu);
-            dst_p[1] |= int_pack_left_shift_u8(pumps_speed, 0u, 0x03u);
+            dst_p[1] |= int_pack_right_shift_u8(pumps_speed, 6u, 0x03u);
             return PRIMARY_LV_PUMPS_SPEED_BYTE_SIZE;
         }
 
@@ -2617,7 +5105,7 @@ int primary_serialize_from_index(
             memset(dst_p, 0, 2);
             dst_p[0] |= int_pack_left_shift_u8(data->lv_set_radiator_speed.status, 0u, 0x03u);
             dst_p[0] |= int_pack_left_shift_u8(radiator_speed, 2u, 0xfcu);
-            dst_p[1] |= int_pack_left_shift_u8(radiator_speed, 0u, 0x03u);
+            dst_p[1] |= int_pack_right_shift_u8(radiator_speed, 6u, 0x03u);
             return PRIMARY_LV_SET_RADIATOR_SPEED_BYTE_SIZE;
         }
 
@@ -2627,7 +5115,7 @@ int primary_serialize_from_index(
             memset(dst_p, 0, 2);
             dst_p[0] |= int_pack_left_shift_u8(data->lv_set_pumps_speed.status, 0u, 0x03u);
             dst_p[0] |= int_pack_left_shift_u8(pumps_speed, 2u, 0xfcu);
-            dst_p[1] |= int_pack_left_shift_u8(pumps_speed, 0u, 0x03u);
+            dst_p[1] |= int_pack_right_shift_u8(pumps_speed, 6u, 0x03u);
             return PRIMARY_LV_SET_PUMPS_SPEED_BYTE_SIZE;
         }
 
@@ -2681,14 +5169,14 @@ int primary_serialize_from_index(
             uint16_t ams = prv_lv_feedback_ts_voltage_ams_encode(data->lv_feedback_ts_voltage.ams);
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_right_shift_u16(bspd, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(bspd, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(hvd, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(hvd, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(invc_interlock, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(invc_interlock, 0u, 0xffu);
-            dst_p[6] |= int_pack_right_shift_u16(ams, 8u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u16(ams, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(bspd, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(bspd, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(hvd, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(hvd, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(invc_interlock, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(invc_interlock, 8u, 0xffu);
+            dst_p[6] |= int_pack_left_shift_u16(ams, 0u, 0xffu);
+            dst_p[7] |= int_pack_right_shift_u16(ams, 8u, 0xffu);
             return PRIMARY_LV_FEEDBACK_TS_VOLTAGE_BYTE_SIZE;
         }
 
@@ -2699,14 +5187,14 @@ int primary_serialize_from_index(
             uint16_t sd_start = prv_lv_feedback_sd_voltage_sd_start_encode(data->lv_feedback_sd_voltage.sd_start);
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_right_shift_u16(sd_end, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(sd_end, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(lvms, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(lvms, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(interlock, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(interlock, 0u, 0xffu);
-            dst_p[6] |= int_pack_right_shift_u16(sd_start, 8u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u16(sd_start, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(sd_end, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(sd_end, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(lvms, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(lvms, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(interlock, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(interlock, 8u, 0xffu);
+            dst_p[6] |= int_pack_left_shift_u16(sd_start, 0u, 0xffu);
+            dst_p[7] |= int_pack_right_shift_u16(sd_start, 8u, 0xffu);
             return PRIMARY_LV_FEEDBACK_SD_VOLTAGE_BYTE_SIZE;
         }
 
@@ -2717,14 +5205,14 @@ int primary_serialize_from_index(
             uint16_t backplate = prv_lv_feedback_enclosure_voltage_backplate_encode(data->lv_feedback_enclosure_voltage.backplate);
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_right_shift_u16(lv_encl, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(lv_encl, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(invc_lid, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(invc_lid, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(hv_encl_2, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(hv_encl_2, 0u, 0xffu);
-            dst_p[6] |= int_pack_right_shift_u16(backplate, 8u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u16(backplate, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(lv_encl, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(lv_encl, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(invc_lid, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(invc_lid, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(hv_encl_2, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(hv_encl_2, 8u, 0xffu);
+            dst_p[6] |= int_pack_left_shift_u16(backplate, 0u, 0xffu);
+            dst_p[7] |= int_pack_right_shift_u16(backplate, 8u, 0xffu);
             return PRIMARY_LV_FEEDBACK_ENCLOSURE_VOLTAGE_BYTE_SIZE;
         }
 
@@ -2798,31 +5286,39 @@ int primary_serialize_from_index(
         }
 
         case PRIMARY_HANDCART_SETTINGS_INDEX: {
+            uint8_t target_voltage = prv_handcart_settings_target_voltage_encode(data->handcart_settings.target_voltage);
+            uint8_t fans_speed = prv_handcart_settings_fans_speed_encode(data->handcart_settings.fans_speed);
+            uint8_t acc_charge_current = prv_handcart_settings_acc_charge_current_encode(data->handcart_settings.acc_charge_current);
+            uint8_t grid_max_current = prv_handcart_settings_grid_max_current_encode(data->handcart_settings.grid_max_current);
 
             memset(dst_p, 0, 5);
-            dst_p[0] |= int_pack_left_shift_u8(data->handcart_settings.target_voltage, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u8(target_voltage, 0u, 0xffu);
             dst_p[1] |= int_pack_left_shift_u8(data->handcart_settings.fans_override, 0u, 0x01u);
-            dst_p[1] |= int_pack_left_shift_u8(data->handcart_settings.fans_speed, 1u, 0xfeu);
-            dst_p[2] |= int_pack_left_shift_u8(data->handcart_settings.fans_speed, 0u, 0x01u);
-            dst_p[2] |= int_pack_left_shift_u8(data->handcart_settings.acc_charge_current, 1u, 0xfeu);
-            dst_p[3] |= int_pack_left_shift_u8(data->handcart_settings.acc_charge_current, 0u, 0x01u);
-            dst_p[3] |= int_pack_left_shift_u8(data->handcart_settings.grid_max_current, 1u, 0xfeu);
-            dst_p[4] |= int_pack_left_shift_u8(data->handcart_settings.grid_max_current, 0u, 0x01u);
+            dst_p[1] |= int_pack_left_shift_u8(fans_speed, 1u, 0xfeu);
+            dst_p[2] |= int_pack_right_shift_u8(fans_speed, 7u, 0x01u);
+            dst_p[2] |= int_pack_left_shift_u8(acc_charge_current, 1u, 0xfeu);
+            dst_p[3] |= int_pack_right_shift_u8(acc_charge_current, 7u, 0x01u);
+            dst_p[3] |= int_pack_left_shift_u8(grid_max_current, 1u, 0xfeu);
+            dst_p[4] |= int_pack_right_shift_u8(grid_max_current, 7u, 0x01u);
             dst_p[4] |= int_pack_left_shift_u8(data->handcart_settings.status, 1u, 0x1eu);
             return PRIMARY_HANDCART_SETTINGS_BYTE_SIZE;
         }
 
         case PRIMARY_HANDCART_SET_SETTINGS_INDEX: {
+            uint8_t target_voltage = prv_handcart_set_settings_target_voltage_encode(data->handcart_set_settings.target_voltage);
+            uint8_t fans_speed = prv_handcart_set_settings_fans_speed_encode(data->handcart_set_settings.fans_speed);
+            uint8_t acc_charge_current = prv_handcart_set_settings_acc_charge_current_encode(data->handcart_set_settings.acc_charge_current);
+            uint8_t grid_max_current = prv_handcart_set_settings_grid_max_current_encode(data->handcart_set_settings.grid_max_current);
 
             memset(dst_p, 0, 5);
-            dst_p[0] |= int_pack_left_shift_u8(data->handcart_set_settings.target_voltage, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u8(target_voltage, 0u, 0xffu);
             dst_p[1] |= int_pack_left_shift_u8(data->handcart_set_settings.fans_override, 0u, 0x01u);
-            dst_p[1] |= int_pack_left_shift_u8(data->handcart_set_settings.fans_speed, 1u, 0xfeu);
-            dst_p[2] |= int_pack_left_shift_u8(data->handcart_set_settings.fans_speed, 0u, 0x01u);
-            dst_p[2] |= int_pack_left_shift_u8(data->handcart_set_settings.acc_charge_current, 1u, 0xfeu);
-            dst_p[3] |= int_pack_left_shift_u8(data->handcart_set_settings.acc_charge_current, 0u, 0x01u);
-            dst_p[3] |= int_pack_left_shift_u8(data->handcart_set_settings.grid_max_current, 1u, 0xfeu);
-            dst_p[4] |= int_pack_left_shift_u8(data->handcart_set_settings.grid_max_current, 0u, 0x01u);
+            dst_p[1] |= int_pack_left_shift_u8(fans_speed, 1u, 0xfeu);
+            dst_p[2] |= int_pack_right_shift_u8(fans_speed, 7u, 0x01u);
+            dst_p[2] |= int_pack_left_shift_u8(acc_charge_current, 1u, 0xfeu);
+            dst_p[3] |= int_pack_right_shift_u8(acc_charge_current, 7u, 0x01u);
+            dst_p[3] |= int_pack_left_shift_u8(grid_max_current, 1u, 0xfeu);
+            dst_p[4] |= int_pack_right_shift_u8(grid_max_current, 7u, 0x01u);
             dst_p[4] |= int_pack_left_shift_u8(data->handcart_set_settings.status, 1u, 0x1eu);
             return PRIMARY_HANDCART_SET_SETTINGS_BYTE_SIZE;
         }
@@ -2941,16 +5437,21 @@ int primary_serialize_from_index(
         }
 
         case PRIMARY_CONTROL_OUTPUT_INDEX: {
+            uint16_t estimated_velocity = prv_control_output_estimated_velocity_encode(data->control_output.estimated_velocity);
+            uint8_t torque_max_l = prv_control_output_torque_max_l_encode(data->control_output.torque_max_l);
+            uint8_t torque_max_r = prv_control_output_torque_max_r_encode(data->control_output.torque_max_r);
+            uint16_t torque_l = prv_control_output_torque_l_encode(data->control_output.torque_l);
+            uint16_t torque_r = prv_control_output_torque_r_encode(data->control_output.torque_r);
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_right_shift_u16(data->control_output.estimated_velocity, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->control_output.estimated_velocity, 0u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u8(data->control_output.torque_max_l, 0u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u8(data->control_output.torque_max_r, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(data->control_output.torque_l, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(data->control_output.torque_l, 0u, 0xffu);
-            dst_p[6] |= int_pack_right_shift_u16(data->control_output.torque_r, 8u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u16(data->control_output.torque_r, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(estimated_velocity, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(estimated_velocity, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u8(torque_max_l, 0u, 0xffu);
+            dst_p[3] |= int_pack_left_shift_u8(torque_max_r, 0u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(torque_l, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(torque_l, 8u, 0xffu);
+            dst_p[6] |= int_pack_left_shift_u16(torque_r, 0u, 0xffu);
+            dst_p[7] |= int_pack_right_shift_u16(torque_r, 8u, 0xffu);
             return PRIMARY_CONTROL_OUTPUT_BYTE_SIZE;
         }
 
@@ -3011,8 +5512,8 @@ int primary_serialize_from_index(
             uint16_t lv_current = prv_lv_current_battery_lv_current_encode(data->lv_current_battery.lv_current);
 
             memset(dst_p, 0, 2);
-            dst_p[0] |= int_pack_right_shift_u16(lv_current, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(lv_current, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(lv_current, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(lv_current, 8u, 0xffu);
             return PRIMARY_LV_CURRENT_BATTERY_BYTE_SIZE;
         }
 
@@ -3020,8 +5521,8 @@ int primary_serialize_from_index(
             uint16_t charger_current = prv_lv_current_charger_charger_current_encode(data->lv_current_charger.charger_current);
 
             memset(dst_p, 0, 2);
-            dst_p[0] |= int_pack_right_shift_u16(charger_current, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(charger_current, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(charger_current, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(charger_current, 8u, 0xffu);
             return PRIMARY_LV_CURRENT_CHARGER_BYTE_SIZE;
         }
 
@@ -3029,10 +5530,10 @@ int primary_serialize_from_index(
             uint32_t total = prv_lv_total_voltage_total_encode(data->lv_total_voltage.total);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_right_shift_u32(total, 24u, 0xffu);
-            dst_p[1] |= int_pack_right_shift_u32(total, 16u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u32(total, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u32(total, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u32(total, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u32(total, 8u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u32(total, 16u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u32(total, 24u, 0xffu);
             return PRIMARY_LV_TOTAL_VOLTAGE_BYTE_SIZE;
         }
 
@@ -3043,26 +5544,30 @@ int primary_serialize_from_index(
 
             memset(dst_p, 0, 7);
             dst_p[0] |= int_pack_left_shift_u8(data->lv_cells_voltage.start_index, 0u, 0xffu);
-            dst_p[1] |= int_pack_right_shift_u16(voltage_0, 8u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(voltage_0, 0u, 0xffu);
-            dst_p[3] |= int_pack_right_shift_u16(voltage_1, 8u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u16(voltage_1, 0u, 0xffu);
-            dst_p[5] |= int_pack_right_shift_u16(voltage_2, 8u, 0xffu);
-            dst_p[6] |= int_pack_left_shift_u16(voltage_2, 0u, 0xffu);
+            dst_p[1] |= int_pack_left_shift_u16(voltage_0, 0u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(voltage_0, 8u, 0xffu);
+            dst_p[3] |= int_pack_left_shift_u16(voltage_1, 0u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u16(voltage_1, 8u, 0xffu);
+            dst_p[5] |= int_pack_left_shift_u16(voltage_2, 0u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u16(voltage_2, 8u, 0xffu);
             return PRIMARY_LV_CELLS_VOLTAGE_BYTE_SIZE;
         }
 
         case PRIMARY_LV_CELLS_VOLTAGE_STATS_INDEX: {
+            uint16_t max = prv_lv_cells_voltage_stats_max_encode(data->lv_cells_voltage_stats.max);
+            uint16_t min = prv_lv_cells_voltage_stats_min_encode(data->lv_cells_voltage_stats.min);
+            uint16_t delta = prv_lv_cells_voltage_stats_delta_encode(data->lv_cells_voltage_stats.delta);
+            uint16_t avg = prv_lv_cells_voltage_stats_avg_encode(data->lv_cells_voltage_stats.avg);
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_right_shift_u16(data->lv_cells_voltage_stats.max, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->lv_cells_voltage_stats.max, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->lv_cells_voltage_stats.min, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->lv_cells_voltage_stats.min, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(data->lv_cells_voltage_stats.delta, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(data->lv_cells_voltage_stats.delta, 0u, 0xffu);
-            dst_p[6] |= int_pack_right_shift_u16(data->lv_cells_voltage_stats.avg, 8u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u16(data->lv_cells_voltage_stats.avg, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(max, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(max, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(min, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(min, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(delta, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(delta, 8u, 0xffu);
+            dst_p[6] |= int_pack_left_shift_u16(avg, 0u, 0xffu);
+            dst_p[7] |= int_pack_right_shift_u16(avg, 8u, 0xffu);
             return PRIMARY_LV_CELLS_VOLTAGE_STATS_BYTE_SIZE;
         }
 
@@ -3073,12 +5578,12 @@ int primary_serialize_from_index(
 
             memset(dst_p, 0, 7);
             dst_p[0] |= int_pack_left_shift_u8(data->lv_cells_temp.start_index, 0u, 0xffu);
-            dst_p[1] |= int_pack_right_shift_u16(temp_0, 8u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(temp_0, 0u, 0xffu);
-            dst_p[3] |= int_pack_right_shift_u16(temp_1, 8u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u16(temp_1, 0u, 0xffu);
-            dst_p[5] |= int_pack_right_shift_u16(temp_2, 8u, 0xffu);
-            dst_p[6] |= int_pack_left_shift_u16(temp_2, 0u, 0xffu);
+            dst_p[1] |= int_pack_left_shift_u16(temp_0, 0u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(temp_0, 8u, 0xffu);
+            dst_p[3] |= int_pack_left_shift_u16(temp_1, 0u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u16(temp_1, 8u, 0xffu);
+            dst_p[5] |= int_pack_left_shift_u16(temp_2, 0u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u16(temp_2, 8u, 0xffu);
             return PRIMARY_LV_CELLS_TEMP_BYTE_SIZE;
         }
 
@@ -3088,12 +5593,12 @@ int primary_serialize_from_index(
             uint16_t avg = prv_lv_cells_temp_stats_avg_encode(data->lv_cells_temp_stats.avg);
 
             memset(dst_p, 0, 6);
-            dst_p[0] |= int_pack_right_shift_u16(max, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(max, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(min, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(min, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(avg, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(avg, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(max, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(max, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(min, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(min, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(avg, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(avg, 8u, 0xffu);
             return PRIMARY_LV_CELLS_TEMP_STATS_BYTE_SIZE;
         }
 
@@ -3101,33 +5606,36 @@ int primary_serialize_from_index(
             uint32_t current = prv_hv_current_current_encode(data->hv_current.current);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_right_shift_u32(current, 24u, 0xffu);
-            dst_p[1] |= int_pack_right_shift_u32(current, 16u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u32(current, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u32(current, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u32(current, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u32(current, 8u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u32(current, 16u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u32(current, 24u, 0xffu);
             return PRIMARY_HV_CURRENT_BYTE_SIZE;
         }
 
         case PRIMARY_HV_POWER_INDEX: {
+            uint16_t power = prv_hv_power_power_encode(data->hv_power.power);
 
             memset(dst_p, 0, 2);
-            dst_p[0] |= int_pack_right_shift_u16(data->hv_power.power, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->hv_power.power, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(power, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(power, 8u, 0xffu);
             return PRIMARY_HV_POWER_BYTE_SIZE;
         }
 
         case PRIMARY_HV_ENERGY_INDEX: {
+            uint16_t energy = prv_hv_energy_energy_encode(data->hv_energy.energy);
 
             memset(dst_p, 0, 2);
-            dst_p[0] |= int_pack_right_shift_u16(data->hv_energy.energy, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->hv_energy.energy, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(energy, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(energy, 8u, 0xffu);
             return PRIMARY_HV_ENERGY_BYTE_SIZE;
         }
 
         case PRIMARY_HV_SOC_INDEX: {
+            uint8_t soc = prv_hv_soc_soc_encode(data->hv_soc.soc);
 
             memset(dst_p, 0, 1);
-            dst_p[0] |= int_pack_left_shift_u8(data->hv_soc.soc, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u8(soc, 0u, 0xffu);
             return PRIMARY_HV_SOC_BYTE_SIZE;
         }
 
@@ -3137,55 +5645,67 @@ int primary_serialize_from_index(
             uint16_t bus = prv_hv_total_voltage_bus_encode(data->hv_total_voltage.bus);
 
             memset(dst_p, 0, 6);
-            dst_p[0] |= int_pack_right_shift_u16(pack, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(pack, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(sum_cell, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(sum_cell, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(bus, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(bus, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(pack, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(pack, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(sum_cell, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(sum_cell, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(bus, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(bus, 8u, 0xffu);
             return PRIMARY_HV_TOTAL_VOLTAGE_BYTE_SIZE;
         }
 
         case PRIMARY_HV_CELLS_VOLTAGE_INDEX: {
+            uint8_t offset = prv_hv_cells_voltage_offset_encode(data->hv_cells_voltage.offset);
+            uint16_t voltage_0 = prv_hv_cells_voltage_voltage_0_encode(data->hv_cells_voltage.voltage_0);
+            uint16_t voltage_1 = prv_hv_cells_voltage_voltage_1_encode(data->hv_cells_voltage.voltage_1);
+            uint16_t voltage_2 = prv_hv_cells_voltage_voltage_2_encode(data->hv_cells_voltage.voltage_2);
 
             memset(dst_p, 0, 8);
             dst_p[0] |= int_pack_left_shift_u8(data->hv_cells_voltage.cellboard_id, 0u, 0x07u);
-            dst_p[0] |= int_pack_left_shift_u8(data->hv_cells_voltage.offset, 3u, 0xf8u);
-            dst_p[1] |= int_pack_left_shift_u8(data->hv_cells_voltage.offset, 0u, 0x07u);
-            dst_p[1] |= int_pack_right_shift_u16(data->hv_cells_voltage.voltage_0, 11u, 0xf8u);
-            dst_p[2] |= int_pack_right_shift_u16(data->hv_cells_voltage.voltage_0, 3u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->hv_cells_voltage.voltage_0, 0u, 0x07u);
-            dst_p[3] |= int_pack_right_shift_u16(data->hv_cells_voltage.voltage_1, 11u, 0xf8u);
-            dst_p[4] |= int_pack_right_shift_u16(data->hv_cells_voltage.voltage_1, 3u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(data->hv_cells_voltage.voltage_1, 0u, 0x07u);
-            dst_p[5] |= int_pack_right_shift_u16(data->hv_cells_voltage.voltage_2, 11u, 0xf8u);
-            dst_p[6] |= int_pack_right_shift_u16(data->hv_cells_voltage.voltage_2, 3u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u16(data->hv_cells_voltage.voltage_2, 0u, 0x07u);
+            dst_p[0] |= int_pack_left_shift_u8(offset, 3u, 0xf8u);
+            dst_p[1] |= int_pack_right_shift_u8(offset, 5u, 0x07u);
+            dst_p[1] |= int_pack_left_shift_u16(voltage_0, 3u, 0xf8u);
+            dst_p[2] |= int_pack_right_shift_u16(voltage_0, 5u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(voltage_0, 13u, 0x07u);
+            dst_p[3] |= int_pack_left_shift_u16(voltage_1, 3u, 0xf8u);
+            dst_p[4] |= int_pack_right_shift_u16(voltage_1, 5u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(voltage_1, 13u, 0x07u);
+            dst_p[5] |= int_pack_left_shift_u16(voltage_2, 3u, 0xf8u);
+            dst_p[6] |= int_pack_right_shift_u16(voltage_2, 5u, 0xffu);
+            dst_p[7] |= int_pack_right_shift_u16(voltage_2, 13u, 0x07u);
             return PRIMARY_HV_CELLS_VOLTAGE_BYTE_SIZE;
         }
 
         case PRIMARY_HV_CELLS_VOLTAGE_STATS_INDEX: {
+            uint16_t max = prv_hv_cells_voltage_stats_max_encode(data->hv_cells_voltage_stats.max);
+            uint16_t min = prv_hv_cells_voltage_stats_min_encode(data->hv_cells_voltage_stats.min);
+            uint16_t delta = prv_hv_cells_voltage_stats_delta_encode(data->hv_cells_voltage_stats.delta);
+            uint16_t avg = prv_hv_cells_voltage_stats_avg_encode(data->hv_cells_voltage_stats.avg);
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_right_shift_u16(data->hv_cells_voltage_stats.max, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->hv_cells_voltage_stats.max, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->hv_cells_voltage_stats.min, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->hv_cells_voltage_stats.min, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(data->hv_cells_voltage_stats.delta, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(data->hv_cells_voltage_stats.delta, 0u, 0xffu);
-            dst_p[6] |= int_pack_right_shift_u16(data->hv_cells_voltage_stats.avg, 8u, 0xffu);
-            dst_p[7] |= int_pack_left_shift_u16(data->hv_cells_voltage_stats.avg, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(max, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(max, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(min, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(min, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(delta, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(delta, 8u, 0xffu);
+            dst_p[6] |= int_pack_left_shift_u16(avg, 0u, 0xffu);
+            dst_p[7] |= int_pack_right_shift_u16(avg, 8u, 0xffu);
             return PRIMARY_HV_CELLS_VOLTAGE_STATS_BYTE_SIZE;
         }
 
         case PRIMARY_HV_CELLS_TEMP_INDEX: {
+            uint8_t temp_0 = prv_hv_cells_temp_temp_0_encode(data->hv_cells_temp.temp_0);
+            uint8_t temp_1 = prv_hv_cells_temp_temp_1_encode(data->hv_cells_temp.temp_1);
+            uint8_t temp_2 = prv_hv_cells_temp_temp_2_encode(data->hv_cells_temp.temp_2);
+            uint8_t temp_3 = prv_hv_cells_temp_temp_3_encode(data->hv_cells_temp.temp_3);
 
             memset(dst_p, 0, 5);
             dst_p[0] |= int_pack_left_shift_u8(data->hv_cells_temp.start_index, 0u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u8(data->hv_cells_temp.temp_0, 0u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u8(data->hv_cells_temp.temp_1, 0u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u8(data->hv_cells_temp.temp_2, 0u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u8(data->hv_cells_temp.temp_3, 0u, 0xffu);
+            dst_p[1] |= int_pack_left_shift_u8(temp_0, 0u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u8(temp_1, 0u, 0xffu);
+            dst_p[3] |= int_pack_left_shift_u8(temp_2, 0u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u8(temp_3, 0u, 0xffu);
             return PRIMARY_HV_CELLS_TEMP_BYTE_SIZE;
         }
 
@@ -3195,12 +5715,12 @@ int primary_serialize_from_index(
             uint16_t avg = prv_hv_cells_temp_stats_avg_encode(data->hv_cells_temp_stats.avg);
 
             memset(dst_p, 0, 6);
-            dst_p[0] |= int_pack_right_shift_u16(max, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(max, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(min, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(min, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(avg, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(avg, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(max, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(max, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(min, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(min, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(avg, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(avg, 8u, 0xffu);
             return PRIMARY_HV_CELLS_TEMP_STATS_BYTE_SIZE;
         }
 
@@ -3223,21 +5743,25 @@ int primary_serialize_from_index(
         }
 
         case PRIMARY_AS_COMMANDS_SET_VALUE_INDEX: {
+            uint16_t steerangle = prv_as_commands_set_value_steerangle_encode(data->as_commands_set_value.steerangle);
+            uint16_t throttle = prv_as_commands_set_value_throttle_encode(data->as_commands_set_value.throttle);
+            uint16_t brake = prv_as_commands_set_value_brake_encode(data->as_commands_set_value.brake);
 
             memset(dst_p, 0, 6);
-            dst_p[0] |= int_pack_right_shift_u16(data->as_commands_set_value.steerangle, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->as_commands_set_value.steerangle, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->as_commands_set_value.throttle, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->as_commands_set_value.throttle, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(data->as_commands_set_value.brake, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(data->as_commands_set_value.brake, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(steerangle, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(steerangle, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(throttle, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(throttle, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(brake, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(brake, 8u, 0xffu);
             return PRIMARY_AS_COMMANDS_SET_VALUE_BYTE_SIZE;
         }
 
         case PRIMARY_ECU_STEER_ACTUATOR_CURRENT_INDEX: {
+            uint8_t current = prv_ecu_steer_actuator_current_current_encode(data->ecu_steer_actuator_current.current);
 
             memset(dst_p, 0, 1);
-            dst_p[0] |= int_pack_left_shift_u8(data->ecu_steer_actuator_current.current, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u8(current, 0u, 0xffu);
             return PRIMARY_ECU_STEER_ACTUATOR_CURRENT_BYTE_SIZE;
         }
 
@@ -3263,66 +5787,78 @@ int primary_serialize_from_index(
         }
 
         case PRIMARY_DEBUG_SIGNAL_1_INDEX: {
+            uint16_t field_1 = prv_debug_signal_1_field_1_encode(data->debug_signal_1.field_1);
+            uint16_t field_2 = prv_debug_signal_1_field_2_encode(data->debug_signal_1.field_2);
+            uint16_t field_3 = prv_debug_signal_1_field_3_encode(data->debug_signal_1.field_3);
 
             memset(dst_p, 0, 7);
             dst_p[0] |= int_pack_left_shift_u8(data->debug_signal_1.device_id, 0u, 0x0fu);
-            dst_p[0] |= int_pack_right_shift_u16(data->debug_signal_1.field_1, 12u, 0xf0u);
-            dst_p[1] |= int_pack_right_shift_u16(data->debug_signal_1.field_1, 4u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(data->debug_signal_1.field_1, 0u, 0x0fu);
-            dst_p[2] |= int_pack_right_shift_u16(data->debug_signal_1.field_2, 12u, 0xf0u);
-            dst_p[3] |= int_pack_right_shift_u16(data->debug_signal_1.field_2, 4u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u16(data->debug_signal_1.field_2, 0u, 0x0fu);
-            dst_p[4] |= int_pack_right_shift_u16(data->debug_signal_1.field_3, 12u, 0xf0u);
-            dst_p[5] |= int_pack_right_shift_u16(data->debug_signal_1.field_3, 4u, 0xffu);
-            dst_p[6] |= int_pack_left_shift_u16(data->debug_signal_1.field_3, 0u, 0x0fu);
+            dst_p[0] |= int_pack_left_shift_u16(field_1, 4u, 0xf0u);
+            dst_p[1] |= int_pack_right_shift_u16(field_1, 4u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(field_1, 12u, 0x0fu);
+            dst_p[2] |= int_pack_left_shift_u16(field_2, 4u, 0xf0u);
+            dst_p[3] |= int_pack_right_shift_u16(field_2, 4u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u16(field_2, 12u, 0x0fu);
+            dst_p[4] |= int_pack_left_shift_u16(field_3, 4u, 0xf0u);
+            dst_p[5] |= int_pack_right_shift_u16(field_3, 4u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u16(field_3, 12u, 0x0fu);
             return PRIMARY_DEBUG_SIGNAL_1_BYTE_SIZE;
         }
 
         case PRIMARY_DEBUG_SIGNAL_2_INDEX: {
+            uint16_t field_1 = prv_debug_signal_2_field_1_encode(data->debug_signal_2.field_1);
+            uint16_t field_2 = prv_debug_signal_2_field_2_encode(data->debug_signal_2.field_2);
+            uint16_t field_3 = prv_debug_signal_2_field_3_encode(data->debug_signal_2.field_3);
 
             memset(dst_p, 0, 7);
             dst_p[0] |= int_pack_left_shift_u8(data->debug_signal_2.device_id, 0u, 0x0fu);
-            dst_p[0] |= int_pack_right_shift_u16(data->debug_signal_2.field_1, 12u, 0xf0u);
-            dst_p[1] |= int_pack_right_shift_u16(data->debug_signal_2.field_1, 4u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(data->debug_signal_2.field_1, 0u, 0x0fu);
-            dst_p[2] |= int_pack_right_shift_u16(data->debug_signal_2.field_2, 12u, 0xf0u);
-            dst_p[3] |= int_pack_right_shift_u16(data->debug_signal_2.field_2, 4u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u16(data->debug_signal_2.field_2, 0u, 0x0fu);
-            dst_p[4] |= int_pack_right_shift_u16(data->debug_signal_2.field_3, 12u, 0xf0u);
-            dst_p[5] |= int_pack_right_shift_u16(data->debug_signal_2.field_3, 4u, 0xffu);
-            dst_p[6] |= int_pack_left_shift_u16(data->debug_signal_2.field_3, 0u, 0x0fu);
+            dst_p[0] |= int_pack_left_shift_u16(field_1, 4u, 0xf0u);
+            dst_p[1] |= int_pack_right_shift_u16(field_1, 4u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(field_1, 12u, 0x0fu);
+            dst_p[2] |= int_pack_left_shift_u16(field_2, 4u, 0xf0u);
+            dst_p[3] |= int_pack_right_shift_u16(field_2, 4u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u16(field_2, 12u, 0x0fu);
+            dst_p[4] |= int_pack_left_shift_u16(field_3, 4u, 0xf0u);
+            dst_p[5] |= int_pack_right_shift_u16(field_3, 4u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u16(field_3, 12u, 0x0fu);
             return PRIMARY_DEBUG_SIGNAL_2_BYTE_SIZE;
         }
 
         case PRIMARY_DEBUG_SIGNAL_3_INDEX: {
+            uint16_t field_1 = prv_debug_signal_3_field_1_encode(data->debug_signal_3.field_1);
+            uint16_t field_2 = prv_debug_signal_3_field_2_encode(data->debug_signal_3.field_2);
+            uint16_t field_3 = prv_debug_signal_3_field_3_encode(data->debug_signal_3.field_3);
 
             memset(dst_p, 0, 7);
             dst_p[0] |= int_pack_left_shift_u8(data->debug_signal_3.device_id, 0u, 0x0fu);
-            dst_p[0] |= int_pack_right_shift_u16(data->debug_signal_3.field_1, 12u, 0xf0u);
-            dst_p[1] |= int_pack_right_shift_u16(data->debug_signal_3.field_1, 4u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(data->debug_signal_3.field_1, 0u, 0x0fu);
-            dst_p[2] |= int_pack_right_shift_u16(data->debug_signal_3.field_2, 12u, 0xf0u);
-            dst_p[3] |= int_pack_right_shift_u16(data->debug_signal_3.field_2, 4u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u16(data->debug_signal_3.field_2, 0u, 0x0fu);
-            dst_p[4] |= int_pack_right_shift_u16(data->debug_signal_3.field_3, 12u, 0xf0u);
-            dst_p[5] |= int_pack_right_shift_u16(data->debug_signal_3.field_3, 4u, 0xffu);
-            dst_p[6] |= int_pack_left_shift_u16(data->debug_signal_3.field_3, 0u, 0x0fu);
+            dst_p[0] |= int_pack_left_shift_u16(field_1, 4u, 0xf0u);
+            dst_p[1] |= int_pack_right_shift_u16(field_1, 4u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(field_1, 12u, 0x0fu);
+            dst_p[2] |= int_pack_left_shift_u16(field_2, 4u, 0xf0u);
+            dst_p[3] |= int_pack_right_shift_u16(field_2, 4u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u16(field_2, 12u, 0x0fu);
+            dst_p[4] |= int_pack_left_shift_u16(field_3, 4u, 0xf0u);
+            dst_p[5] |= int_pack_right_shift_u16(field_3, 4u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u16(field_3, 12u, 0x0fu);
             return PRIMARY_DEBUG_SIGNAL_3_BYTE_SIZE;
         }
 
         case PRIMARY_DEBUG_SIGNAL_4_INDEX: {
+            uint16_t field_1 = prv_debug_signal_4_field_1_encode(data->debug_signal_4.field_1);
+            uint16_t field_2 = prv_debug_signal_4_field_2_encode(data->debug_signal_4.field_2);
+            uint16_t field_3 = prv_debug_signal_4_field_3_encode(data->debug_signal_4.field_3);
 
             memset(dst_p, 0, 7);
             dst_p[0] |= int_pack_left_shift_u8(data->debug_signal_4.device_id, 0u, 0x0fu);
-            dst_p[0] |= int_pack_right_shift_u16(data->debug_signal_4.field_1, 12u, 0xf0u);
-            dst_p[1] |= int_pack_right_shift_u16(data->debug_signal_4.field_1, 4u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(data->debug_signal_4.field_1, 0u, 0x0fu);
-            dst_p[2] |= int_pack_right_shift_u16(data->debug_signal_4.field_2, 12u, 0xf0u);
-            dst_p[3] |= int_pack_right_shift_u16(data->debug_signal_4.field_2, 4u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u16(data->debug_signal_4.field_2, 0u, 0x0fu);
-            dst_p[4] |= int_pack_right_shift_u16(data->debug_signal_4.field_3, 12u, 0xf0u);
-            dst_p[5] |= int_pack_right_shift_u16(data->debug_signal_4.field_3, 4u, 0xffu);
-            dst_p[6] |= int_pack_left_shift_u16(data->debug_signal_4.field_3, 0u, 0x0fu);
+            dst_p[0] |= int_pack_left_shift_u16(field_1, 4u, 0xf0u);
+            dst_p[1] |= int_pack_right_shift_u16(field_1, 4u, 0xffu);
+            dst_p[2] |= int_pack_right_shift_u16(field_1, 12u, 0x0fu);
+            dst_p[2] |= int_pack_left_shift_u16(field_2, 4u, 0xf0u);
+            dst_p[3] |= int_pack_right_shift_u16(field_2, 4u, 0xffu);
+            dst_p[4] |= int_pack_right_shift_u16(field_2, 12u, 0x0fu);
+            dst_p[4] |= int_pack_left_shift_u16(field_3, 4u, 0xf0u);
+            dst_p[5] |= int_pack_right_shift_u16(field_3, 4u, 0xffu);
+            dst_p[6] |= int_pack_right_shift_u16(field_3, 12u, 0x0fu);
             return PRIMARY_DEBUG_SIGNAL_4_BYTE_SIZE;
         }
 
@@ -3342,65 +5878,84 @@ int primary_serialize_from_index(
         }
 
         case PRIMARY_HV_TS_VOLTAGE_INDEX: {
+            uint16_t ts = prv_hv_ts_voltage_ts_encode(data->hv_ts_voltage.ts);
+            uint16_t pack = prv_hv_ts_voltage_pack_encode(data->hv_ts_voltage.pack);
+            uint16_t cells_sum = prv_hv_ts_voltage_cells_sum_encode(data->hv_ts_voltage.cells_sum);
 
             memset(dst_p, 0, 6);
-            dst_p[0] |= int_pack_right_shift_u16(data->hv_ts_voltage.ts, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(data->hv_ts_voltage.ts, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(data->hv_ts_voltage.pack, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->hv_ts_voltage.pack, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(data->hv_ts_voltage.cells_sum, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(data->hv_ts_voltage.cells_sum, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(ts, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(ts, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(pack, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(pack, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(cells_sum, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(cells_sum, 8u, 0xffu);
             return PRIMARY_HV_TS_VOLTAGE_BYTE_SIZE;
         }
 
         case PRIMARY_HV_CELLS_TEMPERATURE_INDEX: {
+            uint8_t temperature_0 = prv_hv_cells_temperature_temperature_0_encode(data->hv_cells_temperature.temperature_0);
+            uint8_t temperature_1 = prv_hv_cells_temperature_temperature_1_encode(data->hv_cells_temperature.temperature_1);
+            uint8_t temperature_2 = prv_hv_cells_temperature_temperature_2_encode(data->hv_cells_temperature.temperature_2);
+            uint8_t temperature_3 = prv_hv_cells_temperature_temperature_3_encode(data->hv_cells_temperature.temperature_3);
 
             memset(dst_p, 0, 8);
             dst_p[0] |= int_pack_left_shift_u8(data->hv_cells_temperature.cellboard_id, 0u, 0x07u);
             dst_p[0] |= int_pack_left_shift_u8(data->hv_cells_temperature.temperature_id_0, 3u, 0xf8u);
-            dst_p[1] |= int_pack_left_shift_u8(data->hv_cells_temperature.temperature_id_0, 0u, 0x03u);
+            dst_p[1] |= int_pack_right_shift_u8(data->hv_cells_temperature.temperature_id_0, 5u, 0x03u);
             dst_p[1] |= int_pack_left_shift_u8(data->hv_cells_temperature.temperature_id_1, 2u, 0xfcu);
-            dst_p[2] |= int_pack_left_shift_u8(data->hv_cells_temperature.temperature_id_1, 0u, 0x01u);
+            dst_p[2] |= int_pack_right_shift_u8(data->hv_cells_temperature.temperature_id_1, 6u, 0x01u);
             dst_p[2] |= int_pack_left_shift_u8(data->hv_cells_temperature.temperature_id_2, 1u, 0xfeu);
             dst_p[3] |= int_pack_left_shift_u8(data->hv_cells_temperature.temperature_id_3, 0u, 0x7fu);
-            dst_p[3] |= int_pack_left_shift_u8(data->hv_cells_temperature.temperature_0, 7u, 0x80u);
-            dst_p[4] |= int_pack_left_shift_u8(data->hv_cells_temperature.temperature_0, 0u, 0x7fu);
-            dst_p[4] |= int_pack_left_shift_u8(data->hv_cells_temperature.temperature_1, 7u, 0x80u);
-            dst_p[5] |= int_pack_left_shift_u8(data->hv_cells_temperature.temperature_1, 0u, 0x7fu);
-            dst_p[5] |= int_pack_left_shift_u8(data->hv_cells_temperature.temperature_2, 7u, 0x80u);
-            dst_p[6] |= int_pack_left_shift_u8(data->hv_cells_temperature.temperature_2, 0u, 0x7fu);
-            dst_p[6] |= int_pack_left_shift_u8(data->hv_cells_temperature.temperature_3, 7u, 0x80u);
-            dst_p[7] |= int_pack_left_shift_u8(data->hv_cells_temperature.temperature_3, 0u, 0x7fu);
+            dst_p[3] |= int_pack_left_shift_u8(temperature_0, 7u, 0x80u);
+            dst_p[4] |= int_pack_right_shift_u8(temperature_0, 1u, 0x7fu);
+            dst_p[4] |= int_pack_left_shift_u8(temperature_1, 7u, 0x80u);
+            dst_p[5] |= int_pack_right_shift_u8(temperature_1, 1u, 0x7fu);
+            dst_p[5] |= int_pack_left_shift_u8(temperature_2, 7u, 0x80u);
+            dst_p[6] |= int_pack_right_shift_u8(temperature_2, 1u, 0x7fu);
+            dst_p[6] |= int_pack_left_shift_u8(temperature_3, 7u, 0x80u);
+            dst_p[7] |= int_pack_right_shift_u8(temperature_3, 1u, 0x7fu);
             return PRIMARY_HV_CELLS_TEMPERATURE_BYTE_SIZE;
         }
 
         case PRIMARY_HV_DISCHARGE_TEMPERATURE_INDEX: {
+            uint8_t temperature_0 = prv_hv_discharge_temperature_temperature_0_encode(data->hv_discharge_temperature.temperature_0);
+            uint8_t temperature_1 = prv_hv_discharge_temperature_temperature_1_encode(data->hv_discharge_temperature.temperature_1);
+            uint8_t temperature_2 = prv_hv_discharge_temperature_temperature_2_encode(data->hv_discharge_temperature.temperature_2);
+            uint8_t temperature_3 = prv_hv_discharge_temperature_temperature_3_encode(data->hv_discharge_temperature.temperature_3);
+            uint8_t temperature_4 = prv_hv_discharge_temperature_temperature_4_encode(data->hv_discharge_temperature.temperature_4);
 
             memset(dst_p, 0, 6);
             dst_p[0] |= int_pack_left_shift_u8(data->hv_discharge_temperature.cellboard_id, 0u, 0x07u);
-            dst_p[0] |= int_pack_left_shift_u8(data->hv_discharge_temperature.temperature_0, 3u, 0xf8u);
-            dst_p[1] |= int_pack_left_shift_u8(data->hv_discharge_temperature.temperature_0, 0u, 0x07u);
-            dst_p[1] |= int_pack_left_shift_u8(data->hv_discharge_temperature.temperature_1, 3u, 0xf8u);
-            dst_p[2] |= int_pack_left_shift_u8(data->hv_discharge_temperature.temperature_1, 0u, 0x07u);
-            dst_p[2] |= int_pack_left_shift_u8(data->hv_discharge_temperature.temperature_2, 3u, 0xf8u);
-            dst_p[3] |= int_pack_left_shift_u8(data->hv_discharge_temperature.temperature_2, 0u, 0x07u);
-            dst_p[3] |= int_pack_left_shift_u8(data->hv_discharge_temperature.temperature_3, 3u, 0xf8u);
-            dst_p[4] |= int_pack_left_shift_u8(data->hv_discharge_temperature.temperature_3, 0u, 0x07u);
-            dst_p[4] |= int_pack_left_shift_u8(data->hv_discharge_temperature.temperature_4, 3u, 0xf8u);
-            dst_p[5] |= int_pack_left_shift_u8(data->hv_discharge_temperature.temperature_4, 0u, 0x07u);
+            dst_p[0] |= int_pack_left_shift_u8(temperature_0, 3u, 0xf8u);
+            dst_p[1] |= int_pack_right_shift_u8(temperature_0, 5u, 0x07u);
+            dst_p[1] |= int_pack_left_shift_u8(temperature_1, 3u, 0xf8u);
+            dst_p[2] |= int_pack_right_shift_u8(temperature_1, 5u, 0x07u);
+            dst_p[2] |= int_pack_left_shift_u8(temperature_2, 3u, 0xf8u);
+            dst_p[3] |= int_pack_right_shift_u8(temperature_2, 5u, 0x07u);
+            dst_p[3] |= int_pack_left_shift_u8(temperature_3, 3u, 0xf8u);
+            dst_p[4] |= int_pack_right_shift_u8(temperature_3, 5u, 0x07u);
+            dst_p[4] |= int_pack_left_shift_u8(temperature_4, 3u, 0xf8u);
+            dst_p[5] |= int_pack_right_shift_u8(temperature_4, 5u, 0x07u);
             return PRIMARY_HV_DISCHARGE_TEMPERATURE_BYTE_SIZE;
         }
 
         case PRIMARY_HV_COOLING_TEMPERATURE_INDEX: {
+            uint8_t inlet = prv_hv_cooling_temperature_inlet_encode(data->hv_cooling_temperature.inlet);
+            uint8_t outlet_0 = prv_hv_cooling_temperature_outlet_0_encode(data->hv_cooling_temperature.outlet_0);
+            uint8_t outlet_1 = prv_hv_cooling_temperature_outlet_1_encode(data->hv_cooling_temperature.outlet_1);
+            uint8_t outlet_2 = prv_hv_cooling_temperature_outlet_2_encode(data->hv_cooling_temperature.outlet_2);
+            uint8_t outlet_3 = prv_hv_cooling_temperature_outlet_3_encode(data->hv_cooling_temperature.outlet_3);
+            uint8_t outlet_4 = prv_hv_cooling_temperature_outlet_4_encode(data->hv_cooling_temperature.outlet_4);
+            uint8_t outlet_5 = prv_hv_cooling_temperature_outlet_5_encode(data->hv_cooling_temperature.outlet_5);
 
             memset(dst_p, 0, 7);
-            dst_p[0] |= int_pack_left_shift_u8(data->hv_cooling_temperature.inlet, 0u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u8(data->hv_cooling_temperature.outlet_0, 0u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u8(data->hv_cooling_temperature.outlet_1, 0u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u8(data->hv_cooling_temperature.outlet_2, 0u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u8(data->hv_cooling_temperature.outlet_3, 0u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u8(data->hv_cooling_temperature.outlet_4, 0u, 0xffu);
-            dst_p[6] |= int_pack_left_shift_u8(data->hv_cooling_temperature.outlet_5, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u8(inlet, 0u, 0xffu);
+            dst_p[1] |= int_pack_left_shift_u8(outlet_0, 0u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u8(outlet_1, 0u, 0xffu);
+            dst_p[3] |= int_pack_left_shift_u8(outlet_2, 0u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u8(outlet_3, 0u, 0xffu);
+            dst_p[5] |= int_pack_left_shift_u8(outlet_4, 0u, 0xffu);
+            dst_p[6] |= int_pack_left_shift_u8(outlet_5, 0u, 0xffu);
             return PRIMARY_HV_COOLING_TEMPERATURE_BYTE_SIZE;
         }
 
@@ -3694,15 +6249,22 @@ int primary_serialize_from_index(
         }
 
         case PRIMARY_HV_FEEDBACK_ANALOG_INDEX: {
+            uint8_t analog_airn_open_mec = prv_hv_feedback_analog_analog_airn_open_mec_encode(data->hv_feedback_analog.analog_airn_open_mec);
+            uint8_t analog_airp_open_mec = prv_hv_feedback_analog_analog_airp_open_mec_encode(data->hv_feedback_analog.analog_airp_open_mec);
+            uint8_t analog_imd_ok = prv_hv_feedback_analog_analog_imd_ok_encode(data->hv_feedback_analog.analog_imd_ok);
+            uint8_t analog_plausible_state_rc = prv_hv_feedback_analog_analog_plausible_state_rc_encode(data->hv_feedback_analog.analog_plausible_state_rc);
+            uint8_t analog_tsal_green = prv_hv_feedback_analog_analog_tsal_green_encode(data->hv_feedback_analog.analog_tsal_green);
+            uint8_t analog_probing_3v3 = prv_hv_feedback_analog_analog_probing_3v3_encode(data->hv_feedback_analog.analog_probing_3v3);
+            uint8_t analog_v5_mcu = prv_hv_feedback_analog_analog_v5_mcu_encode(data->hv_feedback_analog.analog_v5_mcu);
 
             memset(dst_p, 0, 7);
-            dst_p[0] |= int_pack_left_shift_u8(data->hv_feedback_analog.analog_airn_open_mec, 0u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u8(data->hv_feedback_analog.analog_airp_open_mec, 0u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u8(data->hv_feedback_analog.analog_imd_ok, 0u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u8(data->hv_feedback_analog.analog_plausible_state_rc, 0u, 0xffu);
-            dst_p[4] |= int_pack_left_shift_u8(data->hv_feedback_analog.analog_tsal_green, 0u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u8(data->hv_feedback_analog.analog_probing_3v3, 0u, 0xffu);
-            dst_p[6] |= int_pack_left_shift_u8(data->hv_feedback_analog.analog_v5_mcu, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u8(analog_airn_open_mec, 0u, 0xffu);
+            dst_p[1] |= int_pack_left_shift_u8(analog_airp_open_mec, 0u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u8(analog_imd_ok, 0u, 0xffu);
+            dst_p[3] |= int_pack_left_shift_u8(analog_plausible_state_rc, 0u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u8(analog_tsal_green, 0u, 0xffu);
+            dst_p[5] |= int_pack_left_shift_u8(analog_probing_3v3, 0u, 0xffu);
+            dst_p[6] |= int_pack_left_shift_u8(analog_v5_mcu, 0u, 0xffu);
             return PRIMARY_HV_FEEDBACK_ANALOG_BYTE_SIZE;
         }
 
@@ -3712,25 +6274,26 @@ int primary_serialize_from_index(
             uint16_t sd_end = prv_hv_feedback_analog_sd_sd_end_encode(data->hv_feedback_analog_sd.sd_end);
 
             memset(dst_p, 0, 6);
-            dst_p[0] |= int_pack_right_shift_u16(sd_out, 8u, 0xffu);
-            dst_p[1] |= int_pack_left_shift_u16(sd_out, 0u, 0xffu);
-            dst_p[2] |= int_pack_right_shift_u16(sd_in, 8u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(sd_in, 0u, 0xffu);
-            dst_p[4] |= int_pack_right_shift_u16(sd_end, 8u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(sd_end, 0u, 0xffu);
+            dst_p[0] |= int_pack_left_shift_u16(sd_out, 0u, 0xffu);
+            dst_p[1] |= int_pack_right_shift_u16(sd_out, 8u, 0xffu);
+            dst_p[2] |= int_pack_left_shift_u16(sd_in, 0u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(sd_in, 8u, 0xffu);
+            dst_p[4] |= int_pack_left_shift_u16(sd_end, 0u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(sd_end, 8u, 0xffu);
             return PRIMARY_HV_FEEDBACK_ANALOG_SD_BYTE_SIZE;
         }
 
         case PRIMARY_HV_FEEDBACK_ENZOMMA_INDEX: {
+            uint16_t analog = prv_hv_feedback_enzomma_analog_encode(data->hv_feedback_enzomma.analog);
 
             memset(dst_p, 0, 4);
             dst_p[0] |= int_pack_left_shift_u8(data->hv_feedback_enzomma.feedback, 0u, 0x1fu);
             dst_p[0] |= int_pack_left_shift_u8(data->hv_feedback_enzomma.status, 5u, 0x60u);
             dst_p[0] |= int_pack_left_shift_u8(data->hv_feedback_enzomma.is_digital, 7u, 0x80u);
             dst_p[1] |= int_pack_left_shift_u8(data->hv_feedback_enzomma.digital, 0u, 0x01u);
-            dst_p[1] |= int_pack_right_shift_u16(data->hv_feedback_enzomma.analog, 9u, 0xfeu);
-            dst_p[2] |= int_pack_right_shift_u16(data->hv_feedback_enzomma.analog, 1u, 0xffu);
-            dst_p[3] |= int_pack_left_shift_u16(data->hv_feedback_enzomma.analog, 0u, 0x01u);
+            dst_p[1] |= int_pack_left_shift_u16(analog, 1u, 0xfeu);
+            dst_p[2] |= int_pack_right_shift_u16(analog, 7u, 0xffu);
+            dst_p[3] |= int_pack_right_shift_u16(analog, 15u, 0x01u);
             return PRIMARY_HV_FEEDBACK_ENZOMMA_BYTE_SIZE;
         }
 
@@ -3738,15 +6301,15 @@ int primary_serialize_from_index(
 
             memset(dst_p, 0, 6);
             dst_p[0] |= int_pack_left_shift_u8(data->hv_error.group, 0u, 0x0fu);
-            dst_p[0] |= int_pack_right_shift_u16(data->hv_error.instance, 12u, 0xf0u);
+            dst_p[0] |= int_pack_left_shift_u16(data->hv_error.instance, 4u, 0xf0u);
             dst_p[1] |= int_pack_right_shift_u16(data->hv_error.instance, 4u, 0xffu);
-            dst_p[2] |= int_pack_left_shift_u16(data->hv_error.instance, 0u, 0x0fu);
+            dst_p[2] |= int_pack_right_shift_u16(data->hv_error.instance, 12u, 0x0fu);
             dst_p[2] |= int_pack_left_shift_u8(data->hv_error.cellboard_id, 4u, 0x70u);
             dst_p[2] |= int_pack_left_shift_u8(data->hv_error.cellboard_group, 7u, 0x80u);
-            dst_p[3] |= int_pack_left_shift_u8(data->hv_error.cellboard_group, 0u, 0x07u);
-            dst_p[3] |= int_pack_right_shift_u16(data->hv_error.cellboard_instance, 11u, 0xf8u);
-            dst_p[4] |= int_pack_right_shift_u16(data->hv_error.cellboard_instance, 3u, 0xffu);
-            dst_p[5] |= int_pack_left_shift_u16(data->hv_error.cellboard_instance, 0u, 0x07u);
+            dst_p[3] |= int_pack_right_shift_u8(data->hv_error.cellboard_group, 1u, 0x07u);
+            dst_p[3] |= int_pack_left_shift_u16(data->hv_error.cellboard_instance, 3u, 0xf8u);
+            dst_p[4] |= int_pack_right_shift_u16(data->hv_error.cellboard_instance, 5u, 0xffu);
+            dst_p[5] |= int_pack_right_shift_u16(data->hv_error.cellboard_instance, 13u, 0x07u);
             return PRIMARY_HV_ERROR_BYTE_SIZE;
         }
 
@@ -4058,71 +6621,71 @@ int primary_deserialize_from_index(
             return 0;
         }
         case PRIMARY_STEERING_WHEEL_VERSION_INDEX: {
-            dst_p->steering_wheel_version.component_build_time = int_unpack_left_shift_u32(data[0], 24u, 0xffu);
-            dst_p->steering_wheel_version.component_build_time |= int_unpack_left_shift_u32(data[1], 16u, 0xffu);
-            dst_p->steering_wheel_version.component_build_time |= int_unpack_left_shift_u32(data[2], 8u, 0xffu);
-            dst_p->steering_wheel_version.component_build_time |= int_unpack_right_shift_u32(data[3], 0u, 0xffu);
-            dst_p->steering_wheel_version.canlib_build_time = int_unpack_left_shift_u32(data[4], 24u, 0xffu);
-            dst_p->steering_wheel_version.canlib_build_time |= int_unpack_left_shift_u32(data[5], 16u, 0xffu);
-            dst_p->steering_wheel_version.canlib_build_time |= int_unpack_left_shift_u32(data[6], 8u, 0xffu);
-            dst_p->steering_wheel_version.canlib_build_time |= int_unpack_right_shift_u32(data[7], 0u, 0xffu);
+            dst_p->steering_wheel_version.component_build_time = int_unpack_right_shift_u32(data[0], 0u, 0xffu);
+            dst_p->steering_wheel_version.component_build_time |= int_unpack_left_shift_u32(data[1], 8u, 0xffu);
+            dst_p->steering_wheel_version.component_build_time |= int_unpack_left_shift_u32(data[2], 16u, 0xffu);
+            dst_p->steering_wheel_version.component_build_time |= int_unpack_left_shift_u32(data[3], 24u, 0xffu);
+            dst_p->steering_wheel_version.canlib_build_time = int_unpack_right_shift_u32(data[4], 0u, 0xffu);
+            dst_p->steering_wheel_version.canlib_build_time |= int_unpack_left_shift_u32(data[5], 8u, 0xffu);
+            dst_p->steering_wheel_version.canlib_build_time |= int_unpack_left_shift_u32(data[6], 16u, 0xffu);
+            dst_p->steering_wheel_version.canlib_build_time |= int_unpack_left_shift_u32(data[7], 24u, 0xffu);
             return 0;
         }
         case PRIMARY_ECU_VERSION_INDEX: {
-            dst_p->ecu_version.component_build_time = int_unpack_left_shift_u32(data[0], 24u, 0xffu);
-            dst_p->ecu_version.component_build_time |= int_unpack_left_shift_u32(data[1], 16u, 0xffu);
-            dst_p->ecu_version.component_build_time |= int_unpack_left_shift_u32(data[2], 8u, 0xffu);
-            dst_p->ecu_version.component_build_time |= int_unpack_right_shift_u32(data[3], 0u, 0xffu);
-            dst_p->ecu_version.canlib_build_time = int_unpack_left_shift_u32(data[4], 24u, 0xffu);
-            dst_p->ecu_version.canlib_build_time |= int_unpack_left_shift_u32(data[5], 16u, 0xffu);
-            dst_p->ecu_version.canlib_build_time |= int_unpack_left_shift_u32(data[6], 8u, 0xffu);
-            dst_p->ecu_version.canlib_build_time |= int_unpack_right_shift_u32(data[7], 0u, 0xffu);
+            dst_p->ecu_version.component_build_time = int_unpack_right_shift_u32(data[0], 0u, 0xffu);
+            dst_p->ecu_version.component_build_time |= int_unpack_left_shift_u32(data[1], 8u, 0xffu);
+            dst_p->ecu_version.component_build_time |= int_unpack_left_shift_u32(data[2], 16u, 0xffu);
+            dst_p->ecu_version.component_build_time |= int_unpack_left_shift_u32(data[3], 24u, 0xffu);
+            dst_p->ecu_version.canlib_build_time = int_unpack_right_shift_u32(data[4], 0u, 0xffu);
+            dst_p->ecu_version.canlib_build_time |= int_unpack_left_shift_u32(data[5], 8u, 0xffu);
+            dst_p->ecu_version.canlib_build_time |= int_unpack_left_shift_u32(data[6], 16u, 0xffu);
+            dst_p->ecu_version.canlib_build_time |= int_unpack_left_shift_u32(data[7], 24u, 0xffu);
             return 0;
         }
         case PRIMARY_LV_VERSION_INDEX: {
-            dst_p->lv_version.component_build_time = int_unpack_left_shift_u32(data[0], 24u, 0xffu);
-            dst_p->lv_version.component_build_time |= int_unpack_left_shift_u32(data[1], 16u, 0xffu);
-            dst_p->lv_version.component_build_time |= int_unpack_left_shift_u32(data[2], 8u, 0xffu);
-            dst_p->lv_version.component_build_time |= int_unpack_right_shift_u32(data[3], 0u, 0xffu);
-            dst_p->lv_version.canlib_build_time = int_unpack_left_shift_u32(data[4], 24u, 0xffu);
-            dst_p->lv_version.canlib_build_time |= int_unpack_left_shift_u32(data[5], 16u, 0xffu);
-            dst_p->lv_version.canlib_build_time |= int_unpack_left_shift_u32(data[6], 8u, 0xffu);
-            dst_p->lv_version.canlib_build_time |= int_unpack_right_shift_u32(data[7], 0u, 0xffu);
+            dst_p->lv_version.component_build_time = int_unpack_right_shift_u32(data[0], 0u, 0xffu);
+            dst_p->lv_version.component_build_time |= int_unpack_left_shift_u32(data[1], 8u, 0xffu);
+            dst_p->lv_version.component_build_time |= int_unpack_left_shift_u32(data[2], 16u, 0xffu);
+            dst_p->lv_version.component_build_time |= int_unpack_left_shift_u32(data[3], 24u, 0xffu);
+            dst_p->lv_version.canlib_build_time = int_unpack_right_shift_u32(data[4], 0u, 0xffu);
+            dst_p->lv_version.canlib_build_time |= int_unpack_left_shift_u32(data[5], 8u, 0xffu);
+            dst_p->lv_version.canlib_build_time |= int_unpack_left_shift_u32(data[6], 16u, 0xffu);
+            dst_p->lv_version.canlib_build_time |= int_unpack_left_shift_u32(data[7], 24u, 0xffu);
             return 0;
         }
         case PRIMARY_TLM_VERSION_INDEX: {
-            dst_p->tlm_version.component_build_time = int_unpack_left_shift_u32(data[0], 24u, 0xffu);
-            dst_p->tlm_version.component_build_time |= int_unpack_left_shift_u32(data[1], 16u, 0xffu);
-            dst_p->tlm_version.component_build_time |= int_unpack_left_shift_u32(data[2], 8u, 0xffu);
-            dst_p->tlm_version.component_build_time |= int_unpack_right_shift_u32(data[3], 0u, 0xffu);
-            dst_p->tlm_version.canlib_build_time = int_unpack_left_shift_u32(data[4], 24u, 0xffu);
-            dst_p->tlm_version.canlib_build_time |= int_unpack_left_shift_u32(data[5], 16u, 0xffu);
-            dst_p->tlm_version.canlib_build_time |= int_unpack_left_shift_u32(data[6], 8u, 0xffu);
-            dst_p->tlm_version.canlib_build_time |= int_unpack_right_shift_u32(data[7], 0u, 0xffu);
+            dst_p->tlm_version.component_build_time = int_unpack_right_shift_u32(data[0], 0u, 0xffu);
+            dst_p->tlm_version.component_build_time |= int_unpack_left_shift_u32(data[1], 8u, 0xffu);
+            dst_p->tlm_version.component_build_time |= int_unpack_left_shift_u32(data[2], 16u, 0xffu);
+            dst_p->tlm_version.component_build_time |= int_unpack_left_shift_u32(data[3], 24u, 0xffu);
+            dst_p->tlm_version.canlib_build_time = int_unpack_right_shift_u32(data[4], 0u, 0xffu);
+            dst_p->tlm_version.canlib_build_time |= int_unpack_left_shift_u32(data[5], 8u, 0xffu);
+            dst_p->tlm_version.canlib_build_time |= int_unpack_left_shift_u32(data[6], 16u, 0xffu);
+            dst_p->tlm_version.canlib_build_time |= int_unpack_left_shift_u32(data[7], 24u, 0xffu);
             return 0;
         }
         case PRIMARY_HV_MAINBOARD_VERSION_INDEX: {
-            dst_p->hv_mainboard_version.component_build_time = int_unpack_left_shift_u32(data[0], 24u, 0xffu);
-            dst_p->hv_mainboard_version.component_build_time |= int_unpack_left_shift_u32(data[1], 16u, 0xffu);
-            dst_p->hv_mainboard_version.component_build_time |= int_unpack_left_shift_u32(data[2], 8u, 0xffu);
-            dst_p->hv_mainboard_version.component_build_time |= int_unpack_right_shift_u32(data[3], 0u, 0xffu);
-            dst_p->hv_mainboard_version.canlib_build_time = int_unpack_left_shift_u32(data[4], 24u, 0xffu);
-            dst_p->hv_mainboard_version.canlib_build_time |= int_unpack_left_shift_u32(data[5], 16u, 0xffu);
-            dst_p->hv_mainboard_version.canlib_build_time |= int_unpack_left_shift_u32(data[6], 8u, 0xffu);
-            dst_p->hv_mainboard_version.canlib_build_time |= int_unpack_right_shift_u32(data[7], 0u, 0xffu);
+            dst_p->hv_mainboard_version.component_build_time = int_unpack_right_shift_u32(data[0], 0u, 0xffu);
+            dst_p->hv_mainboard_version.component_build_time |= int_unpack_left_shift_u32(data[1], 8u, 0xffu);
+            dst_p->hv_mainboard_version.component_build_time |= int_unpack_left_shift_u32(data[2], 16u, 0xffu);
+            dst_p->hv_mainboard_version.component_build_time |= int_unpack_left_shift_u32(data[3], 24u, 0xffu);
+            dst_p->hv_mainboard_version.canlib_build_time = int_unpack_right_shift_u32(data[4], 0u, 0xffu);
+            dst_p->hv_mainboard_version.canlib_build_time |= int_unpack_left_shift_u32(data[5], 8u, 0xffu);
+            dst_p->hv_mainboard_version.canlib_build_time |= int_unpack_left_shift_u32(data[6], 16u, 0xffu);
+            dst_p->hv_mainboard_version.canlib_build_time |= int_unpack_left_shift_u32(data[7], 24u, 0xffu);
             return 0;
         }
         case PRIMARY_HV_CELLBOARD_VERSION_INDEX: {
             dst_p->hv_cellboard_version.cellboard_id = int_unpack_right_shift_u8(data[0], 0u, 0x07u);
-            dst_p->hv_cellboard_version.canlib_build_time = int_unpack_left_shift_u32(data[0], 27u, 0xf8u);
-            dst_p->hv_cellboard_version.canlib_build_time |= int_unpack_left_shift_u32(data[1], 19u, 0xffu);
-            dst_p->hv_cellboard_version.canlib_build_time |= int_unpack_left_shift_u32(data[2], 11u, 0xffu);
-            dst_p->hv_cellboard_version.canlib_build_time |= int_unpack_left_shift_u32(data[3], 3u, 0xffu);
-            dst_p->hv_cellboard_version.canlib_build_time |= int_unpack_right_shift_u32(data[4], 0u, 0x07u);
-            dst_p->hv_cellboard_version.component_build_time = int_unpack_left_shift_u32(data[4], 24u, 0xf8u);
-            dst_p->hv_cellboard_version.component_build_time |= int_unpack_left_shift_u32(data[5], 16u, 0xffu);
-            dst_p->hv_cellboard_version.component_build_time |= int_unpack_left_shift_u32(data[6], 8u, 0xffu);
-            dst_p->hv_cellboard_version.component_build_time |= int_unpack_right_shift_u32(data[7], 0u, 0xffu);
+            dst_p->hv_cellboard_version.canlib_build_time = int_unpack_right_shift_u32(data[0], 3u, 0xf8u);
+            dst_p->hv_cellboard_version.canlib_build_time |= int_unpack_left_shift_u32(data[1], 5u, 0xffu);
+            dst_p->hv_cellboard_version.canlib_build_time |= int_unpack_left_shift_u32(data[2], 13u, 0xffu);
+            dst_p->hv_cellboard_version.canlib_build_time |= int_unpack_left_shift_u32(data[3], 21u, 0xffu);
+            dst_p->hv_cellboard_version.canlib_build_time |= int_unpack_left_shift_u32(data[4], 29u, 0x07u);
+            dst_p->hv_cellboard_version.component_build_time = int_unpack_right_shift_u32(data[4], 3u, 0xf8u);
+            dst_p->hv_cellboard_version.component_build_time |= int_unpack_left_shift_u32(data[5], 5u, 0xffu);
+            dst_p->hv_cellboard_version.component_build_time |= int_unpack_left_shift_u32(data[6], 13u, 0xffu);
+            dst_p->hv_cellboard_version.component_build_time |= int_unpack_left_shift_u32(data[7], 21u, 0xffu);
             return 0;
         }
         case PRIMARY_HV_ERRORS_INDEX: {
@@ -4183,16 +6746,20 @@ int primary_deserialize_from_index(
         }
         case PRIMARY_HV_FANS_STATUS_INDEX: {
             dst_p->hv_fans_status.fans_override = int_unpack_right_shift_u8(data[0], 0u, 0x01u);
-            dst_p->hv_fans_status.fans_speed = int_unpack_left_shift_u16(data[0], 9u, 0xfeu);
-            dst_p->hv_fans_status.fans_speed |= int_unpack_left_shift_u16(data[1], 1u, 0xffu);
-            dst_p->hv_fans_status.fans_speed |= int_unpack_right_shift_u16(data[2], 0u, 0x01u);
+            uint16_t fans_speed_raw = 0;
+            fans_speed_raw |= int_unpack_right_shift_u16(data[0], 1u, 0xfeu);
+            fans_speed_raw |= int_unpack_left_shift_u16(data[1], 7u, 0xffu);
+            fans_speed_raw |= int_unpack_left_shift_u16(data[2], 15u, 0x01u);
+            dst_p->hv_fans_status.fans_speed = prv_hv_fans_status_fans_speed_decode(fans_speed_raw);
             return 0;
         }
         case PRIMARY_HV_SET_FANS_STATUS_INDEX: {
             dst_p->hv_set_fans_status.fans_override = int_unpack_right_shift_u8(data[0], 0u, 0x01u);
-            dst_p->hv_set_fans_status.fans_speed = int_unpack_left_shift_u16(data[0], 9u, 0xfeu);
-            dst_p->hv_set_fans_status.fans_speed |= int_unpack_left_shift_u16(data[1], 1u, 0xffu);
-            dst_p->hv_set_fans_status.fans_speed |= int_unpack_right_shift_u16(data[2], 0u, 0x01u);
+            uint16_t fans_speed_raw = 0;
+            fans_speed_raw |= int_unpack_right_shift_u16(data[0], 1u, 0xfeu);
+            fans_speed_raw |= int_unpack_left_shift_u16(data[1], 7u, 0xffu);
+            fans_speed_raw |= int_unpack_left_shift_u16(data[2], 15u, 0x01u);
+            dst_p->hv_set_fans_status.fans_speed = prv_hv_set_fans_status_fans_speed_decode(fans_speed_raw);
             return 0;
         }
         case PRIMARY_HV_FEEDBACK_STATUS_INDEX: {
@@ -4231,45 +6798,89 @@ int primary_deserialize_from_index(
             return 0;
         }
         case PRIMARY_HV_FEEDBACK_TS_VOLTAGE_INDEX: {
-            dst_p->hv_feedback_ts_voltage.ts_over_60v_status = int_unpack_right_shift_u8(data[0], 0u, 0xffu);
-            dst_p->hv_feedback_ts_voltage.airn_status = int_unpack_right_shift_u8(data[1], 0u, 0xffu);
-            dst_p->hv_feedback_ts_voltage.airp_status = int_unpack_right_shift_u8(data[2], 0u, 0xffu);
-            dst_p->hv_feedback_ts_voltage.airp_gate = int_unpack_right_shift_u8(data[3], 0u, 0xffu);
-            dst_p->hv_feedback_ts_voltage.airn_gate = int_unpack_right_shift_u8(data[4], 0u, 0xffu);
-            dst_p->hv_feedback_ts_voltage.precharge_status = int_unpack_right_shift_u8(data[5], 0u, 0xffu);
-            dst_p->hv_feedback_ts_voltage.tsp_over_60v_status = int_unpack_right_shift_u8(data[6], 0u, 0xffu);
+            uint8_t ts_over_60v_status_raw = 0;
+            ts_over_60v_status_raw |= int_unpack_right_shift_u8(data[0], 0u, 0xffu);
+            dst_p->hv_feedback_ts_voltage.ts_over_60v_status = prv_hv_feedback_ts_voltage_ts_over_60v_status_decode(ts_over_60v_status_raw);
+            uint8_t airn_status_raw = 0;
+            airn_status_raw |= int_unpack_right_shift_u8(data[1], 0u, 0xffu);
+            dst_p->hv_feedback_ts_voltage.airn_status = prv_hv_feedback_ts_voltage_airn_status_decode(airn_status_raw);
+            uint8_t airp_status_raw = 0;
+            airp_status_raw |= int_unpack_right_shift_u8(data[2], 0u, 0xffu);
+            dst_p->hv_feedback_ts_voltage.airp_status = prv_hv_feedback_ts_voltage_airp_status_decode(airp_status_raw);
+            uint8_t airp_gate_raw = 0;
+            airp_gate_raw |= int_unpack_right_shift_u8(data[3], 0u, 0xffu);
+            dst_p->hv_feedback_ts_voltage.airp_gate = prv_hv_feedback_ts_voltage_airp_gate_decode(airp_gate_raw);
+            uint8_t airn_gate_raw = 0;
+            airn_gate_raw |= int_unpack_right_shift_u8(data[4], 0u, 0xffu);
+            dst_p->hv_feedback_ts_voltage.airn_gate = prv_hv_feedback_ts_voltage_airn_gate_decode(airn_gate_raw);
+            uint8_t precharge_status_raw = 0;
+            precharge_status_raw |= int_unpack_right_shift_u8(data[5], 0u, 0xffu);
+            dst_p->hv_feedback_ts_voltage.precharge_status = prv_hv_feedback_ts_voltage_precharge_status_decode(precharge_status_raw);
+            uint8_t tsp_over_60v_status_raw = 0;
+            tsp_over_60v_status_raw |= int_unpack_right_shift_u8(data[6], 0u, 0xffu);
+            dst_p->hv_feedback_ts_voltage.tsp_over_60v_status = prv_hv_feedback_ts_voltage_tsp_over_60v_status_decode(tsp_over_60v_status_raw);
             return 0;
         }
         case PRIMARY_HV_FEEDBACK_MISC_VOLTAGE_INDEX: {
-            dst_p->hv_feedback_misc_voltage.implausibility_detected = int_unpack_right_shift_u8(data[0], 0u, 0xffu);
-            dst_p->hv_feedback_misc_voltage.imd_cockpit = int_unpack_right_shift_u8(data[1], 0u, 0xffu);
-            dst_p->hv_feedback_misc_voltage.tsal_green_fault_latched = int_unpack_right_shift_u8(data[2], 0u, 0xffu);
-            dst_p->hv_feedback_misc_voltage.bms_cockpit = int_unpack_right_shift_u8(data[3], 0u, 0xffu);
-            dst_p->hv_feedback_misc_voltage.ext_latched = int_unpack_right_shift_u8(data[4], 0u, 0xffu);
-            dst_p->hv_feedback_misc_voltage.tsal_green = int_unpack_right_shift_u8(data[5], 0u, 0xffu);
-            dst_p->hv_feedback_misc_voltage.imd_fault = int_unpack_right_shift_u8(data[6], 0u, 0xffu);
-            dst_p->hv_feedback_misc_voltage.check_mux = int_unpack_right_shift_u8(data[7], 0u, 0xffu);
+            uint8_t implausibility_detected_raw = 0;
+            implausibility_detected_raw |= int_unpack_right_shift_u8(data[0], 0u, 0xffu);
+            dst_p->hv_feedback_misc_voltage.implausibility_detected = prv_hv_feedback_misc_voltage_implausibility_detected_decode(implausibility_detected_raw);
+            uint8_t imd_cockpit_raw = 0;
+            imd_cockpit_raw |= int_unpack_right_shift_u8(data[1], 0u, 0xffu);
+            dst_p->hv_feedback_misc_voltage.imd_cockpit = prv_hv_feedback_misc_voltage_imd_cockpit_decode(imd_cockpit_raw);
+            uint8_t tsal_green_fault_latched_raw = 0;
+            tsal_green_fault_latched_raw |= int_unpack_right_shift_u8(data[2], 0u, 0xffu);
+            dst_p->hv_feedback_misc_voltage.tsal_green_fault_latched = prv_hv_feedback_misc_voltage_tsal_green_fault_latched_decode(tsal_green_fault_latched_raw);
+            uint8_t bms_cockpit_raw = 0;
+            bms_cockpit_raw |= int_unpack_right_shift_u8(data[3], 0u, 0xffu);
+            dst_p->hv_feedback_misc_voltage.bms_cockpit = prv_hv_feedback_misc_voltage_bms_cockpit_decode(bms_cockpit_raw);
+            uint8_t ext_latched_raw = 0;
+            ext_latched_raw |= int_unpack_right_shift_u8(data[4], 0u, 0xffu);
+            dst_p->hv_feedback_misc_voltage.ext_latched = prv_hv_feedback_misc_voltage_ext_latched_decode(ext_latched_raw);
+            uint8_t tsal_green_raw = 0;
+            tsal_green_raw |= int_unpack_right_shift_u8(data[5], 0u, 0xffu);
+            dst_p->hv_feedback_misc_voltage.tsal_green = prv_hv_feedback_misc_voltage_tsal_green_decode(tsal_green_raw);
+            uint8_t imd_fault_raw = 0;
+            imd_fault_raw |= int_unpack_right_shift_u8(data[6], 0u, 0xffu);
+            dst_p->hv_feedback_misc_voltage.imd_fault = prv_hv_feedback_misc_voltage_imd_fault_decode(imd_fault_raw);
+            uint8_t check_mux_raw = 0;
+            check_mux_raw |= int_unpack_right_shift_u8(data[7], 0u, 0xffu);
+            dst_p->hv_feedback_misc_voltage.check_mux = prv_hv_feedback_misc_voltage_check_mux_decode(check_mux_raw);
             return 0;
         }
         case PRIMARY_HV_FEEDBACK_SD_VOLTAGE_INDEX: {
-            dst_p->hv_feedback_sd_voltage.sd_end = int_unpack_right_shift_u8(data[0], 0u, 0xffu);
-            dst_p->hv_feedback_sd_voltage.sd_out = int_unpack_right_shift_u8(data[1], 0u, 0xffu);
-            dst_p->hv_feedback_sd_voltage.sd_in = int_unpack_right_shift_u8(data[2], 0u, 0xffu);
-            dst_p->hv_feedback_sd_voltage.sd_bms = int_unpack_right_shift_u8(data[3], 0u, 0xffu);
-            dst_p->hv_feedback_sd_voltage.sd_imd = int_unpack_right_shift_u8(data[4], 0u, 0xffu);
+            uint8_t sd_end_raw = 0;
+            sd_end_raw |= int_unpack_right_shift_u8(data[0], 0u, 0xffu);
+            dst_p->hv_feedback_sd_voltage.sd_end = prv_hv_feedback_sd_voltage_sd_end_decode(sd_end_raw);
+            uint8_t sd_out_raw = 0;
+            sd_out_raw |= int_unpack_right_shift_u8(data[1], 0u, 0xffu);
+            dst_p->hv_feedback_sd_voltage.sd_out = prv_hv_feedback_sd_voltage_sd_out_decode(sd_out_raw);
+            uint8_t sd_in_raw = 0;
+            sd_in_raw |= int_unpack_right_shift_u8(data[2], 0u, 0xffu);
+            dst_p->hv_feedback_sd_voltage.sd_in = prv_hv_feedback_sd_voltage_sd_in_decode(sd_in_raw);
+            uint8_t sd_bms_raw = 0;
+            sd_bms_raw |= int_unpack_right_shift_u8(data[3], 0u, 0xffu);
+            dst_p->hv_feedback_sd_voltage.sd_bms = prv_hv_feedback_sd_voltage_sd_bms_decode(sd_bms_raw);
+            uint8_t sd_imd_raw = 0;
+            sd_imd_raw |= int_unpack_right_shift_u8(data[4], 0u, 0xffu);
+            dst_p->hv_feedback_sd_voltage.sd_imd = prv_hv_feedback_sd_voltage_sd_imd_decode(sd_imd_raw);
             return 0;
         }
         case PRIMARY_HV_IMD_STATUS_INDEX: {
             dst_p->hv_imd_status.status = int_unpack_right_shift_u8(data[0], 0u, 0x07u);
-            dst_p->hv_imd_status.frequency = int_unpack_right_shift_u8(data[0], 3u, 0xf8u);
-            dst_p->hv_imd_status.frequency |= int_unpack_right_shift_u8(data[1], 0u, 0x07u);
-            dst_p->hv_imd_status.duty_cycle = int_unpack_right_shift_u8(data[1], 3u, 0xf8u);
-            dst_p->hv_imd_status.duty_cycle |= int_unpack_right_shift_u8(data[2], 0u, 0x07u);
+            uint8_t frequency_raw = 0;
+            frequency_raw |= int_unpack_right_shift_u8(data[0], 3u, 0xf8u);
+            frequency_raw |= int_unpack_left_shift_u8(data[1], 5u, 0x07u);
+            dst_p->hv_imd_status.frequency = prv_hv_imd_status_frequency_decode(frequency_raw);
+            uint8_t duty_cycle_raw = 0;
+            duty_cycle_raw |= int_unpack_right_shift_u8(data[1], 3u, 0xf8u);
+            duty_cycle_raw |= int_unpack_left_shift_u8(data[2], 5u, 0x07u);
+            dst_p->hv_imd_status.duty_cycle = prv_hv_imd_status_duty_cycle_decode(duty_cycle_raw);
             dst_p->hv_imd_status.feedback_not_imd_fault_cockpit_led = int_unpack_right_shift_u8(data[2], 3u, 0x18u);
             dst_p->hv_imd_status.feedback_not_imd_fault_latched = int_unpack_right_shift_u8(data[2], 5u, 0x60u);
             dst_p->hv_imd_status.imd_fault = int_unpack_right_shift_u8(data[2], 7u, 0x80u);
-            dst_p->hv_imd_status.imd_details = int_unpack_left_shift_u16(data[3], 8u, 0xffu);
-            dst_p->hv_imd_status.imd_details |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            dst_p->hv_imd_status.imd_details = int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            dst_p->hv_imd_status.imd_details |= int_unpack_left_shift_u16(data[4], 8u, 0xffu);
             dst_p->hv_imd_status.imd_period = int_unpack_right_shift_u8(data[5], 0u, 0xffu);
             return 0;
         }
@@ -4277,7 +6888,7 @@ int primary_deserialize_from_index(
             dst_p->hv_status.status = int_unpack_right_shift_u8(data[0], 0u, 0x0fu);
             dst_p->hv_status.cellboard_0 = int_unpack_right_shift_u8(data[0], 4u, 0x70u);
             dst_p->hv_status.cellboard_1 = int_unpack_right_shift_u8(data[0], 7u, 0x80u);
-            dst_p->hv_status.cellboard_1 |= int_unpack_right_shift_u8(data[1], 0u, 0x03u);
+            dst_p->hv_status.cellboard_1 |= int_unpack_left_shift_u8(data[1], 1u, 0x03u);
             dst_p->hv_status.cellboard_2 = int_unpack_right_shift_u8(data[1], 2u, 0x1cu);
             dst_p->hv_status.cellboard_3 = int_unpack_right_shift_u8(data[1], 5u, 0xe0u);
             dst_p->hv_status.cellboard_4 = int_unpack_right_shift_u8(data[2], 0u, 0x07u);
@@ -4325,7 +6936,7 @@ int primary_deserialize_from_index(
             dst_p->hv_balancing_status.balancing_cells_cell16 = int_unpack_right_shift_u8(data[3], 5u, 0x20u);
             dst_p->hv_balancing_status.balancing_cells_cell17 = int_unpack_right_shift_u8(data[3], 6u, 0x40u);
             dst_p->hv_balancing_status.status = int_unpack_right_shift_u8(data[3], 7u, 0x80u);
-            dst_p->hv_balancing_status.status |= int_unpack_right_shift_u8(data[4], 0u, 0x01u);
+            dst_p->hv_balancing_status.status |= int_unpack_left_shift_u8(data[4], 1u, 0x01u);
             dst_p->hv_balancing_status.discharging_cell_0 = int_unpack_right_shift_u8(data[4], 1u, 0x02u);
             dst_p->hv_balancing_status.discharging_cell_1 = int_unpack_right_shift_u8(data[4], 2u, 0x04u);
             dst_p->hv_balancing_status.discharging_cell_2 = int_unpack_right_shift_u8(data[4], 3u, 0x08u);
@@ -4354,22 +6965,26 @@ int primary_deserialize_from_index(
         }
         case PRIMARY_HV_SET_BALANCING_STATUS_STEERING_WHEEL_INDEX: {
             dst_p->hv_set_balancing_status_steering_wheel.status = int_unpack_right_shift_u8(data[0], 0u, 0x01u);
-            dst_p->hv_set_balancing_status_steering_wheel.threshold = int_unpack_left_shift_u16(data[0], 9u, 0xfeu);
-            dst_p->hv_set_balancing_status_steering_wheel.threshold |= int_unpack_left_shift_u16(data[1], 1u, 0xffu);
-            dst_p->hv_set_balancing_status_steering_wheel.threshold |= int_unpack_right_shift_u16(data[2], 0u, 0x01u);
+            uint16_t threshold_raw = 0;
+            threshold_raw |= int_unpack_right_shift_u16(data[0], 1u, 0xfeu);
+            threshold_raw |= int_unpack_left_shift_u16(data[1], 7u, 0xffu);
+            threshold_raw |= int_unpack_left_shift_u16(data[2], 15u, 0x01u);
+            dst_p->hv_set_balancing_status_steering_wheel.threshold = prv_hv_set_balancing_status_steering_wheel_threshold_decode(threshold_raw);
             dst_p->hv_set_balancing_status_steering_wheel.set_balancing_status = int_unpack_right_shift_u8(data[2], 1u, 0x02u);
             dst_p->hv_set_balancing_status_steering_wheel.balancing_threshold = int_unpack_right_shift_u8(data[2], 2u, 0xfcu);
-            dst_p->hv_set_balancing_status_steering_wheel.balancing_threshold |= int_unpack_right_shift_u8(data[3], 0u, 0x03u);
+            dst_p->hv_set_balancing_status_steering_wheel.balancing_threshold |= int_unpack_left_shift_u8(data[3], 6u, 0x03u);
             return 0;
         }
         case PRIMARY_HV_SET_BALANCING_STATUS_HANDCART_INDEX: {
             dst_p->hv_set_balancing_status_handcart.status = int_unpack_right_shift_u8(data[0], 0u, 0x01u);
-            dst_p->hv_set_balancing_status_handcart.threshold = int_unpack_left_shift_u16(data[0], 9u, 0xfeu);
-            dst_p->hv_set_balancing_status_handcart.threshold |= int_unpack_left_shift_u16(data[1], 1u, 0xffu);
-            dst_p->hv_set_balancing_status_handcart.threshold |= int_unpack_right_shift_u16(data[2], 0u, 0x01u);
+            uint16_t threshold_raw = 0;
+            threshold_raw |= int_unpack_right_shift_u16(data[0], 1u, 0xfeu);
+            threshold_raw |= int_unpack_left_shift_u16(data[1], 7u, 0xffu);
+            threshold_raw |= int_unpack_left_shift_u16(data[2], 15u, 0x01u);
+            dst_p->hv_set_balancing_status_handcart.threshold = prv_hv_set_balancing_status_handcart_threshold_decode(threshold_raw);
             dst_p->hv_set_balancing_status_handcart.set_balancing_status = int_unpack_right_shift_u8(data[2], 1u, 0x02u);
             dst_p->hv_set_balancing_status_handcart.balancing_threshold = int_unpack_right_shift_u8(data[2], 2u, 0xfcu);
-            dst_p->hv_set_balancing_status_handcart.balancing_threshold |= int_unpack_right_shift_u8(data[3], 0u, 0x03u);
+            dst_p->hv_set_balancing_status_handcart.balancing_threshold |= int_unpack_left_shift_u8(data[3], 6u, 0x03u);
             return 0;
         }
         case PRIMARY_LV_STATUS_INDEX: {
@@ -4392,7 +7007,7 @@ int primary_deserialize_from_index(
             dst_p->lv_radiator_speed.status = int_unpack_right_shift_u8(data[0], 0u, 0x03u);
             uint8_t radiator_speed_raw = 0;
             radiator_speed_raw |= int_unpack_right_shift_u8(data[0], 2u, 0xfcu);
-            radiator_speed_raw |= int_unpack_right_shift_u8(data[1], 0u, 0x03u);
+            radiator_speed_raw |= int_unpack_left_shift_u8(data[1], 6u, 0x03u);
             dst_p->lv_radiator_speed.radiator_speed = prv_lv_radiator_speed_radiator_speed_decode(radiator_speed_raw);
             return 0;
         }
@@ -4400,7 +7015,7 @@ int primary_deserialize_from_index(
             dst_p->lv_pumps_speed.status = int_unpack_right_shift_u8(data[0], 0u, 0x03u);
             uint8_t pumps_speed_raw = 0;
             pumps_speed_raw |= int_unpack_right_shift_u8(data[0], 2u, 0xfcu);
-            pumps_speed_raw |= int_unpack_right_shift_u8(data[1], 0u, 0x03u);
+            pumps_speed_raw |= int_unpack_left_shift_u8(data[1], 6u, 0x03u);
             dst_p->lv_pumps_speed.pumps_speed = prv_lv_pumps_speed_pumps_speed_decode(pumps_speed_raw);
             return 0;
         }
@@ -4408,7 +7023,7 @@ int primary_deserialize_from_index(
             dst_p->lv_set_radiator_speed.status = int_unpack_right_shift_u8(data[0], 0u, 0x03u);
             uint8_t radiator_speed_raw = 0;
             radiator_speed_raw |= int_unpack_right_shift_u8(data[0], 2u, 0xfcu);
-            radiator_speed_raw |= int_unpack_right_shift_u8(data[1], 0u, 0x03u);
+            radiator_speed_raw |= int_unpack_left_shift_u8(data[1], 6u, 0x03u);
             dst_p->lv_set_radiator_speed.radiator_speed = prv_lv_set_radiator_speed_radiator_speed_decode(radiator_speed_raw);
             return 0;
         }
@@ -4416,7 +7031,7 @@ int primary_deserialize_from_index(
             dst_p->lv_set_pumps_speed.status = int_unpack_right_shift_u8(data[0], 0u, 0x03u);
             uint8_t pumps_speed_raw = 0;
             pumps_speed_raw |= int_unpack_right_shift_u8(data[0], 2u, 0xfcu);
-            pumps_speed_raw |= int_unpack_right_shift_u8(data[1], 0u, 0x03u);
+            pumps_speed_raw |= int_unpack_left_shift_u8(data[1], 6u, 0x03u);
             dst_p->lv_set_pumps_speed.pumps_speed = prv_lv_set_pumps_speed_pumps_speed_decode(pumps_speed_raw);
             return 0;
         }
@@ -4459,58 +7074,58 @@ int primary_deserialize_from_index(
         }
         case PRIMARY_LV_FEEDBACK_TS_VOLTAGE_INDEX: {
             uint16_t bspd_raw = 0;
-            bspd_raw |= int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            bspd_raw |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
+            bspd_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            bspd_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
             dst_p->lv_feedback_ts_voltage.bspd = prv_lv_feedback_ts_voltage_bspd_decode(bspd_raw);
             uint16_t hvd_raw = 0;
-            hvd_raw |= int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            hvd_raw |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            hvd_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            hvd_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
             dst_p->lv_feedback_ts_voltage.hvd = prv_lv_feedback_ts_voltage_hvd_decode(hvd_raw);
             uint16_t invc_interlock_raw = 0;
-            invc_interlock_raw |= int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            invc_interlock_raw |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            invc_interlock_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            invc_interlock_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
             dst_p->lv_feedback_ts_voltage.invc_interlock = prv_lv_feedback_ts_voltage_invc_interlock_decode(invc_interlock_raw);
             uint16_t ams_raw = 0;
-            ams_raw |= int_unpack_left_shift_u16(data[6], 8u, 0xffu);
-            ams_raw |= int_unpack_right_shift_u16(data[7], 0u, 0xffu);
+            ams_raw |= int_unpack_right_shift_u16(data[6], 0u, 0xffu);
+            ams_raw |= int_unpack_left_shift_u16(data[7], 8u, 0xffu);
             dst_p->lv_feedback_ts_voltage.ams = prv_lv_feedback_ts_voltage_ams_decode(ams_raw);
             return 0;
         }
         case PRIMARY_LV_FEEDBACK_SD_VOLTAGE_INDEX: {
             uint16_t sd_end_raw = 0;
-            sd_end_raw |= int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            sd_end_raw |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
+            sd_end_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            sd_end_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
             dst_p->lv_feedback_sd_voltage.sd_end = prv_lv_feedback_sd_voltage_sd_end_decode(sd_end_raw);
             uint16_t lvms_raw = 0;
-            lvms_raw |= int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            lvms_raw |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            lvms_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            lvms_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
             dst_p->lv_feedback_sd_voltage.lvms = prv_lv_feedback_sd_voltage_lvms_decode(lvms_raw);
             uint16_t interlock_raw = 0;
-            interlock_raw |= int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            interlock_raw |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            interlock_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            interlock_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
             dst_p->lv_feedback_sd_voltage.interlock = prv_lv_feedback_sd_voltage_interlock_decode(interlock_raw);
             uint16_t sd_start_raw = 0;
-            sd_start_raw |= int_unpack_left_shift_u16(data[6], 8u, 0xffu);
-            sd_start_raw |= int_unpack_right_shift_u16(data[7], 0u, 0xffu);
+            sd_start_raw |= int_unpack_right_shift_u16(data[6], 0u, 0xffu);
+            sd_start_raw |= int_unpack_left_shift_u16(data[7], 8u, 0xffu);
             dst_p->lv_feedback_sd_voltage.sd_start = prv_lv_feedback_sd_voltage_sd_start_decode(sd_start_raw);
             return 0;
         }
         case PRIMARY_LV_FEEDBACK_ENCLOSURE_VOLTAGE_INDEX: {
             uint16_t lv_encl_raw = 0;
-            lv_encl_raw |= int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            lv_encl_raw |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
+            lv_encl_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            lv_encl_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
             dst_p->lv_feedback_enclosure_voltage.lv_encl = prv_lv_feedback_enclosure_voltage_lv_encl_decode(lv_encl_raw);
             uint16_t invc_lid_raw = 0;
-            invc_lid_raw |= int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            invc_lid_raw |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            invc_lid_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            invc_lid_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
             dst_p->lv_feedback_enclosure_voltage.invc_lid = prv_lv_feedback_enclosure_voltage_invc_lid_decode(invc_lid_raw);
             uint16_t hv_encl_2_raw = 0;
-            hv_encl_2_raw |= int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            hv_encl_2_raw |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            hv_encl_2_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            hv_encl_2_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
             dst_p->lv_feedback_enclosure_voltage.hv_encl_2 = prv_lv_feedback_enclosure_voltage_hv_encl_2_decode(hv_encl_2_raw);
             uint16_t backplate_raw = 0;
-            backplate_raw |= int_unpack_left_shift_u16(data[6], 8u, 0xffu);
-            backplate_raw |= int_unpack_right_shift_u16(data[7], 0u, 0xffu);
+            backplate_raw |= int_unpack_right_shift_u16(data[6], 0u, 0xffu);
+            backplate_raw |= int_unpack_left_shift_u16(data[7], 8u, 0xffu);
             dst_p->lv_feedback_enclosure_voltage.backplate = prv_lv_feedback_enclosure_voltage_backplate_decode(backplate_raw);
             return 0;
         }
@@ -4563,26 +7178,42 @@ int primary_deserialize_from_index(
             return 0;
         }
         case PRIMARY_HANDCART_SETTINGS_INDEX: {
-            dst_p->handcart_settings.target_voltage = int_unpack_right_shift_u8(data[0], 0u, 0xffu);
+            uint8_t target_voltage_raw = 0;
+            target_voltage_raw |= int_unpack_right_shift_u8(data[0], 0u, 0xffu);
+            dst_p->handcart_settings.target_voltage = prv_handcart_settings_target_voltage_decode(target_voltage_raw);
             dst_p->handcart_settings.fans_override = int_unpack_right_shift_u8(data[1], 0u, 0x01u);
-            dst_p->handcart_settings.fans_speed = int_unpack_right_shift_u8(data[1], 1u, 0xfeu);
-            dst_p->handcart_settings.fans_speed |= int_unpack_right_shift_u8(data[2], 0u, 0x01u);
-            dst_p->handcart_settings.acc_charge_current = int_unpack_right_shift_u8(data[2], 1u, 0xfeu);
-            dst_p->handcart_settings.acc_charge_current |= int_unpack_right_shift_u8(data[3], 0u, 0x01u);
-            dst_p->handcart_settings.grid_max_current = int_unpack_right_shift_u8(data[3], 1u, 0xfeu);
-            dst_p->handcart_settings.grid_max_current |= int_unpack_right_shift_u8(data[4], 0u, 0x01u);
+            uint8_t fans_speed_raw = 0;
+            fans_speed_raw |= int_unpack_right_shift_u8(data[1], 1u, 0xfeu);
+            fans_speed_raw |= int_unpack_left_shift_u8(data[2], 7u, 0x01u);
+            dst_p->handcart_settings.fans_speed = prv_handcart_settings_fans_speed_decode(fans_speed_raw);
+            uint8_t acc_charge_current_raw = 0;
+            acc_charge_current_raw |= int_unpack_right_shift_u8(data[2], 1u, 0xfeu);
+            acc_charge_current_raw |= int_unpack_left_shift_u8(data[3], 7u, 0x01u);
+            dst_p->handcart_settings.acc_charge_current = prv_handcart_settings_acc_charge_current_decode(acc_charge_current_raw);
+            uint8_t grid_max_current_raw = 0;
+            grid_max_current_raw |= int_unpack_right_shift_u8(data[3], 1u, 0xfeu);
+            grid_max_current_raw |= int_unpack_left_shift_u8(data[4], 7u, 0x01u);
+            dst_p->handcart_settings.grid_max_current = prv_handcart_settings_grid_max_current_decode(grid_max_current_raw);
             dst_p->handcart_settings.status = int_unpack_right_shift_u8(data[4], 1u, 0x1eu);
             return 0;
         }
         case PRIMARY_HANDCART_SET_SETTINGS_INDEX: {
-            dst_p->handcart_set_settings.target_voltage = int_unpack_right_shift_u8(data[0], 0u, 0xffu);
+            uint8_t target_voltage_raw = 0;
+            target_voltage_raw |= int_unpack_right_shift_u8(data[0], 0u, 0xffu);
+            dst_p->handcart_set_settings.target_voltage = prv_handcart_set_settings_target_voltage_decode(target_voltage_raw);
             dst_p->handcart_set_settings.fans_override = int_unpack_right_shift_u8(data[1], 0u, 0x01u);
-            dst_p->handcart_set_settings.fans_speed = int_unpack_right_shift_u8(data[1], 1u, 0xfeu);
-            dst_p->handcart_set_settings.fans_speed |= int_unpack_right_shift_u8(data[2], 0u, 0x01u);
-            dst_p->handcart_set_settings.acc_charge_current = int_unpack_right_shift_u8(data[2], 1u, 0xfeu);
-            dst_p->handcart_set_settings.acc_charge_current |= int_unpack_right_shift_u8(data[3], 0u, 0x01u);
-            dst_p->handcart_set_settings.grid_max_current = int_unpack_right_shift_u8(data[3], 1u, 0xfeu);
-            dst_p->handcart_set_settings.grid_max_current |= int_unpack_right_shift_u8(data[4], 0u, 0x01u);
+            uint8_t fans_speed_raw = 0;
+            fans_speed_raw |= int_unpack_right_shift_u8(data[1], 1u, 0xfeu);
+            fans_speed_raw |= int_unpack_left_shift_u8(data[2], 7u, 0x01u);
+            dst_p->handcart_set_settings.fans_speed = prv_handcart_set_settings_fans_speed_decode(fans_speed_raw);
+            uint8_t acc_charge_current_raw = 0;
+            acc_charge_current_raw |= int_unpack_right_shift_u8(data[2], 1u, 0xfeu);
+            acc_charge_current_raw |= int_unpack_left_shift_u8(data[3], 7u, 0x01u);
+            dst_p->handcart_set_settings.acc_charge_current = prv_handcart_set_settings_acc_charge_current_decode(acc_charge_current_raw);
+            uint8_t grid_max_current_raw = 0;
+            grid_max_current_raw |= int_unpack_right_shift_u8(data[3], 1u, 0xfeu);
+            grid_max_current_raw |= int_unpack_left_shift_u8(data[4], 7u, 0x01u);
+            dst_p->handcart_set_settings.grid_max_current = prv_handcart_set_settings_grid_max_current_decode(grid_max_current_raw);
             dst_p->handcart_set_settings.status = int_unpack_right_shift_u8(data[4], 1u, 0x1eu);
             return 0;
         }
@@ -4669,14 +7300,24 @@ int primary_deserialize_from_index(
             return 0;
         }
         case PRIMARY_CONTROL_OUTPUT_INDEX: {
-            dst_p->control_output.estimated_velocity = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->control_output.estimated_velocity |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->control_output.torque_max_l = int_unpack_right_shift_u8(data[2], 0u, 0xffu);
-            dst_p->control_output.torque_max_r = int_unpack_right_shift_u8(data[3], 0u, 0xffu);
-            dst_p->control_output.torque_l = int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            dst_p->control_output.torque_l |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
-            dst_p->control_output.torque_r = int_unpack_left_shift_u16(data[6], 8u, 0xffu);
-            dst_p->control_output.torque_r |= int_unpack_right_shift_u16(data[7], 0u, 0xffu);
+            uint16_t estimated_velocity_raw = 0;
+            estimated_velocity_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            estimated_velocity_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->control_output.estimated_velocity = prv_control_output_estimated_velocity_decode(estimated_velocity_raw);
+            uint8_t torque_max_l_raw = 0;
+            torque_max_l_raw |= int_unpack_right_shift_u8(data[2], 0u, 0xffu);
+            dst_p->control_output.torque_max_l = prv_control_output_torque_max_l_decode(torque_max_l_raw);
+            uint8_t torque_max_r_raw = 0;
+            torque_max_r_raw |= int_unpack_right_shift_u8(data[3], 0u, 0xffu);
+            dst_p->control_output.torque_max_r = prv_control_output_torque_max_r_decode(torque_max_r_raw);
+            uint16_t torque_l_raw = 0;
+            torque_l_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            torque_l_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
+            dst_p->control_output.torque_l = prv_control_output_torque_l_decode(torque_l_raw);
+            uint16_t torque_r_raw = 0;
+            torque_r_raw |= int_unpack_right_shift_u16(data[6], 0u, 0xffu);
+            torque_r_raw |= int_unpack_left_shift_u16(data[7], 8u, 0xffu);
+            dst_p->control_output.torque_r = prv_control_output_torque_r_decode(torque_r_raw);
             return 0;
         }
         case PRIMARY_CONTROL_STATUS_INDEX: {
@@ -4723,169 +7364,207 @@ int primary_deserialize_from_index(
         }
         case PRIMARY_LV_CURRENT_BATTERY_INDEX: {
             uint16_t lv_current_raw = 0;
-            lv_current_raw |= int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            lv_current_raw |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
+            lv_current_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            lv_current_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
             dst_p->lv_current_battery.lv_current = prv_lv_current_battery_lv_current_decode(lv_current_raw);
             return 0;
         }
         case PRIMARY_LV_CURRENT_CHARGER_INDEX: {
             uint16_t charger_current_raw = 0;
-            charger_current_raw |= int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            charger_current_raw |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
+            charger_current_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            charger_current_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
             dst_p->lv_current_charger.charger_current = prv_lv_current_charger_charger_current_decode(charger_current_raw);
             return 0;
         }
         case PRIMARY_LV_TOTAL_VOLTAGE_INDEX: {
             uint32_t total_raw = 0;
-            total_raw |= int_unpack_left_shift_u32(data[0], 24u, 0xffu);
-            total_raw |= int_unpack_left_shift_u32(data[1], 16u, 0xffu);
-            total_raw |= int_unpack_left_shift_u32(data[2], 8u, 0xffu);
-            total_raw |= int_unpack_right_shift_u32(data[3], 0u, 0xffu);
+            total_raw |= int_unpack_right_shift_u32(data[0], 0u, 0xffu);
+            total_raw |= int_unpack_left_shift_u32(data[1], 8u, 0xffu);
+            total_raw |= int_unpack_left_shift_u32(data[2], 16u, 0xffu);
+            total_raw |= int_unpack_left_shift_u32(data[3], 24u, 0xffu);
             dst_p->lv_total_voltage.total = prv_lv_total_voltage_total_decode(total_raw);
             return 0;
         }
         case PRIMARY_LV_CELLS_VOLTAGE_INDEX: {
             dst_p->lv_cells_voltage.start_index = int_unpack_right_shift_u8(data[0], 0u, 0xffu);
             uint16_t voltage_0_raw = 0;
-            voltage_0_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
-            voltage_0_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            voltage_0_raw |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
+            voltage_0_raw |= int_unpack_left_shift_u16(data[2], 8u, 0xffu);
             dst_p->lv_cells_voltage.voltage_0 = prv_lv_cells_voltage_voltage_0_decode(voltage_0_raw);
             uint16_t voltage_1_raw = 0;
-            voltage_1_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
-            voltage_1_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            voltage_1_raw |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            voltage_1_raw |= int_unpack_left_shift_u16(data[4], 8u, 0xffu);
             dst_p->lv_cells_voltage.voltage_1 = prv_lv_cells_voltage_voltage_1_decode(voltage_1_raw);
             uint16_t voltage_2_raw = 0;
-            voltage_2_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
-            voltage_2_raw |= int_unpack_right_shift_u16(data[6], 0u, 0xffu);
+            voltage_2_raw |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            voltage_2_raw |= int_unpack_left_shift_u16(data[6], 8u, 0xffu);
             dst_p->lv_cells_voltage.voltage_2 = prv_lv_cells_voltage_voltage_2_decode(voltage_2_raw);
             return 0;
         }
         case PRIMARY_LV_CELLS_VOLTAGE_STATS_INDEX: {
-            dst_p->lv_cells_voltage_stats.max = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->lv_cells_voltage_stats.max |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->lv_cells_voltage_stats.min = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->lv_cells_voltage_stats.min |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
-            dst_p->lv_cells_voltage_stats.delta = int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            dst_p->lv_cells_voltage_stats.delta |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
-            dst_p->lv_cells_voltage_stats.avg = int_unpack_left_shift_u16(data[6], 8u, 0xffu);
-            dst_p->lv_cells_voltage_stats.avg |= int_unpack_right_shift_u16(data[7], 0u, 0xffu);
+            uint16_t max_raw = 0;
+            max_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            max_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->lv_cells_voltage_stats.max = prv_lv_cells_voltage_stats_max_decode(max_raw);
+            uint16_t min_raw = 0;
+            min_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            min_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->lv_cells_voltage_stats.min = prv_lv_cells_voltage_stats_min_decode(min_raw);
+            uint16_t delta_raw = 0;
+            delta_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            delta_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
+            dst_p->lv_cells_voltage_stats.delta = prv_lv_cells_voltage_stats_delta_decode(delta_raw);
+            uint16_t avg_raw = 0;
+            avg_raw |= int_unpack_right_shift_u16(data[6], 0u, 0xffu);
+            avg_raw |= int_unpack_left_shift_u16(data[7], 8u, 0xffu);
+            dst_p->lv_cells_voltage_stats.avg = prv_lv_cells_voltage_stats_avg_decode(avg_raw);
             return 0;
         }
         case PRIMARY_LV_CELLS_TEMP_INDEX: {
             dst_p->lv_cells_temp.start_index = int_unpack_right_shift_u8(data[0], 0u, 0xffu);
             uint16_t temp_0_raw = 0;
-            temp_0_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
-            temp_0_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            temp_0_raw |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
+            temp_0_raw |= int_unpack_left_shift_u16(data[2], 8u, 0xffu);
             dst_p->lv_cells_temp.temp_0 = prv_lv_cells_temp_temp_0_decode(temp_0_raw);
             uint16_t temp_1_raw = 0;
-            temp_1_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
-            temp_1_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            temp_1_raw |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            temp_1_raw |= int_unpack_left_shift_u16(data[4], 8u, 0xffu);
             dst_p->lv_cells_temp.temp_1 = prv_lv_cells_temp_temp_1_decode(temp_1_raw);
             uint16_t temp_2_raw = 0;
-            temp_2_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
-            temp_2_raw |= int_unpack_right_shift_u16(data[6], 0u, 0xffu);
+            temp_2_raw |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            temp_2_raw |= int_unpack_left_shift_u16(data[6], 8u, 0xffu);
             dst_p->lv_cells_temp.temp_2 = prv_lv_cells_temp_temp_2_decode(temp_2_raw);
             return 0;
         }
         case PRIMARY_LV_CELLS_TEMP_STATS_INDEX: {
             uint16_t max_raw = 0;
-            max_raw |= int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            max_raw |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
+            max_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            max_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
             dst_p->lv_cells_temp_stats.max = prv_lv_cells_temp_stats_max_decode(max_raw);
             uint16_t min_raw = 0;
-            min_raw |= int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            min_raw |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            min_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            min_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
             dst_p->lv_cells_temp_stats.min = prv_lv_cells_temp_stats_min_decode(min_raw);
             uint16_t avg_raw = 0;
-            avg_raw |= int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            avg_raw |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            avg_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            avg_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
             dst_p->lv_cells_temp_stats.avg = prv_lv_cells_temp_stats_avg_decode(avg_raw);
             return 0;
         }
         case PRIMARY_HV_CURRENT_INDEX: {
             uint32_t current_raw = 0;
-            current_raw |= int_unpack_left_shift_u32(data[0], 24u, 0xffu);
-            current_raw |= int_unpack_left_shift_u32(data[1], 16u, 0xffu);
-            current_raw |= int_unpack_left_shift_u32(data[2], 8u, 0xffu);
-            current_raw |= int_unpack_right_shift_u32(data[3], 0u, 0xffu);
+            current_raw |= int_unpack_right_shift_u32(data[0], 0u, 0xffu);
+            current_raw |= int_unpack_left_shift_u32(data[1], 8u, 0xffu);
+            current_raw |= int_unpack_left_shift_u32(data[2], 16u, 0xffu);
+            current_raw |= int_unpack_left_shift_u32(data[3], 24u, 0xffu);
             dst_p->hv_current.current = prv_hv_current_current_decode(current_raw);
             return 0;
         }
         case PRIMARY_HV_POWER_INDEX: {
-            dst_p->hv_power.power = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->hv_power.power |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
+            uint16_t power_raw = 0;
+            power_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            power_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->hv_power.power = prv_hv_power_power_decode(power_raw);
             return 0;
         }
         case PRIMARY_HV_ENERGY_INDEX: {
-            dst_p->hv_energy.energy = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->hv_energy.energy |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
+            uint16_t energy_raw = 0;
+            energy_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            energy_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->hv_energy.energy = prv_hv_energy_energy_decode(energy_raw);
             return 0;
         }
         case PRIMARY_HV_SOC_INDEX: {
-            dst_p->hv_soc.soc = int_unpack_right_shift_u8(data[0], 0u, 0xffu);
+            uint8_t soc_raw = 0;
+            soc_raw |= int_unpack_right_shift_u8(data[0], 0u, 0xffu);
+            dst_p->hv_soc.soc = prv_hv_soc_soc_decode(soc_raw);
             return 0;
         }
         case PRIMARY_HV_TOTAL_VOLTAGE_INDEX: {
             uint16_t pack_raw = 0;
-            pack_raw |= int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            pack_raw |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
+            pack_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            pack_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
             dst_p->hv_total_voltage.pack = prv_hv_total_voltage_pack_decode(pack_raw);
             uint16_t sum_cell_raw = 0;
-            sum_cell_raw |= int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            sum_cell_raw |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            sum_cell_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            sum_cell_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
             dst_p->hv_total_voltage.sum_cell = prv_hv_total_voltage_sum_cell_decode(sum_cell_raw);
             uint16_t bus_raw = 0;
-            bus_raw |= int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            bus_raw |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            bus_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            bus_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
             dst_p->hv_total_voltage.bus = prv_hv_total_voltage_bus_decode(bus_raw);
             return 0;
         }
         case PRIMARY_HV_CELLS_VOLTAGE_INDEX: {
             dst_p->hv_cells_voltage.cellboard_id = int_unpack_right_shift_u8(data[0], 0u, 0x07u);
-            dst_p->hv_cells_voltage.offset = int_unpack_right_shift_u8(data[0], 3u, 0xf8u);
-            dst_p->hv_cells_voltage.offset |= int_unpack_right_shift_u8(data[1], 0u, 0x07u);
-            dst_p->hv_cells_voltage.voltage_0 = int_unpack_left_shift_u16(data[1], 11u, 0xf8u);
-            dst_p->hv_cells_voltage.voltage_0 |= int_unpack_left_shift_u16(data[2], 3u, 0xffu);
-            dst_p->hv_cells_voltage.voltage_0 |= int_unpack_right_shift_u16(data[3], 0u, 0x07u);
-            dst_p->hv_cells_voltage.voltage_1 = int_unpack_left_shift_u16(data[3], 11u, 0xf8u);
-            dst_p->hv_cells_voltage.voltage_1 |= int_unpack_left_shift_u16(data[4], 3u, 0xffu);
-            dst_p->hv_cells_voltage.voltage_1 |= int_unpack_right_shift_u16(data[5], 0u, 0x07u);
-            dst_p->hv_cells_voltage.voltage_2 = int_unpack_left_shift_u16(data[5], 11u, 0xf8u);
-            dst_p->hv_cells_voltage.voltage_2 |= int_unpack_left_shift_u16(data[6], 3u, 0xffu);
-            dst_p->hv_cells_voltage.voltage_2 |= int_unpack_right_shift_u16(data[7], 0u, 0x07u);
+            uint8_t offset_raw = 0;
+            offset_raw |= int_unpack_right_shift_u8(data[0], 3u, 0xf8u);
+            offset_raw |= int_unpack_left_shift_u8(data[1], 5u, 0x07u);
+            dst_p->hv_cells_voltage.offset = prv_hv_cells_voltage_offset_decode(offset_raw);
+            uint16_t voltage_0_raw = 0;
+            voltage_0_raw |= int_unpack_right_shift_u16(data[1], 3u, 0xf8u);
+            voltage_0_raw |= int_unpack_left_shift_u16(data[2], 5u, 0xffu);
+            voltage_0_raw |= int_unpack_left_shift_u16(data[3], 13u, 0x07u);
+            dst_p->hv_cells_voltage.voltage_0 = prv_hv_cells_voltage_voltage_0_decode(voltage_0_raw);
+            uint16_t voltage_1_raw = 0;
+            voltage_1_raw |= int_unpack_right_shift_u16(data[3], 3u, 0xf8u);
+            voltage_1_raw |= int_unpack_left_shift_u16(data[4], 5u, 0xffu);
+            voltage_1_raw |= int_unpack_left_shift_u16(data[5], 13u, 0x07u);
+            dst_p->hv_cells_voltage.voltage_1 = prv_hv_cells_voltage_voltage_1_decode(voltage_1_raw);
+            uint16_t voltage_2_raw = 0;
+            voltage_2_raw |= int_unpack_right_shift_u16(data[5], 3u, 0xf8u);
+            voltage_2_raw |= int_unpack_left_shift_u16(data[6], 5u, 0xffu);
+            voltage_2_raw |= int_unpack_left_shift_u16(data[7], 13u, 0x07u);
+            dst_p->hv_cells_voltage.voltage_2 = prv_hv_cells_voltage_voltage_2_decode(voltage_2_raw);
             return 0;
         }
         case PRIMARY_HV_CELLS_VOLTAGE_STATS_INDEX: {
-            dst_p->hv_cells_voltage_stats.max = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->hv_cells_voltage_stats.max |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->hv_cells_voltage_stats.min = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->hv_cells_voltage_stats.min |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
-            dst_p->hv_cells_voltage_stats.delta = int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            dst_p->hv_cells_voltage_stats.delta |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
-            dst_p->hv_cells_voltage_stats.avg = int_unpack_left_shift_u16(data[6], 8u, 0xffu);
-            dst_p->hv_cells_voltage_stats.avg |= int_unpack_right_shift_u16(data[7], 0u, 0xffu);
+            uint16_t max_raw = 0;
+            max_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            max_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->hv_cells_voltage_stats.max = prv_hv_cells_voltage_stats_max_decode(max_raw);
+            uint16_t min_raw = 0;
+            min_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            min_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->hv_cells_voltage_stats.min = prv_hv_cells_voltage_stats_min_decode(min_raw);
+            uint16_t delta_raw = 0;
+            delta_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            delta_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
+            dst_p->hv_cells_voltage_stats.delta = prv_hv_cells_voltage_stats_delta_decode(delta_raw);
+            uint16_t avg_raw = 0;
+            avg_raw |= int_unpack_right_shift_u16(data[6], 0u, 0xffu);
+            avg_raw |= int_unpack_left_shift_u16(data[7], 8u, 0xffu);
+            dst_p->hv_cells_voltage_stats.avg = prv_hv_cells_voltage_stats_avg_decode(avg_raw);
             return 0;
         }
         case PRIMARY_HV_CELLS_TEMP_INDEX: {
             dst_p->hv_cells_temp.start_index = int_unpack_right_shift_u8(data[0], 0u, 0xffu);
-            dst_p->hv_cells_temp.temp_0 = int_unpack_right_shift_u8(data[1], 0u, 0xffu);
-            dst_p->hv_cells_temp.temp_1 = int_unpack_right_shift_u8(data[2], 0u, 0xffu);
-            dst_p->hv_cells_temp.temp_2 = int_unpack_right_shift_u8(data[3], 0u, 0xffu);
-            dst_p->hv_cells_temp.temp_3 = int_unpack_right_shift_u8(data[4], 0u, 0xffu);
+            uint8_t temp_0_raw = 0;
+            temp_0_raw |= int_unpack_right_shift_u8(data[1], 0u, 0xffu);
+            dst_p->hv_cells_temp.temp_0 = prv_hv_cells_temp_temp_0_decode(temp_0_raw);
+            uint8_t temp_1_raw = 0;
+            temp_1_raw |= int_unpack_right_shift_u8(data[2], 0u, 0xffu);
+            dst_p->hv_cells_temp.temp_1 = prv_hv_cells_temp_temp_1_decode(temp_1_raw);
+            uint8_t temp_2_raw = 0;
+            temp_2_raw |= int_unpack_right_shift_u8(data[3], 0u, 0xffu);
+            dst_p->hv_cells_temp.temp_2 = prv_hv_cells_temp_temp_2_decode(temp_2_raw);
+            uint8_t temp_3_raw = 0;
+            temp_3_raw |= int_unpack_right_shift_u8(data[4], 0u, 0xffu);
+            dst_p->hv_cells_temp.temp_3 = prv_hv_cells_temp_temp_3_decode(temp_3_raw);
             return 0;
         }
         case PRIMARY_HV_CELLS_TEMP_STATS_INDEX: {
             uint16_t max_raw = 0;
-            max_raw |= int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            max_raw |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
+            max_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            max_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
             dst_p->hv_cells_temp_stats.max = prv_hv_cells_temp_stats_max_decode(max_raw);
             uint16_t min_raw = 0;
-            min_raw |= int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            min_raw |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            min_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            min_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
             dst_p->hv_cells_temp_stats.min = prv_hv_cells_temp_stats_min_decode(min_raw);
             uint16_t avg_raw = 0;
-            avg_raw |= int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            avg_raw |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            avg_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            avg_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
             dst_p->hv_cells_temp_stats.avg = prv_hv_cells_temp_stats_avg_decode(avg_raw);
             return 0;
         }
@@ -4902,16 +7581,24 @@ int primary_deserialize_from_index(
             return 0;
         }
         case PRIMARY_AS_COMMANDS_SET_VALUE_INDEX: {
-            dst_p->as_commands_set_value.steerangle = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->as_commands_set_value.steerangle |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->as_commands_set_value.throttle = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->as_commands_set_value.throttle |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
-            dst_p->as_commands_set_value.brake = int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            dst_p->as_commands_set_value.brake |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            uint16_t steerangle_raw = 0;
+            steerangle_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            steerangle_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->as_commands_set_value.steerangle = prv_as_commands_set_value_steerangle_decode(steerangle_raw);
+            uint16_t throttle_raw = 0;
+            throttle_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            throttle_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->as_commands_set_value.throttle = prv_as_commands_set_value_throttle_decode(throttle_raw);
+            uint16_t brake_raw = 0;
+            brake_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            brake_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
+            dst_p->as_commands_set_value.brake = prv_as_commands_set_value_brake_decode(brake_raw);
             return 0;
         }
         case PRIMARY_ECU_STEER_ACTUATOR_CURRENT_INDEX: {
-            dst_p->ecu_steer_actuator_current.current = int_unpack_right_shift_u8(data[0], 0u, 0xffu);
+            uint8_t current_raw = 0;
+            current_raw |= int_unpack_right_shift_u8(data[0], 0u, 0xffu);
+            dst_p->ecu_steer_actuator_current.current = prv_ecu_steer_actuator_current_current_decode(current_raw);
             return 0;
         }
         case PRIMARY_DEBUG_SIGNAL_CRASH_DEBUG_INDEX: {
@@ -4931,54 +7618,78 @@ int primary_deserialize_from_index(
         }
         case PRIMARY_DEBUG_SIGNAL_1_INDEX: {
             dst_p->debug_signal_1.device_id = int_unpack_right_shift_u8(data[0], 0u, 0x0fu);
-            dst_p->debug_signal_1.field_1 = int_unpack_left_shift_u16(data[0], 12u, 0xf0u);
-            dst_p->debug_signal_1.field_1 |= int_unpack_left_shift_u16(data[1], 4u, 0xffu);
-            dst_p->debug_signal_1.field_1 |= int_unpack_right_shift_u16(data[2], 0u, 0x0fu);
-            dst_p->debug_signal_1.field_2 = int_unpack_left_shift_u16(data[2], 12u, 0xf0u);
-            dst_p->debug_signal_1.field_2 |= int_unpack_left_shift_u16(data[3], 4u, 0xffu);
-            dst_p->debug_signal_1.field_2 |= int_unpack_right_shift_u16(data[4], 0u, 0x0fu);
-            dst_p->debug_signal_1.field_3 = int_unpack_left_shift_u16(data[4], 12u, 0xf0u);
-            dst_p->debug_signal_1.field_3 |= int_unpack_left_shift_u16(data[5], 4u, 0xffu);
-            dst_p->debug_signal_1.field_3 |= int_unpack_right_shift_u16(data[6], 0u, 0x0fu);
+            uint16_t field_1_raw = 0;
+            field_1_raw |= int_unpack_right_shift_u16(data[0], 4u, 0xf0u);
+            field_1_raw |= int_unpack_left_shift_u16(data[1], 4u, 0xffu);
+            field_1_raw |= int_unpack_left_shift_u16(data[2], 12u, 0x0fu);
+            dst_p->debug_signal_1.field_1 = prv_debug_signal_1_field_1_decode(field_1_raw);
+            uint16_t field_2_raw = 0;
+            field_2_raw |= int_unpack_right_shift_u16(data[2], 4u, 0xf0u);
+            field_2_raw |= int_unpack_left_shift_u16(data[3], 4u, 0xffu);
+            field_2_raw |= int_unpack_left_shift_u16(data[4], 12u, 0x0fu);
+            dst_p->debug_signal_1.field_2 = prv_debug_signal_1_field_2_decode(field_2_raw);
+            uint16_t field_3_raw = 0;
+            field_3_raw |= int_unpack_right_shift_u16(data[4], 4u, 0xf0u);
+            field_3_raw |= int_unpack_left_shift_u16(data[5], 4u, 0xffu);
+            field_3_raw |= int_unpack_left_shift_u16(data[6], 12u, 0x0fu);
+            dst_p->debug_signal_1.field_3 = prv_debug_signal_1_field_3_decode(field_3_raw);
             return 0;
         }
         case PRIMARY_DEBUG_SIGNAL_2_INDEX: {
             dst_p->debug_signal_2.device_id = int_unpack_right_shift_u8(data[0], 0u, 0x0fu);
-            dst_p->debug_signal_2.field_1 = int_unpack_left_shift_u16(data[0], 12u, 0xf0u);
-            dst_p->debug_signal_2.field_1 |= int_unpack_left_shift_u16(data[1], 4u, 0xffu);
-            dst_p->debug_signal_2.field_1 |= int_unpack_right_shift_u16(data[2], 0u, 0x0fu);
-            dst_p->debug_signal_2.field_2 = int_unpack_left_shift_u16(data[2], 12u, 0xf0u);
-            dst_p->debug_signal_2.field_2 |= int_unpack_left_shift_u16(data[3], 4u, 0xffu);
-            dst_p->debug_signal_2.field_2 |= int_unpack_right_shift_u16(data[4], 0u, 0x0fu);
-            dst_p->debug_signal_2.field_3 = int_unpack_left_shift_u16(data[4], 12u, 0xf0u);
-            dst_p->debug_signal_2.field_3 |= int_unpack_left_shift_u16(data[5], 4u, 0xffu);
-            dst_p->debug_signal_2.field_3 |= int_unpack_right_shift_u16(data[6], 0u, 0x0fu);
+            uint16_t field_1_raw = 0;
+            field_1_raw |= int_unpack_right_shift_u16(data[0], 4u, 0xf0u);
+            field_1_raw |= int_unpack_left_shift_u16(data[1], 4u, 0xffu);
+            field_1_raw |= int_unpack_left_shift_u16(data[2], 12u, 0x0fu);
+            dst_p->debug_signal_2.field_1 = prv_debug_signal_2_field_1_decode(field_1_raw);
+            uint16_t field_2_raw = 0;
+            field_2_raw |= int_unpack_right_shift_u16(data[2], 4u, 0xf0u);
+            field_2_raw |= int_unpack_left_shift_u16(data[3], 4u, 0xffu);
+            field_2_raw |= int_unpack_left_shift_u16(data[4], 12u, 0x0fu);
+            dst_p->debug_signal_2.field_2 = prv_debug_signal_2_field_2_decode(field_2_raw);
+            uint16_t field_3_raw = 0;
+            field_3_raw |= int_unpack_right_shift_u16(data[4], 4u, 0xf0u);
+            field_3_raw |= int_unpack_left_shift_u16(data[5], 4u, 0xffu);
+            field_3_raw |= int_unpack_left_shift_u16(data[6], 12u, 0x0fu);
+            dst_p->debug_signal_2.field_3 = prv_debug_signal_2_field_3_decode(field_3_raw);
             return 0;
         }
         case PRIMARY_DEBUG_SIGNAL_3_INDEX: {
             dst_p->debug_signal_3.device_id = int_unpack_right_shift_u8(data[0], 0u, 0x0fu);
-            dst_p->debug_signal_3.field_1 = int_unpack_left_shift_u16(data[0], 12u, 0xf0u);
-            dst_p->debug_signal_3.field_1 |= int_unpack_left_shift_u16(data[1], 4u, 0xffu);
-            dst_p->debug_signal_3.field_1 |= int_unpack_right_shift_u16(data[2], 0u, 0x0fu);
-            dst_p->debug_signal_3.field_2 = int_unpack_left_shift_u16(data[2], 12u, 0xf0u);
-            dst_p->debug_signal_3.field_2 |= int_unpack_left_shift_u16(data[3], 4u, 0xffu);
-            dst_p->debug_signal_3.field_2 |= int_unpack_right_shift_u16(data[4], 0u, 0x0fu);
-            dst_p->debug_signal_3.field_3 = int_unpack_left_shift_u16(data[4], 12u, 0xf0u);
-            dst_p->debug_signal_3.field_3 |= int_unpack_left_shift_u16(data[5], 4u, 0xffu);
-            dst_p->debug_signal_3.field_3 |= int_unpack_right_shift_u16(data[6], 0u, 0x0fu);
+            uint16_t field_1_raw = 0;
+            field_1_raw |= int_unpack_right_shift_u16(data[0], 4u, 0xf0u);
+            field_1_raw |= int_unpack_left_shift_u16(data[1], 4u, 0xffu);
+            field_1_raw |= int_unpack_left_shift_u16(data[2], 12u, 0x0fu);
+            dst_p->debug_signal_3.field_1 = prv_debug_signal_3_field_1_decode(field_1_raw);
+            uint16_t field_2_raw = 0;
+            field_2_raw |= int_unpack_right_shift_u16(data[2], 4u, 0xf0u);
+            field_2_raw |= int_unpack_left_shift_u16(data[3], 4u, 0xffu);
+            field_2_raw |= int_unpack_left_shift_u16(data[4], 12u, 0x0fu);
+            dst_p->debug_signal_3.field_2 = prv_debug_signal_3_field_2_decode(field_2_raw);
+            uint16_t field_3_raw = 0;
+            field_3_raw |= int_unpack_right_shift_u16(data[4], 4u, 0xf0u);
+            field_3_raw |= int_unpack_left_shift_u16(data[5], 4u, 0xffu);
+            field_3_raw |= int_unpack_left_shift_u16(data[6], 12u, 0x0fu);
+            dst_p->debug_signal_3.field_3 = prv_debug_signal_3_field_3_decode(field_3_raw);
             return 0;
         }
         case PRIMARY_DEBUG_SIGNAL_4_INDEX: {
             dst_p->debug_signal_4.device_id = int_unpack_right_shift_u8(data[0], 0u, 0x0fu);
-            dst_p->debug_signal_4.field_1 = int_unpack_left_shift_u16(data[0], 12u, 0xf0u);
-            dst_p->debug_signal_4.field_1 |= int_unpack_left_shift_u16(data[1], 4u, 0xffu);
-            dst_p->debug_signal_4.field_1 |= int_unpack_right_shift_u16(data[2], 0u, 0x0fu);
-            dst_p->debug_signal_4.field_2 = int_unpack_left_shift_u16(data[2], 12u, 0xf0u);
-            dst_p->debug_signal_4.field_2 |= int_unpack_left_shift_u16(data[3], 4u, 0xffu);
-            dst_p->debug_signal_4.field_2 |= int_unpack_right_shift_u16(data[4], 0u, 0x0fu);
-            dst_p->debug_signal_4.field_3 = int_unpack_left_shift_u16(data[4], 12u, 0xf0u);
-            dst_p->debug_signal_4.field_3 |= int_unpack_left_shift_u16(data[5], 4u, 0xffu);
-            dst_p->debug_signal_4.field_3 |= int_unpack_right_shift_u16(data[6], 0u, 0x0fu);
+            uint16_t field_1_raw = 0;
+            field_1_raw |= int_unpack_right_shift_u16(data[0], 4u, 0xf0u);
+            field_1_raw |= int_unpack_left_shift_u16(data[1], 4u, 0xffu);
+            field_1_raw |= int_unpack_left_shift_u16(data[2], 12u, 0x0fu);
+            dst_p->debug_signal_4.field_1 = prv_debug_signal_4_field_1_decode(field_1_raw);
+            uint16_t field_2_raw = 0;
+            field_2_raw |= int_unpack_right_shift_u16(data[2], 4u, 0xf0u);
+            field_2_raw |= int_unpack_left_shift_u16(data[3], 4u, 0xffu);
+            field_2_raw |= int_unpack_left_shift_u16(data[4], 12u, 0x0fu);
+            dst_p->debug_signal_4.field_2 = prv_debug_signal_4_field_2_decode(field_2_raw);
+            uint16_t field_3_raw = 0;
+            field_3_raw |= int_unpack_right_shift_u16(data[4], 4u, 0xf0u);
+            field_3_raw |= int_unpack_left_shift_u16(data[5], 4u, 0xffu);
+            field_3_raw |= int_unpack_left_shift_u16(data[6], 12u, 0x0fu);
+            dst_p->debug_signal_4.field_3 = prv_debug_signal_4_field_3_decode(field_3_raw);
             return 0;
         }
         case PRIMARY_HV_FLASH_REQUEST_INDEX: {
@@ -4991,54 +7702,92 @@ int primary_deserialize_from_index(
             return 0;
         }
         case PRIMARY_HV_TS_VOLTAGE_INDEX: {
-            dst_p->hv_ts_voltage.ts = int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            dst_p->hv_ts_voltage.ts |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
-            dst_p->hv_ts_voltage.pack = int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            dst_p->hv_ts_voltage.pack |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
-            dst_p->hv_ts_voltage.cells_sum = int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            dst_p->hv_ts_voltage.cells_sum |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            uint16_t ts_raw = 0;
+            ts_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            ts_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
+            dst_p->hv_ts_voltage.ts = prv_hv_ts_voltage_ts_decode(ts_raw);
+            uint16_t pack_raw = 0;
+            pack_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            pack_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
+            dst_p->hv_ts_voltage.pack = prv_hv_ts_voltage_pack_decode(pack_raw);
+            uint16_t cells_sum_raw = 0;
+            cells_sum_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            cells_sum_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
+            dst_p->hv_ts_voltage.cells_sum = prv_hv_ts_voltage_cells_sum_decode(cells_sum_raw);
             return 0;
         }
         case PRIMARY_HV_CELLS_TEMPERATURE_INDEX: {
             dst_p->hv_cells_temperature.cellboard_id = int_unpack_right_shift_u8(data[0], 0u, 0x07u);
             dst_p->hv_cells_temperature.temperature_id_0 = int_unpack_right_shift_u8(data[0], 3u, 0xf8u);
-            dst_p->hv_cells_temperature.temperature_id_0 |= int_unpack_right_shift_u8(data[1], 0u, 0x03u);
+            dst_p->hv_cells_temperature.temperature_id_0 |= int_unpack_left_shift_u8(data[1], 5u, 0x03u);
             dst_p->hv_cells_temperature.temperature_id_1 = int_unpack_right_shift_u8(data[1], 2u, 0xfcu);
-            dst_p->hv_cells_temperature.temperature_id_1 |= int_unpack_right_shift_u8(data[2], 0u, 0x01u);
+            dst_p->hv_cells_temperature.temperature_id_1 |= int_unpack_left_shift_u8(data[2], 6u, 0x01u);
             dst_p->hv_cells_temperature.temperature_id_2 = int_unpack_right_shift_u8(data[2], 1u, 0xfeu);
             dst_p->hv_cells_temperature.temperature_id_3 = int_unpack_right_shift_u8(data[3], 0u, 0x7fu);
-            dst_p->hv_cells_temperature.temperature_0 = int_unpack_right_shift_u8(data[3], 7u, 0x80u);
-            dst_p->hv_cells_temperature.temperature_0 |= int_unpack_right_shift_u8(data[4], 0u, 0x7fu);
-            dst_p->hv_cells_temperature.temperature_1 = int_unpack_right_shift_u8(data[4], 7u, 0x80u);
-            dst_p->hv_cells_temperature.temperature_1 |= int_unpack_right_shift_u8(data[5], 0u, 0x7fu);
-            dst_p->hv_cells_temperature.temperature_2 = int_unpack_right_shift_u8(data[5], 7u, 0x80u);
-            dst_p->hv_cells_temperature.temperature_2 |= int_unpack_right_shift_u8(data[6], 0u, 0x7fu);
-            dst_p->hv_cells_temperature.temperature_3 = int_unpack_right_shift_u8(data[6], 7u, 0x80u);
-            dst_p->hv_cells_temperature.temperature_3 |= int_unpack_right_shift_u8(data[7], 0u, 0x7fu);
+            uint8_t temperature_0_raw = 0;
+            temperature_0_raw |= int_unpack_right_shift_u8(data[3], 7u, 0x80u);
+            temperature_0_raw |= int_unpack_left_shift_u8(data[4], 1u, 0x7fu);
+            dst_p->hv_cells_temperature.temperature_0 = prv_hv_cells_temperature_temperature_0_decode(temperature_0_raw);
+            uint8_t temperature_1_raw = 0;
+            temperature_1_raw |= int_unpack_right_shift_u8(data[4], 7u, 0x80u);
+            temperature_1_raw |= int_unpack_left_shift_u8(data[5], 1u, 0x7fu);
+            dst_p->hv_cells_temperature.temperature_1 = prv_hv_cells_temperature_temperature_1_decode(temperature_1_raw);
+            uint8_t temperature_2_raw = 0;
+            temperature_2_raw |= int_unpack_right_shift_u8(data[5], 7u, 0x80u);
+            temperature_2_raw |= int_unpack_left_shift_u8(data[6], 1u, 0x7fu);
+            dst_p->hv_cells_temperature.temperature_2 = prv_hv_cells_temperature_temperature_2_decode(temperature_2_raw);
+            uint8_t temperature_3_raw = 0;
+            temperature_3_raw |= int_unpack_right_shift_u8(data[6], 7u, 0x80u);
+            temperature_3_raw |= int_unpack_left_shift_u8(data[7], 1u, 0x7fu);
+            dst_p->hv_cells_temperature.temperature_3 = prv_hv_cells_temperature_temperature_3_decode(temperature_3_raw);
             return 0;
         }
         case PRIMARY_HV_DISCHARGE_TEMPERATURE_INDEX: {
             dst_p->hv_discharge_temperature.cellboard_id = int_unpack_right_shift_u8(data[0], 0u, 0x07u);
-            dst_p->hv_discharge_temperature.temperature_0 = int_unpack_right_shift_u8(data[0], 3u, 0xf8u);
-            dst_p->hv_discharge_temperature.temperature_0 |= int_unpack_right_shift_u8(data[1], 0u, 0x07u);
-            dst_p->hv_discharge_temperature.temperature_1 = int_unpack_right_shift_u8(data[1], 3u, 0xf8u);
-            dst_p->hv_discharge_temperature.temperature_1 |= int_unpack_right_shift_u8(data[2], 0u, 0x07u);
-            dst_p->hv_discharge_temperature.temperature_2 = int_unpack_right_shift_u8(data[2], 3u, 0xf8u);
-            dst_p->hv_discharge_temperature.temperature_2 |= int_unpack_right_shift_u8(data[3], 0u, 0x07u);
-            dst_p->hv_discharge_temperature.temperature_3 = int_unpack_right_shift_u8(data[3], 3u, 0xf8u);
-            dst_p->hv_discharge_temperature.temperature_3 |= int_unpack_right_shift_u8(data[4], 0u, 0x07u);
-            dst_p->hv_discharge_temperature.temperature_4 = int_unpack_right_shift_u8(data[4], 3u, 0xf8u);
-            dst_p->hv_discharge_temperature.temperature_4 |= int_unpack_right_shift_u8(data[5], 0u, 0x07u);
+            uint8_t temperature_0_raw = 0;
+            temperature_0_raw |= int_unpack_right_shift_u8(data[0], 3u, 0xf8u);
+            temperature_0_raw |= int_unpack_left_shift_u8(data[1], 5u, 0x07u);
+            dst_p->hv_discharge_temperature.temperature_0 = prv_hv_discharge_temperature_temperature_0_decode(temperature_0_raw);
+            uint8_t temperature_1_raw = 0;
+            temperature_1_raw |= int_unpack_right_shift_u8(data[1], 3u, 0xf8u);
+            temperature_1_raw |= int_unpack_left_shift_u8(data[2], 5u, 0x07u);
+            dst_p->hv_discharge_temperature.temperature_1 = prv_hv_discharge_temperature_temperature_1_decode(temperature_1_raw);
+            uint8_t temperature_2_raw = 0;
+            temperature_2_raw |= int_unpack_right_shift_u8(data[2], 3u, 0xf8u);
+            temperature_2_raw |= int_unpack_left_shift_u8(data[3], 5u, 0x07u);
+            dst_p->hv_discharge_temperature.temperature_2 = prv_hv_discharge_temperature_temperature_2_decode(temperature_2_raw);
+            uint8_t temperature_3_raw = 0;
+            temperature_3_raw |= int_unpack_right_shift_u8(data[3], 3u, 0xf8u);
+            temperature_3_raw |= int_unpack_left_shift_u8(data[4], 5u, 0x07u);
+            dst_p->hv_discharge_temperature.temperature_3 = prv_hv_discharge_temperature_temperature_3_decode(temperature_3_raw);
+            uint8_t temperature_4_raw = 0;
+            temperature_4_raw |= int_unpack_right_shift_u8(data[4], 3u, 0xf8u);
+            temperature_4_raw |= int_unpack_left_shift_u8(data[5], 5u, 0x07u);
+            dst_p->hv_discharge_temperature.temperature_4 = prv_hv_discharge_temperature_temperature_4_decode(temperature_4_raw);
             return 0;
         }
         case PRIMARY_HV_COOLING_TEMPERATURE_INDEX: {
-            dst_p->hv_cooling_temperature.inlet = int_unpack_right_shift_u8(data[0], 0u, 0xffu);
-            dst_p->hv_cooling_temperature.outlet_0 = int_unpack_right_shift_u8(data[1], 0u, 0xffu);
-            dst_p->hv_cooling_temperature.outlet_1 = int_unpack_right_shift_u8(data[2], 0u, 0xffu);
-            dst_p->hv_cooling_temperature.outlet_2 = int_unpack_right_shift_u8(data[3], 0u, 0xffu);
-            dst_p->hv_cooling_temperature.outlet_3 = int_unpack_right_shift_u8(data[4], 0u, 0xffu);
-            dst_p->hv_cooling_temperature.outlet_4 = int_unpack_right_shift_u8(data[5], 0u, 0xffu);
-            dst_p->hv_cooling_temperature.outlet_5 = int_unpack_right_shift_u8(data[6], 0u, 0xffu);
+            uint8_t inlet_raw = 0;
+            inlet_raw |= int_unpack_right_shift_u8(data[0], 0u, 0xffu);
+            dst_p->hv_cooling_temperature.inlet = prv_hv_cooling_temperature_inlet_decode(inlet_raw);
+            uint8_t outlet_0_raw = 0;
+            outlet_0_raw |= int_unpack_right_shift_u8(data[1], 0u, 0xffu);
+            dst_p->hv_cooling_temperature.outlet_0 = prv_hv_cooling_temperature_outlet_0_decode(outlet_0_raw);
+            uint8_t outlet_1_raw = 0;
+            outlet_1_raw |= int_unpack_right_shift_u8(data[2], 0u, 0xffu);
+            dst_p->hv_cooling_temperature.outlet_1 = prv_hv_cooling_temperature_outlet_1_decode(outlet_1_raw);
+            uint8_t outlet_2_raw = 0;
+            outlet_2_raw |= int_unpack_right_shift_u8(data[3], 0u, 0xffu);
+            dst_p->hv_cooling_temperature.outlet_2 = prv_hv_cooling_temperature_outlet_2_decode(outlet_2_raw);
+            uint8_t outlet_3_raw = 0;
+            outlet_3_raw |= int_unpack_right_shift_u8(data[4], 0u, 0xffu);
+            dst_p->hv_cooling_temperature.outlet_3 = prv_hv_cooling_temperature_outlet_3_decode(outlet_3_raw);
+            uint8_t outlet_4_raw = 0;
+            outlet_4_raw |= int_unpack_right_shift_u8(data[5], 0u, 0xffu);
+            dst_p->hv_cooling_temperature.outlet_4 = prv_hv_cooling_temperature_outlet_4_decode(outlet_4_raw);
+            uint8_t outlet_5_raw = 0;
+            outlet_5_raw |= int_unpack_right_shift_u8(data[6], 0u, 0xffu);
+            dst_p->hv_cooling_temperature.outlet_5 = prv_hv_cooling_temperature_outlet_5_decode(outlet_5_raw);
             return 0;
         }
         case PRIMARY_CHARGER_1_INDEX: {
@@ -5271,27 +8020,41 @@ int primary_deserialize_from_index(
             return 0;
         }
         case PRIMARY_HV_FEEDBACK_ANALOG_INDEX: {
-            dst_p->hv_feedback_analog.analog_airn_open_mec = int_unpack_right_shift_u8(data[0], 0u, 0xffu);
-            dst_p->hv_feedback_analog.analog_airp_open_mec = int_unpack_right_shift_u8(data[1], 0u, 0xffu);
-            dst_p->hv_feedback_analog.analog_imd_ok = int_unpack_right_shift_u8(data[2], 0u, 0xffu);
-            dst_p->hv_feedback_analog.analog_plausible_state_rc = int_unpack_right_shift_u8(data[3], 0u, 0xffu);
-            dst_p->hv_feedback_analog.analog_tsal_green = int_unpack_right_shift_u8(data[4], 0u, 0xffu);
-            dst_p->hv_feedback_analog.analog_probing_3v3 = int_unpack_right_shift_u8(data[5], 0u, 0xffu);
-            dst_p->hv_feedback_analog.analog_v5_mcu = int_unpack_right_shift_u8(data[6], 0u, 0xffu);
+            uint8_t analog_airn_open_mec_raw = 0;
+            analog_airn_open_mec_raw |= int_unpack_right_shift_u8(data[0], 0u, 0xffu);
+            dst_p->hv_feedback_analog.analog_airn_open_mec = prv_hv_feedback_analog_analog_airn_open_mec_decode(analog_airn_open_mec_raw);
+            uint8_t analog_airp_open_mec_raw = 0;
+            analog_airp_open_mec_raw |= int_unpack_right_shift_u8(data[1], 0u, 0xffu);
+            dst_p->hv_feedback_analog.analog_airp_open_mec = prv_hv_feedback_analog_analog_airp_open_mec_decode(analog_airp_open_mec_raw);
+            uint8_t analog_imd_ok_raw = 0;
+            analog_imd_ok_raw |= int_unpack_right_shift_u8(data[2], 0u, 0xffu);
+            dst_p->hv_feedback_analog.analog_imd_ok = prv_hv_feedback_analog_analog_imd_ok_decode(analog_imd_ok_raw);
+            uint8_t analog_plausible_state_rc_raw = 0;
+            analog_plausible_state_rc_raw |= int_unpack_right_shift_u8(data[3], 0u, 0xffu);
+            dst_p->hv_feedback_analog.analog_plausible_state_rc = prv_hv_feedback_analog_analog_plausible_state_rc_decode(analog_plausible_state_rc_raw);
+            uint8_t analog_tsal_green_raw = 0;
+            analog_tsal_green_raw |= int_unpack_right_shift_u8(data[4], 0u, 0xffu);
+            dst_p->hv_feedback_analog.analog_tsal_green = prv_hv_feedback_analog_analog_tsal_green_decode(analog_tsal_green_raw);
+            uint8_t analog_probing_3v3_raw = 0;
+            analog_probing_3v3_raw |= int_unpack_right_shift_u8(data[5], 0u, 0xffu);
+            dst_p->hv_feedback_analog.analog_probing_3v3 = prv_hv_feedback_analog_analog_probing_3v3_decode(analog_probing_3v3_raw);
+            uint8_t analog_v5_mcu_raw = 0;
+            analog_v5_mcu_raw |= int_unpack_right_shift_u8(data[6], 0u, 0xffu);
+            dst_p->hv_feedback_analog.analog_v5_mcu = prv_hv_feedback_analog_analog_v5_mcu_decode(analog_v5_mcu_raw);
             return 0;
         }
         case PRIMARY_HV_FEEDBACK_ANALOG_SD_INDEX: {
             uint16_t sd_out_raw = 0;
-            sd_out_raw |= int_unpack_left_shift_u16(data[0], 8u, 0xffu);
-            sd_out_raw |= int_unpack_right_shift_u16(data[1], 0u, 0xffu);
+            sd_out_raw |= int_unpack_right_shift_u16(data[0], 0u, 0xffu);
+            sd_out_raw |= int_unpack_left_shift_u16(data[1], 8u, 0xffu);
             dst_p->hv_feedback_analog_sd.sd_out = prv_hv_feedback_analog_sd_sd_out_decode(sd_out_raw);
             uint16_t sd_in_raw = 0;
-            sd_in_raw |= int_unpack_left_shift_u16(data[2], 8u, 0xffu);
-            sd_in_raw |= int_unpack_right_shift_u16(data[3], 0u, 0xffu);
+            sd_in_raw |= int_unpack_right_shift_u16(data[2], 0u, 0xffu);
+            sd_in_raw |= int_unpack_left_shift_u16(data[3], 8u, 0xffu);
             dst_p->hv_feedback_analog_sd.sd_in = prv_hv_feedback_analog_sd_sd_in_decode(sd_in_raw);
             uint16_t sd_end_raw = 0;
-            sd_end_raw |= int_unpack_left_shift_u16(data[4], 8u, 0xffu);
-            sd_end_raw |= int_unpack_right_shift_u16(data[5], 0u, 0xffu);
+            sd_end_raw |= int_unpack_right_shift_u16(data[4], 0u, 0xffu);
+            sd_end_raw |= int_unpack_left_shift_u16(data[5], 8u, 0xffu);
             dst_p->hv_feedback_analog_sd.sd_end = prv_hv_feedback_analog_sd_sd_end_decode(sd_end_raw);
             return 0;
         }
@@ -5300,22 +8063,24 @@ int primary_deserialize_from_index(
             dst_p->hv_feedback_enzomma.status = int_unpack_right_shift_u8(data[0], 5u, 0x60u);
             dst_p->hv_feedback_enzomma.is_digital = int_unpack_right_shift_u8(data[0], 7u, 0x80u);
             dst_p->hv_feedback_enzomma.digital = int_unpack_right_shift_u8(data[1], 0u, 0x01u);
-            dst_p->hv_feedback_enzomma.analog = int_unpack_left_shift_u16(data[1], 9u, 0xfeu);
-            dst_p->hv_feedback_enzomma.analog |= int_unpack_left_shift_u16(data[2], 1u, 0xffu);
-            dst_p->hv_feedback_enzomma.analog |= int_unpack_right_shift_u16(data[3], 0u, 0x01u);
+            uint16_t analog_raw = 0;
+            analog_raw |= int_unpack_right_shift_u16(data[1], 1u, 0xfeu);
+            analog_raw |= int_unpack_left_shift_u16(data[2], 7u, 0xffu);
+            analog_raw |= int_unpack_left_shift_u16(data[3], 15u, 0x01u);
+            dst_p->hv_feedback_enzomma.analog = prv_hv_feedback_enzomma_analog_decode(analog_raw);
             return 0;
         }
         case PRIMARY_HV_ERROR_INDEX: {
             dst_p->hv_error.group = int_unpack_right_shift_u8(data[0], 0u, 0x0fu);
-            dst_p->hv_error.instance = int_unpack_left_shift_u16(data[0], 12u, 0xf0u);
+            dst_p->hv_error.instance = int_unpack_right_shift_u16(data[0], 4u, 0xf0u);
             dst_p->hv_error.instance |= int_unpack_left_shift_u16(data[1], 4u, 0xffu);
-            dst_p->hv_error.instance |= int_unpack_right_shift_u16(data[2], 0u, 0x0fu);
+            dst_p->hv_error.instance |= int_unpack_left_shift_u16(data[2], 12u, 0x0fu);
             dst_p->hv_error.cellboard_id = int_unpack_right_shift_u8(data[2], 4u, 0x70u);
             dst_p->hv_error.cellboard_group = int_unpack_right_shift_u8(data[2], 7u, 0x80u);
-            dst_p->hv_error.cellboard_group |= int_unpack_right_shift_u8(data[3], 0u, 0x07u);
-            dst_p->hv_error.cellboard_instance = int_unpack_left_shift_u16(data[3], 11u, 0xf8u);
-            dst_p->hv_error.cellboard_instance |= int_unpack_left_shift_u16(data[4], 3u, 0xffu);
-            dst_p->hv_error.cellboard_instance |= int_unpack_right_shift_u16(data[5], 0u, 0x07u);
+            dst_p->hv_error.cellboard_group |= int_unpack_left_shift_u8(data[3], 1u, 0x07u);
+            dst_p->hv_error.cellboard_instance = int_unpack_right_shift_u16(data[3], 3u, 0xf8u);
+            dst_p->hv_error.cellboard_instance |= int_unpack_left_shift_u16(data[4], 5u, 0xffu);
+            dst_p->hv_error.cellboard_instance |= int_unpack_left_shift_u16(data[5], 13u, 0x07u);
             return 0;
         }
 
