@@ -66,7 +66,9 @@ jobs:
 
       - name: Generate library
         working-directory: ./cangen-sw-tools
-        run: python cangen.py run -i ../generator/networks -o ../master/
+        run: |
+          VERSION=$(python -c "import json; print(json.load(open('../generator/version.json'))['version'])")
+          python cangen.py run -i ../generator/networks -o ../master/ -lv "$VERSION"
 
       - name: Commit and push changes
         working-directory: ./master
