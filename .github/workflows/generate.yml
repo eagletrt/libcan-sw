@@ -10,6 +10,15 @@ on:
     branches:
       - generator
 
+  workflow_dispatch:
+    inputs:
+      force_bump:
+        description: "Force minimum bump level (use when cangen-sw-tools changes)"
+        required: false
+        default: "none"
+        type: choice
+        options: [none, patch, minor, major]
+
 permissions:
   contents: write
 
@@ -52,6 +61,21 @@ jobs:
         working-directory: ./cangen-sw-tools
         run: poetry install --no-interaction --no-root
 
+      - name: Save previous version and DBC files
+        run: |
+          if [ -f "./master/library.json" ] && command -v jq &> /dev/null; then
+            PREV_VERSION=$(jq -r '.version' ./master/library.json)
+          else
+            PREV_VERSION="0.0.1"
+          fi
+          echo "PREV_VERSION=$PREV_VERSION" >> $GITHUB_ENV
+
+          cp -r ./master/dbc /tmp/prev_dbc 2>/dev/null || mkdir -p /tmp/prev_dbc
+
+      - name: Update networks
+        working-directory: ./master
+        run: cp -r ../generator/networks/*/ ./networks/
+
       - name: Clean old generated files
         working-directory: ./master
         run: |
@@ -60,15 +84,19 @@ jobs:
           rm -rf .src/**/
           rm -rf ./dbc/**/
 
-      - name: Update networks
-        working-directory: ./master
-        run: cp -r ../generator/networks/*/ ./networks/
-
-      - name: Generate library
+      - name: Generate library with auto-versioning
         working-directory: ./cangen-sw-tools
         run: |
-          VERSION=$(python -c "import json; print(json.load(open('../generator/version.json'))['version'])")
-          python cangen.py run -i ../generator/networks -o ../master/ -lv "$VERSION"
+
+          FORCE="${{ github.event.inputs.force_bump || 'none' }}"
+          FORCE_ARG=$( [ "$FORCE" != "none" ] && echo "--force-bump $FORCE" || echo "" )
+
+          python cangen.py run \
+            -i ../generator/networks \
+            -o ../master/ \
+            --prev-dbc /tmp/prev_dbc \
+            --prev-version "$PREV_VERSION" \
+            $FORCE_ARG
 
       - name: Commit and push changes
         working-directory: ./master
