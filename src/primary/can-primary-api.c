@@ -31,6 +31,8 @@ bool can_primary_api_id_is_valid(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_APPS:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_THROTTLE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_BRAKE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_MAINBOARD_TX:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_MAINBOARD_RX:
@@ -46,6 +48,8 @@ bool can_primary_api_id_is_valid(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_4:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_5:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_FLASH:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_OPENBLT_TX:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_OPENBLT_RX:
@@ -93,6 +97,10 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_PEDALS_THROTTLE;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_BRAKE:
             return CAN_PRIMARY_MESSAGE_INDEX_PEDALS_BRAKE;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS:
+            return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_STATUS;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION:
+            return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_VERSION;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH:
             return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FLASH;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_MAINBOARD_TX:
@@ -123,6 +131,10 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_TX_5;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5:
             return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_5;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS:
+            return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS:
+            return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_ERRORS;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_FLASH:
             return CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_FLASH;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_OPENBLT_TX:
@@ -165,6 +177,10 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_THROTTLE;
         case CAN_PRIMARY_MESSAGE_INDEX_PEDALS_BRAKE:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_BRAKE;
+        case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_STATUS:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS;
+        case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_VERSION:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION;
         case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FLASH:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH;
         case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_MAINBOARD_TX:
@@ -195,6 +211,10 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_5;
         case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_5:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5;
+        case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS;
+        case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_ERRORS:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS;
         case CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_FLASH:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_FLASH;
         case CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_OPENBLT_TX:
@@ -224,7 +244,7 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
 EAGLETRT_STATIC_INLINE uint8_t
 prv_pedals_apps_travelfirst_pct_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
-    return (uint8_t)(int8_t)roundf(clamped / 0.01f);
+    return (uint8_t)roundf(clamped / 0.01f);
 }
 /*!
  * \brief Encode travelSecond_pct signal from PEDALS_APPS message
@@ -235,7 +255,7 @@ prv_pedals_apps_travelfirst_pct_encode(float value) {
 EAGLETRT_STATIC_INLINE uint8_t
 prv_pedals_apps_travelsecond_pct_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
-    return (uint8_t)(int8_t)roundf(clamped / 0.01f);
+    return (uint8_t)roundf(clamped / 0.01f);
 }
 /*!
  * \brief Encode travelThird_pct signal from PEDALS_APPS message
@@ -246,7 +266,7 @@ prv_pedals_apps_travelsecond_pct_encode(float value) {
 EAGLETRT_STATIC_INLINE uint8_t
 prv_pedals_apps_travelthird_pct_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
-    return (uint8_t)(int8_t)roundf(clamped / 0.01f);
+    return (uint8_t)roundf(clamped / 0.01f);
 }
 /*!
  * \brief Encode travel_pct signal from PEDALS_THROTTLE message
@@ -257,7 +277,7 @@ prv_pedals_apps_travelthird_pct_encode(float value) {
 EAGLETRT_STATIC_INLINE uint8_t
 prv_pedals_throttle_travel_pct_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
-    return (uint8_t)(int8_t)roundf(clamped / 0.01f);
+    return (uint8_t)roundf(clamped / 0.01f);
 }
 /*!
  * \brief Encode travel_pct signal from PEDALS_BRAKE message
@@ -268,7 +288,7 @@ prv_pedals_throttle_travel_pct_encode(float value) {
 EAGLETRT_STATIC_INLINE uint8_t
 prv_pedals_brake_travel_pct_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
-    return (uint8_t)(int8_t)roundf(clamped / 0.01f);
+    return (uint8_t)roundf(clamped / 0.01f);
 }
 /*!
  * \brief Encode pressureFront_bar signal from PEDALS_BRAKE message
@@ -279,7 +299,7 @@ prv_pedals_brake_travel_pct_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_pedals_brake_pressurefront_bar_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 0.0f);
-    return (uint16_t)(int16_t)roundf(clamped / 0.001f);
+    return (uint16_t)roundf(clamped / 0.001f);
 }
 /*!
  * \brief Encode pressureRear_bar signal from PEDALS_BRAKE message
@@ -290,7 +310,7 @@ prv_pedals_brake_pressurefront_bar_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_pedals_brake_pressurerear_bar_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 0.0f);
-    return (uint16_t)(int16_t)roundf(clamped / 0.001f);
+    return (uint16_t)roundf(clamped / 0.001f);
 }
 /*! @} */
 
@@ -462,6 +482,18 @@ int can_primary_api_serialize_from_id(
             return can_primary_byte_size_pedals_brake;
         }
 
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS: {
+
+            memset(dst_p, 0, 1);
+            return can_primary_byte_size_hv_bms_status;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_hv_bms_version;
+        }
+
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH: {
 
             memset(dst_p, 0, 1);
@@ -550,6 +582,18 @@ int can_primary_api_serialize_from_id(
             (void)dst_p;
             (void)data;
             return can_primary_byte_size_hv_bms_cellboard_openblt_rx_5;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS: {
+
+            memset(dst_p, 0, 3);
+            return can_primary_byte_size_hv_bms_feedback_status;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS: {
+
+            memset(dst_p, 0, 2);
+            return can_primary_byte_size_hv_bms_errors;
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_FLASH: {
@@ -644,6 +688,12 @@ int can_primary_api_deserialize_from_id(
             dst_p->pedals_brake.pressurerear_bar = prv_pedals_brake_pressurerear_bar_decode(pressurerear_bar_raw);
             return 0;
         }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS: {
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION: {
+            return 0;
+        }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH: {
             return 0;
         }
@@ -715,6 +765,12 @@ int can_primary_api_deserialize_from_id(
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5: {
             (void)data;
             (void)dst_p;
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS: {
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS: {
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_FLASH: {

@@ -276,7 +276,7 @@ prv_inverter2outboundb_iqactual_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_inverter4outbounda_deratingcurrent_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 127.96875f);
-    return (uint16_t)(int16_t)roundf(clamped / 0.03125f);
+    return (uint16_t)roundf(clamped / 0.03125f);
 }
 /*!
  * \brief Encode TorqueActual signal from inverter4outboundA message
@@ -320,7 +320,7 @@ prv_inverter4outbounda_temperaturemotor_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_inverter4outbounda_temperaturepowerswitches_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 255.9375f);
-    return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
+    return (uint16_t)roundf(clamped / 0.0625f);
 }
 /*!
  * \brief Encode DeratingCurrent signal from inverter3outboundA message
@@ -331,7 +331,7 @@ prv_inverter4outbounda_temperaturepowerswitches_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_inverter3outbounda_deratingcurrent_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 127.96875f);
-    return (uint16_t)(int16_t)roundf(clamped / 0.03125f);
+    return (uint16_t)roundf(clamped / 0.03125f);
 }
 /*!
  * \brief Encode TorqueActual signal from inverter3outboundA message
@@ -375,7 +375,7 @@ prv_inverter3outbounda_temperaturemotor_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_inverter3outbounda_temperaturepowerswitches_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 255.9375f);
-    return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
+    return (uint16_t)roundf(clamped / 0.0625f);
 }
 /*!
  * \brief Encode DeratingCurrent signal from inverter2outboundA message
@@ -386,7 +386,7 @@ prv_inverter3outbounda_temperaturepowerswitches_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_inverter2outbounda_deratingcurrent_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 127.96875f);
-    return (uint16_t)(int16_t)roundf(clamped / 0.03125f);
+    return (uint16_t)roundf(clamped / 0.03125f);
 }
 /*!
  * \brief Encode TorqueActual signal from inverter2outboundA message
@@ -430,7 +430,7 @@ prv_inverter2outbounda_temperaturemotor_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_inverter2outbounda_temperaturepowerswitches_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 255.9375f);
-    return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
+    return (uint16_t)roundf(clamped / 0.0625f);
 }
 /*!
  * \brief Encode DClinkVoltage12Actual signal from GeneralOutbound message
@@ -441,7 +441,7 @@ prv_inverter2outbounda_temperaturepowerswitches_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_generaloutbound_dclinkvoltage12actual_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1023.984375f);
-    return (uint16_t)(int16_t)roundf(clamped / 0.015625f);
+    return (uint16_t)roundf(clamped / 0.015625f);
 }
 /*!
  * \brief Encode DClinkVoltage34Actual signal from GeneralOutbound message
@@ -452,7 +452,7 @@ prv_generaloutbound_dclinkvoltage12actual_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_generaloutbound_dclinkvoltage34actual_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1023.984375f);
-    return (uint16_t)(int16_t)roundf(clamped / 0.015625f);
+    return (uint16_t)roundf(clamped / 0.015625f);
 }
 /*!
  * \brief Encode SwitchingFrequency signal from GeneralOutbound message
@@ -463,7 +463,7 @@ prv_generaloutbound_dclinkvoltage34actual_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_generaloutbound_switchingfrequency_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 127.998046875f);
-    return (uint16_t)(int16_t)roundf(clamped / 0.001953125f);
+    return (uint16_t)roundf(clamped / 0.001953125f);
 }
 /*!
  * \brief Encode IdSetpoint signal from inverter1outboundB message
@@ -518,7 +518,7 @@ prv_inverter1outboundb_iqactual_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_inverter1outbounda_deratingcurrent_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 127.96875f);
-    return (uint16_t)(int16_t)roundf(clamped / 0.03125f);
+    return (uint16_t)roundf(clamped / 0.03125f);
 }
 /*!
  * \brief Encode TorqueActual signal from inverter1outboundA message
@@ -562,7 +562,7 @@ prv_inverter1outbounda_temperaturemotor_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_inverter1outbounda_temperaturepowerswitches_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 255.9375f);
-    return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
+    return (uint16_t)roundf(clamped / 0.0625f);
 }
 /*!
  * \brief Encode TorqueLimitPositive signal from inverter4setpoints message

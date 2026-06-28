@@ -35,8 +35,46 @@
 #define CAN_PRIMARY_TEST_PEDALS_BRAKE_TRAVEL_PCT_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
 #define CAN_PRIMARY_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
 #define CAN_PRIMARY_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_STATUS_NAME_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_VERSION_BUILDTIME_S_MIN (CAN_PRIMARY_TEST_UINT32_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_VERSION_CANLIBBUILDTIME_S_MIN (CAN_PRIMARY_TEST_UINT32_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_FLASH_FORWARD_BOOL_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_FLASH_CELLBOARDID_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_TSALGREEN_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_TSOVER60V_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_AIRPGATE_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_AIRNGATE_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_IMDFAULT_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_CHECKMUX_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDEND_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDOUT_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDIN_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDBMS_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDIMD_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLUNDERVOLTAGE_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLOVERVOLTAGE_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLUNDERTEMPERATURE_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLOVERTEMPERATURE_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_OVERCURRENT_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CANCOMMUNICATION_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_TSVOLTAGEMISMATCH_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLBOARDCOMMUNICATION_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLBOARDINTERNAL_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CONNECTORDISCONNECTED_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_FANSDISCONNECTED_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_FEEDBACK_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_FEEDBACKCIRCUITRY_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_EEPROMCOMMUNICATION_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_EEPROMWRITE_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_STEERING_WHEEL_VERSION_BUILDTIME_S_MIN (CAN_PRIMARY_TEST_UINT32_ZERO)
 #define CAN_PRIMARY_TEST_STEERING_WHEEL_VERSION_CANLIBBUILDTIME_S_MIN (CAN_PRIMARY_TEST_UINT32_ZERO)
 #define CAN_PRIMARY_TEST_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
@@ -59,8 +97,46 @@
 #define CAN_PRIMARY_TEST_PEDALS_BRAKE_TRAVEL_PCT_MAX (1.0f)
 #define CAN_PRIMARY_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_MAX (CAN_PRIMARY_TEST_FLOAT_ZERO)
 #define CAN_PRIMARY_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_MAX (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_STATUS_NAME_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_VERSION_BUILDTIME_S_MAX (static_cast<uint32_t>(4294967295))
+#define CAN_PRIMARY_TEST_HV_BMS_VERSION_CANLIBBUILDTIME_S_MAX (static_cast<uint32_t>(4294967295))
 #define CAN_PRIMARY_TEST_HV_BMS_FLASH_FORWARD_BOOL_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_FLASH_CELLBOARDID_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_TSALGREEN_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_TSOVER60V_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_AIRPGATE_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_AIRNGATE_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_IMDFAULT_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_CHECKMUX_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDEND_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDOUT_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDIN_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDBMS_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDIMD_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLUNDERVOLTAGE_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLOVERVOLTAGE_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLUNDERTEMPERATURE_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLOVERTEMPERATURE_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_OVERCURRENT_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CANCOMMUNICATION_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_TSVOLTAGEMISMATCH_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLBOARDCOMMUNICATION_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLBOARDINTERNAL_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CONNECTORDISCONNECTED_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_FANSDISCONNECTED_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_FEEDBACK_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_FEEDBACKCIRCUITRY_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_EEPROMCOMMUNICATION_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_ERRORS_EEPROMWRITE_MAX (static_cast<uint8_t>(1))
 #define CAN_PRIMARY_TEST_STEERING_WHEEL_VERSION_BUILDTIME_S_MAX (static_cast<uint32_t>(4294967295))
 #define CAN_PRIMARY_TEST_STEERING_WHEEL_VERSION_CANLIBBUILDTIME_S_MAX (static_cast<uint32_t>(4294967295))
 #define CAN_PRIMARY_TEST_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
@@ -112,6 +188,14 @@ TEST(CanPrimaryTestIdIsValidTest,
 TEST(CanPrimaryTestIdIsValidTest,
      PedalsBrakeIdTest) {
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_BRAKE)));
+}
+TEST(CanPrimaryTestIdIsValidTest,
+     HvBmsStatusIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS)));
+}
+TEST(CanPrimaryTestIdIsValidTest,
+     HvBmsVersionIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION)));
 }
 TEST(CanPrimaryTestIdIsValidTest,
      HvBmsFlashIdTest) {
@@ -172,6 +256,14 @@ TEST(CanPrimaryTestIdIsValidTest,
 TEST(CanPrimaryTestIdIsValidTest,
      HvBmsCellboardOpenbltRx5IdTest) {
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5)));
+}
+TEST(CanPrimaryTestIdIsValidTest,
+     HvBmsFeedbackStatusIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS)));
+}
+TEST(CanPrimaryTestIdIsValidTest,
+     HvBmsErrorsIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS)));
 }
 TEST(CanPrimaryTestIdIsValidTest,
      SteeringWheelFlashIdTest) {
@@ -239,6 +331,14 @@ TEST(CanPrimaryTestIndexIsValidTest,
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_PEDALS_BRAKE));
 }
 TEST(CanPrimaryTestIndexIsValidTest,
+     HvBmsStatusIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_STATUS));
+}
+TEST(CanPrimaryTestIndexIsValidTest,
+     HvBmsVersionIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_VERSION));
+}
+TEST(CanPrimaryTestIndexIsValidTest,
      HvBmsFlashIndexTest) {
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FLASH));
 }
@@ -297,6 +397,14 @@ TEST(CanPrimaryTestIndexIsValidTest,
 TEST(CanPrimaryTestIndexIsValidTest,
      HvBmsCellboardOpenbltRx5IndexTest) {
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_5));
+}
+TEST(CanPrimaryTestIndexIsValidTest,
+     HvBmsFeedbackStatusIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS));
+}
+TEST(CanPrimaryTestIndexIsValidTest,
+     HvBmsErrorsIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_ERRORS));
 }
 TEST(CanPrimaryTestIndexIsValidTest,
      SteeringWheelFlashIndexTest) {
@@ -378,6 +486,16 @@ TEST(CanPrimaryTestIndexFromIdTest,
               CAN_PRIMARY_MESSAGE_INDEX_PEDALS_BRAKE);
 }
 TEST(CanPrimaryTestIndexFromIdTest,
+     HvBmsStatusIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS)),
+              CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_STATUS);
+}
+TEST(CanPrimaryTestIndexFromIdTest,
+     HvBmsVersionIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION)),
+              CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_VERSION);
+}
+TEST(CanPrimaryTestIndexFromIdTest,
      HvBmsFlashIdTest) {
     EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH)),
               CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FLASH);
@@ -451,6 +569,16 @@ TEST(CanPrimaryTestIndexFromIdTest,
      HvBmsCellboardOpenbltRx5IdTest) {
     EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5)),
               CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_5);
+}
+TEST(CanPrimaryTestIndexFromIdTest,
+     HvBmsFeedbackStatusIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS)),
+              CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS);
+}
+TEST(CanPrimaryTestIndexFromIdTest,
+     HvBmsErrorsIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS)),
+              CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_ERRORS);
 }
 TEST(CanPrimaryTestIndexFromIdTest,
      SteeringWheelFlashIdTest) {
@@ -534,6 +662,16 @@ TEST(CanPrimaryTestIdFromIndexTest,
               CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_BRAKE);
 }
 TEST(CanPrimaryTestIdFromIndexTest,
+     HvBmsStatusIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_STATUS),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS);
+}
+TEST(CanPrimaryTestIdFromIndexTest,
+     HvBmsVersionIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_VERSION),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION);
+}
+TEST(CanPrimaryTestIdFromIndexTest,
      HvBmsFlashIndexTest) {
     EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FLASH),
               CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH);
@@ -607,6 +745,16 @@ TEST(CanPrimaryTestIdFromIndexTest,
      HvBmsCellboardOpenbltRx5IndexTest) {
     EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_5),
               CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5);
+}
+TEST(CanPrimaryTestIdFromIndexTest,
+     HvBmsFeedbackStatusIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS);
+}
+TEST(CanPrimaryTestIdFromIndexTest,
+     HvBmsErrorsIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_ERRORS),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS);
 }
 TEST(CanPrimaryTestIdFromIndexTest,
      SteeringWheelFlashIndexTest) {
@@ -1643,6 +1791,170 @@ TEST(CanPrimaryTestSerializeDeserializeTest,
     delete u1;
 }
 TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsStatusMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_status.name =
+        CAN_PRIMARY_TEST_HV_BMS_STATUS_NAME_MIN;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_STATUS, dst_p, u2);
+    EXPECT_EQ(u1->hv_bms_status.name,
+              u2->hv_bms_status.name);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsStatusMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_status.name =
+        CAN_PRIMARY_TEST_HV_BMS_STATUS_NAME_MAX;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_STATUS, dst_p, u2);
+    EXPECT_EQ(u1->hv_bms_status.name,
+              u2->hv_bms_status.name);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsStatusUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_STATUS, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsStatusOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_STATUS, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsStatusMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_STATUS, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsVersionMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_version.buildtime_s =
+        CAN_PRIMARY_TEST_HV_BMS_VERSION_BUILDTIME_S_MIN;
+    u1->hv_bms_version.canlibbuildtime_s =
+        CAN_PRIMARY_TEST_HV_BMS_VERSION_CANLIBBUILDTIME_S_MIN;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_VERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_VERSION, dst_p, u2);
+    EXPECT_EQ(u1->hv_bms_version.buildtime_s,
+              u2->hv_bms_version.buildtime_s);
+    EXPECT_EQ(u1->hv_bms_version.canlibbuildtime_s,
+              u2->hv_bms_version.canlibbuildtime_s);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsVersionMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_version.buildtime_s =
+        CAN_PRIMARY_TEST_HV_BMS_VERSION_BUILDTIME_S_MAX;
+    u1->hv_bms_version.canlibbuildtime_s =
+        CAN_PRIMARY_TEST_HV_BMS_VERSION_CANLIBBUILDTIME_S_MAX;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_VERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_VERSION, dst_p, u2);
+    EXPECT_EQ(u1->hv_bms_version.buildtime_s,
+              u2->hv_bms_version.buildtime_s);
+    EXPECT_EQ(u1->hv_bms_version.canlibbuildtime_s,
+              u2->hv_bms_version.canlibbuildtime_s);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsVersionUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_VERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_VERSION, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsVersionOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_VERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_VERSION, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsVersionMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_VERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_VERSION, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
      HvBmsFlashMinimum) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->hv_bms_flash.forward_bool =
@@ -1723,6 +2035,426 @@ TEST(CanPrimaryTestSerializeDeserializeTest,
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
     (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FLASH, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackStatusMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_feedback_status.implausibility =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
+    u1->hv_bms_feedback_status.imdcockpit =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
+    u1->hv_bms_feedback_status.tsalgreenfaultlatched =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_MIN;
+    u1->hv_bms_feedback_status.bmscockpit =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_MIN;
+    u1->hv_bms_feedback_status.extlatched =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_MIN;
+    u1->hv_bms_feedback_status.tsalgreen =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_TSALGREEN_MIN;
+    u1->hv_bms_feedback_status.tsover60v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_TSOVER60V_MIN;
+    u1->hv_bms_feedback_status.airnstatus =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_MIN;
+    u1->hv_bms_feedback_status.airpstatus =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_MIN;
+    u1->hv_bms_feedback_status.airpgate =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_AIRPGATE_MIN;
+    u1->hv_bms_feedback_status.airngate =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_AIRNGATE_MIN;
+    u1->hv_bms_feedback_status.prechargestatus =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_MIN;
+    u1->hv_bms_feedback_status.tspover60v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_MIN;
+    u1->hv_bms_feedback_status.imdfault =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_IMDFAULT_MIN;
+    u1->hv_bms_feedback_status.checkmux =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_CHECKMUX_MIN;
+    u1->hv_bms_feedback_status.sdend =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDEND_MIN;
+    u1->hv_bms_feedback_status.sdout =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDOUT_MIN;
+    u1->hv_bms_feedback_status.sdin =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDIN_MIN;
+    u1->hv_bms_feedback_status.sdbms =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDBMS_MIN;
+    u1->hv_bms_feedback_status.sdimd =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDIMD_MIN;
+
+    uint8_t *dst_p = new uint8_t[3];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS, dst_p, u2);
+    EXPECT_EQ(u1->hv_bms_feedback_status.implausibility,
+              u2->hv_bms_feedback_status.implausibility);
+    EXPECT_EQ(u1->hv_bms_feedback_status.imdcockpit,
+              u2->hv_bms_feedback_status.imdcockpit);
+    EXPECT_EQ(u1->hv_bms_feedback_status.tsalgreenfaultlatched,
+              u2->hv_bms_feedback_status.tsalgreenfaultlatched);
+    EXPECT_EQ(u1->hv_bms_feedback_status.bmscockpit,
+              u2->hv_bms_feedback_status.bmscockpit);
+    EXPECT_EQ(u1->hv_bms_feedback_status.extlatched,
+              u2->hv_bms_feedback_status.extlatched);
+    EXPECT_EQ(u1->hv_bms_feedback_status.tsalgreen,
+              u2->hv_bms_feedback_status.tsalgreen);
+    EXPECT_EQ(u1->hv_bms_feedback_status.tsover60v,
+              u2->hv_bms_feedback_status.tsover60v);
+    EXPECT_EQ(u1->hv_bms_feedback_status.airnstatus,
+              u2->hv_bms_feedback_status.airnstatus);
+    EXPECT_EQ(u1->hv_bms_feedback_status.airpstatus,
+              u2->hv_bms_feedback_status.airpstatus);
+    EXPECT_EQ(u1->hv_bms_feedback_status.airpgate,
+              u2->hv_bms_feedback_status.airpgate);
+    EXPECT_EQ(u1->hv_bms_feedback_status.airngate,
+              u2->hv_bms_feedback_status.airngate);
+    EXPECT_EQ(u1->hv_bms_feedback_status.prechargestatus,
+              u2->hv_bms_feedback_status.prechargestatus);
+    EXPECT_EQ(u1->hv_bms_feedback_status.tspover60v,
+              u2->hv_bms_feedback_status.tspover60v);
+    EXPECT_EQ(u1->hv_bms_feedback_status.imdfault,
+              u2->hv_bms_feedback_status.imdfault);
+    EXPECT_EQ(u1->hv_bms_feedback_status.checkmux,
+              u2->hv_bms_feedback_status.checkmux);
+    EXPECT_EQ(u1->hv_bms_feedback_status.sdend,
+              u2->hv_bms_feedback_status.sdend);
+    EXPECT_EQ(u1->hv_bms_feedback_status.sdout,
+              u2->hv_bms_feedback_status.sdout);
+    EXPECT_EQ(u1->hv_bms_feedback_status.sdin,
+              u2->hv_bms_feedback_status.sdin);
+    EXPECT_EQ(u1->hv_bms_feedback_status.sdbms,
+              u2->hv_bms_feedback_status.sdbms);
+    EXPECT_EQ(u1->hv_bms_feedback_status.sdimd,
+              u2->hv_bms_feedback_status.sdimd);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackStatusMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_feedback_status.implausibility =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MAX;
+    u1->hv_bms_feedback_status.imdcockpit =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MAX;
+    u1->hv_bms_feedback_status.tsalgreenfaultlatched =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_MAX;
+    u1->hv_bms_feedback_status.bmscockpit =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_MAX;
+    u1->hv_bms_feedback_status.extlatched =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_MAX;
+    u1->hv_bms_feedback_status.tsalgreen =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_TSALGREEN_MAX;
+    u1->hv_bms_feedback_status.tsover60v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_TSOVER60V_MAX;
+    u1->hv_bms_feedback_status.airnstatus =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_MAX;
+    u1->hv_bms_feedback_status.airpstatus =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_MAX;
+    u1->hv_bms_feedback_status.airpgate =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_AIRPGATE_MAX;
+    u1->hv_bms_feedback_status.airngate =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_AIRNGATE_MAX;
+    u1->hv_bms_feedback_status.prechargestatus =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_MAX;
+    u1->hv_bms_feedback_status.tspover60v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_MAX;
+    u1->hv_bms_feedback_status.imdfault =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_IMDFAULT_MAX;
+    u1->hv_bms_feedback_status.checkmux =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_CHECKMUX_MAX;
+    u1->hv_bms_feedback_status.sdend =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDEND_MAX;
+    u1->hv_bms_feedback_status.sdout =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDOUT_MAX;
+    u1->hv_bms_feedback_status.sdin =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDIN_MAX;
+    u1->hv_bms_feedback_status.sdbms =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDBMS_MAX;
+    u1->hv_bms_feedback_status.sdimd =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDIMD_MAX;
+
+    uint8_t *dst_p = new uint8_t[3];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS, dst_p, u2);
+    EXPECT_EQ(u1->hv_bms_feedback_status.implausibility,
+              u2->hv_bms_feedback_status.implausibility);
+    EXPECT_EQ(u1->hv_bms_feedback_status.imdcockpit,
+              u2->hv_bms_feedback_status.imdcockpit);
+    EXPECT_EQ(u1->hv_bms_feedback_status.tsalgreenfaultlatched,
+              u2->hv_bms_feedback_status.tsalgreenfaultlatched);
+    EXPECT_EQ(u1->hv_bms_feedback_status.bmscockpit,
+              u2->hv_bms_feedback_status.bmscockpit);
+    EXPECT_EQ(u1->hv_bms_feedback_status.extlatched,
+              u2->hv_bms_feedback_status.extlatched);
+    EXPECT_EQ(u1->hv_bms_feedback_status.tsalgreen,
+              u2->hv_bms_feedback_status.tsalgreen);
+    EXPECT_EQ(u1->hv_bms_feedback_status.tsover60v,
+              u2->hv_bms_feedback_status.tsover60v);
+    EXPECT_EQ(u1->hv_bms_feedback_status.airnstatus,
+              u2->hv_bms_feedback_status.airnstatus);
+    EXPECT_EQ(u1->hv_bms_feedback_status.airpstatus,
+              u2->hv_bms_feedback_status.airpstatus);
+    EXPECT_EQ(u1->hv_bms_feedback_status.airpgate,
+              u2->hv_bms_feedback_status.airpgate);
+    EXPECT_EQ(u1->hv_bms_feedback_status.airngate,
+              u2->hv_bms_feedback_status.airngate);
+    EXPECT_EQ(u1->hv_bms_feedback_status.prechargestatus,
+              u2->hv_bms_feedback_status.prechargestatus);
+    EXPECT_EQ(u1->hv_bms_feedback_status.tspover60v,
+              u2->hv_bms_feedback_status.tspover60v);
+    EXPECT_EQ(u1->hv_bms_feedback_status.imdfault,
+              u2->hv_bms_feedback_status.imdfault);
+    EXPECT_EQ(u1->hv_bms_feedback_status.checkmux,
+              u2->hv_bms_feedback_status.checkmux);
+    EXPECT_EQ(u1->hv_bms_feedback_status.sdend,
+              u2->hv_bms_feedback_status.sdend);
+    EXPECT_EQ(u1->hv_bms_feedback_status.sdout,
+              u2->hv_bms_feedback_status.sdout);
+    EXPECT_EQ(u1->hv_bms_feedback_status.sdin,
+              u2->hv_bms_feedback_status.sdin);
+    EXPECT_EQ(u1->hv_bms_feedback_status.sdbms,
+              u2->hv_bms_feedback_status.sdbms);
+    EXPECT_EQ(u1->hv_bms_feedback_status.sdimd,
+              u2->hv_bms_feedback_status.sdimd);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackStatusUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[3];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackStatusOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[3];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackStatusMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[3];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsErrorsMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_errors.cellundervoltage =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLUNDERVOLTAGE_MIN;
+    u1->hv_bms_errors.cellovervoltage =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLOVERVOLTAGE_MIN;
+    u1->hv_bms_errors.cellundertemperature =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLUNDERTEMPERATURE_MIN;
+    u1->hv_bms_errors.cellovertemperature =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLOVERTEMPERATURE_MIN;
+    u1->hv_bms_errors.overcurrent =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_OVERCURRENT_MIN;
+    u1->hv_bms_errors.cancommunication =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_CANCOMMUNICATION_MIN;
+    u1->hv_bms_errors.tsvoltagemismatch =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_TSVOLTAGEMISMATCH_MIN;
+    u1->hv_bms_errors.cellboardcommunication =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLBOARDCOMMUNICATION_MIN;
+    u1->hv_bms_errors.cellboardinternal =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLBOARDINTERNAL_MIN;
+    u1->hv_bms_errors.connectordisconnected =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_CONNECTORDISCONNECTED_MIN;
+    u1->hv_bms_errors.fansdisconnected =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_FANSDISCONNECTED_MIN;
+    u1->hv_bms_errors.feedback =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_FEEDBACK_MIN;
+    u1->hv_bms_errors.feedbackcircuitry =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_FEEDBACKCIRCUITRY_MIN;
+    u1->hv_bms_errors.eepromcommunication =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_EEPROMCOMMUNICATION_MIN;
+    u1->hv_bms_errors.eepromwrite =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_EEPROMWRITE_MIN;
+
+    uint8_t *dst_p = new uint8_t[2];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_ERRORS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_ERRORS, dst_p, u2);
+    EXPECT_EQ(u1->hv_bms_errors.cellundervoltage,
+              u2->hv_bms_errors.cellundervoltage);
+    EXPECT_EQ(u1->hv_bms_errors.cellovervoltage,
+              u2->hv_bms_errors.cellovervoltage);
+    EXPECT_EQ(u1->hv_bms_errors.cellundertemperature,
+              u2->hv_bms_errors.cellundertemperature);
+    EXPECT_EQ(u1->hv_bms_errors.cellovertemperature,
+              u2->hv_bms_errors.cellovertemperature);
+    EXPECT_EQ(u1->hv_bms_errors.overcurrent,
+              u2->hv_bms_errors.overcurrent);
+    EXPECT_EQ(u1->hv_bms_errors.cancommunication,
+              u2->hv_bms_errors.cancommunication);
+    EXPECT_EQ(u1->hv_bms_errors.tsvoltagemismatch,
+              u2->hv_bms_errors.tsvoltagemismatch);
+    EXPECT_EQ(u1->hv_bms_errors.cellboardcommunication,
+              u2->hv_bms_errors.cellboardcommunication);
+    EXPECT_EQ(u1->hv_bms_errors.cellboardinternal,
+              u2->hv_bms_errors.cellboardinternal);
+    EXPECT_EQ(u1->hv_bms_errors.connectordisconnected,
+              u2->hv_bms_errors.connectordisconnected);
+    EXPECT_EQ(u1->hv_bms_errors.fansdisconnected,
+              u2->hv_bms_errors.fansdisconnected);
+    EXPECT_EQ(u1->hv_bms_errors.feedback,
+              u2->hv_bms_errors.feedback);
+    EXPECT_EQ(u1->hv_bms_errors.feedbackcircuitry,
+              u2->hv_bms_errors.feedbackcircuitry);
+    EXPECT_EQ(u1->hv_bms_errors.eepromcommunication,
+              u2->hv_bms_errors.eepromcommunication);
+    EXPECT_EQ(u1->hv_bms_errors.eepromwrite,
+              u2->hv_bms_errors.eepromwrite);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsErrorsMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_errors.cellundervoltage =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLUNDERVOLTAGE_MAX;
+    u1->hv_bms_errors.cellovervoltage =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLOVERVOLTAGE_MAX;
+    u1->hv_bms_errors.cellundertemperature =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLUNDERTEMPERATURE_MAX;
+    u1->hv_bms_errors.cellovertemperature =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLOVERTEMPERATURE_MAX;
+    u1->hv_bms_errors.overcurrent =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_OVERCURRENT_MAX;
+    u1->hv_bms_errors.cancommunication =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_CANCOMMUNICATION_MAX;
+    u1->hv_bms_errors.tsvoltagemismatch =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_TSVOLTAGEMISMATCH_MAX;
+    u1->hv_bms_errors.cellboardcommunication =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLBOARDCOMMUNICATION_MAX;
+    u1->hv_bms_errors.cellboardinternal =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLBOARDINTERNAL_MAX;
+    u1->hv_bms_errors.connectordisconnected =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_CONNECTORDISCONNECTED_MAX;
+    u1->hv_bms_errors.fansdisconnected =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_FANSDISCONNECTED_MAX;
+    u1->hv_bms_errors.feedback =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_FEEDBACK_MAX;
+    u1->hv_bms_errors.feedbackcircuitry =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_FEEDBACKCIRCUITRY_MAX;
+    u1->hv_bms_errors.eepromcommunication =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_EEPROMCOMMUNICATION_MAX;
+    u1->hv_bms_errors.eepromwrite =
+        CAN_PRIMARY_TEST_HV_BMS_ERRORS_EEPROMWRITE_MAX;
+
+    uint8_t *dst_p = new uint8_t[2];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_ERRORS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_ERRORS, dst_p, u2);
+    EXPECT_EQ(u1->hv_bms_errors.cellundervoltage,
+              u2->hv_bms_errors.cellundervoltage);
+    EXPECT_EQ(u1->hv_bms_errors.cellovervoltage,
+              u2->hv_bms_errors.cellovervoltage);
+    EXPECT_EQ(u1->hv_bms_errors.cellundertemperature,
+              u2->hv_bms_errors.cellundertemperature);
+    EXPECT_EQ(u1->hv_bms_errors.cellovertemperature,
+              u2->hv_bms_errors.cellovertemperature);
+    EXPECT_EQ(u1->hv_bms_errors.overcurrent,
+              u2->hv_bms_errors.overcurrent);
+    EXPECT_EQ(u1->hv_bms_errors.cancommunication,
+              u2->hv_bms_errors.cancommunication);
+    EXPECT_EQ(u1->hv_bms_errors.tsvoltagemismatch,
+              u2->hv_bms_errors.tsvoltagemismatch);
+    EXPECT_EQ(u1->hv_bms_errors.cellboardcommunication,
+              u2->hv_bms_errors.cellboardcommunication);
+    EXPECT_EQ(u1->hv_bms_errors.cellboardinternal,
+              u2->hv_bms_errors.cellboardinternal);
+    EXPECT_EQ(u1->hv_bms_errors.connectordisconnected,
+              u2->hv_bms_errors.connectordisconnected);
+    EXPECT_EQ(u1->hv_bms_errors.fansdisconnected,
+              u2->hv_bms_errors.fansdisconnected);
+    EXPECT_EQ(u1->hv_bms_errors.feedback,
+              u2->hv_bms_errors.feedback);
+    EXPECT_EQ(u1->hv_bms_errors.feedbackcircuitry,
+              u2->hv_bms_errors.feedbackcircuitry);
+    EXPECT_EQ(u1->hv_bms_errors.eepromcommunication,
+              u2->hv_bms_errors.eepromcommunication);
+    EXPECT_EQ(u1->hv_bms_errors.eepromwrite,
+              u2->hv_bms_errors.eepromwrite);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsErrorsUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[2];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_ERRORS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_ERRORS, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsErrorsOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[2];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_ERRORS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_ERRORS, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsErrorsMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[2];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_ERRORS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_ERRORS, dst_p, u2);
 
     delete u2;
     delete[] dst_p;
