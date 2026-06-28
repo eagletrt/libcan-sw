@@ -58,7 +58,7 @@
     {
       "name": "CELLBOARD_OPENBLT_TX_0",
       "can_id": 4,
-      "sender": "Mainboard",
+      "sender": "Cellboard",
       "signals": []
     },
     {
@@ -70,7 +70,7 @@
     {
       "name": "CELLBOARD_OPENBLT_TX_1",
       "can_id": 6,
-      "sender": "Mainboard",
+      "sender": "Cellboard",
       "signals": []
     },
     {
@@ -82,7 +82,7 @@
     {
       "name": "CELLBOARD_OPENBLT_TX_2",
       "can_id": 8,
-      "sender": "Mainboard",
+      "sender": "Cellboard",
       "signals": []
     },
     {
@@ -94,7 +94,7 @@
     {
       "name": "CELLBOARD_OPENBLT_TX_3",
       "can_id": 10,
-      "sender": "Mainboard",
+      "sender": "Cellboard",
       "signals": []
     },
     {
@@ -106,7 +106,7 @@
     {
       "name": "CELLBOARD_OPENBLT_TX_4",
       "can_id": 12,
-      "sender": "Mainboard",
+      "sender": "Cellboard",
       "signals": []
     },
     {
@@ -118,7 +118,7 @@
     {
       "name": "CELLBOARD_OPENBLT_TX_5",
       "can_id": 14,
-      "sender": "Mainboard",
+      "sender": "Cellboard",
       "signals": []
     },
     {

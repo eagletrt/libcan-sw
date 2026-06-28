@@ -8,6 +8,43 @@
     }
   ],
   "types": {
+    "EcuTargetStatus": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "IDLE"
+        },
+        {
+          "name": "READY"
+        },
+        {
+          "name": "DRIVE"
+        }
+      ]
+    },
+    "HvBmsCellboardId": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "CELLBOARD_0"
+        },
+        {
+          "name": "CELLBOARD_1"
+        },
+        {
+          "name": "CELLBOARD_2"
+        },
+        {
+          "name": "CELLBOARD_3"
+        },
+        {
+          "name": "CELLBOARD_4"
+        },
+        {
+          "name": "CELLBOARD_5"
+        }
+      ]
+    },
     "PedalsStatus": {
       "type": "enum",
       "items": [
@@ -186,6 +223,17 @@
       ]
     },
     {
+      "name": "ECU_SET_HV_BMS_STATUS",
+      "priority": "action",
+      "sender": "ECU",
+      "signals": [
+        {
+          "name": "targetStatus",
+          "type": "bool"
+        }
+      ]
+    },
+    {
       "name": "PEDALS_VERSION",
       "priority": "debug",
       "sender": "Pedals",
@@ -221,6 +269,7 @@
         {
           "name": "travelFirst_pct",
           "type": "float",
+          "length": 8,
           "scale": 0.01,
           "min": 0,
           "max": 1,
@@ -229,6 +278,7 @@
         {
           "name": "travelSecond_pct",
           "type": "float",
+          "length": 8,
           "scale": 0.01,
           "min": 0,
           "max": 1,
@@ -237,6 +287,7 @@
         {
           "name": "travelThird_pct",
           "type": "float",
+          "length": 8,
           "scale": 0.01,
           "min": 0,
           "max": 1,
@@ -252,6 +303,7 @@
         {
           "name": "travel_pct",
           "type": "float",
+          "length": 8,
           "scale": 0.01,
           "min": 0,
           "max": 1,
@@ -271,22 +323,177 @@
         {
           "name": "travel_pct",
           "type": "float",
+          "length": 8,
           "scale": 0.01,
           "min": 0,
           "max": 1,
           "unit": "pct"
         },
         {
-          "name": "pressure_front_bar",
+          "name": "pressureFront_bar",
           "type": "float",
+          "length": 16,
           "scale": 0.001,
           "unit": "bar"
         },
         {
-          "name": "pressure_rear_bar",
+          "name": "pressureRear_bar",
           "type": "float",
+          "length": 16,
           "scale": 0.001,
           "unit": "bar"
+        }
+      ]
+    },
+    {
+      "name": "HV_BMS_FLASH",
+      "can_id": 0,
+      "sender": "Raspberry",
+      "signals": [
+        {
+          "name": "forward_bool",
+          "type": "bool",
+          "unit": "bool"
+        },
+        {
+          "name": "cellboardId",
+          "type": "HvBmsCellboardId"
+        }
+      ]
+    },
+    {
+      "name": "HV_BMS_MAINBOARD_TX",
+      "can_id": 1,
+      "sender": "Mainboard",
+      "signals": []
+    },
+    {
+      "name": "HV_BMS_MAINBOARD_RX",
+      "can_id": 2,
+      "sender": "Raspberry",
+      "signals": []
+    },
+    {
+      "name": "HV_BMS_CELLBOARD_OPENBLT_TX_0",
+      "can_id": 4,
+      "sender": "Mainboard",
+      "signals": []
+    },
+    {
+      "name": "HV_BMS_CELLBOARD_OPENBLT_RX_0",
+      "can_id": 5,
+      "sender": "Raspberry",
+      "signals": []
+    },
+    {
+      "name": "HV_BMS_CELLBOARD_OPENBLT_TX_1",
+      "can_id": 6,
+      "sender": "Mainboard",
+      "signals": []
+    },
+    {
+      "name": "HV_BMS_CELLBOARD_OPENBLT_RX_1",
+      "can_id": 7,
+      "sender": "Raspberry",
+      "signals": []
+    },
+    {
+      "name": "HV_BMS_CELLBOARD_OPENBLT_TX_2",
+      "can_id": 8,
+      "sender": "Mainboard",
+      "signals": []
+    },
+    {
+      "name": "HV_BMS_CELLBOARD_OPENBLT_RX_2",
+      "can_id": 9,
+      "sender": "Raspberry",
+      "signals": []
+    },
+    {
+      "name": "HV_BMS_CELLBOARD_OPENBLT_TX_3",
+      "can_id": 10,
+      "sender": "Mainboard",
+      "signals": []
+    },
+    {
+      "name": "HV_BMS_CELLBOARD_OPENBLT_RX_3",
+      "can_id": 11,
+      "sender": "Raspberry",
+      "signals": []
+    },
+    {
+      "name": "HV_BMS_CELLBOARD_OPENBLT_TX_4",
+      "can_id": 12,
+      "sender": "Mainboard",
+      "signals": []
+    },
+    {
+      "name": "HV_BMS_CELLBOARD_OPENBLT_RX_4",
+      "can_id": 13,
+      "sender": "Raspberry",
+      "signals": []
+    },
+    {
+      "name": "HV_BMS_CELLBOARD_OPENBLT_TX_5",
+      "can_id": 14,
+      "sender": "Mainboard",
+      "signals": []
+    },
+    {
+      "name": "HV_BMS_CELLBOARD_OPENBLT_RX_5",
+      "can_id": 15,
+      "sender": "Raspberry",
+      "signals": []
+    },
+    {
+      "name": "STEERING_WHEEL_FLASH",
+      "can_id": 22,
+      "sender": "Raspberry",
+      "signals": []
+    },
+    {
+      "name": "STEERING_WHEEL_OPENBLT_TX",
+      "can_id": 23,
+      "sender": "SteeringWheel",
+      "signals": []
+    },
+    {
+      "name": "STEERING_WHEEL_OPENBLT_RX",
+      "can_id": 24,
+      "sender": "Raspberry",
+      "signals": []
+    },
+    {
+      "name": "STEERING_WHEEL_VERSION",
+      "priority": "debug",
+      "sender": "ECU",
+      "attributes": [
+        {
+          "name": "CycleTime",
+          "value": 100
+        }
+      ],
+      "signals": [
+        {
+          "name": "buildTime_s",
+          "type": "uint32",
+          "unit": "s"
+        },
+        {
+          "name": "canlibBuildTime_s",
+          "type": "uint32",
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "name": "STEERING_WHEEL_SET_ECU_STATUS",
+      "priority": "action",
+      "sender": "SteeringWheel",
+      "signals": [
+        {
+          "name": "targetStatus",
+          "type": "EcuTargetStatus"
         }
       ]
     }
