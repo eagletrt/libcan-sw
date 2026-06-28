@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/platformio/platformio-core/develop/platformio/assets/schema/library.json",
   "name": "libcan-sw",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "description": "Can-bus software library for network serialization and deserialization",
   "keywords": [
     "can-bus", "network", "serialization", "deserialization"
@@ -28,27 +28,25 @@
   "frameworks": "*",
   "platforms": "*",
   "headers": [
-    "inverters/inverters-network-api.h",
-    "bms/bms-network-api.h",
-    "simulator/simulator-network-api.h",
-    "secondary/secondary-network-api.h",
-    "primary/primary-network-api.h"
+    "include/inverters/can-inverters-api.h",
+    "include/primary/can-primary-api.h",
+    "include/bms/can-bms-api.h"
     ],
   "examples": [],
   "export": {
     "include": [
-      "src/**",
-      "include/**"
-    ]
+      "include/**",
+      "src/**"
+      ]
   },
   "build": {
     "flags": [
-    "-I include/inverters",
-    "-I include/bms",
-    "-I include/simulator",
-    "-I include/secondary",
-    "-I include/primary"
-    ]
+      "-I include/inverters",
+      "-I include/primary",
+      "-I include/bms",
+      "-std=c23"
+    ],
+    "unflags": "-std=gnu++11"
   },
   "dependencies": {
     "libeagletrt-sw": "https://github.com/eagletrt/libeagletrt-sw.git"

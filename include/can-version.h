@@ -1,6 +1,8 @@
 #ifndef CAN_VERSION_H
 #define CAN_VERSION_H
 
+#include <stdint.h>
+
 /*! \file can-version.h
  *  \brief Version information for the generated CAN library.
  *
@@ -11,11 +13,11 @@
  */
 
 /*! Library version */
-#define CANLIB_VERSION_MAJOR (0u)
-#define CANLIB_VERSION_MINOR (0u)
-#define CANLIB_VERSION_PATCH (1u)
+constexpr uint32_t can_version_major = 1U;
+constexpr uint32_t can_version_minor = 0U;
+constexpr uint32_t can_version_patch = 0U;
 
 /*! Library generation timestamp */
-#define CANLIB_GENERATION_TIME (20260303134624lu)
+constexpr uint64_t can_generation_time = 1782656150ULL;
 
 #endif // CAN_VERSION_H
