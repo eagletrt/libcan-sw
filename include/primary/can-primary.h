@@ -23,12 +23,33 @@ enum CanPrimaryMessageIndex : uint8_t {
     CAN_PRIMARY_MESSAGE_INDEX_TELEMETRY_STATUS = 1,
     CAN_PRIMARY_MESSAGE_INDEX_ECU_VERSION = 2,
     CAN_PRIMARY_MESSAGE_INDEX_ECU_STATUS = 3,
-    CAN_PRIMARY_MESSAGE_INDEX_PEDALS_VERSION = 4,
-    CAN_PRIMARY_MESSAGE_INDEX_PEDALS_STATUS = 5,
-    CAN_PRIMARY_MESSAGE_INDEX_PEDALS_APPS = 6,
-    CAN_PRIMARY_MESSAGE_INDEX_PEDALS_THROTTLE = 7,
-    CAN_PRIMARY_MESSAGE_INDEX_PEDALS_BRAKE = 8,
-    CAN_PRIMARY_MESSAGE_COUNT = 9,
+    CAN_PRIMARY_MESSAGE_INDEX_ECU_SET_HV_BMS_STATUS = 4,
+    CAN_PRIMARY_MESSAGE_INDEX_PEDALS_VERSION = 5,
+    CAN_PRIMARY_MESSAGE_INDEX_PEDALS_STATUS = 6,
+    CAN_PRIMARY_MESSAGE_INDEX_PEDALS_APPS = 7,
+    CAN_PRIMARY_MESSAGE_INDEX_PEDALS_THROTTLE = 8,
+    CAN_PRIMARY_MESSAGE_INDEX_PEDALS_BRAKE = 9,
+    CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FLASH = 10,
+    CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_MAINBOARD_TX = 11,
+    CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_MAINBOARD_RX = 12,
+    CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_TX_0 = 13,
+    CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_0 = 14,
+    CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_TX_1 = 15,
+    CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_1 = 16,
+    CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_TX_2 = 17,
+    CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_2 = 18,
+    CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_TX_3 = 19,
+    CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_3 = 20,
+    CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_TX_4 = 21,
+    CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_4 = 22,
+    CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_TX_5 = 23,
+    CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_5 = 24,
+    CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_FLASH = 25,
+    CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_OPENBLT_TX = 26,
+    CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_OPENBLT_RX = 27,
+    CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_VERSION = 28,
+    CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_ECU_STATUS = 29,
+    CAN_PRIMARY_MESSAGE_COUNT = 30,
 };
 
 /*! @} */
@@ -41,11 +62,32 @@ enum CanPrimaryMessageFrameId : uint16_t {
     CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_STATUS = 0x4CBU,
     CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_VERSION = 0x665U,
     CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS = 0x4CCU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_SET_HV_BMS_STATUS = 0x332U,
     CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_VERSION = 0x666U,
     CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_STATUS = 0x4CDU,
     CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_APPS = 0x667U,
     CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_THROTTLE = 0x199U,
     CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_BRAKE = 0x19AU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH = 0x0U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_MAINBOARD_TX = 0x1U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_MAINBOARD_RX = 0x2U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_0 = 0x4U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_0 = 0x5U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_1 = 0x6U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_1 = 0x7U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_2 = 0x8U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_2 = 0x9U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_3 = 0xAU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_3 = 0xBU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_4 = 0xCU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_4 = 0xDU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_5 = 0xEU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5 = 0xFU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_FLASH = 0x16U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_OPENBLT_TX = 0x17U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_OPENBLT_RX = 0x18U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_VERSION = 0x668U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_ECU_STATUS = 0x333U,
 };
 
 /*! @} */
@@ -57,11 +99,32 @@ constexpr uint8_t can_primary_byte_size_telemetry_version = 8U;
 constexpr uint8_t can_primary_byte_size_telemetry_status = 1U;
 constexpr uint8_t can_primary_byte_size_ecu_version = 8U;
 constexpr uint8_t can_primary_byte_size_ecu_status = 1U;
+constexpr uint8_t can_primary_byte_size_ecu_set_hv_bms_status = 1U;
 constexpr uint8_t can_primary_byte_size_pedals_version = 8U;
 constexpr uint8_t can_primary_byte_size_pedals_status = 1U;
-constexpr uint8_t can_primary_byte_size_pedals_apps = 12U;
-constexpr uint8_t can_primary_byte_size_pedals_throttle = 5U;
-constexpr uint8_t can_primary_byte_size_pedals_brake = 12U;
+constexpr uint8_t can_primary_byte_size_pedals_apps = 3U;
+constexpr uint8_t can_primary_byte_size_pedals_throttle = 2U;
+constexpr uint8_t can_primary_byte_size_pedals_brake = 5U;
+constexpr uint8_t can_primary_byte_size_hv_bms_flash = 1U;
+constexpr uint8_t can_primary_byte_size_hv_bms_mainboard_tx = 0U;
+constexpr uint8_t can_primary_byte_size_hv_bms_mainboard_rx = 0U;
+constexpr uint8_t can_primary_byte_size_hv_bms_cellboard_openblt_tx_0 = 0U;
+constexpr uint8_t can_primary_byte_size_hv_bms_cellboard_openblt_rx_0 = 0U;
+constexpr uint8_t can_primary_byte_size_hv_bms_cellboard_openblt_tx_1 = 0U;
+constexpr uint8_t can_primary_byte_size_hv_bms_cellboard_openblt_rx_1 = 0U;
+constexpr uint8_t can_primary_byte_size_hv_bms_cellboard_openblt_tx_2 = 0U;
+constexpr uint8_t can_primary_byte_size_hv_bms_cellboard_openblt_rx_2 = 0U;
+constexpr uint8_t can_primary_byte_size_hv_bms_cellboard_openblt_tx_3 = 0U;
+constexpr uint8_t can_primary_byte_size_hv_bms_cellboard_openblt_rx_3 = 0U;
+constexpr uint8_t can_primary_byte_size_hv_bms_cellboard_openblt_tx_4 = 0U;
+constexpr uint8_t can_primary_byte_size_hv_bms_cellboard_openblt_rx_4 = 0U;
+constexpr uint8_t can_primary_byte_size_hv_bms_cellboard_openblt_tx_5 = 0U;
+constexpr uint8_t can_primary_byte_size_hv_bms_cellboard_openblt_rx_5 = 0U;
+constexpr uint8_t can_primary_byte_size_steering_wheel_flash = 0U;
+constexpr uint8_t can_primary_byte_size_steering_wheel_openblt_tx = 0U;
+constexpr uint8_t can_primary_byte_size_steering_wheel_openblt_rx = 0U;
+constexpr uint8_t can_primary_byte_size_steering_wheel_version = 8U;
+constexpr uint8_t can_primary_byte_size_steering_wheel_set_ecu_status = 1U;
 
 /*! @} */
 
@@ -72,11 +135,32 @@ constexpr int32_t can_primary_cycle_time_telemetry_version = can_oneshot;
 constexpr int32_t can_primary_cycle_time_telemetry_status = can_oneshot;
 constexpr int32_t can_primary_cycle_time_ecu_version = can_oneshot;
 constexpr int32_t can_primary_cycle_time_ecu_status = can_oneshot;
+constexpr int32_t can_primary_cycle_time_ecu_set_hv_bms_status = can_oneshot;
 constexpr int32_t can_primary_cycle_time_pedals_version = can_oneshot;
 constexpr int32_t can_primary_cycle_time_pedals_status = can_oneshot;
 constexpr int32_t can_primary_cycle_time_pedals_apps = can_oneshot;
 constexpr int32_t can_primary_cycle_time_pedals_throttle = can_oneshot;
 constexpr int32_t can_primary_cycle_time_pedals_brake = can_oneshot;
+constexpr int32_t can_primary_cycle_time_hv_bms_flash = can_oneshot;
+constexpr int32_t can_primary_cycle_time_hv_bms_mainboard_tx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_hv_bms_mainboard_rx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_hv_bms_cellboard_openblt_tx_0 = can_oneshot;
+constexpr int32_t can_primary_cycle_time_hv_bms_cellboard_openblt_rx_0 = can_oneshot;
+constexpr int32_t can_primary_cycle_time_hv_bms_cellboard_openblt_tx_1 = can_oneshot;
+constexpr int32_t can_primary_cycle_time_hv_bms_cellboard_openblt_rx_1 = can_oneshot;
+constexpr int32_t can_primary_cycle_time_hv_bms_cellboard_openblt_tx_2 = can_oneshot;
+constexpr int32_t can_primary_cycle_time_hv_bms_cellboard_openblt_rx_2 = can_oneshot;
+constexpr int32_t can_primary_cycle_time_hv_bms_cellboard_openblt_tx_3 = can_oneshot;
+constexpr int32_t can_primary_cycle_time_hv_bms_cellboard_openblt_rx_3 = can_oneshot;
+constexpr int32_t can_primary_cycle_time_hv_bms_cellboard_openblt_tx_4 = can_oneshot;
+constexpr int32_t can_primary_cycle_time_hv_bms_cellboard_openblt_rx_4 = can_oneshot;
+constexpr int32_t can_primary_cycle_time_hv_bms_cellboard_openblt_tx_5 = can_oneshot;
+constexpr int32_t can_primary_cycle_time_hv_bms_cellboard_openblt_rx_5 = can_oneshot;
+constexpr int32_t can_primary_cycle_time_steering_wheel_flash = can_oneshot;
+constexpr int32_t can_primary_cycle_time_steering_wheel_openblt_tx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_steering_wheel_openblt_rx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_steering_wheel_version = can_oneshot;
+constexpr int32_t can_primary_cycle_time_steering_wheel_set_ecu_status = can_oneshot;
 
 /*! @} */
 
@@ -136,6 +220,29 @@ enum CanPrimaryPedalsThrottleStatus : uint8_t {
     CAN_PRIMARY_PEDALS_THROTTLE_STATUS_IMPLAUSIBILITY_RECOVERABLE = 1,
     CAN_PRIMARY_PEDALS_THROTTLE_STATUS_IMPLAUSIBILITY_ERROR = 2,
     CAN_PRIMARY_PEDALS_THROTTLE_STATUS_CALLBACK_ERROR = 3,
+};
+
+/*!
+ * \brief Enum for signal 'cellboardId' in message 'HV_BMS_FLASH'
+ *
+ */
+enum CanPrimaryHvBmsFlashCellboardid : uint8_t {
+    CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_0 = 0,
+    CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_1 = 1,
+    CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_2 = 2,
+    CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_3 = 3,
+    CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_4 = 4,
+    CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_5 = 5,
+};
+
+/*!
+ * \brief Enum for signal 'targetStatus' in message 'STEERING_WHEEL_SET_ECU_STATUS'
+ *
+ */
+enum CanPrimarySteeringWheelSetEcuStatusTargetstatus : uint8_t {
+    CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_IDLE = 0,
+    CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_READY = 1,
+    CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_DRIVE = 2,
 };
 
 /*! @} */
@@ -233,6 +340,24 @@ struct CAN_PACKING CanPrimaryEcuStatus {
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t name;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: ECU_SET_HV_BMS_STATUS
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryEcuSetHvBmsStatus {
+
+    /*!
+ * \brief targetStatus
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t targetstatus;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -367,22 +492,334 @@ struct CAN_PACKING CanPrimaryPedalsBrake {
     float travel_pct;
 
     /*!
- * \brief pressure_front_bar
+ * \brief pressureFront_bar
  *
  * \details None [bar]
  *
  *  Scale: 0.001, Offset: None
  */
-    float pressure_front_bar;
+    float pressurefront_bar;
 
     /*!
- * \brief pressure_rear_bar
+ * \brief pressureRear_bar
  *
  * \details None [bar]
  *
  *  Scale: 0.001, Offset: None
  */
-    float pressure_rear_bar;
+    float pressurerear_bar;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: HV_BMS_FLASH
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryHvBmsFlash {
+
+    /*!
+ * \brief forward_bool
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t forward_bool;
+
+    /*!
+ * \brief cellboardId
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t cellboardid;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: HV_BMS_MAINBOARD_TX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryHvBmsMainboardTx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: HV_BMS_MAINBOARD_RX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryHvBmsMainboardRx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: HV_BMS_CELLBOARD_OPENBLT_TX_0
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltTx0 {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: HV_BMS_CELLBOARD_OPENBLT_RX_0
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltRx0 {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: HV_BMS_CELLBOARD_OPENBLT_TX_1
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltTx1 {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: HV_BMS_CELLBOARD_OPENBLT_RX_1
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltRx1 {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: HV_BMS_CELLBOARD_OPENBLT_TX_2
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltTx2 {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: HV_BMS_CELLBOARD_OPENBLT_RX_2
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltRx2 {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: HV_BMS_CELLBOARD_OPENBLT_TX_3
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltTx3 {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: HV_BMS_CELLBOARD_OPENBLT_RX_3
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltRx3 {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: HV_BMS_CELLBOARD_OPENBLT_TX_4
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltTx4 {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: HV_BMS_CELLBOARD_OPENBLT_RX_4
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltRx4 {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: HV_BMS_CELLBOARD_OPENBLT_TX_5
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltTx5 {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: HV_BMS_CELLBOARD_OPENBLT_RX_5
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltRx5 {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: STEERING_WHEEL_FLASH
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimarySteeringWheelFlash {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: STEERING_WHEEL_OPENBLT_TX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimarySteeringWheelOpenbltTx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: STEERING_WHEEL_OPENBLT_RX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimarySteeringWheelOpenbltRx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: STEERING_WHEEL_VERSION
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimarySteeringWheelVersion {
+
+    /*!
+ * \brief buildTime_s
+ *
+ * \details None [s]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint32_t buildtime_s;
+
+    /*!
+ * \brief canlibBuildTime_s
+ *
+ * \details None [s]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint32_t canlibbuildtime_s;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t *timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: STEERING_WHEEL_SET_ECU_STATUS
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimarySteeringWheelSetEcuStatus {
+
+    /*!
+ * \brief targetStatus
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t targetstatus;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t *timestamp;
 #endif
@@ -397,11 +834,32 @@ union CAN_PACKING CanPrimaryMessages {
     struct CanPrimaryTelemetryStatus telemetry_status;
     struct CanPrimaryEcuVersion ecu_version;
     struct CanPrimaryEcuStatus ecu_status;
+    struct CanPrimaryEcuSetHvBmsStatus ecu_set_hv_bms_status;
     struct CanPrimaryPedalsVersion pedals_version;
     struct CanPrimaryPedalsStatus pedals_status;
     struct CanPrimaryPedalsApps pedals_apps;
     struct CanPrimaryPedalsThrottle pedals_throttle;
     struct CanPrimaryPedalsBrake pedals_brake;
+    struct CanPrimaryHvBmsFlash hv_bms_flash;
+    struct CanPrimaryHvBmsMainboardTx hv_bms_mainboard_tx;
+    struct CanPrimaryHvBmsMainboardRx hv_bms_mainboard_rx;
+    struct CanPrimaryHvBmsCellboardOpenbltTx0 hv_bms_cellboard_openblt_tx_0;
+    struct CanPrimaryHvBmsCellboardOpenbltRx0 hv_bms_cellboard_openblt_rx_0;
+    struct CanPrimaryHvBmsCellboardOpenbltTx1 hv_bms_cellboard_openblt_tx_1;
+    struct CanPrimaryHvBmsCellboardOpenbltRx1 hv_bms_cellboard_openblt_rx_1;
+    struct CanPrimaryHvBmsCellboardOpenbltTx2 hv_bms_cellboard_openblt_tx_2;
+    struct CanPrimaryHvBmsCellboardOpenbltRx2 hv_bms_cellboard_openblt_rx_2;
+    struct CanPrimaryHvBmsCellboardOpenbltTx3 hv_bms_cellboard_openblt_tx_3;
+    struct CanPrimaryHvBmsCellboardOpenbltRx3 hv_bms_cellboard_openblt_rx_3;
+    struct CanPrimaryHvBmsCellboardOpenbltTx4 hv_bms_cellboard_openblt_tx_4;
+    struct CanPrimaryHvBmsCellboardOpenbltRx4 hv_bms_cellboard_openblt_rx_4;
+    struct CanPrimaryHvBmsCellboardOpenbltTx5 hv_bms_cellboard_openblt_tx_5;
+    struct CanPrimaryHvBmsCellboardOpenbltRx5 hv_bms_cellboard_openblt_rx_5;
+    struct CanPrimarySteeringWheelFlash steering_wheel_flash;
+    struct CanPrimarySteeringWheelOpenbltTx steering_wheel_openblt_tx;
+    struct CanPrimarySteeringWheelOpenbltRx steering_wheel_openblt_rx;
+    struct CanPrimarySteeringWheelVersion steering_wheel_version;
+    struct CanPrimarySteeringWheelSetEcuStatus steering_wheel_set_ecu_status;
 };
 
 constexpr size_t can_primary_max_size = sizeof(union CanPrimaryMessages);
