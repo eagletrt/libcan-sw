@@ -71,6 +71,29 @@
         }
       ]
     },
+    "HvBmsImdStatus": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "SHORT_CIRCUIT"
+        },
+        {
+          "name": "NORMAL"
+        },
+        {
+          "name": "UNDER_VOLTAGE"
+        },
+        {
+          "name": "START_MEASURE"
+        },
+        {
+          "name": "DEVICE_ERROR"
+        },
+        {
+          "name": "EARTH_FAULT"
+        }
+      ]
+    },
     "PedalsStatus": {
       "type": "enum",
       "items": [
@@ -514,6 +537,185 @@
       "signals": []
     },
     {
+      "name": "HV_BMS_TS_VOLTAGE",
+      "priority": "safety_monitoring",
+      "sender": "HvBms",
+      "signals": [
+        {
+          "name": "pack_V",
+          "type": "float",
+          "length": 16,
+          "min": 0,
+          "max": 460,
+          "unit": "V"
+        },
+        {
+          "name": "cellSum_V",
+          "type": "float",
+          "length": 16,
+          "min": 0,
+          "max": 460,
+          "unit": "V"
+        },
+        {
+          "name": "bus_V",
+          "type": "float",
+          "length": 16,
+          "min": 0,
+          "max": 460,
+          "unit": "V"
+        }
+      ]
+    },
+    {
+      "name": "HV_BMS_CELLBOARD_VOLTAGES_INFO",
+      "priority": "safety_monitoring",
+      "sender": "HvBms",
+      "signals": [
+        {
+          "name": "max_V",
+          "type": "float",
+          "length": 16,
+          "scale": 0.001,
+          "min": 0,
+          "max": 5,
+          "unit": "V"
+        },
+        {
+          "name": "min_V",
+          "type": "float",
+          "length": 16,
+          "scale": 0.001,
+          "min": 0,
+          "max": 5,
+          "unit": "V"
+        },
+        {
+          "name": "delta_V",
+          "type": "float",
+          "length": 16,
+          "min": 0,
+          "max": 460,
+          "unit": "V"
+        },
+        {
+          "name": "average_V",
+          "type": "float",
+          "length": 16,
+          "scale": 0.001,
+          "min": 0,
+          "max": 5,
+          "unit": "V"
+        }
+      ]
+    },
+    {
+      "name": "HV_BMS_CELLBOARD_TEMPERATURES_INFO",
+      "priority": "safety_monitoring",
+      "sender": "HvBms",
+      "signals": [
+        {
+          "name": "max_C",
+          "type": "float",
+          "length": 16,
+          "scale": 0.1,
+          "min": -20,
+          "max": 80,
+          "unit": "C"
+        },
+        {
+          "name": "min_C",
+          "type": "float",
+          "length": 16,
+          "scale": 0.1,
+          "min": -20,
+          "max": 80,
+          "unit": "C"
+        },
+        {
+          "name": "average_C",
+          "type": "float",
+          "length": 16,
+          "scale": 0.1,
+          "min": -20,
+          "max": 80,
+          "unit": "C"
+        }
+      ]
+    },
+    {
+      "name": "HV_BMS_CURRENT",
+      "priority": "safety_monitoring",
+      "sender": "HvBms",
+      "signals": [
+        {
+          "name": "current_A",
+          "type": "float",
+          "scale": 0.001,
+          "min": -39,
+          "max": 135,
+          "unit": "A"
+        }
+      ]
+    },
+    {
+      "name": "HV_BMS_POWER",
+      "priority": "safety_monitoring",
+      "sender": "HvBms",
+      "signals": [
+        {
+          "name": "power_kW",
+          "type": "float",
+          "min": -100,
+          "max": 100,
+          "unit": "kW"
+        }
+      ]
+    },
+    {
+      "name": "HV_BMS_IMD",
+      "priority": "safety_monitoring",
+      "sender": "HvBms",
+      "signals": [
+        {
+          "name": "status",
+          "type": "HvBmsImdStatus"
+        },
+        {
+          "name": "frequency_Hz",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 60,
+          "unit": "Hz"
+        },
+        {
+          "name": "dutyCycle_pct",
+          "type": "float",
+          "length": 8,
+          "scale": 0.01,
+          "min": 0,
+          "max": 1,
+          "unit": "pct"
+        },
+        {
+          "name": "details",
+          "type": "uint16"
+        },
+        {
+          "name": "fault_bool",
+          "type": "bool",
+          "length": 1,
+          "unit": "bool"
+        },
+        {
+          "name": "period_ms",
+          "type": "uint8",
+          "unit": "ms"
+        }
+      ]
+    },
+    {
       "name": "HV_BMS_FEEDBACK_STATUS",
       "priority": "monitoring",
       "sender": "HvBms",
@@ -591,13 +793,13 @@
           "length": 1
         },
         {
-          "name": "TspOver60V",
+          "name": "tspOver60V",
           "type": "HvBmsFeedbackStatus",
           "bitfield": true,
           "length": 1
         },
         {
-          "name": "ImdFault",
+          "name": "imdFault",
           "type": "HvBmsFeedbackStatus",
           "bitfield": true,
           "length": 1
@@ -609,34 +811,215 @@
           "length": 1
         },
         {
-          "name": "SDEnd",
+          "name": "sdEnd",
           "type": "HvBmsFeedbackStatus",
           "bitfield": true,
           "length": 1
         },
         {
-          "name": "SDOut",
+          "name": "sdOut",
           "type": "HvBmsFeedbackStatus",
           "bitfield": true,
           "length": 1
         },
         {
-          "name": "SDIn",
+          "name": "sdIn",
           "type": "HvBmsFeedbackStatus",
           "bitfield": true,
           "length": 1
         },
         {
-          "name": "SDBms",
+          "name": "sdBms",
           "type": "HvBmsFeedbackStatus",
           "bitfield": true,
           "length": 1
         },
         {
-          "name": "SDImd",
+          "name": "sdImd",
           "type": "HvBmsFeedbackStatus",
           "bitfield": true,
           "length": 1
+        }
+      ]
+    },
+    {
+      "name": "HV_BMS_FEEDBACK_TS_VOLTAGE",
+      "priority": "monitoring",
+      "sender": "HvBms",
+      "signals": [
+        {
+          "name": "airnStatus_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
+        },
+        {
+          "name": "airnGate_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
+        },
+        {
+          "name": "prechargeStatus_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
+        },
+        {
+          "name": "airpStatus_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
+        },
+        {
+          "name": "airpGate_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
+        },
+        {
+          "name": "tsOver60V_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
+        },
+        {
+          "name": "tspOver60V_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
+        }
+      ]
+    },
+    {
+      "name": "HV_BMS_FEEDBACK_SD_VOLTAGE",
+      "priority": "monitoring",
+      "sender": "HvBms",
+      "signals": [
+        {
+          "name": "sdEnd_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
+        },
+        {
+          "name": "sdOut_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
+        },
+        {
+          "name": "sdIn_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
+        },
+        {
+          "name": "sdBms_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
+        },
+        {
+          "name": "sdImd_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
+        }
+      ]
+    },
+    {
+      "name": "HV_BMS_FEEDBACK_MISC_VOLTAGE",
+      "priority": "monitoring",
+      "sender": "HvBms",
+      "signals": [
+        {
+          "name": "implausibility_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
+        },
+        {
+          "name": "imdCockpit_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
+        },
+        {
+          "name": "tsalGreenFaultLatched_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
+        },
+        {
+          "name": "bmsCockpit_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
+        },
+        {
+          "name": "extLatched_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
+        },
+        {
+          "name": "tsalGreen_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
+        },
+        {
+          "name": "imdFault_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
+        },
+        {
+          "name": "checkMux_V",
+          "type": "float",
+          "length": 8,
+          "min": 0,
+          "max": 3.3,
+          "unit": "V"
         }
       ]
     },
@@ -786,6 +1169,24 @@
         {
           "name": "targetStatus",
           "type": "EcuTargetStatus"
+        }
+      ]
+    },
+    {
+      "name": "STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS",
+      "priority": "action",
+      "sender": "SteeringWheel",
+      "signals": [
+        {
+          "name": "targetStatus",
+          "type": "bool"
+        },
+        {
+          "name": "threshold",
+          "type": "uint16",
+          "scale": 1,
+          "min": 5,
+          "max": 200
         }
       ]
     }
