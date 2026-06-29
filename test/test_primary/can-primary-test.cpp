@@ -38,8 +38,40 @@
 #define CAN_PRIMARY_TEST_HV_BMS_STATUS_NAME_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_VERSION_BUILDTIME_S_MIN (CAN_PRIMARY_TEST_UINT32_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_VERSION_CANLIBBUILDTIME_S_MIN (CAN_PRIMARY_TEST_UINT32_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VERSION_ID_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VERSION_BUILDTIME_S_MIN (CAN_PRIMARY_TEST_UINT32_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VERSION_CANLIBBUILDTIME_S_MIN (CAN_PRIMARY_TEST_UINT32_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_FLASH_FORWARD_BOOL_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_FLASH_CELLBOARDID_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_CELLBOARDID_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCING_BOOL_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORCANCOMM_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORLTCCOMM_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERROROPENWIRE_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM0_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM1_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM2_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM3_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM4_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM5_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL0_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL1_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL2_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL3_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL4_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL5_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL6_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL7_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL8_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL9_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL10_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL11_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL12_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL13_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL14_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL15_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL16_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL17_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
@@ -151,8 +183,40 @@
 #define CAN_PRIMARY_TEST_HV_BMS_STATUS_NAME_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_VERSION_BUILDTIME_S_MAX (static_cast<uint32_t>(4294967295))
 #define CAN_PRIMARY_TEST_HV_BMS_VERSION_CANLIBBUILDTIME_S_MAX (static_cast<uint32_t>(4294967295))
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VERSION_ID_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VERSION_BUILDTIME_S_MAX (static_cast<uint32_t>(536870911))
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VERSION_CANLIBBUILDTIME_S_MAX (static_cast<uint32_t>(4294967295))
 #define CAN_PRIMARY_TEST_HV_BMS_FLASH_FORWARD_BOOL_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_FLASH_CELLBOARDID_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_CELLBOARDID_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCING_BOOL_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORCANCOMM_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORLTCCOMM_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERROROPENWIRE_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM0_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM1_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM2_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM3_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM4_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM5_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL0_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL1_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL2_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL3_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL4_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL5_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL6_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL7_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL8_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL9_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL10_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL11_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL12_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL13_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL14_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL15_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL16_MAX (static_cast<uint8_t>(1))
+#define CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL17_MAX (static_cast<uint8_t>(1))
 #define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_MAX (460.0f)
 #define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_MAX (460.0f)
 #define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_MAX (460.0f)
@@ -341,6 +405,10 @@ TEST(CanPrimaryTestIdIsValidTest,
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION)));
 }
 TEST(CanPrimaryTestIdIsValidTest,
+     HvBmsCellboardVersionIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VERSION)));
+}
+TEST(CanPrimaryTestIdIsValidTest,
      HvBmsFlashIdTest) {
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH)));
 }
@@ -399,6 +467,10 @@ TEST(CanPrimaryTestIdIsValidTest,
 TEST(CanPrimaryTestIdIsValidTest,
      HvBmsCellboardOpenbltRx5IdTest) {
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5)));
+}
+TEST(CanPrimaryTestIdIsValidTest,
+     HvBmsBalancingStatusIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_BALANCING_STATUS)));
 }
 TEST(CanPrimaryTestIdIsValidTest,
      HvBmsTsVoltageIdTest) {
@@ -530,6 +602,10 @@ TEST(CanPrimaryTestIndexIsValidTest,
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_VERSION));
 }
 TEST(CanPrimaryTestIndexIsValidTest,
+     HvBmsCellboardVersionIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VERSION));
+}
+TEST(CanPrimaryTestIndexIsValidTest,
      HvBmsFlashIndexTest) {
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FLASH));
 }
@@ -588,6 +664,10 @@ TEST(CanPrimaryTestIndexIsValidTest,
 TEST(CanPrimaryTestIndexIsValidTest,
      HvBmsCellboardOpenbltRx5IndexTest) {
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_5));
+}
+TEST(CanPrimaryTestIndexIsValidTest,
+     HvBmsBalancingStatusIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_BALANCING_STATUS));
 }
 TEST(CanPrimaryTestIndexIsValidTest,
      HvBmsTsVoltageIndexTest) {
@@ -735,6 +815,11 @@ TEST(CanPrimaryTestIndexFromIdTest,
               CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_VERSION);
 }
 TEST(CanPrimaryTestIndexFromIdTest,
+     HvBmsCellboardVersionIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VERSION)),
+              CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VERSION);
+}
+TEST(CanPrimaryTestIndexFromIdTest,
      HvBmsFlashIdTest) {
     EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH)),
               CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FLASH);
@@ -808,6 +893,11 @@ TEST(CanPrimaryTestIndexFromIdTest,
      HvBmsCellboardOpenbltRx5IdTest) {
     EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5)),
               CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_5);
+}
+TEST(CanPrimaryTestIndexFromIdTest,
+     HvBmsBalancingStatusIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_BALANCING_STATUS)),
+              CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_BALANCING_STATUS);
 }
 TEST(CanPrimaryTestIndexFromIdTest,
      HvBmsTsVoltageIdTest) {
@@ -971,6 +1061,11 @@ TEST(CanPrimaryTestIdFromIndexTest,
               CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION);
 }
 TEST(CanPrimaryTestIdFromIndexTest,
+     HvBmsCellboardVersionIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VERSION),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VERSION);
+}
+TEST(CanPrimaryTestIdFromIndexTest,
      HvBmsFlashIndexTest) {
     EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FLASH),
               CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH);
@@ -1044,6 +1139,11 @@ TEST(CanPrimaryTestIdFromIndexTest,
      HvBmsCellboardOpenbltRx5IndexTest) {
     EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_5),
               CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5);
+}
+TEST(CanPrimaryTestIdFromIndexTest,
+     HvBmsBalancingStatusIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_BALANCING_STATUS),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_BALANCING_STATUS);
 }
 TEST(CanPrimaryTestIdFromIndexTest,
      HvBmsTsVoltageIndexTest) {
@@ -3160,6 +3260,100 @@ TEST(CanPrimaryTestSerializeDeserializeTest,
     delete u1;
 }
 TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardVersionMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_cellboard_version.id =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VERSION_ID_MIN;
+    u1->hv_bms_cellboard_version.buildtime_s =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VERSION_BUILDTIME_S_MIN;
+    u1->hv_bms_cellboard_version.canlibbuildtime_s =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VERSION_CANLIBBUILDTIME_S_MIN;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VERSION, dst_p, u2);
+    EXPECT_EQ(u1->hv_bms_cellboard_version.id,
+              u2->hv_bms_cellboard_version.id);
+    EXPECT_EQ(u1->hv_bms_cellboard_version.buildtime_s,
+              u2->hv_bms_cellboard_version.buildtime_s);
+    EXPECT_EQ(u1->hv_bms_cellboard_version.canlibbuildtime_s,
+              u2->hv_bms_cellboard_version.canlibbuildtime_s);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardVersionMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_cellboard_version.id =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VERSION_ID_MAX;
+    u1->hv_bms_cellboard_version.buildtime_s =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VERSION_BUILDTIME_S_MAX;
+    u1->hv_bms_cellboard_version.canlibbuildtime_s =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VERSION_CANLIBBUILDTIME_S_MAX;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VERSION, dst_p, u2);
+    EXPECT_EQ(u1->hv_bms_cellboard_version.id,
+              u2->hv_bms_cellboard_version.id);
+    EXPECT_EQ(u1->hv_bms_cellboard_version.buildtime_s,
+              u2->hv_bms_cellboard_version.buildtime_s);
+    EXPECT_EQ(u1->hv_bms_cellboard_version.canlibbuildtime_s,
+              u2->hv_bms_cellboard_version.canlibbuildtime_s);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardVersionUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VERSION, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardVersionOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VERSION, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardVersionMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VERSION, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
      HvBmsFlashMinimum) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->hv_bms_flash.forward_bool =
@@ -3240,6 +3434,308 @@ TEST(CanPrimaryTestSerializeDeserializeTest,
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
     (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FLASH, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsBalancingStatusMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_balancing_status.cellboardid =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_CELLBOARDID_MIN;
+    u1->hv_bms_balancing_status.balancing_bool =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCING_BOOL_MIN;
+    u1->hv_bms_balancing_status.errorcancomm =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORCANCOMM_MIN;
+    u1->hv_bms_balancing_status.errorltccomm =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORLTCCOMM_MIN;
+    u1->hv_bms_balancing_status.erroropenwire =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERROROPENWIRE_MIN;
+    u1->hv_bms_balancing_status.errortempcomm0 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM0_MIN;
+    u1->hv_bms_balancing_status.errortempcomm1 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM1_MIN;
+    u1->hv_bms_balancing_status.errortempcomm2 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM2_MIN;
+    u1->hv_bms_balancing_status.errortempcomm3 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM3_MIN;
+    u1->hv_bms_balancing_status.errortempcomm4 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM4_MIN;
+    u1->hv_bms_balancing_status.errortempcomm5 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM5_MIN;
+    u1->hv_bms_balancing_status.balancingcell0 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL0_MIN;
+    u1->hv_bms_balancing_status.balancingcell1 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL1_MIN;
+    u1->hv_bms_balancing_status.balancingcell2 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL2_MIN;
+    u1->hv_bms_balancing_status.balancingcell3 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL3_MIN;
+    u1->hv_bms_balancing_status.balancingcell4 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL4_MIN;
+    u1->hv_bms_balancing_status.balancingcell5 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL5_MIN;
+    u1->hv_bms_balancing_status.balancingcell6 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL6_MIN;
+    u1->hv_bms_balancing_status.balancingcell7 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL7_MIN;
+    u1->hv_bms_balancing_status.balancingcell8 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL8_MIN;
+    u1->hv_bms_balancing_status.balancingcell9 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL9_MIN;
+    u1->hv_bms_balancing_status.balancingcell10 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL10_MIN;
+    u1->hv_bms_balancing_status.balancingcell11 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL11_MIN;
+    u1->hv_bms_balancing_status.balancingcell12 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL12_MIN;
+    u1->hv_bms_balancing_status.balancingcell13 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL13_MIN;
+    u1->hv_bms_balancing_status.balancingcell14 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL14_MIN;
+    u1->hv_bms_balancing_status.balancingcell15 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL15_MIN;
+    u1->hv_bms_balancing_status.balancingcell16 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL16_MIN;
+    u1->hv_bms_balancing_status.balancingcell17 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL17_MIN;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_BALANCING_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_BALANCING_STATUS, dst_p, u2);
+    EXPECT_EQ(u1->hv_bms_balancing_status.cellboardid,
+              u2->hv_bms_balancing_status.cellboardid);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancing_bool,
+              u2->hv_bms_balancing_status.balancing_bool);
+    EXPECT_EQ(u1->hv_bms_balancing_status.errorcancomm,
+              u2->hv_bms_balancing_status.errorcancomm);
+    EXPECT_EQ(u1->hv_bms_balancing_status.errorltccomm,
+              u2->hv_bms_balancing_status.errorltccomm);
+    EXPECT_EQ(u1->hv_bms_balancing_status.erroropenwire,
+              u2->hv_bms_balancing_status.erroropenwire);
+    EXPECT_EQ(u1->hv_bms_balancing_status.errortempcomm0,
+              u2->hv_bms_balancing_status.errortempcomm0);
+    EXPECT_EQ(u1->hv_bms_balancing_status.errortempcomm1,
+              u2->hv_bms_balancing_status.errortempcomm1);
+    EXPECT_EQ(u1->hv_bms_balancing_status.errortempcomm2,
+              u2->hv_bms_balancing_status.errortempcomm2);
+    EXPECT_EQ(u1->hv_bms_balancing_status.errortempcomm3,
+              u2->hv_bms_balancing_status.errortempcomm3);
+    EXPECT_EQ(u1->hv_bms_balancing_status.errortempcomm4,
+              u2->hv_bms_balancing_status.errortempcomm4);
+    EXPECT_EQ(u1->hv_bms_balancing_status.errortempcomm5,
+              u2->hv_bms_balancing_status.errortempcomm5);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell0,
+              u2->hv_bms_balancing_status.balancingcell0);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell1,
+              u2->hv_bms_balancing_status.balancingcell1);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell2,
+              u2->hv_bms_balancing_status.balancingcell2);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell3,
+              u2->hv_bms_balancing_status.balancingcell3);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell4,
+              u2->hv_bms_balancing_status.balancingcell4);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell5,
+              u2->hv_bms_balancing_status.balancingcell5);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell6,
+              u2->hv_bms_balancing_status.balancingcell6);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell7,
+              u2->hv_bms_balancing_status.balancingcell7);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell8,
+              u2->hv_bms_balancing_status.balancingcell8);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell9,
+              u2->hv_bms_balancing_status.balancingcell9);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell10,
+              u2->hv_bms_balancing_status.balancingcell10);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell11,
+              u2->hv_bms_balancing_status.balancingcell11);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell12,
+              u2->hv_bms_balancing_status.balancingcell12);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell13,
+              u2->hv_bms_balancing_status.balancingcell13);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell14,
+              u2->hv_bms_balancing_status.balancingcell14);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell15,
+              u2->hv_bms_balancing_status.balancingcell15);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell16,
+              u2->hv_bms_balancing_status.balancingcell16);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell17,
+              u2->hv_bms_balancing_status.balancingcell17);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsBalancingStatusMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_balancing_status.cellboardid =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_CELLBOARDID_MAX;
+    u1->hv_bms_balancing_status.balancing_bool =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCING_BOOL_MAX;
+    u1->hv_bms_balancing_status.errorcancomm =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORCANCOMM_MAX;
+    u1->hv_bms_balancing_status.errorltccomm =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORLTCCOMM_MAX;
+    u1->hv_bms_balancing_status.erroropenwire =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERROROPENWIRE_MAX;
+    u1->hv_bms_balancing_status.errortempcomm0 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM0_MAX;
+    u1->hv_bms_balancing_status.errortempcomm1 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM1_MAX;
+    u1->hv_bms_balancing_status.errortempcomm2 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM2_MAX;
+    u1->hv_bms_balancing_status.errortempcomm3 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM3_MAX;
+    u1->hv_bms_balancing_status.errortempcomm4 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM4_MAX;
+    u1->hv_bms_balancing_status.errortempcomm5 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_ERRORTEMPCOMM5_MAX;
+    u1->hv_bms_balancing_status.balancingcell0 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL0_MAX;
+    u1->hv_bms_balancing_status.balancingcell1 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL1_MAX;
+    u1->hv_bms_balancing_status.balancingcell2 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL2_MAX;
+    u1->hv_bms_balancing_status.balancingcell3 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL3_MAX;
+    u1->hv_bms_balancing_status.balancingcell4 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL4_MAX;
+    u1->hv_bms_balancing_status.balancingcell5 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL5_MAX;
+    u1->hv_bms_balancing_status.balancingcell6 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL6_MAX;
+    u1->hv_bms_balancing_status.balancingcell7 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL7_MAX;
+    u1->hv_bms_balancing_status.balancingcell8 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL8_MAX;
+    u1->hv_bms_balancing_status.balancingcell9 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL9_MAX;
+    u1->hv_bms_balancing_status.balancingcell10 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL10_MAX;
+    u1->hv_bms_balancing_status.balancingcell11 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL11_MAX;
+    u1->hv_bms_balancing_status.balancingcell12 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL12_MAX;
+    u1->hv_bms_balancing_status.balancingcell13 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL13_MAX;
+    u1->hv_bms_balancing_status.balancingcell14 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL14_MAX;
+    u1->hv_bms_balancing_status.balancingcell15 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL15_MAX;
+    u1->hv_bms_balancing_status.balancingcell16 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL16_MAX;
+    u1->hv_bms_balancing_status.balancingcell17 =
+        CAN_PRIMARY_TEST_HV_BMS_BALANCING_STATUS_BALANCINGCELL17_MAX;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_BALANCING_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_BALANCING_STATUS, dst_p, u2);
+    EXPECT_EQ(u1->hv_bms_balancing_status.cellboardid,
+              u2->hv_bms_balancing_status.cellboardid);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancing_bool,
+              u2->hv_bms_balancing_status.balancing_bool);
+    EXPECT_EQ(u1->hv_bms_balancing_status.errorcancomm,
+              u2->hv_bms_balancing_status.errorcancomm);
+    EXPECT_EQ(u1->hv_bms_balancing_status.errorltccomm,
+              u2->hv_bms_balancing_status.errorltccomm);
+    EXPECT_EQ(u1->hv_bms_balancing_status.erroropenwire,
+              u2->hv_bms_balancing_status.erroropenwire);
+    EXPECT_EQ(u1->hv_bms_balancing_status.errortempcomm0,
+              u2->hv_bms_balancing_status.errortempcomm0);
+    EXPECT_EQ(u1->hv_bms_balancing_status.errortempcomm1,
+              u2->hv_bms_balancing_status.errortempcomm1);
+    EXPECT_EQ(u1->hv_bms_balancing_status.errortempcomm2,
+              u2->hv_bms_balancing_status.errortempcomm2);
+    EXPECT_EQ(u1->hv_bms_balancing_status.errortempcomm3,
+              u2->hv_bms_balancing_status.errortempcomm3);
+    EXPECT_EQ(u1->hv_bms_balancing_status.errortempcomm4,
+              u2->hv_bms_balancing_status.errortempcomm4);
+    EXPECT_EQ(u1->hv_bms_balancing_status.errortempcomm5,
+              u2->hv_bms_balancing_status.errortempcomm5);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell0,
+              u2->hv_bms_balancing_status.balancingcell0);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell1,
+              u2->hv_bms_balancing_status.balancingcell1);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell2,
+              u2->hv_bms_balancing_status.balancingcell2);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell3,
+              u2->hv_bms_balancing_status.balancingcell3);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell4,
+              u2->hv_bms_balancing_status.balancingcell4);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell5,
+              u2->hv_bms_balancing_status.balancingcell5);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell6,
+              u2->hv_bms_balancing_status.balancingcell6);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell7,
+              u2->hv_bms_balancing_status.balancingcell7);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell8,
+              u2->hv_bms_balancing_status.balancingcell8);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell9,
+              u2->hv_bms_balancing_status.balancingcell9);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell10,
+              u2->hv_bms_balancing_status.balancingcell10);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell11,
+              u2->hv_bms_balancing_status.balancingcell11);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell12,
+              u2->hv_bms_balancing_status.balancingcell12);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell13,
+              u2->hv_bms_balancing_status.balancingcell13);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell14,
+              u2->hv_bms_balancing_status.balancingcell14);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell15,
+              u2->hv_bms_balancing_status.balancingcell15);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell16,
+              u2->hv_bms_balancing_status.balancingcell16);
+    EXPECT_EQ(u1->hv_bms_balancing_status.balancingcell17,
+              u2->hv_bms_balancing_status.balancingcell17);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsBalancingStatusUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_BALANCING_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_BALANCING_STATUS, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsBalancingStatusOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_BALANCING_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_BALANCING_STATUS, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsBalancingStatusMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_BALANCING_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_BALANCING_STATUS, dst_p, u2);
 
     delete u2;
     delete[] dst_p;

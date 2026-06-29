@@ -33,6 +33,7 @@ bool can_primary_api_id_is_valid(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_BRAKE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_MAINBOARD_TX:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_MAINBOARD_RX:
@@ -48,6 +49,7 @@ bool can_primary_api_id_is_valid(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_4:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_5:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_BALANCING_STATUS:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO:
@@ -113,6 +115,8 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_STATUS;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION:
             return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_VERSION;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VERSION:
+            return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VERSION;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH:
             return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FLASH;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_MAINBOARD_TX:
@@ -143,6 +147,8 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_TX_5;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5:
             return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_5;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_BALANCING_STATUS:
+            return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_BALANCING_STATUS;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE:
             return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES:
@@ -217,6 +223,8 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS;
         case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_VERSION:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION;
+        case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VERSION:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VERSION;
         case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FLASH:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH;
         case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_MAINBOARD_TX:
@@ -247,6 +255,8 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_5;
         case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_5:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5;
+        case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_BALANCING_STATUS:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_BALANCING_STATUS;
         case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE;
         case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES:
@@ -1503,6 +1513,21 @@ int can_primary_api_serialize_from_id(
             return can_primary_byte_size_hv_bms_version;
         }
 
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VERSION: {
+
+            memset(dst_p, 0, 8);
+            dst_p[0] |= int_pack_left_shift_u8(data->hv_bms_cellboard_version.id, 0u, 0x07U);
+            dst_p[0] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->hv_bms_cellboard_version.buildtime_s, (uint32_t)(536870911)), 3u, 0xf8U);
+            dst_p[1] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->hv_bms_cellboard_version.buildtime_s, (uint32_t)(536870911)), 5u, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->hv_bms_cellboard_version.buildtime_s, (uint32_t)(536870911)), 13u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->hv_bms_cellboard_version.buildtime_s, (uint32_t)(536870911)), 21u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->hv_bms_cellboard_version.canlibbuildtime_s, (uint32_t)(4294967295)), 0u, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->hv_bms_cellboard_version.canlibbuildtime_s, (uint32_t)(4294967295)), 8u, 0xffU);
+            dst_p[6] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->hv_bms_cellboard_version.canlibbuildtime_s, (uint32_t)(4294967295)), 16u, 0xffU);
+            dst_p[7] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->hv_bms_cellboard_version.canlibbuildtime_s, (uint32_t)(4294967295)), 24u, 0xffU);
+            return can_primary_byte_size_hv_bms_cellboard_version;
+        }
+
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH: {
 
             memset(dst_p, 0, 1);
@@ -1593,6 +1618,41 @@ int can_primary_api_serialize_from_id(
             (void)dst_p;
             (void)data;
             return can_primary_byte_size_hv_bms_cellboard_openblt_rx_5;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_BALANCING_STATUS: {
+
+            memset(dst_p, 0, 4);
+            dst_p[0] |= int_pack_left_shift_u8(data->hv_bms_balancing_status.cellboardid, 0u, 0x07U);
+            dst_p[0] |= int_pack_left_shift_u8(data->hv_bms_balancing_status.balancing_bool, 3u, 0x08U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.errorcancomm, (uint8_t)(1)), 4u, 0x10U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.errorltccomm, (uint8_t)(1)), 5u, 0x20U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.erroropenwire, (uint8_t)(1)), 6u, 0x40U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.errortempcomm0, (uint8_t)(1)), 7u, 0x80U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.errortempcomm1, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.errortempcomm2, (uint8_t)(1)), 1u, 0x02U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.errortempcomm3, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.errortempcomm4, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.errortempcomm5, (uint8_t)(1)), 4u, 0x10U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.balancingcell0, (uint8_t)(1)), 5u, 0x20U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.balancingcell1, (uint8_t)(1)), 6u, 0x40U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.balancingcell2, (uint8_t)(1)), 7u, 0x80U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.balancingcell3, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.balancingcell4, (uint8_t)(1)), 1u, 0x02U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.balancingcell5, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.balancingcell6, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.balancingcell7, (uint8_t)(1)), 4u, 0x10U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.balancingcell8, (uint8_t)(1)), 5u, 0x20U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.balancingcell9, (uint8_t)(1)), 6u, 0x40U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.balancingcell10, (uint8_t)(1)), 7u, 0x80U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.balancingcell11, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.balancingcell12, (uint8_t)(1)), 1u, 0x02U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.balancingcell13, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.balancingcell14, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.balancingcell15, (uint8_t)(1)), 4u, 0x10U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.balancingcell16, (uint8_t)(1)), 5u, 0x20U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_balancing_status.balancingcell17, (uint8_t)(1)), 6u, 0x40U);
+            return can_primary_byte_size_hv_bms_balancing_status;
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE: {
@@ -1995,6 +2055,18 @@ int can_primary_api_deserialize_from_id(
             dst_p->hv_bms_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[7], 24U, 0xffU);
             return 0;
         }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VERSION: {
+            dst_p->hv_bms_cellboard_version.id = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
+            dst_p->hv_bms_cellboard_version.buildtime_s = int_unpack_right_shift_u32(data[0], 3U, 0xf8U);
+            dst_p->hv_bms_cellboard_version.buildtime_s |= int_unpack_left_shift_u32(data[1], 5U, 0xffU);
+            dst_p->hv_bms_cellboard_version.buildtime_s |= int_unpack_left_shift_u32(data[2], 13U, 0xffU);
+            dst_p->hv_bms_cellboard_version.buildtime_s |= int_unpack_left_shift_u32(data[3], 21U, 0xffU);
+            dst_p->hv_bms_cellboard_version.canlibbuildtime_s = int_unpack_right_shift_u32(data[4], 0U, 0xffU);
+            dst_p->hv_bms_cellboard_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
+            dst_p->hv_bms_cellboard_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
+            dst_p->hv_bms_cellboard_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[7], 24U, 0xffU);
+            return 0;
+        }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH: {
             dst_p->hv_bms_flash.forward_bool = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
             dst_p->hv_bms_flash.cellboardid = int_unpack_right_shift_u8(data[0], 1U, 0x0eU);
@@ -2068,6 +2140,38 @@ int can_primary_api_deserialize_from_id(
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5: {
             (void)data;
             (void)dst_p;
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_BALANCING_STATUS: {
+            dst_p->hv_bms_balancing_status.cellboardid = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
+            dst_p->hv_bms_balancing_status.balancing_bool = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
+            dst_p->hv_bms_balancing_status.errorcancomm = int_unpack_right_shift_u8(data[0], 4U, 0x10U);
+            dst_p->hv_bms_balancing_status.errorltccomm = int_unpack_right_shift_u8(data[0], 5U, 0x20U);
+            dst_p->hv_bms_balancing_status.erroropenwire = int_unpack_right_shift_u8(data[0], 6U, 0x40U);
+            dst_p->hv_bms_balancing_status.errortempcomm0 = int_unpack_right_shift_u8(data[0], 7U, 0x80U);
+            dst_p->hv_bms_balancing_status.errortempcomm1 = int_unpack_right_shift_u8(data[1], 0U, 0x01U);
+            dst_p->hv_bms_balancing_status.errortempcomm2 = int_unpack_right_shift_u8(data[1], 1U, 0x02U);
+            dst_p->hv_bms_balancing_status.errortempcomm3 = int_unpack_right_shift_u8(data[1], 2U, 0x04U);
+            dst_p->hv_bms_balancing_status.errortempcomm4 = int_unpack_right_shift_u8(data[1], 3U, 0x08U);
+            dst_p->hv_bms_balancing_status.errortempcomm5 = int_unpack_right_shift_u8(data[1], 4U, 0x10U);
+            dst_p->hv_bms_balancing_status.balancingcell0 = int_unpack_right_shift_u8(data[1], 5U, 0x20U);
+            dst_p->hv_bms_balancing_status.balancingcell1 = int_unpack_right_shift_u8(data[1], 6U, 0x40U);
+            dst_p->hv_bms_balancing_status.balancingcell2 = int_unpack_right_shift_u8(data[1], 7U, 0x80U);
+            dst_p->hv_bms_balancing_status.balancingcell3 = int_unpack_right_shift_u8(data[2], 0U, 0x01U);
+            dst_p->hv_bms_balancing_status.balancingcell4 = int_unpack_right_shift_u8(data[2], 1U, 0x02U);
+            dst_p->hv_bms_balancing_status.balancingcell5 = int_unpack_right_shift_u8(data[2], 2U, 0x04U);
+            dst_p->hv_bms_balancing_status.balancingcell6 = int_unpack_right_shift_u8(data[2], 3U, 0x08U);
+            dst_p->hv_bms_balancing_status.balancingcell7 = int_unpack_right_shift_u8(data[2], 4U, 0x10U);
+            dst_p->hv_bms_balancing_status.balancingcell8 = int_unpack_right_shift_u8(data[2], 5U, 0x20U);
+            dst_p->hv_bms_balancing_status.balancingcell9 = int_unpack_right_shift_u8(data[2], 6U, 0x40U);
+            dst_p->hv_bms_balancing_status.balancingcell10 = int_unpack_right_shift_u8(data[2], 7U, 0x80U);
+            dst_p->hv_bms_balancing_status.balancingcell11 = int_unpack_right_shift_u8(data[3], 0U, 0x01U);
+            dst_p->hv_bms_balancing_status.balancingcell12 = int_unpack_right_shift_u8(data[3], 1U, 0x02U);
+            dst_p->hv_bms_balancing_status.balancingcell13 = int_unpack_right_shift_u8(data[3], 2U, 0x04U);
+            dst_p->hv_bms_balancing_status.balancingcell14 = int_unpack_right_shift_u8(data[3], 3U, 0x08U);
+            dst_p->hv_bms_balancing_status.balancingcell15 = int_unpack_right_shift_u8(data[3], 4U, 0x10U);
+            dst_p->hv_bms_balancing_status.balancingcell16 = int_unpack_right_shift_u8(data[3], 5U, 0x20U);
+            dst_p->hv_bms_balancing_status.balancingcell17 = int_unpack_right_shift_u8(data[3], 6U, 0x40U);
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE: {
