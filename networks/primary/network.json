@@ -568,6 +568,49 @@
       ]
     },
     {
+      "name": "HV_BMS_CELLBOARD_VOLTAGES",
+      "priority": "safety_monitoring",
+      "sender": "HvBms",
+      "signals": [
+        {
+          "name": "cellboardId",
+          "type": "HvBmsCellboardId",
+          "length": 3
+        },
+        {
+          "name": "startIndex",
+          "type": "uint8"
+        },
+        {
+          "name": "first_V",
+          "type": "float",
+          "length": 12,
+          "scale": 0.001,
+          "min": 0,
+          "max": 5,
+          "unit": "V"
+        },
+        {
+          "name": "second_V",
+          "type": "float",
+          "length": 12,
+          "scale": 0.001,
+          "min": 0,
+          "max": 5,
+          "unit": "V"
+        },
+        {
+          "name": "third_V",
+          "type": "float",
+          "length": 12,
+          "scale": 0.001,
+          "min": 0,
+          "max": 5,
+          "unit": "V"
+        }
+      ]
+    },
+    {
       "name": "HV_BMS_CELLBOARD_VOLTAGES_INFO",
       "priority": "safety_monitoring",
       "sender": "HvBms",
@@ -606,6 +649,58 @@
           "min": 0,
           "max": 5,
           "unit": "V"
+        }
+      ]
+    },
+    {
+      "name": "HV_BMS_CELLBOARD_TEMPERATURES",
+      "priority": "safety_monitoring",
+      "sender": "HvBms",
+      "signals": [
+        {
+          "name": "cellboardId",
+          "type": "HvBmsCellboardId",
+          "length": 3
+        },
+        {
+          "name": "startIndex",
+          "type": "uint8"
+        },
+        {
+          "name": "first_C",
+          "type": "float",
+          "length": 12,
+          "scale": 0.1,
+          "min": -20,
+          "max": 80,
+          "unit": "C"
+        },
+        {
+          "name": "second_C",
+          "type": "float",
+          "length": 12,
+          "scale": 0.1,
+          "min": -20,
+          "max": 80,
+          "unit": "C"
+        },
+        {
+          "name": "third_C",
+          "type": "float",
+          "length": 12,
+          "scale": 0.1,
+          "min": -20,
+          "max": 80,
+          "unit": "C"
+        },
+        {
+          "name": "fourth_C",
+          "type": "float",
+          "length": 12,
+          "scale": 0.1,
+          "min": -20,
+          "max": 80,
+          "unit": "C"
         }
       ]
     },
