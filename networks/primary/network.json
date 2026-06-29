@@ -437,6 +437,29 @@
       ]
     },
     {
+      "name": "HV_BMS_CELLBOARD_VERSION",
+      "priority": "debug",
+      "sender": "HvBms",
+      "signals": [
+        {
+          "name": "id",
+          "type": "HvBmsCellboardId",
+          "length": 3
+        },
+        {
+          "name": "buildTime_s",
+          "type": "uint32",
+          "unit": "s",
+          "length": 29
+        },
+        {
+          "name": "canlibBuildTime_s",
+          "type": "uint32",
+          "unit": "s"
+        }
+      ]
+    },
+    {
       "name": "HV_BMS_FLASH",
       "can_id": 0,
       "sender": "Raspberry",
@@ -535,6 +558,185 @@
       "can_id": 15,
       "sender": "Raspberry",
       "signals": []
+    },
+    {
+      "name": "HV_BMS_BALANCING_STATUS",
+      "priority": "safety_monitoring",
+      "sender": "HvBms",
+      "signals": [
+        {
+          "name": "cellboardId",
+          "type": "HvBmsCellboardId",
+          "length": 3
+        },
+        {
+          "name": "balancing_bool",
+          "type": "bool",
+          "unit": "bool"
+        },
+        {
+          "name": "errorCanComm",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "errorLtcComm",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "errorOpenWire",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "errorTempComm0",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "errorTempComm1",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "errorTempComm2",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "errorTempComm3",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "errorTempComm4",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "errorTempComm5",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell0",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell1",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell2",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell3",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell4",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell5",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell6",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell7",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell8",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell9",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell10",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell11",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell12",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell13",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell14",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell15",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell16",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell17",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        }
+      ]
     },
     {
       "name": "HV_BMS_TS_VOLTAGE",
