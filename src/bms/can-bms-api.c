@@ -480,6 +480,7 @@ int can_bms_api_serialize_from_id(
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH: {
 
             memset(dst_p, 0, 1);
+            dst_p[0] |= int_pack_left_shift_u8(data->cellboard_flash.id, 0u, 0x07U);
             return can_bms_byte_size_cellboard_flash;
         }
 
@@ -558,6 +559,15 @@ int can_bms_api_serialize_from_id(
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VERSION: {
 
             memset(dst_p, 0, 8);
+            dst_p[0] |= int_pack_left_shift_u8(data->cellboard_version.id, 0u, 0x07U);
+            dst_p[0] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->cellboard_version.buildtime_s, (uint32_t)(536870911)), 3u, 0xf8U);
+            dst_p[1] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->cellboard_version.buildtime_s, (uint32_t)(536870911)), 5u, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->cellboard_version.buildtime_s, (uint32_t)(536870911)), 13u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->cellboard_version.buildtime_s, (uint32_t)(536870911)), 21u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->cellboard_version.canlibbuildtime_s, (uint32_t)(4294967295)), 0u, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->cellboard_version.canlibbuildtime_s, (uint32_t)(4294967295)), 8u, 0xffU);
+            dst_p[6] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->cellboard_version.canlibbuildtime_s, (uint32_t)(4294967295)), 16u, 0xffU);
+            dst_p[7] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->cellboard_version.canlibbuildtime_s, (uint32_t)(4294967295)), 24u, 0xffU);
             return can_bms_byte_size_cellboard_version;
         }
 
@@ -567,6 +577,16 @@ int can_bms_api_serialize_from_id(
             uint16_t third_v = prv_cellboard_voltages_third_v_encode(data->cellboard_voltages.third_v);
 
             memset(dst_p, 0, 6);
+            dst_p[0] |= int_pack_left_shift_u8(data->cellboard_voltages.id, 0u, 0x07U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_voltages.startindex, (uint8_t)(255)), 3u, 0xf8U);
+            dst_p[1] |= int_pack_right_shift_u8(EAGLETRT_API_MIN(data->cellboard_voltages.startindex, (uint8_t)(255)), 5u, 0x07U);
+            dst_p[1] |= int_pack_left_shift_u16(first_v, 3U, 0xf8U);
+            dst_p[2] |= int_pack_right_shift_u16(first_v, 5U, 0x7fU);
+            dst_p[2] |= int_pack_left_shift_u16(second_v, 7U, 0x80U);
+            dst_p[3] |= int_pack_right_shift_u16(second_v, 1U, 0xffU);
+            dst_p[4] |= int_pack_right_shift_u16(second_v, 9U, 0x07U);
+            dst_p[4] |= int_pack_left_shift_u16(third_v, 3U, 0xf8U);
+            dst_p[5] |= int_pack_right_shift_u16(third_v, 5U, 0x7fU);
             return can_bms_byte_size_cellboard_voltages;
         }
 
@@ -576,6 +596,14 @@ int can_bms_api_serialize_from_id(
             uint16_t average_v = prv_cellboard_voltages_info_average_v_encode(data->cellboard_voltages_info.average_v);
 
             memset(dst_p, 0, 5);
+            dst_p[0] |= int_pack_left_shift_u8(data->cellboard_voltages_info.id, 0u, 0x07U);
+            dst_p[0] |= int_pack_left_shift_u16(min_v, 3U, 0xf8U);
+            dst_p[1] |= int_pack_right_shift_u16(min_v, 5U, 0x7fU);
+            dst_p[1] |= int_pack_left_shift_u16(max_v, 7U, 0x80U);
+            dst_p[2] |= int_pack_right_shift_u16(max_v, 1U, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u16(max_v, 9U, 0x07U);
+            dst_p[3] |= int_pack_left_shift_u16(average_v, 3U, 0xf8U);
+            dst_p[4] |= int_pack_right_shift_u16(average_v, 5U, 0x7fU);
             return can_bms_byte_size_cellboard_voltages_info;
         }
 
@@ -586,6 +614,19 @@ int can_bms_api_serialize_from_id(
             uint16_t fourth_c = prv_cellboard_temperatures_fourth_c_encode(data->cellboard_temperatures.fourth_c);
 
             memset(dst_p, 0, 8);
+            dst_p[0] |= int_pack_left_shift_u8(data->cellboard_temperatures.id, 0u, 0x07U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_temperatures.startindex, (uint8_t)(255)), 3u, 0xf8U);
+            dst_p[1] |= int_pack_right_shift_u8(EAGLETRT_API_MIN(data->cellboard_temperatures.startindex, (uint8_t)(255)), 5u, 0x07U);
+            dst_p[1] |= int_pack_left_shift_u16(first_c, 3U, 0xf8U);
+            dst_p[2] |= int_pack_right_shift_u16(first_c, 5U, 0x7fU);
+            dst_p[2] |= int_pack_left_shift_u16(second_c, 7U, 0x80U);
+            dst_p[3] |= int_pack_right_shift_u16(second_c, 1U, 0xffU);
+            dst_p[4] |= int_pack_right_shift_u16(second_c, 9U, 0x07U);
+            dst_p[4] |= int_pack_left_shift_u16(third_c, 3U, 0xf8U);
+            dst_p[5] |= int_pack_right_shift_u16(third_c, 5U, 0x7fU);
+            dst_p[5] |= int_pack_left_shift_u16(fourth_c, 7U, 0x80U);
+            dst_p[6] |= int_pack_right_shift_u16(fourth_c, 1U, 0xffU);
+            dst_p[7] |= int_pack_right_shift_u16(fourth_c, 9U, 0x07U);
             return can_bms_byte_size_cellboard_temperatures;
         }
 
@@ -595,18 +636,60 @@ int can_bms_api_serialize_from_id(
             uint16_t average_c = prv_cellboard_temperatures_info_average_c_encode(data->cellboard_temperatures_info.average_c);
 
             memset(dst_p, 0, 5);
+            dst_p[0] |= int_pack_left_shift_u8(data->cellboard_temperatures_info.id, 0u, 0x07U);
+            dst_p[0] |= int_pack_left_shift_u16(min_c, 3U, 0xf8U);
+            dst_p[1] |= int_pack_right_shift_u16(min_c, 5U, 0x7fU);
+            dst_p[1] |= int_pack_left_shift_u16(max_c, 7U, 0x80U);
+            dst_p[2] |= int_pack_right_shift_u16(max_c, 1U, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u16(max_c, 9U, 0x07U);
+            dst_p[3] |= int_pack_left_shift_u16(average_c, 3U, 0xf8U);
+            dst_p[4] |= int_pack_right_shift_u16(average_c, 5U, 0x7fU);
             return can_bms_byte_size_cellboard_temperatures_info;
         }
 
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_SET_BALANCING_STATUS: {
 
             memset(dst_p, 0, 5);
+            dst_p[0] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->cellboard_set_balancing_status.target, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->cellboard_set_balancing_status.target, (uint16_t)(65535)), 8u, 0xffU);
+            dst_p[2] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->cellboard_set_balancing_status.threshold, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->cellboard_set_balancing_status.threshold, (uint16_t)(65535)), 8u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u8(data->cellboard_set_balancing_status.balancingstatus, 0u, 0x01U);
             return can_bms_byte_size_cellboard_set_balancing_status;
         }
 
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_BOARD_STATUS: {
 
             memset(dst_p, 0, 4);
+            dst_p[0] |= int_pack_left_shift_u8(data->cellboard_board_status.id, 0u, 0x07U);
+            dst_p[0] |= int_pack_left_shift_u8(data->cellboard_board_status.balancing, 3u, 0x08U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.errorcancomm, (uint8_t)(1)), 4u, 0x10U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.errorltccomm, (uint8_t)(1)), 5u, 0x20U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.erroropenwire, (uint8_t)(1)), 6u, 0x40U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.errortempcomm0, (uint8_t)(1)), 7u, 0x80U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.errortempcomm1, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.errortempcomm2, (uint8_t)(1)), 1u, 0x02U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.errortempcomm3, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.errortempcomm4, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.errortempcomm5, (uint8_t)(1)), 4u, 0x10U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.balancingcell0, (uint8_t)(1)), 5u, 0x20U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.balancingcell1, (uint8_t)(1)), 6u, 0x40U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.balancingcell2, (uint8_t)(1)), 7u, 0x80U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.balancingcell3, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.balancingcell4, (uint8_t)(1)), 1u, 0x02U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.balancingcell5, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.balancingcell6, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.balancingcell7, (uint8_t)(1)), 4u, 0x10U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.balancingcell8, (uint8_t)(1)), 5u, 0x20U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.balancingcell9, (uint8_t)(1)), 6u, 0x40U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.balancingcell10, (uint8_t)(1)), 7u, 0x80U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.balancingcell11, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.balancingcell12, (uint8_t)(1)), 1u, 0x02U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.balancingcell13, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.balancingcell14, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.balancingcell15, (uint8_t)(1)), 4u, 0x10U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.balancingcell16, (uint8_t)(1)), 5u, 0x20U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->cellboard_board_status.balancingcell17, (uint8_t)(1)), 6u, 0x40U);
             return can_bms_byte_size_cellboard_board_status;
         }
 
@@ -629,6 +712,7 @@ int can_bms_api_deserialize_from_id(
     union CanBmsMessages *dst_p) {
     switch (message_id) {
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH: {
+            dst_p->cellboard_flash.id = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
             return 0;
         }
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_TX_0: {
@@ -692,50 +776,132 @@ int can_bms_api_deserialize_from_id(
             return 0;
         }
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VERSION: {
+            dst_p->cellboard_version.id = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
+            dst_p->cellboard_version.buildtime_s = int_unpack_right_shift_u32(data[0], 3U, 0xf8U);
+            dst_p->cellboard_version.buildtime_s |= int_unpack_left_shift_u32(data[1], 5U, 0xffU);
+            dst_p->cellboard_version.buildtime_s |= int_unpack_left_shift_u32(data[2], 13U, 0xffU);
+            dst_p->cellboard_version.buildtime_s |= int_unpack_left_shift_u32(data[3], 21U, 0xffU);
+            dst_p->cellboard_version.canlibbuildtime_s = int_unpack_right_shift_u32(data[4], 0U, 0xffU);
+            dst_p->cellboard_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
+            dst_p->cellboard_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
+            dst_p->cellboard_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[7], 24U, 0xffU);
             return 0;
         }
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES: {
+            dst_p->cellboard_voltages.id = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
+            dst_p->cellboard_voltages.startindex = int_unpack_right_shift_u8(data[0], 3U, 0xf8U);
+            dst_p->cellboard_voltages.startindex |= int_unpack_left_shift_u8(data[1], 5U, 0x07U);
             uint16_t first_v_raw = {};
+            first_v_raw |= int_unpack_right_shift_u16(data[1], 3U, 0xf8U);
+            first_v_raw |= int_unpack_left_shift_u16(data[2], 5U, 0x7fU);
             dst_p->cellboard_voltages.first_v = prv_cellboard_voltages_first_v_decode(first_v_raw);
             uint16_t second_v_raw = {};
+            second_v_raw |= int_unpack_right_shift_u16(data[2], 7U, 0x80U);
+            second_v_raw |= int_unpack_left_shift_u16(data[3], 1U, 0xffU);
+            second_v_raw |= int_unpack_left_shift_u16(data[4], 9U, 0x07U);
             dst_p->cellboard_voltages.second_v = prv_cellboard_voltages_second_v_decode(second_v_raw);
             uint16_t third_v_raw = {};
+            third_v_raw |= int_unpack_right_shift_u16(data[4], 3U, 0xf8U);
+            third_v_raw |= int_unpack_left_shift_u16(data[5], 5U, 0x7fU);
             dst_p->cellboard_voltages.third_v = prv_cellboard_voltages_third_v_decode(third_v_raw);
             return 0;
         }
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES_INFO: {
+            dst_p->cellboard_voltages_info.id = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
             uint16_t min_v_raw = {};
+            min_v_raw |= int_unpack_right_shift_u16(data[0], 3U, 0xf8U);
+            min_v_raw |= int_unpack_left_shift_u16(data[1], 5U, 0x7fU);
             dst_p->cellboard_voltages_info.min_v = prv_cellboard_voltages_info_min_v_decode(min_v_raw);
             uint16_t max_v_raw = {};
+            max_v_raw |= int_unpack_right_shift_u16(data[1], 7U, 0x80U);
+            max_v_raw |= int_unpack_left_shift_u16(data[2], 1U, 0xffU);
+            max_v_raw |= int_unpack_left_shift_u16(data[3], 9U, 0x07U);
             dst_p->cellboard_voltages_info.max_v = prv_cellboard_voltages_info_max_v_decode(max_v_raw);
             uint16_t average_v_raw = {};
+            average_v_raw |= int_unpack_right_shift_u16(data[3], 3U, 0xf8U);
+            average_v_raw |= int_unpack_left_shift_u16(data[4], 5U, 0x7fU);
             dst_p->cellboard_voltages_info.average_v = prv_cellboard_voltages_info_average_v_decode(average_v_raw);
             return 0;
         }
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES: {
+            dst_p->cellboard_temperatures.id = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
+            dst_p->cellboard_temperatures.startindex = int_unpack_right_shift_u8(data[0], 3U, 0xf8U);
+            dst_p->cellboard_temperatures.startindex |= int_unpack_left_shift_u8(data[1], 5U, 0x07U);
             uint16_t first_c_raw = {};
+            first_c_raw |= int_unpack_right_shift_u16(data[1], 3U, 0xf8U);
+            first_c_raw |= int_unpack_left_shift_u16(data[2], 5U, 0x7fU);
             dst_p->cellboard_temperatures.first_c = prv_cellboard_temperatures_first_c_decode(first_c_raw);
             uint16_t second_c_raw = {};
+            second_c_raw |= int_unpack_right_shift_u16(data[2], 7U, 0x80U);
+            second_c_raw |= int_unpack_left_shift_u16(data[3], 1U, 0xffU);
+            second_c_raw |= int_unpack_left_shift_u16(data[4], 9U, 0x07U);
             dst_p->cellboard_temperatures.second_c = prv_cellboard_temperatures_second_c_decode(second_c_raw);
             uint16_t third_c_raw = {};
+            third_c_raw |= int_unpack_right_shift_u16(data[4], 3U, 0xf8U);
+            third_c_raw |= int_unpack_left_shift_u16(data[5], 5U, 0x7fU);
             dst_p->cellboard_temperatures.third_c = prv_cellboard_temperatures_third_c_decode(third_c_raw);
             uint16_t fourth_c_raw = {};
+            fourth_c_raw |= int_unpack_right_shift_u16(data[5], 7U, 0x80U);
+            fourth_c_raw |= int_unpack_left_shift_u16(data[6], 1U, 0xffU);
+            fourth_c_raw |= int_unpack_left_shift_u16(data[7], 9U, 0x07U);
             dst_p->cellboard_temperatures.fourth_c = prv_cellboard_temperatures_fourth_c_decode(fourth_c_raw);
             return 0;
         }
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES_INFO: {
+            dst_p->cellboard_temperatures_info.id = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
             uint16_t min_c_raw = {};
+            min_c_raw |= int_unpack_right_shift_u16(data[0], 3U, 0xf8U);
+            min_c_raw |= int_unpack_left_shift_u16(data[1], 5U, 0x7fU);
             dst_p->cellboard_temperatures_info.min_c = prv_cellboard_temperatures_info_min_c_decode(min_c_raw);
             uint16_t max_c_raw = {};
+            max_c_raw |= int_unpack_right_shift_u16(data[1], 7U, 0x80U);
+            max_c_raw |= int_unpack_left_shift_u16(data[2], 1U, 0xffU);
+            max_c_raw |= int_unpack_left_shift_u16(data[3], 9U, 0x07U);
             dst_p->cellboard_temperatures_info.max_c = prv_cellboard_temperatures_info_max_c_decode(max_c_raw);
             uint16_t average_c_raw = {};
+            average_c_raw |= int_unpack_right_shift_u16(data[3], 3U, 0xf8U);
+            average_c_raw |= int_unpack_left_shift_u16(data[4], 5U, 0x7fU);
             dst_p->cellboard_temperatures_info.average_c = prv_cellboard_temperatures_info_average_c_decode(average_c_raw);
             return 0;
         }
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_SET_BALANCING_STATUS: {
+            dst_p->cellboard_set_balancing_status.target = int_unpack_right_shift_u16(data[0], 0U, 0xffU);
+            dst_p->cellboard_set_balancing_status.target |= int_unpack_left_shift_u16(data[1], 8U, 0xffU);
+            dst_p->cellboard_set_balancing_status.threshold = int_unpack_right_shift_u16(data[2], 0U, 0xffU);
+            dst_p->cellboard_set_balancing_status.threshold |= int_unpack_left_shift_u16(data[3], 8U, 0xffU);
+            dst_p->cellboard_set_balancing_status.balancingstatus = int_unpack_right_shift_u8(data[4], 0U, 0x01U);
             return 0;
         }
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_BOARD_STATUS: {
+            dst_p->cellboard_board_status.id = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
+            dst_p->cellboard_board_status.balancing = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
+            dst_p->cellboard_board_status.errorcancomm = int_unpack_right_shift_u8(data[0], 4U, 0x10U);
+            dst_p->cellboard_board_status.errorltccomm = int_unpack_right_shift_u8(data[0], 5U, 0x20U);
+            dst_p->cellboard_board_status.erroropenwire = int_unpack_right_shift_u8(data[0], 6U, 0x40U);
+            dst_p->cellboard_board_status.errortempcomm0 = int_unpack_right_shift_u8(data[0], 7U, 0x80U);
+            dst_p->cellboard_board_status.errortempcomm1 = int_unpack_right_shift_u8(data[1], 0U, 0x01U);
+            dst_p->cellboard_board_status.errortempcomm2 = int_unpack_right_shift_u8(data[1], 1U, 0x02U);
+            dst_p->cellboard_board_status.errortempcomm3 = int_unpack_right_shift_u8(data[1], 2U, 0x04U);
+            dst_p->cellboard_board_status.errortempcomm4 = int_unpack_right_shift_u8(data[1], 3U, 0x08U);
+            dst_p->cellboard_board_status.errortempcomm5 = int_unpack_right_shift_u8(data[1], 4U, 0x10U);
+            dst_p->cellboard_board_status.balancingcell0 = int_unpack_right_shift_u8(data[1], 5U, 0x20U);
+            dst_p->cellboard_board_status.balancingcell1 = int_unpack_right_shift_u8(data[1], 6U, 0x40U);
+            dst_p->cellboard_board_status.balancingcell2 = int_unpack_right_shift_u8(data[1], 7U, 0x80U);
+            dst_p->cellboard_board_status.balancingcell3 = int_unpack_right_shift_u8(data[2], 0U, 0x01U);
+            dst_p->cellboard_board_status.balancingcell4 = int_unpack_right_shift_u8(data[2], 1U, 0x02U);
+            dst_p->cellboard_board_status.balancingcell5 = int_unpack_right_shift_u8(data[2], 2U, 0x04U);
+            dst_p->cellboard_board_status.balancingcell6 = int_unpack_right_shift_u8(data[2], 3U, 0x08U);
+            dst_p->cellboard_board_status.balancingcell7 = int_unpack_right_shift_u8(data[2], 4U, 0x10U);
+            dst_p->cellboard_board_status.balancingcell8 = int_unpack_right_shift_u8(data[2], 5U, 0x20U);
+            dst_p->cellboard_board_status.balancingcell9 = int_unpack_right_shift_u8(data[2], 6U, 0x40U);
+            dst_p->cellboard_board_status.balancingcell10 = int_unpack_right_shift_u8(data[2], 7U, 0x80U);
+            dst_p->cellboard_board_status.balancingcell11 = int_unpack_right_shift_u8(data[3], 0U, 0x01U);
+            dst_p->cellboard_board_status.balancingcell12 = int_unpack_right_shift_u8(data[3], 1U, 0x02U);
+            dst_p->cellboard_board_status.balancingcell13 = int_unpack_right_shift_u8(data[3], 2U, 0x04U);
+            dst_p->cellboard_board_status.balancingcell14 = int_unpack_right_shift_u8(data[3], 3U, 0x08U);
+            dst_p->cellboard_board_status.balancingcell15 = int_unpack_right_shift_u8(data[3], 4U, 0x10U);
+            dst_p->cellboard_board_status.balancingcell16 = int_unpack_right_shift_u8(data[3], 5U, 0x20U);
+            dst_p->cellboard_board_status.balancingcell17 = int_unpack_right_shift_u8(data[3], 6U, 0x40U);
             return 0;
         }
 

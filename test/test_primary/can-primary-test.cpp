@@ -40,6 +40,24 @@
 #define CAN_PRIMARY_TEST_HV_BMS_VERSION_CANLIBBUILDTIME_S_MIN (CAN_PRIMARY_TEST_UINT32_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_FLASH_FORWARD_BOOL_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_FLASH_CELLBOARDID_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN (-20.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN (-20.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MIN (-20.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_MIN (-39.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_MIN (-100.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_IMD_STATUS_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_IMD_FREQUENCY_HZ_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_IMD_DETAILS_MIN (CAN_PRIMARY_TEST_UINT16_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_IMD_FAULT_BOOL_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_IMD_PERIOD_MS_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
@@ -60,6 +78,26 @@
 #define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDIN_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDBMS_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDIMD_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPSTATUS_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPGATE_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSOVER60V_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSPOVER60V_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDEND_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDOUT_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIN_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDBMS_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIMD_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMPLAUSIBILITY_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDCOCKPIT_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREENFAULTLATCHED_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_BMSCOCKPIT_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_EXTLATCHED_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREEN_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDFAULT_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_CHECKMUX_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLUNDERVOLTAGE_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLOVERVOLTAGE_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLUNDERTEMPERATURE_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
@@ -78,6 +116,8 @@
 #define CAN_PRIMARY_TEST_STEERING_WHEEL_VERSION_BUILDTIME_S_MIN (CAN_PRIMARY_TEST_UINT32_ZERO)
 #define CAN_PRIMARY_TEST_STEERING_WHEEL_VERSION_CANLIBBUILDTIME_S_MIN (CAN_PRIMARY_TEST_UINT32_ZERO)
 #define CAN_PRIMARY_TEST_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS_TARGETSTATUS_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS_THRESHOLD_MIN (static_cast<uint16_t>(5))
 
 #define CAN_PRIMARY_TEST_TELEMETRY_VERSION_BUILDTIME_S_MAX (static_cast<uint32_t>(4294967295))
 #define CAN_PRIMARY_TEST_TELEMETRY_VERSION_CANLIBBUILDTIME_S_MAX (static_cast<uint32_t>(4294967295))
@@ -102,6 +142,24 @@
 #define CAN_PRIMARY_TEST_HV_BMS_VERSION_CANLIBBUILDTIME_S_MAX (static_cast<uint32_t>(4294967295))
 #define CAN_PRIMARY_TEST_HV_BMS_FLASH_FORWARD_BOOL_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_FLASH_CELLBOARDID_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_MAX (460.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_MAX (460.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_MAX (460.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MAX (5.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MAX (5.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_MAX (460.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX (5.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MAX (80.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MAX (80.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MAX (80.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_MAX (135.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_MAX (100.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_IMD_STATUS_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_IMD_FREQUENCY_HZ_MAX (60.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_MAX (1.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_IMD_DETAILS_MAX (static_cast<uint16_t>(65535))
+#define CAN_PRIMARY_TEST_HV_BMS_IMD_FAULT_BOOL_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_IMD_PERIOD_MS_MAX (static_cast<uint8_t>(255))
 #define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
@@ -122,6 +180,26 @@
 #define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDIN_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDBMS_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_STATUS_SDIMD_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_MAX (3.3f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_MAX (3.3f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_MAX (3.3f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPSTATUS_V_MAX (3.3f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPGATE_V_MAX (3.3f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSOVER60V_V_MAX (3.3f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSPOVER60V_V_MAX (3.3f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDEND_V_MAX (3.3f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDOUT_V_MAX (3.3f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIN_V_MAX (3.3f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDBMS_V_MAX (3.3f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIMD_V_MAX (3.3f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMPLAUSIBILITY_V_MAX (3.3f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDCOCKPIT_V_MAX (3.3f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREENFAULTLATCHED_V_MAX (3.3f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_BMSCOCKPIT_V_MAX (3.3f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_EXTLATCHED_V_MAX (3.3f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREEN_V_MAX (3.3f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDFAULT_V_MAX (3.3f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_CHECKMUX_V_MAX (3.3f)
 #define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLUNDERVOLTAGE_MAX (static_cast<uint8_t>(1))
 #define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLOVERVOLTAGE_MAX (static_cast<uint8_t>(1))
 #define CAN_PRIMARY_TEST_HV_BMS_ERRORS_CELLUNDERTEMPERATURE_MAX (static_cast<uint8_t>(1))
@@ -140,6 +218,8 @@
 #define CAN_PRIMARY_TEST_STEERING_WHEEL_VERSION_BUILDTIME_S_MAX (static_cast<uint32_t>(4294967295))
 #define CAN_PRIMARY_TEST_STEERING_WHEEL_VERSION_CANLIBBUILDTIME_S_MAX (static_cast<uint32_t>(4294967295))
 #define CAN_PRIMARY_TEST_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS_TARGETSTATUS_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS_THRESHOLD_MAX (static_cast<uint16_t>(200))
 
 #define CAN_PRIMARY_TEST_PEDALS_APPS_TRAVELFIRST_PCT_TOLERANCE (0.0101f)
 #define CAN_PRIMARY_TEST_PEDALS_APPS_TRAVELSECOND_PCT_TOLERANCE (0.0101f)
@@ -148,6 +228,40 @@
 #define CAN_PRIMARY_TEST_PEDALS_BRAKE_TRAVEL_PCT_TOLERANCE (0.0101f)
 #define CAN_PRIMARY_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_TOLERANCE (0.00101f)
 #define CAN_PRIMARY_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_TOLERANCE (0.00101f)
+#define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_TOLERANCE (0.007089341573205158f)
+#define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_TOLERANCE (0.007089341573205158f)
+#define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_TOLERANCE (0.007089341573205158f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_TOLERANCE (0.00101f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_TOLERANCE (0.00101f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_TOLERANCE (0.007089341573205158f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_TOLERANCE (0.00101f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE (0.101f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE (0.101f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE (0.101f)
+#define CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_TOLERANCE (0.00101f)
+#define CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_TOLERANCE (4.703179002903211e-08f)
+#define CAN_PRIMARY_TEST_HV_BMS_IMD_FREQUENCY_HZ_TOLERANCE (0.2376470588235294f)
+#define CAN_PRIMARY_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_TOLERANCE (0.0101f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_TOLERANCE (0.013070588235294119f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_TOLERANCE (0.013070588235294119f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_TOLERANCE (0.013070588235294119f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPSTATUS_V_TOLERANCE (0.013070588235294119f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPGATE_V_TOLERANCE (0.013070588235294119f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSOVER60V_V_TOLERANCE (0.013070588235294119f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSPOVER60V_V_TOLERANCE (0.013070588235294119f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDEND_V_TOLERANCE (0.013070588235294119f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDOUT_V_TOLERANCE (0.013070588235294119f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIN_V_TOLERANCE (0.013070588235294119f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDBMS_V_TOLERANCE (0.013070588235294119f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIMD_V_TOLERANCE (0.013070588235294119f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMPLAUSIBILITY_V_TOLERANCE (0.013070588235294119f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDCOCKPIT_V_TOLERANCE (0.013070588235294119f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREENFAULTLATCHED_V_TOLERANCE (0.013070588235294119f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_BMSCOCKPIT_V_TOLERANCE (0.013070588235294119f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_EXTLATCHED_V_TOLERANCE (0.013070588235294119f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREEN_V_TOLERANCE (0.013070588235294119f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDFAULT_V_TOLERANCE (0.013070588235294119f)
+#define CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_CHECKMUX_V_TOLERANCE (0.013070588235294119f)
 
 TEST(CanPrimaryTestIdIsValidTest,
      TelemetryVersionIdTest) {
@@ -258,8 +372,44 @@ TEST(CanPrimaryTestIdIsValidTest,
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5)));
 }
 TEST(CanPrimaryTestIdIsValidTest,
+     HvBmsTsVoltageIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE)));
+}
+TEST(CanPrimaryTestIdIsValidTest,
+     HvBmsCellboardVoltagesInfoIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO)));
+}
+TEST(CanPrimaryTestIdIsValidTest,
+     HvBmsCellboardTemperaturesInfoIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO)));
+}
+TEST(CanPrimaryTestIdIsValidTest,
+     HvBmsCurrentIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CURRENT)));
+}
+TEST(CanPrimaryTestIdIsValidTest,
+     HvBmsPowerIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_POWER)));
+}
+TEST(CanPrimaryTestIdIsValidTest,
+     HvBmsImdIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_IMD)));
+}
+TEST(CanPrimaryTestIdIsValidTest,
      HvBmsFeedbackStatusIdTest) {
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS)));
+}
+TEST(CanPrimaryTestIdIsValidTest,
+     HvBmsFeedbackTsVoltageIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_TS_VOLTAGE)));
+}
+TEST(CanPrimaryTestIdIsValidTest,
+     HvBmsFeedbackSdVoltageIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_SD_VOLTAGE)));
+}
+TEST(CanPrimaryTestIdIsValidTest,
+     HvBmsFeedbackMiscVoltageIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_MISC_VOLTAGE)));
 }
 TEST(CanPrimaryTestIdIsValidTest,
      HvBmsErrorsIdTest) {
@@ -284,6 +434,10 @@ TEST(CanPrimaryTestIdIsValidTest,
 TEST(CanPrimaryTestIdIsValidTest,
      SteeringWheelSetEcuStatusIdTest) {
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_ECU_STATUS)));
+}
+TEST(CanPrimaryTestIdIsValidTest,
+     SteeringWheelSetHvBmsBalancingStatusIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS)));
 }
 TEST(CanPrimaryTestIdIsValidTest,
      CanPrimaryTestInvalidIdTest) {
@@ -399,8 +553,44 @@ TEST(CanPrimaryTestIndexIsValidTest,
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_5));
 }
 TEST(CanPrimaryTestIndexIsValidTest,
+     HvBmsTsVoltageIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE));
+}
+TEST(CanPrimaryTestIndexIsValidTest,
+     HvBmsCellboardVoltagesInfoIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO));
+}
+TEST(CanPrimaryTestIndexIsValidTest,
+     HvBmsCellboardTemperaturesInfoIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES_INFO));
+}
+TEST(CanPrimaryTestIndexIsValidTest,
+     HvBmsCurrentIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CURRENT));
+}
+TEST(CanPrimaryTestIndexIsValidTest,
+     HvBmsPowerIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_POWER));
+}
+TEST(CanPrimaryTestIndexIsValidTest,
+     HvBmsImdIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_IMD));
+}
+TEST(CanPrimaryTestIndexIsValidTest,
      HvBmsFeedbackStatusIndexTest) {
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS));
+}
+TEST(CanPrimaryTestIndexIsValidTest,
+     HvBmsFeedbackTsVoltageIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_TS_VOLTAGE));
+}
+TEST(CanPrimaryTestIndexIsValidTest,
+     HvBmsFeedbackSdVoltageIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_SD_VOLTAGE));
+}
+TEST(CanPrimaryTestIndexIsValidTest,
+     HvBmsFeedbackMiscVoltageIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_MISC_VOLTAGE));
 }
 TEST(CanPrimaryTestIndexIsValidTest,
      HvBmsErrorsIndexTest) {
@@ -425,6 +615,10 @@ TEST(CanPrimaryTestIndexIsValidTest,
 TEST(CanPrimaryTestIndexIsValidTest,
      SteeringWheelSetEcuStatusIndexTest) {
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_ECU_STATUS));
+}
+TEST(CanPrimaryTestIndexIsValidTest,
+     SteeringWheelSetHvBmsBalancingStatusIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS));
 }
 TEST(CanPrimaryTestIndexIsValidTest,
      CanPrimaryTestUnderRangeTest) {
@@ -571,9 +765,54 @@ TEST(CanPrimaryTestIndexFromIdTest,
               CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_5);
 }
 TEST(CanPrimaryTestIndexFromIdTest,
+     HvBmsTsVoltageIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE)),
+              CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE);
+}
+TEST(CanPrimaryTestIndexFromIdTest,
+     HvBmsCellboardVoltagesInfoIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO)),
+              CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO);
+}
+TEST(CanPrimaryTestIndexFromIdTest,
+     HvBmsCellboardTemperaturesInfoIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO)),
+              CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES_INFO);
+}
+TEST(CanPrimaryTestIndexFromIdTest,
+     HvBmsCurrentIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CURRENT)),
+              CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CURRENT);
+}
+TEST(CanPrimaryTestIndexFromIdTest,
+     HvBmsPowerIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_POWER)),
+              CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_POWER);
+}
+TEST(CanPrimaryTestIndexFromIdTest,
+     HvBmsImdIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_IMD)),
+              CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_IMD);
+}
+TEST(CanPrimaryTestIndexFromIdTest,
      HvBmsFeedbackStatusIdTest) {
     EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS)),
               CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS);
+}
+TEST(CanPrimaryTestIndexFromIdTest,
+     HvBmsFeedbackTsVoltageIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_TS_VOLTAGE)),
+              CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_TS_VOLTAGE);
+}
+TEST(CanPrimaryTestIndexFromIdTest,
+     HvBmsFeedbackSdVoltageIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_SD_VOLTAGE)),
+              CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_SD_VOLTAGE);
+}
+TEST(CanPrimaryTestIndexFromIdTest,
+     HvBmsFeedbackMiscVoltageIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_MISC_VOLTAGE)),
+              CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_MISC_VOLTAGE);
 }
 TEST(CanPrimaryTestIndexFromIdTest,
      HvBmsErrorsIdTest) {
@@ -604,6 +843,11 @@ TEST(CanPrimaryTestIndexFromIdTest,
      SteeringWheelSetEcuStatusIdTest) {
     EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_ECU_STATUS)),
               CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_ECU_STATUS);
+}
+TEST(CanPrimaryTestIndexFromIdTest,
+     SteeringWheelSetHvBmsBalancingStatusIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS)),
+              CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS);
 }
 TEST(CanPrimaryTestIndexFromIdTest,
      CanPrimaryTestInvalidIdTest) {
@@ -747,9 +991,54 @@ TEST(CanPrimaryTestIdFromIndexTest,
               CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5);
 }
 TEST(CanPrimaryTestIdFromIndexTest,
+     HvBmsTsVoltageIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE);
+}
+TEST(CanPrimaryTestIdFromIndexTest,
+     HvBmsCellboardVoltagesInfoIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO);
+}
+TEST(CanPrimaryTestIdFromIndexTest,
+     HvBmsCellboardTemperaturesInfoIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES_INFO),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO);
+}
+TEST(CanPrimaryTestIdFromIndexTest,
+     HvBmsCurrentIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CURRENT),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CURRENT);
+}
+TEST(CanPrimaryTestIdFromIndexTest,
+     HvBmsPowerIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_POWER),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_POWER);
+}
+TEST(CanPrimaryTestIdFromIndexTest,
+     HvBmsImdIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_IMD),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_IMD);
+}
+TEST(CanPrimaryTestIdFromIndexTest,
      HvBmsFeedbackStatusIndexTest) {
     EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS),
               CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS);
+}
+TEST(CanPrimaryTestIdFromIndexTest,
+     HvBmsFeedbackTsVoltageIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_TS_VOLTAGE),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_TS_VOLTAGE);
+}
+TEST(CanPrimaryTestIdFromIndexTest,
+     HvBmsFeedbackSdVoltageIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_SD_VOLTAGE),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_SD_VOLTAGE);
+}
+TEST(CanPrimaryTestIdFromIndexTest,
+     HvBmsFeedbackMiscVoltageIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_MISC_VOLTAGE),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_MISC_VOLTAGE);
 }
 TEST(CanPrimaryTestIdFromIndexTest,
      HvBmsErrorsIndexTest) {
@@ -780,6 +1069,11 @@ TEST(CanPrimaryTestIdFromIndexTest,
      SteeringWheelSetEcuStatusIndexTest) {
     EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_ECU_STATUS),
               CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_ECU_STATUS);
+}
+TEST(CanPrimaryTestIdFromIndexTest,
+     SteeringWheelSetHvBmsBalancingStatusIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS);
 }
 TEST(CanPrimaryTestIdFromIndexTest,
      CanPrimaryTestUnderRangeTest) {
@@ -905,6 +1199,678 @@ TEST(CanPrimaryTestEncodeDecodeTest,
     EXPECT_NEAR(prv_pedals_brake_pressurerear_bar_decode(prv_pedals_brake_pressurerear_bar_encode(CAN_PRIMARY_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_MAX)),
                 CAN_PRIMARY_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_MAX,
                 CAN_PRIMARY_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsTsVoltagePackVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_ts_voltage_pack_v_decode(prv_hv_bms_ts_voltage_pack_v_encode(CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsTsVoltagePackVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_ts_voltage_pack_v_decode(prv_hv_bms_ts_voltage_pack_v_encode(CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsTsVoltagePackVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_ts_voltage_pack_v_decode(prv_hv_bms_ts_voltage_pack_v_encode(CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_MAX + 0.007019150072480354f)),
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsTsVoltageCellsumVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_ts_voltage_cellsum_v_decode(prv_hv_bms_ts_voltage_cellsum_v_encode(CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsTsVoltageCellsumVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_ts_voltage_cellsum_v_decode(prv_hv_bms_ts_voltage_cellsum_v_encode(CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsTsVoltageCellsumVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_ts_voltage_cellsum_v_decode(prv_hv_bms_ts_voltage_cellsum_v_encode(CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_MAX + 0.007019150072480354f)),
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsTsVoltageBusVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_ts_voltage_bus_v_decode(prv_hv_bms_ts_voltage_bus_v_encode(CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsTsVoltageBusVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_ts_voltage_bus_v_decode(prv_hv_bms_ts_voltage_bus_v_encode(CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsTsVoltageBusVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_ts_voltage_bus_v_decode(prv_hv_bms_ts_voltage_bus_v_encode(CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_MAX + 0.007019150072480354f)),
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesInfoMaxVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_max_v_decode(prv_hv_bms_cellboard_voltages_info_max_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesInfoMaxVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_max_v_decode(prv_hv_bms_cellboard_voltages_info_max_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesInfoMaxVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_max_v_decode(prv_hv_bms_cellboard_voltages_info_max_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MAX + 0.001f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesInfoMinVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_min_v_decode(prv_hv_bms_cellboard_voltages_info_min_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesInfoMinVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_min_v_decode(prv_hv_bms_cellboard_voltages_info_min_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesInfoMinVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_min_v_decode(prv_hv_bms_cellboard_voltages_info_min_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MAX + 0.001f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesInfoDeltaVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_delta_v_decode(prv_hv_bms_cellboard_voltages_info_delta_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesInfoDeltaVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_delta_v_decode(prv_hv_bms_cellboard_voltages_info_delta_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesInfoDeltaVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_delta_v_decode(prv_hv_bms_cellboard_voltages_info_delta_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_MAX + 0.007019150072480354f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesInfoAverageVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_average_v_decode(prv_hv_bms_cellboard_voltages_info_average_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesInfoAverageVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_average_v_decode(prv_hv_bms_cellboard_voltages_info_average_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesInfoAverageVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_average_v_decode(prv_hv_bms_cellboard_voltages_info_average_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX + 0.001f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesInfoMaxCEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_max_c_decode(prv_hv_bms_cellboard_temperatures_info_max_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesInfoMaxCEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_max_c_decode(prv_hv_bms_cellboard_temperatures_info_max_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesInfoMaxCEncodeDecodeUnderflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_max_c_decode(prv_hv_bms_cellboard_temperatures_info_max_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN - 0.1f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesInfoMaxCEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_max_c_decode(prv_hv_bms_cellboard_temperatures_info_max_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MAX + 0.1f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesInfoMaxCEncodeDecodeMiddleValueTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_max_c_decode(prv_hv_bms_cellboard_temperatures_info_max_c_encode(30.0f)),
+                30.0f,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesInfoMinCEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_min_c_decode(prv_hv_bms_cellboard_temperatures_info_min_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesInfoMinCEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_min_c_decode(prv_hv_bms_cellboard_temperatures_info_min_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesInfoMinCEncodeDecodeUnderflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_min_c_decode(prv_hv_bms_cellboard_temperatures_info_min_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN - 0.1f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesInfoMinCEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_min_c_decode(prv_hv_bms_cellboard_temperatures_info_min_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MAX + 0.1f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesInfoMinCEncodeDecodeMiddleValueTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_min_c_decode(prv_hv_bms_cellboard_temperatures_info_min_c_encode(30.0f)),
+                30.0f,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesInfoAverageCEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_average_c_decode(prv_hv_bms_cellboard_temperatures_info_average_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesInfoAverageCEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_average_c_decode(prv_hv_bms_cellboard_temperatures_info_average_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesInfoAverageCEncodeDecodeUnderflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_average_c_decode(prv_hv_bms_cellboard_temperatures_info_average_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MIN - 0.1f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesInfoAverageCEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_average_c_decode(prv_hv_bms_cellboard_temperatures_info_average_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MAX + 0.1f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesInfoAverageCEncodeDecodeMiddleValueTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_average_c_decode(prv_hv_bms_cellboard_temperatures_info_average_c_encode(30.0f)),
+                30.0f,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCurrentCurrentAEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_current_current_a_decode(prv_hv_bms_current_current_a_encode(CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCurrentCurrentAEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_current_current_a_decode(prv_hv_bms_current_current_a_encode(CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCurrentCurrentAEncodeDecodeUnderflowTest) {
+    EXPECT_NEAR(prv_hv_bms_current_current_a_decode(prv_hv_bms_current_current_a_encode(CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_MIN - 0.001f)),
+                CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCurrentCurrentAEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_current_current_a_decode(prv_hv_bms_current_current_a_encode(CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_MAX + 0.001f)),
+                CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCurrentCurrentAEncodeDecodeMiddleValueTest) {
+    EXPECT_NEAR(prv_hv_bms_current_current_a_decode(prv_hv_bms_current_current_a_encode(48.0f)),
+                48.0f,
+                CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsPowerPowerKwEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_power_power_kw_decode(prv_hv_bms_power_power_kw_encode(CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsPowerPowerKwEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_power_power_kw_decode(prv_hv_bms_power_power_kw_encode(CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsPowerPowerKwEncodeDecodeUnderflowTest) {
+    EXPECT_NEAR(prv_hv_bms_power_power_kw_decode(prv_hv_bms_power_power_kw_encode(CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_MIN - 4.656612874161595e-08f)),
+                CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsPowerPowerKwEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_power_power_kw_decode(prv_hv_bms_power_power_kw_encode(CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_MAX + 4.656612874161595e-08f)),
+                CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsPowerPowerKwEncodeDecodeMiddleValueTest) {
+    EXPECT_NEAR(prv_hv_bms_power_power_kw_decode(prv_hv_bms_power_power_kw_encode(0.0f)),
+                0.0f,
+                CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsImdFrequencyHzEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_imd_frequency_hz_decode(prv_hv_bms_imd_frequency_hz_encode(CAN_PRIMARY_TEST_HV_BMS_IMD_FREQUENCY_HZ_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_IMD_FREQUENCY_HZ_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_IMD_FREQUENCY_HZ_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsImdFrequencyHzEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_imd_frequency_hz_decode(prv_hv_bms_imd_frequency_hz_encode(CAN_PRIMARY_TEST_HV_BMS_IMD_FREQUENCY_HZ_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_IMD_FREQUENCY_HZ_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_IMD_FREQUENCY_HZ_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsImdFrequencyHzEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_imd_frequency_hz_decode(prv_hv_bms_imd_frequency_hz_encode(CAN_PRIMARY_TEST_HV_BMS_IMD_FREQUENCY_HZ_MAX + 0.23529411764705882f)),
+                CAN_PRIMARY_TEST_HV_BMS_IMD_FREQUENCY_HZ_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_IMD_FREQUENCY_HZ_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsImdDutycyclePctEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_imd_dutycycle_pct_decode(prv_hv_bms_imd_dutycycle_pct_encode(CAN_PRIMARY_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsImdDutycyclePctEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_imd_dutycycle_pct_decode(prv_hv_bms_imd_dutycycle_pct_encode(CAN_PRIMARY_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsImdDutycyclePctEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_imd_dutycycle_pct_decode(prv_hv_bms_imd_dutycycle_pct_encode(CAN_PRIMARY_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_MAX + 0.01f)),
+                CAN_PRIMARY_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltageAirnstatusVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_airnstatus_v_decode(prv_hv_bms_feedback_ts_voltage_airnstatus_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltageAirnstatusVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_airnstatus_v_decode(prv_hv_bms_feedback_ts_voltage_airnstatus_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltageAirnstatusVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_airnstatus_v_decode(prv_hv_bms_feedback_ts_voltage_airnstatus_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltageAirngateVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_airngate_v_decode(prv_hv_bms_feedback_ts_voltage_airngate_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltageAirngateVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_airngate_v_decode(prv_hv_bms_feedback_ts_voltage_airngate_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltageAirngateVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_airngate_v_decode(prv_hv_bms_feedback_ts_voltage_airngate_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltagePrechargestatusVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_prechargestatus_v_decode(prv_hv_bms_feedback_ts_voltage_prechargestatus_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltagePrechargestatusVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_prechargestatus_v_decode(prv_hv_bms_feedback_ts_voltage_prechargestatus_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltagePrechargestatusVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_prechargestatus_v_decode(prv_hv_bms_feedback_ts_voltage_prechargestatus_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltageAirpstatusVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_airpstatus_v_decode(prv_hv_bms_feedback_ts_voltage_airpstatus_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPSTATUS_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPSTATUS_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPSTATUS_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltageAirpstatusVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_airpstatus_v_decode(prv_hv_bms_feedback_ts_voltage_airpstatus_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPSTATUS_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPSTATUS_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPSTATUS_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltageAirpstatusVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_airpstatus_v_decode(prv_hv_bms_feedback_ts_voltage_airpstatus_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPSTATUS_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPSTATUS_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPSTATUS_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltageAirpgateVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_airpgate_v_decode(prv_hv_bms_feedback_ts_voltage_airpgate_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPGATE_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPGATE_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPGATE_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltageAirpgateVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_airpgate_v_decode(prv_hv_bms_feedback_ts_voltage_airpgate_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPGATE_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPGATE_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPGATE_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltageAirpgateVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_airpgate_v_decode(prv_hv_bms_feedback_ts_voltage_airpgate_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPGATE_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPGATE_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPGATE_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltageTsover60vVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_tsover60v_v_decode(prv_hv_bms_feedback_ts_voltage_tsover60v_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSOVER60V_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSOVER60V_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSOVER60V_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltageTsover60vVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_tsover60v_v_decode(prv_hv_bms_feedback_ts_voltage_tsover60v_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSOVER60V_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSOVER60V_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSOVER60V_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltageTsover60vVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_tsover60v_v_decode(prv_hv_bms_feedback_ts_voltage_tsover60v_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSOVER60V_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSOVER60V_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSOVER60V_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltageTspover60vVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_tspover60v_v_decode(prv_hv_bms_feedback_ts_voltage_tspover60v_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSPOVER60V_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSPOVER60V_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSPOVER60V_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltageTspover60vVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_tspover60v_v_decode(prv_hv_bms_feedback_ts_voltage_tspover60v_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSPOVER60V_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSPOVER60V_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSPOVER60V_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackTsVoltageTspover60vVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_ts_voltage_tspover60v_v_decode(prv_hv_bms_feedback_ts_voltage_tspover60v_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSPOVER60V_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSPOVER60V_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSPOVER60V_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackSdVoltageSdendVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_sd_voltage_sdend_v_decode(prv_hv_bms_feedback_sd_voltage_sdend_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDEND_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDEND_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDEND_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackSdVoltageSdendVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_sd_voltage_sdend_v_decode(prv_hv_bms_feedback_sd_voltage_sdend_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDEND_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDEND_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDEND_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackSdVoltageSdendVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_sd_voltage_sdend_v_decode(prv_hv_bms_feedback_sd_voltage_sdend_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDEND_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDEND_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDEND_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackSdVoltageSdoutVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_sd_voltage_sdout_v_decode(prv_hv_bms_feedback_sd_voltage_sdout_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDOUT_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDOUT_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDOUT_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackSdVoltageSdoutVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_sd_voltage_sdout_v_decode(prv_hv_bms_feedback_sd_voltage_sdout_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDOUT_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDOUT_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDOUT_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackSdVoltageSdoutVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_sd_voltage_sdout_v_decode(prv_hv_bms_feedback_sd_voltage_sdout_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDOUT_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDOUT_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDOUT_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackSdVoltageSdinVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_sd_voltage_sdin_v_decode(prv_hv_bms_feedback_sd_voltage_sdin_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIN_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIN_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIN_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackSdVoltageSdinVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_sd_voltage_sdin_v_decode(prv_hv_bms_feedback_sd_voltage_sdin_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIN_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIN_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIN_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackSdVoltageSdinVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_sd_voltage_sdin_v_decode(prv_hv_bms_feedback_sd_voltage_sdin_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIN_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIN_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIN_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackSdVoltageSdbmsVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_sd_voltage_sdbms_v_decode(prv_hv_bms_feedback_sd_voltage_sdbms_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDBMS_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDBMS_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDBMS_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackSdVoltageSdbmsVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_sd_voltage_sdbms_v_decode(prv_hv_bms_feedback_sd_voltage_sdbms_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDBMS_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDBMS_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDBMS_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackSdVoltageSdbmsVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_sd_voltage_sdbms_v_decode(prv_hv_bms_feedback_sd_voltage_sdbms_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDBMS_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDBMS_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDBMS_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackSdVoltageSdimdVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_sd_voltage_sdimd_v_decode(prv_hv_bms_feedback_sd_voltage_sdimd_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIMD_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIMD_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIMD_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackSdVoltageSdimdVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_sd_voltage_sdimd_v_decode(prv_hv_bms_feedback_sd_voltage_sdimd_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIMD_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIMD_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIMD_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackSdVoltageSdimdVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_sd_voltage_sdimd_v_decode(prv_hv_bms_feedback_sd_voltage_sdimd_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIMD_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIMD_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIMD_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageImplausibilityVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_implausibility_v_decode(prv_hv_bms_feedback_misc_voltage_implausibility_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMPLAUSIBILITY_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMPLAUSIBILITY_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMPLAUSIBILITY_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageImplausibilityVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_implausibility_v_decode(prv_hv_bms_feedback_misc_voltage_implausibility_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMPLAUSIBILITY_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMPLAUSIBILITY_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMPLAUSIBILITY_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageImplausibilityVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_implausibility_v_decode(prv_hv_bms_feedback_misc_voltage_implausibility_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMPLAUSIBILITY_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMPLAUSIBILITY_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMPLAUSIBILITY_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageImdcockpitVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_imdcockpit_v_decode(prv_hv_bms_feedback_misc_voltage_imdcockpit_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDCOCKPIT_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDCOCKPIT_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDCOCKPIT_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageImdcockpitVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_imdcockpit_v_decode(prv_hv_bms_feedback_misc_voltage_imdcockpit_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDCOCKPIT_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDCOCKPIT_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDCOCKPIT_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageImdcockpitVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_imdcockpit_v_decode(prv_hv_bms_feedback_misc_voltage_imdcockpit_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDCOCKPIT_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDCOCKPIT_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDCOCKPIT_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageTsalgreenfaultlatchedVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_tsalgreenfaultlatched_v_decode(prv_hv_bms_feedback_misc_voltage_tsalgreenfaultlatched_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREENFAULTLATCHED_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREENFAULTLATCHED_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREENFAULTLATCHED_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageTsalgreenfaultlatchedVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_tsalgreenfaultlatched_v_decode(prv_hv_bms_feedback_misc_voltage_tsalgreenfaultlatched_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREENFAULTLATCHED_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREENFAULTLATCHED_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREENFAULTLATCHED_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageTsalgreenfaultlatchedVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_tsalgreenfaultlatched_v_decode(prv_hv_bms_feedback_misc_voltage_tsalgreenfaultlatched_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREENFAULTLATCHED_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREENFAULTLATCHED_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREENFAULTLATCHED_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageBmscockpitVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_bmscockpit_v_decode(prv_hv_bms_feedback_misc_voltage_bmscockpit_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_BMSCOCKPIT_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_BMSCOCKPIT_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_BMSCOCKPIT_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageBmscockpitVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_bmscockpit_v_decode(prv_hv_bms_feedback_misc_voltage_bmscockpit_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_BMSCOCKPIT_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_BMSCOCKPIT_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_BMSCOCKPIT_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageBmscockpitVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_bmscockpit_v_decode(prv_hv_bms_feedback_misc_voltage_bmscockpit_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_BMSCOCKPIT_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_BMSCOCKPIT_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_BMSCOCKPIT_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageExtlatchedVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_extlatched_v_decode(prv_hv_bms_feedback_misc_voltage_extlatched_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_EXTLATCHED_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_EXTLATCHED_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_EXTLATCHED_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageExtlatchedVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_extlatched_v_decode(prv_hv_bms_feedback_misc_voltage_extlatched_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_EXTLATCHED_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_EXTLATCHED_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_EXTLATCHED_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageExtlatchedVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_extlatched_v_decode(prv_hv_bms_feedback_misc_voltage_extlatched_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_EXTLATCHED_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_EXTLATCHED_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_EXTLATCHED_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageTsalgreenVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_tsalgreen_v_decode(prv_hv_bms_feedback_misc_voltage_tsalgreen_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREEN_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREEN_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREEN_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageTsalgreenVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_tsalgreen_v_decode(prv_hv_bms_feedback_misc_voltage_tsalgreen_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREEN_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREEN_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREEN_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageTsalgreenVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_tsalgreen_v_decode(prv_hv_bms_feedback_misc_voltage_tsalgreen_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREEN_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREEN_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREEN_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageImdfaultVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_imdfault_v_decode(prv_hv_bms_feedback_misc_voltage_imdfault_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDFAULT_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDFAULT_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDFAULT_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageImdfaultVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_imdfault_v_decode(prv_hv_bms_feedback_misc_voltage_imdfault_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDFAULT_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDFAULT_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDFAULT_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageImdfaultVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_imdfault_v_decode(prv_hv_bms_feedback_misc_voltage_imdfault_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDFAULT_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDFAULT_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDFAULT_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageCheckmuxVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_checkmux_v_decode(prv_hv_bms_feedback_misc_voltage_checkmux_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_CHECKMUX_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_CHECKMUX_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_CHECKMUX_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageCheckmuxVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_checkmux_v_decode(prv_hv_bms_feedback_misc_voltage_checkmux_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_CHECKMUX_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_CHECKMUX_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_CHECKMUX_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsFeedbackMiscVoltageCheckmuxVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_feedback_misc_voltage_checkmux_v_decode(prv_hv_bms_feedback_misc_voltage_checkmux_v_encode(CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_CHECKMUX_V_MAX + 0.012941176470588235f)),
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_CHECKMUX_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_CHECKMUX_V_TOLERANCE);
 }
 
 TEST(CanPrimaryTestSerializeDeserializeTest,
@@ -2041,6 +3007,713 @@ TEST(CanPrimaryTestSerializeDeserializeTest,
     delete u1;
 }
 TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsTsVoltageMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_ts_voltage.pack_v =
+        CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_MIN;
+    u1->hv_bms_ts_voltage.cellsum_v =
+        CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_MIN;
+    u1->hv_bms_ts_voltage.bus_v =
+        CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_MIN;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_ts_voltage.pack_v,
+                u2->hv_bms_ts_voltage.pack_v,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_ts_voltage.cellsum_v,
+                u2->hv_bms_ts_voltage.cellsum_v,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_ts_voltage.bus_v,
+                u2->hv_bms_ts_voltage.bus_v,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsTsVoltageMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_ts_voltage.pack_v =
+        CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_MAX;
+    u1->hv_bms_ts_voltage.cellsum_v =
+        CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_MAX;
+    u1->hv_bms_ts_voltage.bus_v =
+        CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_MAX;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_ts_voltage.pack_v,
+                u2->hv_bms_ts_voltage.pack_v,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_ts_voltage.cellsum_v,
+                u2->hv_bms_ts_voltage.cellsum_v,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_ts_voltage.bus_v,
+                u2->hv_bms_ts_voltage.bus_v,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsTsVoltageUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsTsVoltageOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_ts_voltage.pack_v =
+        CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_MAX + 0.007019150072480354f;
+    u1->hv_bms_ts_voltage.cellsum_v =
+        CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_MAX + 0.007019150072480354f;
+    u1->hv_bms_ts_voltage.bus_v =
+        CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_MAX + 0.007019150072480354f;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE, dst_p, u2);
+    EXPECT_NEAR(u2->hv_bms_ts_voltage.pack_v,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_ts_voltage.cellsum_v,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_ts_voltage.bus_v,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsTsVoltageMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardVoltagesInfoMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_cellboard_voltages_info.max_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MIN;
+    u1->hv_bms_cellboard_voltages_info.min_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MIN;
+    u1->hv_bms_cellboard_voltages_info.delta_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_MIN;
+    u1->hv_bms_cellboard_voltages_info.average_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MIN;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_cellboard_voltages_info.max_v,
+                u2->hv_bms_cellboard_voltages_info.max_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_voltages_info.min_v,
+                u2->hv_bms_cellboard_voltages_info.min_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_voltages_info.delta_v,
+                u2->hv_bms_cellboard_voltages_info.delta_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_voltages_info.average_v,
+                u2->hv_bms_cellboard_voltages_info.average_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardVoltagesInfoMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_cellboard_voltages_info.max_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MAX;
+    u1->hv_bms_cellboard_voltages_info.min_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MAX;
+    u1->hv_bms_cellboard_voltages_info.delta_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_MAX;
+    u1->hv_bms_cellboard_voltages_info.average_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_cellboard_voltages_info.max_v,
+                u2->hv_bms_cellboard_voltages_info.max_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_voltages_info.min_v,
+                u2->hv_bms_cellboard_voltages_info.min_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_voltages_info.delta_v,
+                u2->hv_bms_cellboard_voltages_info.delta_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_voltages_info.average_v,
+                u2->hv_bms_cellboard_voltages_info.average_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardVoltagesInfoUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardVoltagesInfoOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_cellboard_voltages_info.max_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MAX + 0.001f;
+    u1->hv_bms_cellboard_voltages_info.min_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MAX + 0.001f;
+    u1->hv_bms_cellboard_voltages_info.delta_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_MAX + 0.007019150072480354f;
+    u1->hv_bms_cellboard_voltages_info.average_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX + 0.001f;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO, dst_p, u2);
+    EXPECT_NEAR(u2->hv_bms_cellboard_voltages_info.max_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_cellboard_voltages_info.min_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_cellboard_voltages_info.delta_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_cellboard_voltages_info.average_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardVoltagesInfoMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardTemperaturesInfoMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_cellboard_temperatures_info.max_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN;
+    u1->hv_bms_cellboard_temperatures_info.min_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN;
+    u1->hv_bms_cellboard_temperatures_info.average_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MIN;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES_INFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES_INFO, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures_info.max_c,
+                u2->hv_bms_cellboard_temperatures_info.max_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures_info.min_c,
+                u2->hv_bms_cellboard_temperatures_info.min_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures_info.average_c,
+                u2->hv_bms_cellboard_temperatures_info.average_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardTemperaturesInfoMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_cellboard_temperatures_info.max_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MAX;
+    u1->hv_bms_cellboard_temperatures_info.min_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MAX;
+    u1->hv_bms_cellboard_temperatures_info.average_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MAX;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES_INFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES_INFO, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures_info.max_c,
+                u2->hv_bms_cellboard_temperatures_info.max_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures_info.min_c,
+                u2->hv_bms_cellboard_temperatures_info.min_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures_info.average_c,
+                u2->hv_bms_cellboard_temperatures_info.average_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardTemperaturesInfoUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_cellboard_temperatures_info.max_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN - 0.1f;
+    u1->hv_bms_cellboard_temperatures_info.min_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN - 0.1f;
+    u1->hv_bms_cellboard_temperatures_info.average_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MIN - 0.1f;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES_INFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES_INFO, dst_p, u2);
+    EXPECT_NEAR(u2->hv_bms_cellboard_temperatures_info.max_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_cellboard_temperatures_info.min_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_cellboard_temperatures_info.average_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardTemperaturesInfoOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_cellboard_temperatures_info.max_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MAX + 0.1f;
+    u1->hv_bms_cellboard_temperatures_info.min_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MAX + 0.1f;
+    u1->hv_bms_cellboard_temperatures_info.average_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MAX + 0.1f;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES_INFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES_INFO, dst_p, u2);
+    EXPECT_NEAR(u2->hv_bms_cellboard_temperatures_info.max_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_cellboard_temperatures_info.min_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_cellboard_temperatures_info.average_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardTemperaturesInfoMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_cellboard_temperatures_info.max_c = 30.0f;
+    u1->hv_bms_cellboard_temperatures_info.min_c = 30.0f;
+    u1->hv_bms_cellboard_temperatures_info.average_c = 30.0f;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES_INFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES_INFO, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures_info.max_c,
+                u2->hv_bms_cellboard_temperatures_info.max_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures_info.min_c,
+                u2->hv_bms_cellboard_temperatures_info.min_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures_info.average_c,
+                u2->hv_bms_cellboard_temperatures_info.average_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCurrentMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_current.current_a =
+        CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_MIN;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CURRENT, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CURRENT, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_current.current_a,
+                u2->hv_bms_current.current_a,
+                CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCurrentMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_current.current_a =
+        CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_MAX;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CURRENT, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CURRENT, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_current.current_a,
+                u2->hv_bms_current.current_a,
+                CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCurrentUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_current.current_a =
+        CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_MIN - 0.001f;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CURRENT, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CURRENT, dst_p, u2);
+    EXPECT_NEAR(u2->hv_bms_current.current_a,
+                CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCurrentOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_current.current_a =
+        CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_MAX + 0.001f;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CURRENT, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CURRENT, dst_p, u2);
+    EXPECT_NEAR(u2->hv_bms_current.current_a,
+                CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCurrentMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_current.current_a = 48.0f;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CURRENT, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CURRENT, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_current.current_a,
+                u2->hv_bms_current.current_a,
+                CAN_PRIMARY_TEST_HV_BMS_CURRENT_CURRENT_A_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsPowerMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_power.power_kw =
+        CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_MIN;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_POWER, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_POWER, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_power.power_kw,
+                u2->hv_bms_power.power_kw,
+                CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsPowerMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_power.power_kw =
+        CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_MAX;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_POWER, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_POWER, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_power.power_kw,
+                u2->hv_bms_power.power_kw,
+                CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsPowerUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_power.power_kw =
+        CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_MIN - 4.656612874161595e-08f;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_POWER, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_POWER, dst_p, u2);
+    EXPECT_NEAR(u2->hv_bms_power.power_kw,
+                CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsPowerOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_power.power_kw =
+        CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_MAX + 4.656612874161595e-08f;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_POWER, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_POWER, dst_p, u2);
+    EXPECT_NEAR(u2->hv_bms_power.power_kw,
+                CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsPowerMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_power.power_kw = 0.0f;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_POWER, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_POWER, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_power.power_kw,
+                u2->hv_bms_power.power_kw,
+                CAN_PRIMARY_TEST_HV_BMS_POWER_POWER_KW_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsImdMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_imd.status =
+        CAN_PRIMARY_TEST_HV_BMS_IMD_STATUS_MIN;
+    u1->hv_bms_imd.frequency_hz =
+        CAN_PRIMARY_TEST_HV_BMS_IMD_FREQUENCY_HZ_MIN;
+    u1->hv_bms_imd.dutycycle_pct =
+        CAN_PRIMARY_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_MIN;
+    u1->hv_bms_imd.details =
+        CAN_PRIMARY_TEST_HV_BMS_IMD_DETAILS_MIN;
+    u1->hv_bms_imd.fault_bool =
+        CAN_PRIMARY_TEST_HV_BMS_IMD_FAULT_BOOL_MIN;
+    u1->hv_bms_imd.period_ms =
+        CAN_PRIMARY_TEST_HV_BMS_IMD_PERIOD_MS_MIN;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_IMD, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_IMD, dst_p, u2);
+    EXPECT_EQ(u1->hv_bms_imd.status,
+              u2->hv_bms_imd.status);
+    EXPECT_NEAR(u1->hv_bms_imd.frequency_hz,
+                u2->hv_bms_imd.frequency_hz,
+                CAN_PRIMARY_TEST_HV_BMS_IMD_FREQUENCY_HZ_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_imd.dutycycle_pct,
+                u2->hv_bms_imd.dutycycle_pct,
+                CAN_PRIMARY_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_TOLERANCE);
+    EXPECT_EQ(u1->hv_bms_imd.details,
+              u2->hv_bms_imd.details);
+    EXPECT_EQ(u1->hv_bms_imd.fault_bool,
+              u2->hv_bms_imd.fault_bool);
+    EXPECT_EQ(u1->hv_bms_imd.period_ms,
+              u2->hv_bms_imd.period_ms);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsImdMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_imd.status =
+        CAN_PRIMARY_TEST_HV_BMS_IMD_STATUS_MAX;
+    u1->hv_bms_imd.frequency_hz =
+        CAN_PRIMARY_TEST_HV_BMS_IMD_FREQUENCY_HZ_MAX;
+    u1->hv_bms_imd.dutycycle_pct =
+        CAN_PRIMARY_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_MAX;
+    u1->hv_bms_imd.details =
+        CAN_PRIMARY_TEST_HV_BMS_IMD_DETAILS_MAX;
+    u1->hv_bms_imd.fault_bool =
+        CAN_PRIMARY_TEST_HV_BMS_IMD_FAULT_BOOL_MAX;
+    u1->hv_bms_imd.period_ms =
+        CAN_PRIMARY_TEST_HV_BMS_IMD_PERIOD_MS_MAX;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_IMD, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_IMD, dst_p, u2);
+    EXPECT_EQ(u1->hv_bms_imd.status,
+              u2->hv_bms_imd.status);
+    EXPECT_NEAR(u1->hv_bms_imd.frequency_hz,
+                u2->hv_bms_imd.frequency_hz,
+                CAN_PRIMARY_TEST_HV_BMS_IMD_FREQUENCY_HZ_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_imd.dutycycle_pct,
+                u2->hv_bms_imd.dutycycle_pct,
+                CAN_PRIMARY_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_TOLERANCE);
+    EXPECT_EQ(u1->hv_bms_imd.details,
+              u2->hv_bms_imd.details);
+    EXPECT_EQ(u1->hv_bms_imd.fault_bool,
+              u2->hv_bms_imd.fault_bool);
+    EXPECT_EQ(u1->hv_bms_imd.period_ms,
+              u2->hv_bms_imd.period_ms);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsImdUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_IMD, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_IMD, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsImdOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_imd.frequency_hz =
+        CAN_PRIMARY_TEST_HV_BMS_IMD_FREQUENCY_HZ_MAX + 0.23529411764705882f;
+    u1->hv_bms_imd.dutycycle_pct =
+        CAN_PRIMARY_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_MAX + 0.01f;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_IMD, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_IMD, dst_p, u2);
+    EXPECT_NEAR(u2->hv_bms_imd.frequency_hz,
+                CAN_PRIMARY_TEST_HV_BMS_IMD_FREQUENCY_HZ_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_IMD_FREQUENCY_HZ_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_imd.dutycycle_pct,
+                CAN_PRIMARY_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsImdMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_IMD, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_IMD, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
      HvBmsFeedbackStatusMinimum) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->hv_bms_feedback_status.implausibility =
@@ -2265,6 +3938,516 @@ TEST(CanPrimaryTestSerializeDeserializeTest,
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
     (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackTsVoltageMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_feedback_ts_voltage.airnstatus_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_MIN;
+    u1->hv_bms_feedback_ts_voltage.airngate_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_MIN;
+    u1->hv_bms_feedback_ts_voltage.prechargestatus_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_MIN;
+    u1->hv_bms_feedback_ts_voltage.airpstatus_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPSTATUS_V_MIN;
+    u1->hv_bms_feedback_ts_voltage.airpgate_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPGATE_V_MIN;
+    u1->hv_bms_feedback_ts_voltage.tsover60v_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSOVER60V_V_MIN;
+    u1->hv_bms_feedback_ts_voltage.tspover60v_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSPOVER60V_V_MIN;
+
+    uint8_t *dst_p = new uint8_t[7];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_TS_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_TS_VOLTAGE, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_feedback_ts_voltage.airnstatus_v,
+                u2->hv_bms_feedback_ts_voltage.airnstatus_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_ts_voltage.airngate_v,
+                u2->hv_bms_feedback_ts_voltage.airngate_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_ts_voltage.prechargestatus_v,
+                u2->hv_bms_feedback_ts_voltage.prechargestatus_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_ts_voltage.airpstatus_v,
+                u2->hv_bms_feedback_ts_voltage.airpstatus_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPSTATUS_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_ts_voltage.airpgate_v,
+                u2->hv_bms_feedback_ts_voltage.airpgate_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPGATE_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_ts_voltage.tsover60v_v,
+                u2->hv_bms_feedback_ts_voltage.tsover60v_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSOVER60V_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_ts_voltage.tspover60v_v,
+                u2->hv_bms_feedback_ts_voltage.tspover60v_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSPOVER60V_V_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackTsVoltageMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_feedback_ts_voltage.airnstatus_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_MAX;
+    u1->hv_bms_feedback_ts_voltage.airngate_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_MAX;
+    u1->hv_bms_feedback_ts_voltage.prechargestatus_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_MAX;
+    u1->hv_bms_feedback_ts_voltage.airpstatus_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPSTATUS_V_MAX;
+    u1->hv_bms_feedback_ts_voltage.airpgate_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPGATE_V_MAX;
+    u1->hv_bms_feedback_ts_voltage.tsover60v_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSOVER60V_V_MAX;
+    u1->hv_bms_feedback_ts_voltage.tspover60v_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSPOVER60V_V_MAX;
+
+    uint8_t *dst_p = new uint8_t[7];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_TS_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_TS_VOLTAGE, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_feedback_ts_voltage.airnstatus_v,
+                u2->hv_bms_feedback_ts_voltage.airnstatus_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_ts_voltage.airngate_v,
+                u2->hv_bms_feedback_ts_voltage.airngate_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_ts_voltage.prechargestatus_v,
+                u2->hv_bms_feedback_ts_voltage.prechargestatus_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_ts_voltage.airpstatus_v,
+                u2->hv_bms_feedback_ts_voltage.airpstatus_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPSTATUS_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_ts_voltage.airpgate_v,
+                u2->hv_bms_feedback_ts_voltage.airpgate_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPGATE_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_ts_voltage.tsover60v_v,
+                u2->hv_bms_feedback_ts_voltage.tsover60v_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSOVER60V_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_ts_voltage.tspover60v_v,
+                u2->hv_bms_feedback_ts_voltage.tspover60v_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSPOVER60V_V_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackTsVoltageUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[7];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_TS_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_TS_VOLTAGE, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackTsVoltageOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_feedback_ts_voltage.airnstatus_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_MAX + 0.012941176470588235f;
+    u1->hv_bms_feedback_ts_voltage.airngate_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_MAX + 0.012941176470588235f;
+    u1->hv_bms_feedback_ts_voltage.prechargestatus_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_MAX + 0.012941176470588235f;
+    u1->hv_bms_feedback_ts_voltage.airpstatus_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPSTATUS_V_MAX + 0.012941176470588235f;
+    u1->hv_bms_feedback_ts_voltage.airpgate_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPGATE_V_MAX + 0.012941176470588235f;
+    u1->hv_bms_feedback_ts_voltage.tsover60v_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSOVER60V_V_MAX + 0.012941176470588235f;
+    u1->hv_bms_feedback_ts_voltage.tspover60v_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSPOVER60V_V_MAX + 0.012941176470588235f;
+
+    uint8_t *dst_p = new uint8_t[7];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_TS_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_TS_VOLTAGE, dst_p, u2);
+    EXPECT_NEAR(u2->hv_bms_feedback_ts_voltage.airnstatus_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_feedback_ts_voltage.airngate_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_feedback_ts_voltage.prechargestatus_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_feedback_ts_voltage.airpstatus_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPSTATUS_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPSTATUS_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_feedback_ts_voltage.airpgate_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPGATE_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRPGATE_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_feedback_ts_voltage.tsover60v_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSOVER60V_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSOVER60V_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_feedback_ts_voltage.tspover60v_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSPOVER60V_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_TSPOVER60V_V_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackTsVoltageMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[7];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_TS_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_TS_VOLTAGE, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackSdVoltageMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_feedback_sd_voltage.sdend_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDEND_V_MIN;
+    u1->hv_bms_feedback_sd_voltage.sdout_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDOUT_V_MIN;
+    u1->hv_bms_feedback_sd_voltage.sdin_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIN_V_MIN;
+    u1->hv_bms_feedback_sd_voltage.sdbms_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDBMS_V_MIN;
+    u1->hv_bms_feedback_sd_voltage.sdimd_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIMD_V_MIN;
+
+    uint8_t *dst_p = new uint8_t[5];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_SD_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_SD_VOLTAGE, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_feedback_sd_voltage.sdend_v,
+                u2->hv_bms_feedback_sd_voltage.sdend_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDEND_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_sd_voltage.sdout_v,
+                u2->hv_bms_feedback_sd_voltage.sdout_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDOUT_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_sd_voltage.sdin_v,
+                u2->hv_bms_feedback_sd_voltage.sdin_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIN_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_sd_voltage.sdbms_v,
+                u2->hv_bms_feedback_sd_voltage.sdbms_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDBMS_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_sd_voltage.sdimd_v,
+                u2->hv_bms_feedback_sd_voltage.sdimd_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIMD_V_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackSdVoltageMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_feedback_sd_voltage.sdend_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDEND_V_MAX;
+    u1->hv_bms_feedback_sd_voltage.sdout_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDOUT_V_MAX;
+    u1->hv_bms_feedback_sd_voltage.sdin_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIN_V_MAX;
+    u1->hv_bms_feedback_sd_voltage.sdbms_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDBMS_V_MAX;
+    u1->hv_bms_feedback_sd_voltage.sdimd_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIMD_V_MAX;
+
+    uint8_t *dst_p = new uint8_t[5];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_SD_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_SD_VOLTAGE, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_feedback_sd_voltage.sdend_v,
+                u2->hv_bms_feedback_sd_voltage.sdend_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDEND_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_sd_voltage.sdout_v,
+                u2->hv_bms_feedback_sd_voltage.sdout_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDOUT_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_sd_voltage.sdin_v,
+                u2->hv_bms_feedback_sd_voltage.sdin_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIN_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_sd_voltage.sdbms_v,
+                u2->hv_bms_feedback_sd_voltage.sdbms_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDBMS_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_sd_voltage.sdimd_v,
+                u2->hv_bms_feedback_sd_voltage.sdimd_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIMD_V_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackSdVoltageUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[5];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_SD_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_SD_VOLTAGE, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackSdVoltageOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_feedback_sd_voltage.sdend_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDEND_V_MAX + 0.012941176470588235f;
+    u1->hv_bms_feedback_sd_voltage.sdout_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDOUT_V_MAX + 0.012941176470588235f;
+    u1->hv_bms_feedback_sd_voltage.sdin_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIN_V_MAX + 0.012941176470588235f;
+    u1->hv_bms_feedback_sd_voltage.sdbms_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDBMS_V_MAX + 0.012941176470588235f;
+    u1->hv_bms_feedback_sd_voltage.sdimd_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIMD_V_MAX + 0.012941176470588235f;
+
+    uint8_t *dst_p = new uint8_t[5];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_SD_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_SD_VOLTAGE, dst_p, u2);
+    EXPECT_NEAR(u2->hv_bms_feedback_sd_voltage.sdend_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDEND_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDEND_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_feedback_sd_voltage.sdout_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDOUT_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDOUT_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_feedback_sd_voltage.sdin_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIN_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIN_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_feedback_sd_voltage.sdbms_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDBMS_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDBMS_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_feedback_sd_voltage.sdimd_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIMD_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_SD_VOLTAGE_SDIMD_V_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackSdVoltageMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[5];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_SD_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_SD_VOLTAGE, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackMiscVoltageMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_feedback_misc_voltage.implausibility_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMPLAUSIBILITY_V_MIN;
+    u1->hv_bms_feedback_misc_voltage.imdcockpit_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDCOCKPIT_V_MIN;
+    u1->hv_bms_feedback_misc_voltage.tsalgreenfaultlatched_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREENFAULTLATCHED_V_MIN;
+    u1->hv_bms_feedback_misc_voltage.bmscockpit_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_BMSCOCKPIT_V_MIN;
+    u1->hv_bms_feedback_misc_voltage.extlatched_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_EXTLATCHED_V_MIN;
+    u1->hv_bms_feedback_misc_voltage.tsalgreen_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREEN_V_MIN;
+    u1->hv_bms_feedback_misc_voltage.imdfault_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDFAULT_V_MIN;
+    u1->hv_bms_feedback_misc_voltage.checkmux_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_CHECKMUX_V_MIN;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_MISC_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_MISC_VOLTAGE, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_feedback_misc_voltage.implausibility_v,
+                u2->hv_bms_feedback_misc_voltage.implausibility_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMPLAUSIBILITY_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_misc_voltage.imdcockpit_v,
+                u2->hv_bms_feedback_misc_voltage.imdcockpit_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDCOCKPIT_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_misc_voltage.tsalgreenfaultlatched_v,
+                u2->hv_bms_feedback_misc_voltage.tsalgreenfaultlatched_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREENFAULTLATCHED_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_misc_voltage.bmscockpit_v,
+                u2->hv_bms_feedback_misc_voltage.bmscockpit_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_BMSCOCKPIT_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_misc_voltage.extlatched_v,
+                u2->hv_bms_feedback_misc_voltage.extlatched_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_EXTLATCHED_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_misc_voltage.tsalgreen_v,
+                u2->hv_bms_feedback_misc_voltage.tsalgreen_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREEN_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_misc_voltage.imdfault_v,
+                u2->hv_bms_feedback_misc_voltage.imdfault_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDFAULT_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_misc_voltage.checkmux_v,
+                u2->hv_bms_feedback_misc_voltage.checkmux_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_CHECKMUX_V_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackMiscVoltageMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_feedback_misc_voltage.implausibility_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMPLAUSIBILITY_V_MAX;
+    u1->hv_bms_feedback_misc_voltage.imdcockpit_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDCOCKPIT_V_MAX;
+    u1->hv_bms_feedback_misc_voltage.tsalgreenfaultlatched_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREENFAULTLATCHED_V_MAX;
+    u1->hv_bms_feedback_misc_voltage.bmscockpit_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_BMSCOCKPIT_V_MAX;
+    u1->hv_bms_feedback_misc_voltage.extlatched_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_EXTLATCHED_V_MAX;
+    u1->hv_bms_feedback_misc_voltage.tsalgreen_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREEN_V_MAX;
+    u1->hv_bms_feedback_misc_voltage.imdfault_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDFAULT_V_MAX;
+    u1->hv_bms_feedback_misc_voltage.checkmux_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_CHECKMUX_V_MAX;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_MISC_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_MISC_VOLTAGE, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_feedback_misc_voltage.implausibility_v,
+                u2->hv_bms_feedback_misc_voltage.implausibility_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMPLAUSIBILITY_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_misc_voltage.imdcockpit_v,
+                u2->hv_bms_feedback_misc_voltage.imdcockpit_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDCOCKPIT_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_misc_voltage.tsalgreenfaultlatched_v,
+                u2->hv_bms_feedback_misc_voltage.tsalgreenfaultlatched_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREENFAULTLATCHED_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_misc_voltage.bmscockpit_v,
+                u2->hv_bms_feedback_misc_voltage.bmscockpit_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_BMSCOCKPIT_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_misc_voltage.extlatched_v,
+                u2->hv_bms_feedback_misc_voltage.extlatched_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_EXTLATCHED_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_misc_voltage.tsalgreen_v,
+                u2->hv_bms_feedback_misc_voltage.tsalgreen_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREEN_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_misc_voltage.imdfault_v,
+                u2->hv_bms_feedback_misc_voltage.imdfault_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDFAULT_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_feedback_misc_voltage.checkmux_v,
+                u2->hv_bms_feedback_misc_voltage.checkmux_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_CHECKMUX_V_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackMiscVoltageUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_MISC_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_MISC_VOLTAGE, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackMiscVoltageOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_feedback_misc_voltage.implausibility_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMPLAUSIBILITY_V_MAX + 0.012941176470588235f;
+    u1->hv_bms_feedback_misc_voltage.imdcockpit_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDCOCKPIT_V_MAX + 0.012941176470588235f;
+    u1->hv_bms_feedback_misc_voltage.tsalgreenfaultlatched_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREENFAULTLATCHED_V_MAX + 0.012941176470588235f;
+    u1->hv_bms_feedback_misc_voltage.bmscockpit_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_BMSCOCKPIT_V_MAX + 0.012941176470588235f;
+    u1->hv_bms_feedback_misc_voltage.extlatched_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_EXTLATCHED_V_MAX + 0.012941176470588235f;
+    u1->hv_bms_feedback_misc_voltage.tsalgreen_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREEN_V_MAX + 0.012941176470588235f;
+    u1->hv_bms_feedback_misc_voltage.imdfault_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDFAULT_V_MAX + 0.012941176470588235f;
+    u1->hv_bms_feedback_misc_voltage.checkmux_v =
+        CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_CHECKMUX_V_MAX + 0.012941176470588235f;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_MISC_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_MISC_VOLTAGE, dst_p, u2);
+    EXPECT_NEAR(u2->hv_bms_feedback_misc_voltage.implausibility_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMPLAUSIBILITY_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMPLAUSIBILITY_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_feedback_misc_voltage.imdcockpit_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDCOCKPIT_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDCOCKPIT_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_feedback_misc_voltage.tsalgreenfaultlatched_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREENFAULTLATCHED_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREENFAULTLATCHED_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_feedback_misc_voltage.bmscockpit_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_BMSCOCKPIT_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_BMSCOCKPIT_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_feedback_misc_voltage.extlatched_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_EXTLATCHED_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_EXTLATCHED_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_feedback_misc_voltage.tsalgreen_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREEN_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_TSALGREEN_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_feedback_misc_voltage.imdfault_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDFAULT_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_IMDFAULT_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_feedback_misc_voltage.checkmux_v,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_CHECKMUX_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_FEEDBACK_MISC_VOLTAGE_CHECKMUX_V_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsFeedbackMiscVoltageMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_MISC_VOLTAGE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_MISC_VOLTAGE, dst_p, u2);
 
     delete u2;
     delete[] dst_p;
@@ -2619,6 +4802,103 @@ TEST(CanPrimaryTestSerializeDeserializeTest,
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
     (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_ECU_STATUS, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     SteeringWheelSetHvBmsBalancingStatusMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steering_wheel_set_hv_bms_balancing_status.targetstatus =
+        CAN_PRIMARY_TEST_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS_TARGETSTATUS_MIN;
+    u1->steering_wheel_set_hv_bms_balancing_status.threshold =
+        CAN_PRIMARY_TEST_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS_THRESHOLD_MIN;
+
+    uint8_t *dst_p = new uint8_t[3];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS, dst_p, u2);
+    EXPECT_EQ(u1->steering_wheel_set_hv_bms_balancing_status.targetstatus,
+              u2->steering_wheel_set_hv_bms_balancing_status.targetstatus);
+    EXPECT_EQ(u1->steering_wheel_set_hv_bms_balancing_status.threshold,
+              u2->steering_wheel_set_hv_bms_balancing_status.threshold);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     SteeringWheelSetHvBmsBalancingStatusMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steering_wheel_set_hv_bms_balancing_status.targetstatus =
+        CAN_PRIMARY_TEST_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS_TARGETSTATUS_MAX;
+    u1->steering_wheel_set_hv_bms_balancing_status.threshold =
+        CAN_PRIMARY_TEST_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS_THRESHOLD_MAX;
+
+    uint8_t *dst_p = new uint8_t[3];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS, dst_p, u2);
+    EXPECT_EQ(u1->steering_wheel_set_hv_bms_balancing_status.targetstatus,
+              u2->steering_wheel_set_hv_bms_balancing_status.targetstatus);
+    EXPECT_EQ(u1->steering_wheel_set_hv_bms_balancing_status.threshold,
+              u2->steering_wheel_set_hv_bms_balancing_status.threshold);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     SteeringWheelSetHvBmsBalancingStatusUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steering_wheel_set_hv_bms_balancing_status.threshold =
+        CAN_PRIMARY_TEST_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS_THRESHOLD_MIN - 1;
+
+    uint8_t *dst_p = new uint8_t[3];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS, dst_p, u2);
+    EXPECT_EQ(u2->steering_wheel_set_hv_bms_balancing_status.threshold,
+              CAN_PRIMARY_TEST_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS_THRESHOLD_MIN);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     SteeringWheelSetHvBmsBalancingStatusOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steering_wheel_set_hv_bms_balancing_status.threshold =
+        CAN_PRIMARY_TEST_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS_THRESHOLD_MAX + 1;
+
+    uint8_t *dst_p = new uint8_t[3];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS, dst_p, u2);
+    EXPECT_EQ(u2->steering_wheel_set_hv_bms_balancing_status.threshold,
+              CAN_PRIMARY_TEST_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS_THRESHOLD_MAX);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     SteeringWheelSetHvBmsBalancingStatusMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steering_wheel_set_hv_bms_balancing_status.threshold = 102;
+
+    uint8_t *dst_p = new uint8_t[3];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS, dst_p, u2);
+    EXPECT_EQ(u1->steering_wheel_set_hv_bms_balancing_status.threshold,
+              u2->steering_wheel_set_hv_bms_balancing_status.threshold);
 
     delete u2;
     delete[] dst_p;

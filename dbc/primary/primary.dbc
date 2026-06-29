@@ -37,30 +37,53 @@ BU_:
 
 
 BO_ 1636 TELEMETRY_VERSION: 8 Telemetry
+ SG_ buildTime_s : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ canlibBuildTime_s : 32|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
 
 BO_ 1227 TELEMETRY_STATUS: 1 Telemetry
+ SG_ name : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
 
 BO_ 1637 ECU_VERSION: 8 ECU
+ SG_ buildTime_s : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ canlibBuildTime_s : 32|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
 
 BO_ 1228 ECU_STATUS: 1 ECU
+ SG_ name : 0|4@1+ (1,0) [0|0] ""  Vector__XXX
 
 BO_ 818 ECU_SET_HV_BMS_STATUS: 1 ECU
+ SG_ targetStatus : 0|1@1+ (1,0) [0|0] ""  Vector__XXX
 
 BO_ 1638 PEDALS_VERSION: 8 Pedals
+ SG_ buildTime_s : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ canlibBuildTime_s : 32|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
 
 BO_ 1229 PEDALS_STATUS: 1 Pedals
+ SG_ name : 0|2@1+ (1,0) [0|0] ""  Vector__XXX
 
 BO_ 1639 PEDALS_APPS: 3 Pedals
+ SG_ travelFirst_pct : 0|8@1+ (0.01,0) [0|1] "pct"  Vector__XXX
+ SG_ travelSecond_pct : 8|8@1+ (0.01,0) [0|1] "pct"  Vector__XXX
+ SG_ travelThird_pct : 16|8@1+ (0.01,0) [0|1] "pct"  Vector__XXX
 
 BO_ 409 PEDALS_THROTTLE: 2 Pedals
+ SG_ travel_pct : 0|8@1+ (0.01,0) [0|1] "pct"  Vector__XXX
+ SG_ status : 8|2@1+ (1,0) [0|0] ""  Vector__XXX
 
 BO_ 410 PEDALS_BRAKE: 5 Pedals
+ SG_ travel_pct : 0|8@1+ (0.01,0) [0|1] "pct"  Vector__XXX
+ SG_ pressureFront_bar : 8|16@1+ (0.001,0) [0|0] "bar"  Vector__XXX
+ SG_ pressureRear_bar : 24|16@1+ (0.001,0) [0|0] "bar"  Vector__XXX
 
 BO_ 411 HV_BMS_STATUS: 1 HvBms
+ SG_ name : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
 
 BO_ 1640 HV_BMS_VERSION: 8 HvBms
+ SG_ buildTime_s : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ canlibBuildTime_s : 32|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
 
 BO_ 0 HV_BMS_FLASH: 1 Raspberry
+ SG_ forward_bool : 0|1@1+ (1,0) [0|0] "bool"  Vector__XXX
+ SG_ cellboardId : 1|3@1+ (1,0) [0|0] ""  Vector__XXX
 
 BO_ 1 HV_BMS_MAINBOARD_TX: 0 HvBms
 
@@ -90,9 +113,100 @@ BO_ 14 HV_BMS_CELLBOARD_OPENBLT_TX_5: 0 HvBms
 
 BO_ 15 HV_BMS_CELLBOARD_OPENBLT_RX_5: 0 Raspberry
 
-BO_ 1230 HV_BMS_FEEDBACK_STATUS: 3 HvBms
+BO_ 412 HV_BMS_TS_VOLTAGE: 6 HvBms
+ SG_ pack_V : 0|16@1+ (0.007019150072480354,0) [0|460] "V"  Vector__XXX
+ SG_ cellSum_V : 16|16@1+ (0.007019150072480354,0) [0|460] "V"  Vector__XXX
+ SG_ bus_V : 32|16@1+ (0.007019150072480354,0) [0|460] "V"  Vector__XXX
 
-BO_ 412 HV_BMS_ERRORS: 2 HvBms
+BO_ 413 HV_BMS_CELLBOARD_VOLTAGES_INFO: 8 HvBms
+ SG_ max_V : 0|16@1+ (0.001,0) [0|5] "V"  Vector__XXX
+ SG_ min_V : 16|16@1+ (0.001,0) [0|5] "V"  Vector__XXX
+ SG_ delta_V : 32|16@1+ (0.007019150072480354,0) [0|460] "V"  Vector__XXX
+ SG_ average_V : 48|16@1+ (0.001,0) [0|5] "V"  Vector__XXX
+
+BO_ 414 HV_BMS_CELLBOARD_TEMPERATURES_IN: 6 HvBms
+ SG_ max_C : 0|16@1+ (0.1,0) [-20|80] "C"  Vector__XXX
+ SG_ min_C : 16|16@1+ (0.1,0) [-20|80] "C"  Vector__XXX
+ SG_ average_C : 32|16@1+ (0.1,0) [-20|80] "C"  Vector__XXX
+
+BO_ 415 HV_BMS_CURRENT: 4 HvBms
+ SG_ current_A : 0|32@1+ (0.001,0) [-39|135] "A"  Vector__XXX
+
+BO_ 416 HV_BMS_POWER: 4 HvBms
+ SG_ power_kW : 0|32@1+ (4.656612874161595e-08,-100) [-100|100] "kW"  Vector__XXX
+
+BO_ 417 HV_BMS_IMD: 6 HvBms
+ SG_ status : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ frequency_Hz : 3|8@1+ (0.23529411764705882,0) [0|60] "Hz"  Vector__XXX
+ SG_ dutyCycle_pct : 11|8@1+ (0.01,0) [0|1] "pct"  Vector__XXX
+ SG_ details : 19|16@1+ (1,0) [0|65535] ""  Vector__XXX
+ SG_ fault_bool : 35|1@1+ (1,0) [0|0] "bool"  Vector__XXX
+ SG_ period_ms : 36|8@1+ (1,0) [0|255] "ms"  Vector__XXX
+
+BO_ 1230 HV_BMS_FEEDBACK_STATUS: 3 HvBms
+ SG_ implausibility : 0|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ imdCockpit : 1|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ tsalGreenFaultLatched : 2|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ bmsCockpit : 3|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ extLatched : 4|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ tsalGreen : 5|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ tsOver60V : 6|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ airnStatus : 7|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ airpStatus : 8|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ airpGate : 9|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ airnGate : 10|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ prechargeStatus : 11|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ tspOver60V : 12|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ imdFault : 13|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ checkMux : 14|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ sdEnd : 15|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ sdOut : 16|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ sdIn : 17|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ sdBms : 18|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ sdImd : 19|1@1+ (1,0) [0|0] ""  Vector__XXX
+
+BO_ 1231 HV_BMS_FEEDBACK_TS_VOLTAGE: 7 HvBms
+ SG_ airnStatus_V : 0|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+ SG_ airnGate_V : 8|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+ SG_ prechargeStatus_V : 16|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+ SG_ airpStatus_V : 24|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+ SG_ airpGate_V : 32|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+ SG_ tsOver60V_V : 40|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+ SG_ tspOver60V_V : 48|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+
+BO_ 1232 HV_BMS_FEEDBACK_SD_VOLTAGE: 5 HvBms
+ SG_ sdEnd_V : 0|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+ SG_ sdOut_V : 8|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+ SG_ sdIn_V : 16|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+ SG_ sdBms_V : 24|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+ SG_ sdImd_V : 32|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+
+BO_ 1233 HV_BMS_FEEDBACK_MISC_VOLTAGE: 8 HvBms
+ SG_ implausibility_V : 0|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+ SG_ imdCockpit_V : 8|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+ SG_ tsalGreenFaultLatched_V : 16|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+ SG_ bmsCockpit_V : 24|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+ SG_ extLatched_V : 32|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+ SG_ tsalGreen_V : 40|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+ SG_ imdFault_V : 48|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+ SG_ checkMux_V : 56|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+
+BO_ 418 HV_BMS_ERRORS: 2 HvBms
+ SG_ cellUnderVoltage : 0|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ cellOverVoltage : 1|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ cellUnderTemperature : 2|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ cellOverTemperature : 3|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ overCurrent : 4|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ canCommunication : 5|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ tsVoltageMismatch : 6|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ cellboardCommunication : 7|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ cellboardInternal : 8|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ connectorDisconnected : 9|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ fansDisconnected : 10|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ feedback : 11|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ feedbackCircuitry : 12|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ eepromCommunication : 13|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ eepromWrite : 14|1@1+ (1,0) [0|1] ""  Vector__XXX
 
 BO_ 22 STEERING_WHEEL_FLASH: 0 Raspberry
 
@@ -101,8 +215,15 @@ BO_ 23 STEERING_WHEEL_OPENBLT_TX: 0 SteeringWheel
 BO_ 24 STEERING_WHEEL_OPENBLT_RX: 0 Raspberry
 
 BO_ 1641 STEERING_WHEEL_VERSION: 8 ECU
+ SG_ buildTime_s : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ canlibBuildTime_s : 32|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
 
 BO_ 819 STEERING_WHEEL_SET_ECU_STATUS: 1 SteeringWheel
+ SG_ targetStatus : 0|2@1+ (1,0) [0|0] ""  Vector__XXX
+
+BO_ 820 STEERING_WHEEL_SET_HV_BMS_BALANC: 3 SteeringWheel
+ SG_ targetStatus : 0|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ threshold : 1|16@1+ (1,0) [5|200] ""  Vector__XXX
 
 
 
@@ -110,10 +231,281 @@ BO_ 819 STEERING_WHEEL_SET_ECU_STATUS: 1 SteeringWheel
 
 BA_DEF_  "CANLIB IMPORTANT MESSAGE" STRING ;
 BA_DEF_ SG_  "SignalTypeName" STRING ;
+BA_DEF_ SG_  "SignalType" STRING ;
+BA_DEF_ SG_  "Bitfield" STRING ;
+BA_DEF_ BO_  "SystemMessageLongSymbol" STRING ;
 BA_DEF_DEF_  "CANLIB IMPORTANT MESSAGE" "THIS VERSION OF THE CANLIB IS MADE ONLY FOR THE VSV AND IT IS TEMPORARY";
 BA_DEF_DEF_  "SignalTypeName" "";
-
-
+BA_DEF_DEF_  "SignalType" "";
+BA_DEF_DEF_  "Bitfield" "false";
+BA_DEF_DEF_  "SystemMessageLongSymbol" "";
+BA_ "SignalTypeName" SG_ 1636 canlibBuildTime_s "uint32";
+BA_ "SignalType" SG_ 1636 canlibBuildTime_s "uint";
+BA_ "SignalTypeName" SG_ 1636 buildTime_s "uint32";
+BA_ "SignalType" SG_ 1636 buildTime_s "uint";
+BA_ "SignalTypeName" SG_ 1227 name "TelemetryStatus";
+BA_ "SignalType" SG_ 1227 name "enum";
+BA_ "SignalTypeName" SG_ 1637 canlibBuildTime_s "uint32";
+BA_ "SignalType" SG_ 1637 canlibBuildTime_s "uint";
+BA_ "SignalTypeName" SG_ 1637 buildTime_s "uint32";
+BA_ "SignalType" SG_ 1637 buildTime_s "uint";
+BA_ "SignalTypeName" SG_ 1228 name "ECUStatus";
+BA_ "SignalType" SG_ 1228 name "enum";
+BA_ "SignalTypeName" SG_ 818 targetStatus "bool";
+BA_ "SignalType" SG_ 818 targetStatus "bool";
+BA_ "SignalTypeName" SG_ 1638 canlibBuildTime_s "uint32";
+BA_ "SignalType" SG_ 1638 canlibBuildTime_s "uint";
+BA_ "SignalTypeName" SG_ 1638 buildTime_s "uint32";
+BA_ "SignalType" SG_ 1638 buildTime_s "uint";
+BA_ "SignalTypeName" SG_ 1229 name "PedalsStatus";
+BA_ "SignalType" SG_ 1229 name "enum";
+BA_ "SignalTypeName" SG_ 1639 travelThird_pct "float";
+BA_ "SignalType" SG_ 1639 travelThird_pct "float";
+BA_ "SignalTypeName" SG_ 1639 travelSecond_pct "float";
+BA_ "SignalType" SG_ 1639 travelSecond_pct "float";
+BA_ "SignalTypeName" SG_ 1639 travelFirst_pct "float";
+BA_ "SignalType" SG_ 1639 travelFirst_pct "float";
+BA_ "SignalTypeName" SG_ 409 status "PedalsThrottleStatus";
+BA_ "SignalType" SG_ 409 status "enum";
+BA_ "SignalTypeName" SG_ 409 travel_pct "float";
+BA_ "SignalType" SG_ 409 travel_pct "float";
+BA_ "SignalTypeName" SG_ 410 pressureRear_bar "float";
+BA_ "SignalType" SG_ 410 pressureRear_bar "float";
+BA_ "SignalTypeName" SG_ 410 pressureFront_bar "float";
+BA_ "SignalType" SG_ 410 pressureFront_bar "float";
+BA_ "SignalTypeName" SG_ 410 travel_pct "float";
+BA_ "SignalType" SG_ 410 travel_pct "float";
+BA_ "SignalTypeName" SG_ 411 name "HvBmsStatus";
+BA_ "SignalType" SG_ 411 name "enum";
+BA_ "SignalTypeName" SG_ 1640 canlibBuildTime_s "uint32";
+BA_ "SignalType" SG_ 1640 canlibBuildTime_s "uint";
+BA_ "SignalTypeName" SG_ 1640 buildTime_s "uint32";
+BA_ "SignalType" SG_ 1640 buildTime_s "uint";
+BA_ "SignalTypeName" SG_ 0 cellboardId "HvBmsCellboardId";
+BA_ "SignalType" SG_ 0 cellboardId "enum";
+BA_ "SignalTypeName" SG_ 0 forward_bool "bool";
+BA_ "SignalType" SG_ 0 forward_bool "bool";
+BA_ "SignalTypeName" SG_ 412 bus_V "float";
+BA_ "SignalType" SG_ 412 bus_V "float";
+BA_ "SignalTypeName" SG_ 412 cellSum_V "float";
+BA_ "SignalType" SG_ 412 cellSum_V "float";
+BA_ "SignalTypeName" SG_ 412 pack_V "float";
+BA_ "SignalType" SG_ 412 pack_V "float";
+BA_ "SignalTypeName" SG_ 413 average_V "float";
+BA_ "SignalType" SG_ 413 average_V "float";
+BA_ "SignalTypeName" SG_ 413 delta_V "float";
+BA_ "SignalType" SG_ 413 delta_V "float";
+BA_ "SignalTypeName" SG_ 413 min_V "float";
+BA_ "SignalType" SG_ 413 min_V "float";
+BA_ "SignalTypeName" SG_ 413 max_V "float";
+BA_ "SignalType" SG_ 413 max_V "float";
+BA_ "SystemMessageLongSymbol" BO_ 414 "HV_BMS_CELLBOARD_TEMPERATURES_INFO";
+BA_ "SignalTypeName" SG_ 414 average_C "float";
+BA_ "SignalType" SG_ 414 average_C "float";
+BA_ "SignalTypeName" SG_ 414 min_C "float";
+BA_ "SignalType" SG_ 414 min_C "float";
+BA_ "SignalTypeName" SG_ 414 max_C "float";
+BA_ "SignalType" SG_ 414 max_C "float";
+BA_ "SignalTypeName" SG_ 415 current_A "float";
+BA_ "SignalType" SG_ 415 current_A "float";
+BA_ "SignalTypeName" SG_ 416 power_kW "float";
+BA_ "SignalType" SG_ 416 power_kW "float";
+BA_ "SignalTypeName" SG_ 417 period_ms "uint8";
+BA_ "SignalType" SG_ 417 period_ms "uint";
+BA_ "SignalTypeName" SG_ 417 fault_bool "bool";
+BA_ "SignalType" SG_ 417 fault_bool "bool";
+BA_ "SignalTypeName" SG_ 417 details "uint16";
+BA_ "SignalType" SG_ 417 details "uint";
+BA_ "SignalTypeName" SG_ 417 dutyCycle_pct "float";
+BA_ "SignalType" SG_ 417 dutyCycle_pct "float";
+BA_ "SignalTypeName" SG_ 417 frequency_Hz "float";
+BA_ "SignalType" SG_ 417 frequency_Hz "float";
+BA_ "SignalTypeName" SG_ 417 status "HvBmsImdStatus";
+BA_ "SignalType" SG_ 417 status "enum";
+BA_ "SignalTypeName" SG_ 1230 sdImd "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 sdImd "enum";
+BA_ "Bitfield" SG_ 1230 sdImd "true";
+BA_ "SignalTypeName" SG_ 1230 sdBms "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 sdBms "enum";
+BA_ "Bitfield" SG_ 1230 sdBms "true";
+BA_ "SignalTypeName" SG_ 1230 sdIn "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 sdIn "enum";
+BA_ "Bitfield" SG_ 1230 sdIn "true";
+BA_ "SignalTypeName" SG_ 1230 sdOut "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 sdOut "enum";
+BA_ "Bitfield" SG_ 1230 sdOut "true";
+BA_ "SignalTypeName" SG_ 1230 sdEnd "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 sdEnd "enum";
+BA_ "Bitfield" SG_ 1230 sdEnd "true";
+BA_ "SignalTypeName" SG_ 1230 checkMux "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 checkMux "enum";
+BA_ "Bitfield" SG_ 1230 checkMux "true";
+BA_ "SignalTypeName" SG_ 1230 imdFault "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 imdFault "enum";
+BA_ "Bitfield" SG_ 1230 imdFault "true";
+BA_ "SignalTypeName" SG_ 1230 tspOver60V "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 tspOver60V "enum";
+BA_ "Bitfield" SG_ 1230 tspOver60V "true";
+BA_ "SignalTypeName" SG_ 1230 prechargeStatus "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 prechargeStatus "enum";
+BA_ "Bitfield" SG_ 1230 prechargeStatus "true";
+BA_ "SignalTypeName" SG_ 1230 airnGate "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 airnGate "enum";
+BA_ "Bitfield" SG_ 1230 airnGate "true";
+BA_ "SignalTypeName" SG_ 1230 airpGate "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 airpGate "enum";
+BA_ "Bitfield" SG_ 1230 airpGate "true";
+BA_ "SignalTypeName" SG_ 1230 airpStatus "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 airpStatus "enum";
+BA_ "Bitfield" SG_ 1230 airpStatus "true";
+BA_ "SignalTypeName" SG_ 1230 airnStatus "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 airnStatus "enum";
+BA_ "Bitfield" SG_ 1230 airnStatus "true";
+BA_ "SignalTypeName" SG_ 1230 tsOver60V "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 tsOver60V "enum";
+BA_ "Bitfield" SG_ 1230 tsOver60V "true";
+BA_ "SignalTypeName" SG_ 1230 tsalGreen "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 tsalGreen "enum";
+BA_ "Bitfield" SG_ 1230 tsalGreen "true";
+BA_ "SignalTypeName" SG_ 1230 extLatched "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 extLatched "enum";
+BA_ "Bitfield" SG_ 1230 extLatched "true";
+BA_ "SignalTypeName" SG_ 1230 bmsCockpit "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 bmsCockpit "enum";
+BA_ "Bitfield" SG_ 1230 bmsCockpit "true";
+BA_ "SignalTypeName" SG_ 1230 tsalGreenFaultLatched "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 tsalGreenFaultLatched "enum";
+BA_ "Bitfield" SG_ 1230 tsalGreenFaultLatched "true";
+BA_ "SignalTypeName" SG_ 1230 imdCockpit "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 imdCockpit "enum";
+BA_ "Bitfield" SG_ 1230 imdCockpit "true";
+BA_ "SignalTypeName" SG_ 1230 implausibility "HvBmsFeedbackStatus";
+BA_ "SignalType" SG_ 1230 implausibility "enum";
+BA_ "Bitfield" SG_ 1230 implausibility "true";
+BA_ "SignalTypeName" SG_ 1231 tspOver60V_V "float";
+BA_ "SignalType" SG_ 1231 tspOver60V_V "float";
+BA_ "SignalTypeName" SG_ 1231 tsOver60V_V "float";
+BA_ "SignalType" SG_ 1231 tsOver60V_V "float";
+BA_ "SignalTypeName" SG_ 1231 airpGate_V "float";
+BA_ "SignalType" SG_ 1231 airpGate_V "float";
+BA_ "SignalTypeName" SG_ 1231 airpStatus_V "float";
+BA_ "SignalType" SG_ 1231 airpStatus_V "float";
+BA_ "SignalTypeName" SG_ 1231 prechargeStatus_V "float";
+BA_ "SignalType" SG_ 1231 prechargeStatus_V "float";
+BA_ "SignalTypeName" SG_ 1231 airnGate_V "float";
+BA_ "SignalType" SG_ 1231 airnGate_V "float";
+BA_ "SignalTypeName" SG_ 1231 airnStatus_V "float";
+BA_ "SignalType" SG_ 1231 airnStatus_V "float";
+BA_ "SignalTypeName" SG_ 1232 sdImd_V "float";
+BA_ "SignalType" SG_ 1232 sdImd_V "float";
+BA_ "SignalTypeName" SG_ 1232 sdBms_V "float";
+BA_ "SignalType" SG_ 1232 sdBms_V "float";
+BA_ "SignalTypeName" SG_ 1232 sdIn_V "float";
+BA_ "SignalType" SG_ 1232 sdIn_V "float";
+BA_ "SignalTypeName" SG_ 1232 sdOut_V "float";
+BA_ "SignalType" SG_ 1232 sdOut_V "float";
+BA_ "SignalTypeName" SG_ 1232 sdEnd_V "float";
+BA_ "SignalType" SG_ 1232 sdEnd_V "float";
+BA_ "SignalTypeName" SG_ 1233 checkMux_V "float";
+BA_ "SignalType" SG_ 1233 checkMux_V "float";
+BA_ "SignalTypeName" SG_ 1233 imdFault_V "float";
+BA_ "SignalType" SG_ 1233 imdFault_V "float";
+BA_ "SignalTypeName" SG_ 1233 tsalGreen_V "float";
+BA_ "SignalType" SG_ 1233 tsalGreen_V "float";
+BA_ "SignalTypeName" SG_ 1233 extLatched_V "float";
+BA_ "SignalType" SG_ 1233 extLatched_V "float";
+BA_ "SignalTypeName" SG_ 1233 bmsCockpit_V "float";
+BA_ "SignalType" SG_ 1233 bmsCockpit_V "float";
+BA_ "SignalTypeName" SG_ 1233 tsalGreenFaultLatched_V "float";
+BA_ "SignalType" SG_ 1233 tsalGreenFaultLatched_V "float";
+BA_ "SignalTypeName" SG_ 1233 imdCockpit_V "float";
+BA_ "SignalType" SG_ 1233 imdCockpit_V "float";
+BA_ "SignalTypeName" SG_ 1233 implausibility_V "float";
+BA_ "SignalType" SG_ 1233 implausibility_V "float";
+BA_ "SignalTypeName" SG_ 418 eepromWrite "uint8";
+BA_ "SignalType" SG_ 418 eepromWrite "uint";
+BA_ "Bitfield" SG_ 418 eepromWrite "true";
+BA_ "SignalTypeName" SG_ 418 eepromCommunication "uint8";
+BA_ "SignalType" SG_ 418 eepromCommunication "uint";
+BA_ "Bitfield" SG_ 418 eepromCommunication "true";
+BA_ "SignalTypeName" SG_ 418 feedbackCircuitry "uint8";
+BA_ "SignalType" SG_ 418 feedbackCircuitry "uint";
+BA_ "Bitfield" SG_ 418 feedbackCircuitry "true";
+BA_ "SignalTypeName" SG_ 418 feedback "uint8";
+BA_ "SignalType" SG_ 418 feedback "uint";
+BA_ "Bitfield" SG_ 418 feedback "true";
+BA_ "SignalTypeName" SG_ 418 fansDisconnected "uint8";
+BA_ "SignalType" SG_ 418 fansDisconnected "uint";
+BA_ "Bitfield" SG_ 418 fansDisconnected "true";
+BA_ "SignalTypeName" SG_ 418 connectorDisconnected "uint8";
+BA_ "SignalType" SG_ 418 connectorDisconnected "uint";
+BA_ "Bitfield" SG_ 418 connectorDisconnected "true";
+BA_ "SignalTypeName" SG_ 418 cellboardInternal "uint8";
+BA_ "SignalType" SG_ 418 cellboardInternal "uint";
+BA_ "Bitfield" SG_ 418 cellboardInternal "true";
+BA_ "SignalTypeName" SG_ 418 cellboardCommunication "uint8";
+BA_ "SignalType" SG_ 418 cellboardCommunication "uint";
+BA_ "Bitfield" SG_ 418 cellboardCommunication "true";
+BA_ "SignalTypeName" SG_ 418 tsVoltageMismatch "uint8";
+BA_ "SignalType" SG_ 418 tsVoltageMismatch "uint";
+BA_ "Bitfield" SG_ 418 tsVoltageMismatch "true";
+BA_ "SignalTypeName" SG_ 418 canCommunication "uint8";
+BA_ "SignalType" SG_ 418 canCommunication "uint";
+BA_ "Bitfield" SG_ 418 canCommunication "true";
+BA_ "SignalTypeName" SG_ 418 overCurrent "uint8";
+BA_ "SignalType" SG_ 418 overCurrent "uint";
+BA_ "Bitfield" SG_ 418 overCurrent "true";
+BA_ "SignalTypeName" SG_ 418 cellOverTemperature "uint8";
+BA_ "SignalType" SG_ 418 cellOverTemperature "uint";
+BA_ "Bitfield" SG_ 418 cellOverTemperature "true";
+BA_ "SignalTypeName" SG_ 418 cellUnderTemperature "uint8";
+BA_ "SignalType" SG_ 418 cellUnderTemperature "uint";
+BA_ "Bitfield" SG_ 418 cellUnderTemperature "true";
+BA_ "SignalTypeName" SG_ 418 cellOverVoltage "uint8";
+BA_ "SignalType" SG_ 418 cellOverVoltage "uint";
+BA_ "Bitfield" SG_ 418 cellOverVoltage "true";
+BA_ "SignalTypeName" SG_ 418 cellUnderVoltage "uint8";
+BA_ "SignalType" SG_ 418 cellUnderVoltage "uint";
+BA_ "Bitfield" SG_ 418 cellUnderVoltage "true";
+BA_ "SignalTypeName" SG_ 1641 canlibBuildTime_s "uint32";
+BA_ "SignalType" SG_ 1641 canlibBuildTime_s "uint";
+BA_ "SignalTypeName" SG_ 1641 buildTime_s "uint32";
+BA_ "SignalType" SG_ 1641 buildTime_s "uint";
+BA_ "SignalTypeName" SG_ 819 targetStatus "EcuTargetStatus";
+BA_ "SignalType" SG_ 819 targetStatus "enum";
+BA_ "SystemMessageLongSymbol" BO_ 820 "STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS";
+BA_ "SignalTypeName" SG_ 820 threshold "uint16";
+BA_ "SignalType" SG_ 820 threshold "uint";
+BA_ "SignalTypeName" SG_ 820 targetStatus "bool";
+BA_ "SignalType" SG_ 820 targetStatus "bool";
+VAL_ 1227 name 0 "INIT" 1 "IDLE" 2 "SETUP_RUN" 3 "RUN" 4 "ERROR" ;
+VAL_ 1228 name 0 "INIT" 1 "ENABLE_INV_UPDATES" 2 "CHECK_INV_SETTINGS" 3 "IDLE" 4 "FATAL_ERROR" 5 "START_TS_PRECHARGE" 6 "WAIT_TS_PRECHARGE" 7 "START_TS_DISCHARGE" 8 "WAIT_DRIVER" 9 "ENABLE_INV_DRIVE" 10 "DRIVE" 11 "DISABLE_INV_DRIVE" 12 "RE_ENABLE_INV_DRIVE" 13 "WAIT_TS_DISCHARGE" ;
+VAL_ 1229 name 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" ;
+VAL_ 409 status 0 "OK" 1 "IMPLAUSIBILITY_RECOVERABLE" 2 "IMPLAUSIBILITY_ERROR" 3 "CALLBACK_ERROR" ;
+VAL_ 411 name 0 "INIT" 1 "IDLE" 2 "FATAL" 3 "WAIT_AIRN_CLOSE" 4 "WAIT_PRECHARGE" 5 "WAIT_AIRP_CLOSE" 6 "TS_ON" ;
+VAL_ 0 cellboardId 0 "CELLBOARD_0" 1 "CELLBOARD_1" 2 "CELLBOARD_2" 3 "CELLBOARD_3" 4 "CELLBOARD_4" 5 "CELLBOARD_5" ;
+VAL_ 417 status 0 "SHORT_CIRCUIT" 1 "NORMAL" 2 "UNDER_VOLTAGE" 3 "START_MEASURE" 4 "DEVICE_ERROR" 5 "EARTH_FAULT" ;
+VAL_ 1230 sdImd 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 1230 sdBms 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 1230 sdIn 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 1230 sdOut 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 1230 sdEnd 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 1230 checkMux 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 1230 imdFault 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 1230 tspOver60V 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 1230 prechargeStatus 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 1230 airnGate 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 1230 airpGate 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 1230 airpStatus 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 1230 airnStatus 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 1230 tsOver60V 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 1230 tsalGreen 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 1230 extLatched 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 1230 bmsCockpit 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 1230 tsalGreenFaultLatched 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 1230 imdCockpit 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 1230 implausibility 0 "LOW" 1 "ERROR" 2 "HIGH" ;
+VAL_ 819 targetStatus 0 "IDLE" 1 "READY" 2 "DRIVE" ;
 
 
 

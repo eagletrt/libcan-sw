@@ -48,13 +48,23 @@ bool can_primary_api_id_is_valid(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_4:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_5:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CURRENT:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_POWER:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_IMD:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_TS_VOLTAGE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_SD_VOLTAGE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_MISC_VOLTAGE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_FLASH:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_OPENBLT_TX:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_OPENBLT_RX:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_VERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_ECU_STATUS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS:
             return true;
         default:
             return false;
@@ -131,8 +141,26 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_TX_5;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5:
             return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_5;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE:
+            return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO:
+            return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO:
+            return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES_INFO;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CURRENT:
+            return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CURRENT;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_POWER:
+            return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_POWER;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_IMD:
+            return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_IMD;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS:
             return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_TS_VOLTAGE:
+            return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_TS_VOLTAGE;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_SD_VOLTAGE:
+            return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_SD_VOLTAGE;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_MISC_VOLTAGE:
+            return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_MISC_VOLTAGE;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS:
             return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_ERRORS;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_FLASH:
@@ -145,6 +173,8 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_VERSION;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_ECU_STATUS:
             return CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_ECU_STATUS;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS:
+            return CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS;
         default:
             return -1;
     }
@@ -211,8 +241,26 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_5;
         case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_5:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5;
+        case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE;
+        case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO;
+        case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES_INFO:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO;
+        case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CURRENT:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CURRENT;
+        case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_POWER:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_POWER;
+        case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_IMD:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_IMD;
         case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_STATUS:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS;
+        case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_TS_VOLTAGE:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_TS_VOLTAGE;
+        case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_SD_VOLTAGE:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_SD_VOLTAGE;
+        case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_FEEDBACK_MISC_VOLTAGE:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_MISC_VOLTAGE;
         case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_ERRORS:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS;
         case CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_FLASH:
@@ -225,6 +273,8 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_VERSION;
         case CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_ECU_STATUS:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_ECU_STATUS;
+        case CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS;
         default:
             return -1;
     }
@@ -312,6 +362,380 @@ prv_pedals_brake_pressurerear_bar_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 0.0f);
     return (uint16_t)roundf(clamped / 0.001f);
 }
+/*!
+ * \brief Encode pack_V signal from HV_BMS_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_bms_ts_voltage_pack_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 460.0f);
+    return (uint16_t)roundf(clamped / 0.007019150072480354f);
+}
+/*!
+ * \brief Encode cellSum_V signal from HV_BMS_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_bms_ts_voltage_cellsum_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 460.0f);
+    return (uint16_t)roundf(clamped / 0.007019150072480354f);
+}
+/*!
+ * \brief Encode bus_V signal from HV_BMS_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_bms_ts_voltage_bus_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 460.0f);
+    return (uint16_t)roundf(clamped / 0.007019150072480354f);
+}
+/*!
+ * \brief Encode max_V signal from HV_BMS_CELLBOARD_VOLTAGES_INFO message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_bms_cellboard_voltages_info_max_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 5.0f);
+    return (uint16_t)roundf(clamped / 0.001f);
+}
+/*!
+ * \brief Encode min_V signal from HV_BMS_CELLBOARD_VOLTAGES_INFO message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_bms_cellboard_voltages_info_min_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 5.0f);
+    return (uint16_t)roundf(clamped / 0.001f);
+}
+/*!
+ * \brief Encode delta_V signal from HV_BMS_CELLBOARD_VOLTAGES_INFO message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_bms_cellboard_voltages_info_delta_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 460.0f);
+    return (uint16_t)roundf(clamped / 0.007019150072480354f);
+}
+/*!
+ * \brief Encode average_V signal from HV_BMS_CELLBOARD_VOLTAGES_INFO message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_bms_cellboard_voltages_info_average_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 5.0f);
+    return (uint16_t)roundf(clamped / 0.001f);
+}
+/*!
+ * \brief Encode max_C signal from HV_BMS_CELLBOARD_TEMPERATURES_INFO message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_bms_cellboard_temperatures_info_max_c_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode min_C signal from HV_BMS_CELLBOARD_TEMPERATURES_INFO message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_bms_cellboard_temperatures_info_min_c_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode average_C signal from HV_BMS_CELLBOARD_TEMPERATURES_INFO message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_bms_cellboard_temperatures_info_average_c_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode current_A signal from HV_BMS_CURRENT message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint32_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint32_t
+prv_hv_bms_current_current_a_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -39.0f, 135.0f);
+    return (uint32_t)roundf(clamped / 0.001f);
+}
+/*!
+ * \brief Encode power_kW signal from HV_BMS_POWER message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint32_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint32_t
+prv_hv_bms_power_power_kw_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -100.0f, 100.0f);
+    return (uint32_t)roundf((clamped - (-100.0f)) / 4.656612874161595e-08f);
+}
+/*!
+ * \brief Encode frequency_Hz signal from HV_BMS_IMD message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_imd_frequency_hz_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 60.0f);
+    return (uint8_t)roundf(clamped / 0.23529411764705882f);
+}
+/*!
+ * \brief Encode dutyCycle_pct signal from HV_BMS_IMD message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_imd_dutycycle_pct_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
+    return (uint8_t)roundf(clamped / 0.01f);
+}
+/*!
+ * \brief Encode airnStatus_V signal from HV_BMS_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_ts_voltage_airnstatus_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
+/*!
+ * \brief Encode airnGate_V signal from HV_BMS_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_ts_voltage_airngate_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
+/*!
+ * \brief Encode prechargeStatus_V signal from HV_BMS_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_ts_voltage_prechargestatus_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
+/*!
+ * \brief Encode airpStatus_V signal from HV_BMS_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_ts_voltage_airpstatus_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
+/*!
+ * \brief Encode airpGate_V signal from HV_BMS_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_ts_voltage_airpgate_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
+/*!
+ * \brief Encode tsOver60V_V signal from HV_BMS_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_ts_voltage_tsover60v_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
+/*!
+ * \brief Encode tspOver60V_V signal from HV_BMS_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_ts_voltage_tspover60v_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
+/*!
+ * \brief Encode sdEnd_V signal from HV_BMS_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_sd_voltage_sdend_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
+/*!
+ * \brief Encode sdOut_V signal from HV_BMS_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_sd_voltage_sdout_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
+/*!
+ * \brief Encode sdIn_V signal from HV_BMS_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_sd_voltage_sdin_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
+/*!
+ * \brief Encode sdBms_V signal from HV_BMS_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_sd_voltage_sdbms_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
+/*!
+ * \brief Encode sdImd_V signal from HV_BMS_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_sd_voltage_sdimd_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
+/*!
+ * \brief Encode implausibility_V signal from HV_BMS_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_misc_voltage_implausibility_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
+/*!
+ * \brief Encode imdCockpit_V signal from HV_BMS_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_misc_voltage_imdcockpit_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
+/*!
+ * \brief Encode tsalGreenFaultLatched_V signal from HV_BMS_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_misc_voltage_tsalgreenfaultlatched_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
+/*!
+ * \brief Encode bmsCockpit_V signal from HV_BMS_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_misc_voltage_bmscockpit_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
+/*!
+ * \brief Encode extLatched_V signal from HV_BMS_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_misc_voltage_extlatched_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
+/*!
+ * \brief Encode tsalGreen_V signal from HV_BMS_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_misc_voltage_tsalgreen_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
+/*!
+ * \brief Encode imdFault_V signal from HV_BMS_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_misc_voltage_imdfault_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
+/*!
+ * \brief Encode checkMux_V signal from HV_BMS_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_hv_bms_feedback_misc_voltage_checkmux_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 3.3f);
+    return (uint8_t)roundf(clamped / 0.012941176470588235f);
+}
 /*! @} */
 
 /*! \defgroup CAN_Decode_Functions Signal Decoding Functions
@@ -396,6 +820,380 @@ prv_pedals_brake_pressurerear_bar_decode(uint16_t raw) {
     return (float)raw * 0.001f;
 }
 
+/*!
+ * \brief Decode pack_V signal from HV_BMS_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_ts_voltage_pack_v_decode(uint16_t raw) {
+    return (float)raw * 0.007019150072480354f;
+}
+
+/*!
+ * \brief Decode cellSum_V signal from HV_BMS_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_ts_voltage_cellsum_v_decode(uint16_t raw) {
+    return (float)raw * 0.007019150072480354f;
+}
+
+/*!
+ * \brief Decode bus_V signal from HV_BMS_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_ts_voltage_bus_v_decode(uint16_t raw) {
+    return (float)raw * 0.007019150072480354f;
+}
+
+/*!
+ * \brief Decode max_V signal from HV_BMS_CELLBOARD_VOLTAGES_INFO message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_cellboard_voltages_info_max_v_decode(uint16_t raw) {
+    return (float)raw * 0.001f;
+}
+
+/*!
+ * \brief Decode min_V signal from HV_BMS_CELLBOARD_VOLTAGES_INFO message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_cellboard_voltages_info_min_v_decode(uint16_t raw) {
+    return (float)raw * 0.001f;
+}
+
+/*!
+ * \brief Decode delta_V signal from HV_BMS_CELLBOARD_VOLTAGES_INFO message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_cellboard_voltages_info_delta_v_decode(uint16_t raw) {
+    return (float)raw * 0.007019150072480354f;
+}
+
+/*!
+ * \brief Decode average_V signal from HV_BMS_CELLBOARD_VOLTAGES_INFO message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_cellboard_voltages_info_average_v_decode(uint16_t raw) {
+    return (float)raw * 0.001f;
+}
+
+/*!
+ * \brief Decode max_C signal from HV_BMS_CELLBOARD_TEMPERATURES_INFO message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_cellboard_temperatures_info_max_c_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode min_C signal from HV_BMS_CELLBOARD_TEMPERATURES_INFO message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_cellboard_temperatures_info_min_c_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode average_C signal from HV_BMS_CELLBOARD_TEMPERATURES_INFO message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_cellboard_temperatures_info_average_c_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode current_A signal from HV_BMS_CURRENT message
+ * \param[in] value Encoded value as uint32_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_current_current_a_decode(uint32_t raw) {
+    return (float)raw * 0.001f;
+}
+
+/*!
+ * \brief Decode power_kW signal from HV_BMS_POWER message
+ * \param[in] value Encoded value as uint32_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_power_power_kw_decode(uint32_t raw) {
+    return (float)raw * 4.656612874161595e-08f + (-100.0f);
+}
+
+/*!
+ * \brief Decode frequency_Hz signal from HV_BMS_IMD message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_imd_frequency_hz_decode(uint8_t raw) {
+    return (float)raw * 0.23529411764705882f;
+}
+
+/*!
+ * \brief Decode dutyCycle_pct signal from HV_BMS_IMD message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_imd_dutycycle_pct_decode(uint8_t raw) {
+    return (float)raw * 0.01f;
+}
+
+/*!
+ * \brief Decode airnStatus_V signal from HV_BMS_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_ts_voltage_airnstatus_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
+/*!
+ * \brief Decode airnGate_V signal from HV_BMS_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_ts_voltage_airngate_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
+/*!
+ * \brief Decode prechargeStatus_V signal from HV_BMS_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_ts_voltage_prechargestatus_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
+/*!
+ * \brief Decode airpStatus_V signal from HV_BMS_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_ts_voltage_airpstatus_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
+/*!
+ * \brief Decode airpGate_V signal from HV_BMS_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_ts_voltage_airpgate_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
+/*!
+ * \brief Decode tsOver60V_V signal from HV_BMS_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_ts_voltage_tsover60v_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
+/*!
+ * \brief Decode tspOver60V_V signal from HV_BMS_FEEDBACK_TS_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_ts_voltage_tspover60v_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
+/*!
+ * \brief Decode sdEnd_V signal from HV_BMS_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_sd_voltage_sdend_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
+/*!
+ * \brief Decode sdOut_V signal from HV_BMS_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_sd_voltage_sdout_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
+/*!
+ * \brief Decode sdIn_V signal from HV_BMS_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_sd_voltage_sdin_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
+/*!
+ * \brief Decode sdBms_V signal from HV_BMS_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_sd_voltage_sdbms_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
+/*!
+ * \brief Decode sdImd_V signal from HV_BMS_FEEDBACK_SD_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_sd_voltage_sdimd_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
+/*!
+ * \brief Decode implausibility_V signal from HV_BMS_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_misc_voltage_implausibility_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
+/*!
+ * \brief Decode imdCockpit_V signal from HV_BMS_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_misc_voltage_imdcockpit_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
+/*!
+ * \brief Decode tsalGreenFaultLatched_V signal from HV_BMS_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_misc_voltage_tsalgreenfaultlatched_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
+/*!
+ * \brief Decode bmsCockpit_V signal from HV_BMS_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_misc_voltage_bmscockpit_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
+/*!
+ * \brief Decode extLatched_V signal from HV_BMS_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_misc_voltage_extlatched_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
+/*!
+ * \brief Decode tsalGreen_V signal from HV_BMS_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_misc_voltage_tsalgreen_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
+/*!
+ * \brief Decode imdFault_V signal from HV_BMS_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_misc_voltage_imdfault_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
+/*!
+ * \brief Decode checkMux_V signal from HV_BMS_FEEDBACK_MISC_VOLTAGE message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_feedback_misc_voltage_checkmux_v_decode(uint8_t raw) {
+    return (float)raw * 0.012941176470588235f;
+}
+
 /*! @} */
 
 /*! \defgroup CAN_Serialization Message Serialization
@@ -418,42 +1216,70 @@ int can_primary_api_serialize_from_id(
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_VERSION: {
 
             memset(dst_p, 0, 8);
+            dst_p[0] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->telemetry_version.buildtime_s, (uint32_t)(4294967295)), 0u, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->telemetry_version.buildtime_s, (uint32_t)(4294967295)), 8u, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->telemetry_version.buildtime_s, (uint32_t)(4294967295)), 16u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->telemetry_version.buildtime_s, (uint32_t)(4294967295)), 24u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->telemetry_version.canlibbuildtime_s, (uint32_t)(4294967295)), 0u, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->telemetry_version.canlibbuildtime_s, (uint32_t)(4294967295)), 8u, 0xffU);
+            dst_p[6] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->telemetry_version.canlibbuildtime_s, (uint32_t)(4294967295)), 16u, 0xffU);
+            dst_p[7] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->telemetry_version.canlibbuildtime_s, (uint32_t)(4294967295)), 24u, 0xffU);
             return can_primary_byte_size_telemetry_version;
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_STATUS: {
 
             memset(dst_p, 0, 1);
+            dst_p[0] |= int_pack_left_shift_u8(data->telemetry_status.name, 0u, 0x07U);
             return can_primary_byte_size_telemetry_status;
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_VERSION: {
 
             memset(dst_p, 0, 8);
+            dst_p[0] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->ecu_version.buildtime_s, (uint32_t)(4294967295)), 0u, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->ecu_version.buildtime_s, (uint32_t)(4294967295)), 8u, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->ecu_version.buildtime_s, (uint32_t)(4294967295)), 16u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->ecu_version.buildtime_s, (uint32_t)(4294967295)), 24u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->ecu_version.canlibbuildtime_s, (uint32_t)(4294967295)), 0u, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->ecu_version.canlibbuildtime_s, (uint32_t)(4294967295)), 8u, 0xffU);
+            dst_p[6] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->ecu_version.canlibbuildtime_s, (uint32_t)(4294967295)), 16u, 0xffU);
+            dst_p[7] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->ecu_version.canlibbuildtime_s, (uint32_t)(4294967295)), 24u, 0xffU);
             return can_primary_byte_size_ecu_version;
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS: {
 
             memset(dst_p, 0, 1);
+            dst_p[0] |= int_pack_left_shift_u8(data->ecu_status.name, 0u, 0x0fU);
             return can_primary_byte_size_ecu_status;
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_SET_HV_BMS_STATUS: {
 
             memset(dst_p, 0, 1);
+            dst_p[0] |= int_pack_left_shift_u8(data->ecu_set_hv_bms_status.targetstatus, 0u, 0x01U);
             return can_primary_byte_size_ecu_set_hv_bms_status;
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_VERSION: {
 
             memset(dst_p, 0, 8);
+            dst_p[0] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->pedals_version.buildtime_s, (uint32_t)(4294967295)), 0u, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->pedals_version.buildtime_s, (uint32_t)(4294967295)), 8u, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->pedals_version.buildtime_s, (uint32_t)(4294967295)), 16u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->pedals_version.buildtime_s, (uint32_t)(4294967295)), 24u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->pedals_version.canlibbuildtime_s, (uint32_t)(4294967295)), 0u, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->pedals_version.canlibbuildtime_s, (uint32_t)(4294967295)), 8u, 0xffU);
+            dst_p[6] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->pedals_version.canlibbuildtime_s, (uint32_t)(4294967295)), 16u, 0xffU);
+            dst_p[7] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->pedals_version.canlibbuildtime_s, (uint32_t)(4294967295)), 24u, 0xffU);
             return can_primary_byte_size_pedals_version;
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_STATUS: {
 
             memset(dst_p, 0, 1);
+            dst_p[0] |= int_pack_left_shift_u8(data->pedals_status.name, 0u, 0x03U);
             return can_primary_byte_size_pedals_status;
         }
 
@@ -463,6 +1289,9 @@ int can_primary_api_serialize_from_id(
             uint8_t travelthird_pct = prv_pedals_apps_travelthird_pct_encode(data->pedals_apps.travelthird_pct);
 
             memset(dst_p, 0, 3);
+            dst_p[0] |= int_pack_left_shift_u8(travelfirst_pct, 0U, 0xffU);
+            dst_p[1] |= int_pack_left_shift_u8(travelsecond_pct, 0U, 0xffU);
+            dst_p[2] |= int_pack_left_shift_u8(travelthird_pct, 0U, 0xffU);
             return can_primary_byte_size_pedals_apps;
         }
 
@@ -470,6 +1299,8 @@ int can_primary_api_serialize_from_id(
             uint8_t travel_pct = prv_pedals_throttle_travel_pct_encode(data->pedals_throttle.travel_pct);
 
             memset(dst_p, 0, 2);
+            dst_p[0] |= int_pack_left_shift_u8(travel_pct, 0U, 0xffU);
+            dst_p[1] |= int_pack_left_shift_u8(data->pedals_throttle.status, 0u, 0x03U);
             return can_primary_byte_size_pedals_throttle;
         }
 
@@ -479,24 +1310,40 @@ int can_primary_api_serialize_from_id(
             uint16_t pressurerear_bar = prv_pedals_brake_pressurerear_bar_encode(data->pedals_brake.pressurerear_bar);
 
             memset(dst_p, 0, 5);
+            dst_p[0] |= int_pack_left_shift_u8(travel_pct, 0U, 0xffU);
+            dst_p[1] |= int_pack_left_shift_u16(pressurefront_bar, 0U, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u16(pressurefront_bar, 8U, 0xffU);
+            dst_p[3] |= int_pack_left_shift_u16(pressurerear_bar, 0U, 0xffU);
+            dst_p[4] |= int_pack_right_shift_u16(pressurerear_bar, 8U, 0xffU);
             return can_primary_byte_size_pedals_brake;
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS: {
 
             memset(dst_p, 0, 1);
+            dst_p[0] |= int_pack_left_shift_u8(data->hv_bms_status.name, 0u, 0x07U);
             return can_primary_byte_size_hv_bms_status;
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION: {
 
             memset(dst_p, 0, 8);
+            dst_p[0] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->hv_bms_version.buildtime_s, (uint32_t)(4294967295)), 0u, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->hv_bms_version.buildtime_s, (uint32_t)(4294967295)), 8u, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->hv_bms_version.buildtime_s, (uint32_t)(4294967295)), 16u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->hv_bms_version.buildtime_s, (uint32_t)(4294967295)), 24u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->hv_bms_version.canlibbuildtime_s, (uint32_t)(4294967295)), 0u, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->hv_bms_version.canlibbuildtime_s, (uint32_t)(4294967295)), 8u, 0xffU);
+            dst_p[6] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->hv_bms_version.canlibbuildtime_s, (uint32_t)(4294967295)), 16u, 0xffU);
+            dst_p[7] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->hv_bms_version.canlibbuildtime_s, (uint32_t)(4294967295)), 24u, 0xffU);
             return can_primary_byte_size_hv_bms_version;
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH: {
 
             memset(dst_p, 0, 1);
+            dst_p[0] |= int_pack_left_shift_u8(data->hv_bms_flash.forward_bool, 0u, 0x01U);
+            dst_p[0] |= int_pack_left_shift_u8(data->hv_bms_flash.cellboardid, 1u, 0x0eU);
             return can_primary_byte_size_hv_bms_flash;
         }
 
@@ -584,15 +1431,197 @@ int can_primary_api_serialize_from_id(
             return can_primary_byte_size_hv_bms_cellboard_openblt_rx_5;
         }
 
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE: {
+            uint16_t pack_v = prv_hv_bms_ts_voltage_pack_v_encode(data->hv_bms_ts_voltage.pack_v);
+            uint16_t cellsum_v = prv_hv_bms_ts_voltage_cellsum_v_encode(data->hv_bms_ts_voltage.cellsum_v);
+            uint16_t bus_v = prv_hv_bms_ts_voltage_bus_v_encode(data->hv_bms_ts_voltage.bus_v);
+
+            memset(dst_p, 0, 6);
+            dst_p[0] |= int_pack_left_shift_u16(pack_v, 0U, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u16(pack_v, 8U, 0xffU);
+            dst_p[2] |= int_pack_left_shift_u16(cellsum_v, 0U, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u16(cellsum_v, 8U, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u16(bus_v, 0U, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u16(bus_v, 8U, 0xffU);
+            return can_primary_byte_size_hv_bms_ts_voltage;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO: {
+            uint16_t max_v = prv_hv_bms_cellboard_voltages_info_max_v_encode(data->hv_bms_cellboard_voltages_info.max_v);
+            uint16_t min_v = prv_hv_bms_cellboard_voltages_info_min_v_encode(data->hv_bms_cellboard_voltages_info.min_v);
+            uint16_t delta_v = prv_hv_bms_cellboard_voltages_info_delta_v_encode(data->hv_bms_cellboard_voltages_info.delta_v);
+            uint16_t average_v = prv_hv_bms_cellboard_voltages_info_average_v_encode(data->hv_bms_cellboard_voltages_info.average_v);
+
+            memset(dst_p, 0, 8);
+            dst_p[0] |= int_pack_left_shift_u16(max_v, 0U, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u16(max_v, 8U, 0xffU);
+            dst_p[2] |= int_pack_left_shift_u16(min_v, 0U, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u16(min_v, 8U, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u16(delta_v, 0U, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u16(delta_v, 8U, 0xffU);
+            dst_p[6] |= int_pack_left_shift_u16(average_v, 0U, 0xffU);
+            dst_p[7] |= int_pack_right_shift_u16(average_v, 8U, 0xffU);
+            return can_primary_byte_size_hv_bms_cellboard_voltages_info;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO: {
+            uint16_t max_c = prv_hv_bms_cellboard_temperatures_info_max_c_encode(data->hv_bms_cellboard_temperatures_info.max_c);
+            uint16_t min_c = prv_hv_bms_cellboard_temperatures_info_min_c_encode(data->hv_bms_cellboard_temperatures_info.min_c);
+            uint16_t average_c = prv_hv_bms_cellboard_temperatures_info_average_c_encode(data->hv_bms_cellboard_temperatures_info.average_c);
+
+            memset(dst_p, 0, 6);
+            dst_p[0] |= int_pack_left_shift_u16(max_c, 0U, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u16(max_c, 8U, 0xffU);
+            dst_p[2] |= int_pack_left_shift_u16(min_c, 0U, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u16(min_c, 8U, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u16(average_c, 0U, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u16(average_c, 8U, 0xffU);
+            return can_primary_byte_size_hv_bms_cellboard_temperatures_info;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CURRENT: {
+            uint32_t current_a = prv_hv_bms_current_current_a_encode(data->hv_bms_current.current_a);
+
+            memset(dst_p, 0, 4);
+            dst_p[0] |= int_pack_left_shift_u32(current_a, 0U, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u32(current_a, 8U, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u32(current_a, 16U, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u32(current_a, 24U, 0xffU);
+            return can_primary_byte_size_hv_bms_current;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_POWER: {
+            uint32_t power_kw = prv_hv_bms_power_power_kw_encode(data->hv_bms_power.power_kw);
+
+            memset(dst_p, 0, 4);
+            dst_p[0] |= int_pack_left_shift_u32(power_kw, 0U, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u32(power_kw, 8U, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u32(power_kw, 16U, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u32(power_kw, 24U, 0xffU);
+            return can_primary_byte_size_hv_bms_power;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_IMD: {
+            uint8_t frequency_hz = prv_hv_bms_imd_frequency_hz_encode(data->hv_bms_imd.frequency_hz);
+            uint8_t dutycycle_pct = prv_hv_bms_imd_dutycycle_pct_encode(data->hv_bms_imd.dutycycle_pct);
+
+            memset(dst_p, 0, 6);
+            dst_p[0] |= int_pack_left_shift_u8(data->hv_bms_imd.status, 0u, 0x07U);
+            dst_p[0] |= int_pack_left_shift_u8(frequency_hz, 3U, 0xf8U);
+            dst_p[1] |= int_pack_right_shift_u8(frequency_hz, 5U, 0x07U);
+            dst_p[1] |= int_pack_left_shift_u8(dutycycle_pct, 3U, 0xf8U);
+            dst_p[2] |= int_pack_right_shift_u8(dutycycle_pct, 5U, 0x07U);
+            dst_p[2] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->hv_bms_imd.details, (uint16_t)(65535)), 3u, 0xf8U);
+            dst_p[3] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->hv_bms_imd.details, (uint16_t)(65535)), 5u, 0xffU);
+            dst_p[4] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->hv_bms_imd.details, (uint16_t)(65535)), 13u, 0x07U);
+            dst_p[4] |= int_pack_left_shift_u8(data->hv_bms_imd.fault_bool, 3u, 0x08U);
+            dst_p[4] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_imd.period_ms, (uint8_t)(255)), 4u, 0xf0U);
+            dst_p[5] |= int_pack_right_shift_u8(EAGLETRT_API_MIN(data->hv_bms_imd.period_ms, (uint8_t)(255)), 4u, 0x0fU);
+            return can_primary_byte_size_hv_bms_imd;
+        }
+
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS: {
 
             memset(dst_p, 0, 3);
+            dst_p[0] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.implausibility, 0u, 0x01U);
+            dst_p[0] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.imdcockpit, 1u, 0x02U);
+            dst_p[0] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.tsalgreenfaultlatched, 2u, 0x04U);
+            dst_p[0] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.bmscockpit, 3u, 0x08U);
+            dst_p[0] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.extlatched, 4u, 0x10U);
+            dst_p[0] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.tsalgreen, 5u, 0x20U);
+            dst_p[0] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.tsover60v, 6u, 0x40U);
+            dst_p[0] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.airnstatus, 7u, 0x80U);
+            dst_p[1] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.airpstatus, 0u, 0x01U);
+            dst_p[1] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.airpgate, 1u, 0x02U);
+            dst_p[1] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.airngate, 2u, 0x04U);
+            dst_p[1] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.prechargestatus, 3u, 0x08U);
+            dst_p[1] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.tspover60v, 4u, 0x10U);
+            dst_p[1] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.imdfault, 5u, 0x20U);
+            dst_p[1] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.checkmux, 6u, 0x40U);
+            dst_p[1] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.sdend, 7u, 0x80U);
+            dst_p[2] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.sdout, 0u, 0x01U);
+            dst_p[2] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.sdin, 1u, 0x02U);
+            dst_p[2] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.sdbms, 2u, 0x04U);
+            dst_p[2] |= int_pack_left_shift_u8(data->hv_bms_feedback_status.sdimd, 3u, 0x08U);
             return can_primary_byte_size_hv_bms_feedback_status;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_TS_VOLTAGE: {
+            uint8_t airnstatus_v = prv_hv_bms_feedback_ts_voltage_airnstatus_v_encode(data->hv_bms_feedback_ts_voltage.airnstatus_v);
+            uint8_t airngate_v = prv_hv_bms_feedback_ts_voltage_airngate_v_encode(data->hv_bms_feedback_ts_voltage.airngate_v);
+            uint8_t prechargestatus_v = prv_hv_bms_feedback_ts_voltage_prechargestatus_v_encode(data->hv_bms_feedback_ts_voltage.prechargestatus_v);
+            uint8_t airpstatus_v = prv_hv_bms_feedback_ts_voltage_airpstatus_v_encode(data->hv_bms_feedback_ts_voltage.airpstatus_v);
+            uint8_t airpgate_v = prv_hv_bms_feedback_ts_voltage_airpgate_v_encode(data->hv_bms_feedback_ts_voltage.airpgate_v);
+            uint8_t tsover60v_v = prv_hv_bms_feedback_ts_voltage_tsover60v_v_encode(data->hv_bms_feedback_ts_voltage.tsover60v_v);
+            uint8_t tspover60v_v = prv_hv_bms_feedback_ts_voltage_tspover60v_v_encode(data->hv_bms_feedback_ts_voltage.tspover60v_v);
+
+            memset(dst_p, 0, 7);
+            dst_p[0] |= int_pack_left_shift_u8(airnstatus_v, 0U, 0xffU);
+            dst_p[1] |= int_pack_left_shift_u8(airngate_v, 0U, 0xffU);
+            dst_p[2] |= int_pack_left_shift_u8(prechargestatus_v, 0U, 0xffU);
+            dst_p[3] |= int_pack_left_shift_u8(airpstatus_v, 0U, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u8(airpgate_v, 0U, 0xffU);
+            dst_p[5] |= int_pack_left_shift_u8(tsover60v_v, 0U, 0xffU);
+            dst_p[6] |= int_pack_left_shift_u8(tspover60v_v, 0U, 0xffU);
+            return can_primary_byte_size_hv_bms_feedback_ts_voltage;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_SD_VOLTAGE: {
+            uint8_t sdend_v = prv_hv_bms_feedback_sd_voltage_sdend_v_encode(data->hv_bms_feedback_sd_voltage.sdend_v);
+            uint8_t sdout_v = prv_hv_bms_feedback_sd_voltage_sdout_v_encode(data->hv_bms_feedback_sd_voltage.sdout_v);
+            uint8_t sdin_v = prv_hv_bms_feedback_sd_voltage_sdin_v_encode(data->hv_bms_feedback_sd_voltage.sdin_v);
+            uint8_t sdbms_v = prv_hv_bms_feedback_sd_voltage_sdbms_v_encode(data->hv_bms_feedback_sd_voltage.sdbms_v);
+            uint8_t sdimd_v = prv_hv_bms_feedback_sd_voltage_sdimd_v_encode(data->hv_bms_feedback_sd_voltage.sdimd_v);
+
+            memset(dst_p, 0, 5);
+            dst_p[0] |= int_pack_left_shift_u8(sdend_v, 0U, 0xffU);
+            dst_p[1] |= int_pack_left_shift_u8(sdout_v, 0U, 0xffU);
+            dst_p[2] |= int_pack_left_shift_u8(sdin_v, 0U, 0xffU);
+            dst_p[3] |= int_pack_left_shift_u8(sdbms_v, 0U, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u8(sdimd_v, 0U, 0xffU);
+            return can_primary_byte_size_hv_bms_feedback_sd_voltage;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_MISC_VOLTAGE: {
+            uint8_t implausibility_v = prv_hv_bms_feedback_misc_voltage_implausibility_v_encode(data->hv_bms_feedback_misc_voltage.implausibility_v);
+            uint8_t imdcockpit_v = prv_hv_bms_feedback_misc_voltage_imdcockpit_v_encode(data->hv_bms_feedback_misc_voltage.imdcockpit_v);
+            uint8_t tsalgreenfaultlatched_v = prv_hv_bms_feedback_misc_voltage_tsalgreenfaultlatched_v_encode(data->hv_bms_feedback_misc_voltage.tsalgreenfaultlatched_v);
+            uint8_t bmscockpit_v = prv_hv_bms_feedback_misc_voltage_bmscockpit_v_encode(data->hv_bms_feedback_misc_voltage.bmscockpit_v);
+            uint8_t extlatched_v = prv_hv_bms_feedback_misc_voltage_extlatched_v_encode(data->hv_bms_feedback_misc_voltage.extlatched_v);
+            uint8_t tsalgreen_v = prv_hv_bms_feedback_misc_voltage_tsalgreen_v_encode(data->hv_bms_feedback_misc_voltage.tsalgreen_v);
+            uint8_t imdfault_v = prv_hv_bms_feedback_misc_voltage_imdfault_v_encode(data->hv_bms_feedback_misc_voltage.imdfault_v);
+            uint8_t checkmux_v = prv_hv_bms_feedback_misc_voltage_checkmux_v_encode(data->hv_bms_feedback_misc_voltage.checkmux_v);
+
+            memset(dst_p, 0, 8);
+            dst_p[0] |= int_pack_left_shift_u8(implausibility_v, 0U, 0xffU);
+            dst_p[1] |= int_pack_left_shift_u8(imdcockpit_v, 0U, 0xffU);
+            dst_p[2] |= int_pack_left_shift_u8(tsalgreenfaultlatched_v, 0U, 0xffU);
+            dst_p[3] |= int_pack_left_shift_u8(bmscockpit_v, 0U, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u8(extlatched_v, 0U, 0xffU);
+            dst_p[5] |= int_pack_left_shift_u8(tsalgreen_v, 0U, 0xffU);
+            dst_p[6] |= int_pack_left_shift_u8(imdfault_v, 0U, 0xffU);
+            dst_p[7] |= int_pack_left_shift_u8(checkmux_v, 0U, 0xffU);
+            return can_primary_byte_size_hv_bms_feedback_misc_voltage;
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS: {
 
             memset(dst_p, 0, 2);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_errors.cellundervoltage, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_errors.cellovervoltage, (uint8_t)(1)), 1u, 0x02U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_errors.cellundertemperature, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_errors.cellovertemperature, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_errors.overcurrent, (uint8_t)(1)), 4u, 0x10U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_errors.cancommunication, (uint8_t)(1)), 5u, 0x20U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_errors.tsvoltagemismatch, (uint8_t)(1)), 6u, 0x40U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_errors.cellboardcommunication, (uint8_t)(1)), 7u, 0x80U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_errors.cellboardinternal, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_errors.connectordisconnected, (uint8_t)(1)), 1u, 0x02U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_errors.fansdisconnected, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_errors.feedback, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_errors.feedbackcircuitry, (uint8_t)(1)), 4u, 0x10U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_errors.eepromcommunication, (uint8_t)(1)), 5u, 0x20U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_errors.eepromwrite, (uint8_t)(1)), 6u, 0x40U);
             return can_primary_byte_size_hv_bms_errors;
         }
 
@@ -617,13 +1646,32 @@ int can_primary_api_serialize_from_id(
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_VERSION: {
 
             memset(dst_p, 0, 8);
+            dst_p[0] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->steering_wheel_version.buildtime_s, (uint32_t)(4294967295)), 0u, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->steering_wheel_version.buildtime_s, (uint32_t)(4294967295)), 8u, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->steering_wheel_version.buildtime_s, (uint32_t)(4294967295)), 16u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->steering_wheel_version.buildtime_s, (uint32_t)(4294967295)), 24u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->steering_wheel_version.canlibbuildtime_s, (uint32_t)(4294967295)), 0u, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->steering_wheel_version.canlibbuildtime_s, (uint32_t)(4294967295)), 8u, 0xffU);
+            dst_p[6] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->steering_wheel_version.canlibbuildtime_s, (uint32_t)(4294967295)), 16u, 0xffU);
+            dst_p[7] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->steering_wheel_version.canlibbuildtime_s, (uint32_t)(4294967295)), 24u, 0xffU);
             return can_primary_byte_size_steering_wheel_version;
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_ECU_STATUS: {
 
             memset(dst_p, 0, 1);
+            dst_p[0] |= int_pack_left_shift_u8(data->steering_wheel_set_ecu_status.targetstatus, 0u, 0x03U);
             return can_primary_byte_size_steering_wheel_set_ecu_status;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS: {
+
+            memset(dst_p, 0, 3);
+            dst_p[0] |= int_pack_left_shift_u8(data->steering_wheel_set_hv_bms_balancing_status.targetstatus, 0u, 0x01U);
+            dst_p[0] |= int_pack_left_shift_u16(EAGLETRT_API_CLAMP(data->steering_wheel_set_hv_bms_balancing_status.threshold, (uint16_t)(5), (uint16_t)(200)), 1u, 0xfeU);
+            dst_p[1] |= int_pack_right_shift_u16(EAGLETRT_API_CLAMP(data->steering_wheel_set_hv_bms_balancing_status.threshold, (uint16_t)(5), (uint16_t)(200)), 7u, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u16(EAGLETRT_API_CLAMP(data->steering_wheel_set_hv_bms_balancing_status.threshold, (uint16_t)(5), (uint16_t)(200)), 15u, 0x01U);
+            return can_primary_byte_size_steering_wheel_set_hv_bms_balancing_status;
         }
 
         default:
@@ -645,56 +1693,105 @@ int can_primary_api_deserialize_from_id(
     union CanPrimaryMessages *dst_p) {
     switch (message_id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_VERSION: {
+            dst_p->telemetry_version.buildtime_s = int_unpack_right_shift_u32(data[0], 0U, 0xffU);
+            dst_p->telemetry_version.buildtime_s |= int_unpack_left_shift_u32(data[1], 8U, 0xffU);
+            dst_p->telemetry_version.buildtime_s |= int_unpack_left_shift_u32(data[2], 16U, 0xffU);
+            dst_p->telemetry_version.buildtime_s |= int_unpack_left_shift_u32(data[3], 24U, 0xffU);
+            dst_p->telemetry_version.canlibbuildtime_s = int_unpack_right_shift_u32(data[4], 0U, 0xffU);
+            dst_p->telemetry_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
+            dst_p->telemetry_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
+            dst_p->telemetry_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[7], 24U, 0xffU);
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_STATUS: {
+            dst_p->telemetry_status.name = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_VERSION: {
+            dst_p->ecu_version.buildtime_s = int_unpack_right_shift_u32(data[0], 0U, 0xffU);
+            dst_p->ecu_version.buildtime_s |= int_unpack_left_shift_u32(data[1], 8U, 0xffU);
+            dst_p->ecu_version.buildtime_s |= int_unpack_left_shift_u32(data[2], 16U, 0xffU);
+            dst_p->ecu_version.buildtime_s |= int_unpack_left_shift_u32(data[3], 24U, 0xffU);
+            dst_p->ecu_version.canlibbuildtime_s = int_unpack_right_shift_u32(data[4], 0U, 0xffU);
+            dst_p->ecu_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
+            dst_p->ecu_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
+            dst_p->ecu_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[7], 24U, 0xffU);
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS: {
+            dst_p->ecu_status.name = int_unpack_right_shift_u8(data[0], 0U, 0x0fU);
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_SET_HV_BMS_STATUS: {
+            dst_p->ecu_set_hv_bms_status.targetstatus = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_VERSION: {
+            dst_p->pedals_version.buildtime_s = int_unpack_right_shift_u32(data[0], 0U, 0xffU);
+            dst_p->pedals_version.buildtime_s |= int_unpack_left_shift_u32(data[1], 8U, 0xffU);
+            dst_p->pedals_version.buildtime_s |= int_unpack_left_shift_u32(data[2], 16U, 0xffU);
+            dst_p->pedals_version.buildtime_s |= int_unpack_left_shift_u32(data[3], 24U, 0xffU);
+            dst_p->pedals_version.canlibbuildtime_s = int_unpack_right_shift_u32(data[4], 0U, 0xffU);
+            dst_p->pedals_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
+            dst_p->pedals_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
+            dst_p->pedals_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[7], 24U, 0xffU);
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_STATUS: {
+            dst_p->pedals_status.name = int_unpack_right_shift_u8(data[0], 0U, 0x03U);
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_APPS: {
             uint8_t travelfirst_pct_raw = {};
+            travelfirst_pct_raw |= int_unpack_right_shift_u8(data[0], 0U, 0xffU);
             dst_p->pedals_apps.travelfirst_pct = prv_pedals_apps_travelfirst_pct_decode(travelfirst_pct_raw);
             uint8_t travelsecond_pct_raw = {};
+            travelsecond_pct_raw |= int_unpack_right_shift_u8(data[1], 0U, 0xffU);
             dst_p->pedals_apps.travelsecond_pct = prv_pedals_apps_travelsecond_pct_decode(travelsecond_pct_raw);
             uint8_t travelthird_pct_raw = {};
+            travelthird_pct_raw |= int_unpack_right_shift_u8(data[2], 0U, 0xffU);
             dst_p->pedals_apps.travelthird_pct = prv_pedals_apps_travelthird_pct_decode(travelthird_pct_raw);
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_THROTTLE: {
             uint8_t travel_pct_raw = {};
+            travel_pct_raw |= int_unpack_right_shift_u8(data[0], 0U, 0xffU);
             dst_p->pedals_throttle.travel_pct = prv_pedals_throttle_travel_pct_decode(travel_pct_raw);
+            dst_p->pedals_throttle.status = int_unpack_right_shift_u8(data[1], 0U, 0x03U);
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_BRAKE: {
             uint8_t travel_pct_raw = {};
+            travel_pct_raw |= int_unpack_right_shift_u8(data[0], 0U, 0xffU);
             dst_p->pedals_brake.travel_pct = prv_pedals_brake_travel_pct_decode(travel_pct_raw);
             uint16_t pressurefront_bar_raw = {};
+            pressurefront_bar_raw |= int_unpack_right_shift_u16(data[1], 0U, 0xffU);
+            pressurefront_bar_raw |= int_unpack_left_shift_u16(data[2], 8U, 0xffU);
             dst_p->pedals_brake.pressurefront_bar = prv_pedals_brake_pressurefront_bar_decode(pressurefront_bar_raw);
             uint16_t pressurerear_bar_raw = {};
+            pressurerear_bar_raw |= int_unpack_right_shift_u16(data[3], 0U, 0xffU);
+            pressurerear_bar_raw |= int_unpack_left_shift_u16(data[4], 8U, 0xffU);
             dst_p->pedals_brake.pressurerear_bar = prv_pedals_brake_pressurerear_bar_decode(pressurerear_bar_raw);
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS: {
+            dst_p->hv_bms_status.name = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION: {
+            dst_p->hv_bms_version.buildtime_s = int_unpack_right_shift_u32(data[0], 0U, 0xffU);
+            dst_p->hv_bms_version.buildtime_s |= int_unpack_left_shift_u32(data[1], 8U, 0xffU);
+            dst_p->hv_bms_version.buildtime_s |= int_unpack_left_shift_u32(data[2], 16U, 0xffU);
+            dst_p->hv_bms_version.buildtime_s |= int_unpack_left_shift_u32(data[3], 24U, 0xffU);
+            dst_p->hv_bms_version.canlibbuildtime_s = int_unpack_right_shift_u32(data[4], 0U, 0xffU);
+            dst_p->hv_bms_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
+            dst_p->hv_bms_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
+            dst_p->hv_bms_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[7], 24U, 0xffU);
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH: {
+            dst_p->hv_bms_flash.forward_bool = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
+            dst_p->hv_bms_flash.cellboardid = int_unpack_right_shift_u8(data[0], 1U, 0x0eU);
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_MAINBOARD_TX: {
@@ -767,10 +1864,199 @@ int can_primary_api_deserialize_from_id(
             (void)dst_p;
             return 0;
         }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE: {
+            uint16_t pack_v_raw = {};
+            pack_v_raw |= int_unpack_right_shift_u16(data[0], 0U, 0xffU);
+            pack_v_raw |= int_unpack_left_shift_u16(data[1], 8U, 0xffU);
+            dst_p->hv_bms_ts_voltage.pack_v = prv_hv_bms_ts_voltage_pack_v_decode(pack_v_raw);
+            uint16_t cellsum_v_raw = {};
+            cellsum_v_raw |= int_unpack_right_shift_u16(data[2], 0U, 0xffU);
+            cellsum_v_raw |= int_unpack_left_shift_u16(data[3], 8U, 0xffU);
+            dst_p->hv_bms_ts_voltage.cellsum_v = prv_hv_bms_ts_voltage_cellsum_v_decode(cellsum_v_raw);
+            uint16_t bus_v_raw = {};
+            bus_v_raw |= int_unpack_right_shift_u16(data[4], 0U, 0xffU);
+            bus_v_raw |= int_unpack_left_shift_u16(data[5], 8U, 0xffU);
+            dst_p->hv_bms_ts_voltage.bus_v = prv_hv_bms_ts_voltage_bus_v_decode(bus_v_raw);
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO: {
+            uint16_t max_v_raw = {};
+            max_v_raw |= int_unpack_right_shift_u16(data[0], 0U, 0xffU);
+            max_v_raw |= int_unpack_left_shift_u16(data[1], 8U, 0xffU);
+            dst_p->hv_bms_cellboard_voltages_info.max_v = prv_hv_bms_cellboard_voltages_info_max_v_decode(max_v_raw);
+            uint16_t min_v_raw = {};
+            min_v_raw |= int_unpack_right_shift_u16(data[2], 0U, 0xffU);
+            min_v_raw |= int_unpack_left_shift_u16(data[3], 8U, 0xffU);
+            dst_p->hv_bms_cellboard_voltages_info.min_v = prv_hv_bms_cellboard_voltages_info_min_v_decode(min_v_raw);
+            uint16_t delta_v_raw = {};
+            delta_v_raw |= int_unpack_right_shift_u16(data[4], 0U, 0xffU);
+            delta_v_raw |= int_unpack_left_shift_u16(data[5], 8U, 0xffU);
+            dst_p->hv_bms_cellboard_voltages_info.delta_v = prv_hv_bms_cellboard_voltages_info_delta_v_decode(delta_v_raw);
+            uint16_t average_v_raw = {};
+            average_v_raw |= int_unpack_right_shift_u16(data[6], 0U, 0xffU);
+            average_v_raw |= int_unpack_left_shift_u16(data[7], 8U, 0xffU);
+            dst_p->hv_bms_cellboard_voltages_info.average_v = prv_hv_bms_cellboard_voltages_info_average_v_decode(average_v_raw);
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO: {
+            uint16_t max_c_raw = {};
+            max_c_raw |= int_unpack_right_shift_u16(data[0], 0U, 0xffU);
+            max_c_raw |= int_unpack_left_shift_u16(data[1], 8U, 0xffU);
+            dst_p->hv_bms_cellboard_temperatures_info.max_c = prv_hv_bms_cellboard_temperatures_info_max_c_decode(max_c_raw);
+            uint16_t min_c_raw = {};
+            min_c_raw |= int_unpack_right_shift_u16(data[2], 0U, 0xffU);
+            min_c_raw |= int_unpack_left_shift_u16(data[3], 8U, 0xffU);
+            dst_p->hv_bms_cellboard_temperatures_info.min_c = prv_hv_bms_cellboard_temperatures_info_min_c_decode(min_c_raw);
+            uint16_t average_c_raw = {};
+            average_c_raw |= int_unpack_right_shift_u16(data[4], 0U, 0xffU);
+            average_c_raw |= int_unpack_left_shift_u16(data[5], 8U, 0xffU);
+            dst_p->hv_bms_cellboard_temperatures_info.average_c = prv_hv_bms_cellboard_temperatures_info_average_c_decode(average_c_raw);
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CURRENT: {
+            uint32_t current_a_raw = {};
+            current_a_raw |= int_unpack_right_shift_u32(data[0], 0U, 0xffU);
+            current_a_raw |= int_unpack_left_shift_u32(data[1], 8U, 0xffU);
+            current_a_raw |= int_unpack_left_shift_u32(data[2], 16U, 0xffU);
+            current_a_raw |= int_unpack_left_shift_u32(data[3], 24U, 0xffU);
+            dst_p->hv_bms_current.current_a = prv_hv_bms_current_current_a_decode(current_a_raw);
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_POWER: {
+            uint32_t power_kw_raw = {};
+            power_kw_raw |= int_unpack_right_shift_u32(data[0], 0U, 0xffU);
+            power_kw_raw |= int_unpack_left_shift_u32(data[1], 8U, 0xffU);
+            power_kw_raw |= int_unpack_left_shift_u32(data[2], 16U, 0xffU);
+            power_kw_raw |= int_unpack_left_shift_u32(data[3], 24U, 0xffU);
+            dst_p->hv_bms_power.power_kw = prv_hv_bms_power_power_kw_decode(power_kw_raw);
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_IMD: {
+            dst_p->hv_bms_imd.status = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
+            uint8_t frequency_hz_raw = {};
+            frequency_hz_raw |= int_unpack_right_shift_u8(data[0], 3U, 0xf8U);
+            frequency_hz_raw |= int_unpack_left_shift_u8(data[1], 5U, 0x07U);
+            dst_p->hv_bms_imd.frequency_hz = prv_hv_bms_imd_frequency_hz_decode(frequency_hz_raw);
+            uint8_t dutycycle_pct_raw = {};
+            dutycycle_pct_raw |= int_unpack_right_shift_u8(data[1], 3U, 0xf8U);
+            dutycycle_pct_raw |= int_unpack_left_shift_u8(data[2], 5U, 0x07U);
+            dst_p->hv_bms_imd.dutycycle_pct = prv_hv_bms_imd_dutycycle_pct_decode(dutycycle_pct_raw);
+            dst_p->hv_bms_imd.details = int_unpack_right_shift_u16(data[2], 3U, 0xf8U);
+            dst_p->hv_bms_imd.details |= int_unpack_left_shift_u16(data[3], 5U, 0xffU);
+            dst_p->hv_bms_imd.details |= int_unpack_left_shift_u16(data[4], 13U, 0x07U);
+            dst_p->hv_bms_imd.fault_bool = int_unpack_right_shift_u8(data[4], 3U, 0x08U);
+            dst_p->hv_bms_imd.period_ms = int_unpack_right_shift_u8(data[4], 4U, 0xf0U);
+            dst_p->hv_bms_imd.period_ms |= int_unpack_left_shift_u8(data[5], 4U, 0x0fU);
+            return 0;
+        }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS: {
+            dst_p->hv_bms_feedback_status.implausibility = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
+            dst_p->hv_bms_feedback_status.imdcockpit = int_unpack_right_shift_u8(data[0], 1U, 0x02U);
+            dst_p->hv_bms_feedback_status.tsalgreenfaultlatched = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
+            dst_p->hv_bms_feedback_status.bmscockpit = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
+            dst_p->hv_bms_feedback_status.extlatched = int_unpack_right_shift_u8(data[0], 4U, 0x10U);
+            dst_p->hv_bms_feedback_status.tsalgreen = int_unpack_right_shift_u8(data[0], 5U, 0x20U);
+            dst_p->hv_bms_feedback_status.tsover60v = int_unpack_right_shift_u8(data[0], 6U, 0x40U);
+            dst_p->hv_bms_feedback_status.airnstatus = int_unpack_right_shift_u8(data[0], 7U, 0x80U);
+            dst_p->hv_bms_feedback_status.airpstatus = int_unpack_right_shift_u8(data[1], 0U, 0x01U);
+            dst_p->hv_bms_feedback_status.airpgate = int_unpack_right_shift_u8(data[1], 1U, 0x02U);
+            dst_p->hv_bms_feedback_status.airngate = int_unpack_right_shift_u8(data[1], 2U, 0x04U);
+            dst_p->hv_bms_feedback_status.prechargestatus = int_unpack_right_shift_u8(data[1], 3U, 0x08U);
+            dst_p->hv_bms_feedback_status.tspover60v = int_unpack_right_shift_u8(data[1], 4U, 0x10U);
+            dst_p->hv_bms_feedback_status.imdfault = int_unpack_right_shift_u8(data[1], 5U, 0x20U);
+            dst_p->hv_bms_feedback_status.checkmux = int_unpack_right_shift_u8(data[1], 6U, 0x40U);
+            dst_p->hv_bms_feedback_status.sdend = int_unpack_right_shift_u8(data[1], 7U, 0x80U);
+            dst_p->hv_bms_feedback_status.sdout = int_unpack_right_shift_u8(data[2], 0U, 0x01U);
+            dst_p->hv_bms_feedback_status.sdin = int_unpack_right_shift_u8(data[2], 1U, 0x02U);
+            dst_p->hv_bms_feedback_status.sdbms = int_unpack_right_shift_u8(data[2], 2U, 0x04U);
+            dst_p->hv_bms_feedback_status.sdimd = int_unpack_right_shift_u8(data[2], 3U, 0x08U);
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_TS_VOLTAGE: {
+            uint8_t airnstatus_v_raw = {};
+            airnstatus_v_raw |= int_unpack_right_shift_u8(data[0], 0U, 0xffU);
+            dst_p->hv_bms_feedback_ts_voltage.airnstatus_v = prv_hv_bms_feedback_ts_voltage_airnstatus_v_decode(airnstatus_v_raw);
+            uint8_t airngate_v_raw = {};
+            airngate_v_raw |= int_unpack_right_shift_u8(data[1], 0U, 0xffU);
+            dst_p->hv_bms_feedback_ts_voltage.airngate_v = prv_hv_bms_feedback_ts_voltage_airngate_v_decode(airngate_v_raw);
+            uint8_t prechargestatus_v_raw = {};
+            prechargestatus_v_raw |= int_unpack_right_shift_u8(data[2], 0U, 0xffU);
+            dst_p->hv_bms_feedback_ts_voltage.prechargestatus_v = prv_hv_bms_feedback_ts_voltage_prechargestatus_v_decode(prechargestatus_v_raw);
+            uint8_t airpstatus_v_raw = {};
+            airpstatus_v_raw |= int_unpack_right_shift_u8(data[3], 0U, 0xffU);
+            dst_p->hv_bms_feedback_ts_voltage.airpstatus_v = prv_hv_bms_feedback_ts_voltage_airpstatus_v_decode(airpstatus_v_raw);
+            uint8_t airpgate_v_raw = {};
+            airpgate_v_raw |= int_unpack_right_shift_u8(data[4], 0U, 0xffU);
+            dst_p->hv_bms_feedback_ts_voltage.airpgate_v = prv_hv_bms_feedback_ts_voltage_airpgate_v_decode(airpgate_v_raw);
+            uint8_t tsover60v_v_raw = {};
+            tsover60v_v_raw |= int_unpack_right_shift_u8(data[5], 0U, 0xffU);
+            dst_p->hv_bms_feedback_ts_voltage.tsover60v_v = prv_hv_bms_feedback_ts_voltage_tsover60v_v_decode(tsover60v_v_raw);
+            uint8_t tspover60v_v_raw = {};
+            tspover60v_v_raw |= int_unpack_right_shift_u8(data[6], 0U, 0xffU);
+            dst_p->hv_bms_feedback_ts_voltage.tspover60v_v = prv_hv_bms_feedback_ts_voltage_tspover60v_v_decode(tspover60v_v_raw);
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_SD_VOLTAGE: {
+            uint8_t sdend_v_raw = {};
+            sdend_v_raw |= int_unpack_right_shift_u8(data[0], 0U, 0xffU);
+            dst_p->hv_bms_feedback_sd_voltage.sdend_v = prv_hv_bms_feedback_sd_voltage_sdend_v_decode(sdend_v_raw);
+            uint8_t sdout_v_raw = {};
+            sdout_v_raw |= int_unpack_right_shift_u8(data[1], 0U, 0xffU);
+            dst_p->hv_bms_feedback_sd_voltage.sdout_v = prv_hv_bms_feedback_sd_voltage_sdout_v_decode(sdout_v_raw);
+            uint8_t sdin_v_raw = {};
+            sdin_v_raw |= int_unpack_right_shift_u8(data[2], 0U, 0xffU);
+            dst_p->hv_bms_feedback_sd_voltage.sdin_v = prv_hv_bms_feedback_sd_voltage_sdin_v_decode(sdin_v_raw);
+            uint8_t sdbms_v_raw = {};
+            sdbms_v_raw |= int_unpack_right_shift_u8(data[3], 0U, 0xffU);
+            dst_p->hv_bms_feedback_sd_voltage.sdbms_v = prv_hv_bms_feedback_sd_voltage_sdbms_v_decode(sdbms_v_raw);
+            uint8_t sdimd_v_raw = {};
+            sdimd_v_raw |= int_unpack_right_shift_u8(data[4], 0U, 0xffU);
+            dst_p->hv_bms_feedback_sd_voltage.sdimd_v = prv_hv_bms_feedback_sd_voltage_sdimd_v_decode(sdimd_v_raw);
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_MISC_VOLTAGE: {
+            uint8_t implausibility_v_raw = {};
+            implausibility_v_raw |= int_unpack_right_shift_u8(data[0], 0U, 0xffU);
+            dst_p->hv_bms_feedback_misc_voltage.implausibility_v = prv_hv_bms_feedback_misc_voltage_implausibility_v_decode(implausibility_v_raw);
+            uint8_t imdcockpit_v_raw = {};
+            imdcockpit_v_raw |= int_unpack_right_shift_u8(data[1], 0U, 0xffU);
+            dst_p->hv_bms_feedback_misc_voltage.imdcockpit_v = prv_hv_bms_feedback_misc_voltage_imdcockpit_v_decode(imdcockpit_v_raw);
+            uint8_t tsalgreenfaultlatched_v_raw = {};
+            tsalgreenfaultlatched_v_raw |= int_unpack_right_shift_u8(data[2], 0U, 0xffU);
+            dst_p->hv_bms_feedback_misc_voltage.tsalgreenfaultlatched_v = prv_hv_bms_feedback_misc_voltage_tsalgreenfaultlatched_v_decode(tsalgreenfaultlatched_v_raw);
+            uint8_t bmscockpit_v_raw = {};
+            bmscockpit_v_raw |= int_unpack_right_shift_u8(data[3], 0U, 0xffU);
+            dst_p->hv_bms_feedback_misc_voltage.bmscockpit_v = prv_hv_bms_feedback_misc_voltage_bmscockpit_v_decode(bmscockpit_v_raw);
+            uint8_t extlatched_v_raw = {};
+            extlatched_v_raw |= int_unpack_right_shift_u8(data[4], 0U, 0xffU);
+            dst_p->hv_bms_feedback_misc_voltage.extlatched_v = prv_hv_bms_feedback_misc_voltage_extlatched_v_decode(extlatched_v_raw);
+            uint8_t tsalgreen_v_raw = {};
+            tsalgreen_v_raw |= int_unpack_right_shift_u8(data[5], 0U, 0xffU);
+            dst_p->hv_bms_feedback_misc_voltage.tsalgreen_v = prv_hv_bms_feedback_misc_voltage_tsalgreen_v_decode(tsalgreen_v_raw);
+            uint8_t imdfault_v_raw = {};
+            imdfault_v_raw |= int_unpack_right_shift_u8(data[6], 0U, 0xffU);
+            dst_p->hv_bms_feedback_misc_voltage.imdfault_v = prv_hv_bms_feedback_misc_voltage_imdfault_v_decode(imdfault_v_raw);
+            uint8_t checkmux_v_raw = {};
+            checkmux_v_raw |= int_unpack_right_shift_u8(data[7], 0U, 0xffU);
+            dst_p->hv_bms_feedback_misc_voltage.checkmux_v = prv_hv_bms_feedback_misc_voltage_checkmux_v_decode(checkmux_v_raw);
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS: {
+            dst_p->hv_bms_errors.cellundervoltage = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
+            dst_p->hv_bms_errors.cellovervoltage = int_unpack_right_shift_u8(data[0], 1U, 0x02U);
+            dst_p->hv_bms_errors.cellundertemperature = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
+            dst_p->hv_bms_errors.cellovertemperature = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
+            dst_p->hv_bms_errors.overcurrent = int_unpack_right_shift_u8(data[0], 4U, 0x10U);
+            dst_p->hv_bms_errors.cancommunication = int_unpack_right_shift_u8(data[0], 5U, 0x20U);
+            dst_p->hv_bms_errors.tsvoltagemismatch = int_unpack_right_shift_u8(data[0], 6U, 0x40U);
+            dst_p->hv_bms_errors.cellboardcommunication = int_unpack_right_shift_u8(data[0], 7U, 0x80U);
+            dst_p->hv_bms_errors.cellboardinternal = int_unpack_right_shift_u8(data[1], 0U, 0x01U);
+            dst_p->hv_bms_errors.connectordisconnected = int_unpack_right_shift_u8(data[1], 1U, 0x02U);
+            dst_p->hv_bms_errors.fansdisconnected = int_unpack_right_shift_u8(data[1], 2U, 0x04U);
+            dst_p->hv_bms_errors.feedback = int_unpack_right_shift_u8(data[1], 3U, 0x08U);
+            dst_p->hv_bms_errors.feedbackcircuitry = int_unpack_right_shift_u8(data[1], 4U, 0x10U);
+            dst_p->hv_bms_errors.eepromcommunication = int_unpack_right_shift_u8(data[1], 5U, 0x20U);
+            dst_p->hv_bms_errors.eepromwrite = int_unpack_right_shift_u8(data[1], 6U, 0x40U);
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_FLASH: {
@@ -789,9 +2075,25 @@ int can_primary_api_deserialize_from_id(
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_VERSION: {
+            dst_p->steering_wheel_version.buildtime_s = int_unpack_right_shift_u32(data[0], 0U, 0xffU);
+            dst_p->steering_wheel_version.buildtime_s |= int_unpack_left_shift_u32(data[1], 8U, 0xffU);
+            dst_p->steering_wheel_version.buildtime_s |= int_unpack_left_shift_u32(data[2], 16U, 0xffU);
+            dst_p->steering_wheel_version.buildtime_s |= int_unpack_left_shift_u32(data[3], 24U, 0xffU);
+            dst_p->steering_wheel_version.canlibbuildtime_s = int_unpack_right_shift_u32(data[4], 0U, 0xffU);
+            dst_p->steering_wheel_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
+            dst_p->steering_wheel_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
+            dst_p->steering_wheel_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[7], 24U, 0xffU);
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_ECU_STATUS: {
+            dst_p->steering_wheel_set_ecu_status.targetstatus = int_unpack_right_shift_u8(data[0], 0U, 0x03U);
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS: {
+            dst_p->steering_wheel_set_hv_bms_balancing_status.targetstatus = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
+            dst_p->steering_wheel_set_hv_bms_balancing_status.threshold = int_unpack_right_shift_u16(data[0], 1U, 0xfeU);
+            dst_p->steering_wheel_set_hv_bms_balancing_status.threshold |= int_unpack_left_shift_u16(data[1], 7U, 0xffU);
+            dst_p->steering_wheel_set_hv_bms_balancing_status.threshold |= int_unpack_left_shift_u16(data[2], 15U, 0x01U);
             return 0;
         }
 

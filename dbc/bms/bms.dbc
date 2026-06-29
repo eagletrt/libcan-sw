@@ -37,6 +37,7 @@ BU_:
 
 
 BO_ 0 CELLBOARD_FLASH: 1 Mainboard
+ SG_ id : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
 
 BO_ 4 CELLBOARD_OPENBLT_TX_0: 0 Cellboard
 
@@ -63,18 +64,72 @@ BO_ 14 CELLBOARD_OPENBLT_TX_5: 0 Cellboard
 BO_ 15 CELLBOARD_OPENBLT_RX_5: 0 Mainboard
 
 BO_ 1636 CELLBOARD_VERSION: 8 Cellboard
+ SG_ id : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ buildTime_s : 3|29@1+ (1,0) [0|536870911] "s"  Vector__XXX
+ SG_ canlibBuildTime_s : 32|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
 
 BO_ 409 CELLBOARD_VOLTAGES: 6 Cellboard
+ SG_ id : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ startIndex : 3|8@1+ (1,0) [0|255] ""  Vector__XXX
+ SG_ first_V : 11|12@1+ (0.001,0) [0|5] "V"  Vector__XXX
+ SG_ second_V : 23|12@1+ (0.001,0) [0|5] "V"  Vector__XXX
+ SG_ third_V : 35|12@1+ (0.001,0) [0|5] "V"  Vector__XXX
 
 BO_ 410 CELLBOARD_VOLTAGES_INFO: 5 Cellboard
+ SG_ id : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ min_V : 3|12@1+ (0.001,0) [0|5] "V"  Vector__XXX
+ SG_ max_V : 15|12@1+ (0.001,0) [0|5] "V"  Vector__XXX
+ SG_ average_V : 27|12@1+ (0.001,0) [0|5] "V"  Vector__XXX
 
 BO_ 411 CELLBOARD_TEMPERATURES: 8 Cellboard
+ SG_ id : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ startIndex : 3|8@1+ (1,0) [0|255] ""  Vector__XXX
+ SG_ first_C : 11|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
+ SG_ second_C : 23|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
+ SG_ third_C : 35|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
+ SG_ fourth_C : 47|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
 
 BO_ 412 CELLBOARD_TEMPERATURES_INFO: 5 Cellboard
+ SG_ id : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ min_C : 3|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
+ SG_ max_C : 15|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
+ SG_ average_C : 27|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
 
 BO_ 818 CELLBOARD_SET_BALANCING_STATUS: 5 Mainboard
+ SG_ target : 0|16@1+ (1,0) [0|65535] ""  Vector__XXX
+ SG_ threshold : 16|16@1+ (1,0) [0|65535] ""  Vector__XXX
+ SG_ balancingStatus : 32|1@1+ (1,0) [0|0] ""  Vector__XXX
 
 BO_ 413 CELLBOARD_BOARD_STATUS: 4 Cellboard
+ SG_ id : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ balancing : 3|1@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ errorCanComm : 4|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ errorLtcComm : 5|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ errorOpenWire : 6|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ errorTempComm0 : 7|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ errorTempComm1 : 8|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ errorTempComm2 : 9|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ errorTempComm3 : 10|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ errorTempComm4 : 11|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ errorTempComm5 : 12|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ balancingCell0 : 13|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ balancingCell1 : 14|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ balancingCell2 : 15|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ balancingCell3 : 16|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ balancingCell4 : 17|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ balancingCell5 : 18|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ balancingCell6 : 19|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ balancingCell7 : 20|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ balancingCell8 : 21|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ balancingCell9 : 22|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ balancingCell10 : 23|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ balancingCell11 : 24|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ balancingCell12 : 25|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ balancingCell13 : 26|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ balancingCell14 : 27|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ balancingCell15 : 28|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ balancingCell16 : 29|1@1+ (1,0) [0|1] ""  Vector__XXX
+ SG_ balancingCell17 : 30|1@1+ (1,0) [0|1] ""  Vector__XXX
 
 
 
@@ -82,10 +137,158 @@ BO_ 413 CELLBOARD_BOARD_STATUS: 4 Cellboard
 
 BA_DEF_  "CANLIB IMPORTANT MESSAGE" STRING ;
 BA_DEF_ SG_  "SignalTypeName" STRING ;
+BA_DEF_ SG_  "SignalType" STRING ;
+BA_DEF_ SG_  "Bitfield" STRING ;
 BA_DEF_DEF_  "CANLIB IMPORTANT MESSAGE" "THIS VERSION OF THE CANLIB IS MADE ONLY FOR THE VSV AND IT IS TEMPORARY";
 BA_DEF_DEF_  "SignalTypeName" "";
-
-
+BA_DEF_DEF_  "SignalType" "";
+BA_DEF_DEF_  "Bitfield" "false";
+BA_ "SignalTypeName" SG_ 0 id "CellboardId";
+BA_ "SignalType" SG_ 0 id "enum";
+BA_ "SignalTypeName" SG_ 1636 canlibBuildTime_s "uint32";
+BA_ "SignalType" SG_ 1636 canlibBuildTime_s "uint";
+BA_ "SignalTypeName" SG_ 1636 buildTime_s "uint32";
+BA_ "SignalType" SG_ 1636 buildTime_s "uint";
+BA_ "SignalTypeName" SG_ 1636 id "CellboardId";
+BA_ "SignalType" SG_ 1636 id "enum";
+BA_ "SignalTypeName" SG_ 409 third_V "float";
+BA_ "SignalType" SG_ 409 third_V "float";
+BA_ "SignalTypeName" SG_ 409 second_V "float";
+BA_ "SignalType" SG_ 409 second_V "float";
+BA_ "SignalTypeName" SG_ 409 first_V "float";
+BA_ "SignalType" SG_ 409 first_V "float";
+BA_ "SignalTypeName" SG_ 409 startIndex "uint8";
+BA_ "SignalType" SG_ 409 startIndex "uint";
+BA_ "SignalTypeName" SG_ 409 id "CellboardId";
+BA_ "SignalType" SG_ 409 id "enum";
+BA_ "SignalTypeName" SG_ 410 average_V "float";
+BA_ "SignalType" SG_ 410 average_V "float";
+BA_ "SignalTypeName" SG_ 410 max_V "float";
+BA_ "SignalType" SG_ 410 max_V "float";
+BA_ "SignalTypeName" SG_ 410 min_V "float";
+BA_ "SignalType" SG_ 410 min_V "float";
+BA_ "SignalTypeName" SG_ 410 id "CellboardId";
+BA_ "SignalType" SG_ 410 id "enum";
+BA_ "SignalTypeName" SG_ 411 fourth_C "float";
+BA_ "SignalType" SG_ 411 fourth_C "float";
+BA_ "SignalTypeName" SG_ 411 third_C "float";
+BA_ "SignalType" SG_ 411 third_C "float";
+BA_ "SignalTypeName" SG_ 411 second_C "float";
+BA_ "SignalType" SG_ 411 second_C "float";
+BA_ "SignalTypeName" SG_ 411 first_C "float";
+BA_ "SignalType" SG_ 411 first_C "float";
+BA_ "SignalTypeName" SG_ 411 startIndex "uint8";
+BA_ "SignalType" SG_ 411 startIndex "uint";
+BA_ "SignalTypeName" SG_ 411 id "CellboardId";
+BA_ "SignalType" SG_ 411 id "enum";
+BA_ "SignalTypeName" SG_ 412 average_C "float";
+BA_ "SignalType" SG_ 412 average_C "float";
+BA_ "SignalTypeName" SG_ 412 max_C "float";
+BA_ "SignalType" SG_ 412 max_C "float";
+BA_ "SignalTypeName" SG_ 412 min_C "float";
+BA_ "SignalType" SG_ 412 min_C "float";
+BA_ "SignalTypeName" SG_ 412 id "CellboardId";
+BA_ "SignalType" SG_ 412 id "enum";
+BA_ "SignalTypeName" SG_ 818 balancingStatus "CellboardBalancingStatus";
+BA_ "SignalType" SG_ 818 balancingStatus "enum";
+BA_ "SignalTypeName" SG_ 818 threshold "uint16";
+BA_ "SignalType" SG_ 818 threshold "uint";
+BA_ "SignalTypeName" SG_ 818 target "uint16";
+BA_ "SignalType" SG_ 818 target "uint";
+BA_ "SignalTypeName" SG_ 413 balancingCell17 "uint8";
+BA_ "SignalType" SG_ 413 balancingCell17 "uint";
+BA_ "Bitfield" SG_ 413 balancingCell17 "true";
+BA_ "SignalTypeName" SG_ 413 balancingCell16 "uint8";
+BA_ "SignalType" SG_ 413 balancingCell16 "uint";
+BA_ "Bitfield" SG_ 413 balancingCell16 "true";
+BA_ "SignalTypeName" SG_ 413 balancingCell15 "uint8";
+BA_ "SignalType" SG_ 413 balancingCell15 "uint";
+BA_ "Bitfield" SG_ 413 balancingCell15 "true";
+BA_ "SignalTypeName" SG_ 413 balancingCell14 "uint8";
+BA_ "SignalType" SG_ 413 balancingCell14 "uint";
+BA_ "Bitfield" SG_ 413 balancingCell14 "true";
+BA_ "SignalTypeName" SG_ 413 balancingCell13 "uint8";
+BA_ "SignalType" SG_ 413 balancingCell13 "uint";
+BA_ "Bitfield" SG_ 413 balancingCell13 "true";
+BA_ "SignalTypeName" SG_ 413 balancingCell12 "uint8";
+BA_ "SignalType" SG_ 413 balancingCell12 "uint";
+BA_ "Bitfield" SG_ 413 balancingCell12 "true";
+BA_ "SignalTypeName" SG_ 413 balancingCell11 "uint8";
+BA_ "SignalType" SG_ 413 balancingCell11 "uint";
+BA_ "Bitfield" SG_ 413 balancingCell11 "true";
+BA_ "SignalTypeName" SG_ 413 balancingCell10 "uint8";
+BA_ "SignalType" SG_ 413 balancingCell10 "uint";
+BA_ "Bitfield" SG_ 413 balancingCell10 "true";
+BA_ "SignalTypeName" SG_ 413 balancingCell9 "uint8";
+BA_ "SignalType" SG_ 413 balancingCell9 "uint";
+BA_ "Bitfield" SG_ 413 balancingCell9 "true";
+BA_ "SignalTypeName" SG_ 413 balancingCell8 "uint8";
+BA_ "SignalType" SG_ 413 balancingCell8 "uint";
+BA_ "Bitfield" SG_ 413 balancingCell8 "true";
+BA_ "SignalTypeName" SG_ 413 balancingCell7 "uint8";
+BA_ "SignalType" SG_ 413 balancingCell7 "uint";
+BA_ "Bitfield" SG_ 413 balancingCell7 "true";
+BA_ "SignalTypeName" SG_ 413 balancingCell6 "uint8";
+BA_ "SignalType" SG_ 413 balancingCell6 "uint";
+BA_ "Bitfield" SG_ 413 balancingCell6 "true";
+BA_ "SignalTypeName" SG_ 413 balancingCell5 "uint8";
+BA_ "SignalType" SG_ 413 balancingCell5 "uint";
+BA_ "Bitfield" SG_ 413 balancingCell5 "true";
+BA_ "SignalTypeName" SG_ 413 balancingCell4 "uint8";
+BA_ "SignalType" SG_ 413 balancingCell4 "uint";
+BA_ "Bitfield" SG_ 413 balancingCell4 "true";
+BA_ "SignalTypeName" SG_ 413 balancingCell3 "uint8";
+BA_ "SignalType" SG_ 413 balancingCell3 "uint";
+BA_ "Bitfield" SG_ 413 balancingCell3 "true";
+BA_ "SignalTypeName" SG_ 413 balancingCell2 "uint8";
+BA_ "SignalType" SG_ 413 balancingCell2 "uint";
+BA_ "Bitfield" SG_ 413 balancingCell2 "true";
+BA_ "SignalTypeName" SG_ 413 balancingCell1 "uint8";
+BA_ "SignalType" SG_ 413 balancingCell1 "uint";
+BA_ "Bitfield" SG_ 413 balancingCell1 "true";
+BA_ "SignalTypeName" SG_ 413 balancingCell0 "uint8";
+BA_ "SignalType" SG_ 413 balancingCell0 "uint";
+BA_ "Bitfield" SG_ 413 balancingCell0 "true";
+BA_ "SignalTypeName" SG_ 413 errorTempComm5 "uint8";
+BA_ "SignalType" SG_ 413 errorTempComm5 "uint";
+BA_ "Bitfield" SG_ 413 errorTempComm5 "true";
+BA_ "SignalTypeName" SG_ 413 errorTempComm4 "uint8";
+BA_ "SignalType" SG_ 413 errorTempComm4 "uint";
+BA_ "Bitfield" SG_ 413 errorTempComm4 "true";
+BA_ "SignalTypeName" SG_ 413 errorTempComm3 "uint8";
+BA_ "SignalType" SG_ 413 errorTempComm3 "uint";
+BA_ "Bitfield" SG_ 413 errorTempComm3 "true";
+BA_ "SignalTypeName" SG_ 413 errorTempComm2 "uint8";
+BA_ "SignalType" SG_ 413 errorTempComm2 "uint";
+BA_ "Bitfield" SG_ 413 errorTempComm2 "true";
+BA_ "SignalTypeName" SG_ 413 errorTempComm1 "uint8";
+BA_ "SignalType" SG_ 413 errorTempComm1 "uint";
+BA_ "Bitfield" SG_ 413 errorTempComm1 "true";
+BA_ "SignalTypeName" SG_ 413 errorTempComm0 "uint8";
+BA_ "SignalType" SG_ 413 errorTempComm0 "uint";
+BA_ "Bitfield" SG_ 413 errorTempComm0 "true";
+BA_ "SignalTypeName" SG_ 413 errorOpenWire "uint8";
+BA_ "SignalType" SG_ 413 errorOpenWire "uint";
+BA_ "Bitfield" SG_ 413 errorOpenWire "true";
+BA_ "SignalTypeName" SG_ 413 errorLtcComm "uint8";
+BA_ "SignalType" SG_ 413 errorLtcComm "uint";
+BA_ "Bitfield" SG_ 413 errorLtcComm "true";
+BA_ "SignalTypeName" SG_ 413 errorCanComm "uint8";
+BA_ "SignalType" SG_ 413 errorCanComm "uint";
+BA_ "Bitfield" SG_ 413 errorCanComm "true";
+BA_ "SignalTypeName" SG_ 413 balancing "CellboardBalancingStatus";
+BA_ "SignalType" SG_ 413 balancing "enum";
+BA_ "SignalTypeName" SG_ 413 id "CellboardId";
+BA_ "SignalType" SG_ 413 id "enum";
+VAL_ 0 id 0 "CELLBOARD_0" 1 "CELLBOARD_1" 2 "CELLBOARD_2" 3 "CELLBOARD_3" 4 "CELLBOARD_4" 5 "CELLBOARD_5" ;
+VAL_ 1636 id 0 "CELLBOARD_0" 1 "CELLBOARD_1" 2 "CELLBOARD_2" 3 "CELLBOARD_3" 4 "CELLBOARD_4" 5 "CELLBOARD_5" ;
+VAL_ 409 id 0 "CELLBOARD_0" 1 "CELLBOARD_1" 2 "CELLBOARD_2" 3 "CELLBOARD_3" 4 "CELLBOARD_4" 5 "CELLBOARD_5" ;
+VAL_ 410 id 0 "CELLBOARD_0" 1 "CELLBOARD_1" 2 "CELLBOARD_2" 3 "CELLBOARD_3" 4 "CELLBOARD_4" 5 "CELLBOARD_5" ;
+VAL_ 411 id 0 "CELLBOARD_0" 1 "CELLBOARD_1" 2 "CELLBOARD_2" 3 "CELLBOARD_3" 4 "CELLBOARD_4" 5 "CELLBOARD_5" ;
+VAL_ 412 id 0 "CELLBOARD_0" 1 "CELLBOARD_1" 2 "CELLBOARD_2" 3 "CELLBOARD_3" 4 "CELLBOARD_4" 5 "CELLBOARD_5" ;
+VAL_ 818 balancingStatus 0 "OFF" 1 "DISCHARGE" ;
+VAL_ 413 balancing 0 "OFF" 1 "DISCHARGE" ;
+VAL_ 413 id 0 "CELLBOARD_0" 1 "CELLBOARD_1" 2 "CELLBOARD_2" 3 "CELLBOARD_3" 4 "CELLBOARD_4" 5 "CELLBOARD_5" ;
 
 
 
