@@ -43,10 +43,21 @@
 #define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_STARTINDEX_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MIN (CAN_PRIMARY_TEST_FLOAT_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_STARTINDEX_MIN (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN (-20.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MIN (-20.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MIN (-20.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MIN (-20.0f)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN (-20.0f)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN (-20.0f)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MIN (-20.0f)
@@ -145,10 +156,21 @@
 #define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_MAX (460.0f)
 #define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_MAX (460.0f)
 #define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_MAX (460.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_STARTINDEX_MAX (static_cast<uint8_t>(255))
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MAX (5.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_MAX (5.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_MAX (5.0f)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MAX (5.0f)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MAX (5.0f)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_MAX (460.0f)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX (5.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_MAX (CAN_PRIMARY_TEST_UINT8_ZERO)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_STARTINDEX_MAX (static_cast<uint8_t>(255))
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MAX (80.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MAX (80.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MAX (80.0f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MAX (80.0f)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MAX (80.0f)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MAX (80.0f)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MAX (80.0f)
@@ -231,10 +253,17 @@
 #define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_PACK_V_TOLERANCE (0.007089341573205158f)
 #define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_TOLERANCE (0.007089341573205158f)
 #define CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_TOLERANCE (0.007089341573205158f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_TOLERANCE (0.00101f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_TOLERANCE (0.00101f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_TOLERANCE (0.00101f)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_TOLERANCE (0.00101f)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_TOLERANCE (0.00101f)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_TOLERANCE (0.007089341573205158f)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_TOLERANCE (0.00101f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_TOLERANCE (0.101f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_TOLERANCE (0.101f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_TOLERANCE (0.101f)
+#define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_TOLERANCE (0.101f)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE (0.101f)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE (0.101f)
 #define CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE (0.101f)
@@ -376,8 +405,16 @@ TEST(CanPrimaryTestIdIsValidTest,
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE)));
 }
 TEST(CanPrimaryTestIdIsValidTest,
+     HvBmsCellboardVoltagesIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES)));
+}
+TEST(CanPrimaryTestIdIsValidTest,
      HvBmsCellboardVoltagesInfoIdTest) {
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO)));
+}
+TEST(CanPrimaryTestIdIsValidTest,
+     HvBmsCellboardTemperaturesIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES)));
 }
 TEST(CanPrimaryTestIdIsValidTest,
      HvBmsCellboardTemperaturesInfoIdTest) {
@@ -557,8 +594,16 @@ TEST(CanPrimaryTestIndexIsValidTest,
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE));
 }
 TEST(CanPrimaryTestIndexIsValidTest,
+     HvBmsCellboardVoltagesIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES));
+}
+TEST(CanPrimaryTestIndexIsValidTest,
      HvBmsCellboardVoltagesInfoIndexTest) {
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO));
+}
+TEST(CanPrimaryTestIndexIsValidTest,
+     HvBmsCellboardTemperaturesIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES));
 }
 TEST(CanPrimaryTestIndexIsValidTest,
      HvBmsCellboardTemperaturesInfoIndexTest) {
@@ -770,9 +815,19 @@ TEST(CanPrimaryTestIndexFromIdTest,
               CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE);
 }
 TEST(CanPrimaryTestIndexFromIdTest,
+     HvBmsCellboardVoltagesIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES)),
+              CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES);
+}
+TEST(CanPrimaryTestIndexFromIdTest,
      HvBmsCellboardVoltagesInfoIdTest) {
     EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO)),
               CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO);
+}
+TEST(CanPrimaryTestIndexFromIdTest,
+     HvBmsCellboardTemperaturesIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES)),
+              CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES);
 }
 TEST(CanPrimaryTestIndexFromIdTest,
      HvBmsCellboardTemperaturesInfoIdTest) {
@@ -996,9 +1051,19 @@ TEST(CanPrimaryTestIdFromIndexTest,
               CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE);
 }
 TEST(CanPrimaryTestIdFromIndexTest,
+     HvBmsCellboardVoltagesIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES);
+}
+TEST(CanPrimaryTestIdFromIndexTest,
      HvBmsCellboardVoltagesInfoIndexTest) {
     EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO),
               CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO);
+}
+TEST(CanPrimaryTestIdFromIndexTest,
+     HvBmsCellboardTemperaturesIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES);
 }
 TEST(CanPrimaryTestIdFromIndexTest,
      HvBmsCellboardTemperaturesInfoIndexTest) {
@@ -1255,6 +1320,60 @@ TEST(CanPrimaryTestEncodeDecodeTest,
                 CAN_PRIMARY_TEST_HV_BMS_TS_VOLTAGE_BUS_V_TOLERANCE);
 }
 TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesFirstVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_first_v_decode(prv_hv_bms_cellboard_voltages_first_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesFirstVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_first_v_decode(prv_hv_bms_cellboard_voltages_first_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesFirstVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_first_v_decode(prv_hv_bms_cellboard_voltages_first_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MAX + 0.001f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesSecondVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_second_v_decode(prv_hv_bms_cellboard_voltages_second_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesSecondVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_second_v_decode(prv_hv_bms_cellboard_voltages_second_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesSecondVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_second_v_decode(prv_hv_bms_cellboard_voltages_second_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_MAX + 0.001f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesThirdVEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_third_v_decode(prv_hv_bms_cellboard_voltages_third_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesThirdVEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_third_v_decode(prv_hv_bms_cellboard_voltages_third_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardVoltagesThirdVEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_third_v_decode(prv_hv_bms_cellboard_voltages_third_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_MAX + 0.001f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
      HvBmsCellboardVoltagesInfoMaxVEncodeDecodeMinimumTest) {
     EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_max_v_decode(prv_hv_bms_cellboard_voltages_info_max_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MIN)),
                 CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MIN,
@@ -1325,6 +1444,126 @@ TEST(CanPrimaryTestEncodeDecodeTest,
     EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_average_v_decode(prv_hv_bms_cellboard_voltages_info_average_v_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX + 0.001f)),
                 CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX,
                 CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesFirstCEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_first_c_decode(prv_hv_bms_cellboard_temperatures_first_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesFirstCEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_first_c_decode(prv_hv_bms_cellboard_temperatures_first_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesFirstCEncodeDecodeUnderflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_first_c_decode(prv_hv_bms_cellboard_temperatures_first_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN - 0.1f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesFirstCEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_first_c_decode(prv_hv_bms_cellboard_temperatures_first_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MAX + 0.1f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesFirstCEncodeDecodeMiddleValueTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_first_c_decode(prv_hv_bms_cellboard_temperatures_first_c_encode(30.0f)),
+                30.0f,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesSecondCEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_second_c_decode(prv_hv_bms_cellboard_temperatures_second_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesSecondCEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_second_c_decode(prv_hv_bms_cellboard_temperatures_second_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesSecondCEncodeDecodeUnderflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_second_c_decode(prv_hv_bms_cellboard_temperatures_second_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MIN - 0.1f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesSecondCEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_second_c_decode(prv_hv_bms_cellboard_temperatures_second_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MAX + 0.1f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesSecondCEncodeDecodeMiddleValueTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_second_c_decode(prv_hv_bms_cellboard_temperatures_second_c_encode(30.0f)),
+                30.0f,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesThirdCEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_third_c_decode(prv_hv_bms_cellboard_temperatures_third_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesThirdCEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_third_c_decode(prv_hv_bms_cellboard_temperatures_third_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesThirdCEncodeDecodeUnderflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_third_c_decode(prv_hv_bms_cellboard_temperatures_third_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MIN - 0.1f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesThirdCEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_third_c_decode(prv_hv_bms_cellboard_temperatures_third_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MAX + 0.1f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesThirdCEncodeDecodeMiddleValueTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_third_c_decode(prv_hv_bms_cellboard_temperatures_third_c_encode(30.0f)),
+                30.0f,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesFourthCEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_fourth_c_decode(prv_hv_bms_cellboard_temperatures_fourth_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MIN)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesFourthCEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_fourth_c_decode(prv_hv_bms_cellboard_temperatures_fourth_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MAX)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesFourthCEncodeDecodeUnderflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_fourth_c_decode(prv_hv_bms_cellboard_temperatures_fourth_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MIN - 0.1f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesFourthCEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_fourth_c_decode(prv_hv_bms_cellboard_temperatures_fourth_c_encode(CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MAX + 0.1f)),
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_TOLERANCE);
+}
+TEST(CanPrimaryTestEncodeDecodeTest,
+     HvBmsCellboardTemperaturesFourthCEncodeDecodeMiddleValueTest) {
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_fourth_c_decode(prv_hv_bms_cellboard_temperatures_fourth_c_encode(30.0f)),
+                30.0f,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_TOLERANCE);
 }
 TEST(CanPrimaryTestEncodeDecodeTest,
      HvBmsCellboardTemperaturesInfoMaxCEncodeDecodeMinimumTest) {
@@ -3122,6 +3361,137 @@ TEST(CanPrimaryTestSerializeDeserializeTest,
     delete u1;
 }
 TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardVoltagesMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_cellboard_voltages.cellboardid =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_MIN;
+    u1->hv_bms_cellboard_voltages.startindex =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_STARTINDEX_MIN;
+    u1->hv_bms_cellboard_voltages.first_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MIN;
+    u1->hv_bms_cellboard_voltages.second_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_MIN;
+    u1->hv_bms_cellboard_voltages.third_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_MIN;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES, dst_p, u2);
+    EXPECT_EQ(u1->hv_bms_cellboard_voltages.cellboardid,
+              u2->hv_bms_cellboard_voltages.cellboardid);
+    EXPECT_EQ(u1->hv_bms_cellboard_voltages.startindex,
+              u2->hv_bms_cellboard_voltages.startindex);
+    EXPECT_NEAR(u1->hv_bms_cellboard_voltages.first_v,
+                u2->hv_bms_cellboard_voltages.first_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_voltages.second_v,
+                u2->hv_bms_cellboard_voltages.second_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_voltages.third_v,
+                u2->hv_bms_cellboard_voltages.third_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardVoltagesMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_cellboard_voltages.cellboardid =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_MAX;
+    u1->hv_bms_cellboard_voltages.startindex =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_STARTINDEX_MAX;
+    u1->hv_bms_cellboard_voltages.first_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MAX;
+    u1->hv_bms_cellboard_voltages.second_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_MAX;
+    u1->hv_bms_cellboard_voltages.third_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_MAX;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES, dst_p, u2);
+    EXPECT_EQ(u1->hv_bms_cellboard_voltages.cellboardid,
+              u2->hv_bms_cellboard_voltages.cellboardid);
+    EXPECT_EQ(u1->hv_bms_cellboard_voltages.startindex,
+              u2->hv_bms_cellboard_voltages.startindex);
+    EXPECT_NEAR(u1->hv_bms_cellboard_voltages.first_v,
+                u2->hv_bms_cellboard_voltages.first_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_voltages.second_v,
+                u2->hv_bms_cellboard_voltages.second_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_voltages.third_v,
+                u2->hv_bms_cellboard_voltages.third_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardVoltagesUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardVoltagesOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_cellboard_voltages.first_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MAX + 0.001f;
+    u1->hv_bms_cellboard_voltages.second_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_MAX + 0.001f;
+    u1->hv_bms_cellboard_voltages.third_v =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_MAX + 0.001f;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES, dst_p, u2);
+    EXPECT_NEAR(u2->hv_bms_cellboard_voltages.first_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_cellboard_voltages.second_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_cellboard_voltages.third_v,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardVoltagesMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
      HvBmsCellboardVoltagesInfoMinimum) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->hv_bms_cellboard_voltages_info.max_v =
@@ -3246,6 +3616,188 @@ TEST(CanPrimaryTestSerializeDeserializeTest,
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
     (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardTemperaturesMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_cellboard_temperatures.cellboardid =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_MIN;
+    u1->hv_bms_cellboard_temperatures.startindex =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_STARTINDEX_MIN;
+    u1->hv_bms_cellboard_temperatures.first_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN;
+    u1->hv_bms_cellboard_temperatures.second_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MIN;
+    u1->hv_bms_cellboard_temperatures.third_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MIN;
+    u1->hv_bms_cellboard_temperatures.fourth_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MIN;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES, dst_p, u2);
+    EXPECT_EQ(u1->hv_bms_cellboard_temperatures.cellboardid,
+              u2->hv_bms_cellboard_temperatures.cellboardid);
+    EXPECT_EQ(u1->hv_bms_cellboard_temperatures.startindex,
+              u2->hv_bms_cellboard_temperatures.startindex);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures.first_c,
+                u2->hv_bms_cellboard_temperatures.first_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures.second_c,
+                u2->hv_bms_cellboard_temperatures.second_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures.third_c,
+                u2->hv_bms_cellboard_temperatures.third_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures.fourth_c,
+                u2->hv_bms_cellboard_temperatures.fourth_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardTemperaturesMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_cellboard_temperatures.cellboardid =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_MAX;
+    u1->hv_bms_cellboard_temperatures.startindex =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_STARTINDEX_MAX;
+    u1->hv_bms_cellboard_temperatures.first_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MAX;
+    u1->hv_bms_cellboard_temperatures.second_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MAX;
+    u1->hv_bms_cellboard_temperatures.third_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MAX;
+    u1->hv_bms_cellboard_temperatures.fourth_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MAX;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES, dst_p, u2);
+    EXPECT_EQ(u1->hv_bms_cellboard_temperatures.cellboardid,
+              u2->hv_bms_cellboard_temperatures.cellboardid);
+    EXPECT_EQ(u1->hv_bms_cellboard_temperatures.startindex,
+              u2->hv_bms_cellboard_temperatures.startindex);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures.first_c,
+                u2->hv_bms_cellboard_temperatures.first_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures.second_c,
+                u2->hv_bms_cellboard_temperatures.second_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures.third_c,
+                u2->hv_bms_cellboard_temperatures.third_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures.fourth_c,
+                u2->hv_bms_cellboard_temperatures.fourth_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardTemperaturesUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_cellboard_temperatures.first_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN - 0.1f;
+    u1->hv_bms_cellboard_temperatures.second_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MIN - 0.1f;
+    u1->hv_bms_cellboard_temperatures.third_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MIN - 0.1f;
+    u1->hv_bms_cellboard_temperatures.fourth_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MIN - 0.1f;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES, dst_p, u2);
+    EXPECT_NEAR(u2->hv_bms_cellboard_temperatures.first_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_cellboard_temperatures.second_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_cellboard_temperatures.third_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_cellboard_temperatures.fourth_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MIN,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardTemperaturesOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_cellboard_temperatures.first_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MAX + 0.1f;
+    u1->hv_bms_cellboard_temperatures.second_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MAX + 0.1f;
+    u1->hv_bms_cellboard_temperatures.third_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MAX + 0.1f;
+    u1->hv_bms_cellboard_temperatures.fourth_c =
+        CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MAX + 0.1f;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES, dst_p, u2);
+    EXPECT_NEAR(u2->hv_bms_cellboard_temperatures.first_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_cellboard_temperatures.second_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_cellboard_temperatures.third_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_TOLERANCE);
+    EXPECT_NEAR(u2->hv_bms_cellboard_temperatures.fourth_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MAX,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(CanPrimaryTestSerializeDeserializeTest,
+     HvBmsCellboardTemperaturesMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->hv_bms_cellboard_temperatures.first_c = 30.0f;
+    u1->hv_bms_cellboard_temperatures.second_c = 30.0f;
+    u1->hv_bms_cellboard_temperatures.third_c = 30.0f;
+    u1->hv_bms_cellboard_temperatures.fourth_c = 30.0f;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES, dst_p, u2);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures.first_c,
+                u2->hv_bms_cellboard_temperatures.first_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures.second_c,
+                u2->hv_bms_cellboard_temperatures.second_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures.third_c,
+                u2->hv_bms_cellboard_temperatures.third_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_TOLERANCE);
+    EXPECT_NEAR(u1->hv_bms_cellboard_temperatures.fourth_c,
+                u2->hv_bms_cellboard_temperatures.fourth_c,
+                CAN_PRIMARY_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_TOLERANCE);
 
     delete u2;
     delete[] dst_p;

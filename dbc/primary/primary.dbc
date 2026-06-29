@@ -118,24 +118,39 @@ BO_ 412 HV_BMS_TS_VOLTAGE: 6 HvBms
  SG_ cellSum_V : 16|16@1+ (0.007019150072480354,0) [0|460] "V"  Vector__XXX
  SG_ bus_V : 32|16@1+ (0.007019150072480354,0) [0|460] "V"  Vector__XXX
 
-BO_ 413 HV_BMS_CELLBOARD_VOLTAGES_INFO: 8 HvBms
+BO_ 413 HV_BMS_CELLBOARD_VOLTAGES: 6 HvBms
+ SG_ cellboardId : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ startIndex : 3|8@1+ (1,0) [0|255] ""  Vector__XXX
+ SG_ first_V : 11|12@1+ (0.001,0) [0|5] "V"  Vector__XXX
+ SG_ second_V : 23|12@1+ (0.001,0) [0|5] "V"  Vector__XXX
+ SG_ third_V : 35|12@1+ (0.001,0) [0|5] "V"  Vector__XXX
+
+BO_ 414 HV_BMS_CELLBOARD_VOLTAGES_INFO: 8 HvBms
  SG_ max_V : 0|16@1+ (0.001,0) [0|5] "V"  Vector__XXX
  SG_ min_V : 16|16@1+ (0.001,0) [0|5] "V"  Vector__XXX
  SG_ delta_V : 32|16@1+ (0.007019150072480354,0) [0|460] "V"  Vector__XXX
  SG_ average_V : 48|16@1+ (0.001,0) [0|5] "V"  Vector__XXX
 
-BO_ 414 HV_BMS_CELLBOARD_TEMPERATURES_IN: 6 HvBms
+BO_ 415 HV_BMS_CELLBOARD_TEMPERATURES: 8 HvBms
+ SG_ cellboardId : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
+ SG_ startIndex : 3|8@1+ (1,0) [0|255] ""  Vector__XXX
+ SG_ first_C : 11|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
+ SG_ second_C : 23|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
+ SG_ third_C : 35|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
+ SG_ fourth_C : 47|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
+
+BO_ 416 HV_BMS_CELLBOARD_TEMPERATURES_IN: 6 HvBms
  SG_ max_C : 0|16@1+ (0.1,0) [-20|80] "C"  Vector__XXX
  SG_ min_C : 16|16@1+ (0.1,0) [-20|80] "C"  Vector__XXX
  SG_ average_C : 32|16@1+ (0.1,0) [-20|80] "C"  Vector__XXX
 
-BO_ 415 HV_BMS_CURRENT: 4 HvBms
+BO_ 417 HV_BMS_CURRENT: 4 HvBms
  SG_ current_A : 0|32@1+ (0.001,0) [-39|135] "A"  Vector__XXX
 
-BO_ 416 HV_BMS_POWER: 4 HvBms
+BO_ 418 HV_BMS_POWER: 4 HvBms
  SG_ power_kW : 0|32@1+ (4.656612874161595e-08,-100) [-100|100] "kW"  Vector__XXX
 
-BO_ 417 HV_BMS_IMD: 6 HvBms
+BO_ 419 HV_BMS_IMD: 6 HvBms
  SG_ status : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
  SG_ frequency_Hz : 3|8@1+ (0.23529411764705882,0) [0|60] "Hz"  Vector__XXX
  SG_ dutyCycle_pct : 11|8@1+ (0.01,0) [0|1] "pct"  Vector__XXX
@@ -191,7 +206,7 @@ BO_ 1233 HV_BMS_FEEDBACK_MISC_VOLTAGE: 8 HvBms
  SG_ imdFault_V : 48|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
  SG_ checkMux_V : 56|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
 
-BO_ 418 HV_BMS_ERRORS: 2 HvBms
+BO_ 420 HV_BMS_ERRORS: 2 HvBms
  SG_ cellUnderVoltage : 0|1@1+ (1,0) [0|1] ""  Vector__XXX
  SG_ cellOverVoltage : 1|1@1+ (1,0) [0|1] ""  Vector__XXX
  SG_ cellUnderTemperature : 2|1@1+ (1,0) [0|1] ""  Vector__XXX
@@ -291,37 +306,59 @@ BA_ "SignalTypeName" SG_ 412 cellSum_V "float";
 BA_ "SignalType" SG_ 412 cellSum_V "float";
 BA_ "SignalTypeName" SG_ 412 pack_V "float";
 BA_ "SignalType" SG_ 412 pack_V "float";
-BA_ "SignalTypeName" SG_ 413 average_V "float";
-BA_ "SignalType" SG_ 413 average_V "float";
-BA_ "SignalTypeName" SG_ 413 delta_V "float";
-BA_ "SignalType" SG_ 413 delta_V "float";
-BA_ "SignalTypeName" SG_ 413 min_V "float";
-BA_ "SignalType" SG_ 413 min_V "float";
-BA_ "SignalTypeName" SG_ 413 max_V "float";
-BA_ "SignalType" SG_ 413 max_V "float";
-BA_ "SystemMessageLongSymbol" BO_ 414 "HV_BMS_CELLBOARD_TEMPERATURES_INFO";
-BA_ "SignalTypeName" SG_ 414 average_C "float";
-BA_ "SignalType" SG_ 414 average_C "float";
-BA_ "SignalTypeName" SG_ 414 min_C "float";
-BA_ "SignalType" SG_ 414 min_C "float";
-BA_ "SignalTypeName" SG_ 414 max_C "float";
-BA_ "SignalType" SG_ 414 max_C "float";
-BA_ "SignalTypeName" SG_ 415 current_A "float";
-BA_ "SignalType" SG_ 415 current_A "float";
-BA_ "SignalTypeName" SG_ 416 power_kW "float";
-BA_ "SignalType" SG_ 416 power_kW "float";
-BA_ "SignalTypeName" SG_ 417 period_ms "uint8";
-BA_ "SignalType" SG_ 417 period_ms "uint";
-BA_ "SignalTypeName" SG_ 417 fault_bool "bool";
-BA_ "SignalType" SG_ 417 fault_bool "bool";
-BA_ "SignalTypeName" SG_ 417 details "uint16";
-BA_ "SignalType" SG_ 417 details "uint";
-BA_ "SignalTypeName" SG_ 417 dutyCycle_pct "float";
-BA_ "SignalType" SG_ 417 dutyCycle_pct "float";
-BA_ "SignalTypeName" SG_ 417 frequency_Hz "float";
-BA_ "SignalType" SG_ 417 frequency_Hz "float";
-BA_ "SignalTypeName" SG_ 417 status "HvBmsImdStatus";
-BA_ "SignalType" SG_ 417 status "enum";
+BA_ "SignalTypeName" SG_ 413 third_V "float";
+BA_ "SignalType" SG_ 413 third_V "float";
+BA_ "SignalTypeName" SG_ 413 second_V "float";
+BA_ "SignalType" SG_ 413 second_V "float";
+BA_ "SignalTypeName" SG_ 413 first_V "float";
+BA_ "SignalType" SG_ 413 first_V "float";
+BA_ "SignalTypeName" SG_ 413 startIndex "uint8";
+BA_ "SignalType" SG_ 413 startIndex "uint";
+BA_ "SignalTypeName" SG_ 413 cellboardId "HvBmsCellboardId";
+BA_ "SignalType" SG_ 413 cellboardId "enum";
+BA_ "SignalTypeName" SG_ 414 average_V "float";
+BA_ "SignalType" SG_ 414 average_V "float";
+BA_ "SignalTypeName" SG_ 414 delta_V "float";
+BA_ "SignalType" SG_ 414 delta_V "float";
+BA_ "SignalTypeName" SG_ 414 min_V "float";
+BA_ "SignalType" SG_ 414 min_V "float";
+BA_ "SignalTypeName" SG_ 414 max_V "float";
+BA_ "SignalType" SG_ 414 max_V "float";
+BA_ "SignalTypeName" SG_ 415 fourth_C "float";
+BA_ "SignalType" SG_ 415 fourth_C "float";
+BA_ "SignalTypeName" SG_ 415 third_C "float";
+BA_ "SignalType" SG_ 415 third_C "float";
+BA_ "SignalTypeName" SG_ 415 second_C "float";
+BA_ "SignalType" SG_ 415 second_C "float";
+BA_ "SignalTypeName" SG_ 415 first_C "float";
+BA_ "SignalType" SG_ 415 first_C "float";
+BA_ "SignalTypeName" SG_ 415 startIndex "uint8";
+BA_ "SignalType" SG_ 415 startIndex "uint";
+BA_ "SignalTypeName" SG_ 415 cellboardId "HvBmsCellboardId";
+BA_ "SignalType" SG_ 415 cellboardId "enum";
+BA_ "SystemMessageLongSymbol" BO_ 416 "HV_BMS_CELLBOARD_TEMPERATURES_INFO";
+BA_ "SignalTypeName" SG_ 416 average_C "float";
+BA_ "SignalType" SG_ 416 average_C "float";
+BA_ "SignalTypeName" SG_ 416 min_C "float";
+BA_ "SignalType" SG_ 416 min_C "float";
+BA_ "SignalTypeName" SG_ 416 max_C "float";
+BA_ "SignalType" SG_ 416 max_C "float";
+BA_ "SignalTypeName" SG_ 417 current_A "float";
+BA_ "SignalType" SG_ 417 current_A "float";
+BA_ "SignalTypeName" SG_ 418 power_kW "float";
+BA_ "SignalType" SG_ 418 power_kW "float";
+BA_ "SignalTypeName" SG_ 419 period_ms "uint8";
+BA_ "SignalType" SG_ 419 period_ms "uint";
+BA_ "SignalTypeName" SG_ 419 fault_bool "bool";
+BA_ "SignalType" SG_ 419 fault_bool "bool";
+BA_ "SignalTypeName" SG_ 419 details "uint16";
+BA_ "SignalType" SG_ 419 details "uint";
+BA_ "SignalTypeName" SG_ 419 dutyCycle_pct "float";
+BA_ "SignalType" SG_ 419 dutyCycle_pct "float";
+BA_ "SignalTypeName" SG_ 419 frequency_Hz "float";
+BA_ "SignalType" SG_ 419 frequency_Hz "float";
+BA_ "SignalTypeName" SG_ 419 status "HvBmsImdStatus";
+BA_ "SignalType" SG_ 419 status "enum";
 BA_ "SignalTypeName" SG_ 1230 sdImd "HvBmsFeedbackStatus";
 BA_ "SignalType" SG_ 1230 sdImd "enum";
 BA_ "Bitfield" SG_ 1230 sdImd "true";
@@ -422,51 +459,51 @@ BA_ "SignalTypeName" SG_ 1233 imdCockpit_V "float";
 BA_ "SignalType" SG_ 1233 imdCockpit_V "float";
 BA_ "SignalTypeName" SG_ 1233 implausibility_V "float";
 BA_ "SignalType" SG_ 1233 implausibility_V "float";
-BA_ "SignalTypeName" SG_ 418 eepromWrite "uint8";
-BA_ "SignalType" SG_ 418 eepromWrite "uint";
-BA_ "Bitfield" SG_ 418 eepromWrite "true";
-BA_ "SignalTypeName" SG_ 418 eepromCommunication "uint8";
-BA_ "SignalType" SG_ 418 eepromCommunication "uint";
-BA_ "Bitfield" SG_ 418 eepromCommunication "true";
-BA_ "SignalTypeName" SG_ 418 feedbackCircuitry "uint8";
-BA_ "SignalType" SG_ 418 feedbackCircuitry "uint";
-BA_ "Bitfield" SG_ 418 feedbackCircuitry "true";
-BA_ "SignalTypeName" SG_ 418 feedback "uint8";
-BA_ "SignalType" SG_ 418 feedback "uint";
-BA_ "Bitfield" SG_ 418 feedback "true";
-BA_ "SignalTypeName" SG_ 418 fansDisconnected "uint8";
-BA_ "SignalType" SG_ 418 fansDisconnected "uint";
-BA_ "Bitfield" SG_ 418 fansDisconnected "true";
-BA_ "SignalTypeName" SG_ 418 connectorDisconnected "uint8";
-BA_ "SignalType" SG_ 418 connectorDisconnected "uint";
-BA_ "Bitfield" SG_ 418 connectorDisconnected "true";
-BA_ "SignalTypeName" SG_ 418 cellboardInternal "uint8";
-BA_ "SignalType" SG_ 418 cellboardInternal "uint";
-BA_ "Bitfield" SG_ 418 cellboardInternal "true";
-BA_ "SignalTypeName" SG_ 418 cellboardCommunication "uint8";
-BA_ "SignalType" SG_ 418 cellboardCommunication "uint";
-BA_ "Bitfield" SG_ 418 cellboardCommunication "true";
-BA_ "SignalTypeName" SG_ 418 tsVoltageMismatch "uint8";
-BA_ "SignalType" SG_ 418 tsVoltageMismatch "uint";
-BA_ "Bitfield" SG_ 418 tsVoltageMismatch "true";
-BA_ "SignalTypeName" SG_ 418 canCommunication "uint8";
-BA_ "SignalType" SG_ 418 canCommunication "uint";
-BA_ "Bitfield" SG_ 418 canCommunication "true";
-BA_ "SignalTypeName" SG_ 418 overCurrent "uint8";
-BA_ "SignalType" SG_ 418 overCurrent "uint";
-BA_ "Bitfield" SG_ 418 overCurrent "true";
-BA_ "SignalTypeName" SG_ 418 cellOverTemperature "uint8";
-BA_ "SignalType" SG_ 418 cellOverTemperature "uint";
-BA_ "Bitfield" SG_ 418 cellOverTemperature "true";
-BA_ "SignalTypeName" SG_ 418 cellUnderTemperature "uint8";
-BA_ "SignalType" SG_ 418 cellUnderTemperature "uint";
-BA_ "Bitfield" SG_ 418 cellUnderTemperature "true";
-BA_ "SignalTypeName" SG_ 418 cellOverVoltage "uint8";
-BA_ "SignalType" SG_ 418 cellOverVoltage "uint";
-BA_ "Bitfield" SG_ 418 cellOverVoltage "true";
-BA_ "SignalTypeName" SG_ 418 cellUnderVoltage "uint8";
-BA_ "SignalType" SG_ 418 cellUnderVoltage "uint";
-BA_ "Bitfield" SG_ 418 cellUnderVoltage "true";
+BA_ "SignalTypeName" SG_ 420 eepromWrite "uint8";
+BA_ "SignalType" SG_ 420 eepromWrite "uint";
+BA_ "Bitfield" SG_ 420 eepromWrite "true";
+BA_ "SignalTypeName" SG_ 420 eepromCommunication "uint8";
+BA_ "SignalType" SG_ 420 eepromCommunication "uint";
+BA_ "Bitfield" SG_ 420 eepromCommunication "true";
+BA_ "SignalTypeName" SG_ 420 feedbackCircuitry "uint8";
+BA_ "SignalType" SG_ 420 feedbackCircuitry "uint";
+BA_ "Bitfield" SG_ 420 feedbackCircuitry "true";
+BA_ "SignalTypeName" SG_ 420 feedback "uint8";
+BA_ "SignalType" SG_ 420 feedback "uint";
+BA_ "Bitfield" SG_ 420 feedback "true";
+BA_ "SignalTypeName" SG_ 420 fansDisconnected "uint8";
+BA_ "SignalType" SG_ 420 fansDisconnected "uint";
+BA_ "Bitfield" SG_ 420 fansDisconnected "true";
+BA_ "SignalTypeName" SG_ 420 connectorDisconnected "uint8";
+BA_ "SignalType" SG_ 420 connectorDisconnected "uint";
+BA_ "Bitfield" SG_ 420 connectorDisconnected "true";
+BA_ "SignalTypeName" SG_ 420 cellboardInternal "uint8";
+BA_ "SignalType" SG_ 420 cellboardInternal "uint";
+BA_ "Bitfield" SG_ 420 cellboardInternal "true";
+BA_ "SignalTypeName" SG_ 420 cellboardCommunication "uint8";
+BA_ "SignalType" SG_ 420 cellboardCommunication "uint";
+BA_ "Bitfield" SG_ 420 cellboardCommunication "true";
+BA_ "SignalTypeName" SG_ 420 tsVoltageMismatch "uint8";
+BA_ "SignalType" SG_ 420 tsVoltageMismatch "uint";
+BA_ "Bitfield" SG_ 420 tsVoltageMismatch "true";
+BA_ "SignalTypeName" SG_ 420 canCommunication "uint8";
+BA_ "SignalType" SG_ 420 canCommunication "uint";
+BA_ "Bitfield" SG_ 420 canCommunication "true";
+BA_ "SignalTypeName" SG_ 420 overCurrent "uint8";
+BA_ "SignalType" SG_ 420 overCurrent "uint";
+BA_ "Bitfield" SG_ 420 overCurrent "true";
+BA_ "SignalTypeName" SG_ 420 cellOverTemperature "uint8";
+BA_ "SignalType" SG_ 420 cellOverTemperature "uint";
+BA_ "Bitfield" SG_ 420 cellOverTemperature "true";
+BA_ "SignalTypeName" SG_ 420 cellUnderTemperature "uint8";
+BA_ "SignalType" SG_ 420 cellUnderTemperature "uint";
+BA_ "Bitfield" SG_ 420 cellUnderTemperature "true";
+BA_ "SignalTypeName" SG_ 420 cellOverVoltage "uint8";
+BA_ "SignalType" SG_ 420 cellOverVoltage "uint";
+BA_ "Bitfield" SG_ 420 cellOverVoltage "true";
+BA_ "SignalTypeName" SG_ 420 cellUnderVoltage "uint8";
+BA_ "SignalType" SG_ 420 cellUnderVoltage "uint";
+BA_ "Bitfield" SG_ 420 cellUnderVoltage "true";
 BA_ "SignalTypeName" SG_ 1641 canlibBuildTime_s "uint32";
 BA_ "SignalType" SG_ 1641 canlibBuildTime_s "uint";
 BA_ "SignalTypeName" SG_ 1641 buildTime_s "uint32";
@@ -484,7 +521,9 @@ VAL_ 1229 name 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" ;
 VAL_ 409 status 0 "OK" 1 "IMPLAUSIBILITY_RECOVERABLE" 2 "IMPLAUSIBILITY_ERROR" 3 "CALLBACK_ERROR" ;
 VAL_ 411 name 0 "INIT" 1 "IDLE" 2 "FATAL" 3 "WAIT_AIRN_CLOSE" 4 "WAIT_PRECHARGE" 5 "WAIT_AIRP_CLOSE" 6 "TS_ON" ;
 VAL_ 0 cellboardId 0 "CELLBOARD_0" 1 "CELLBOARD_1" 2 "CELLBOARD_2" 3 "CELLBOARD_3" 4 "CELLBOARD_4" 5 "CELLBOARD_5" ;
-VAL_ 417 status 0 "SHORT_CIRCUIT" 1 "NORMAL" 2 "UNDER_VOLTAGE" 3 "START_MEASURE" 4 "DEVICE_ERROR" 5 "EARTH_FAULT" ;
+VAL_ 413 cellboardId 0 "CELLBOARD_0" 1 "CELLBOARD_1" 2 "CELLBOARD_2" 3 "CELLBOARD_3" 4 "CELLBOARD_4" 5 "CELLBOARD_5" ;
+VAL_ 415 cellboardId 0 "CELLBOARD_0" 1 "CELLBOARD_1" 2 "CELLBOARD_2" 3 "CELLBOARD_3" 4 "CELLBOARD_4" 5 "CELLBOARD_5" ;
+VAL_ 419 status 0 "SHORT_CIRCUIT" 1 "NORMAL" 2 "UNDER_VOLTAGE" 3 "START_MEASURE" 4 "DEVICE_ERROR" 5 "EARTH_FAULT" ;
 VAL_ 1230 sdImd 0 "LOW" 1 "ERROR" 2 "HIGH" ;
 VAL_ 1230 sdBms 0 "LOW" 1 "ERROR" 2 "HIGH" ;
 VAL_ 1230 sdIn 0 "LOW" 1 "ERROR" 2 "HIGH" ;

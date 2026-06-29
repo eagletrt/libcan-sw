@@ -49,7 +49,9 @@ bool can_primary_api_id_is_valid(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_5:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CURRENT:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_POWER:
@@ -143,8 +145,12 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_OPENBLT_RX_5;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE:
             return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES:
+            return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO:
             return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES:
+            return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO:
             return CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES_INFO;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CURRENT:
@@ -243,8 +249,12 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5;
         case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_TS_VOLTAGE:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE;
+        case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES;
         case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO;
+        case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES;
         case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES_INFO:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO;
         case CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CURRENT:
@@ -396,6 +406,39 @@ prv_hv_bms_ts_voltage_bus_v_encode(float value) {
     return (uint16_t)roundf(clamped / 0.007019150072480354f);
 }
 /*!
+ * \brief Encode first_V signal from HV_BMS_CELLBOARD_VOLTAGES message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_bms_cellboard_voltages_first_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 5.0f);
+    return (uint16_t)roundf(clamped / 0.001f);
+}
+/*!
+ * \brief Encode second_V signal from HV_BMS_CELLBOARD_VOLTAGES message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_bms_cellboard_voltages_second_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 5.0f);
+    return (uint16_t)roundf(clamped / 0.001f);
+}
+/*!
+ * \brief Encode third_V signal from HV_BMS_CELLBOARD_VOLTAGES message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_bms_cellboard_voltages_third_v_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 5.0f);
+    return (uint16_t)roundf(clamped / 0.001f);
+}
+/*!
  * \brief Encode max_V signal from HV_BMS_CELLBOARD_VOLTAGES_INFO message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
@@ -438,6 +481,50 @@ EAGLETRT_STATIC_INLINE uint16_t
 prv_hv_bms_cellboard_voltages_info_average_v_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 5.0f);
     return (uint16_t)roundf(clamped / 0.001f);
+}
+/*!
+ * \brief Encode first_C signal from HV_BMS_CELLBOARD_TEMPERATURES message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_bms_cellboard_temperatures_first_c_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode second_C signal from HV_BMS_CELLBOARD_TEMPERATURES message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_bms_cellboard_temperatures_second_c_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode third_C signal from HV_BMS_CELLBOARD_TEMPERATURES message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_bms_cellboard_temperatures_third_c_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode fourth_C signal from HV_BMS_CELLBOARD_TEMPERATURES message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_hv_bms_cellboard_temperatures_fourth_c_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
 }
 /*!
  * \brief Encode max_C signal from HV_BMS_CELLBOARD_TEMPERATURES_INFO message
@@ -854,6 +941,39 @@ prv_hv_bms_ts_voltage_bus_v_decode(uint16_t raw) {
 }
 
 /*!
+ * \brief Decode first_V signal from HV_BMS_CELLBOARD_VOLTAGES message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_cellboard_voltages_first_v_decode(uint16_t raw) {
+    return (float)raw * 0.001f;
+}
+
+/*!
+ * \brief Decode second_V signal from HV_BMS_CELLBOARD_VOLTAGES message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_cellboard_voltages_second_v_decode(uint16_t raw) {
+    return (float)raw * 0.001f;
+}
+
+/*!
+ * \brief Decode third_V signal from HV_BMS_CELLBOARD_VOLTAGES message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_cellboard_voltages_third_v_decode(uint16_t raw) {
+    return (float)raw * 0.001f;
+}
+
+/*!
  * \brief Decode max_V signal from HV_BMS_CELLBOARD_VOLTAGES_INFO message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
@@ -895,6 +1015,50 @@ prv_hv_bms_cellboard_voltages_info_delta_v_decode(uint16_t raw) {
 EAGLETRT_STATIC_INLINE float
 prv_hv_bms_cellboard_voltages_info_average_v_decode(uint16_t raw) {
     return (float)raw * 0.001f;
+}
+
+/*!
+ * \brief Decode first_C signal from HV_BMS_CELLBOARD_TEMPERATURES message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_cellboard_temperatures_first_c_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode second_C signal from HV_BMS_CELLBOARD_TEMPERATURES message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_cellboard_temperatures_second_c_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode third_C signal from HV_BMS_CELLBOARD_TEMPERATURES message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_cellboard_temperatures_third_c_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode fourth_C signal from HV_BMS_CELLBOARD_TEMPERATURES message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_hv_bms_cellboard_temperatures_fourth_c_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
 }
 
 /*!
@@ -1446,6 +1610,25 @@ int can_primary_api_serialize_from_id(
             return can_primary_byte_size_hv_bms_ts_voltage;
         }
 
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES: {
+            uint16_t first_v = prv_hv_bms_cellboard_voltages_first_v_encode(data->hv_bms_cellboard_voltages.first_v);
+            uint16_t second_v = prv_hv_bms_cellboard_voltages_second_v_encode(data->hv_bms_cellboard_voltages.second_v);
+            uint16_t third_v = prv_hv_bms_cellboard_voltages_third_v_encode(data->hv_bms_cellboard_voltages.third_v);
+
+            memset(dst_p, 0, 6);
+            dst_p[0] |= int_pack_left_shift_u8(data->hv_bms_cellboard_voltages.cellboardid, 0u, 0x07U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_cellboard_voltages.startindex, (uint8_t)(255)), 3u, 0xf8U);
+            dst_p[1] |= int_pack_right_shift_u8(EAGLETRT_API_MIN(data->hv_bms_cellboard_voltages.startindex, (uint8_t)(255)), 5u, 0x07U);
+            dst_p[1] |= int_pack_left_shift_u16(first_v, 3U, 0xf8U);
+            dst_p[2] |= int_pack_right_shift_u16(first_v, 5U, 0x7fU);
+            dst_p[2] |= int_pack_left_shift_u16(second_v, 7U, 0x80U);
+            dst_p[3] |= int_pack_right_shift_u16(second_v, 1U, 0xffU);
+            dst_p[4] |= int_pack_right_shift_u16(second_v, 9U, 0x07U);
+            dst_p[4] |= int_pack_left_shift_u16(third_v, 3U, 0xf8U);
+            dst_p[5] |= int_pack_right_shift_u16(third_v, 5U, 0x7fU);
+            return can_primary_byte_size_hv_bms_cellboard_voltages;
+        }
+
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO: {
             uint16_t max_v = prv_hv_bms_cellboard_voltages_info_max_v_encode(data->hv_bms_cellboard_voltages_info.max_v);
             uint16_t min_v = prv_hv_bms_cellboard_voltages_info_min_v_encode(data->hv_bms_cellboard_voltages_info.min_v);
@@ -1462,6 +1645,29 @@ int can_primary_api_serialize_from_id(
             dst_p[6] |= int_pack_left_shift_u16(average_v, 0U, 0xffU);
             dst_p[7] |= int_pack_right_shift_u16(average_v, 8U, 0xffU);
             return can_primary_byte_size_hv_bms_cellboard_voltages_info;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES: {
+            uint16_t first_c = prv_hv_bms_cellboard_temperatures_first_c_encode(data->hv_bms_cellboard_temperatures.first_c);
+            uint16_t second_c = prv_hv_bms_cellboard_temperatures_second_c_encode(data->hv_bms_cellboard_temperatures.second_c);
+            uint16_t third_c = prv_hv_bms_cellboard_temperatures_third_c_encode(data->hv_bms_cellboard_temperatures.third_c);
+            uint16_t fourth_c = prv_hv_bms_cellboard_temperatures_fourth_c_encode(data->hv_bms_cellboard_temperatures.fourth_c);
+
+            memset(dst_p, 0, 8);
+            dst_p[0] |= int_pack_left_shift_u8(data->hv_bms_cellboard_temperatures.cellboardid, 0u, 0x07U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->hv_bms_cellboard_temperatures.startindex, (uint8_t)(255)), 3u, 0xf8U);
+            dst_p[1] |= int_pack_right_shift_u8(EAGLETRT_API_MIN(data->hv_bms_cellboard_temperatures.startindex, (uint8_t)(255)), 5u, 0x07U);
+            dst_p[1] |= int_pack_left_shift_u16(first_c, 3U, 0xf8U);
+            dst_p[2] |= int_pack_right_shift_u16(first_c, 5U, 0x7fU);
+            dst_p[2] |= int_pack_left_shift_u16(second_c, 7U, 0x80U);
+            dst_p[3] |= int_pack_right_shift_u16(second_c, 1U, 0xffU);
+            dst_p[4] |= int_pack_right_shift_u16(second_c, 9U, 0x07U);
+            dst_p[4] |= int_pack_left_shift_u16(third_c, 3U, 0xf8U);
+            dst_p[5] |= int_pack_right_shift_u16(third_c, 5U, 0x7fU);
+            dst_p[5] |= int_pack_left_shift_u16(fourth_c, 7U, 0x80U);
+            dst_p[6] |= int_pack_right_shift_u16(fourth_c, 1U, 0xffU);
+            dst_p[7] |= int_pack_right_shift_u16(fourth_c, 9U, 0x07U);
+            return can_primary_byte_size_hv_bms_cellboard_temperatures;
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO: {
@@ -1879,6 +2085,25 @@ int can_primary_api_deserialize_from_id(
             dst_p->hv_bms_ts_voltage.bus_v = prv_hv_bms_ts_voltage_bus_v_decode(bus_v_raw);
             return 0;
         }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES: {
+            dst_p->hv_bms_cellboard_voltages.cellboardid = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
+            dst_p->hv_bms_cellboard_voltages.startindex = int_unpack_right_shift_u8(data[0], 3U, 0xf8U);
+            dst_p->hv_bms_cellboard_voltages.startindex |= int_unpack_left_shift_u8(data[1], 5U, 0x07U);
+            uint16_t first_v_raw = {};
+            first_v_raw |= int_unpack_right_shift_u16(data[1], 3U, 0xf8U);
+            first_v_raw |= int_unpack_left_shift_u16(data[2], 5U, 0x7fU);
+            dst_p->hv_bms_cellboard_voltages.first_v = prv_hv_bms_cellboard_voltages_first_v_decode(first_v_raw);
+            uint16_t second_v_raw = {};
+            second_v_raw |= int_unpack_right_shift_u16(data[2], 7U, 0x80U);
+            second_v_raw |= int_unpack_left_shift_u16(data[3], 1U, 0xffU);
+            second_v_raw |= int_unpack_left_shift_u16(data[4], 9U, 0x07U);
+            dst_p->hv_bms_cellboard_voltages.second_v = prv_hv_bms_cellboard_voltages_second_v_decode(second_v_raw);
+            uint16_t third_v_raw = {};
+            third_v_raw |= int_unpack_right_shift_u16(data[4], 3U, 0xf8U);
+            third_v_raw |= int_unpack_left_shift_u16(data[5], 5U, 0x7fU);
+            dst_p->hv_bms_cellboard_voltages.third_v = prv_hv_bms_cellboard_voltages_third_v_decode(third_v_raw);
+            return 0;
+        }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO: {
             uint16_t max_v_raw = {};
             max_v_raw |= int_unpack_right_shift_u16(data[0], 0U, 0xffU);
@@ -1896,6 +2121,30 @@ int can_primary_api_deserialize_from_id(
             average_v_raw |= int_unpack_right_shift_u16(data[6], 0U, 0xffU);
             average_v_raw |= int_unpack_left_shift_u16(data[7], 8U, 0xffU);
             dst_p->hv_bms_cellboard_voltages_info.average_v = prv_hv_bms_cellboard_voltages_info_average_v_decode(average_v_raw);
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES: {
+            dst_p->hv_bms_cellboard_temperatures.cellboardid = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
+            dst_p->hv_bms_cellboard_temperatures.startindex = int_unpack_right_shift_u8(data[0], 3U, 0xf8U);
+            dst_p->hv_bms_cellboard_temperatures.startindex |= int_unpack_left_shift_u8(data[1], 5U, 0x07U);
+            uint16_t first_c_raw = {};
+            first_c_raw |= int_unpack_right_shift_u16(data[1], 3U, 0xf8U);
+            first_c_raw |= int_unpack_left_shift_u16(data[2], 5U, 0x7fU);
+            dst_p->hv_bms_cellboard_temperatures.first_c = prv_hv_bms_cellboard_temperatures_first_c_decode(first_c_raw);
+            uint16_t second_c_raw = {};
+            second_c_raw |= int_unpack_right_shift_u16(data[2], 7U, 0x80U);
+            second_c_raw |= int_unpack_left_shift_u16(data[3], 1U, 0xffU);
+            second_c_raw |= int_unpack_left_shift_u16(data[4], 9U, 0x07U);
+            dst_p->hv_bms_cellboard_temperatures.second_c = prv_hv_bms_cellboard_temperatures_second_c_decode(second_c_raw);
+            uint16_t third_c_raw = {};
+            third_c_raw |= int_unpack_right_shift_u16(data[4], 3U, 0xf8U);
+            third_c_raw |= int_unpack_left_shift_u16(data[5], 5U, 0x7fU);
+            dst_p->hv_bms_cellboard_temperatures.third_c = prv_hv_bms_cellboard_temperatures_third_c_decode(third_c_raw);
+            uint16_t fourth_c_raw = {};
+            fourth_c_raw |= int_unpack_right_shift_u16(data[5], 7U, 0x80U);
+            fourth_c_raw |= int_unpack_left_shift_u16(data[6], 1U, 0xffU);
+            fourth_c_raw |= int_unpack_left_shift_u16(data[7], 9U, 0x07U);
+            dst_p->hv_bms_cellboard_temperatures.fourth_c = prv_hv_bms_cellboard_temperatures_fourth_c_decode(fourth_c_raw);
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO: {
