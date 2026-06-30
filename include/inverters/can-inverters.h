@@ -1516,7 +1516,7 @@ struct CAN_PACKING CanInvertersGeneralerrorbits {
  */
     uint8_t err_inverter4_internal_fault;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1574,7 +1574,7 @@ struct CAN_PACKING CanInvertersInverter4outboundb {
  */
     int16_t speedactual;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1632,7 +1632,7 @@ struct CAN_PACKING CanInvertersInverter3outboundb {
  */
     int16_t speedactual;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1690,7 +1690,7 @@ struct CAN_PACKING CanInvertersInverter2outboundb {
  */
     int16_t speedactual;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1775,7 +1775,7 @@ struct CAN_PACKING CanInvertersInverter4outbounda {
  */
     float temperaturepowerswitches;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1860,7 +1860,7 @@ struct CAN_PACKING CanInvertersInverter3outbounda {
  */
     float temperaturepowerswitches;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1945,7 +1945,7 @@ struct CAN_PACKING CanInvertersInverter2outbounda {
  */
     float temperaturepowerswitches;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -2021,7 +2021,7 @@ struct CAN_PACKING CanInvertersGeneraloutbound {
  */
     uint8_t mirrorcontroldisable;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -2079,7 +2079,7 @@ struct CAN_PACKING CanInvertersInverter1outboundb {
  */
     int16_t speedactual;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -2164,7 +2164,7 @@ struct CAN_PACKING CanInvertersInverter1outbounda {
  */
     float temperaturepowerswitches;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -2247,7 +2247,7 @@ struct CAN_PACKING CanInvertersInverter4setpoints {
  */
     float torquelimitnegative;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -2330,7 +2330,7 @@ struct CAN_PACKING CanInvertersInverter3setpoints {
  */
     float torquelimitnegative;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -2413,7 +2413,7 @@ struct CAN_PACKING CanInvertersInverter2setpoints {
  */
     float torquelimitnegative;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -2496,12 +2496,11 @@ struct CAN_PACKING CanInvertersInverter1setpoints {
  */
     float torquelimitnegative;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
 /*! @} */
-
 /*! @} */ // end of CAN_Defines
 
 union CAN_PACKING CanInvertersMessages {

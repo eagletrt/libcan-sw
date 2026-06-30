@@ -5,6 +5,10 @@
 
 #include "can-primary.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 /*!
  * \brief Checks if a CAN message ID is valid for the primary network
  * \param id The CAN message ID to validate
@@ -88,5 +92,9 @@ int can_primary_api_deserialize_from_id(
     enum CanPrimaryMessageFrameId message_id,
     uint8_t *data,
     union CanPrimaryMessages *dst_p);
+
+#ifdef __cplusplus
+}
+#endif // __cplusplus
 
 #endif // CAN_PRIMARY_API_H

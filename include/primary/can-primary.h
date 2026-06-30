@@ -627,7 +627,7 @@ struct CAN_PACKING CanPrimaryTelemetryVersion {
  */
     uint32_t canlibbuildtime_s;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -645,7 +645,7 @@ struct CAN_PACKING CanPrimaryTelemetryStatus {
  */
     uint8_t name;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -674,7 +674,7 @@ struct CAN_PACKING CanPrimaryEcuVersion {
  */
     uint32_t canlibbuildtime_s;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -692,7 +692,7 @@ struct CAN_PACKING CanPrimaryEcuStatus {
  */
     uint8_t name;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -710,7 +710,7 @@ struct CAN_PACKING CanPrimaryEcuSetHvBmsStatus {
  */
     uint8_t targetstatus;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -739,7 +739,7 @@ struct CAN_PACKING CanPrimaryPedalsVersion {
  */
     uint32_t canlibbuildtime_s;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -757,7 +757,7 @@ struct CAN_PACKING CanPrimaryPedalsStatus {
  */
     uint8_t name;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -795,7 +795,7 @@ struct CAN_PACKING CanPrimaryPedalsApps {
  */
     float travelthird_pct;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -822,7 +822,7 @@ struct CAN_PACKING CanPrimaryPedalsThrottle {
  */
     uint8_t status;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -860,7 +860,7 @@ struct CAN_PACKING CanPrimaryPedalsBrake {
  */
     float pressurerear_bar;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -878,7 +878,7 @@ struct CAN_PACKING CanPrimaryHvBmsStatus {
  */
     uint8_t name;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -907,7 +907,7 @@ struct CAN_PACKING CanPrimaryHvBmsVersion {
  */
     uint32_t canlibbuildtime_s;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -943,7 +943,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardVersion {
  */
     uint32_t canlibbuildtime_s;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -970,7 +970,7 @@ struct CAN_PACKING CanPrimaryHvBmsFlash {
  */
     uint8_t cellboardid;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -984,7 +984,7 @@ struct CAN_PACKING CanPrimaryHvBmsMainboardTx {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -998,7 +998,7 @@ struct CAN_PACKING CanPrimaryHvBmsMainboardRx {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1012,7 +1012,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltTx0 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1026,7 +1026,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltRx0 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1040,7 +1040,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltTx1 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1054,7 +1054,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltRx1 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1068,7 +1068,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltTx2 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1082,7 +1082,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltRx2 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1096,7 +1096,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltTx3 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1110,7 +1110,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltRx3 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1124,7 +1124,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltTx4 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1138,7 +1138,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltRx4 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1152,7 +1152,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltTx5 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1166,7 +1166,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardOpenbltRx5 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1382,7 +1382,7 @@ struct CAN_PACKING CanPrimaryHvBmsBalancingStatus {
  */
     uint8_t balancingcell17 : 1;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1420,7 +1420,7 @@ struct CAN_PACKING CanPrimaryHvBmsTsVoltage {
  */
     float bus_v;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1472,7 +1472,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardVoltages {
  */
     float third_v;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1519,7 +1519,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardVoltagesInfo {
  */
     float average_v;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1580,7 +1580,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardTemperatures {
  */
     float fourth_c;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1618,7 +1618,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardTemperaturesInfo {
  */
     float average_c;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1638,7 +1638,7 @@ struct CAN_PACKING CanPrimaryHvBmsCurrent {
  */
     float current_a;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1658,7 +1658,7 @@ struct CAN_PACKING CanPrimaryHvBmsPower {
  */
     float power_kw;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1719,7 +1719,7 @@ struct CAN_PACKING CanPrimaryHvBmsImd {
  */
     uint8_t period_ms;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1870,7 +1870,7 @@ struct CAN_PACKING CanPrimaryHvBmsFeedbackStatus {
  */
     uint8_t sdimd : 1;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -1944,7 +1944,7 @@ struct CAN_PACKING CanPrimaryHvBmsFeedbackTsVoltage {
  */
     float tspover60v_v;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -2000,7 +2000,7 @@ struct CAN_PACKING CanPrimaryHvBmsFeedbackSdVoltage {
  */
     float sdimd_v;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -2083,7 +2083,7 @@ struct CAN_PACKING CanPrimaryHvBmsFeedbackMiscVoltage {
  */
     float checkmux_v;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -2199,7 +2199,7 @@ struct CAN_PACKING CanPrimaryHvBmsErrors {
  */
     uint8_t eepromwrite : 1;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -2213,7 +2213,7 @@ struct CAN_PACKING CanPrimarySteeringWheelFlash {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -2227,7 +2227,7 @@ struct CAN_PACKING CanPrimarySteeringWheelOpenbltTx {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -2241,7 +2241,7 @@ struct CAN_PACKING CanPrimarySteeringWheelOpenbltRx {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -2270,7 +2270,7 @@ struct CAN_PACKING CanPrimarySteeringWheelVersion {
  */
     uint32_t canlibbuildtime_s;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -2288,7 +2288,7 @@ struct CAN_PACKING CanPrimarySteeringWheelSetEcuStatus {
  */
     uint8_t targetstatus;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -2313,12 +2313,11 @@ struct CAN_PACKING CanPrimarySteeringWheelSetHvBmsBalancingStatus {
  */
     uint16_t threshold;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
 /*! @} */
-
 /*! @} */ // end of CAN_Defines
 
 union CAN_PACKING CanPrimaryMessages {

@@ -1,0 +1,746 @@
+#include "bms-utils.h"
+
+int bms_fields_string_from_id(CanBmsMessageFrameId id, char **v, size_t fields_size, size_t string_size) {
+    switch (id) {
+
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH:
+            if (fields_size < 1)
+                return 1;
+
+            snprintf(v[0], string_size, CELLBOARD_FLASH_ID);
+            return 0;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VERSION:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, CELLBOARD_VERSION_ID);
+            snprintf(v[1], string_size, CELLBOARD_VERSION_BUILDTIME_S);
+            snprintf(v[2], string_size, CELLBOARD_VERSION_CANLIBBUILDTIME_S);
+            return 0;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES:
+            if (fields_size < 5)
+                return 1;
+
+            snprintf(v[0], string_size, CELLBOARD_VOLTAGES_ID);
+            snprintf(v[1], string_size, CELLBOARD_VOLTAGES_STARTINDEX);
+            snprintf(v[2], string_size, CELLBOARD_VOLTAGES_FIRST_V);
+            snprintf(v[3], string_size, CELLBOARD_VOLTAGES_SECOND_V);
+            snprintf(v[4], string_size, CELLBOARD_VOLTAGES_THIRD_V);
+            return 0;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES_INFO:
+            if (fields_size < 4)
+                return 1;
+
+            snprintf(v[0], string_size, CELLBOARD_VOLTAGES_INFO_ID);
+            snprintf(v[1], string_size, CELLBOARD_VOLTAGES_INFO_MIN_V);
+            snprintf(v[2], string_size, CELLBOARD_VOLTAGES_INFO_MAX_V);
+            snprintf(v[3], string_size, CELLBOARD_VOLTAGES_INFO_AVERAGE_V);
+            return 0;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES:
+            if (fields_size < 6)
+                return 1;
+
+            snprintf(v[0], string_size, CELLBOARD_TEMPERATURES_ID);
+            snprintf(v[1], string_size, CELLBOARD_TEMPERATURES_STARTINDEX);
+            snprintf(v[2], string_size, CELLBOARD_TEMPERATURES_FIRST_C);
+            snprintf(v[3], string_size, CELLBOARD_TEMPERATURES_SECOND_C);
+            snprintf(v[4], string_size, CELLBOARD_TEMPERATURES_THIRD_C);
+            snprintf(v[5], string_size, CELLBOARD_TEMPERATURES_FOURTH_C);
+            return 0;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES_INFO:
+            if (fields_size < 4)
+                return 1;
+
+            snprintf(v[0], string_size, CELLBOARD_TEMPERATURES_INFO_ID);
+            snprintf(v[1], string_size, CELLBOARD_TEMPERATURES_INFO_MIN_C);
+            snprintf(v[2], string_size, CELLBOARD_TEMPERATURES_INFO_MAX_C);
+            snprintf(v[3], string_size, CELLBOARD_TEMPERATURES_INFO_AVERAGE_C);
+            return 0;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_SET_BALANCING_STATUS:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, CELLBOARD_SET_BALANCING_STATUS_TARGET);
+            snprintf(v[1], string_size, CELLBOARD_SET_BALANCING_STATUS_THRESHOLD);
+            snprintf(v[2], string_size, CELLBOARD_SET_BALANCING_STATUS_BALANCINGSTATUS);
+            return 0;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_BOARD_STATUS:
+            if (fields_size < 29)
+                return 1;
+
+            snprintf(v[0], string_size, CELLBOARD_BOARD_STATUS_ID);
+            snprintf(v[1], string_size, CELLBOARD_BOARD_STATUS_BALANCING);
+            snprintf(v[2], string_size, CELLBOARD_BOARD_STATUS_ERRORCANCOMM);
+            snprintf(v[3], string_size, CELLBOARD_BOARD_STATUS_ERRORLTCCOMM);
+            snprintf(v[4], string_size, CELLBOARD_BOARD_STATUS_ERROROPENWIRE);
+            snprintf(v[5], string_size, CELLBOARD_BOARD_STATUS_ERRORTEMPCOMM0);
+            snprintf(v[6], string_size, CELLBOARD_BOARD_STATUS_ERRORTEMPCOMM1);
+            snprintf(v[7], string_size, CELLBOARD_BOARD_STATUS_ERRORTEMPCOMM2);
+            snprintf(v[8], string_size, CELLBOARD_BOARD_STATUS_ERRORTEMPCOMM3);
+            snprintf(v[9], string_size, CELLBOARD_BOARD_STATUS_ERRORTEMPCOMM4);
+            snprintf(v[10], string_size, CELLBOARD_BOARD_STATUS_ERRORTEMPCOMM5);
+            snprintf(v[11], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL0);
+            snprintf(v[12], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL1);
+            snprintf(v[13], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL2);
+            snprintf(v[14], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL3);
+            snprintf(v[15], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL4);
+            snprintf(v[16], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL5);
+            snprintf(v[17], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL6);
+            snprintf(v[18], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL7);
+            snprintf(v[19], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL8);
+            snprintf(v[20], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL9);
+            snprintf(v[21], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL10);
+            snprintf(v[22], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL11);
+            snprintf(v[23], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL12);
+            snprintf(v[24], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL13);
+            snprintf(v[25], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL14);
+            snprintf(v[26], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL15);
+            snprintf(v[27], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL16);
+            snprintf(v[28], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL17);
+            return 0;
+    }
+    return 0;
+}
+int bms_enum_fields(int enum_id, char **v, size_t fields_size, size_t string_size) {
+    switch (enum_id) {
+    }
+    return 0;
+}
+
+int bms_serialize_from_string(CanBmsMessageFrameId id, char *s, uint8_t *data, size_t *size) {
+    switch (id) {
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH: {
+            union CanBmsMessages tmp;
+            uint8_t r_id;
+
+            sscanf(s,
+                   "%" SCNu8 ",",
+                   &r_id);
+
+            tmp.cellboard_flash.id =
+                (uint8_t)r_id;
+            *size = (size_t)can_bms_byte_size_cellboard_flash;
+            return can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_CELLBOARD_FLASH, &tmp, data);
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VERSION: {
+            union CanBmsMessages tmp;
+            uint8_t r_id;
+            uint32_t r_buildtime_s;
+            uint32_t r_canlibbuildtime_s;
+
+            sscanf(s,
+                   "%" SCNu8 ","
+                   "%" SCNu32 ","
+                   "%" SCNu32 ",",
+                   &r_id,
+                   &r_buildtime_s,
+                   &r_canlibbuildtime_s);
+
+            tmp.cellboard_version.id =
+                (uint8_t)r_id;
+            tmp.cellboard_version.buildtime_s =
+                (uint32_t)r_buildtime_s;
+            tmp.cellboard_version.canlibbuildtime_s =
+                (uint32_t)r_canlibbuildtime_s;
+            *size = (size_t)can_bms_byte_size_cellboard_version;
+            return can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_CELLBOARD_VERSION, &tmp, data);
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES: {
+            union CanBmsMessages tmp;
+            uint8_t r_id;
+            uint8_t r_startindex;
+            float r_first_v;
+            float r_second_v;
+            float r_third_v;
+
+            sscanf(s,
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_id,
+                   &r_startindex,
+                   &r_first_v,
+                   &r_second_v,
+                   &r_third_v);
+
+            tmp.cellboard_voltages.id =
+                (uint8_t)r_id;
+            tmp.cellboard_voltages.startindex =
+                (uint8_t)r_startindex;
+            tmp.cellboard_voltages.first_v =
+                (float)r_first_v;
+            tmp.cellboard_voltages.second_v =
+                (float)r_second_v;
+            tmp.cellboard_voltages.third_v =
+                (float)r_third_v;
+            *size = (size_t)can_bms_byte_size_cellboard_voltages;
+            return can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_CELLBOARD_VOLTAGES, &tmp, data);
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES_INFO: {
+            union CanBmsMessages tmp;
+            uint8_t r_id;
+            float r_min_v;
+            float r_max_v;
+            float r_average_v;
+
+            sscanf(s,
+                   "%" SCNu8 ","
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_id,
+                   &r_min_v,
+                   &r_max_v,
+                   &r_average_v);
+
+            tmp.cellboard_voltages_info.id =
+                (uint8_t)r_id;
+            tmp.cellboard_voltages_info.min_v =
+                (float)r_min_v;
+            tmp.cellboard_voltages_info.max_v =
+                (float)r_max_v;
+            tmp.cellboard_voltages_info.average_v =
+                (float)r_average_v;
+            *size = (size_t)can_bms_byte_size_cellboard_voltages_info;
+            return can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_CELLBOARD_VOLTAGES_INFO, &tmp, data);
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES: {
+            union CanBmsMessages tmp;
+            uint8_t r_id;
+            uint8_t r_startindex;
+            float r_first_c;
+            float r_second_c;
+            float r_third_c;
+            float r_fourth_c;
+
+            sscanf(s,
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_id,
+                   &r_startindex,
+                   &r_first_c,
+                   &r_second_c,
+                   &r_third_c,
+                   &r_fourth_c);
+
+            tmp.cellboard_temperatures.id =
+                (uint8_t)r_id;
+            tmp.cellboard_temperatures.startindex =
+                (uint8_t)r_startindex;
+            tmp.cellboard_temperatures.first_c =
+                (float)r_first_c;
+            tmp.cellboard_temperatures.second_c =
+                (float)r_second_c;
+            tmp.cellboard_temperatures.third_c =
+                (float)r_third_c;
+            tmp.cellboard_temperatures.fourth_c =
+                (float)r_fourth_c;
+            *size = (size_t)can_bms_byte_size_cellboard_temperatures;
+            return can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_CELLBOARD_TEMPERATURES, &tmp, data);
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES_INFO: {
+            union CanBmsMessages tmp;
+            uint8_t r_id;
+            float r_min_c;
+            float r_max_c;
+            float r_average_c;
+
+            sscanf(s,
+                   "%" SCNu8 ","
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_id,
+                   &r_min_c,
+                   &r_max_c,
+                   &r_average_c);
+
+            tmp.cellboard_temperatures_info.id =
+                (uint8_t)r_id;
+            tmp.cellboard_temperatures_info.min_c =
+                (float)r_min_c;
+            tmp.cellboard_temperatures_info.max_c =
+                (float)r_max_c;
+            tmp.cellboard_temperatures_info.average_c =
+                (float)r_average_c;
+            *size = (size_t)can_bms_byte_size_cellboard_temperatures_info;
+            return can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_CELLBOARD_TEMPERATURES_INFO, &tmp, data);
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_SET_BALANCING_STATUS: {
+            union CanBmsMessages tmp;
+            uint16_t r_target;
+            uint16_t r_threshold;
+            uint8_t r_balancingstatus;
+
+            sscanf(s,
+                   "%" SCNu16 ","
+                   "%" SCNu16 ","
+                   "%" SCNu8 ",",
+                   &r_target,
+                   &r_threshold,
+                   &r_balancingstatus);
+
+            tmp.cellboard_set_balancing_status.target =
+                (uint16_t)r_target;
+            tmp.cellboard_set_balancing_status.threshold =
+                (uint16_t)r_threshold;
+            tmp.cellboard_set_balancing_status.balancingstatus =
+                (uint8_t)r_balancingstatus;
+            *size = (size_t)can_bms_byte_size_cellboard_set_balancing_status;
+            return can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_CELLBOARD_SET_BALANCING_STATUS, &tmp, data);
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_BOARD_STATUS: {
+            union CanBmsMessages tmp;
+            uint8_t r_id;
+            uint8_t r_balancing;
+            uint8_t r_errorcancomm;
+            uint8_t r_errorltccomm;
+            uint8_t r_erroropenwire;
+            uint8_t r_errortempcomm0;
+            uint8_t r_errortempcomm1;
+            uint8_t r_errortempcomm2;
+            uint8_t r_errortempcomm3;
+            uint8_t r_errortempcomm4;
+            uint8_t r_errortempcomm5;
+            uint8_t r_balancingcell0;
+            uint8_t r_balancingcell1;
+            uint8_t r_balancingcell2;
+            uint8_t r_balancingcell3;
+            uint8_t r_balancingcell4;
+            uint8_t r_balancingcell5;
+            uint8_t r_balancingcell6;
+            uint8_t r_balancingcell7;
+            uint8_t r_balancingcell8;
+            uint8_t r_balancingcell9;
+            uint8_t r_balancingcell10;
+            uint8_t r_balancingcell11;
+            uint8_t r_balancingcell12;
+            uint8_t r_balancingcell13;
+            uint8_t r_balancingcell14;
+            uint8_t r_balancingcell15;
+            uint8_t r_balancingcell16;
+            uint8_t r_balancingcell17;
+
+            sscanf(s,
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ",",
+                   &r_id,
+                   &r_balancing,
+                   &r_errorcancomm,
+                   &r_errorltccomm,
+                   &r_erroropenwire,
+                   &r_errortempcomm0,
+                   &r_errortempcomm1,
+                   &r_errortempcomm2,
+                   &r_errortempcomm3,
+                   &r_errortempcomm4,
+                   &r_errortempcomm5,
+                   &r_balancingcell0,
+                   &r_balancingcell1,
+                   &r_balancingcell2,
+                   &r_balancingcell3,
+                   &r_balancingcell4,
+                   &r_balancingcell5,
+                   &r_balancingcell6,
+                   &r_balancingcell7,
+                   &r_balancingcell8,
+                   &r_balancingcell9,
+                   &r_balancingcell10,
+                   &r_balancingcell11,
+                   &r_balancingcell12,
+                   &r_balancingcell13,
+                   &r_balancingcell14,
+                   &r_balancingcell15,
+                   &r_balancingcell16,
+                   &r_balancingcell17);
+
+            tmp.cellboard_board_status.id =
+                (uint8_t)r_id;
+            tmp.cellboard_board_status.balancing =
+                (uint8_t)r_balancing;
+            tmp.cellboard_board_status.errorcancomm =
+                (uint8_t)r_errorcancomm;
+            tmp.cellboard_board_status.errorltccomm =
+                (uint8_t)r_errorltccomm;
+            tmp.cellboard_board_status.erroropenwire =
+                (uint8_t)r_erroropenwire;
+            tmp.cellboard_board_status.errortempcomm0 =
+                (uint8_t)r_errortempcomm0;
+            tmp.cellboard_board_status.errortempcomm1 =
+                (uint8_t)r_errortempcomm1;
+            tmp.cellboard_board_status.errortempcomm2 =
+                (uint8_t)r_errortempcomm2;
+            tmp.cellboard_board_status.errortempcomm3 =
+                (uint8_t)r_errortempcomm3;
+            tmp.cellboard_board_status.errortempcomm4 =
+                (uint8_t)r_errortempcomm4;
+            tmp.cellboard_board_status.errortempcomm5 =
+                (uint8_t)r_errortempcomm5;
+            tmp.cellboard_board_status.balancingcell0 =
+                (uint8_t)r_balancingcell0;
+            tmp.cellboard_board_status.balancingcell1 =
+                (uint8_t)r_balancingcell1;
+            tmp.cellboard_board_status.balancingcell2 =
+                (uint8_t)r_balancingcell2;
+            tmp.cellboard_board_status.balancingcell3 =
+                (uint8_t)r_balancingcell3;
+            tmp.cellboard_board_status.balancingcell4 =
+                (uint8_t)r_balancingcell4;
+            tmp.cellboard_board_status.balancingcell5 =
+                (uint8_t)r_balancingcell5;
+            tmp.cellboard_board_status.balancingcell6 =
+                (uint8_t)r_balancingcell6;
+            tmp.cellboard_board_status.balancingcell7 =
+                (uint8_t)r_balancingcell7;
+            tmp.cellboard_board_status.balancingcell8 =
+                (uint8_t)r_balancingcell8;
+            tmp.cellboard_board_status.balancingcell9 =
+                (uint8_t)r_balancingcell9;
+            tmp.cellboard_board_status.balancingcell10 =
+                (uint8_t)r_balancingcell10;
+            tmp.cellboard_board_status.balancingcell11 =
+                (uint8_t)r_balancingcell11;
+            tmp.cellboard_board_status.balancingcell12 =
+                (uint8_t)r_balancingcell12;
+            tmp.cellboard_board_status.balancingcell13 =
+                (uint8_t)r_balancingcell13;
+            tmp.cellboard_board_status.balancingcell14 =
+                (uint8_t)r_balancingcell14;
+            tmp.cellboard_board_status.balancingcell15 =
+                (uint8_t)r_balancingcell15;
+            tmp.cellboard_board_status.balancingcell16 =
+                (uint8_t)r_balancingcell16;
+            tmp.cellboard_board_status.balancingcell17 =
+                (uint8_t)r_balancingcell17;
+            *size = (size_t)can_bms_byte_size_cellboard_board_status;
+            return can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_CELLBOARD_BOARD_STATUS, &tmp, data);
+        }
+    }
+
+    return 0;
+}
+
+int bms_n_fields_from_id(CanBmsMessageFrameId id) {
+    switch (id) {
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH:
+            return 1;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_TX_0:
+            return 0;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_RX_0:
+            return 0;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_TX_1:
+            return 0;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_RX_1:
+            return 0;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_TX_2:
+            return 0;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_RX_2:
+            return 0;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_TX_3:
+            return 0;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_RX_3:
+            return 0;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_TX_4:
+            return 0;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_RX_4:
+            return 0;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_TX_5:
+            return 0;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_RX_5:
+            return 0;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VERSION:
+            return 3;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES:
+            return 5;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES_INFO:
+            return 4;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES:
+            return 6;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES_INFO:
+            return 4;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_SET_BALANCING_STATUS:
+            return 3;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_BOARD_STATUS:
+            return 29;
+    }
+
+    return 0;
+}
+int bms_fields_types_from_id(CanBmsMessageFrameId id, int *fields_types, int fields_types_size) {
+    switch (id) {
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH:
+            if (fields_types_size < 1)
+                return 0;
+            fields_types[0] = e_bms_cellboard_flash_id;
+            return 1;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VERSION:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_bms_cellboard_version_id;
+            fields_types[1] = e_bms_uint32_t;
+            fields_types[2] = e_bms_uint32_t;
+            return 3;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES:
+            if (fields_types_size < 5)
+                return 0;
+            fields_types[0] = e_bms_cellboard_voltages_id;
+            fields_types[1] = e_bms_uint8_t;
+            fields_types[2] = e_bms_float;
+            fields_types[3] = e_bms_float;
+            fields_types[4] = e_bms_float;
+            return 5;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES_INFO:
+            if (fields_types_size < 4)
+                return 0;
+            fields_types[0] = e_bms_cellboard_voltages_info_id;
+            fields_types[1] = e_bms_float;
+            fields_types[2] = e_bms_float;
+            fields_types[3] = e_bms_float;
+            return 4;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES:
+            if (fields_types_size < 6)
+                return 0;
+            fields_types[0] = e_bms_cellboard_temperatures_id;
+            fields_types[1] = e_bms_uint8_t;
+            fields_types[2] = e_bms_float;
+            fields_types[3] = e_bms_float;
+            fields_types[4] = e_bms_float;
+            fields_types[5] = e_bms_float;
+            return 6;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES_INFO:
+            if (fields_types_size < 4)
+                return 0;
+            fields_types[0] = e_bms_cellboard_temperatures_info_id;
+            fields_types[1] = e_bms_float;
+            fields_types[2] = e_bms_float;
+            fields_types[3] = e_bms_float;
+            return 4;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_SET_BALANCING_STATUS:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_bms_uint16_t;
+            fields_types[1] = e_bms_uint16_t;
+            fields_types[2] = e_bms_cellboard_set_balancing_status_balancingstatus;
+            return 3;
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_BOARD_STATUS:
+            if (fields_types_size < 29)
+                return 0;
+            fields_types[0] = e_bms_cellboard_board_status_id;
+            fields_types[1] = e_bms_cellboard_board_status_balancing;
+            fields_types[2] = e_bms_uint8_t;
+            fields_types[3] = e_bms_uint8_t;
+            fields_types[4] = e_bms_uint8_t;
+            fields_types[5] = e_bms_uint8_t;
+            fields_types[6] = e_bms_uint8_t;
+            fields_types[7] = e_bms_uint8_t;
+            fields_types[8] = e_bms_uint8_t;
+            fields_types[9] = e_bms_uint8_t;
+            fields_types[10] = e_bms_uint8_t;
+            fields_types[11] = e_bms_uint8_t;
+            fields_types[12] = e_bms_uint8_t;
+            fields_types[13] = e_bms_uint8_t;
+            fields_types[14] = e_bms_uint8_t;
+            fields_types[15] = e_bms_uint8_t;
+            fields_types[16] = e_bms_uint8_t;
+            fields_types[17] = e_bms_uint8_t;
+            fields_types[18] = e_bms_uint8_t;
+            fields_types[19] = e_bms_uint8_t;
+            fields_types[20] = e_bms_uint8_t;
+            fields_types[21] = e_bms_uint8_t;
+            fields_types[22] = e_bms_uint8_t;
+            fields_types[23] = e_bms_uint8_t;
+            fields_types[24] = e_bms_uint8_t;
+            fields_types[25] = e_bms_uint8_t;
+            fields_types[26] = e_bms_uint8_t;
+            fields_types[27] = e_bms_uint8_t;
+            fields_types[28] = e_bms_uint8_t;
+            return 29;
+    }
+    return 0;
+}
+int bms_cellboard_flash_id_enum_to_string(enum CanBmsCellboardFlashId value, char *buffer) {
+    switch (value) {
+        case CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_0:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_0");
+        case CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_1:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_1");
+        case CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_2:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_2");
+        case CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_3:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_3");
+        case CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_4:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_4");
+        case CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_5:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_5");
+    }
+    sprintf(buffer, CANLIB_UNKNOWN);
+    return -1;
+}
+
+int bms_cellboard_version_id_enum_to_string(enum CanBmsCellboardVersionId value, char *buffer) {
+    switch (value) {
+        case CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_0:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_0");
+        case CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_1:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_1");
+        case CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_2:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_2");
+        case CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_3:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_3");
+        case CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_4:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_4");
+        case CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_5:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_5");
+    }
+    sprintf(buffer, CANLIB_UNKNOWN);
+    return -1;
+}
+
+int bms_cellboard_voltages_id_enum_to_string(enum CanBmsCellboardVoltagesId value, char *buffer) {
+    switch (value) {
+        case CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_0:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_0");
+        case CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_1:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_1");
+        case CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_2:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_2");
+        case CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_3:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_3");
+        case CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_4:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_4");
+        case CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_5:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_5");
+    }
+    sprintf(buffer, CANLIB_UNKNOWN);
+    return -1;
+}
+
+int bms_cellboard_voltages_info_id_enum_to_string(enum CanBmsCellboardVoltagesInfoId value, char *buffer) {
+    switch (value) {
+        case CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_0:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_0");
+        case CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_1:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_1");
+        case CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_2:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_2");
+        case CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_3:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_3");
+        case CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_4:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_4");
+        case CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_5:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_5");
+    }
+    sprintf(buffer, CANLIB_UNKNOWN);
+    return -1;
+}
+
+int bms_cellboard_temperatures_id_enum_to_string(enum CanBmsCellboardTemperaturesId value, char *buffer) {
+    switch (value) {
+        case CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_0:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_0");
+        case CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_1:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_1");
+        case CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_2:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_2");
+        case CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_3:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_3");
+        case CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_4:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_4");
+        case CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_5:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_5");
+    }
+    sprintf(buffer, CANLIB_UNKNOWN);
+    return -1;
+}
+
+int bms_cellboard_temperatures_info_id_enum_to_string(enum CanBmsCellboardTemperaturesInfoId value, char *buffer) {
+    switch (value) {
+        case CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_0:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_0");
+        case CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_1:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_1");
+        case CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_2:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_2");
+        case CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_3:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_3");
+        case CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_4:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_4");
+        case CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_5:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_5");
+    }
+    sprintf(buffer, CANLIB_UNKNOWN);
+    return -1;
+}
+
+int bms_cellboard_set_balancing_status_balancingstatus_enum_to_string(enum CanBmsCellboardSetBalancingStatusBalancingstatus value, char *buffer) {
+    switch (value) {
+        case CAN_BMS_CELLBOARD_SET_BALANCING_STATUS_BALANCINGSTATUS_OFF:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_SET_BALANCING_STATUS_BALANCINGSTATUS_OFF");
+        case CAN_BMS_CELLBOARD_SET_BALANCING_STATUS_BALANCINGSTATUS_DISCHARGE:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_SET_BALANCING_STATUS_BALANCINGSTATUS_DISCHARGE");
+    }
+    sprintf(buffer, CANLIB_UNKNOWN);
+    return -1;
+}
+
+int bms_cellboard_board_status_id_enum_to_string(enum CanBmsCellboardBoardStatusId value, char *buffer) {
+    switch (value) {
+        case CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_0:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_0");
+        case CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_1:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_1");
+        case CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_2:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_2");
+        case CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_3:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_3");
+        case CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_4:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_4");
+        case CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_5:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_5");
+    }
+    sprintf(buffer, CANLIB_UNKNOWN);
+    return -1;
+}
+int bms_cellboard_board_status_balancing_enum_to_string(enum CanBmsCellboardBoardStatusBalancing value, char *buffer) {
+    switch (value) {
+        case CAN_BMS_CELLBOARD_BOARD_STATUS_BALANCING_OFF:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_BOARD_STATUS_BALANCING_OFF");
+        case CAN_BMS_CELLBOARD_BOARD_STATUS_BALANCING_DISCHARGE:
+            return sprintf(buffer, "CAN_BMS_CELLBOARD_BOARD_STATUS_BALANCING_DISCHARGE");
+    }
+    sprintf(buffer, CANLIB_UNKNOWN);
+    return -1;
+}

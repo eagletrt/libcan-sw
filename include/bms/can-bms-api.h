@@ -5,6 +5,10 @@
 
 #include "can-bms.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 /*!
  * \brief Checks if a CAN message ID is valid for the bms network
  * \param id The CAN message ID to validate
@@ -88,5 +92,9 @@ int can_bms_api_deserialize_from_id(
     enum CanBmsMessageFrameId message_id,
     uint8_t *data,
     union CanBmsMessages *dst_p);
+
+#ifdef __cplusplus
+}
+#endif // __cplusplus
 
 #endif // CAN_BMS_API_H

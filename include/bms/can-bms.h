@@ -256,7 +256,7 @@ struct CAN_PACKING CanBmsCellboardFlash {
  */
     uint8_t id;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -270,7 +270,7 @@ struct CAN_PACKING CanBmsCellboardOpenbltTx0 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -284,7 +284,7 @@ struct CAN_PACKING CanBmsCellboardOpenbltRx0 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -298,7 +298,7 @@ struct CAN_PACKING CanBmsCellboardOpenbltTx1 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -312,7 +312,7 @@ struct CAN_PACKING CanBmsCellboardOpenbltRx1 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -326,7 +326,7 @@ struct CAN_PACKING CanBmsCellboardOpenbltTx2 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -340,7 +340,7 @@ struct CAN_PACKING CanBmsCellboardOpenbltRx2 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -354,7 +354,7 @@ struct CAN_PACKING CanBmsCellboardOpenbltTx3 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -368,7 +368,7 @@ struct CAN_PACKING CanBmsCellboardOpenbltRx3 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -382,7 +382,7 @@ struct CAN_PACKING CanBmsCellboardOpenbltTx4 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -396,7 +396,7 @@ struct CAN_PACKING CanBmsCellboardOpenbltRx4 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -410,7 +410,7 @@ struct CAN_PACKING CanBmsCellboardOpenbltTx5 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -424,7 +424,7 @@ struct CAN_PACKING CanBmsCellboardOpenbltRx5 {
     /*! Dummy signal for empty message. */
     uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -460,7 +460,7 @@ struct CAN_PACKING CanBmsCellboardVersion {
  */
     uint32_t canlibbuildtime_s;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -512,7 +512,7 @@ struct CAN_PACKING CanBmsCellboardVoltages {
  */
     float third_v;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -557,7 +557,7 @@ struct CAN_PACKING CanBmsCellboardVoltagesInfo {
  */
     float average_v;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -618,7 +618,7 @@ struct CAN_PACKING CanBmsCellboardTemperatures {
  */
     float fourth_c;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -663,7 +663,7 @@ struct CAN_PACKING CanBmsCellboardTemperaturesInfo {
  */
     float average_c;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -695,7 +695,7 @@ struct CAN_PACKING CanBmsCellboardSetBalancingStatus {
  */
     uint8_t balancingstatus;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
@@ -909,12 +909,11 @@ struct CAN_PACKING CanBmsCellboardBoardStatus {
  */
     uint8_t balancingcell17 : 1;
 #ifdef LIBCAN_TIMESTAMP
-    uint64_t *timestamp;
+    uint64_t timestamp;
 #endif
 };
 
 /*! @} */
-
 /*! @} */ // end of CAN_Defines
 
 union CAN_PACKING CanBmsMessages {

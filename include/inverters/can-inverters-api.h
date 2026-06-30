@@ -5,6 +5,10 @@
 
 #include "can-inverters.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 /*!
  * \brief Checks if a CAN message ID is valid for the inverters network
  * \param id The CAN message ID to validate
@@ -88,5 +92,9 @@ int can_inverters_api_deserialize_from_id(
     enum CanInvertersMessageFrameId message_id,
     uint8_t *data,
     union CanInvertersMessages *dst_p);
+
+#ifdef __cplusplus
+}
+#endif // __cplusplus
 
 #endif // CAN_INVERTERS_API_H
