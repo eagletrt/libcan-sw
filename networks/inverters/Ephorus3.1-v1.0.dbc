@@ -1,0 +1,480 @@
+VERSION ""
+
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: Control_Unit Inverter
+VAL_TABLE_ Err_Internal_Fault 1 "internal inverter fault" 0 "no error" ;
+VAL_TABLE_ Err_Overtemperature 1 "overtemperature motor/inverter" 0 "no error" ;
+VAL_TABLE_ Err_ControlError 1 "control error current controller" 0 "no error" ;
+VAL_TABLE_ Err_Overspeed 1 "speed limit has been exceeded" 0 "no error" ;
+VAL_TABLE_ Err_Short_Circuit 1 "desat protection has triggered" 0 "no error" ;
+VAL_TABLE_ Err_Overcurrent 1 "overcurrent occured in a phase" 0 "no error" ;
+VAL_TABLE_ Err_Position_Sensor 1 "Error position sensor" 0 "no error" ;
+VAL_TABLE_ Err_Sum_Phase_Currents 1 "Sum phase currents implausible" 0 "no error" ;
+VAL_TABLE_ Err_Disable_Under_Load 1 "Received enable low under load" 0 "no error" ;
+VAL_TABLE_ Err_Timeout_Communication 1 "Timeout of communication" 0 "no error" ;
+VAL_TABLE_ Err_Motortemperature 1 "motor temp measurement faulty" 0 "no error" ;
+VAL_TABLE_ Err_DC_Undervoltage 1 "undervoltage occured" 0 "no error" ;
+VAL_TABLE_ Err_DC_Overvoltage 1 "overvoltage occured (>700V)" 0 "no error" ;
+VAL_TABLE_ Err_LV_Supply 1 "supply insufficient" 0 "no error" ;
+VAL_TABLE_ Err_ControlDisabled 1 "Enable low or Disable high" 0 "no error" ;
+VAL_TABLE_ AckErr 1 "Reset errorbits on rising edge" 0 "Errorbits remain latched" ;
+VAL_TABLE_ MirrorControlDisable 1 "Control disabled" 0 "Condition fulfilled" ;
+VAL_TABLE_ MirrorControlEnable 1 "Condition fulfilled" 0 "Control Disabled" ;
+VAL_TABLE_ DClinkGood34 1 "DC-Link voltage good for inv3+4" 0 "DC-Link voltage low for inv3+4" ;
+VAL_TABLE_ DClinkGood12 1 "DC-Link voltage good for inv1+2" 0 "DC-Link voltage low for inv1+2" ;
+VAL_TABLE_ DeratingIndication 1 "'Is-Max' is limited" 0 "'Is-Max' is not limited" ;
+VAL_TABLE_ InverterReady 1 "Ready" 0 "NotReady" ;
+VAL_TABLE_ InverterState 3 "Config values missing" 2 "Error" 1 "Drive" 0 "Idle" ;
+VAL_TABLE_ CurrentControl 1 "Current control" 0 "Speed or torque control" ;
+VAL_TABLE_ ASCallowed 1 "allowed" 0 "not allowed" ;
+VAL_TABLE_ ResetError 1 "reset error" 0 "-" ;
+VAL_TABLE_ EnableInverter 1 "enable control" 0 "disable control" ;
+
+
+BO_ 1025 GeneralErrorbits: 8 Inverter
+ SG_ Err_Inverter4_Timeout_Comm : 23|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter4_Sum_Phase_Currents : 59|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter4_Short_Circuit : 55|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter4_Position_Sensor : 31|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter4_Overtemperature : 39|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter4_Overspeed : 43|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter4_Overcurrent : 51|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter4_Motortemperature : 35|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter4_Internal_Fault : 63|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter4_Disable_Under_Load : 27|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter4_ControlError : 47|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter3_Timeout_Comm : 22|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter3_Sum_Phase_Currents : 58|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter3_Short_Circuit : 54|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter3_Position_Sensor : 30|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter3_Overtemperature : 38|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter3_Overspeed : 42|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter3_Overcurrent : 50|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter3_Motortemperature : 34|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter3_Internal_Fault : 62|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter3_Disable_Under_Load : 26|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter3_ControlError : 46|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter3_4_DC_Undervoltage : 3|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter3_4_DC_Overvoltage : 5|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter2_Timeout_Comm : 21|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter2_Sum_Phase_Currents : 57|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter2_Short_Circuit : 53|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter2_Position_Sensor : 29|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter2_Overtemperature : 37|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter2_Overspeed : 41|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter2_Overcurrent : 49|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter2_Motortemperature : 33|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter2_Internal_Fault : 61|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter2_Disable_Under_Load : 25|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter2_ControlError : 45|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter1_Timeout_Comm : 20|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter1_Sum_Phase_Currents : 56|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter1_Short_Circuit : 52|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter1_Position_Sensor : 28|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter1_Overtemperature : 36|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter1_Overspeed : 40|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter1_Overcurrent : 48|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter1_Motortemperature : 32|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter1_Internal_Fault : 60|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter1_Disable_Under_Load : 24|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter1_ControlError : 44|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter1_2_DC_Undervoltage : 2|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_Inverter1_2_DC_Overvoltage : 4|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_LV_Supply : 1|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ Err_ControlDisabled : 0|1@1+ (1,0) [0|1] ""  Control_Unit
+
+BO_ 949 inverter4outboundB: 8 Inverter
+ SG_ SpeedActual : 48|16@1- (1,0) [-32768|32767] "RPM"  Control_Unit
+ SG_ IqActual : 36|12@1- (0.0625,0) [-128|127.9375] "Arms"  Control_Unit
+ SG_ IqSetpoint : 24|12@1- (0.0625,0) [-128|127.9375] "Arms"  Control_Unit
+ SG_ IdActual : 12|12@1- (0.0625,0) [-128|127.9375] "Arms"  Control_Unit
+ SG_ IdSetpoint : 0|12@1- (0.0625,0) [-128|127.9375] "Arms"  Control_Unit
+
+BO_ 933 inverter3outboundB: 8 Inverter
+ SG_ SpeedActual : 48|16@1- (1,0) [-32768|32767] "RPM"  Control_Unit
+ SG_ IqActual : 36|12@1- (0.0625,0) [-128|127.9375] "Arms"  Control_Unit
+ SG_ IqSetpoint : 24|12@1- (0.0625,0) [-128|127.9375] "Arms"  Control_Unit
+ SG_ IdActual : 12|12@1- (0.0625,0) [-128|127.9375] "Arms"  Control_Unit
+ SG_ IdSetpoint : 0|12@1- (0.0625,0) [-128|127.9375] "Arms"  Control_Unit
+
+BO_ 917 inverter2outboundB: 8 Inverter
+ SG_ SpeedActual : 48|16@1- (1,0) [-32768|32767] "RPM"  Control_Unit
+ SG_ IqActual : 36|12@1- (0.0625,0) [-128|127.9375] "Arms"  Control_Unit
+ SG_ IqSetpoint : 24|12@1- (0.0625,0) [-128|127.9375] "Arms"  Control_Unit
+ SG_ IdActual : 12|12@1- (0.0625,0) [-128|127.9375] "Arms"  Control_Unit
+ SG_ IdSetpoint : 0|12@1- (0.0625,0) [-128|127.9375] "Arms"  Control_Unit
+
+BO_ 947 inverter4outboundA: 8 Inverter
+ SG_ TemperaturePowerSwitches : 52|12@1+ (0.0625,0) [0|255.9375] "°C"  Control_Unit
+ SG_ TemperatureMotor : 40|12@1- (0.125,-0) [-256|255.875] "°C"  Control_Unit
+ SG_ TorqueSetpoint : 28|12@1- (0.03125,0) [-64|63.96875] "Nm"  Control_Unit
+ SG_ TorqueActual : 16|12@1- (0.03125,0) [-64|63.96875] "Nm"  Control_Unit
+ SG_ DeratingCurrent : 4|12@1+ (0.03125,0) [0|127.96875] "Arms"  Control_Unit
+ SG_ DeratingIndication : 3|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ InverterReady : 2|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ InverterState : 0|2@1+ (1,0) [0|3] ""  Control_Unit
+
+BO_ 931 inverter3outboundA: 8 Inverter
+ SG_ TemperaturePowerSwitches : 52|12@1+ (0.0625,0) [0|255.9375] "°C"  Control_Unit
+ SG_ TemperatureMotor : 40|12@1- (0.125,-0) [-256|255.875] "°C"  Control_Unit
+ SG_ TorqueSetpoint : 28|12@1- (0.03125,0) [-64|63.96875] "Nm"  Control_Unit
+ SG_ TorqueActual : 16|12@1- (0.03125,0) [-64|63.96875] "Nm"  Control_Unit
+ SG_ DeratingCurrent : 4|12@1+ (0.03125,0) [0|127.96875] "Arms"  Control_Unit
+ SG_ DeratingIndication : 3|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ InverterReady : 2|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ InverterState : 0|2@1+ (1,0) [0|3] ""  Control_Unit
+
+BO_ 915 inverter2outboundA: 8 Inverter
+ SG_ TemperaturePowerSwitches : 52|12@1+ (0.0625,0) [0|255.9375] "°C"  Control_Unit
+ SG_ TemperatureMotor : 40|12@1- (0.125,-0) [-256|255.875] "°C"  Control_Unit
+ SG_ TorqueSetpoint : 28|12@1- (0.03125,0) [-64|63.96875] "Nm"  Control_Unit
+ SG_ TorqueActual : 16|12@1- (0.03125,0) [-64|63.96875] "Nm"  Control_Unit
+ SG_ DeratingCurrent : 4|12@1+ (0.03125,0) [0|127.96875] "Arms"  Control_Unit
+ SG_ DeratingIndication : 3|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ InverterReady : 2|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ InverterState : 0|2@1+ (1,0) [0|3] ""  Control_Unit
+
+BO_ 1024 GeneralOutbound: 8 Inverter
+ SG_ MirrorControlEnable : 50|1@1+ (1,0) [0|0] ""  Control_Unit
+ SG_ MirrorControlDisable : 51|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ DClinkGood34 : 49|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ DClinkGood12 : 48|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ SwitchingFrequency : 32|16@1+ (0.001953125,0) [0|127.998046875] "kHz"  Control_Unit
+ SG_ DClinkVoltage34Actual : 16|16@1+ (0.015625,0) [0|1023.984375] "V"  Control_Unit
+ SG_ DClinkVoltage12Actual : 0|16@1+ (0.015625,0) [0|1023.984375] "V"  Control_Unit
+
+BO_ 901 inverter1outboundB: 8 Inverter
+ SG_ SpeedActual : 48|16@1- (1,0) [-32768|32767] "RPM"  Control_Unit
+ SG_ IqActual : 36|12@1- (0.0625,0) [-128|127.9375] "Arms"  Control_Unit
+ SG_ IqSetpoint : 24|12@1- (0.0625,0) [-128|127.9375] "Arms"  Control_Unit
+ SG_ IdActual : 12|12@1- (0.0625,0) [-128|127.9375] "Arms"  Control_Unit
+ SG_ IdSetpoint : 0|12@1- (0.0625,0) [-128|127.9375] "Arms"  Control_Unit
+
+BO_ 899 inverter1outboundA: 8 Inverter
+ SG_ TemperaturePowerSwitches : 52|12@1+ (0.0625,0) [0|255.9375] "°C"  Control_Unit
+ SG_ TemperatureMotor : 40|12@1- (0.125,-0) [-256|255.875] "°C"  Control_Unit
+ SG_ TorqueSetpoint : 28|12@1- (0.03125,0) [-64|63.96875] "Nm"  Control_Unit
+ SG_ TorqueActual : 16|12@1- (0.03125,0) [-64|63.96875] "Nm"  Control_Unit
+ SG_ DeratingCurrent : 4|12@1+ (0.03125,0) [0|127.96875] "Arms"  Control_Unit
+ SG_ DeratingIndication : 3|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ InverterReady : 2|1@1+ (1,0) [0|1] ""  Control_Unit
+ SG_ InverterState : 0|2@1+ (1,0) [0|3] ""  Control_Unit
+
+BO_ 438 inverter4setpoints: 8 Control_Unit
+ SG_ AckErr : 4|1@1+ (1,0) [0|1] ""  Inverter
+ SG_ TorqueLimitNegative : 48|16@1- (0.00390625,0) [-128|127.99609375] "Nm"  Inverter
+ SG_ TorqueLimitPositive : 32|16@1- (0.00390625,0) [-128|127.99609375] "Nm"  Inverter
+ SG_ SpeedSetpoint : 16|16@1- (1,0) [-32768|32767] "RPM"  Inverter
+ SG_ CurrentControl : 3|1@1+ (1,0) [0|1] ""  Inverter
+ SG_ ASCallowed : 2|1@1+ (1,0) [0|1] ""  Inverter
+ SG_ ResetError : 1|1@1+ (1,0) [0|1] ""  Inverter
+ SG_ EnableInverter : 0|1@1+ (1,0) [0|1] ""  Inverter
+
+BO_ 422 inverter3setpoints: 8 Control_Unit
+ SG_ AckErr : 4|1@1+ (1,0) [0|1] ""  Inverter
+ SG_ TorqueLimitNegative : 48|16@1- (0.00390625,0) [-128|127.99609375] "Nm"  Inverter
+ SG_ TorqueLimitPositive : 32|16@1- (0.00390625,0) [-128|127.99609375] "Nm"  Inverter
+ SG_ SpeedSetpoint : 16|16@1- (1,0) [-32768|32767] "RPM"  Inverter
+ SG_ CurrentControl : 3|1@1+ (1,0) [0|1] ""  Inverter
+ SG_ ASCallowed : 2|1@1+ (1,0) [0|1] ""  Inverter
+ SG_ ResetError : 1|1@1+ (1,0) [0|1] ""  Inverter
+ SG_ EnableInverter : 0|1@1+ (1,0) [0|1] ""  Inverter
+
+BO_ 406 inverter2setpoints: 8 Control_Unit
+ SG_ AckErr : 4|1@1+ (1,0) [0|1] ""  Inverter
+ SG_ TorqueLimitNegative : 48|16@1- (0.00390625,0) [-128|127.99609375] "Nm"  Inverter
+ SG_ TorqueLimitPositive : 32|16@1- (0.00390625,0) [-128|127.99609375] "Nm"  Inverter
+ SG_ SpeedSetpoint : 16|16@1- (1,0) [-32768|32767] "RPM"  Inverter
+ SG_ CurrentControl : 3|1@1+ (1,0) [0|1] ""  Inverter
+ SG_ ASCallowed : 2|1@1+ (1,0) [0|1] ""  Inverter
+ SG_ ResetError : 1|1@1+ (1,0) [0|1] ""  Inverter
+ SG_ EnableInverter : 0|1@1+ (1,0) [0|1] ""  Inverter
+
+BO_ 390 inverter1setpoints: 8 Control_Unit
+ SG_ AckErr : 4|1@1+ (1,0) [0|1] ""  Inverter
+ SG_ TorqueLimitNegative : 48|16@1- (0.00390625,0) [-128|127.99609375] "Nm"  Inverter
+ SG_ TorqueLimitPositive : 32|16@1- (0.00390625,0) [-128|127.99609375] "Nm"  Inverter
+ SG_ SpeedSetpoint : 16|16@1- (1,0) [-32768|32767] "RPM"  Inverter
+ SG_ CurrentControl : 3|1@1+ (1,0) [0|1] ""  Inverter
+ SG_ ASCallowed : 2|1@1+ (1,0) [0|1] ""  Inverter
+ SG_ ResetError : 1|1@1+ (1,0) [0|1] ""  Inverter
+ SG_ EnableInverter : 0|1@1+ (1,0) [0|1] ""  Inverter
+
+
+
+CM_ BO_ 1025 "Message for errorbits of all 4 inverters
+After an error, the errorbits are latched until the respective AckErr-signal is sent (reset on rising edge).
+All errorbits of the respective inverter (including general errors for all 4 or 2 inverters) are reset.";
+CM_ SG_ 1025 Err_Inverter4_Timeout_Comm "Latched Error [1 = No new setpoint message for inverter 4 was received for more than 50 ms, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter4_Sum_Phase_Currents "Latched Error [1 = The sum of the phase currents of inverter 4 was greater than 20A (there may be an insulation fault in the motor, a measurement error due to very strong EMI, or a wiring problem for parallel inverter operation), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter4_Short_Circuit "Latched Error [1 =The desat (hardware overcurrent) protection of atleast one power switch of inverter 4 triggered (this could be due to a short circuit between two phases.), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter4_Position_Sensor "Latched Error [1 = No valid position data for inverter 4 was received for more than 350 µs (The communication may be disturbed by noise, or the sensor itself or the interface board may be defective), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter4_Overtemperature "Latched Error [1 = Inverter 4 was deactivated because either the motor or the power switches got overheated, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter4_Overspeed "Latched Error [1 = The configured speed limit (in the config) has been exceeded by motor 4, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter4_Overcurrent "Latched Error [1 = An overcurrent in atleast one phase of inverter 4 was detected (more than 120A (175A for HV-Board_P1)), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter4_Motortemperature "Latched Error [1 = Motor temperature measurement of inverter 4 did not work for more than 500 ms, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter4_Internal_Fault "Latched Error [1 = Internal fault inverter 4, see Error.txt for more information (possible causes: measurement of phase currents, DC voltage, power switches temperature or gate driver supply (could also be triggered by insufficient supply)), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter4_Disable_Under_Load "Latched Error [1 = The received enable signal of inverter 4 became low while motor was under load, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter4_ControlError "Latched Error [1 = The current controllers of inverter 4 were unable to achieve the setpoint currents (the reference point calibration is probably incorrect or the set voltage reserve may be too low), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter3_Timeout_Comm "Latched Error [1 = No new setpoint message for inverter 3 was received for more than 50 ms, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter3_Sum_Phase_Currents "Latched Error [1 = The sum of the phase currents of inverter 3 was greater than 20A (there may be an insulation fault in the motor, a measurement error due to very strong EMI, or a wiring problem for parallel inverter operation), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter3_Short_Circuit "Latched Error [1 =The desat (hardware overcurrent) protection of atleast one power switch of inverter 3 triggered (this could be due to a short circuit between two phases.), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter3_Position_Sensor "Latched Error [1 = No valid position data for inverter 3 was received for more than 350 µs (The communication may be disturbed by noise, or the sensor itself or the interface board may be defective), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter3_Overtemperature "Latched Error [1 = Inverter 3 was deactivated because either the motor or the power switches got overheated, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter3_Overspeed "Latched Error [1 = The configured speed limit (in the config) has been exceeded by motor 3, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter3_Overcurrent "Latched Error [1 = An overcurrent in atleast one phase of inverter 3 was detected (more than 120A (175A for HV-Board_P1)), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter3_Motortemperature "Latched Error [1 = Motor temperature measurement of inverter 3 did not work for more than 500 ms, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter3_Internal_Fault "Latched Error [1 = Internal fault inverter 3, see Error.txt for more information (possible causes: measurement of phase currents, DC voltage, power switches temperature or gate driver supply (could also be triggered by insufficient supply)), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter3_Disable_Under_Load "Latched Error [1 = The received enable signal of inverter 3 became low while motor was under load, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter3_ControlError "Latched Error [1 = The current controllers of inverter 3 were unable to achieve the setpoint currents (the reference point calibration is probably incorrect or the set voltage reserve may be too low), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter3_4_DC_Undervoltage "Latched Error [1 = DC-Voltage dropped below defined treshold (in config) while inverter 3 or 4 was in drive state, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter3_4_DC_Overvoltage "Latched Error [1 = A voltage exceeding 700V has occurred on the HV board of inverters 3&4, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter2_Timeout_Comm "Latched Error [1 = No new setpoint message for inverter 2 was received for more than 50 ms, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter2_Sum_Phase_Currents "Latched Error [1 = The sum of the phase currents of inverter 2 was greater than 20A (there may be an insulation fault in the motor, a measurement error due to very strong EMI, or a wiring problem for parallel inverter operation), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter2_Short_Circuit "Latched Error [1 =The desat (hardware overcurrent) protection of atleast one power switch of inverter 2 triggered (this could be due to a short circuit between two phases.), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter2_Position_Sensor "Latched Error [1 = No valid position data for inverter 2 was received for more than 350 µs (The communication may be disturbed by noise, or the sensor itself or the interface board may be defective), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter2_Overtemperature "Latched Error [1 = Inverter 2 was deactivated because either the motor or the power switches got overheated, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter2_Overspeed "Latched Error [1 = The configured speed limit (in the config) has been exceeded by motor 2, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter2_Overcurrent "Latched Error [1 = An overcurrent in atleast one phase of inverter 2 was detected (more than 120A (175A for HV-Board_P1)), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter2_Motortemperature "Latched Error [1 = Motor temperature measurement of inverter 2 did not work for more than 500 ms, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter2_Internal_Fault "Latched Error [1 = Internal fault inverter 2, see Error.txt for more information (possible causes: measurement of phase currents, DC voltage, power switches temperature or gate driver supply (could also be triggered by insufficient supply)), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter2_Disable_Under_Load "Latched Error [1 = The received enable signal of inverter 2 became low while motor was under load, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter2_ControlError "Latched Error [1 = The current controllers of inverter 2 were unable to achieve the setpoint currents (the reference point calibration is probably incorrect or the set voltage reserve may be too low), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter1_Timeout_Comm "Latched Error [1 = No new setpoint message for inverter 1 was received for more than 50 ms, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter1_Sum_Phase_Currents "Latched Error [1 = The sum of the phase currents of inverter 1 was greater than 20A (there may be an insulation fault in the motor, a measurement error due to very strong EMI, or a wiring problem for parallel inverter operation), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter1_Short_Circuit "Latched Error [1 =The desat (hardware overcurrent) protection of atleast one power switch of inverter 1 triggered (this could be due to a short circuit between two phases.), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter1_Position_Sensor "Latched Error [1 = No valid position data for inverter 1 was received for more than 350 µs (The communication may be disturbed by noise, or the sensor itself or the interface board may be defective), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter1_Overtemperature "Latched Error [1 = Inverter 1 was deactivated because either the motor or the power switches got overheated, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter1_Overspeed "Latched Error [1 = The configured speed limit (in the config) has been exceeded by motor 1, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter1_Overcurrent "Latched Error [1 = An overcurrent in atleast one phase of inverter 1 was detected (more than 120A (175A for HV-Board_P1)), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter1_Motortemperature "Latched Error [1 = Motor temperature measurement of inverter 1 did not work for more than 500 ms, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter1_Internal_Fault "Latched Error [1 = Internal fault inverter 1, see Error.txt for more information (possible causes: measurement of phase currents, DC voltage, power switches temperature or gate driver supply (could also be triggered by insufficient supply)), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter1_Disable_Under_Load "Latched Error [1 = The received enable signal of inverter 1 became low while motor was under load, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter1_ControlError "Latched Error [1 = The current controllers of inverter 1 were unable to achieve the setpoint currents (the reference point calibration is probably incorrect or the set voltage reserve may be too low), 0 = no error]";
+CM_ SG_ 1025 Err_Inverter1_2_DC_Undervoltage "Latched Error [1 = DC-Voltage dropped below defined treshold (in config) while inverter 1 or 2 was in drive state, 0 = no error]";
+CM_ SG_ 1025 Err_Inverter1_2_DC_Overvoltage "Latched Error [1 = A voltage exceeding 700V has occurred on the HV board of inverters 1&2, 0 = no error]";
+CM_ SG_ 1025 Err_LV_Supply "Latched Error [1 = atleast one of the internal voltage level had a voltage drop (either supply voltage dropped or internal failure), 0 = no error]";
+CM_ SG_ 1025 Err_ControlDisabled "Latched Error [1 = Control enable pin went low or control disable pin went high for more than 100 µs while an inverter was in drive state, 0 = no error]";
+CM_ BO_ 949 "Second status message (outbound message) of inverter 4";
+CM_ SG_ 949 SpeedActual "Actual speed of motor";
+CM_ SG_ 949 IqActual "Actual Iq current";
+CM_ SG_ 949 IqSetpoint "Setpoint for Iq current";
+CM_ SG_ 949 IdActual "Actual Id current";
+CM_ SG_ 949 IdSetpoint "Setpoint for Id current";
+CM_ BO_ 933 "Second status message (outbound message) of inverter 3";
+CM_ SG_ 933 SpeedActual "Actual speed of motor";
+CM_ SG_ 933 IqActual "Actual Iq current";
+CM_ SG_ 933 IqSetpoint "Setpoint for Iq current";
+CM_ SG_ 933 IdActual "Actual Id current";
+CM_ SG_ 933 IdSetpoint "Setpoint for Id current";
+CM_ BO_ 917 "Second status message (outbound message) of inverter 2";
+CM_ SG_ 917 SpeedActual "Actual speed of motor";
+CM_ SG_ 917 IqActual "Actual Iq current";
+CM_ SG_ 917 IqSetpoint "Setpoint for Iq current";
+CM_ SG_ 917 IdActual "Actual Id current";
+CM_ SG_ 917 IdSetpoint "Setpoint for Id current";
+CM_ BO_ 947 "First status message (outbound message) of inverter 4";
+CM_ SG_ 947 TemperaturePowerSwitches "Lowest measured temperature is approx. 27°C";
+CM_ SG_ 947 TemperatureMotor "Values are cut into range between -100 and +155 °C if outside these boundaries.";
+CM_ SG_ 947 TorqueSetpoint "Motor torque setpoint";
+CM_ SG_ 947 TorqueActual "Actual torque of motor";
+CM_ SG_ 947 DeratingCurrent "Maximum allowed current due to derating";
+CM_ SG_ 947 DeratingIndication "1 = Due to derating, the currently permitted inverter/motor output current is lower than the specified value Is-Max in the config (this does not necessarily mean that the inverter is being derated at this moment)";
+CM_ SG_ 947 InverterReady "1 = Inverter is ready to enter drive state, 0 = Not all conditions are met for the inverter to enter drive state";
+CM_ SG_ 947 InverterState "State of inverter [0 = Idle, 1 = Drive, 2 = Error, 3 = config values missing]";
+CM_ BO_ 931 "First status message (outbound message) of inverter 3";
+CM_ SG_ 931 TemperaturePowerSwitches "Lowest measured temperature is approx. 27°C";
+CM_ SG_ 931 TemperatureMotor "Values are cut into range between -100 and +155 °C if outside these boundaries.";
+CM_ SG_ 931 TorqueSetpoint "Motor torque setpoint";
+CM_ SG_ 931 TorqueActual "Actual torque of motor";
+CM_ SG_ 931 DeratingCurrent "Maximum allowed current due to derating";
+CM_ SG_ 931 DeratingIndication "1 = Due to derating, the currently permitted inverter/motor output current is lower than the specified value Is-Max in the config (this does not necessarily mean that the inverter is being derated at this moment)";
+CM_ SG_ 931 InverterReady "1 = Inverter is ready to enter drive state, 0 = Not all conditions are met for the inverter to enter drive state";
+CM_ SG_ 931 InverterState "State of inverter [0 = Idle, 1 = Drive, 2 = Error, 3 = config values missing]";
+CM_ BO_ 915 "First status message (outbound message) of inverter 2";
+CM_ SG_ 915 TemperaturePowerSwitches "Lowest measured temperature is approx. 27°C";
+CM_ SG_ 915 TemperatureMotor "Values are cut into range between -100 and +155 °C if outside these boundaries.";
+CM_ SG_ 915 TorqueSetpoint "Motor torque setpoint";
+CM_ SG_ 915 TorqueActual "Actual torque of motor";
+CM_ SG_ 915 DeratingCurrent "Maximum allowed current due to derating";
+CM_ SG_ 915 DeratingIndication "1 = Due to derating, the currently permitted inverter/motor output current is lower than the specified value Is-Max in the config (this does not necessarily mean that the inverter is being derated at this moment)";
+CM_ SG_ 915 InverterReady "1 = Inverter is ready to enter drive state, 0 = Not all conditions are met for the inverter to enter drive state";
+CM_ SG_ 915 InverterState "State of inverter [0 = Idle, 1 = Drive, 2 = Error, 3 = config values missing]";
+CM_ BO_ 1024 "General status message (outbound message) for all 4 inverters";
+CM_ SG_ 1024 MirrorControlEnable "Mirror of Control Enable input";
+CM_ SG_ 1024 MirrorControlDisable "Mirror of Control Disable input";
+CM_ SG_ 1024 DClinkGood34 "Indicates if DC-Link voltage for inverters 3 and 4 is above the minimum value defined in the config";
+CM_ SG_ 1024 DClinkGood12 "Indicates if DC-Link voltage for inverters 1 and 2 is above the minimum value defined in the config";
+CM_ SG_ 1024 SwitchingFrequency "Current switching frequency ranging from 0 to 100kHz.";
+CM_ SG_ 1024 DClinkVoltage34Actual "Current DC link voltage of inverters 3 and 4";
+CM_ SG_ 1024 DClinkVoltage12Actual "Current DC link voltage of inverters 1 and 2";
+CM_ BO_ 901 "Second status message (outbound message) of inverter 1";
+CM_ SG_ 901 SpeedActual "Actual speed of motor";
+CM_ SG_ 901 IqActual "Actual Iq current";
+CM_ SG_ 901 IqSetpoint "Setpoint for Iq current";
+CM_ SG_ 901 IdActual "Actual Id current";
+CM_ SG_ 901 IdSetpoint "Setpoint for Id current";
+CM_ BO_ 899 "First status message (outbound message) of inverter 1";
+CM_ SG_ 899 TemperaturePowerSwitches "Lowest measured temperature is approx. 27°C";
+CM_ SG_ 899 TemperatureMotor "Values are cut into range between -100 and +155 °C if outside these boundaries.";
+CM_ SG_ 899 TorqueSetpoint "Motor torque setpoint";
+CM_ SG_ 899 TorqueActual "Actual torque of motor";
+CM_ SG_ 899 DeratingCurrent "Maximum allowed current due to derating";
+CM_ SG_ 899 DeratingIndication "1 = Due to derating, the currently permitted inverter/motor output current is lower than the specified value Is-Max in the config (this does not necessarily mean that the inverter is being derated at this moment)";
+CM_ SG_ 899 InverterReady "1 = Inverter is ready to enter drive state, 0 = Not all conditions are met for the inverter to enter drive state";
+CM_ SG_ 899 InverterState "State of inverter [0 = Idle, 1 = Drive, 2 = Error, 3 = config values missing]";
+CM_ BO_ 438 "Control message (inbound message) for inverter 4.";
+CM_ SG_ 438 AckErr "Acknowledge Error [1 =Latched Errorbits will be reset to zero if signal changes 0-->1 and error is no longer present, 0 = Errorbits remain latched]";
+CM_ SG_ 438 TorqueLimitNegative "Value will be cut to -64Nm and 63.998046875Nm if outside these boundaries.";
+CM_ SG_ 438 TorqueLimitPositive "Value will be cut to -64Nm and 63.998046875Nm if outside these boundaries.";
+CM_ SG_ 438 SpeedSetpoint "Will be limited to positive values by inverter.";
+CM_ SG_ 438 CurrentControl "Current control mode for test bench operation [1 = current control, 0 = Speed/Torque control] (do not use current mode in car!)";
+CM_ SG_ 438 ASCallowed "ASC allowed [1 = inverter enters ASC mode if necessary conditions are met, 0 = inverter stays in / switches to freewheeling mode during faults]";
+CM_ SG_ 438 ResetError "Reset Error [1 = reset error]";
+CM_ BO_ 422 "Control message (inbound message) for inverter 3.";
+CM_ SG_ 422 AckErr "Acknowledge Error [1 =Latched Errorbits will be reset to zero if signal changes 0-->1 and error is no longer present, 0 = Errorbits remain latched]";
+CM_ SG_ 422 TorqueLimitNegative "Value will be cut to -64Nm and 63.998046875Nm if outside these boundaries.";
+CM_ SG_ 422 TorqueLimitPositive "Value will be cut to -64Nm and 63.998046875Nm if outside these boundaries.";
+CM_ SG_ 422 SpeedSetpoint "Will be limited to positive values by inverter.";
+CM_ SG_ 422 CurrentControl "Current control mode for test bench operation [1 = current control, 0 = Speed/Torque control] (do not use current mode in car!)";
+CM_ SG_ 422 ASCallowed "ASC allowed [1 = inverter enters ASC mode if necessary conditions are met, 0 = inverter stays in / switches to freewheeling mode during faults]";
+CM_ SG_ 422 ResetError "Reset Error [1 = reset error]";
+CM_ BO_ 406 "Control message (inbound message) for inverter 2.";
+CM_ SG_ 406 AckErr "Acknowledge Error [1 =Latched Errorbits will be reset to zero if signal changes 0-->1 and error is no longer present, 0 = Errorbits remain latched]";
+CM_ SG_ 406 TorqueLimitNegative "Value will be cut to -64Nm and 63.998046875Nm if outside these boundaries.";
+CM_ SG_ 406 TorqueLimitPositive "Value will be cut to -64Nm and 63.998046875Nm if outside these boundaries.";
+CM_ SG_ 406 SpeedSetpoint "Will be limited to positive values by inverter.";
+CM_ SG_ 406 CurrentControl "Current control mode for test bench operation [1 = current control, 0 = Speed/Torque control] (do not use current mode in car!)";
+CM_ SG_ 406 ASCallowed "ASC allowed [1 = inverter enters ASC mode if necessary conditions are met, 0 = inverter stays in / switches to freewheeling mode during faults]";
+CM_ SG_ 406 ResetError "Reset Error [1 = reset error]";
+CM_ BO_ 390 "Control message (inbound message) for inverter 1.";
+CM_ SG_ 390 AckErr "Acknowledge Error [1 =Latched Errorbits will be reset to zero if signal changes 0-->1 and error is no longer present, 0 = Errorbits remain latched]";
+CM_ SG_ 390 TorqueLimitNegative "Value will be cut to -64Nm and 63.998046875Nm if outside these boundaries.";
+CM_ SG_ 390 TorqueLimitPositive "Value will be cut to -64Nm and 63.998046875Nm if outside these boundaries.";
+CM_ SG_ 390 SpeedSetpoint "Will be limited to positive values by inverter.";
+CM_ SG_ 390 CurrentControl "Current control mode for test bench operation [1 = current control, 0 = Speed/Torque control] (do not use current mode in car!)";
+CM_ SG_ 390 ASCallowed "ASC allowed [1 = inverter enters ASC mode if necessary conditions are met, 0 = inverter stays in / switches to freewheeling mode during faults]";
+CM_ SG_ 390 ResetError "Reset Error [1 = reset error]";
+BA_DEF_  "MultiplexExtEnabled" ENUM  "No","Yes";
+BA_DEF_  "BusType" STRING ;
+BA_DEF_DEF_  "MultiplexExtEnabled" "No";
+BA_DEF_DEF_  "BusType" "CAN";
+VAL_ 1025 Err_Inverter4_Timeout_Comm 1 "Timeout of communication" 0 "no error" ;
+VAL_ 1025 Err_Inverter4_Sum_Phase_Currents 1 "Sum phase currents implausible" 0 "no error" ;
+VAL_ 1025 Err_Inverter4_Short_Circuit 1 "desat protection has triggered" 0 "no error" ;
+VAL_ 1025 Err_Inverter4_Position_Sensor 1 "Error position sensor" 0 "no error" ;
+VAL_ 1025 Err_Inverter4_Overtemperature 1 "overtemperature motor/inverter" 0 "no error" ;
+VAL_ 1025 Err_Inverter4_Overspeed 1 "speed limit has been exceeded" 0 "no error" ;
+VAL_ 1025 Err_Inverter4_Overcurrent 1 "overcurrent occured in a phase" 0 "no error" ;
+VAL_ 1025 Err_Inverter4_Motortemperature 1 "motor temp measurement faulty" 0 "no error" ;
+VAL_ 1025 Err_Inverter4_Internal_Fault 1 "internal inverter fault" 0 "no error" ;
+VAL_ 1025 Err_Inverter4_Disable_Under_Load 1 "Received enable low under load" 0 "no error" ;
+VAL_ 1025 Err_Inverter4_ControlError 1 "control error current controller" 0 "no error" ;
+VAL_ 1025 Err_Inverter3_Timeout_Comm 1 "Timeout of communication" 0 "no error" ;
+VAL_ 1025 Err_Inverter3_Sum_Phase_Currents 1 "Sum phase currents implausible" 0 "no error" ;
+VAL_ 1025 Err_Inverter3_Short_Circuit 1 "desat protection has triggered" 0 "no error" ;
+VAL_ 1025 Err_Inverter3_Position_Sensor 1 "Error position sensor" 0 "no error" ;
+VAL_ 1025 Err_Inverter3_Overtemperature 1 "overtemperature motor/inverter" 0 "no error" ;
+VAL_ 1025 Err_Inverter3_Overspeed 1 "speed limit has been exceeded" 0 "no error" ;
+VAL_ 1025 Err_Inverter3_Overcurrent 1 "overcurrent occured in a phase" 0 "no error" ;
+VAL_ 1025 Err_Inverter3_Motortemperature 1 "motor temp measurement faulty" 0 "no error" ;
+VAL_ 1025 Err_Inverter3_Internal_Fault 1 "internal inverter fault" 0 "no error" ;
+VAL_ 1025 Err_Inverter3_Disable_Under_Load 1 "Received enable low under load" 0 "no error" ;
+VAL_ 1025 Err_Inverter3_ControlError 1 "control error current controller" 0 "no error" ;
+VAL_ 1025 Err_Inverter3_4_DC_Undervoltage 1 "undervoltage occured" 0 "no error" ;
+VAL_ 1025 Err_Inverter3_4_DC_Overvoltage 1 "overvoltage occured (>700V)" 0 "no error" ;
+VAL_ 1025 Err_Inverter2_Timeout_Comm 1 "Timeout of communication" 0 "no error" ;
+VAL_ 1025 Err_Inverter2_Sum_Phase_Currents 1 "Sum phase currents implausible" 0 "no error" ;
+VAL_ 1025 Err_Inverter2_Short_Circuit 1 "desat protection has triggered" 0 "no error" ;
+VAL_ 1025 Err_Inverter2_Position_Sensor 1 "Error position sensor" 0 "no error" ;
+VAL_ 1025 Err_Inverter2_Overtemperature 1 "overtemperature motor/inverter" 0 "no error" ;
+VAL_ 1025 Err_Inverter2_Overspeed 1 "speed limit has been exceeded" 0 "no error" ;
+VAL_ 1025 Err_Inverter2_Overcurrent 1 "overcurrent occured in a phase" 0 "no error" ;
+VAL_ 1025 Err_Inverter2_Motortemperature 1 "motor temp measurement faulty" 0 "no error" ;
+VAL_ 1025 Err_Inverter2_Internal_Fault 1 "internal inverter fault" 0 "no error" ;
+VAL_ 1025 Err_Inverter2_Disable_Under_Load 1 "Received enable low under load" 0 "no error" ;
+VAL_ 1025 Err_Inverter2_ControlError 1 "control error current controller" 0 "no error" ;
+VAL_ 1025 Err_Inverter1_Timeout_Comm 1 "Timeout of communication" 0 "no error" ;
+VAL_ 1025 Err_Inverter1_Sum_Phase_Currents 1 "Sum phase currents implausible" 0 "no error" ;
+VAL_ 1025 Err_Inverter1_Short_Circuit 1 "desat protection has triggered" 0 "no error" ;
+VAL_ 1025 Err_Inverter1_Position_Sensor 1 "Error position sensor" 0 "no error" ;
+VAL_ 1025 Err_Inverter1_Overtemperature 1 "overtemperature motor/inverter" 0 "no error" ;
+VAL_ 1025 Err_Inverter1_Overspeed 1 "speed limit has been exceeded" 0 "no error" ;
+VAL_ 1025 Err_Inverter1_Overcurrent 1 "overcurrent occured in a phase" 0 "no error" ;
+VAL_ 1025 Err_Inverter1_Motortemperature 1 "motor temp measurement faulty" 0 "no error" ;
+VAL_ 1025 Err_Inverter1_Internal_Fault 1 "internal inverter fault" 0 "no error" ;
+VAL_ 1025 Err_Inverter1_Disable_Under_Load 1 "Received enable low under load" 0 "no error" ;
+VAL_ 1025 Err_Inverter1_ControlError 1 "control error current controller" 0 "no error" ;
+VAL_ 1025 Err_Inverter1_2_DC_Undervoltage 1 "undervoltage occured" 0 "no error" ;
+VAL_ 1025 Err_Inverter1_2_DC_Overvoltage 1 "overvoltage occured (>700V)" 0 "no error" ;
+VAL_ 1025 Err_LV_Supply 1 "supply insufficient" 0 "no error" ;
+VAL_ 1025 Err_ControlDisabled 1 "Enable low or Disable high" 0 "no error" ;
+VAL_ 947 DeratingIndication 1 "'Is-Max' is limitted" 0 "'Is-Max' is not limitted" ;
+VAL_ 947 InverterReady 1 "Ready" 0 "NotReady" ;
+VAL_ 947 InverterState 3 "Config values missing" 2 "Error" 1 "Drive" 0 "Idle" ;
+VAL_ 931 DeratingIndication 1 "'Is-Max' is limitted" 0 "'Is-Max' is not limitted" ;
+VAL_ 931 InverterReady 1 "Ready" 0 "NotReady" ;
+VAL_ 931 InverterState 3 "Config values missing" 2 "Error" 1 "Drive" 0 "Idle" ;
+VAL_ 915 DeratingIndication 1 "'Is-Max' is limitted" 0 "'Is-Max' is not limitted" ;
+VAL_ 915 InverterReady 1 "Ready" 0 "NotReady" ;
+VAL_ 915 InverterState 3 "Config values missing" 2 "Error" 1 "Drive" 0 "Idle" ;
+VAL_ 1024 MirrorControlEnable 1 "Condition fulfilled" 0 "Control Disabled" ;
+VAL_ 1024 MirrorControlDisable 1 "Control disabled" 0 "Condition fulfilled" ;
+VAL_ 1024 DClinkGood34 1 "DC-Link voltage good for inv3+4" 0 "DC-Link voltage low for inv3+4" ;
+VAL_ 1024 DClinkGood12 1 "DC-Link voltage good for inv1+2" 0 "DC-Link voltage low for inv1+2" ;
+VAL_ 899 DeratingIndication 1 "'Is-Max' is limitted" 0 "'Is-Max' is not limitted" ;
+VAL_ 899 InverterReady 1 "Ready" 0 "NotReady" ;
+VAL_ 899 InverterState 3 "Config values missing" 2 "Error" 1 "Drive" 0 "Idle" ;
+VAL_ 438 AckErr 1 "Reset errorbits on rising edge" 0 "Errorbits remain latched" ;
+VAL_ 438 CurrentControl 1 "Current control" 0 "Speed or torque control" ;
+VAL_ 438 ASCallowed 1 "allowed" 0 "not allowed" ;
+VAL_ 438 ResetError 1 "reset error" 0 "-" ;
+VAL_ 438 EnableInverter 1 "enable control" 0 "disable control" ;
+VAL_ 422 AckErr 1 "Reset errorbits on rising edge" 0 "Errorbits remain latched" ;
+VAL_ 422 CurrentControl 1 "Current control" 0 "Speed or torque control" ;
+VAL_ 422 ASCallowed 1 "allowed" 0 "not allowed" ;
+VAL_ 422 ResetError 1 "reset error" 0 "-" ;
+VAL_ 422 EnableInverter 1 "enable control" 0 "disable control" ;
+VAL_ 406 AckErr 1 "Reset errorbits on rising edge" 0 "Errorbits remain latched" ;
+VAL_ 406 CurrentControl 1 "Current control" 0 "Speed or torque control" ;
+VAL_ 406 ASCallowed 1 "allowed" 0 "not allowed" ;
+VAL_ 406 ResetError 1 "reset error" 0 "-" ;
+VAL_ 406 EnableInverter 1 "enable control" 0 "disable control" ;
+VAL_ 390 AckErr 1 "Reset errorbits on rising edge" 0 "Errorbits remain latched" ;
+VAL_ 390 CurrentControl 1 "Current control" 0 "Speed or torque control" ;
+VAL_ 390 ASCallowed 1 "allowed" 0 "not allowed" ;
+VAL_ 390 ResetError 1 "reset error" 0 "-" ;
+VAL_ 390 EnableInverter 1 "enable control" 0 "disable control" ;
+

@@ -1,0 +1,524 @@
+{
+  "version": 0.1,
+  "attributes": [
+    {
+      "name": "CANLIB IMPORTANT MESSAGE",
+      "type": "STRING",
+      "default": "THIS VERSION OF THE CANLIB IS MADE ONLY FOR THE VSV AND IT IS TEMPORARY"
+    }
+  ],
+  "types": {
+    "CellboardId": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "CELLBOARD_0"
+        },
+        {
+          "name": "CELLBOARD_1"
+        },
+        {
+          "name": "CELLBOARD_2"
+        },
+        {
+          "name": "CELLBOARD_3"
+        },
+        {
+          "name": "CELLBOARD_4"
+        },
+        {
+          "name": "CELLBOARD_5"
+        }
+      ]
+    },
+    "CellboardBalancingStatus": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "OFF"
+        },
+        {
+          "name": "DISCHARGE"
+        }
+      ]
+    }
+  },
+  "messages": [
+    {
+      "name": "CELLBOARD_FLASH",
+      "can_id": 0,
+      "sender": "Mainboard",
+      "signals": [
+        {
+          "name": "id",
+          "type": "CellboardId"
+        }
+      ]
+    },
+    {
+      "name": "CELLBOARD_OPENBLT_TX_0",
+      "can_id": 4,
+      "sender": "Cellboard",
+      "signals": []
+    },
+    {
+      "name": "CELLBOARD_OPENBLT_RX_0",
+      "can_id": 5,
+      "sender": "Mainboard",
+      "signals": []
+    },
+    {
+      "name": "CELLBOARD_OPENBLT_TX_1",
+      "can_id": 6,
+      "sender": "Cellboard",
+      "signals": []
+    },
+    {
+      "name": "CELLBOARD_OPENBLT_RX_1",
+      "can_id": 7,
+      "sender": "Mainboard",
+      "signals": []
+    },
+    {
+      "name": "CELLBOARD_OPENBLT_TX_2",
+      "can_id": 8,
+      "sender": "Cellboard",
+      "signals": []
+    },
+    {
+      "name": "CELLBOARD_OPENBLT_RX_2",
+      "can_id": 9,
+      "sender": "Mainboard",
+      "signals": []
+    },
+    {
+      "name": "CELLBOARD_OPENBLT_TX_3",
+      "can_id": 10,
+      "sender": "Cellboard",
+      "signals": []
+    },
+    {
+      "name": "CELLBOARD_OPENBLT_RX_3",
+      "can_id": 11,
+      "sender": "Mainboard",
+      "signals": []
+    },
+    {
+      "name": "CELLBOARD_OPENBLT_TX_4",
+      "can_id": 12,
+      "sender": "Cellboard",
+      "signals": []
+    },
+    {
+      "name": "CELLBOARD_OPENBLT_RX_4",
+      "can_id": 13,
+      "sender": "Mainboard",
+      "signals": []
+    },
+    {
+      "name": "CELLBOARD_OPENBLT_TX_5",
+      "can_id": 14,
+      "sender": "Cellboard",
+      "signals": []
+    },
+    {
+      "name": "CELLBOARD_OPENBLT_RX_5",
+      "can_id": 15,
+      "sender": "Mainboard",
+      "signals": []
+    },
+    {
+      "name": "CELLBOARD_VERSION",
+      "priority": "debug",
+      "sender": "Cellboard",
+      "signals": [
+        {
+          "name": "id",
+          "type": "CellboardId",
+          "length": 3
+        },
+        {
+          "name": "buildTime_s",
+          "type": "uint32",
+          "unit": "s",
+          "length": 29
+        },
+        {
+          "name": "canlibBuildTime_s",
+          "type": "uint32",
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "name": "CELLBOARD_VOLTAGES",
+      "priority": "safety_monitoring",
+      "sender": "Cellboard",
+      "signals": [
+        {
+          "name": "id",
+          "type": "CellboardId",
+          "length": 3
+        },
+        {
+          "name": "startIndex",
+          "type": "uint8"
+        },
+        {
+          "name": "first_V",
+          "type": "float",
+          "length": 12,
+          "scale": 0.001,
+          "min": 0,
+          "max": 5,
+          "unit": "V"
+        },
+        {
+          "name": "second_V",
+          "type": "float",
+          "length": 12,
+          "scale": 0.001,
+          "min": 0,
+          "max": 5,
+          "unit": "V"
+        },
+        {
+          "name": "third_V",
+          "type": "float",
+          "length": 12,
+          "scale": 0.001,
+          "min": 0,
+          "max": 5,
+          "unit": "V"
+        }
+      ]
+    },
+    {
+      "name": "CELLBOARD_VOLTAGES_INFO",
+      "priority": "safety_monitoring",
+      "sender": "Cellboard",
+      "signals": [
+        {
+          "name": "id",
+          "type": "CellboardId",
+          "length": 3
+        },
+        {
+          "name": "min_V",
+          "type": "float",
+          "length": 12,
+          "scale": 0.001,
+          "min": 0,
+          "max": 5,
+          "unit": "V"
+        },
+        {
+          "name": "max_V",
+          "type": "float",
+          "length": 12,
+          "scale": 0.001,
+          "min": 0,
+          "max": 5,
+          "unit": "V"
+        },
+        {
+          "name": "average_V",
+          "type": "float",
+          "length": 12,
+          "scale": 0.001,
+          "min": 0,
+          "max": 5,
+          "unit": "V"
+        }
+      ]
+    },
+    {
+      "name": "CELLBOARD_TEMPERATURES",
+      "priority": "safety_monitoring",
+      "sender": "Cellboard",
+      "signals": [
+        {
+          "name": "id",
+          "type": "CellboardId",
+          "length": 3
+        },
+        {
+          "name": "startIndex",
+          "type": "uint8"
+        },
+        {
+          "name": "first_C",
+          "type": "float",
+          "length": 12,
+          "scale": 0.1,
+          "min": -20,
+          "max": 80,
+          "unit": "C"
+        },
+        {
+          "name": "second_C",
+          "type": "float",
+          "length": 12,
+          "scale": 0.1,
+          "min": -20,
+          "max": 80,
+          "unit": "C"
+        },
+        {
+          "name": "third_C",
+          "type": "float",
+          "length": 12,
+          "scale": 0.1,
+          "min": -20,
+          "max": 80,
+          "unit": "C"
+        },
+        {
+          "name": "fourth_C",
+          "type": "float",
+          "length": 12,
+          "scale": 0.1,
+          "min": -20,
+          "max": 80,
+          "unit": "C"
+        }
+      ]
+    },
+    {
+      "name": "CELLBOARD_TEMPERATURES_INFO",
+      "priority": "safety_monitoring",
+      "sender": "Cellboard",
+      "signals": [
+        {
+          "name": "id",
+          "type": "CellboardId",
+          "length": 3
+        },
+        {
+          "name": "min_C",
+          "type": "float",
+          "length": 12,
+          "scale": 0.1,
+          "min": -20,
+          "max": 80,
+          "unit": "C"
+        },
+        {
+          "name": "max_C",
+          "type": "float",
+          "length": 12,
+          "scale": 0.1,
+          "min": -20,
+          "max": 80,
+          "unit": "C"
+        },
+        {
+          "name": "average_C",
+          "type": "float",
+          "length": 12,
+          "scale": 0.1,
+          "min": -20,
+          "max": 80,
+          "unit": "C"
+        }
+      ]
+    },
+    {
+      "name": "CELLBOARD_SET_BALANCING_STATUS",
+      "priority": "action",
+      "sender": "Mainboard",
+      "signals": [
+        {
+          "name": "target",
+          "type": "uint16"
+        },
+        {
+          "name": "threshold",
+          "type": "uint16"
+        },
+        {
+          "name": "balancingStatus",
+          "type": "CellboardBalancingStatus"
+        }
+      ]
+    },
+    {
+      "name": "CELLBOARD_BOARD_STATUS",
+      "priority": "safety_monitoring",
+      "sender": "Cellboard",
+      "signals": [
+        {
+          "name": "id",
+          "type": "CellboardId",
+          "length": 3
+        },
+        {
+          "name": "balancing",
+          "type": "CellboardBalancingStatus"
+        },
+        {
+          "name": "errorCanComm",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "errorLtcComm",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "errorOpenWire",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "errorTempComm0",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "errorTempComm1",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "errorTempComm2",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "errorTempComm3",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "errorTempComm4",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "errorTempComm5",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell0",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell1",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell2",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell3",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell4",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell5",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell6",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell7",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell8",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell9",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell10",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell11",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell12",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell13",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell14",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell15",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell16",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        },
+        {
+          "name": "balancingCell17",
+          "type": "uint8",
+          "length": 1,
+          "bitfield": true
+        }
+      ]
+    }
+  ]
+}

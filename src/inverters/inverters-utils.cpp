@@ -500,7 +500,7 @@ int inverters_serialize_from_string(CanInvertersMessageFrameId id, char *s, uint
                    "%f,"
                    "%f,"
                    "%f,"
-                   "%" SCNu16 ",",
+                   "%" SCNi16 ",",
                    &r_idsetpoint,
                    &r_idactual,
                    &r_iqsetpoint,
@@ -533,7 +533,7 @@ int inverters_serialize_from_string(CanInvertersMessageFrameId id, char *s, uint
                    "%f,"
                    "%f,"
                    "%f,"
-                   "%" SCNu16 ",",
+                   "%" SCNi16 ",",
                    &r_idsetpoint,
                    &r_idactual,
                    &r_iqsetpoint,
@@ -566,7 +566,7 @@ int inverters_serialize_from_string(CanInvertersMessageFrameId id, char *s, uint
                    "%f,"
                    "%f,"
                    "%f,"
-                   "%" SCNu16 ",",
+                   "%" SCNi16 ",",
                    &r_idsetpoint,
                    &r_idactual,
                    &r_iqsetpoint,
@@ -786,7 +786,7 @@ int inverters_serialize_from_string(CanInvertersMessageFrameId id, char *s, uint
                    "%f,"
                    "%f,"
                    "%f,"
-                   "%" SCNu16 ",",
+                   "%" SCNi16 ",",
                    &r_idsetpoint,
                    &r_idactual,
                    &r_iqsetpoint,
@@ -871,7 +871,7 @@ int inverters_serialize_from_string(CanInvertersMessageFrameId id, char *s, uint
                    "%" SCNu8 ","
                    "%" SCNu8 ","
                    "%" SCNu8 ","
-                   "%" SCNu16 ","
+                   "%" SCNi16 ","
                    "%f,"
                    "%f,",
                    &r_enableinverter,
@@ -919,7 +919,7 @@ int inverters_serialize_from_string(CanInvertersMessageFrameId id, char *s, uint
                    "%" SCNu8 ","
                    "%" SCNu8 ","
                    "%" SCNu8 ","
-                   "%" SCNu16 ","
+                   "%" SCNi16 ","
                    "%f,"
                    "%f,",
                    &r_enableinverter,
@@ -967,7 +967,7 @@ int inverters_serialize_from_string(CanInvertersMessageFrameId id, char *s, uint
                    "%" SCNu8 ","
                    "%" SCNu8 ","
                    "%" SCNu8 ","
-                   "%" SCNu16 ","
+                   "%" SCNi16 ","
                    "%f,"
                    "%f,",
                    &r_enableinverter,
@@ -1015,7 +1015,7 @@ int inverters_serialize_from_string(CanInvertersMessageFrameId id, char *s, uint
                    "%" SCNu8 ","
                    "%" SCNu8 ","
                    "%" SCNu8 ","
-                   "%" SCNu16 ","
+                   "%" SCNi16 ","
                    "%f,"
                    "%f,",
                    &r_enableinverter,
