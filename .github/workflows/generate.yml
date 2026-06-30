@@ -57,9 +57,7 @@ jobs:
           git clone --branch dev --depth 1 git@github.com:eagletrt/cangen-sw-tools.git
 
       - name: Install Poetry
-        uses: snok/install-poetry@v1
-        with:
-          version: latest
+        uses: pip install poetry==2.4.1
 
       - name: Install dependencies
         working-directory: ./cangen-sw-tools
