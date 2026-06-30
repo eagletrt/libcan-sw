@@ -205,7 +205,7 @@ enum bms_types_id {
  * 
  * @return 0 if ok 1 otherwise
 */
-int bms_fields_string_from_id(CanBmsMessageFrameId id, char **v, size_t fields_size, size_t string_size);
+int bms_fields_string_from_id(enum CanBmsMessageFrameId id, char **v, size_t fields_size, size_t string_size);
 
 /**
  * @brief get the fields of an enum given the id of the enum (get the id from fields_types_from_id)
@@ -229,7 +229,7 @@ int bms_enum_fields(int enum_id, char **v, size_t fields_size, size_t string_siz
  * 
  * @return Size of packed data, or negative error code.
 */
-int bms_serialize_from_string(CanBmsMessageFrameId id, char *s, uint8_t *data, size_t *size);
+int bms_serialize_from_string(enum CanBmsMessageFrameId id, char *s, uint8_t *data, size_t *size);
 
 /**
  * @brief get the number of signals in the message
@@ -238,7 +238,7 @@ int bms_serialize_from_string(CanBmsMessageFrameId id, char *s, uint8_t *data, s
  * 
  * @return return the number of the signals
 */
-int bms_n_fields_from_id(CanBmsMessageFrameId id);
+int bms_n_fields_from_id(enum CanBmsMessageFrameId id);
 
 /**
  * @brief get the types of the signals in the message
@@ -249,7 +249,7 @@ int bms_n_fields_from_id(CanBmsMessageFrameId id);
  * 
  * @return the number of types set, 0 if the id is invalid or fields_types_size is too small
 */
-int bms_fields_types_from_id(CanBmsMessageFrameId id, int *fields_types, int fields_types_size);
+int bms_fields_types_from_id(enum CanBmsMessageFrameId id, int *fields_types, int fields_types_size);
 
 /**
  * @brief get the fields of an enum given the name of the message and the name of the signal

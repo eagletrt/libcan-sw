@@ -1,6 +1,6 @@
 #include "bms-utils.h"
 
-int bms_fields_string_from_id(CanBmsMessageFrameId id, char **v, size_t fields_size, size_t string_size) {
+int bms_fields_string_from_id(enum CanBmsMessageFrameId id, char **v, size_t fields_size, size_t string_size) {
     switch (id) {
 
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH:
@@ -98,16 +98,20 @@ int bms_fields_string_from_id(CanBmsMessageFrameId id, char **v, size_t fields_s
             snprintf(v[27], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL16);
             snprintf(v[28], string_size, CELLBOARD_BOARD_STATUS_BALANCINGCELL17);
             return 0;
+        default:
+            break;
     }
     return 0;
 }
 int bms_enum_fields(int enum_id, char **v, size_t fields_size, size_t string_size) {
     switch (enum_id) {
+        default:
+            break;
     }
     return 0;
 }
 
-int bms_serialize_from_string(CanBmsMessageFrameId id, char *s, uint8_t *data, size_t *size) {
+int bms_serialize_from_string(enum CanBmsMessageFrameId id, char *s, uint8_t *data, size_t *size) {
     switch (id) {
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH: {
             union CanBmsMessages tmp;
@@ -448,12 +452,14 @@ int bms_serialize_from_string(CanBmsMessageFrameId id, char *s, uint8_t *data, s
             *size = (size_t)can_bms_byte_size_cellboard_board_status;
             return can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_CELLBOARD_BOARD_STATUS, &tmp, data);
         }
+        default:
+            break;
     }
 
     return 0;
 }
 
-int bms_n_fields_from_id(CanBmsMessageFrameId id) {
+int bms_n_fields_from_id(enum CanBmsMessageFrameId id) {
     switch (id) {
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH:
             return 1;
@@ -495,11 +501,13 @@ int bms_n_fields_from_id(CanBmsMessageFrameId id) {
             return 3;
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_BOARD_STATUS:
             return 29;
+        default:
+            break;
     }
 
     return 0;
 }
-int bms_fields_types_from_id(CanBmsMessageFrameId id, int *fields_types, int fields_types_size) {
+int bms_fields_types_from_id(enum CanBmsMessageFrameId id, int *fields_types, int fields_types_size) {
     switch (id) {
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH:
             if (fields_types_size < 1)
@@ -588,6 +596,8 @@ int bms_fields_types_from_id(CanBmsMessageFrameId id, int *fields_types, int fie
             fields_types[27] = e_bms_uint8_t;
             fields_types[28] = e_bms_uint8_t;
             return 29;
+        default:
+            break;
     }
     return 0;
 }
@@ -605,6 +615,8 @@ int bms_cellboard_flash_id_enum_to_string(enum CanBmsCellboardFlashId value, cha
             return sprintf(buffer, "CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_4");
         case CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_5:
             return sprintf(buffer, "CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_5");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -624,6 +636,8 @@ int bms_cellboard_version_id_enum_to_string(enum CanBmsCellboardVersionId value,
             return sprintf(buffer, "CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_4");
         case CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_5:
             return sprintf(buffer, "CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_5");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -643,6 +657,8 @@ int bms_cellboard_voltages_id_enum_to_string(enum CanBmsCellboardVoltagesId valu
             return sprintf(buffer, "CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_4");
         case CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_5:
             return sprintf(buffer, "CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_5");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -662,6 +678,8 @@ int bms_cellboard_voltages_info_id_enum_to_string(enum CanBmsCellboardVoltagesIn
             return sprintf(buffer, "CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_4");
         case CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_5:
             return sprintf(buffer, "CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_5");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -681,6 +699,8 @@ int bms_cellboard_temperatures_id_enum_to_string(enum CanBmsCellboardTemperature
             return sprintf(buffer, "CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_4");
         case CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_5:
             return sprintf(buffer, "CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_5");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -700,6 +720,8 @@ int bms_cellboard_temperatures_info_id_enum_to_string(enum CanBmsCellboardTemper
             return sprintf(buffer, "CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_4");
         case CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_5:
             return sprintf(buffer, "CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_5");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -711,6 +733,8 @@ int bms_cellboard_set_balancing_status_balancingstatus_enum_to_string(enum CanBm
             return sprintf(buffer, "CAN_BMS_CELLBOARD_SET_BALANCING_STATUS_BALANCINGSTATUS_OFF");
         case CAN_BMS_CELLBOARD_SET_BALANCING_STATUS_BALANCINGSTATUS_DISCHARGE:
             return sprintf(buffer, "CAN_BMS_CELLBOARD_SET_BALANCING_STATUS_BALANCINGSTATUS_DISCHARGE");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -730,6 +754,8 @@ int bms_cellboard_board_status_id_enum_to_string(enum CanBmsCellboardBoardStatus
             return sprintf(buffer, "CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_4");
         case CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_5:
             return sprintf(buffer, "CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_5");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -740,6 +766,8 @@ int bms_cellboard_board_status_balancing_enum_to_string(enum CanBmsCellboardBoar
             return sprintf(buffer, "CAN_BMS_CELLBOARD_BOARD_STATUS_BALANCING_OFF");
         case CAN_BMS_CELLBOARD_BOARD_STATUS_BALANCING_DISCHARGE:
             return sprintf(buffer, "CAN_BMS_CELLBOARD_BOARD_STATUS_BALANCING_DISCHARGE");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;

@@ -457,7 +457,7 @@ enum primary_types_id {
  * 
  * @return 0 if ok 1 otherwise
 */
-int primary_fields_string_from_id(CanPrimaryMessageFrameId id, char **v, size_t fields_size, size_t string_size);
+int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, size_t fields_size, size_t string_size);
 
 /**
  * @brief get the fields of an enum given the id of the enum (get the id from fields_types_from_id)
@@ -481,7 +481,7 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
  * 
  * @return Size of packed data, or negative error code.
 */
-int primary_serialize_from_string(CanPrimaryMessageFrameId id, char *s, uint8_t *data, size_t *size);
+int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uint8_t *data, size_t *size);
 
 /**
  * @brief get the number of signals in the message
@@ -490,7 +490,7 @@ int primary_serialize_from_string(CanPrimaryMessageFrameId id, char *s, uint8_t 
  * 
  * @return return the number of the signals
 */
-int primary_n_fields_from_id(CanPrimaryMessageFrameId id);
+int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id);
 
 /**
  * @brief get the types of the signals in the message
@@ -501,7 +501,7 @@ int primary_n_fields_from_id(CanPrimaryMessageFrameId id);
  * 
  * @return the number of types set, 0 if the id is invalid or fields_types_size is too small
 */
-int primary_fields_types_from_id(CanPrimaryMessageFrameId id, int *fields_types, int fields_types_size);
+int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_types, int fields_types_size);
 
 /**
  * @brief get the fields of an enum given the name of the message and the name of the signal

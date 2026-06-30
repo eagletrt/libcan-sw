@@ -1,6 +1,6 @@
 #include <inverters/inverters-utils.hpp>
 
-int inverters_fields_string_from_id(CanInvertersMessageFrameId id, char **v, size_t fields_size, size_t string_size) {
+int inverters_fields_string_from_id(enum CanInvertersMessageFrameId id, char **v, size_t fields_size, size_t string_size) {
     switch (id) {
 
         case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS:
@@ -214,11 +214,15 @@ int inverters_fields_string_from_id(CanInvertersMessageFrameId id, char **v, siz
             snprintf(v[6], string_size, INVERTER1SETPOINTS_TORQUELIMITPOSITIVE);
             snprintf(v[7], string_size, INVERTER1SETPOINTS_TORQUELIMITNEGATIVE);
             return 0;
+        default:
+            break;
     }
     return 0;
 }
 int inverters_enum_fields(int enum_id, char **v, size_t fields_size, size_t string_size) {
     switch (enum_id) {
+        default:
+            break;
     }
     return 0;
 }
@@ -1042,6 +1046,8 @@ int inverters_serialize_from_string(CanInvertersMessageFrameId id, char *s, uint
             *size = (size_t)can_inverters_byte_size_inverter1setpoints;
             return can_inverters_api_serialize_from_index(CAN_INVERTERS_MESSAGE_INDEX_INVERTER1SETPOINTS, &tmp, data);
         }
+        default:
+            break;
     }
 
     return 0;
@@ -1077,6 +1083,8 @@ int inverters_n_fields_from_id(CanInvertersMessageFrameId id) {
             return 8;
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS:
             return 8;
+        default:
+            break;
     }
 
     return 0;
@@ -1280,6 +1288,8 @@ int inverters_fields_types_from_id(CanInvertersMessageFrameId id, int *fields_ty
             fields_types[6] = e_inverters_float;
             fields_types[7] = e_inverters_float;
             return 8;
+        default:
+            break;
     }
     return 0;
 }
@@ -1289,6 +1299,8 @@ int inverters_generalerrorbits_err_controldisabled_enum_to_string(enum CanInvert
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_ENABLE_LOW_OR_DISABLE_HIGH");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1299,6 +1311,8 @@ int inverters_generalerrorbits_err_lv_supply_enum_to_string(enum CanInvertersGen
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_SUPPLY_INSUFFICIENT");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1309,6 +1323,8 @@ int inverters_generalerrorbits_err_inverter1_2_dc_undervoltage_enum_to_string(en
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE_UNDERVOLTAGE_OCCURED");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1319,6 +1335,8 @@ int inverters_generalerrorbits_err_inverter3_4_dc_undervoltage_enum_to_string(en
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_UNDERVOLTAGE_UNDERVOLTAGE_OCCURED");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_UNDERVOLTAGE_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_UNDERVOLTAGE_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1329,6 +1347,8 @@ int inverters_generalerrorbits_err_inverter1_2_dc_overvoltage_enum_to_string(enu
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_OVERVOLTAGE_OVERVOLTAGE_OCCURED_700V");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_OVERVOLTAGE_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_OVERVOLTAGE_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1339,6 +1359,8 @@ int inverters_generalerrorbits_err_inverter3_4_dc_overvoltage_enum_to_string(enu
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_OVERVOLTAGE_OVERVOLTAGE_OCCURED_700V");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_OVERVOLTAGE_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_OVERVOLTAGE_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1349,6 +1371,8 @@ int inverters_generalerrorbits_err_inverter1_timeout_comm_enum_to_string(enum Ca
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_TIMEOUT_COMM_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_TIMEOUT_COMM_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1359,6 +1383,8 @@ int inverters_generalerrorbits_err_inverter2_timeout_comm_enum_to_string(enum Ca
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_TIMEOUT_COMM_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_TIMEOUT_COMM_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1369,6 +1395,8 @@ int inverters_generalerrorbits_err_inverter3_timeout_comm_enum_to_string(enum Ca
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_TIMEOUT_COMM_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_TIMEOUT_COMM_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1379,6 +1407,8 @@ int inverters_generalerrorbits_err_inverter4_timeout_comm_enum_to_string(enum Ca
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_TIMEOUT_COMM_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_TIMEOUT_COMM_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1389,6 +1419,8 @@ int inverters_generalerrorbits_err_inverter1_disable_under_load_enum_to_string(e
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_DISABLE_UNDER_LOAD_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_DISABLE_UNDER_LOAD_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1399,6 +1431,8 @@ int inverters_generalerrorbits_err_inverter2_disable_under_load_enum_to_string(e
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_DISABLE_UNDER_LOAD_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_DISABLE_UNDER_LOAD_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1409,6 +1443,8 @@ int inverters_generalerrorbits_err_inverter3_disable_under_load_enum_to_string(e
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_DISABLE_UNDER_LOAD_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_DISABLE_UNDER_LOAD_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1419,6 +1455,8 @@ int inverters_generalerrorbits_err_inverter4_disable_under_load_enum_to_string(e
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_DISABLE_UNDER_LOAD_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_DISABLE_UNDER_LOAD_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1429,6 +1467,8 @@ int inverters_generalerrorbits_err_inverter1_position_sensor_enum_to_string(enum
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_POSITION_SENSOR_ERROR_POSITION_SENSOR");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_POSITION_SENSOR_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_POSITION_SENSOR_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1439,6 +1479,8 @@ int inverters_generalerrorbits_err_inverter2_position_sensor_enum_to_string(enum
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_POSITION_SENSOR_ERROR_POSITION_SENSOR");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_POSITION_SENSOR_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_POSITION_SENSOR_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1449,6 +1491,8 @@ int inverters_generalerrorbits_err_inverter3_position_sensor_enum_to_string(enum
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_POSITION_SENSOR_ERROR_POSITION_SENSOR");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_POSITION_SENSOR_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_POSITION_SENSOR_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1459,6 +1503,8 @@ int inverters_generalerrorbits_err_inverter4_position_sensor_enum_to_string(enum
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_POSITION_SENSOR_ERROR_POSITION_SENSOR");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_POSITION_SENSOR_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_POSITION_SENSOR_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1469,6 +1515,8 @@ int inverters_generalerrorbits_err_inverter1_motortemperature_enum_to_string(enu
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_MOTORTEMPERATURE_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_MOTORTEMPERATURE_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1479,6 +1527,8 @@ int inverters_generalerrorbits_err_inverter2_motortemperature_enum_to_string(enu
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_MOTORTEMPERATURE_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_MOTORTEMPERATURE_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1489,6 +1539,8 @@ int inverters_generalerrorbits_err_inverter3_motortemperature_enum_to_string(enu
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_MOTORTEMPERATURE_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_MOTORTEMPERATURE_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1499,6 +1551,8 @@ int inverters_generalerrorbits_err_inverter4_motortemperature_enum_to_string(enu
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_MOTORTEMPERATURE_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_MOTORTEMPERATURE_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1509,6 +1563,8 @@ int inverters_generalerrorbits_err_inverter1_overtemperature_enum_to_string(enum
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERTEMPERATURE_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERTEMPERATURE_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1519,6 +1575,8 @@ int inverters_generalerrorbits_err_inverter2_overtemperature_enum_to_string(enum
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERTEMPERATURE_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERTEMPERATURE_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1529,6 +1587,8 @@ int inverters_generalerrorbits_err_inverter3_overtemperature_enum_to_string(enum
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERTEMPERATURE_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERTEMPERATURE_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1539,6 +1599,8 @@ int inverters_generalerrorbits_err_inverter4_overtemperature_enum_to_string(enum
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERTEMPERATURE_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERTEMPERATURE_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1549,6 +1611,8 @@ int inverters_generalerrorbits_err_inverter1_overspeed_enum_to_string(enum CanIn
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERSPEED_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERSPEED_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1559,6 +1623,8 @@ int inverters_generalerrorbits_err_inverter2_overspeed_enum_to_string(enum CanIn
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERSPEED_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERSPEED_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1569,6 +1635,8 @@ int inverters_generalerrorbits_err_inverter3_overspeed_enum_to_string(enum CanIn
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERSPEED_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERSPEED_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1579,6 +1647,8 @@ int inverters_generalerrorbits_err_inverter4_overspeed_enum_to_string(enum CanIn
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERSPEED_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERSPEED_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1589,6 +1659,8 @@ int inverters_generalerrorbits_err_inverter1_controlerror_enum_to_string(enum Ca
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_CONTROLERROR_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_CONTROLERROR_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1599,6 +1671,8 @@ int inverters_generalerrorbits_err_inverter2_controlerror_enum_to_string(enum Ca
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_CONTROLERROR_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_CONTROLERROR_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1609,6 +1683,8 @@ int inverters_generalerrorbits_err_inverter3_controlerror_enum_to_string(enum Ca
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_CONTROLERROR_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_CONTROLERROR_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1619,6 +1695,8 @@ int inverters_generalerrorbits_err_inverter4_controlerror_enum_to_string(enum Ca
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_CONTROLERROR_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_CONTROLERROR_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1629,6 +1707,8 @@ int inverters_generalerrorbits_err_inverter1_overcurrent_enum_to_string(enum Can
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERCURRENT_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERCURRENT_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1639,6 +1719,8 @@ int inverters_generalerrorbits_err_inverter2_overcurrent_enum_to_string(enum Can
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERCURRENT_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERCURRENT_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1649,6 +1731,8 @@ int inverters_generalerrorbits_err_inverter3_overcurrent_enum_to_string(enum Can
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERCURRENT_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERCURRENT_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1659,6 +1743,8 @@ int inverters_generalerrorbits_err_inverter4_overcurrent_enum_to_string(enum Can
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERCURRENT_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERCURRENT_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1669,6 +1755,8 @@ int inverters_generalerrorbits_err_inverter1_short_circuit_enum_to_string(enum C
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SHORT_CIRCUIT_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SHORT_CIRCUIT_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1679,6 +1767,8 @@ int inverters_generalerrorbits_err_inverter2_short_circuit_enum_to_string(enum C
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SHORT_CIRCUIT_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SHORT_CIRCUIT_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1689,6 +1779,8 @@ int inverters_generalerrorbits_err_inverter3_short_circuit_enum_to_string(enum C
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SHORT_CIRCUIT_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SHORT_CIRCUIT_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1699,6 +1791,8 @@ int inverters_generalerrorbits_err_inverter4_short_circuit_enum_to_string(enum C
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SHORT_CIRCUIT_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SHORT_CIRCUIT_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1709,6 +1803,8 @@ int inverters_generalerrorbits_err_inverter1_sum_phase_currents_enum_to_string(e
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SUM_PHASE_CURRENTS_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SUM_PHASE_CURRENTS_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1719,6 +1815,8 @@ int inverters_generalerrorbits_err_inverter2_sum_phase_currents_enum_to_string(e
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SUM_PHASE_CURRENTS_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SUM_PHASE_CURRENTS_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1729,6 +1827,8 @@ int inverters_generalerrorbits_err_inverter3_sum_phase_currents_enum_to_string(e
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SUM_PHASE_CURRENTS_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SUM_PHASE_CURRENTS_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1739,6 +1839,8 @@ int inverters_generalerrorbits_err_inverter4_sum_phase_currents_enum_to_string(e
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SUM_PHASE_CURRENTS_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SUM_PHASE_CURRENTS_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1749,6 +1851,8 @@ int inverters_generalerrorbits_err_inverter1_internal_fault_enum_to_string(enum 
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_INTERNAL_FAULT_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_INTERNAL_FAULT_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1759,6 +1863,8 @@ int inverters_generalerrorbits_err_inverter2_internal_fault_enum_to_string(enum 
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_INTERNAL_FAULT_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_INTERNAL_FAULT_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1769,6 +1875,8 @@ int inverters_generalerrorbits_err_inverter3_internal_fault_enum_to_string(enum 
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_INTERNAL_FAULT_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_INTERNAL_FAULT_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1779,6 +1887,8 @@ int inverters_generalerrorbits_err_inverter4_internal_fault_enum_to_string(enum 
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT");
         case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_INTERNAL_FAULT_NO_ERROR:
             return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_INTERNAL_FAULT_NO_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1794,6 +1904,8 @@ int inverters_inverter4outbounda_inverterstate_enum_to_string(enum CanInvertersI
             return sprintf(buffer, "CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_DRIVE");
         case CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_IDLE:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_IDLE");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1804,6 +1916,8 @@ int inverters_inverter4outbounda_inverterready_enum_to_string(enum CanInvertersI
             return sprintf(buffer, "CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_READY");
         case CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_NOTREADY:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_NOTREADY");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1814,6 +1928,8 @@ int inverters_inverter4outbounda_deratingindication_enum_to_string(enum CanInver
             return sprintf(buffer, "CAN_INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
         case CAN_INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1829,6 +1945,8 @@ int inverters_inverter3outbounda_inverterstate_enum_to_string(enum CanInvertersI
             return sprintf(buffer, "CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_DRIVE");
         case CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_IDLE:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_IDLE");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1839,6 +1957,8 @@ int inverters_inverter3outbounda_inverterready_enum_to_string(enum CanInvertersI
             return sprintf(buffer, "CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_READY");
         case CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_NOTREADY:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_NOTREADY");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1849,6 +1969,8 @@ int inverters_inverter3outbounda_deratingindication_enum_to_string(enum CanInver
             return sprintf(buffer, "CAN_INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
         case CAN_INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1864,6 +1986,8 @@ int inverters_inverter2outbounda_inverterstate_enum_to_string(enum CanInvertersI
             return sprintf(buffer, "CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_DRIVE");
         case CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_IDLE:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_IDLE");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1874,6 +1998,8 @@ int inverters_inverter2outbounda_inverterready_enum_to_string(enum CanInvertersI
             return sprintf(buffer, "CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_READY");
         case CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_NOTREADY:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_NOTREADY");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1884,6 +2010,8 @@ int inverters_inverter2outbounda_deratingindication_enum_to_string(enum CanInver
             return sprintf(buffer, "CAN_INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
         case CAN_INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1895,6 +2023,8 @@ int inverters_generaloutbound_dclinkgood12_enum_to_string(enum CanInvertersGener
             return sprintf(buffer, "CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD12_DCLINK_VOLTAGE_GOOD_FOR_INV1_2");
         case CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD12_DCLINK_VOLTAGE_LOW_FOR_INV1_2:
             return sprintf(buffer, "CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD12_DCLINK_VOLTAGE_LOW_FOR_INV1_2");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1905,6 +2035,8 @@ int inverters_generaloutbound_dclinkgood34_enum_to_string(enum CanInvertersGener
             return sprintf(buffer, "CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD34_DCLINK_VOLTAGE_GOOD_FOR_INV3_4");
         case CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD34_DCLINK_VOLTAGE_LOW_FOR_INV3_4:
             return sprintf(buffer, "CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD34_DCLINK_VOLTAGE_LOW_FOR_INV3_4");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1915,6 +2047,8 @@ int inverters_generaloutbound_mirrorcontrolenable_enum_to_string(enum CanInverte
             return sprintf(buffer, "CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLENABLE_CONDITION_FULFILLED");
         case CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLENABLE_CONTROL_DISABLED:
             return sprintf(buffer, "CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLENABLE_CONTROL_DISABLED");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1925,6 +2059,8 @@ int inverters_generaloutbound_mirrorcontroldisable_enum_to_string(enum CanInvert
             return sprintf(buffer, "CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLDISABLE_CONTROL_DISABLED");
         case CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLDISABLE_CONDITION_FULFILLED:
             return sprintf(buffer, "CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLDISABLE_CONDITION_FULFILLED");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1940,6 +2076,8 @@ int inverters_inverter1outbounda_inverterstate_enum_to_string(enum CanInvertersI
             return sprintf(buffer, "CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_DRIVE");
         case CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_IDLE:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_IDLE");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1950,6 +2088,8 @@ int inverters_inverter1outbounda_inverterready_enum_to_string(enum CanInvertersI
             return sprintf(buffer, "CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_READY");
         case CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_NOTREADY:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_NOTREADY");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1960,6 +2100,8 @@ int inverters_inverter1outbounda_deratingindication_enum_to_string(enum CanInver
             return sprintf(buffer, "CAN_INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
         case CAN_INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1971,6 +2113,8 @@ int inverters_inverter4setpoints_enableinverter_enum_to_string(enum CanInverters
             return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL");
         case CAN_INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1981,6 +2125,8 @@ int inverters_inverter4setpoints_reseterror_enum_to_string(enum CanInvertersInve
             return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_RESETERROR_RESET_ERROR");
         case CAN_INVERTERS_INVERTER4SETPOINTS_RESETERROR_:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_RESETERROR_");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1991,6 +2137,8 @@ int inverters_inverter4setpoints_ascallowed_enum_to_string(enum CanInvertersInve
             return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_ASCALLOWED_ALLOWED");
         case CAN_INVERTERS_INVERTER4SETPOINTS_ASCALLOWED_NOT_ALLOWED:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_ASCALLOWED_NOT_ALLOWED");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2001,6 +2149,8 @@ int inverters_inverter4setpoints_currentcontrol_enum_to_string(enum CanInverters
             return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL");
         case CAN_INVERTERS_INVERTER4SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2011,6 +2161,8 @@ int inverters_inverter4setpoints_ackerr_enum_to_string(enum CanInvertersInverter
             return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE");
         case CAN_INVERTERS_INVERTER4SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2022,6 +2174,8 @@ int inverters_inverter3setpoints_enableinverter_enum_to_string(enum CanInverters
             return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL");
         case CAN_INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2032,6 +2186,8 @@ int inverters_inverter3setpoints_reseterror_enum_to_string(enum CanInvertersInve
             return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_RESETERROR_RESET_ERROR");
         case CAN_INVERTERS_INVERTER3SETPOINTS_RESETERROR_:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_RESETERROR_");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2042,6 +2198,8 @@ int inverters_inverter3setpoints_ascallowed_enum_to_string(enum CanInvertersInve
             return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_ASCALLOWED_ALLOWED");
         case CAN_INVERTERS_INVERTER3SETPOINTS_ASCALLOWED_NOT_ALLOWED:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_ASCALLOWED_NOT_ALLOWED");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2052,6 +2210,8 @@ int inverters_inverter3setpoints_currentcontrol_enum_to_string(enum CanInverters
             return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL");
         case CAN_INVERTERS_INVERTER3SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2062,6 +2222,8 @@ int inverters_inverter3setpoints_ackerr_enum_to_string(enum CanInvertersInverter
             return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE");
         case CAN_INVERTERS_INVERTER3SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2073,6 +2235,8 @@ int inverters_inverter2setpoints_enableinverter_enum_to_string(enum CanInverters
             return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL");
         case CAN_INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2083,6 +2247,8 @@ int inverters_inverter2setpoints_reseterror_enum_to_string(enum CanInvertersInve
             return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_RESETERROR_RESET_ERROR");
         case CAN_INVERTERS_INVERTER2SETPOINTS_RESETERROR_:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_RESETERROR_");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2093,6 +2259,8 @@ int inverters_inverter2setpoints_ascallowed_enum_to_string(enum CanInvertersInve
             return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_ASCALLOWED_ALLOWED");
         case CAN_INVERTERS_INVERTER2SETPOINTS_ASCALLOWED_NOT_ALLOWED:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_ASCALLOWED_NOT_ALLOWED");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2103,6 +2271,8 @@ int inverters_inverter2setpoints_currentcontrol_enum_to_string(enum CanInverters
             return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL");
         case CAN_INVERTERS_INVERTER2SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2113,6 +2283,8 @@ int inverters_inverter2setpoints_ackerr_enum_to_string(enum CanInvertersInverter
             return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE");
         case CAN_INVERTERS_INVERTER2SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2124,6 +2296,8 @@ int inverters_inverter1setpoints_enableinverter_enum_to_string(enum CanInverters
             return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL");
         case CAN_INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2134,6 +2308,8 @@ int inverters_inverter1setpoints_reseterror_enum_to_string(enum CanInvertersInve
             return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_RESETERROR_RESET_ERROR");
         case CAN_INVERTERS_INVERTER1SETPOINTS_RESETERROR_:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_RESETERROR_");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2144,6 +2320,8 @@ int inverters_inverter1setpoints_ascallowed_enum_to_string(enum CanInvertersInve
             return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_ASCALLOWED_ALLOWED");
         case CAN_INVERTERS_INVERTER1SETPOINTS_ASCALLOWED_NOT_ALLOWED:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_ASCALLOWED_NOT_ALLOWED");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2154,6 +2332,8 @@ int inverters_inverter1setpoints_currentcontrol_enum_to_string(enum CanInverters
             return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL");
         case CAN_INVERTERS_INVERTER1SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2164,6 +2344,8 @@ int inverters_inverter1setpoints_ackerr_enum_to_string(enum CanInvertersInverter
             return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE");
         case CAN_INVERTERS_INVERTER1SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED:
             return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;

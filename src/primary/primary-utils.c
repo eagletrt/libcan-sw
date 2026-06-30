@@ -1,6 +1,6 @@
 #include "primary-utils.h"
 
-int primary_fields_string_from_id(CanPrimaryMessageFrameId id, char **v, size_t fields_size, size_t string_size) {
+int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, size_t fields_size, size_t string_size) {
     switch (id) {
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_VERSION:
@@ -302,16 +302,20 @@ int primary_fields_string_from_id(CanPrimaryMessageFrameId id, char **v, size_t 
             snprintf(v[0], string_size, STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS_TARGETSTATUS);
             snprintf(v[1], string_size, STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS_THRESHOLD);
             return 0;
+        default:
+            break;
     }
     return 0;
 }
 int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string_size) {
     switch (enum_id) {
+        default:
+            break;
     }
     return 0;
 }
 
-int primary_serialize_from_string(CanPrimaryMessageFrameId id, char *s, uint8_t *data, size_t *size) {
+int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uint8_t *data, size_t *size) {
     switch (id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_VERSION: {
             union CanPrimaryMessages tmp;
@@ -1281,12 +1285,14 @@ int primary_serialize_from_string(CanPrimaryMessageFrameId id, char *s, uint8_t 
             *size = (size_t)can_primary_byte_size_steering_wheel_set_hv_bms_balancing_status;
             return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS, &tmp, data);
         }
+        default:
+            break;
     }
 
     return 0;
 }
 
-int primary_n_fields_from_id(CanPrimaryMessageFrameId id) {
+int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id) {
     switch (id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_VERSION:
             return 2;
@@ -1384,11 +1390,13 @@ int primary_n_fields_from_id(CanPrimaryMessageFrameId id) {
             return 1;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS:
             return 2;
+        default:
+            break;
     }
 
     return 0;
 }
-int primary_fields_types_from_id(CanPrimaryMessageFrameId id, int *fields_types, int fields_types_size) {
+int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_types, int fields_types_size) {
     switch (id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_VERSION:
             if (fields_types_size < 2)
@@ -1658,6 +1666,8 @@ int primary_fields_types_from_id(CanPrimaryMessageFrameId id, int *fields_types,
             fields_types[0] = e_primary_uint8_t;
             fields_types[1] = e_primary_uint16_t;
             return 2;
+        default:
+            break;
     }
     return 0;
 }
@@ -1674,6 +1684,8 @@ int primary_telemetry_status_name_enum_to_string(enum CanPrimaryTelemetryStatusN
             return sprintf(buffer, "CAN_PRIMARY_TELEMETRY_STATUS_NAME_RUN");
         case CAN_PRIMARY_TELEMETRY_STATUS_NAME_ERROR:
             return sprintf(buffer, "CAN_PRIMARY_TELEMETRY_STATUS_NAME_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1709,6 +1721,8 @@ int primary_ecu_status_name_enum_to_string(enum CanPrimaryEcuStatusName value, c
             return sprintf(buffer, "CAN_PRIMARY_ECU_STATUS_NAME_RE_ENABLE_INV_DRIVE");
         case CAN_PRIMARY_ECU_STATUS_NAME_WAIT_TS_DISCHARGE:
             return sprintf(buffer, "CAN_PRIMARY_ECU_STATUS_NAME_WAIT_TS_DISCHARGE");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1724,6 +1738,8 @@ int primary_pedals_status_name_enum_to_string(enum CanPrimaryPedalsStatusName va
             return sprintf(buffer, "CAN_PRIMARY_PEDALS_STATUS_NAME_ERROR");
         case CAN_PRIMARY_PEDALS_STATUS_NAME_FLASH:
             return sprintf(buffer, "CAN_PRIMARY_PEDALS_STATUS_NAME_FLASH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1739,6 +1755,8 @@ int primary_pedals_throttle_status_enum_to_string(enum CanPrimaryPedalsThrottleS
             return sprintf(buffer, "CAN_PRIMARY_PEDALS_THROTTLE_STATUS_IMPLAUSIBILITY_ERROR");
         case CAN_PRIMARY_PEDALS_THROTTLE_STATUS_CALLBACK_ERROR:
             return sprintf(buffer, "CAN_PRIMARY_PEDALS_THROTTLE_STATUS_CALLBACK_ERROR");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1760,6 +1778,8 @@ int primary_hv_bms_status_name_enum_to_string(enum CanPrimaryHvBmsStatusName val
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_STATUS_NAME_WAIT_AIRP_CLOSE");
         case CAN_PRIMARY_HV_BMS_STATUS_NAME_TS_ON:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_STATUS_NAME_TS_ON");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1779,6 +1799,8 @@ int primary_hv_bms_cellboard_version_id_enum_to_string(enum CanPrimaryHvBmsCellb
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_4");
         case CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_5:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_5");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1798,6 +1820,8 @@ int primary_hv_bms_flash_cellboardid_enum_to_string(enum CanPrimaryHvBmsFlashCel
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_4");
         case CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_5:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_5");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1817,6 +1841,8 @@ int primary_hv_bms_balancing_status_cellboardid_enum_to_string(enum CanPrimaryHv
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_4");
         case CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_5:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_5");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1836,6 +1862,8 @@ int primary_hv_bms_cellboard_voltages_cellboardid_enum_to_string(enum CanPrimary
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_4");
         case CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_5:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_5");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1855,6 +1883,8 @@ int primary_hv_bms_cellboard_temperatures_cellboardid_enum_to_string(enum CanPri
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_4");
         case CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_5:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_5");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1874,6 +1904,8 @@ int primary_hv_bms_imd_status_enum_to_string(enum CanPrimaryHvBmsImdStatus value
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_IMD_STATUS_DEVICE_ERROR");
         case CAN_PRIMARY_HV_BMS_IMD_STATUS_EARTH_FAULT:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_IMD_STATUS_EARTH_FAULT");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1887,6 +1919,8 @@ int primary_hv_bms_feedback_status_implausibility_enum_to_string(enum CanPrimary
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1899,6 +1933,8 @@ int primary_hv_bms_feedback_status_imdcockpit_enum_to_string(enum CanPrimaryHvBm
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1911,6 +1947,8 @@ int primary_hv_bms_feedback_status_tsalgreenfaultlatched_enum_to_string(enum Can
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1923,6 +1961,8 @@ int primary_hv_bms_feedback_status_bmscockpit_enum_to_string(enum CanPrimaryHvBm
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1935,6 +1975,8 @@ int primary_hv_bms_feedback_status_extlatched_enum_to_string(enum CanPrimaryHvBm
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1947,6 +1989,8 @@ int primary_hv_bms_feedback_status_tsalgreen_enum_to_string(enum CanPrimaryHvBms
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1959,6 +2003,8 @@ int primary_hv_bms_feedback_status_tsover60v_enum_to_string(enum CanPrimaryHvBms
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1971,6 +2017,8 @@ int primary_hv_bms_feedback_status_airnstatus_enum_to_string(enum CanPrimaryHvBm
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1983,6 +2031,8 @@ int primary_hv_bms_feedback_status_airpstatus_enum_to_string(enum CanPrimaryHvBm
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -1995,6 +2045,8 @@ int primary_hv_bms_feedback_status_airpgate_enum_to_string(enum CanPrimaryHvBmsF
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2007,6 +2059,8 @@ int primary_hv_bms_feedback_status_airngate_enum_to_string(enum CanPrimaryHvBmsF
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2019,6 +2073,8 @@ int primary_hv_bms_feedback_status_prechargestatus_enum_to_string(enum CanPrimar
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2031,6 +2087,8 @@ int primary_hv_bms_feedback_status_tspover60v_enum_to_string(enum CanPrimaryHvBm
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2043,6 +2101,8 @@ int primary_hv_bms_feedback_status_imdfault_enum_to_string(enum CanPrimaryHvBmsF
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2055,6 +2115,8 @@ int primary_hv_bms_feedback_status_checkmux_enum_to_string(enum CanPrimaryHvBmsF
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2067,6 +2129,8 @@ int primary_hv_bms_feedback_status_sdend_enum_to_string(enum CanPrimaryHvBmsFeed
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2079,6 +2143,8 @@ int primary_hv_bms_feedback_status_sdout_enum_to_string(enum CanPrimaryHvBmsFeed
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2091,6 +2157,8 @@ int primary_hv_bms_feedback_status_sdin_enum_to_string(enum CanPrimaryHvBmsFeedb
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2103,6 +2171,8 @@ int primary_hv_bms_feedback_status_sdbms_enum_to_string(enum CanPrimaryHvBmsFeed
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2115,6 +2185,8 @@ int primary_hv_bms_feedback_status_sdimd_enum_to_string(enum CanPrimaryHvBmsFeed
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_ERROR");
         case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_HIGH:
             return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_HIGH");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
@@ -2128,6 +2200,8 @@ int primary_steering_wheel_set_ecu_status_targetstatus_enum_to_string(enum CanPr
             return sprintf(buffer, "CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_READY");
         case CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_DRIVE:
             return sprintf(buffer, "CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_DRIVE");
+        default:
+            break;
     }
     sprintf(buffer, CANLIB_UNKNOWN);
     return -1;

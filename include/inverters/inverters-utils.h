@@ -336,7 +336,7 @@ enum inverters_types_id {
  * 
  * @return 0 if ok 1 otherwise
 */
-int inverters_fields_string_from_id(CanInvertersMessageFrameId id, char **v, size_t fields_size, size_t string_size);
+int inverters_fields_string_from_id(enum CanInvertersMessageFrameId id, char **v, size_t fields_size, size_t string_size);
 
 /**
  * @brief get the fields of an enum given the id of the enum (get the id from fields_types_from_id)
@@ -360,7 +360,7 @@ int inverters_enum_fields(int enum_id, char **v, size_t fields_size, size_t stri
  * 
  * @return Size of packed data, or negative error code.
 */
-int inverters_serialize_from_string(CanInvertersMessageFrameId id, char *s, uint8_t *data, size_t *size);
+int inverters_serialize_from_string(enum CanInvertersMessageFrameId id, char *s, uint8_t *data, size_t *size);
 
 /**
  * @brief get the number of signals in the message
@@ -369,7 +369,7 @@ int inverters_serialize_from_string(CanInvertersMessageFrameId id, char *s, uint
  * 
  * @return return the number of the signals
 */
-int inverters_n_fields_from_id(CanInvertersMessageFrameId id);
+int inverters_n_fields_from_id(enum CanInvertersMessageFrameId id);
 
 /**
  * @brief get the types of the signals in the message
@@ -380,7 +380,7 @@ int inverters_n_fields_from_id(CanInvertersMessageFrameId id);
  * 
  * @return the number of types set, 0 if the id is invalid or fields_types_size is too small
 */
-int inverters_fields_types_from_id(CanInvertersMessageFrameId id, int *fields_types, int fields_types_size);
+int inverters_fields_types_from_id(enum CanInvertersMessageFrameId id, int *fields_types, int fields_types_size);
 
 /**
  * @brief get the fields of an enum given the name of the message and the name of the signal
