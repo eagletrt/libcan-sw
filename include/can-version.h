@@ -18,6 +18,6 @@ constexpr uint32_t can_version_minor = 0U;
 constexpr uint32_t can_version_patch = 1U;
 
 /*! Library generation timestamp */
-constexpr uint64_t can_generation_time = 1782895573ULL;
+constexpr uint64_t can_generation_time = 1782930745ULL;
 
 #endif // CAN_VERSION_H
