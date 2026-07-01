@@ -1,0 +1,119 @@
+name: Generate Library
+
+on:
+  push:
+    paths:
+      - "networks/**/*"
+      - "!networks/README.md"
+      - "!networks/schema.json"
+      - ".github/**/*"
+    branches:
+      - generator
+
+  workflow_dispatch:
+    inputs:
+      force_bump:
+        description: "Force minimum bump level (use when cangen-sw-tools changes)"
+        required: false
+        default: "none"
+        type: choice
+        options: [none, patch, minor, major]
+
+permissions:
+  contents: write
+
+jobs:
+  generate-library:
+    runs-on:
+      group: ci-runners
+      labels: Linux
+
+    steps:
+      - name: Checkout generator branch
+        uses: actions/checkout@v4
+        with:
+          ref: generator
+          path: generator
+
+      - name: Checkout master branch
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          path: master
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up Protobuf
+        run: sudo apt-get install -y protobuf-compiler
+
+      - name: Configure SSH key
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.CANGEN_SSH_KEY }}
+
+      - name: Clone cangen repository
+        run: |
+          rm -rf cangen-sw-tools
+          git clone --branch dev --depth 1 git@github.com:eagletrt/cangen-sw-tools.git
+
+      - name: Install Poetry
+        run: pip install poetry==2.4.1
+
+      - name: Install dependencies
+        working-directory: ./cangen-sw-tools
+        run: poetry install --no-interaction --no-root
+
+      - name: Save previous version and DBC files
+        run: |
+          if [ -f "./master/library.json" ] && command -v jq &> /dev/null; then
+            PREV_VERSION=$(jq -r '.version' ./master/library.json)
+          else
+            PREV_VERSION="0.0.1"
+          fi
+          echo "PREV_VERSION=$PREV_VERSION" >> $GITHUB_ENV
+
+          cp -r ./master/dbc /tmp/prev_dbc 2>/dev/null || mkdir -p /tmp/prev_dbc
+
+      - name: Clean old generated files
+        working-directory: ./master
+        run: |
+          rm -rf ./networks/**/
+          rm -rf ./include/**/
+          rm -rf .src/**/
+          rm -rf ./dbc/**/
+
+      - name: Update networks
+        working-directory: ./master
+        run: cp -r ../generator/networks/*/ ./networks/
+
+      - name: Generate library with auto-versioning
+        working-directory: ./cangen-sw-tools
+        run: |
+
+          FORCE="${{ github.event.inputs.force_bump || 'none' }}"
+          FORCE_ARG=$( [ "$FORCE" != "none" ] && echo "--force-bump $FORCE" || echo "" )
+
+          python cangen.py run \
+            -i ../generator/networks \
+            -o ../master/ \
+            --prev-dbc /tmp/prev_dbc \
+            --prev-version "$PREV_VERSION" \
+            $FORCE_ARG
+
+      - name: Commit and push changes
+        working-directory: ./master
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add .
+
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: auto-generated library update"
+            git push origin master
+          fi
