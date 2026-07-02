@@ -1,4 +1,4 @@
-#include "inverters-utils.h"
+#include "inverters/inverters-utils.h"
 
 int inverters_fields_string_from_id(enum CanInvertersMessageFrameId id, char **v, size_t fields_size, size_t string_size) {
     switch (id) {
@@ -1293,1060 +1293,2384 @@ int inverters_fields_types_from_id(enum CanInvertersMessageFrameId id, int *fiel
     }
     return 0;
 }
-int inverters_generalerrorbits_err_controldisabled_enum_to_string(enum CanInvertersGeneralerrorbitsErrControldisabled value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_ENABLE_LOW_OR_DISABLE_HIGH:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_ENABLE_LOW_OR_DISABLE_HIGH");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_NO_ERROR");
+bool inverters_id_is_message(enum CanInvertersMessageFrameId id) {
+    switch (id) {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS:
+            return true;
         default:
-            break;
+            return false;
     }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
 }
-int inverters_generalerrorbits_err_lv_supply_enum_to_string(enum CanInvertersGeneralerrorbitsErrLvSupply value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_SUPPLY_INSUFFICIENT:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_SUPPLY_INSUFFICIENT");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_generalerrorbits_to_string(struct CanInvertersGeneralerrorbits message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.err_controldisabled,
+        message.err_lv_supply,
+        message.err_inverter1_2_dc_undervoltage,
+        message.err_inverter3_4_dc_undervoltage,
+        message.err_inverter1_2_dc_overvoltage,
+        message.err_inverter3_4_dc_overvoltage,
+        message.err_inverter1_timeout_comm,
+        message.err_inverter2_timeout_comm,
+        message.err_inverter3_timeout_comm,
+        message.err_inverter4_timeout_comm,
+        message.err_inverter1_disable_under_load,
+        message.err_inverter2_disable_under_load,
+        message.err_inverter3_disable_under_load,
+        message.err_inverter4_disable_under_load,
+        message.err_inverter1_position_sensor,
+        message.err_inverter2_position_sensor,
+        message.err_inverter3_position_sensor,
+        message.err_inverter4_position_sensor,
+        message.err_inverter1_motortemperature,
+        message.err_inverter2_motortemperature,
+        message.err_inverter3_motortemperature,
+        message.err_inverter4_motortemperature,
+        message.err_inverter1_overtemperature,
+        message.err_inverter2_overtemperature,
+        message.err_inverter3_overtemperature,
+        message.err_inverter4_overtemperature,
+        message.err_inverter1_overspeed,
+        message.err_inverter2_overspeed,
+        message.err_inverter3_overspeed,
+        message.err_inverter4_overspeed,
+        message.err_inverter1_controlerror,
+        message.err_inverter2_controlerror,
+        message.err_inverter3_controlerror,
+        message.err_inverter4_controlerror,
+        message.err_inverter1_overcurrent,
+        message.err_inverter2_overcurrent,
+        message.err_inverter3_overcurrent,
+        message.err_inverter4_overcurrent,
+        message.err_inverter1_short_circuit,
+        message.err_inverter2_short_circuit,
+        message.err_inverter3_short_circuit,
+        message.err_inverter4_short_circuit,
+        message.err_inverter1_sum_phase_currents,
+        message.err_inverter2_sum_phase_currents,
+        message.err_inverter3_sum_phase_currents,
+        message.err_inverter4_sum_phase_currents,
+        message.err_inverter1_internal_fault,
+        message.err_inverter2_internal_fault,
+        message.err_inverter3_internal_fault,
+        message.err_inverter4_internal_fault
+
+    );
 }
-int inverters_generalerrorbits_err_inverter1_2_dc_undervoltage_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter12DcUndervoltage value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE_UNDERVOLTAGE_OCCURED:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE_UNDERVOLTAGE_OCCURED");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_generalerrorbits_to_string_file(struct CanInvertersGeneralerrorbits message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.err_controldisabled,
+        message.err_lv_supply,
+        message.err_inverter1_2_dc_undervoltage,
+        message.err_inverter3_4_dc_undervoltage,
+        message.err_inverter1_2_dc_overvoltage,
+        message.err_inverter3_4_dc_overvoltage,
+        message.err_inverter1_timeout_comm,
+        message.err_inverter2_timeout_comm,
+        message.err_inverter3_timeout_comm,
+        message.err_inverter4_timeout_comm,
+        message.err_inverter1_disable_under_load,
+        message.err_inverter2_disable_under_load,
+        message.err_inverter3_disable_under_load,
+        message.err_inverter4_disable_under_load,
+        message.err_inverter1_position_sensor,
+        message.err_inverter2_position_sensor,
+        message.err_inverter3_position_sensor,
+        message.err_inverter4_position_sensor,
+        message.err_inverter1_motortemperature,
+        message.err_inverter2_motortemperature,
+        message.err_inverter3_motortemperature,
+        message.err_inverter4_motortemperature,
+        message.err_inverter1_overtemperature,
+        message.err_inverter2_overtemperature,
+        message.err_inverter3_overtemperature,
+        message.err_inverter4_overtemperature,
+        message.err_inverter1_overspeed,
+        message.err_inverter2_overspeed,
+        message.err_inverter3_overspeed,
+        message.err_inverter4_overspeed,
+        message.err_inverter1_controlerror,
+        message.err_inverter2_controlerror,
+        message.err_inverter3_controlerror,
+        message.err_inverter4_controlerror,
+        message.err_inverter1_overcurrent,
+        message.err_inverter2_overcurrent,
+        message.err_inverter3_overcurrent,
+        message.err_inverter4_overcurrent,
+        message.err_inverter1_short_circuit,
+        message.err_inverter2_short_circuit,
+        message.err_inverter3_short_circuit,
+        message.err_inverter4_short_circuit,
+        message.err_inverter1_sum_phase_currents,
+        message.err_inverter2_sum_phase_currents,
+        message.err_inverter3_sum_phase_currents,
+        message.err_inverter4_sum_phase_currents,
+        message.err_inverter1_internal_fault,
+        message.err_inverter2_internal_fault,
+        message.err_inverter3_internal_fault,
+        message.err_inverter4_internal_fault
+
+    );
 }
-int inverters_generalerrorbits_err_inverter3_4_dc_undervoltage_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter34DcUndervoltage value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_UNDERVOLTAGE_UNDERVOLTAGE_OCCURED:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_UNDERVOLTAGE_UNDERVOLTAGE_OCCURED");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_UNDERVOLTAGE_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_UNDERVOLTAGE_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_generalerrorbits_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "err_controldisabled"
+        ","
+        "err_lv_supply"
+        ","
+        "err_inverter1_2_dc_undervoltage"
+        ","
+        "err_inverter3_4_dc_undervoltage"
+        ","
+        "err_inverter1_2_dc_overvoltage"
+        ","
+        "err_inverter3_4_dc_overvoltage"
+        ","
+        "err_inverter1_timeout_comm"
+        ","
+        "err_inverter2_timeout_comm"
+        ","
+        "err_inverter3_timeout_comm"
+        ","
+        "err_inverter4_timeout_comm"
+        ","
+        "err_inverter1_disable_under_load"
+        ","
+        "err_inverter2_disable_under_load"
+        ","
+        "err_inverter3_disable_under_load"
+        ","
+        "err_inverter4_disable_under_load"
+        ","
+        "err_inverter1_position_sensor"
+        ","
+        "err_inverter2_position_sensor"
+        ","
+        "err_inverter3_position_sensor"
+        ","
+        "err_inverter4_position_sensor"
+        ","
+        "err_inverter1_motortemperature"
+        ","
+        "err_inverter2_motortemperature"
+        ","
+        "err_inverter3_motortemperature"
+        ","
+        "err_inverter4_motortemperature"
+        ","
+        "err_inverter1_overtemperature"
+        ","
+        "err_inverter2_overtemperature"
+        ","
+        "err_inverter3_overtemperature"
+        ","
+        "err_inverter4_overtemperature"
+        ","
+        "err_inverter1_overspeed"
+        ","
+        "err_inverter2_overspeed"
+        ","
+        "err_inverter3_overspeed"
+        ","
+        "err_inverter4_overspeed"
+        ","
+        "err_inverter1_controlerror"
+        ","
+        "err_inverter2_controlerror"
+        ","
+        "err_inverter3_controlerror"
+        ","
+        "err_inverter4_controlerror"
+        ","
+        "err_inverter1_overcurrent"
+        ","
+        "err_inverter2_overcurrent"
+        ","
+        "err_inverter3_overcurrent"
+        ","
+        "err_inverter4_overcurrent"
+        ","
+        "err_inverter1_short_circuit"
+        ","
+        "err_inverter2_short_circuit"
+        ","
+        "err_inverter3_short_circuit"
+        ","
+        "err_inverter4_short_circuit"
+        ","
+        "err_inverter1_sum_phase_currents"
+        ","
+        "err_inverter2_sum_phase_currents"
+        ","
+        "err_inverter3_sum_phase_currents"
+        ","
+        "err_inverter4_sum_phase_currents"
+        ","
+        "err_inverter1_internal_fault"
+        ","
+        "err_inverter2_internal_fault"
+        ","
+        "err_inverter3_internal_fault"
+        ","
+        "err_inverter4_internal_fault"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter1_2_dc_overvoltage_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter12DcOvervoltage value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_OVERVOLTAGE_OVERVOLTAGE_OCCURED_700V:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_OVERVOLTAGE_OVERVOLTAGE_OCCURED_700V");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_OVERVOLTAGE_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_OVERVOLTAGE_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_generalerrorbits_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "err_controldisabled"
+        ","
+        "err_lv_supply"
+        ","
+        "err_inverter1_2_dc_undervoltage"
+        ","
+        "err_inverter3_4_dc_undervoltage"
+        ","
+        "err_inverter1_2_dc_overvoltage"
+        ","
+        "err_inverter3_4_dc_overvoltage"
+        ","
+        "err_inverter1_timeout_comm"
+        ","
+        "err_inverter2_timeout_comm"
+        ","
+        "err_inverter3_timeout_comm"
+        ","
+        "err_inverter4_timeout_comm"
+        ","
+        "err_inverter1_disable_under_load"
+        ","
+        "err_inverter2_disable_under_load"
+        ","
+        "err_inverter3_disable_under_load"
+        ","
+        "err_inverter4_disable_under_load"
+        ","
+        "err_inverter1_position_sensor"
+        ","
+        "err_inverter2_position_sensor"
+        ","
+        "err_inverter3_position_sensor"
+        ","
+        "err_inverter4_position_sensor"
+        ","
+        "err_inverter1_motortemperature"
+        ","
+        "err_inverter2_motortemperature"
+        ","
+        "err_inverter3_motortemperature"
+        ","
+        "err_inverter4_motortemperature"
+        ","
+        "err_inverter1_overtemperature"
+        ","
+        "err_inverter2_overtemperature"
+        ","
+        "err_inverter3_overtemperature"
+        ","
+        "err_inverter4_overtemperature"
+        ","
+        "err_inverter1_overspeed"
+        ","
+        "err_inverter2_overspeed"
+        ","
+        "err_inverter3_overspeed"
+        ","
+        "err_inverter4_overspeed"
+        ","
+        "err_inverter1_controlerror"
+        ","
+        "err_inverter2_controlerror"
+        ","
+        "err_inverter3_controlerror"
+        ","
+        "err_inverter4_controlerror"
+        ","
+        "err_inverter1_overcurrent"
+        ","
+        "err_inverter2_overcurrent"
+        ","
+        "err_inverter3_overcurrent"
+        ","
+        "err_inverter4_overcurrent"
+        ","
+        "err_inverter1_short_circuit"
+        ","
+        "err_inverter2_short_circuit"
+        ","
+        "err_inverter3_short_circuit"
+        ","
+        "err_inverter4_short_circuit"
+        ","
+        "err_inverter1_sum_phase_currents"
+        ","
+        "err_inverter2_sum_phase_currents"
+        ","
+        "err_inverter3_sum_phase_currents"
+        ","
+        "err_inverter4_sum_phase_currents"
+        ","
+        "err_inverter1_internal_fault"
+        ","
+        "err_inverter2_internal_fault"
+        ","
+        "err_inverter3_internal_fault"
+        ","
+        "err_inverter4_internal_fault"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter3_4_dc_overvoltage_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter34DcOvervoltage value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_OVERVOLTAGE_OVERVOLTAGE_OCCURED_700V:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_OVERVOLTAGE_OVERVOLTAGE_OCCURED_700V");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_OVERVOLTAGE_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_OVERVOLTAGE_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter4outboundb_to_string(struct CanInvertersInverter4outboundb message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.idsetpoint,
+        message.idactual,
+        message.iqsetpoint,
+        message.iqactual,
+        message.speedactual
+
+    );
 }
-int inverters_generalerrorbits_err_inverter1_timeout_comm_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1TimeoutComm value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_TIMEOUT_COMM_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_TIMEOUT_COMM_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter4outboundb_to_string_file(struct CanInvertersInverter4outboundb message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.idsetpoint,
+        message.idactual,
+        message.iqsetpoint,
+        message.iqactual,
+        message.speedactual
+
+    );
 }
-int inverters_generalerrorbits_err_inverter2_timeout_comm_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2TimeoutComm value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_TIMEOUT_COMM_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_TIMEOUT_COMM_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter4outboundb_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "idsetpoint"
+        ","
+        "idactual"
+        ","
+        "iqsetpoint"
+        ","
+        "iqactual"
+        ","
+        "speedactual"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter3_timeout_comm_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3TimeoutComm value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_TIMEOUT_COMM_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_TIMEOUT_COMM_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter4outboundb_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "idsetpoint"
+        ","
+        "idactual"
+        ","
+        "iqsetpoint"
+        ","
+        "iqactual"
+        ","
+        "speedactual"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter4_timeout_comm_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4TimeoutComm value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_TIMEOUT_COMM_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_TIMEOUT_COMM_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter3outboundb_to_string(struct CanInvertersInverter3outboundb message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.idsetpoint,
+        message.idactual,
+        message.iqsetpoint,
+        message.iqactual,
+        message.speedactual
+
+    );
 }
-int inverters_generalerrorbits_err_inverter1_disable_under_load_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1DisableUnderLoad value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_DISABLE_UNDER_LOAD_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_DISABLE_UNDER_LOAD_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter3outboundb_to_string_file(struct CanInvertersInverter3outboundb message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.idsetpoint,
+        message.idactual,
+        message.iqsetpoint,
+        message.iqactual,
+        message.speedactual
+
+    );
 }
-int inverters_generalerrorbits_err_inverter2_disable_under_load_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2DisableUnderLoad value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_DISABLE_UNDER_LOAD_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_DISABLE_UNDER_LOAD_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter3outboundb_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "idsetpoint"
+        ","
+        "idactual"
+        ","
+        "iqsetpoint"
+        ","
+        "iqactual"
+        ","
+        "speedactual"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter3_disable_under_load_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3DisableUnderLoad value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_DISABLE_UNDER_LOAD_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_DISABLE_UNDER_LOAD_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter3outboundb_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "idsetpoint"
+        ","
+        "idactual"
+        ","
+        "iqsetpoint"
+        ","
+        "iqactual"
+        ","
+        "speedactual"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter4_disable_under_load_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4DisableUnderLoad value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_DISABLE_UNDER_LOAD_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_DISABLE_UNDER_LOAD_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter2outboundb_to_string(struct CanInvertersInverter2outboundb message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.idsetpoint,
+        message.idactual,
+        message.iqsetpoint,
+        message.iqactual,
+        message.speedactual
+
+    );
 }
-int inverters_generalerrorbits_err_inverter1_position_sensor_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1PositionSensor value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_POSITION_SENSOR_ERROR_POSITION_SENSOR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_POSITION_SENSOR_ERROR_POSITION_SENSOR");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_POSITION_SENSOR_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_POSITION_SENSOR_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter2outboundb_to_string_file(struct CanInvertersInverter2outboundb message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.idsetpoint,
+        message.idactual,
+        message.iqsetpoint,
+        message.iqactual,
+        message.speedactual
+
+    );
 }
-int inverters_generalerrorbits_err_inverter2_position_sensor_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2PositionSensor value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_POSITION_SENSOR_ERROR_POSITION_SENSOR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_POSITION_SENSOR_ERROR_POSITION_SENSOR");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_POSITION_SENSOR_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_POSITION_SENSOR_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter2outboundb_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "idsetpoint"
+        ","
+        "idactual"
+        ","
+        "iqsetpoint"
+        ","
+        "iqactual"
+        ","
+        "speedactual"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter3_position_sensor_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3PositionSensor value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_POSITION_SENSOR_ERROR_POSITION_SENSOR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_POSITION_SENSOR_ERROR_POSITION_SENSOR");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_POSITION_SENSOR_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_POSITION_SENSOR_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter2outboundb_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "idsetpoint"
+        ","
+        "idactual"
+        ","
+        "iqsetpoint"
+        ","
+        "iqactual"
+        ","
+        "speedactual"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter4_position_sensor_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4PositionSensor value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_POSITION_SENSOR_ERROR_POSITION_SENSOR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_POSITION_SENSOR_ERROR_POSITION_SENSOR");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_POSITION_SENSOR_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_POSITION_SENSOR_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter4outbounda_to_string(struct CanInvertersInverter4outbounda message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.inverterstate,
+        message.inverterready,
+        message.deratingindication,
+        message.deratingcurrent,
+        message.torqueactual,
+        message.torquesetpoint,
+        message.temperaturemotor,
+        message.temperaturepowerswitches
+
+    );
 }
-int inverters_generalerrorbits_err_inverter1_motortemperature_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1Motortemperature value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_MOTORTEMPERATURE_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_MOTORTEMPERATURE_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter4outbounda_to_string_file(struct CanInvertersInverter4outbounda message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.inverterstate,
+        message.inverterready,
+        message.deratingindication,
+        message.deratingcurrent,
+        message.torqueactual,
+        message.torquesetpoint,
+        message.temperaturemotor,
+        message.temperaturepowerswitches
+
+    );
 }
-int inverters_generalerrorbits_err_inverter2_motortemperature_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2Motortemperature value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_MOTORTEMPERATURE_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_MOTORTEMPERATURE_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter4outbounda_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "inverterstate"
+        ","
+        "inverterready"
+        ","
+        "deratingindication"
+        ","
+        "deratingcurrent"
+        ","
+        "torqueactual"
+        ","
+        "torquesetpoint"
+        ","
+        "temperaturemotor"
+        ","
+        "temperaturepowerswitches"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter3_motortemperature_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3Motortemperature value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_MOTORTEMPERATURE_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_MOTORTEMPERATURE_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter4outbounda_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "inverterstate"
+        ","
+        "inverterready"
+        ","
+        "deratingindication"
+        ","
+        "deratingcurrent"
+        ","
+        "torqueactual"
+        ","
+        "torquesetpoint"
+        ","
+        "temperaturemotor"
+        ","
+        "temperaturepowerswitches"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter4_motortemperature_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4Motortemperature value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_MOTORTEMPERATURE_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_MOTORTEMPERATURE_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter3outbounda_to_string(struct CanInvertersInverter3outbounda message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.inverterstate,
+        message.inverterready,
+        message.deratingindication,
+        message.deratingcurrent,
+        message.torqueactual,
+        message.torquesetpoint,
+        message.temperaturemotor,
+        message.temperaturepowerswitches
+
+    );
 }
-int inverters_generalerrorbits_err_inverter1_overtemperature_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1Overtemperature value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERTEMPERATURE_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERTEMPERATURE_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter3outbounda_to_string_file(struct CanInvertersInverter3outbounda message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.inverterstate,
+        message.inverterready,
+        message.deratingindication,
+        message.deratingcurrent,
+        message.torqueactual,
+        message.torquesetpoint,
+        message.temperaturemotor,
+        message.temperaturepowerswitches
+
+    );
 }
-int inverters_generalerrorbits_err_inverter2_overtemperature_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2Overtemperature value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERTEMPERATURE_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERTEMPERATURE_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter3outbounda_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "inverterstate"
+        ","
+        "inverterready"
+        ","
+        "deratingindication"
+        ","
+        "deratingcurrent"
+        ","
+        "torqueactual"
+        ","
+        "torquesetpoint"
+        ","
+        "temperaturemotor"
+        ","
+        "temperaturepowerswitches"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter3_overtemperature_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3Overtemperature value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERTEMPERATURE_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERTEMPERATURE_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter3outbounda_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "inverterstate"
+        ","
+        "inverterready"
+        ","
+        "deratingindication"
+        ","
+        "deratingcurrent"
+        ","
+        "torqueactual"
+        ","
+        "torquesetpoint"
+        ","
+        "temperaturemotor"
+        ","
+        "temperaturepowerswitches"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter4_overtemperature_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4Overtemperature value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERTEMPERATURE_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERTEMPERATURE_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter2outbounda_to_string(struct CanInvertersInverter2outbounda message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.inverterstate,
+        message.inverterready,
+        message.deratingindication,
+        message.deratingcurrent,
+        message.torqueactual,
+        message.torquesetpoint,
+        message.temperaturemotor,
+        message.temperaturepowerswitches
+
+    );
 }
-int inverters_generalerrorbits_err_inverter1_overspeed_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1Overspeed value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERSPEED_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERSPEED_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter2outbounda_to_string_file(struct CanInvertersInverter2outbounda message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.inverterstate,
+        message.inverterready,
+        message.deratingindication,
+        message.deratingcurrent,
+        message.torqueactual,
+        message.torquesetpoint,
+        message.temperaturemotor,
+        message.temperaturepowerswitches
+
+    );
 }
-int inverters_generalerrorbits_err_inverter2_overspeed_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2Overspeed value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERSPEED_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERSPEED_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter2outbounda_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "inverterstate"
+        ","
+        "inverterready"
+        ","
+        "deratingindication"
+        ","
+        "deratingcurrent"
+        ","
+        "torqueactual"
+        ","
+        "torquesetpoint"
+        ","
+        "temperaturemotor"
+        ","
+        "temperaturepowerswitches"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter3_overspeed_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3Overspeed value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERSPEED_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERSPEED_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter2outbounda_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "inverterstate"
+        ","
+        "inverterready"
+        ","
+        "deratingindication"
+        ","
+        "deratingcurrent"
+        ","
+        "torqueactual"
+        ","
+        "torquesetpoint"
+        ","
+        "temperaturemotor"
+        ","
+        "temperaturepowerswitches"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter4_overspeed_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4Overspeed value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERSPEED_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERSPEED_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_generaloutbound_to_string(struct CanInvertersGeneraloutbound message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.dclinkvoltage12actual,
+        message.dclinkvoltage34actual,
+        message.switchingfrequency,
+        message.dclinkgood12,
+        message.dclinkgood34,
+        message.mirrorcontrolenable,
+        message.mirrorcontroldisable
+
+    );
 }
-int inverters_generalerrorbits_err_inverter1_controlerror_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1Controlerror value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_CONTROLERROR_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_CONTROLERROR_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_generaloutbound_to_string_file(struct CanInvertersGeneraloutbound message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.dclinkvoltage12actual,
+        message.dclinkvoltage34actual,
+        message.switchingfrequency,
+        message.dclinkgood12,
+        message.dclinkgood34,
+        message.mirrorcontrolenable,
+        message.mirrorcontroldisable
+
+    );
 }
-int inverters_generalerrorbits_err_inverter2_controlerror_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2Controlerror value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_CONTROLERROR_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_CONTROLERROR_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_generaloutbound_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "dclinkvoltage12actual"
+        ","
+        "dclinkvoltage34actual"
+        ","
+        "switchingfrequency"
+        ","
+        "dclinkgood12"
+        ","
+        "dclinkgood34"
+        ","
+        "mirrorcontrolenable"
+        ","
+        "mirrorcontroldisable"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter3_controlerror_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3Controlerror value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_CONTROLERROR_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_CONTROLERROR_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_generaloutbound_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "dclinkvoltage12actual"
+        ","
+        "dclinkvoltage34actual"
+        ","
+        "switchingfrequency"
+        ","
+        "dclinkgood12"
+        ","
+        "dclinkgood34"
+        ","
+        "mirrorcontrolenable"
+        ","
+        "mirrorcontroldisable"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter4_controlerror_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4Controlerror value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_CONTROLERROR_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_CONTROLERROR_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter1outboundb_to_string(struct CanInvertersInverter1outboundb message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.idsetpoint,
+        message.idactual,
+        message.iqsetpoint,
+        message.iqactual,
+        message.speedactual
+
+    );
 }
-int inverters_generalerrorbits_err_inverter1_overcurrent_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1Overcurrent value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERCURRENT_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERCURRENT_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter1outboundb_to_string_file(struct CanInvertersInverter1outboundb message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.idsetpoint,
+        message.idactual,
+        message.iqsetpoint,
+        message.iqactual,
+        message.speedactual
+
+    );
 }
-int inverters_generalerrorbits_err_inverter2_overcurrent_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2Overcurrent value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERCURRENT_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERCURRENT_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter1outboundb_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "idsetpoint"
+        ","
+        "idactual"
+        ","
+        "iqsetpoint"
+        ","
+        "iqactual"
+        ","
+        "speedactual"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter3_overcurrent_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3Overcurrent value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERCURRENT_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERCURRENT_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter1outboundb_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "idsetpoint"
+        ","
+        "idactual"
+        ","
+        "iqsetpoint"
+        ","
+        "iqactual"
+        ","
+        "speedactual"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter4_overcurrent_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4Overcurrent value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERCURRENT_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERCURRENT_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter1outbounda_to_string(struct CanInvertersInverter1outbounda message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.inverterstate,
+        message.inverterready,
+        message.deratingindication,
+        message.deratingcurrent,
+        message.torqueactual,
+        message.torquesetpoint,
+        message.temperaturemotor,
+        message.temperaturepowerswitches
+
+    );
 }
-int inverters_generalerrorbits_err_inverter1_short_circuit_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1ShortCircuit value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SHORT_CIRCUIT_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SHORT_CIRCUIT_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter1outbounda_to_string_file(struct CanInvertersInverter1outbounda message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.inverterstate,
+        message.inverterready,
+        message.deratingindication,
+        message.deratingcurrent,
+        message.torqueactual,
+        message.torquesetpoint,
+        message.temperaturemotor,
+        message.temperaturepowerswitches
+
+    );
 }
-int inverters_generalerrorbits_err_inverter2_short_circuit_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2ShortCircuit value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SHORT_CIRCUIT_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SHORT_CIRCUIT_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter1outbounda_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "inverterstate"
+        ","
+        "inverterready"
+        ","
+        "deratingindication"
+        ","
+        "deratingcurrent"
+        ","
+        "torqueactual"
+        ","
+        "torquesetpoint"
+        ","
+        "temperaturemotor"
+        ","
+        "temperaturepowerswitches"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter3_short_circuit_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3ShortCircuit value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SHORT_CIRCUIT_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SHORT_CIRCUIT_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter1outbounda_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "inverterstate"
+        ","
+        "inverterready"
+        ","
+        "deratingindication"
+        ","
+        "deratingcurrent"
+        ","
+        "torqueactual"
+        ","
+        "torquesetpoint"
+        ","
+        "temperaturemotor"
+        ","
+        "temperaturepowerswitches"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter4_short_circuit_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4ShortCircuit value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SHORT_CIRCUIT_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SHORT_CIRCUIT_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter4setpoints_to_string(struct CanInvertersInverter4setpoints message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.enableinverter,
+        message.reseterror,
+        message.ascallowed,
+        message.currentcontrol,
+        message.ackerr,
+        message.speedsetpoint,
+        message.torquelimitpositive,
+        message.torquelimitnegative
+
+    );
 }
-int inverters_generalerrorbits_err_inverter1_sum_phase_currents_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1SumPhaseCurrents value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SUM_PHASE_CURRENTS_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SUM_PHASE_CURRENTS_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter4setpoints_to_string_file(struct CanInvertersInverter4setpoints message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.enableinverter,
+        message.reseterror,
+        message.ascallowed,
+        message.currentcontrol,
+        message.ackerr,
+        message.speedsetpoint,
+        message.torquelimitpositive,
+        message.torquelimitnegative
+
+    );
 }
-int inverters_generalerrorbits_err_inverter2_sum_phase_currents_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2SumPhaseCurrents value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SUM_PHASE_CURRENTS_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SUM_PHASE_CURRENTS_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter4setpoints_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "enableinverter"
+        ","
+        "reseterror"
+        ","
+        "ascallowed"
+        ","
+        "currentcontrol"
+        ","
+        "ackerr"
+        ","
+        "speedsetpoint"
+        ","
+        "torquelimitpositive"
+        ","
+        "torquelimitnegative"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter3_sum_phase_currents_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3SumPhaseCurrents value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SUM_PHASE_CURRENTS_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SUM_PHASE_CURRENTS_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter4setpoints_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "enableinverter"
+        ","
+        "reseterror"
+        ","
+        "ascallowed"
+        ","
+        "currentcontrol"
+        ","
+        "ackerr"
+        ","
+        "speedsetpoint"
+        ","
+        "torquelimitpositive"
+        ","
+        "torquelimitnegative"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter4_sum_phase_currents_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4SumPhaseCurrents value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SUM_PHASE_CURRENTS_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SUM_PHASE_CURRENTS_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter3setpoints_to_string(struct CanInvertersInverter3setpoints message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.enableinverter,
+        message.reseterror,
+        message.ascallowed,
+        message.currentcontrol,
+        message.ackerr,
+        message.speedsetpoint,
+        message.torquelimitpositive,
+        message.torquelimitnegative
+
+    );
 }
-int inverters_generalerrorbits_err_inverter1_internal_fault_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1InternalFault value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_INTERNAL_FAULT_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_INTERNAL_FAULT_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter3setpoints_to_string_file(struct CanInvertersInverter3setpoints message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.enableinverter,
+        message.reseterror,
+        message.ascallowed,
+        message.currentcontrol,
+        message.ackerr,
+        message.speedsetpoint,
+        message.torquelimitpositive,
+        message.torquelimitnegative
+
+    );
 }
-int inverters_generalerrorbits_err_inverter2_internal_fault_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2InternalFault value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_INTERNAL_FAULT_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_INTERNAL_FAULT_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter3setpoints_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "enableinverter"
+        ","
+        "reseterror"
+        ","
+        "ascallowed"
+        ","
+        "currentcontrol"
+        ","
+        "ackerr"
+        ","
+        "speedsetpoint"
+        ","
+        "torquelimitpositive"
+        ","
+        "torquelimitnegative"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter3_internal_fault_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3InternalFault value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_INTERNAL_FAULT_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_INTERNAL_FAULT_NO_ERROR");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+
+int inverters_inverter3setpoints_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "enableinverter"
+        ","
+        "reseterror"
+        ","
+        "ascallowed"
+        ","
+        "currentcontrol"
+        ","
+        "ackerr"
+        ","
+        "speedsetpoint"
+        ","
+        "torquelimitpositive"
+        ","
+        "torquelimitnegative"
+
+    );
 }
-int inverters_generalerrorbits_err_inverter4_internal_fault_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4InternalFault value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT");
-        case CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_INTERNAL_FAULT_NO_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_INTERNAL_FAULT_NO_ERROR");
+
+int inverters_inverter2setpoints_to_string(struct CanInvertersInverter2setpoints message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.enableinverter,
+        message.reseterror,
+        message.ascallowed,
+        message.currentcontrol,
+        message.ackerr,
+        message.speedsetpoint,
+        message.torquelimitpositive,
+        message.torquelimitnegative
+
+    );
+}
+
+int inverters_inverter2setpoints_to_string_file(struct CanInvertersInverter2setpoints message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.enableinverter,
+        message.reseterror,
+        message.ascallowed,
+        message.currentcontrol,
+        message.ackerr,
+        message.speedsetpoint,
+        message.torquelimitpositive,
+        message.torquelimitnegative
+
+    );
+}
+
+int inverters_inverter2setpoints_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "enableinverter"
+        ","
+        "reseterror"
+        ","
+        "ascallowed"
+        ","
+        "currentcontrol"
+        ","
+        "ackerr"
+        ","
+        "speedsetpoint"
+        ","
+        "torquelimitpositive"
+        ","
+        "torquelimitnegative"
+
+    );
+}
+
+int inverters_inverter2setpoints_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "enableinverter"
+        ","
+        "reseterror"
+        ","
+        "ascallowed"
+        ","
+        "currentcontrol"
+        ","
+        "ackerr"
+        ","
+        "speedsetpoint"
+        ","
+        "torquelimitpositive"
+        ","
+        "torquelimitnegative"
+
+    );
+}
+
+int inverters_inverter1setpoints_to_string(struct CanInvertersInverter1setpoints message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.enableinverter,
+        message.reseterror,
+        message.ascallowed,
+        message.currentcontrol,
+        message.ackerr,
+        message.speedsetpoint,
+        message.torquelimitpositive,
+        message.torquelimitnegative
+
+    );
+}
+
+int inverters_inverter1setpoints_to_string_file(struct CanInvertersInverter1setpoints message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 ""
+        ","
+        "%" PRIi16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.enableinverter,
+        message.reseterror,
+        message.ascallowed,
+        message.currentcontrol,
+        message.ackerr,
+        message.speedsetpoint,
+        message.torquelimitpositive,
+        message.torquelimitnegative
+
+    );
+}
+
+int inverters_inverter1setpoints_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "enableinverter"
+        ","
+        "reseterror"
+        ","
+        "ascallowed"
+        ","
+        "currentcontrol"
+        ","
+        "ackerr"
+        ","
+        "speedsetpoint"
+        ","
+        "torquelimitpositive"
+        ","
+        "torquelimitnegative"
+
+    );
+}
+
+int inverters_inverter1setpoints_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "enableinverter"
+        ","
+        "reseterror"
+        ","
+        "ascallowed"
+        ","
+        "currentcontrol"
+        ","
+        "ackerr"
+        ","
+        "speedsetpoint"
+        ","
+        "torquelimitpositive"
+        ","
+        "torquelimitnegative"
+
+    );
+}
+
+int inverters_to_string_from_id(enum CanInvertersMessageFrameId message_id, union CanInvertersMessages *messages, char *buffer) {
+    switch (message_id) {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS:
+            inverters_generalerrorbits_to_string(messages->generalerrorbits, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB:
+            inverters_inverter4outboundb_to_string(messages->inverter4outboundb, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB:
+            inverters_inverter3outboundb_to_string(messages->inverter3outboundb, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB:
+            inverters_inverter2outboundb_to_string(messages->inverter2outboundb, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA:
+            inverters_inverter4outbounda_to_string(messages->inverter4outbounda, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA:
+            inverters_inverter3outbounda_to_string(messages->inverter3outbounda, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA:
+            inverters_inverter2outbounda_to_string(messages->inverter2outbounda, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND:
+            inverters_generaloutbound_to_string(messages->generaloutbound, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB:
+            inverters_inverter1outboundb_to_string(messages->inverter1outboundb, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA:
+            inverters_inverter1outbounda_to_string(messages->inverter1outbounda, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS:
+            inverters_inverter4setpoints_to_string(messages->inverter4setpoints, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS:
+            inverters_inverter3setpoints_to_string(messages->inverter3setpoints, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS:
+            inverters_inverter2setpoints_to_string(messages->inverter2setpoints, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS:
+            inverters_inverter1setpoints_to_string(messages->inverter1setpoints, buffer);
         default:
             break;
     }
-    sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
 }
 
-int inverters_inverter4outbounda_inverterstate_enum_to_string(enum CanInvertersInverter4outboundaInverterstate value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING");
-        case CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_ERROR");
-        case CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_DRIVE:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_DRIVE");
-        case CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_IDLE:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_IDLE");
+int inverters_to_string_file_from_id(enum CanInvertersMessageFrameId message_id, union CanInvertersMessages *messages, FILE *buffer) {
+    switch (message_id) {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS:
+            inverters_generalerrorbits_to_string_file(messages->generalerrorbits, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB:
+            inverters_inverter4outboundb_to_string_file(messages->inverter4outboundb, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB:
+            inverters_inverter3outboundb_to_string_file(messages->inverter3outboundb, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB:
+            inverters_inverter2outboundb_to_string_file(messages->inverter2outboundb, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA:
+            inverters_inverter4outbounda_to_string_file(messages->inverter4outbounda, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA:
+            inverters_inverter3outbounda_to_string_file(messages->inverter3outbounda, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA:
+            inverters_inverter2outbounda_to_string_file(messages->inverter2outbounda, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND:
+            inverters_generaloutbound_to_string_file(messages->generaloutbound, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB:
+            inverters_inverter1outboundb_to_string_file(messages->inverter1outboundb, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA:
+            inverters_inverter1outbounda_to_string_file(messages->inverter1outbounda, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS:
+            inverters_inverter4setpoints_to_string_file(messages->inverter4setpoints, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS:
+            inverters_inverter3setpoints_to_string_file(messages->inverter3setpoints, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS:
+            inverters_inverter2setpoints_to_string_file(messages->inverter2setpoints, buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS:
+            inverters_inverter1setpoints_to_string_file(messages->inverter1setpoints, buffer);
         default:
             break;
     }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter4outbounda_inverterready_enum_to_string(enum CanInvertersInverter4outboundaInverterready value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_READY:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_READY");
-        case CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_NOTREADY:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_NOTREADY");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter4outbounda_deratingindication_enum_to_string(enum CanInvertersInverter4outboundaDeratingindication value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
-        case CAN_INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
 }
 
-int inverters_inverter3outbounda_inverterstate_enum_to_string(enum CanInvertersInverter3outboundaInverterstate value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING");
-        case CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_ERROR");
-        case CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_DRIVE:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_DRIVE");
-        case CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_IDLE:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_IDLE");
+int inverters_fields_file_from_id(enum CanInvertersMessageFrameId message_id, FILE *buffer) {
+    switch (message_id) {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS:
+            inverters_generalerrorbits_fields_file(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB:
+            inverters_inverter4outboundb_fields_file(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB:
+            inverters_inverter3outboundb_fields_file(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB:
+            inverters_inverter2outboundb_fields_file(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA:
+            inverters_inverter4outbounda_fields_file(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA:
+            inverters_inverter3outbounda_fields_file(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA:
+            inverters_inverter2outbounda_fields_file(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND:
+            inverters_generaloutbound_fields_file(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB:
+            inverters_inverter1outboundb_fields_file(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA:
+            inverters_inverter1outbounda_fields_file(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS:
+            inverters_inverter4setpoints_fields_file(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS:
+            inverters_inverter3setpoints_fields_file(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS:
+            inverters_inverter2setpoints_fields_file(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS:
+            inverters_inverter1setpoints_fields_file(buffer);
         default:
             break;
     }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter3outbounda_inverterready_enum_to_string(enum CanInvertersInverter3outboundaInverterready value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_READY:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_READY");
-        case CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_NOTREADY:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_NOTREADY");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter3outbounda_deratingindication_enum_to_string(enum CanInvertersInverter3outboundaDeratingindication value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
-        case CAN_INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
 }
 
-int inverters_inverter2outbounda_inverterstate_enum_to_string(enum CanInvertersInverter2outboundaInverterstate value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING");
-        case CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_ERROR");
-        case CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_DRIVE:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_DRIVE");
-        case CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_IDLE:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_IDLE");
+int inverters_fields_from_id(enum CanInvertersMessageFrameId message_id, char *buffer) {
+    switch (message_id) {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS:
+            inverters_generalerrorbits_fields(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB:
+            inverters_inverter4outboundb_fields(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB:
+            inverters_inverter3outboundb_fields(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB:
+            inverters_inverter2outboundb_fields(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA:
+            inverters_inverter4outbounda_fields(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA:
+            inverters_inverter3outbounda_fields(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA:
+            inverters_inverter2outbounda_fields(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND:
+            inverters_generaloutbound_fields(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB:
+            inverters_inverter1outboundb_fields(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA:
+            inverters_inverter1outbounda_fields(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS:
+            inverters_inverter4setpoints_fields(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS:
+            inverters_inverter3setpoints_fields(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS:
+            inverters_inverter2setpoints_fields(buffer);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS:
+            inverters_inverter1setpoints_fields(buffer);
         default:
             break;
     }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter2outbounda_inverterready_enum_to_string(enum CanInvertersInverter2outboundaInverterready value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_READY:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_READY");
-        case CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_NOTREADY:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_NOTREADY");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter2outbounda_deratingindication_enum_to_string(enum CanInvertersInverter2outboundaDeratingindication value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
-        case CAN_INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
 }
 
-int inverters_generaloutbound_dclinkgood12_enum_to_string(enum CanInvertersGeneraloutboundDclinkgood12 value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD12_DCLINK_VOLTAGE_GOOD_FOR_INV1_2:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD12_DCLINK_VOLTAGE_GOOD_FOR_INV1_2");
-        case CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD12_DCLINK_VOLTAGE_LOW_FOR_INV1_2:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD12_DCLINK_VOLTAGE_LOW_FOR_INV1_2");
+int inverters_message_name_from_id(enum CanInvertersMessageFrameId message_id, char *buffer) {
+    switch (message_id) {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS:
+            return sprintf(buffer, "%s", "generalerrorbits");
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB:
+            return sprintf(buffer, "%s", "inverter4outboundb");
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB:
+            return sprintf(buffer, "%s", "inverter3outboundb");
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB:
+            return sprintf(buffer, "%s", "inverter2outboundb");
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA:
+            return sprintf(buffer, "%s", "inverter4outbounda");
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA:
+            return sprintf(buffer, "%s", "inverter3outbounda");
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA:
+            return sprintf(buffer, "%s", "inverter2outbounda");
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND:
+            return sprintf(buffer, "%s", "generaloutbound");
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB:
+            return sprintf(buffer, "%s", "inverter1outboundb");
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA:
+            return sprintf(buffer, "%s", "inverter1outbounda");
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS:
+            return sprintf(buffer, "%s", "inverter4setpoints");
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS:
+            return sprintf(buffer, "%s", "inverter3setpoints");
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS:
+            return sprintf(buffer, "%s", "inverter2setpoints");
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS:
+            return sprintf(buffer, "%s", "inverter1setpoints");
         default:
             break;
     }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_generaloutbound_dclinkgood34_enum_to_string(enum CanInvertersGeneraloutboundDclinkgood34 value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD34_DCLINK_VOLTAGE_GOOD_FOR_INV3_4:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD34_DCLINK_VOLTAGE_GOOD_FOR_INV3_4");
-        case CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD34_DCLINK_VOLTAGE_LOW_FOR_INV3_4:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD34_DCLINK_VOLTAGE_LOW_FOR_INV3_4");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_generaloutbound_mirrorcontrolenable_enum_to_string(enum CanInvertersGeneraloutboundMirrorcontrolenable value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLENABLE_CONDITION_FULFILLED:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLENABLE_CONDITION_FULFILLED");
-        case CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLENABLE_CONTROL_DISABLED:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLENABLE_CONTROL_DISABLED");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_generaloutbound_mirrorcontroldisable_enum_to_string(enum CanInvertersGeneraloutboundMirrorcontroldisable value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLDISABLE_CONTROL_DISABLED:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLDISABLE_CONTROL_DISABLED");
-        case CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLDISABLE_CONDITION_FULFILLED:
-            return sprintf(buffer, "CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLDISABLE_CONDITION_FULFILLED");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-
-int inverters_inverter1outbounda_inverterstate_enum_to_string(enum CanInvertersInverter1outboundaInverterstate value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING");
-        case CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_ERROR");
-        case CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_DRIVE:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_DRIVE");
-        case CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_IDLE:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_IDLE");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter1outbounda_inverterready_enum_to_string(enum CanInvertersInverter1outboundaInverterready value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_READY:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_READY");
-        case CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_NOTREADY:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_NOTREADY");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter1outbounda_deratingindication_enum_to_string(enum CanInvertersInverter1outboundaDeratingindication value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
-        case CAN_INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-
-int inverters_inverter4setpoints_enableinverter_enum_to_string(enum CanInvertersInverter4setpointsEnableinverter value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL");
-        case CAN_INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter4setpoints_reseterror_enum_to_string(enum CanInvertersInverter4setpointsReseterror value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER4SETPOINTS_RESETERROR_RESET_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_RESETERROR_RESET_ERROR");
-        case CAN_INVERTERS_INVERTER4SETPOINTS_RESETERROR_:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_RESETERROR_");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter4setpoints_ascallowed_enum_to_string(enum CanInvertersInverter4setpointsAscallowed value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER4SETPOINTS_ASCALLOWED_ALLOWED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_ASCALLOWED_ALLOWED");
-        case CAN_INVERTERS_INVERTER4SETPOINTS_ASCALLOWED_NOT_ALLOWED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_ASCALLOWED_NOT_ALLOWED");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter4setpoints_currentcontrol_enum_to_string(enum CanInvertersInverter4setpointsCurrentcontrol value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER4SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL");
-        case CAN_INVERTERS_INVERTER4SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter4setpoints_ackerr_enum_to_string(enum CanInvertersInverter4setpointsAckerr value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER4SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE");
-        case CAN_INVERTERS_INVERTER4SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER4SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-
-int inverters_inverter3setpoints_enableinverter_enum_to_string(enum CanInvertersInverter3setpointsEnableinverter value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL");
-        case CAN_INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter3setpoints_reseterror_enum_to_string(enum CanInvertersInverter3setpointsReseterror value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER3SETPOINTS_RESETERROR_RESET_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_RESETERROR_RESET_ERROR");
-        case CAN_INVERTERS_INVERTER3SETPOINTS_RESETERROR_:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_RESETERROR_");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter3setpoints_ascallowed_enum_to_string(enum CanInvertersInverter3setpointsAscallowed value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER3SETPOINTS_ASCALLOWED_ALLOWED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_ASCALLOWED_ALLOWED");
-        case CAN_INVERTERS_INVERTER3SETPOINTS_ASCALLOWED_NOT_ALLOWED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_ASCALLOWED_NOT_ALLOWED");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter3setpoints_currentcontrol_enum_to_string(enum CanInvertersInverter3setpointsCurrentcontrol value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER3SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL");
-        case CAN_INVERTERS_INVERTER3SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter3setpoints_ackerr_enum_to_string(enum CanInvertersInverter3setpointsAckerr value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER3SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE");
-        case CAN_INVERTERS_INVERTER3SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER3SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-
-int inverters_inverter2setpoints_enableinverter_enum_to_string(enum CanInvertersInverter2setpointsEnableinverter value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL");
-        case CAN_INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter2setpoints_reseterror_enum_to_string(enum CanInvertersInverter2setpointsReseterror value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER2SETPOINTS_RESETERROR_RESET_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_RESETERROR_RESET_ERROR");
-        case CAN_INVERTERS_INVERTER2SETPOINTS_RESETERROR_:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_RESETERROR_");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter2setpoints_ascallowed_enum_to_string(enum CanInvertersInverter2setpointsAscallowed value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER2SETPOINTS_ASCALLOWED_ALLOWED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_ASCALLOWED_ALLOWED");
-        case CAN_INVERTERS_INVERTER2SETPOINTS_ASCALLOWED_NOT_ALLOWED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_ASCALLOWED_NOT_ALLOWED");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter2setpoints_currentcontrol_enum_to_string(enum CanInvertersInverter2setpointsCurrentcontrol value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER2SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL");
-        case CAN_INVERTERS_INVERTER2SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter2setpoints_ackerr_enum_to_string(enum CanInvertersInverter2setpointsAckerr value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER2SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE");
-        case CAN_INVERTERS_INVERTER2SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER2SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-
-int inverters_inverter1setpoints_enableinverter_enum_to_string(enum CanInvertersInverter1setpointsEnableinverter value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL");
-        case CAN_INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter1setpoints_reseterror_enum_to_string(enum CanInvertersInverter1setpointsReseterror value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER1SETPOINTS_RESETERROR_RESET_ERROR:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_RESETERROR_RESET_ERROR");
-        case CAN_INVERTERS_INVERTER1SETPOINTS_RESETERROR_:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_RESETERROR_");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter1setpoints_ascallowed_enum_to_string(enum CanInvertersInverter1setpointsAscallowed value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER1SETPOINTS_ASCALLOWED_ALLOWED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_ASCALLOWED_ALLOWED");
-        case CAN_INVERTERS_INVERTER1SETPOINTS_ASCALLOWED_NOT_ALLOWED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_ASCALLOWED_NOT_ALLOWED");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter1setpoints_currentcontrol_enum_to_string(enum CanInvertersInverter1setpointsCurrentcontrol value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER1SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL");
-        case CAN_INVERTERS_INVERTER1SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int inverters_inverter1setpoints_ackerr_enum_to_string(enum CanInvertersInverter1setpointsAckerr value, char *buffer) {
-    switch (value) {
-        case CAN_INVERTERS_INVERTER1SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE");
-        case CAN_INVERTERS_INVERTER1SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED:
-            return sprintf(buffer, "CAN_INVERTERS_INVERTER1SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+    return 0;
 }

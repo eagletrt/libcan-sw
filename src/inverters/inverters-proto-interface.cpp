@@ -1,4 +1,4 @@
-#include <inverters/inverters-proto-interface.hpp>
+#include "inverters/inverters-proto-interface.hpp"
 
 void inverters_proto_interface_serialize_from_id(CanInvertersMessageFrameId id, inverters::Pack *pack, union CanInvertersMessages *messages) {
     switch (id) {

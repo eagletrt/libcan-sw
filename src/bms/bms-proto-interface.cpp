@@ -1,4 +1,4 @@
-#include <bms/bms-proto-interface.hpp>
+#include "bms/bms-proto-interface.hpp"
 
 void bms_proto_interface_serialize_from_id(CanBmsMessageFrameId id, bms::Pack *pack, union CanBmsMessages *messages) {
     switch (id) {

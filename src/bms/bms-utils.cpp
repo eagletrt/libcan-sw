@@ -1,4 +1,4 @@
-#include <bms/bms-utils.hpp>
+#include "bms/bms-utils.hpp"
 
 int bms_fields_string_from_id(enum CanBmsMessageFrameId id, char **v, size_t fields_size, size_t string_size) {
     switch (id) {
@@ -111,7 +111,7 @@ int bms_enum_fields(int enum_id, char **v, size_t fields_size, size_t string_siz
     return 0;
 }
 
-int bms_serialize_from_string(CanBmsMessageFrameId id, char *s, uint8_t *data, size_t *size) {
+int bms_serialize_from_string(enum CanBmsMessageFrameId id, char *s, uint8_t *data, size_t *size) {
     switch (id) {
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH: {
             union CanBmsMessages tmp;
@@ -459,7 +459,7 @@ int bms_serialize_from_string(CanBmsMessageFrameId id, char *s, uint8_t *data, s
     return 0;
 }
 
-int bms_n_fields_from_id(CanBmsMessageFrameId id) {
+int bms_n_fields_from_id(enum CanBmsMessageFrameId id) {
     switch (id) {
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH:
             return 1;
@@ -507,7 +507,7 @@ int bms_n_fields_from_id(CanBmsMessageFrameId id) {
 
     return 0;
 }
-int bms_fields_types_from_id(CanBmsMessageFrameId id, int *fields_types, int fields_types_size) {
+int bms_fields_types_from_id(enum CanBmsMessageFrameId id, int *fields_types, int fields_types_size) {
     switch (id) {
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH:
             if (fields_types_size < 1)
@@ -932,4 +932,1146 @@ std::vector<std::string> bms_enum_names_from_fields(const std::string &msg_name,
     }
 
     return ret;
+}
+
+int bms_cellboard_flash_to_string(struct CanBmsCellboardFlash message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.id
+
+    );
+}
+
+int bms_cellboard_flash_to_string_file(struct CanBmsCellboardFlash message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.id
+
+    );
+}
+
+int bms_cellboard_flash_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "id"
+
+    );
+}
+
+int bms_cellboard_flash_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "id"
+
+    );
+}
+
+int bms_cellboard_version_to_string(struct CanBmsCellboardVersion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.id,
+        message.buildtime_s,
+        message.canlibbuildtime_s
+
+    );
+}
+
+int bms_cellboard_version_to_string_file(struct CanBmsCellboardVersion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.id,
+        message.buildtime_s,
+        message.canlibbuildtime_s
+
+    );
+}
+
+int bms_cellboard_version_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "id"
+        ","
+        "buildtime_s"
+        ","
+        "canlibbuildtime_s"
+
+    );
+}
+
+int bms_cellboard_version_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "id"
+        ","
+        "buildtime_s"
+        ","
+        "canlibbuildtime_s"
+
+    );
+}
+
+int bms_cellboard_voltages_to_string(struct CanBmsCellboardVoltages message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.id,
+        message.startindex,
+        message.first_v,
+        message.second_v,
+        message.third_v
+
+    );
+}
+
+int bms_cellboard_voltages_to_string_file(struct CanBmsCellboardVoltages message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.id,
+        message.startindex,
+        message.first_v,
+        message.second_v,
+        message.third_v
+
+    );
+}
+
+int bms_cellboard_voltages_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "id"
+        ","
+        "startindex"
+        ","
+        "first_v"
+        ","
+        "second_v"
+        ","
+        "third_v"
+
+    );
+}
+
+int bms_cellboard_voltages_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "id"
+        ","
+        "startindex"
+        ","
+        "first_v"
+        ","
+        "second_v"
+        ","
+        "third_v"
+
+    );
+}
+
+int bms_cellboard_voltages_info_to_string(struct CanBmsCellboardVoltagesInfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.id,
+        message.min_v,
+        message.max_v,
+        message.average_v
+
+    );
+}
+
+int bms_cellboard_voltages_info_to_string_file(struct CanBmsCellboardVoltagesInfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.id,
+        message.min_v,
+        message.max_v,
+        message.average_v
+
+    );
+}
+
+int bms_cellboard_voltages_info_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "id"
+        ","
+        "min_v"
+        ","
+        "max_v"
+        ","
+        "average_v"
+
+    );
+}
+
+int bms_cellboard_voltages_info_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "id"
+        ","
+        "min_v"
+        ","
+        "max_v"
+        ","
+        "average_v"
+
+    );
+}
+
+int bms_cellboard_temperatures_to_string(struct CanBmsCellboardTemperatures message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.id,
+        message.startindex,
+        message.first_c,
+        message.second_c,
+        message.third_c,
+        message.fourth_c
+
+    );
+}
+
+int bms_cellboard_temperatures_to_string_file(struct CanBmsCellboardTemperatures message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.id,
+        message.startindex,
+        message.first_c,
+        message.second_c,
+        message.third_c,
+        message.fourth_c
+
+    );
+}
+
+int bms_cellboard_temperatures_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "id"
+        ","
+        "startindex"
+        ","
+        "first_c"
+        ","
+        "second_c"
+        ","
+        "third_c"
+        ","
+        "fourth_c"
+
+    );
+}
+
+int bms_cellboard_temperatures_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "id"
+        ","
+        "startindex"
+        ","
+        "first_c"
+        ","
+        "second_c"
+        ","
+        "third_c"
+        ","
+        "fourth_c"
+
+    );
+}
+
+int bms_cellboard_temperatures_info_to_string(struct CanBmsCellboardTemperaturesInfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.id,
+        message.min_c,
+        message.max_c,
+        message.average_c
+
+    );
+}
+
+int bms_cellboard_temperatures_info_to_string_file(struct CanBmsCellboardTemperaturesInfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.id,
+        message.min_c,
+        message.max_c,
+        message.average_c
+
+    );
+}
+
+int bms_cellboard_temperatures_info_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "id"
+        ","
+        "min_c"
+        ","
+        "max_c"
+        ","
+        "average_c"
+
+    );
+}
+
+int bms_cellboard_temperatures_info_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "id"
+        ","
+        "min_c"
+        ","
+        "max_c"
+        ","
+        "average_c"
+
+    );
+}
+
+int bms_cellboard_set_balancing_status_to_string(struct CanBmsCellboardSetBalancingStatus message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.target,
+        message.threshold,
+        message.balancingstatus
+
+    );
+}
+
+int bms_cellboard_set_balancing_status_to_string_file(struct CanBmsCellboardSetBalancingStatus message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.target,
+        message.threshold,
+        message.balancingstatus
+
+    );
+}
+
+int bms_cellboard_set_balancing_status_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "target"
+        ","
+        "threshold"
+        ","
+        "balancingstatus"
+
+    );
+}
+
+int bms_cellboard_set_balancing_status_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "target"
+        ","
+        "threshold"
+        ","
+        "balancingstatus"
+
+    );
+}
+
+int bms_cellboard_board_status_to_string(struct CanBmsCellboardBoardStatus message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.id,
+        message.balancing,
+        message.errorcancomm,
+        message.errorltccomm,
+        message.erroropenwire,
+        message.errortempcomm0,
+        message.errortempcomm1,
+        message.errortempcomm2,
+        message.errortempcomm3,
+        message.errortempcomm4,
+        message.errortempcomm5,
+        message.balancingcell0,
+        message.balancingcell1,
+        message.balancingcell2,
+        message.balancingcell3,
+        message.balancingcell4,
+        message.balancingcell5,
+        message.balancingcell6,
+        message.balancingcell7,
+        message.balancingcell8,
+        message.balancingcell9,
+        message.balancingcell10,
+        message.balancingcell11,
+        message.balancingcell12,
+        message.balancingcell13,
+        message.balancingcell14,
+        message.balancingcell15,
+        message.balancingcell16,
+        message.balancingcell17
+
+    );
+}
+
+int bms_cellboard_board_status_to_string_file(struct CanBmsCellboardBoardStatus message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.id,
+        message.balancing,
+        message.errorcancomm,
+        message.errorltccomm,
+        message.erroropenwire,
+        message.errortempcomm0,
+        message.errortempcomm1,
+        message.errortempcomm2,
+        message.errortempcomm3,
+        message.errortempcomm4,
+        message.errortempcomm5,
+        message.balancingcell0,
+        message.balancingcell1,
+        message.balancingcell2,
+        message.balancingcell3,
+        message.balancingcell4,
+        message.balancingcell5,
+        message.balancingcell6,
+        message.balancingcell7,
+        message.balancingcell8,
+        message.balancingcell9,
+        message.balancingcell10,
+        message.balancingcell11,
+        message.balancingcell12,
+        message.balancingcell13,
+        message.balancingcell14,
+        message.balancingcell15,
+        message.balancingcell16,
+        message.balancingcell17
+
+    );
+}
+
+int bms_cellboard_board_status_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "id"
+        ","
+        "balancing"
+        ","
+        "errorcancomm"
+        ","
+        "errorltccomm"
+        ","
+        "erroropenwire"
+        ","
+        "errortempcomm0"
+        ","
+        "errortempcomm1"
+        ","
+        "errortempcomm2"
+        ","
+        "errortempcomm3"
+        ","
+        "errortempcomm4"
+        ","
+        "errortempcomm5"
+        ","
+        "balancingcell0"
+        ","
+        "balancingcell1"
+        ","
+        "balancingcell2"
+        ","
+        "balancingcell3"
+        ","
+        "balancingcell4"
+        ","
+        "balancingcell5"
+        ","
+        "balancingcell6"
+        ","
+        "balancingcell7"
+        ","
+        "balancingcell8"
+        ","
+        "balancingcell9"
+        ","
+        "balancingcell10"
+        ","
+        "balancingcell11"
+        ","
+        "balancingcell12"
+        ","
+        "balancingcell13"
+        ","
+        "balancingcell14"
+        ","
+        "balancingcell15"
+        ","
+        "balancingcell16"
+        ","
+        "balancingcell17"
+
+    );
+}
+
+int bms_cellboard_board_status_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "id"
+        ","
+        "balancing"
+        ","
+        "errorcancomm"
+        ","
+        "errorltccomm"
+        ","
+        "erroropenwire"
+        ","
+        "errortempcomm0"
+        ","
+        "errortempcomm1"
+        ","
+        "errortempcomm2"
+        ","
+        "errortempcomm3"
+        ","
+        "errortempcomm4"
+        ","
+        "errortempcomm5"
+        ","
+        "balancingcell0"
+        ","
+        "balancingcell1"
+        ","
+        "balancingcell2"
+        ","
+        "balancingcell3"
+        ","
+        "balancingcell4"
+        ","
+        "balancingcell5"
+        ","
+        "balancingcell6"
+        ","
+        "balancingcell7"
+        ","
+        "balancingcell8"
+        ","
+        "balancingcell9"
+        ","
+        "balancingcell10"
+        ","
+        "balancingcell11"
+        ","
+        "balancingcell12"
+        ","
+        "balancingcell13"
+        ","
+        "balancingcell14"
+        ","
+        "balancingcell15"
+        ","
+        "balancingcell16"
+        ","
+        "balancingcell17"
+
+    );
+}
+
+int bms_to_string_from_id(enum CanBmsMessageFrameId message_id, union CanBmsMessages *messages, char *buffer) {
+    switch (message_id) {
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH:
+            bms_cellboard_flash_to_string(messages->cellboard_flash, buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VERSION:
+            bms_cellboard_version_to_string(messages->cellboard_version, buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES:
+            bms_cellboard_voltages_to_string(messages->cellboard_voltages, buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES_INFO:
+            bms_cellboard_voltages_info_to_string(messages->cellboard_voltages_info, buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES:
+            bms_cellboard_temperatures_to_string(messages->cellboard_temperatures, buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES_INFO:
+            bms_cellboard_temperatures_info_to_string(messages->cellboard_temperatures_info, buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_SET_BALANCING_STATUS:
+            bms_cellboard_set_balancing_status_to_string(messages->cellboard_set_balancing_status, buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_BOARD_STATUS:
+            bms_cellboard_board_status_to_string(messages->cellboard_board_status, buffer);
+        default:
+            break;
+    }
+    return -1;
+}
+
+int bms_to_string_file_from_id(enum CanBmsMessageFrameId message_id, union CanBmsMessages *messages, FILE *buffer) {
+    switch (message_id) {
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH:
+            bms_cellboard_flash_to_string_file(messages->cellboard_flash, buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VERSION:
+            bms_cellboard_version_to_string_file(messages->cellboard_version, buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES:
+            bms_cellboard_voltages_to_string_file(messages->cellboard_voltages, buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES_INFO:
+            bms_cellboard_voltages_info_to_string_file(messages->cellboard_voltages_info, buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES:
+            bms_cellboard_temperatures_to_string_file(messages->cellboard_temperatures, buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES_INFO:
+            bms_cellboard_temperatures_info_to_string_file(messages->cellboard_temperatures_info, buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_SET_BALANCING_STATUS:
+            bms_cellboard_set_balancing_status_to_string_file(messages->cellboard_set_balancing_status, buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_BOARD_STATUS:
+            bms_cellboard_board_status_to_string_file(messages->cellboard_board_status, buffer);
+        default:
+            break;
+    }
+    return -1;
+}
+
+int bms_fields_file_from_id(enum CanBmsMessageFrameId message_id, FILE *buffer) {
+    switch (message_id) {
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH:
+            bms_cellboard_flash_fields_file(buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VERSION:
+            bms_cellboard_version_fields_file(buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES:
+            bms_cellboard_voltages_fields_file(buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES_INFO:
+            bms_cellboard_voltages_info_fields_file(buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES:
+            bms_cellboard_temperatures_fields_file(buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES_INFO:
+            bms_cellboard_temperatures_info_fields_file(buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_SET_BALANCING_STATUS:
+            bms_cellboard_set_balancing_status_fields_file(buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_BOARD_STATUS:
+            bms_cellboard_board_status_fields_file(buffer);
+        default:
+            break;
+    }
+    return -1;
+}
+
+int bms_fields_from_id(enum CanBmsMessageFrameId message_id, char *buffer) {
+    switch (message_id) {
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH:
+            bms_cellboard_flash_fields(buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VERSION:
+            bms_cellboard_version_fields(buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES:
+            bms_cellboard_voltages_fields(buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES_INFO:
+            bms_cellboard_voltages_info_fields(buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES:
+            bms_cellboard_temperatures_fields(buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES_INFO:
+            bms_cellboard_temperatures_info_fields(buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_SET_BALANCING_STATUS:
+            bms_cellboard_set_balancing_status_fields(buffer);
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_BOARD_STATUS:
+            bms_cellboard_board_status_fields(buffer);
+        default:
+            break;
+    }
+    return -1;
+}
+
+int bms_message_name_from_id(enum CanBmsMessageFrameId message_id, char *buffer) {
+    switch (message_id) {
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH:
+            return sprintf(buffer, "%s", "cellboard_flash");
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_TX_0:
+            return sprintf(buffer, "%s", "cellboard_openblt_tx_0");
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_RX_0:
+            return sprintf(buffer, "%s", "cellboard_openblt_rx_0");
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_TX_1:
+            return sprintf(buffer, "%s", "cellboard_openblt_tx_1");
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_RX_1:
+            return sprintf(buffer, "%s", "cellboard_openblt_rx_1");
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_TX_2:
+            return sprintf(buffer, "%s", "cellboard_openblt_tx_2");
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_RX_2:
+            return sprintf(buffer, "%s", "cellboard_openblt_rx_2");
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_TX_3:
+            return sprintf(buffer, "%s", "cellboard_openblt_tx_3");
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_RX_3:
+            return sprintf(buffer, "%s", "cellboard_openblt_rx_3");
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_TX_4:
+            return sprintf(buffer, "%s", "cellboard_openblt_tx_4");
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_RX_4:
+            return sprintf(buffer, "%s", "cellboard_openblt_rx_4");
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_TX_5:
+            return sprintf(buffer, "%s", "cellboard_openblt_tx_5");
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_RX_5:
+            return sprintf(buffer, "%s", "cellboard_openblt_rx_5");
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VERSION:
+            return sprintf(buffer, "%s", "cellboard_version");
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES:
+            return sprintf(buffer, "%s", "cellboard_voltages");
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES_INFO:
+            return sprintf(buffer, "%s", "cellboard_voltages_info");
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES:
+            return sprintf(buffer, "%s", "cellboard_temperatures");
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES_INFO:
+            return sprintf(buffer, "%s", "cellboard_temperatures_info");
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_SET_BALANCING_STATUS:
+            return sprintf(buffer, "%s", "cellboard_set_balancing_status");
+        case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_BOARD_STATUS:
+            return sprintf(buffer, "%s", "cellboard_board_status");
+        default:
+            break;
+    }
+    return 0;
 }

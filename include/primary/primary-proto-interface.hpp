@@ -2,10 +2,10 @@
 #ifndef primary_PROTO_INTERFACE_H
 #define primary_PROTO_INTERFACE_H
 
-#include <primary.pb.h>
-#include <primary/primary-utils.hpp>
-#include <primary/can-primary-api.h>
-#include <common-proto-definition.hpp>
+#include "primary.pb.h"
+#include "primary/primary-utils.hpp"
+#include "primary/can-primary-api.h"
+#include "common-proto-definition.hpp"
 
 template <NetworkParserCallable CallableT>
 void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT parseFunc, uint64_t resample_us) {

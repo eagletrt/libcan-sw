@@ -1,4 +1,4 @@
-#include <primary/primary-proto-interface.hpp>
+#include "primary/primary-proto-interface.hpp"
 
 void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, primary::Pack *pack, union CanPrimaryMessages *messages) {
     switch (id) {

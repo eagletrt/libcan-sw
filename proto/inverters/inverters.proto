@@ -4,441 +4,441 @@ syntax = "proto3";
 package inverters;
 
 enum inverters_generalerrorbits_err_controldisabled {
-    inverters_generalerrorbits_err_controldisabled_no_error = 0;
-    inverters_generalerrorbits_err_controldisabled_Enable_low_or_Disable_high = 1;
+    INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_ENABLE_LOW_OR_DISABLE_HIGH = 1;
 }
 
 enum inverters_generalerrorbits_err_lv_supply {
-    inverters_generalerrorbits_err_lv_supply_no_error = 0;
-    inverters_generalerrorbits_err_lv_supply_supply_insufficient = 1;
+    INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_SUPPLY_INSUFFICIENT = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter1_2_dc_undervoltage {
-    inverters_generalerrorbits_err_inverter1_2_dc_undervoltage_no_error = 0;
-    inverters_generalerrorbits_err_inverter1_2_dc_undervoltage_undervoltage_occured = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE_UNDERVOLTAGE_OCCURED = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter3_4_dc_undervoltage {
-    inverters_generalerrorbits_err_inverter3_4_dc_undervoltage_no_error = 0;
-    inverters_generalerrorbits_err_inverter3_4_dc_undervoltage_undervoltage_occured = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_UNDERVOLTAGE_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_UNDERVOLTAGE_UNDERVOLTAGE_OCCURED = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter1_2_dc_overvoltage {
-    inverters_generalerrorbits_err_inverter1_2_dc_overvoltage_no_error = 0;
-    inverters_generalerrorbits_err_inverter1_2_dc_overvoltage_overvoltage_occured_(> 700V) = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_OVERVOLTAGE_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_OVERVOLTAGE_OVERVOLTAGE_OCCURED_700V = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter3_4_dc_overvoltage {
-    inverters_generalerrorbits_err_inverter3_4_dc_overvoltage_no_error = 0;
-    inverters_generalerrorbits_err_inverter3_4_dc_overvoltage_overvoltage_occured_(> 700V) = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_OVERVOLTAGE_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_OVERVOLTAGE_OVERVOLTAGE_OCCURED_700V = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter1_timeout_comm {
-    inverters_generalerrorbits_err_inverter1_timeout_comm_no_error = 0;
-    inverters_generalerrorbits_err_inverter1_timeout_comm_Timeout_of_communication = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_TIMEOUT_COMM_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter2_timeout_comm {
-    inverters_generalerrorbits_err_inverter2_timeout_comm_no_error = 0;
-    inverters_generalerrorbits_err_inverter2_timeout_comm_Timeout_of_communication = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_TIMEOUT_COMM_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter3_timeout_comm {
-    inverters_generalerrorbits_err_inverter3_timeout_comm_no_error = 0;
-    inverters_generalerrorbits_err_inverter3_timeout_comm_Timeout_of_communication = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_TIMEOUT_COMM_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter4_timeout_comm {
-    inverters_generalerrorbits_err_inverter4_timeout_comm_no_error = 0;
-    inverters_generalerrorbits_err_inverter4_timeout_comm_Timeout_of_communication = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_TIMEOUT_COMM_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter1_disable_under_load {
-    inverters_generalerrorbits_err_inverter1_disable_under_load_no_error = 0;
-    inverters_generalerrorbits_err_inverter1_disable_under_load_Received_enable_low_under_load = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_DISABLE_UNDER_LOAD_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter2_disable_under_load {
-    inverters_generalerrorbits_err_inverter2_disable_under_load_no_error = 0;
-    inverters_generalerrorbits_err_inverter2_disable_under_load_Received_enable_low_under_load = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_DISABLE_UNDER_LOAD_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter3_disable_under_load {
-    inverters_generalerrorbits_err_inverter3_disable_under_load_no_error = 0;
-    inverters_generalerrorbits_err_inverter3_disable_under_load_Received_enable_low_under_load = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_DISABLE_UNDER_LOAD_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter4_disable_under_load {
-    inverters_generalerrorbits_err_inverter4_disable_under_load_no_error = 0;
-    inverters_generalerrorbits_err_inverter4_disable_under_load_Received_enable_low_under_load = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_DISABLE_UNDER_LOAD_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter1_position_sensor {
-    inverters_generalerrorbits_err_inverter1_position_sensor_no_error = 0;
-    inverters_generalerrorbits_err_inverter1_position_sensor_Error_position_sensor = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_POSITION_SENSOR_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_POSITION_SENSOR_ERROR_POSITION_SENSOR = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter2_position_sensor {
-    inverters_generalerrorbits_err_inverter2_position_sensor_no_error = 0;
-    inverters_generalerrorbits_err_inverter2_position_sensor_Error_position_sensor = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_POSITION_SENSOR_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_POSITION_SENSOR_ERROR_POSITION_SENSOR = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter3_position_sensor {
-    inverters_generalerrorbits_err_inverter3_position_sensor_no_error = 0;
-    inverters_generalerrorbits_err_inverter3_position_sensor_Error_position_sensor = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_POSITION_SENSOR_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_POSITION_SENSOR_ERROR_POSITION_SENSOR = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter4_position_sensor {
-    inverters_generalerrorbits_err_inverter4_position_sensor_no_error = 0;
-    inverters_generalerrorbits_err_inverter4_position_sensor_Error_position_sensor = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_POSITION_SENSOR_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_POSITION_SENSOR_ERROR_POSITION_SENSOR = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter1_motortemperature {
-    inverters_generalerrorbits_err_inverter1_motortemperature_no_error = 0;
-    inverters_generalerrorbits_err_inverter1_motortemperature_motor_temp_measurement_faulty = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_MOTORTEMPERATURE_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter2_motortemperature {
-    inverters_generalerrorbits_err_inverter2_motortemperature_no_error = 0;
-    inverters_generalerrorbits_err_inverter2_motortemperature_motor_temp_measurement_faulty = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_MOTORTEMPERATURE_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter3_motortemperature {
-    inverters_generalerrorbits_err_inverter3_motortemperature_no_error = 0;
-    inverters_generalerrorbits_err_inverter3_motortemperature_motor_temp_measurement_faulty = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_MOTORTEMPERATURE_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter4_motortemperature {
-    inverters_generalerrorbits_err_inverter4_motortemperature_no_error = 0;
-    inverters_generalerrorbits_err_inverter4_motortemperature_motor_temp_measurement_faulty = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_MOTORTEMPERATURE_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter1_overtemperature {
-    inverters_generalerrorbits_err_inverter1_overtemperature_no_error = 0;
-    inverters_generalerrorbits_err_inverter1_overtemperature_overtemperature_motor/inverter = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERTEMPERATURE_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter2_overtemperature {
-    inverters_generalerrorbits_err_inverter2_overtemperature_no_error = 0;
-    inverters_generalerrorbits_err_inverter2_overtemperature_overtemperature_motor/inverter = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERTEMPERATURE_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter3_overtemperature {
-    inverters_generalerrorbits_err_inverter3_overtemperature_no_error = 0;
-    inverters_generalerrorbits_err_inverter3_overtemperature_overtemperature_motor/inverter = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERTEMPERATURE_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter4_overtemperature {
-    inverters_generalerrorbits_err_inverter4_overtemperature_no_error = 0;
-    inverters_generalerrorbits_err_inverter4_overtemperature_overtemperature_motor/inverter = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERTEMPERATURE_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter1_overspeed {
-    inverters_generalerrorbits_err_inverter1_overspeed_no_error = 0;
-    inverters_generalerrorbits_err_inverter1_overspeed_speed_limit_has_been_exceeded = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERSPEED_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter2_overspeed {
-    inverters_generalerrorbits_err_inverter2_overspeed_no_error = 0;
-    inverters_generalerrorbits_err_inverter2_overspeed_speed_limit_has_been_exceeded = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERSPEED_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter3_overspeed {
-    inverters_generalerrorbits_err_inverter3_overspeed_no_error = 0;
-    inverters_generalerrorbits_err_inverter3_overspeed_speed_limit_has_been_exceeded = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERSPEED_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter4_overspeed {
-    inverters_generalerrorbits_err_inverter4_overspeed_no_error = 0;
-    inverters_generalerrorbits_err_inverter4_overspeed_speed_limit_has_been_exceeded = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERSPEED_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter1_controlerror {
-    inverters_generalerrorbits_err_inverter1_controlerror_no_error = 0;
-    inverters_generalerrorbits_err_inverter1_controlerror_control_error_current_controller = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_CONTROLERROR_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter2_controlerror {
-    inverters_generalerrorbits_err_inverter2_controlerror_no_error = 0;
-    inverters_generalerrorbits_err_inverter2_controlerror_control_error_current_controller = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_CONTROLERROR_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter3_controlerror {
-    inverters_generalerrorbits_err_inverter3_controlerror_no_error = 0;
-    inverters_generalerrorbits_err_inverter3_controlerror_control_error_current_controller = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_CONTROLERROR_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter4_controlerror {
-    inverters_generalerrorbits_err_inverter4_controlerror_no_error = 0;
-    inverters_generalerrorbits_err_inverter4_controlerror_control_error_current_controller = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_CONTROLERROR_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter1_overcurrent {
-    inverters_generalerrorbits_err_inverter1_overcurrent_no_error = 0;
-    inverters_generalerrorbits_err_inverter1_overcurrent_overcurrent_occured_in_a_phase = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERCURRENT_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter2_overcurrent {
-    inverters_generalerrorbits_err_inverter2_overcurrent_no_error = 0;
-    inverters_generalerrorbits_err_inverter2_overcurrent_overcurrent_occured_in_a_phase = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERCURRENT_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter3_overcurrent {
-    inverters_generalerrorbits_err_inverter3_overcurrent_no_error = 0;
-    inverters_generalerrorbits_err_inverter3_overcurrent_overcurrent_occured_in_a_phase = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERCURRENT_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter4_overcurrent {
-    inverters_generalerrorbits_err_inverter4_overcurrent_no_error = 0;
-    inverters_generalerrorbits_err_inverter4_overcurrent_overcurrent_occured_in_a_phase = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERCURRENT_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter1_short_circuit {
-    inverters_generalerrorbits_err_inverter1_short_circuit_no_error = 0;
-    inverters_generalerrorbits_err_inverter1_short_circuit_desat_protection_has_triggered = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SHORT_CIRCUIT_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter2_short_circuit {
-    inverters_generalerrorbits_err_inverter2_short_circuit_no_error = 0;
-    inverters_generalerrorbits_err_inverter2_short_circuit_desat_protection_has_triggered = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SHORT_CIRCUIT_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter3_short_circuit {
-    inverters_generalerrorbits_err_inverter3_short_circuit_no_error = 0;
-    inverters_generalerrorbits_err_inverter3_short_circuit_desat_protection_has_triggered = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SHORT_CIRCUIT_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter4_short_circuit {
-    inverters_generalerrorbits_err_inverter4_short_circuit_no_error = 0;
-    inverters_generalerrorbits_err_inverter4_short_circuit_desat_protection_has_triggered = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SHORT_CIRCUIT_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter1_sum_phase_currents {
-    inverters_generalerrorbits_err_inverter1_sum_phase_currents_no_error = 0;
-    inverters_generalerrorbits_err_inverter1_sum_phase_currents_Sum_phase_currents_implausible = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SUM_PHASE_CURRENTS_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter2_sum_phase_currents {
-    inverters_generalerrorbits_err_inverter2_sum_phase_currents_no_error = 0;
-    inverters_generalerrorbits_err_inverter2_sum_phase_currents_Sum_phase_currents_implausible = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SUM_PHASE_CURRENTS_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter3_sum_phase_currents {
-    inverters_generalerrorbits_err_inverter3_sum_phase_currents_no_error = 0;
-    inverters_generalerrorbits_err_inverter3_sum_phase_currents_Sum_phase_currents_implausible = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SUM_PHASE_CURRENTS_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter4_sum_phase_currents {
-    inverters_generalerrorbits_err_inverter4_sum_phase_currents_no_error = 0;
-    inverters_generalerrorbits_err_inverter4_sum_phase_currents_Sum_phase_currents_implausible = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SUM_PHASE_CURRENTS_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter1_internal_fault {
-    inverters_generalerrorbits_err_inverter1_internal_fault_no_error = 0;
-    inverters_generalerrorbits_err_inverter1_internal_fault_internal_inverter_fault = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_INTERNAL_FAULT_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER1_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter2_internal_fault {
-    inverters_generalerrorbits_err_inverter2_internal_fault_no_error = 0;
-    inverters_generalerrorbits_err_inverter2_internal_fault_internal_inverter_fault = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_INTERNAL_FAULT_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER2_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter3_internal_fault {
-    inverters_generalerrorbits_err_inverter3_internal_fault_no_error = 0;
-    inverters_generalerrorbits_err_inverter3_internal_fault_internal_inverter_fault = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_INTERNAL_FAULT_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER3_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT = 1;
 }
 
 enum inverters_generalerrorbits_err_inverter4_internal_fault {
-    inverters_generalerrorbits_err_inverter4_internal_fault_no_error = 0;
-    inverters_generalerrorbits_err_inverter4_internal_fault_internal_inverter_fault = 1;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_INTERNAL_FAULT_NO_ERROR = 0;
+    INVERTERS_GENERALERRORBITS_ERR_INVERTER4_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT = 1;
 }
 
 enum inverters_inverter4outbounda_inverterstate {
-    inverters_inverter4outbounda_inverterstate_Idle = 0;
-    inverters_inverter4outbounda_inverterstate_Drive = 1;
-    inverters_inverter4outbounda_inverterstate_Error = 2;
-    inverters_inverter4outbounda_inverterstate_Config_values_missing = 3;
+    INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_IDLE = 0;
+    INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_DRIVE = 1;
+    INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_ERROR = 2;
+    INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING = 3;
 }
 
 enum inverters_inverter4outbounda_inverterready {
-    inverters_inverter4outbounda_inverterready_NotReady = 0;
-    inverters_inverter4outbounda_inverterready_Ready = 1;
+    INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_NOTREADY = 0;
+    INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_READY = 1;
 }
 
 enum inverters_inverter4outbounda_deratingindication {
-    inverters_inverter4outbounda_deratingindication_ 'Is-Max' _is_not_limitted = 0;
-    inverters_inverter4outbounda_deratingindication_ 'Is-Max' _is_limitted = 1;
+    INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED = 0;
+    INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED = 1;
 }
 
 enum inverters_inverter3outbounda_inverterstate {
-    inverters_inverter3outbounda_inverterstate_Idle = 0;
-    inverters_inverter3outbounda_inverterstate_Drive = 1;
-    inverters_inverter3outbounda_inverterstate_Error = 2;
-    inverters_inverter3outbounda_inverterstate_Config_values_missing = 3;
+    INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_IDLE = 0;
+    INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_DRIVE = 1;
+    INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_ERROR = 2;
+    INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING = 3;
 }
 
 enum inverters_inverter3outbounda_inverterready {
-    inverters_inverter3outbounda_inverterready_NotReady = 0;
-    inverters_inverter3outbounda_inverterready_Ready = 1;
+    INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_NOTREADY = 0;
+    INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_READY = 1;
 }
 
 enum inverters_inverter3outbounda_deratingindication {
-    inverters_inverter3outbounda_deratingindication_ 'Is-Max' _is_not_limitted = 0;
-    inverters_inverter3outbounda_deratingindication_ 'Is-Max' _is_limitted = 1;
+    INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED = 0;
+    INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED = 1;
 }
 
 enum inverters_inverter2outbounda_inverterstate {
-    inverters_inverter2outbounda_inverterstate_Idle = 0;
-    inverters_inverter2outbounda_inverterstate_Drive = 1;
-    inverters_inverter2outbounda_inverterstate_Error = 2;
-    inverters_inverter2outbounda_inverterstate_Config_values_missing = 3;
+    INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_IDLE = 0;
+    INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_DRIVE = 1;
+    INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_ERROR = 2;
+    INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING = 3;
 }
 
 enum inverters_inverter2outbounda_inverterready {
-    inverters_inverter2outbounda_inverterready_NotReady = 0;
-    inverters_inverter2outbounda_inverterready_Ready = 1;
+    INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_NOTREADY = 0;
+    INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_READY = 1;
 }
 
 enum inverters_inverter2outbounda_deratingindication {
-    inverters_inverter2outbounda_deratingindication_ 'Is-Max' _is_not_limitted = 0;
-    inverters_inverter2outbounda_deratingindication_ 'Is-Max' _is_limitted = 1;
+    INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED = 0;
+    INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED = 1;
 }
 
 enum inverters_generaloutbound_dclinkgood12 {
-    inverters_generaloutbound_dclinkgood12_DC - Link_voltage_low_for_inv1 + 2 = 0;
-    inverters_generaloutbound_dclinkgood12_DC - Link_voltage_good_for_inv1 + 2 = 1;
+    INVERTERS_GENERALOUTBOUND_DCLINKGOOD12_DCLINK_VOLTAGE_LOW_FOR_INV1_2 = 0;
+    INVERTERS_GENERALOUTBOUND_DCLINKGOOD12_DCLINK_VOLTAGE_GOOD_FOR_INV1_2 = 1;
 }
 
 enum inverters_generaloutbound_dclinkgood34 {
-    inverters_generaloutbound_dclinkgood34_DC - Link_voltage_low_for_inv3 + 4 = 0;
-    inverters_generaloutbound_dclinkgood34_DC - Link_voltage_good_for_inv3 + 4 = 1;
+    INVERTERS_GENERALOUTBOUND_DCLINKGOOD34_DCLINK_VOLTAGE_LOW_FOR_INV3_4 = 0;
+    INVERTERS_GENERALOUTBOUND_DCLINKGOOD34_DCLINK_VOLTAGE_GOOD_FOR_INV3_4 = 1;
 }
 
 enum inverters_generaloutbound_mirrorcontrolenable {
-    inverters_generaloutbound_mirrorcontrolenable_Control_Disabled = 0;
-    inverters_generaloutbound_mirrorcontrolenable_Condition_fulfilled = 1;
+    INVERTERS_GENERALOUTBOUND_MIRRORCONTROLENABLE_CONTROL_DISABLED = 0;
+    INVERTERS_GENERALOUTBOUND_MIRRORCONTROLENABLE_CONDITION_FULFILLED = 1;
 }
 
 enum inverters_generaloutbound_mirrorcontroldisable {
-    inverters_generaloutbound_mirrorcontroldisable_Condition_fulfilled = 0;
-    inverters_generaloutbound_mirrorcontroldisable_Control_disabled = 1;
+    INVERTERS_GENERALOUTBOUND_MIRRORCONTROLDISABLE_CONDITION_FULFILLED = 0;
+    INVERTERS_GENERALOUTBOUND_MIRRORCONTROLDISABLE_CONTROL_DISABLED = 1;
 }
 
 enum inverters_inverter1outbounda_inverterstate {
-    inverters_inverter1outbounda_inverterstate_Idle = 0;
-    inverters_inverter1outbounda_inverterstate_Drive = 1;
-    inverters_inverter1outbounda_inverterstate_Error = 2;
-    inverters_inverter1outbounda_inverterstate_Config_values_missing = 3;
+    INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_IDLE = 0;
+    INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_DRIVE = 1;
+    INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_ERROR = 2;
+    INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING = 3;
 }
 
 enum inverters_inverter1outbounda_inverterready {
-    inverters_inverter1outbounda_inverterready_NotReady = 0;
-    inverters_inverter1outbounda_inverterready_Ready = 1;
+    INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_NOTREADY = 0;
+    INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_READY = 1;
 }
 
 enum inverters_inverter1outbounda_deratingindication {
-    inverters_inverter1outbounda_deratingindication_ 'Is-Max' _is_not_limitted = 0;
-    inverters_inverter1outbounda_deratingindication_ 'Is-Max' _is_limitted = 1;
+    INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED = 0;
+    INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED = 1;
 }
 
 enum inverters_inverter4setpoints_enableinverter {
-    inverters_inverter4setpoints_enableinverter_disable_control = 0;
-    inverters_inverter4setpoints_enableinverter_enable_control = 1;
+    INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL = 0;
+    INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL = 1;
 }
 
 enum inverters_inverter4setpoints_reseterror {
-    inverters_inverter4setpoints_reseterror_ - = 0;
-    inverters_inverter4setpoints_reseterror_reset_error = 1;
+    INVERTERS_INVERTER4SETPOINTS_RESETERROR_ = 0;
+    INVERTERS_INVERTER4SETPOINTS_RESETERROR_RESET_ERROR = 1;
 }
 
 enum inverters_inverter4setpoints_ascallowed {
-    inverters_inverter4setpoints_ascallowed_not_allowed = 0;
-    inverters_inverter4setpoints_ascallowed_allowed = 1;
+    INVERTERS_INVERTER4SETPOINTS_ASCALLOWED_NOT_ALLOWED = 0;
+    INVERTERS_INVERTER4SETPOINTS_ASCALLOWED_ALLOWED = 1;
 }
 
 enum inverters_inverter4setpoints_currentcontrol {
-    inverters_inverter4setpoints_currentcontrol_Speed_or_torque_control = 0;
-    inverters_inverter4setpoints_currentcontrol_Current_control = 1;
+    INVERTERS_INVERTER4SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL = 0;
+    INVERTERS_INVERTER4SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL = 1;
 }
 
 enum inverters_inverter4setpoints_ackerr {
-    inverters_inverter4setpoints_ackerr_Errorbits_remain_latched = 0;
-    inverters_inverter4setpoints_ackerr_Reset_errorbits_on_rising_edge = 1;
+    INVERTERS_INVERTER4SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED = 0;
+    INVERTERS_INVERTER4SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE = 1;
 }
 
 enum inverters_inverter3setpoints_enableinverter {
-    inverters_inverter3setpoints_enableinverter_disable_control = 0;
-    inverters_inverter3setpoints_enableinverter_enable_control = 1;
+    INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL = 0;
+    INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL = 1;
 }
 
 enum inverters_inverter3setpoints_reseterror {
-    inverters_inverter3setpoints_reseterror_ - = 0;
-    inverters_inverter3setpoints_reseterror_reset_error = 1;
+    INVERTERS_INVERTER3SETPOINTS_RESETERROR_ = 0;
+    INVERTERS_INVERTER3SETPOINTS_RESETERROR_RESET_ERROR = 1;
 }
 
 enum inverters_inverter3setpoints_ascallowed {
-    inverters_inverter3setpoints_ascallowed_not_allowed = 0;
-    inverters_inverter3setpoints_ascallowed_allowed = 1;
+    INVERTERS_INVERTER3SETPOINTS_ASCALLOWED_NOT_ALLOWED = 0;
+    INVERTERS_INVERTER3SETPOINTS_ASCALLOWED_ALLOWED = 1;
 }
 
 enum inverters_inverter3setpoints_currentcontrol {
-    inverters_inverter3setpoints_currentcontrol_Speed_or_torque_control = 0;
-    inverters_inverter3setpoints_currentcontrol_Current_control = 1;
+    INVERTERS_INVERTER3SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL = 0;
+    INVERTERS_INVERTER3SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL = 1;
 }
 
 enum inverters_inverter3setpoints_ackerr {
-    inverters_inverter3setpoints_ackerr_Errorbits_remain_latched = 0;
-    inverters_inverter3setpoints_ackerr_Reset_errorbits_on_rising_edge = 1;
+    INVERTERS_INVERTER3SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED = 0;
+    INVERTERS_INVERTER3SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE = 1;
 }
 
 enum inverters_inverter2setpoints_enableinverter {
-    inverters_inverter2setpoints_enableinverter_disable_control = 0;
-    inverters_inverter2setpoints_enableinverter_enable_control = 1;
+    INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL = 0;
+    INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL = 1;
 }
 
 enum inverters_inverter2setpoints_reseterror {
-    inverters_inverter2setpoints_reseterror_ - = 0;
-    inverters_inverter2setpoints_reseterror_reset_error = 1;
+    INVERTERS_INVERTER2SETPOINTS_RESETERROR_ = 0;
+    INVERTERS_INVERTER2SETPOINTS_RESETERROR_RESET_ERROR = 1;
 }
 
 enum inverters_inverter2setpoints_ascallowed {
-    inverters_inverter2setpoints_ascallowed_not_allowed = 0;
-    inverters_inverter2setpoints_ascallowed_allowed = 1;
+    INVERTERS_INVERTER2SETPOINTS_ASCALLOWED_NOT_ALLOWED = 0;
+    INVERTERS_INVERTER2SETPOINTS_ASCALLOWED_ALLOWED = 1;
 }
 
 enum inverters_inverter2setpoints_currentcontrol {
-    inverters_inverter2setpoints_currentcontrol_Speed_or_torque_control = 0;
-    inverters_inverter2setpoints_currentcontrol_Current_control = 1;
+    INVERTERS_INVERTER2SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL = 0;
+    INVERTERS_INVERTER2SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL = 1;
 }
 
 enum inverters_inverter2setpoints_ackerr {
-    inverters_inverter2setpoints_ackerr_Errorbits_remain_latched = 0;
-    inverters_inverter2setpoints_ackerr_Reset_errorbits_on_rising_edge = 1;
+    INVERTERS_INVERTER2SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED = 0;
+    INVERTERS_INVERTER2SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE = 1;
 }
 
 enum inverters_inverter1setpoints_enableinverter {
-    inverters_inverter1setpoints_enableinverter_disable_control = 0;
-    inverters_inverter1setpoints_enableinverter_enable_control = 1;
+    INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL = 0;
+    INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL = 1;
 }
 
 enum inverters_inverter1setpoints_reseterror {
-    inverters_inverter1setpoints_reseterror_ - = 0;
-    inverters_inverter1setpoints_reseterror_reset_error = 1;
+    INVERTERS_INVERTER1SETPOINTS_RESETERROR_ = 0;
+    INVERTERS_INVERTER1SETPOINTS_RESETERROR_RESET_ERROR = 1;
 }
 
 enum inverters_inverter1setpoints_ascallowed {
-    inverters_inverter1setpoints_ascallowed_not_allowed = 0;
-    inverters_inverter1setpoints_ascallowed_allowed = 1;
+    INVERTERS_INVERTER1SETPOINTS_ASCALLOWED_NOT_ALLOWED = 0;
+    INVERTERS_INVERTER1SETPOINTS_ASCALLOWED_ALLOWED = 1;
 }
 
 enum inverters_inverter1setpoints_currentcontrol {
-    inverters_inverter1setpoints_currentcontrol_Speed_or_torque_control = 0;
-    inverters_inverter1setpoints_currentcontrol_Current_control = 1;
+    INVERTERS_INVERTER1SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL = 0;
+    INVERTERS_INVERTER1SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL = 1;
 }
 
 enum inverters_inverter1setpoints_ackerr {
-    inverters_inverter1setpoints_ackerr_Errorbits_remain_latched = 0;
-    inverters_inverter1setpoints_ackerr_Reset_errorbits_on_rising_edge = 1;
+    INVERTERS_INVERTER1SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED = 0;
+    INVERTERS_INVERTER1SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE = 1;
 }
 
 message inverters_generalerrorbits {

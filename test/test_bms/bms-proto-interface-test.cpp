@@ -2,8 +2,8 @@
 
 #include <cstdint>
 #include <gtest/gtest.h>
-#include <bms/bms-proto-interface.hpp>
-#include <bms/can-bms-api.h>
+#include "bms/bms-proto-interface.hpp"
+#include "bms/can-bms-api.h"
 
 #define BMS_MINUS_ONE (-1)
 #define BMS_ERROR (BMS_MINUS_ONE)
@@ -194,7 +194,7 @@ TEST(TestCanBmsCellboardFlash, TestCanBmsCellboardFlashIdVal0) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_flash.id = 0;
+    messages->cellboard_flash.id = CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_0;
     messages->cellboard_flash.timestamp = 0;
 
     bms_proto_interface_serialize_from_id(CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH, &bms_pack, messages);
@@ -232,7 +232,7 @@ TEST(TestCanBmsCellboardFlash, TestCanBmsCellboardFlashIdVal1) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_flash.id = 1;
+    messages->cellboard_flash.id = CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_1;
     messages->cellboard_flash.timestamp = 0;
 
     bms_proto_interface_serialize_from_id(CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH, &bms_pack, messages);
@@ -270,7 +270,7 @@ TEST(TestCanBmsCellboardFlash, TestCanBmsCellboardFlashIdVal2) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_flash.id = 2;
+    messages->cellboard_flash.id = CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_2;
     messages->cellboard_flash.timestamp = 0;
 
     bms_proto_interface_serialize_from_id(CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH, &bms_pack, messages);
@@ -308,7 +308,7 @@ TEST(TestCanBmsCellboardFlash, TestCanBmsCellboardFlashIdVal3) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_flash.id = 3;
+    messages->cellboard_flash.id = CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_3;
     messages->cellboard_flash.timestamp = 0;
 
     bms_proto_interface_serialize_from_id(CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH, &bms_pack, messages);
@@ -346,7 +346,7 @@ TEST(TestCanBmsCellboardFlash, TestCanBmsCellboardFlashIdVal4) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_flash.id = 4;
+    messages->cellboard_flash.id = CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_4;
     messages->cellboard_flash.timestamp = 0;
 
     bms_proto_interface_serialize_from_id(CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH, &bms_pack, messages);
@@ -384,7 +384,7 @@ TEST(TestCanBmsCellboardFlash, TestCanBmsCellboardFlashIdVal5) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_flash.id = 5;
+    messages->cellboard_flash.id = CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_5;
     messages->cellboard_flash.timestamp = 0;
 
     bms_proto_interface_serialize_from_id(CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH, &bms_pack, messages);
@@ -1199,7 +1199,7 @@ TEST(TestCanBmsCellboardVersion, TestCanBmsCellboardVersionIdVal0) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_version.id = 0;
+    messages->cellboard_version.id = CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_0;
     messages->cellboard_version.buildtime_s = BMS_CELLBOARD_VERSION_BUILDTIME_S_MIN;
 
     messages->cellboard_version.canlibbuildtime_s = BMS_CELLBOARD_VERSION_CANLIBBUILDTIME_S_MIN;
@@ -1241,7 +1241,7 @@ TEST(TestCanBmsCellboardVersion, TestCanBmsCellboardVersionIdVal1) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_version.id = 1;
+    messages->cellboard_version.id = CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_1;
     messages->cellboard_version.buildtime_s = BMS_CELLBOARD_VERSION_BUILDTIME_S_MIN;
 
     messages->cellboard_version.canlibbuildtime_s = BMS_CELLBOARD_VERSION_CANLIBBUILDTIME_S_MIN;
@@ -1283,7 +1283,7 @@ TEST(TestCanBmsCellboardVersion, TestCanBmsCellboardVersionIdVal2) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_version.id = 2;
+    messages->cellboard_version.id = CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_2;
     messages->cellboard_version.buildtime_s = BMS_CELLBOARD_VERSION_BUILDTIME_S_MIN;
 
     messages->cellboard_version.canlibbuildtime_s = BMS_CELLBOARD_VERSION_CANLIBBUILDTIME_S_MIN;
@@ -1325,7 +1325,7 @@ TEST(TestCanBmsCellboardVersion, TestCanBmsCellboardVersionIdVal3) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_version.id = 3;
+    messages->cellboard_version.id = CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_3;
     messages->cellboard_version.buildtime_s = BMS_CELLBOARD_VERSION_BUILDTIME_S_MIN;
 
     messages->cellboard_version.canlibbuildtime_s = BMS_CELLBOARD_VERSION_CANLIBBUILDTIME_S_MIN;
@@ -1367,7 +1367,7 @@ TEST(TestCanBmsCellboardVersion, TestCanBmsCellboardVersionIdVal4) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_version.id = 4;
+    messages->cellboard_version.id = CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_4;
     messages->cellboard_version.buildtime_s = BMS_CELLBOARD_VERSION_BUILDTIME_S_MIN;
 
     messages->cellboard_version.canlibbuildtime_s = BMS_CELLBOARD_VERSION_CANLIBBUILDTIME_S_MIN;
@@ -1409,7 +1409,7 @@ TEST(TestCanBmsCellboardVersion, TestCanBmsCellboardVersionIdVal5) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_version.id = 5;
+    messages->cellboard_version.id = CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_5;
     messages->cellboard_version.buildtime_s = BMS_CELLBOARD_VERSION_BUILDTIME_S_MIN;
 
     messages->cellboard_version.canlibbuildtime_s = BMS_CELLBOARD_VERSION_CANLIBBUILDTIME_S_MIN;
@@ -1542,7 +1542,7 @@ TEST(TestCanBmsCellboardVoltages, TestCanBmsCellboardVoltagesIdVal0) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_voltages.id = 0;
+    messages->cellboard_voltages.id = CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_0;
     messages->cellboard_voltages.startindex = BMS_CELLBOARD_VOLTAGES_STARTINDEX_MIN;
 
     messages->cellboard_voltages.first_v = BMS_CELLBOARD_VOLTAGES_FIRST_V_MIN;
@@ -1588,7 +1588,7 @@ TEST(TestCanBmsCellboardVoltages, TestCanBmsCellboardVoltagesIdVal1) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_voltages.id = 1;
+    messages->cellboard_voltages.id = CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_1;
     messages->cellboard_voltages.startindex = BMS_CELLBOARD_VOLTAGES_STARTINDEX_MIN;
 
     messages->cellboard_voltages.first_v = BMS_CELLBOARD_VOLTAGES_FIRST_V_MIN;
@@ -1634,7 +1634,7 @@ TEST(TestCanBmsCellboardVoltages, TestCanBmsCellboardVoltagesIdVal2) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_voltages.id = 2;
+    messages->cellboard_voltages.id = CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_2;
     messages->cellboard_voltages.startindex = BMS_CELLBOARD_VOLTAGES_STARTINDEX_MIN;
 
     messages->cellboard_voltages.first_v = BMS_CELLBOARD_VOLTAGES_FIRST_V_MIN;
@@ -1680,7 +1680,7 @@ TEST(TestCanBmsCellboardVoltages, TestCanBmsCellboardVoltagesIdVal3) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_voltages.id = 3;
+    messages->cellboard_voltages.id = CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_3;
     messages->cellboard_voltages.startindex = BMS_CELLBOARD_VOLTAGES_STARTINDEX_MIN;
 
     messages->cellboard_voltages.first_v = BMS_CELLBOARD_VOLTAGES_FIRST_V_MIN;
@@ -1726,7 +1726,7 @@ TEST(TestCanBmsCellboardVoltages, TestCanBmsCellboardVoltagesIdVal4) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_voltages.id = 4;
+    messages->cellboard_voltages.id = CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_4;
     messages->cellboard_voltages.startindex = BMS_CELLBOARD_VOLTAGES_STARTINDEX_MIN;
 
     messages->cellboard_voltages.first_v = BMS_CELLBOARD_VOLTAGES_FIRST_V_MIN;
@@ -1772,7 +1772,7 @@ TEST(TestCanBmsCellboardVoltages, TestCanBmsCellboardVoltagesIdVal5) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_voltages.id = 5;
+    messages->cellboard_voltages.id = CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_5;
     messages->cellboard_voltages.startindex = BMS_CELLBOARD_VOLTAGES_STARTINDEX_MIN;
 
     messages->cellboard_voltages.first_v = BMS_CELLBOARD_VOLTAGES_FIRST_V_MIN;
@@ -1904,7 +1904,7 @@ TEST(TestCanBmsCellboardVoltagesInfo, TestCanBmsCellboardVoltagesInfoIdVal0) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_voltages_info.id = 0;
+    messages->cellboard_voltages_info.id = CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_0;
     messages->cellboard_voltages_info.min_v = BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MIN;
 
     messages->cellboard_voltages_info.max_v = BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MIN;
@@ -1948,7 +1948,7 @@ TEST(TestCanBmsCellboardVoltagesInfo, TestCanBmsCellboardVoltagesInfoIdVal1) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_voltages_info.id = 1;
+    messages->cellboard_voltages_info.id = CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_1;
     messages->cellboard_voltages_info.min_v = BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MIN;
 
     messages->cellboard_voltages_info.max_v = BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MIN;
@@ -1992,7 +1992,7 @@ TEST(TestCanBmsCellboardVoltagesInfo, TestCanBmsCellboardVoltagesInfoIdVal2) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_voltages_info.id = 2;
+    messages->cellboard_voltages_info.id = CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_2;
     messages->cellboard_voltages_info.min_v = BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MIN;
 
     messages->cellboard_voltages_info.max_v = BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MIN;
@@ -2036,7 +2036,7 @@ TEST(TestCanBmsCellboardVoltagesInfo, TestCanBmsCellboardVoltagesInfoIdVal3) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_voltages_info.id = 3;
+    messages->cellboard_voltages_info.id = CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_3;
     messages->cellboard_voltages_info.min_v = BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MIN;
 
     messages->cellboard_voltages_info.max_v = BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MIN;
@@ -2080,7 +2080,7 @@ TEST(TestCanBmsCellboardVoltagesInfo, TestCanBmsCellboardVoltagesInfoIdVal4) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_voltages_info.id = 4;
+    messages->cellboard_voltages_info.id = CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_4;
     messages->cellboard_voltages_info.min_v = BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MIN;
 
     messages->cellboard_voltages_info.max_v = BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MIN;
@@ -2124,7 +2124,7 @@ TEST(TestCanBmsCellboardVoltagesInfo, TestCanBmsCellboardVoltagesInfoIdVal5) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_voltages_info.id = 5;
+    messages->cellboard_voltages_info.id = CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_5;
     messages->cellboard_voltages_info.min_v = BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MIN;
 
     messages->cellboard_voltages_info.max_v = BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MIN;
@@ -2264,7 +2264,7 @@ TEST(TestCanBmsCellboardTemperatures, TestCanBmsCellboardTemperaturesIdVal0) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_temperatures.id = 0;
+    messages->cellboard_temperatures.id = CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_0;
     messages->cellboard_temperatures.startindex = BMS_CELLBOARD_TEMPERATURES_STARTINDEX_MIN;
 
     messages->cellboard_temperatures.first_c = BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN;
@@ -2312,7 +2312,7 @@ TEST(TestCanBmsCellboardTemperatures, TestCanBmsCellboardTemperaturesIdVal1) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_temperatures.id = 1;
+    messages->cellboard_temperatures.id = CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_1;
     messages->cellboard_temperatures.startindex = BMS_CELLBOARD_TEMPERATURES_STARTINDEX_MIN;
 
     messages->cellboard_temperatures.first_c = BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN;
@@ -2360,7 +2360,7 @@ TEST(TestCanBmsCellboardTemperatures, TestCanBmsCellboardTemperaturesIdVal2) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_temperatures.id = 2;
+    messages->cellboard_temperatures.id = CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_2;
     messages->cellboard_temperatures.startindex = BMS_CELLBOARD_TEMPERATURES_STARTINDEX_MIN;
 
     messages->cellboard_temperatures.first_c = BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN;
@@ -2408,7 +2408,7 @@ TEST(TestCanBmsCellboardTemperatures, TestCanBmsCellboardTemperaturesIdVal3) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_temperatures.id = 3;
+    messages->cellboard_temperatures.id = CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_3;
     messages->cellboard_temperatures.startindex = BMS_CELLBOARD_TEMPERATURES_STARTINDEX_MIN;
 
     messages->cellboard_temperatures.first_c = BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN;
@@ -2456,7 +2456,7 @@ TEST(TestCanBmsCellboardTemperatures, TestCanBmsCellboardTemperaturesIdVal4) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_temperatures.id = 4;
+    messages->cellboard_temperatures.id = CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_4;
     messages->cellboard_temperatures.startindex = BMS_CELLBOARD_TEMPERATURES_STARTINDEX_MIN;
 
     messages->cellboard_temperatures.first_c = BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN;
@@ -2504,7 +2504,7 @@ TEST(TestCanBmsCellboardTemperatures, TestCanBmsCellboardTemperaturesIdVal5) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_temperatures.id = 5;
+    messages->cellboard_temperatures.id = CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_5;
     messages->cellboard_temperatures.startindex = BMS_CELLBOARD_TEMPERATURES_STARTINDEX_MIN;
 
     messages->cellboard_temperatures.first_c = BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN;
@@ -2638,7 +2638,7 @@ TEST(TestCanBmsCellboardTemperaturesInfo, TestCanBmsCellboardTemperaturesInfoIdV
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_temperatures_info.id = 0;
+    messages->cellboard_temperatures_info.id = CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_0;
     messages->cellboard_temperatures_info.min_c = BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN;
 
     messages->cellboard_temperatures_info.max_c = BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN;
@@ -2682,7 +2682,7 @@ TEST(TestCanBmsCellboardTemperaturesInfo, TestCanBmsCellboardTemperaturesInfoIdV
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_temperatures_info.id = 1;
+    messages->cellboard_temperatures_info.id = CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_1;
     messages->cellboard_temperatures_info.min_c = BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN;
 
     messages->cellboard_temperatures_info.max_c = BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN;
@@ -2726,7 +2726,7 @@ TEST(TestCanBmsCellboardTemperaturesInfo, TestCanBmsCellboardTemperaturesInfoIdV
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_temperatures_info.id = 2;
+    messages->cellboard_temperatures_info.id = CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_2;
     messages->cellboard_temperatures_info.min_c = BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN;
 
     messages->cellboard_temperatures_info.max_c = BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN;
@@ -2770,7 +2770,7 @@ TEST(TestCanBmsCellboardTemperaturesInfo, TestCanBmsCellboardTemperaturesInfoIdV
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_temperatures_info.id = 3;
+    messages->cellboard_temperatures_info.id = CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_3;
     messages->cellboard_temperatures_info.min_c = BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN;
 
     messages->cellboard_temperatures_info.max_c = BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN;
@@ -2814,7 +2814,7 @@ TEST(TestCanBmsCellboardTemperaturesInfo, TestCanBmsCellboardTemperaturesInfoIdV
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_temperatures_info.id = 4;
+    messages->cellboard_temperatures_info.id = CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_4;
     messages->cellboard_temperatures_info.min_c = BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN;
 
     messages->cellboard_temperatures_info.max_c = BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN;
@@ -2858,7 +2858,7 @@ TEST(TestCanBmsCellboardTemperaturesInfo, TestCanBmsCellboardTemperaturesInfoIdV
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_temperatures_info.id = 5;
+    messages->cellboard_temperatures_info.id = CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_5;
     messages->cellboard_temperatures_info.min_c = BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN;
 
     messages->cellboard_temperatures_info.max_c = BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN;
@@ -2983,7 +2983,7 @@ TEST(TestCanBmsCellboardSetBalancingStatus, TestCanBmsCellboardSetBalancingStatu
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_set_balancing_status.balancingstatus = 0;
+    messages->cellboard_set_balancing_status.balancingstatus = CAN_BMS_CELLBOARD_SET_BALANCING_STATUS_BALANCINGSTATUS_OFF;
     messages->cellboard_set_balancing_status.target = BMS_CELLBOARD_SET_BALANCING_STATUS_TARGET_MIN;
 
     messages->cellboard_set_balancing_status.threshold = BMS_CELLBOARD_SET_BALANCING_STATUS_THRESHOLD_MIN;
@@ -3025,7 +3025,7 @@ TEST(TestCanBmsCellboardSetBalancingStatus, TestCanBmsCellboardSetBalancingStatu
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_set_balancing_status.balancingstatus = 1;
+    messages->cellboard_set_balancing_status.balancingstatus = CAN_BMS_CELLBOARD_SET_BALANCING_STATUS_BALANCINGSTATUS_DISCHARGE;
     messages->cellboard_set_balancing_status.target = BMS_CELLBOARD_SET_BALANCING_STATUS_TARGET_MIN;
 
     messages->cellboard_set_balancing_status.threshold = BMS_CELLBOARD_SET_BALANCING_STATUS_THRESHOLD_MIN;
@@ -3284,7 +3284,7 @@ TEST(TestCanBmsCellboardBoardStatus, TestCanBmsCellboardBoardStatusIdVal0) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_board_status.id = 0;
+    messages->cellboard_board_status.id = CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_0;
     messages->cellboard_board_status.balancing = BMS_CELLBOARD_BOARD_STATUS_BALANCING_MIN;
 
     messages->cellboard_board_status.errorcancomm = BMS_CELLBOARD_BOARD_STATUS_ERRORCANCOMM_MIN;
@@ -3378,7 +3378,7 @@ TEST(TestCanBmsCellboardBoardStatus, TestCanBmsCellboardBoardStatusIdVal1) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_board_status.id = 1;
+    messages->cellboard_board_status.id = CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_1;
     messages->cellboard_board_status.balancing = BMS_CELLBOARD_BOARD_STATUS_BALANCING_MIN;
 
     messages->cellboard_board_status.errorcancomm = BMS_CELLBOARD_BOARD_STATUS_ERRORCANCOMM_MIN;
@@ -3472,7 +3472,7 @@ TEST(TestCanBmsCellboardBoardStatus, TestCanBmsCellboardBoardStatusIdVal2) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_board_status.id = 2;
+    messages->cellboard_board_status.id = CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_2;
     messages->cellboard_board_status.balancing = BMS_CELLBOARD_BOARD_STATUS_BALANCING_MIN;
 
     messages->cellboard_board_status.errorcancomm = BMS_CELLBOARD_BOARD_STATUS_ERRORCANCOMM_MIN;
@@ -3566,7 +3566,7 @@ TEST(TestCanBmsCellboardBoardStatus, TestCanBmsCellboardBoardStatusIdVal3) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_board_status.id = 3;
+    messages->cellboard_board_status.id = CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_3;
     messages->cellboard_board_status.balancing = BMS_CELLBOARD_BOARD_STATUS_BALANCING_MIN;
 
     messages->cellboard_board_status.errorcancomm = BMS_CELLBOARD_BOARD_STATUS_ERRORCANCOMM_MIN;
@@ -3660,7 +3660,7 @@ TEST(TestCanBmsCellboardBoardStatus, TestCanBmsCellboardBoardStatusIdVal4) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_board_status.id = 4;
+    messages->cellboard_board_status.id = CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_4;
     messages->cellboard_board_status.balancing = BMS_CELLBOARD_BOARD_STATUS_BALANCING_MIN;
 
     messages->cellboard_board_status.errorcancomm = BMS_CELLBOARD_BOARD_STATUS_ERRORCANCOMM_MIN;
@@ -3754,7 +3754,7 @@ TEST(TestCanBmsCellboardBoardStatus, TestCanBmsCellboardBoardStatusIdVal5) {
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_board_status.id = 5;
+    messages->cellboard_board_status.id = CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_5;
     messages->cellboard_board_status.balancing = BMS_CELLBOARD_BOARD_STATUS_BALANCING_MIN;
 
     messages->cellboard_board_status.errorcancomm = BMS_CELLBOARD_BOARD_STATUS_ERRORCANCOMM_MIN;
@@ -3849,7 +3849,7 @@ TEST(TestCanBmsCellboardBoardStatus, TestCanBmsCellboardBoardStatusBalancingVal0
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_board_status.balancing = 0;
+    messages->cellboard_board_status.balancing = CAN_BMS_CELLBOARD_BOARD_STATUS_BALANCING_OFF;
     messages->cellboard_board_status.id = BMS_CELLBOARD_BOARD_STATUS_ID_MIN;
 
     messages->cellboard_board_status.errorcancomm = BMS_CELLBOARD_BOARD_STATUS_ERRORCANCOMM_MIN;
@@ -3943,7 +3943,7 @@ TEST(TestCanBmsCellboardBoardStatus, TestCanBmsCellboardBoardStatusBalancingVal1
     CanBmsMessages *messages = new CanBmsMessages();
     bms::Pack bms_pack;
 
-    messages->cellboard_board_status.balancing = 1;
+    messages->cellboard_board_status.balancing = CAN_BMS_CELLBOARD_BOARD_STATUS_BALANCING_DISCHARGE;
     messages->cellboard_board_status.id = BMS_CELLBOARD_BOARD_STATUS_ID_MIN;
 
     messages->cellboard_board_status.errorcancomm = BMS_CELLBOARD_BOARD_STATUS_ERRORCANCOMM_MIN;

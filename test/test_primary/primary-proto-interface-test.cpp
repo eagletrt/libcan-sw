@@ -2,8 +2,8 @@
 
 #include <cstdint>
 #include <gtest/gtest.h>
-#include <primary/primary-proto-interface.hpp>
-#include <primary/can-primary-api.h>
+#include "primary/primary-proto-interface.hpp"
+#include "primary/can-primary-api.h"
 
 #define PRIMARY_MINUS_ONE (-1)
 #define PRIMARY_ERROR (PRIMARY_MINUS_ONE)
@@ -352,7 +352,7 @@ TEST(TestCanPrimaryTelemetryStatus, TestCanPrimaryTelemetryStatusNameVal0) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->telemetry_status.name = 0;
+    messages->telemetry_status.name = CAN_PRIMARY_TELEMETRY_STATUS_NAME_INIT;
     messages->telemetry_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_STATUS, &primary_pack, messages);
@@ -390,7 +390,7 @@ TEST(TestCanPrimaryTelemetryStatus, TestCanPrimaryTelemetryStatusNameVal1) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->telemetry_status.name = 1;
+    messages->telemetry_status.name = CAN_PRIMARY_TELEMETRY_STATUS_NAME_IDLE;
     messages->telemetry_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_STATUS, &primary_pack, messages);
@@ -428,7 +428,7 @@ TEST(TestCanPrimaryTelemetryStatus, TestCanPrimaryTelemetryStatusNameVal2) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->telemetry_status.name = 2;
+    messages->telemetry_status.name = CAN_PRIMARY_TELEMETRY_STATUS_NAME_SETUP_RUN;
     messages->telemetry_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_STATUS, &primary_pack, messages);
@@ -466,7 +466,7 @@ TEST(TestCanPrimaryTelemetryStatus, TestCanPrimaryTelemetryStatusNameVal3) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->telemetry_status.name = 3;
+    messages->telemetry_status.name = CAN_PRIMARY_TELEMETRY_STATUS_NAME_RUN;
     messages->telemetry_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_STATUS, &primary_pack, messages);
@@ -504,7 +504,7 @@ TEST(TestCanPrimaryTelemetryStatus, TestCanPrimaryTelemetryStatusNameVal4) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->telemetry_status.name = 4;
+    messages->telemetry_status.name = CAN_PRIMARY_TELEMETRY_STATUS_NAME_ERROR;
     messages->telemetry_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_STATUS, &primary_pack, messages);
@@ -681,7 +681,7 @@ TEST(TestCanPrimaryEcuStatus, TestCanPrimaryEcuStatusNameVal0) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecu_status.name = 0;
+    messages->ecu_status.name = CAN_PRIMARY_ECU_STATUS_NAME_INIT;
     messages->ecu_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS, &primary_pack, messages);
@@ -719,7 +719,7 @@ TEST(TestCanPrimaryEcuStatus, TestCanPrimaryEcuStatusNameVal1) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecu_status.name = 1;
+    messages->ecu_status.name = CAN_PRIMARY_ECU_STATUS_NAME_ENABLE_INV_UPDATES;
     messages->ecu_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS, &primary_pack, messages);
@@ -757,7 +757,7 @@ TEST(TestCanPrimaryEcuStatus, TestCanPrimaryEcuStatusNameVal2) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecu_status.name = 2;
+    messages->ecu_status.name = CAN_PRIMARY_ECU_STATUS_NAME_CHECK_INV_SETTINGS;
     messages->ecu_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS, &primary_pack, messages);
@@ -795,7 +795,7 @@ TEST(TestCanPrimaryEcuStatus, TestCanPrimaryEcuStatusNameVal3) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecu_status.name = 3;
+    messages->ecu_status.name = CAN_PRIMARY_ECU_STATUS_NAME_IDLE;
     messages->ecu_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS, &primary_pack, messages);
@@ -833,7 +833,7 @@ TEST(TestCanPrimaryEcuStatus, TestCanPrimaryEcuStatusNameVal4) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecu_status.name = 4;
+    messages->ecu_status.name = CAN_PRIMARY_ECU_STATUS_NAME_FATAL_ERROR;
     messages->ecu_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS, &primary_pack, messages);
@@ -871,7 +871,7 @@ TEST(TestCanPrimaryEcuStatus, TestCanPrimaryEcuStatusNameVal5) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecu_status.name = 5;
+    messages->ecu_status.name = CAN_PRIMARY_ECU_STATUS_NAME_START_TS_PRECHARGE;
     messages->ecu_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS, &primary_pack, messages);
@@ -909,7 +909,7 @@ TEST(TestCanPrimaryEcuStatus, TestCanPrimaryEcuStatusNameVal6) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecu_status.name = 6;
+    messages->ecu_status.name = CAN_PRIMARY_ECU_STATUS_NAME_WAIT_TS_PRECHARGE;
     messages->ecu_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS, &primary_pack, messages);
@@ -947,7 +947,7 @@ TEST(TestCanPrimaryEcuStatus, TestCanPrimaryEcuStatusNameVal7) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecu_status.name = 7;
+    messages->ecu_status.name = CAN_PRIMARY_ECU_STATUS_NAME_START_TS_DISCHARGE;
     messages->ecu_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS, &primary_pack, messages);
@@ -985,7 +985,7 @@ TEST(TestCanPrimaryEcuStatus, TestCanPrimaryEcuStatusNameVal8) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecu_status.name = 8;
+    messages->ecu_status.name = CAN_PRIMARY_ECU_STATUS_NAME_WAIT_DRIVER;
     messages->ecu_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS, &primary_pack, messages);
@@ -1023,7 +1023,7 @@ TEST(TestCanPrimaryEcuStatus, TestCanPrimaryEcuStatusNameVal9) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecu_status.name = 9;
+    messages->ecu_status.name = CAN_PRIMARY_ECU_STATUS_NAME_ENABLE_INV_DRIVE;
     messages->ecu_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS, &primary_pack, messages);
@@ -1061,7 +1061,7 @@ TEST(TestCanPrimaryEcuStatus, TestCanPrimaryEcuStatusNameVal10) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecu_status.name = 10;
+    messages->ecu_status.name = CAN_PRIMARY_ECU_STATUS_NAME_DRIVE;
     messages->ecu_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS, &primary_pack, messages);
@@ -1099,7 +1099,7 @@ TEST(TestCanPrimaryEcuStatus, TestCanPrimaryEcuStatusNameVal11) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecu_status.name = 11;
+    messages->ecu_status.name = CAN_PRIMARY_ECU_STATUS_NAME_DISABLE_INV_DRIVE;
     messages->ecu_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS, &primary_pack, messages);
@@ -1137,7 +1137,7 @@ TEST(TestCanPrimaryEcuStatus, TestCanPrimaryEcuStatusNameVal12) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecu_status.name = 12;
+    messages->ecu_status.name = CAN_PRIMARY_ECU_STATUS_NAME_RE_ENABLE_INV_DRIVE;
     messages->ecu_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS, &primary_pack, messages);
@@ -1175,7 +1175,7 @@ TEST(TestCanPrimaryEcuStatus, TestCanPrimaryEcuStatusNameVal13) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecu_status.name = 13;
+    messages->ecu_status.name = CAN_PRIMARY_ECU_STATUS_NAME_WAIT_TS_DISCHARGE;
     messages->ecu_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS, &primary_pack, messages);
@@ -1416,7 +1416,7 @@ TEST(TestCanPrimaryPedalsStatus, TestCanPrimaryPedalsStatusNameVal0) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->pedals_status.name = 0;
+    messages->pedals_status.name = CAN_PRIMARY_PEDALS_STATUS_NAME_INIT;
     messages->pedals_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_STATUS, &primary_pack, messages);
@@ -1454,7 +1454,7 @@ TEST(TestCanPrimaryPedalsStatus, TestCanPrimaryPedalsStatusNameVal1) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->pedals_status.name = 1;
+    messages->pedals_status.name = CAN_PRIMARY_PEDALS_STATUS_NAME_IDLE;
     messages->pedals_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_STATUS, &primary_pack, messages);
@@ -1492,7 +1492,7 @@ TEST(TestCanPrimaryPedalsStatus, TestCanPrimaryPedalsStatusNameVal2) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->pedals_status.name = 2;
+    messages->pedals_status.name = CAN_PRIMARY_PEDALS_STATUS_NAME_ERROR;
     messages->pedals_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_STATUS, &primary_pack, messages);
@@ -1530,7 +1530,7 @@ TEST(TestCanPrimaryPedalsStatus, TestCanPrimaryPedalsStatusNameVal3) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->pedals_status.name = 3;
+    messages->pedals_status.name = CAN_PRIMARY_PEDALS_STATUS_NAME_FLASH;
     messages->pedals_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_STATUS, &primary_pack, messages);
@@ -1718,7 +1718,7 @@ TEST(TestCanPrimaryPedalsThrottle, TestCanPrimaryPedalsThrottleStatusVal0) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->pedals_throttle.status = 0;
+    messages->pedals_throttle.status = CAN_PRIMARY_PEDALS_THROTTLE_STATUS_OK;
     messages->pedals_throttle.travel_pct = PRIMARY_PEDALS_THROTTLE_TRAVEL_PCT_MIN;
 
     messages->pedals_throttle.timestamp = 0;
@@ -1758,7 +1758,7 @@ TEST(TestCanPrimaryPedalsThrottle, TestCanPrimaryPedalsThrottleStatusVal1) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->pedals_throttle.status = 1;
+    messages->pedals_throttle.status = CAN_PRIMARY_PEDALS_THROTTLE_STATUS_IMPLAUSIBILITY_RECOVERABLE;
     messages->pedals_throttle.travel_pct = PRIMARY_PEDALS_THROTTLE_TRAVEL_PCT_MIN;
 
     messages->pedals_throttle.timestamp = 0;
@@ -1798,7 +1798,7 @@ TEST(TestCanPrimaryPedalsThrottle, TestCanPrimaryPedalsThrottleStatusVal2) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->pedals_throttle.status = 2;
+    messages->pedals_throttle.status = CAN_PRIMARY_PEDALS_THROTTLE_STATUS_IMPLAUSIBILITY_ERROR;
     messages->pedals_throttle.travel_pct = PRIMARY_PEDALS_THROTTLE_TRAVEL_PCT_MIN;
 
     messages->pedals_throttle.timestamp = 0;
@@ -1838,7 +1838,7 @@ TEST(TestCanPrimaryPedalsThrottle, TestCanPrimaryPedalsThrottleStatusVal3) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->pedals_throttle.status = 3;
+    messages->pedals_throttle.status = CAN_PRIMARY_PEDALS_THROTTLE_STATUS_CALLBACK_ERROR;
     messages->pedals_throttle.travel_pct = PRIMARY_PEDALS_THROTTLE_TRAVEL_PCT_MIN;
 
     messages->pedals_throttle.timestamp = 0;
@@ -2022,7 +2022,7 @@ TEST(TestCanPrimaryHvBmsStatus, TestCanPrimaryHvBmsStatusNameVal0) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_status.name = 0;
+    messages->hv_bms_status.name = CAN_PRIMARY_HV_BMS_STATUS_NAME_INIT;
     messages->hv_bms_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS, &primary_pack, messages);
@@ -2060,7 +2060,7 @@ TEST(TestCanPrimaryHvBmsStatus, TestCanPrimaryHvBmsStatusNameVal1) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_status.name = 1;
+    messages->hv_bms_status.name = CAN_PRIMARY_HV_BMS_STATUS_NAME_IDLE;
     messages->hv_bms_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS, &primary_pack, messages);
@@ -2098,7 +2098,7 @@ TEST(TestCanPrimaryHvBmsStatus, TestCanPrimaryHvBmsStatusNameVal2) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_status.name = 2;
+    messages->hv_bms_status.name = CAN_PRIMARY_HV_BMS_STATUS_NAME_FATAL;
     messages->hv_bms_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS, &primary_pack, messages);
@@ -2136,7 +2136,7 @@ TEST(TestCanPrimaryHvBmsStatus, TestCanPrimaryHvBmsStatusNameVal3) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_status.name = 3;
+    messages->hv_bms_status.name = CAN_PRIMARY_HV_BMS_STATUS_NAME_WAIT_AIRN_CLOSE;
     messages->hv_bms_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS, &primary_pack, messages);
@@ -2174,7 +2174,7 @@ TEST(TestCanPrimaryHvBmsStatus, TestCanPrimaryHvBmsStatusNameVal4) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_status.name = 4;
+    messages->hv_bms_status.name = CAN_PRIMARY_HV_BMS_STATUS_NAME_WAIT_PRECHARGE;
     messages->hv_bms_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS, &primary_pack, messages);
@@ -2212,7 +2212,7 @@ TEST(TestCanPrimaryHvBmsStatus, TestCanPrimaryHvBmsStatusNameVal5) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_status.name = 5;
+    messages->hv_bms_status.name = CAN_PRIMARY_HV_BMS_STATUS_NAME_WAIT_AIRP_CLOSE;
     messages->hv_bms_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS, &primary_pack, messages);
@@ -2250,7 +2250,7 @@ TEST(TestCanPrimaryHvBmsStatus, TestCanPrimaryHvBmsStatusNameVal6) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_status.name = 6;
+    messages->hv_bms_status.name = CAN_PRIMARY_HV_BMS_STATUS_NAME_TS_ON;
     messages->hv_bms_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS, &primary_pack, messages);
@@ -2438,7 +2438,7 @@ TEST(TestCanPrimaryHvBmsCellboardVersion, TestCanPrimaryHvBmsCellboardVersionIdV
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_cellboard_version.id = 0;
+    messages->hv_bms_cellboard_version.id = CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_0;
     messages->hv_bms_cellboard_version.buildtime_s = PRIMARY_HV_BMS_CELLBOARD_VERSION_BUILDTIME_S_MIN;
 
     messages->hv_bms_cellboard_version.canlibbuildtime_s = PRIMARY_HV_BMS_CELLBOARD_VERSION_CANLIBBUILDTIME_S_MIN;
@@ -2480,7 +2480,7 @@ TEST(TestCanPrimaryHvBmsCellboardVersion, TestCanPrimaryHvBmsCellboardVersionIdV
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_cellboard_version.id = 1;
+    messages->hv_bms_cellboard_version.id = CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_1;
     messages->hv_bms_cellboard_version.buildtime_s = PRIMARY_HV_BMS_CELLBOARD_VERSION_BUILDTIME_S_MIN;
 
     messages->hv_bms_cellboard_version.canlibbuildtime_s = PRIMARY_HV_BMS_CELLBOARD_VERSION_CANLIBBUILDTIME_S_MIN;
@@ -2522,7 +2522,7 @@ TEST(TestCanPrimaryHvBmsCellboardVersion, TestCanPrimaryHvBmsCellboardVersionIdV
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_cellboard_version.id = 2;
+    messages->hv_bms_cellboard_version.id = CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_2;
     messages->hv_bms_cellboard_version.buildtime_s = PRIMARY_HV_BMS_CELLBOARD_VERSION_BUILDTIME_S_MIN;
 
     messages->hv_bms_cellboard_version.canlibbuildtime_s = PRIMARY_HV_BMS_CELLBOARD_VERSION_CANLIBBUILDTIME_S_MIN;
@@ -2564,7 +2564,7 @@ TEST(TestCanPrimaryHvBmsCellboardVersion, TestCanPrimaryHvBmsCellboardVersionIdV
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_cellboard_version.id = 3;
+    messages->hv_bms_cellboard_version.id = CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_3;
     messages->hv_bms_cellboard_version.buildtime_s = PRIMARY_HV_BMS_CELLBOARD_VERSION_BUILDTIME_S_MIN;
 
     messages->hv_bms_cellboard_version.canlibbuildtime_s = PRIMARY_HV_BMS_CELLBOARD_VERSION_CANLIBBUILDTIME_S_MIN;
@@ -2606,7 +2606,7 @@ TEST(TestCanPrimaryHvBmsCellboardVersion, TestCanPrimaryHvBmsCellboardVersionIdV
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_cellboard_version.id = 4;
+    messages->hv_bms_cellboard_version.id = CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_4;
     messages->hv_bms_cellboard_version.buildtime_s = PRIMARY_HV_BMS_CELLBOARD_VERSION_BUILDTIME_S_MIN;
 
     messages->hv_bms_cellboard_version.canlibbuildtime_s = PRIMARY_HV_BMS_CELLBOARD_VERSION_CANLIBBUILDTIME_S_MIN;
@@ -2648,7 +2648,7 @@ TEST(TestCanPrimaryHvBmsCellboardVersion, TestCanPrimaryHvBmsCellboardVersionIdV
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_cellboard_version.id = 5;
+    messages->hv_bms_cellboard_version.id = CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_5;
     messages->hv_bms_cellboard_version.buildtime_s = PRIMARY_HV_BMS_CELLBOARD_VERSION_BUILDTIME_S_MIN;
 
     messages->hv_bms_cellboard_version.canlibbuildtime_s = PRIMARY_HV_BMS_CELLBOARD_VERSION_CANLIBBUILDTIME_S_MIN;
@@ -2766,7 +2766,7 @@ TEST(TestCanPrimaryHvBmsFlash, TestCanPrimaryHvBmsFlashCellboardidVal0) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_flash.cellboardid = 0;
+    messages->hv_bms_flash.cellboardid = CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_0;
     messages->hv_bms_flash.forward_bool = PRIMARY_HV_BMS_FLASH_FORWARD_BOOL_MIN;
 
     messages->hv_bms_flash.timestamp = 0;
@@ -2806,7 +2806,7 @@ TEST(TestCanPrimaryHvBmsFlash, TestCanPrimaryHvBmsFlashCellboardidVal1) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_flash.cellboardid = 1;
+    messages->hv_bms_flash.cellboardid = CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_1;
     messages->hv_bms_flash.forward_bool = PRIMARY_HV_BMS_FLASH_FORWARD_BOOL_MIN;
 
     messages->hv_bms_flash.timestamp = 0;
@@ -2846,7 +2846,7 @@ TEST(TestCanPrimaryHvBmsFlash, TestCanPrimaryHvBmsFlashCellboardidVal2) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_flash.cellboardid = 2;
+    messages->hv_bms_flash.cellboardid = CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_2;
     messages->hv_bms_flash.forward_bool = PRIMARY_HV_BMS_FLASH_FORWARD_BOOL_MIN;
 
     messages->hv_bms_flash.timestamp = 0;
@@ -2886,7 +2886,7 @@ TEST(TestCanPrimaryHvBmsFlash, TestCanPrimaryHvBmsFlashCellboardidVal3) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_flash.cellboardid = 3;
+    messages->hv_bms_flash.cellboardid = CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_3;
     messages->hv_bms_flash.forward_bool = PRIMARY_HV_BMS_FLASH_FORWARD_BOOL_MIN;
 
     messages->hv_bms_flash.timestamp = 0;
@@ -2926,7 +2926,7 @@ TEST(TestCanPrimaryHvBmsFlash, TestCanPrimaryHvBmsFlashCellboardidVal4) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_flash.cellboardid = 4;
+    messages->hv_bms_flash.cellboardid = CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_4;
     messages->hv_bms_flash.forward_bool = PRIMARY_HV_BMS_FLASH_FORWARD_BOOL_MIN;
 
     messages->hv_bms_flash.timestamp = 0;
@@ -2966,7 +2966,7 @@ TEST(TestCanPrimaryHvBmsFlash, TestCanPrimaryHvBmsFlashCellboardidVal5) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_flash.cellboardid = 5;
+    messages->hv_bms_flash.cellboardid = CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_5;
     messages->hv_bms_flash.forward_bool = PRIMARY_HV_BMS_FLASH_FORWARD_BOOL_MIN;
 
     messages->hv_bms_flash.timestamp = 0;
@@ -4029,7 +4029,7 @@ TEST(TestCanPrimaryHvBmsBalancingStatus, TestCanPrimaryHvBmsBalancingStatusCellb
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_balancing_status.cellboardid = 0;
+    messages->hv_bms_balancing_status.cellboardid = CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_0;
     messages->hv_bms_balancing_status.balancing_bool = PRIMARY_HV_BMS_BALANCING_STATUS_BALANCING_BOOL_MIN;
 
     messages->hv_bms_balancing_status.errorcancomm = PRIMARY_HV_BMS_BALANCING_STATUS_ERRORCANCOMM_MIN;
@@ -4123,7 +4123,7 @@ TEST(TestCanPrimaryHvBmsBalancingStatus, TestCanPrimaryHvBmsBalancingStatusCellb
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_balancing_status.cellboardid = 1;
+    messages->hv_bms_balancing_status.cellboardid = CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_1;
     messages->hv_bms_balancing_status.balancing_bool = PRIMARY_HV_BMS_BALANCING_STATUS_BALANCING_BOOL_MIN;
 
     messages->hv_bms_balancing_status.errorcancomm = PRIMARY_HV_BMS_BALANCING_STATUS_ERRORCANCOMM_MIN;
@@ -4217,7 +4217,7 @@ TEST(TestCanPrimaryHvBmsBalancingStatus, TestCanPrimaryHvBmsBalancingStatusCellb
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_balancing_status.cellboardid = 2;
+    messages->hv_bms_balancing_status.cellboardid = CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_2;
     messages->hv_bms_balancing_status.balancing_bool = PRIMARY_HV_BMS_BALANCING_STATUS_BALANCING_BOOL_MIN;
 
     messages->hv_bms_balancing_status.errorcancomm = PRIMARY_HV_BMS_BALANCING_STATUS_ERRORCANCOMM_MIN;
@@ -4311,7 +4311,7 @@ TEST(TestCanPrimaryHvBmsBalancingStatus, TestCanPrimaryHvBmsBalancingStatusCellb
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_balancing_status.cellboardid = 3;
+    messages->hv_bms_balancing_status.cellboardid = CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_3;
     messages->hv_bms_balancing_status.balancing_bool = PRIMARY_HV_BMS_BALANCING_STATUS_BALANCING_BOOL_MIN;
 
     messages->hv_bms_balancing_status.errorcancomm = PRIMARY_HV_BMS_BALANCING_STATUS_ERRORCANCOMM_MIN;
@@ -4405,7 +4405,7 @@ TEST(TestCanPrimaryHvBmsBalancingStatus, TestCanPrimaryHvBmsBalancingStatusCellb
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_balancing_status.cellboardid = 4;
+    messages->hv_bms_balancing_status.cellboardid = CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_4;
     messages->hv_bms_balancing_status.balancing_bool = PRIMARY_HV_BMS_BALANCING_STATUS_BALANCING_BOOL_MIN;
 
     messages->hv_bms_balancing_status.errorcancomm = PRIMARY_HV_BMS_BALANCING_STATUS_ERRORCANCOMM_MIN;
@@ -4499,7 +4499,7 @@ TEST(TestCanPrimaryHvBmsBalancingStatus, TestCanPrimaryHvBmsBalancingStatusCellb
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_balancing_status.cellboardid = 5;
+    messages->hv_bms_balancing_status.cellboardid = CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_5;
     messages->hv_bms_balancing_status.balancing_bool = PRIMARY_HV_BMS_BALANCING_STATUS_BALANCING_BOOL_MIN;
 
     messages->hv_bms_balancing_status.errorcancomm = PRIMARY_HV_BMS_BALANCING_STATUS_ERRORCANCOMM_MIN;
@@ -4758,7 +4758,7 @@ TEST(TestCanPrimaryHvBmsCellboardVoltages, TestCanPrimaryHvBmsCellboardVoltagesC
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_cellboard_voltages.cellboardid = 0;
+    messages->hv_bms_cellboard_voltages.cellboardid = CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_0;
     messages->hv_bms_cellboard_voltages.startindex = PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_STARTINDEX_MIN;
 
     messages->hv_bms_cellboard_voltages.first_v = PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MIN;
@@ -4804,7 +4804,7 @@ TEST(TestCanPrimaryHvBmsCellboardVoltages, TestCanPrimaryHvBmsCellboardVoltagesC
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_cellboard_voltages.cellboardid = 1;
+    messages->hv_bms_cellboard_voltages.cellboardid = CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_1;
     messages->hv_bms_cellboard_voltages.startindex = PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_STARTINDEX_MIN;
 
     messages->hv_bms_cellboard_voltages.first_v = PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MIN;
@@ -4850,7 +4850,7 @@ TEST(TestCanPrimaryHvBmsCellboardVoltages, TestCanPrimaryHvBmsCellboardVoltagesC
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_cellboard_voltages.cellboardid = 2;
+    messages->hv_bms_cellboard_voltages.cellboardid = CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_2;
     messages->hv_bms_cellboard_voltages.startindex = PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_STARTINDEX_MIN;
 
     messages->hv_bms_cellboard_voltages.first_v = PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MIN;
@@ -4896,7 +4896,7 @@ TEST(TestCanPrimaryHvBmsCellboardVoltages, TestCanPrimaryHvBmsCellboardVoltagesC
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_cellboard_voltages.cellboardid = 3;
+    messages->hv_bms_cellboard_voltages.cellboardid = CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_3;
     messages->hv_bms_cellboard_voltages.startindex = PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_STARTINDEX_MIN;
 
     messages->hv_bms_cellboard_voltages.first_v = PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MIN;
@@ -4942,7 +4942,7 @@ TEST(TestCanPrimaryHvBmsCellboardVoltages, TestCanPrimaryHvBmsCellboardVoltagesC
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_cellboard_voltages.cellboardid = 4;
+    messages->hv_bms_cellboard_voltages.cellboardid = CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_4;
     messages->hv_bms_cellboard_voltages.startindex = PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_STARTINDEX_MIN;
 
     messages->hv_bms_cellboard_voltages.first_v = PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MIN;
@@ -4988,7 +4988,7 @@ TEST(TestCanPrimaryHvBmsCellboardVoltages, TestCanPrimaryHvBmsCellboardVoltagesC
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_cellboard_voltages.cellboardid = 5;
+    messages->hv_bms_cellboard_voltages.cellboardid = CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_5;
     messages->hv_bms_cellboard_voltages.startindex = PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_STARTINDEX_MIN;
 
     messages->hv_bms_cellboard_voltages.first_v = PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MIN;
@@ -5209,7 +5209,7 @@ TEST(TestCanPrimaryHvBmsCellboardTemperatures, TestCanPrimaryHvBmsCellboardTempe
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_cellboard_temperatures.cellboardid = 0;
+    messages->hv_bms_cellboard_temperatures.cellboardid = CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_0;
     messages->hv_bms_cellboard_temperatures.startindex = PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_STARTINDEX_MIN;
 
     messages->hv_bms_cellboard_temperatures.first_c = PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN;
@@ -5257,7 +5257,7 @@ TEST(TestCanPrimaryHvBmsCellboardTemperatures, TestCanPrimaryHvBmsCellboardTempe
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_cellboard_temperatures.cellboardid = 1;
+    messages->hv_bms_cellboard_temperatures.cellboardid = CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_1;
     messages->hv_bms_cellboard_temperatures.startindex = PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_STARTINDEX_MIN;
 
     messages->hv_bms_cellboard_temperatures.first_c = PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN;
@@ -5305,7 +5305,7 @@ TEST(TestCanPrimaryHvBmsCellboardTemperatures, TestCanPrimaryHvBmsCellboardTempe
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_cellboard_temperatures.cellboardid = 2;
+    messages->hv_bms_cellboard_temperatures.cellboardid = CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_2;
     messages->hv_bms_cellboard_temperatures.startindex = PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_STARTINDEX_MIN;
 
     messages->hv_bms_cellboard_temperatures.first_c = PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN;
@@ -5353,7 +5353,7 @@ TEST(TestCanPrimaryHvBmsCellboardTemperatures, TestCanPrimaryHvBmsCellboardTempe
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_cellboard_temperatures.cellboardid = 3;
+    messages->hv_bms_cellboard_temperatures.cellboardid = CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_3;
     messages->hv_bms_cellboard_temperatures.startindex = PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_STARTINDEX_MIN;
 
     messages->hv_bms_cellboard_temperatures.first_c = PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN;
@@ -5401,7 +5401,7 @@ TEST(TestCanPrimaryHvBmsCellboardTemperatures, TestCanPrimaryHvBmsCellboardTempe
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_cellboard_temperatures.cellboardid = 4;
+    messages->hv_bms_cellboard_temperatures.cellboardid = CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_4;
     messages->hv_bms_cellboard_temperatures.startindex = PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_STARTINDEX_MIN;
 
     messages->hv_bms_cellboard_temperatures.first_c = PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN;
@@ -5449,7 +5449,7 @@ TEST(TestCanPrimaryHvBmsCellboardTemperatures, TestCanPrimaryHvBmsCellboardTempe
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_cellboard_temperatures.cellboardid = 5;
+    messages->hv_bms_cellboard_temperatures.cellboardid = CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_5;
     messages->hv_bms_cellboard_temperatures.startindex = PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_STARTINDEX_MIN;
 
     messages->hv_bms_cellboard_temperatures.first_c = PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN;
@@ -5795,7 +5795,7 @@ TEST(TestCanPrimaryHvBmsImd, TestCanPrimaryHvBmsImdStatusVal0) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_imd.status = 0;
+    messages->hv_bms_imd.status = CAN_PRIMARY_HV_BMS_IMD_STATUS_SHORT_CIRCUIT;
     messages->hv_bms_imd.frequency_hz = PRIMARY_HV_BMS_IMD_FREQUENCY_HZ_MIN;
 
     messages->hv_bms_imd.dutycycle_pct = PRIMARY_HV_BMS_IMD_DUTYCYCLE_PCT_MIN;
@@ -5843,7 +5843,7 @@ TEST(TestCanPrimaryHvBmsImd, TestCanPrimaryHvBmsImdStatusVal1) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_imd.status = 1;
+    messages->hv_bms_imd.status = CAN_PRIMARY_HV_BMS_IMD_STATUS_NORMAL;
     messages->hv_bms_imd.frequency_hz = PRIMARY_HV_BMS_IMD_FREQUENCY_HZ_MIN;
 
     messages->hv_bms_imd.dutycycle_pct = PRIMARY_HV_BMS_IMD_DUTYCYCLE_PCT_MIN;
@@ -5891,7 +5891,7 @@ TEST(TestCanPrimaryHvBmsImd, TestCanPrimaryHvBmsImdStatusVal2) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_imd.status = 2;
+    messages->hv_bms_imd.status = CAN_PRIMARY_HV_BMS_IMD_STATUS_UNDER_VOLTAGE;
     messages->hv_bms_imd.frequency_hz = PRIMARY_HV_BMS_IMD_FREQUENCY_HZ_MIN;
 
     messages->hv_bms_imd.dutycycle_pct = PRIMARY_HV_BMS_IMD_DUTYCYCLE_PCT_MIN;
@@ -5939,7 +5939,7 @@ TEST(TestCanPrimaryHvBmsImd, TestCanPrimaryHvBmsImdStatusVal3) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_imd.status = 3;
+    messages->hv_bms_imd.status = CAN_PRIMARY_HV_BMS_IMD_STATUS_START_MEASURE;
     messages->hv_bms_imd.frequency_hz = PRIMARY_HV_BMS_IMD_FREQUENCY_HZ_MIN;
 
     messages->hv_bms_imd.dutycycle_pct = PRIMARY_HV_BMS_IMD_DUTYCYCLE_PCT_MIN;
@@ -5987,7 +5987,7 @@ TEST(TestCanPrimaryHvBmsImd, TestCanPrimaryHvBmsImdStatusVal4) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_imd.status = 4;
+    messages->hv_bms_imd.status = CAN_PRIMARY_HV_BMS_IMD_STATUS_DEVICE_ERROR;
     messages->hv_bms_imd.frequency_hz = PRIMARY_HV_BMS_IMD_FREQUENCY_HZ_MIN;
 
     messages->hv_bms_imd.dutycycle_pct = PRIMARY_HV_BMS_IMD_DUTYCYCLE_PCT_MIN;
@@ -6035,7 +6035,7 @@ TEST(TestCanPrimaryHvBmsImd, TestCanPrimaryHvBmsImdStatusVal5) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_imd.status = 5;
+    messages->hv_bms_imd.status = CAN_PRIMARY_HV_BMS_IMD_STATUS_EARTH_FAULT;
     messages->hv_bms_imd.frequency_hz = PRIMARY_HV_BMS_IMD_FREQUENCY_HZ_MIN;
 
     messages->hv_bms_imd.dutycycle_pct = PRIMARY_HV_BMS_IMD_DUTYCYCLE_PCT_MIN;
@@ -6362,7 +6362,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusImplaus
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.implausibility = 0;
+    messages->hv_bms_feedback_status.implausibility = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_LOW;
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
 
     messages->hv_bms_feedback_status.tsalgreenfaultlatched = PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_MIN;
@@ -6438,7 +6438,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusImplaus
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.implausibility = 1;
+    messages->hv_bms_feedback_status.implausibility = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_ERROR;
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
 
     messages->hv_bms_feedback_status.tsalgreenfaultlatched = PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_MIN;
@@ -6514,7 +6514,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusImplaus
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.implausibility = 2;
+    messages->hv_bms_feedback_status.implausibility = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_HIGH;
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
 
     messages->hv_bms_feedback_status.tsalgreenfaultlatched = PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_MIN;
@@ -6591,7 +6591,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusImdcock
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.imdcockpit = 0;
+    messages->hv_bms_feedback_status.imdcockpit = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_LOW;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.tsalgreenfaultlatched = PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_MIN;
@@ -6667,7 +6667,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusImdcock
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.imdcockpit = 1;
+    messages->hv_bms_feedback_status.imdcockpit = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_ERROR;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.tsalgreenfaultlatched = PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_MIN;
@@ -6743,7 +6743,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusImdcock
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.imdcockpit = 2;
+    messages->hv_bms_feedback_status.imdcockpit = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_HIGH;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.tsalgreenfaultlatched = PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_MIN;
@@ -6820,7 +6820,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusTsalgre
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.tsalgreenfaultlatched = 0;
+    messages->hv_bms_feedback_status.tsalgreenfaultlatched = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_LOW;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -6896,7 +6896,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusTsalgre
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.tsalgreenfaultlatched = 1;
+    messages->hv_bms_feedback_status.tsalgreenfaultlatched = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_ERROR;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -6972,7 +6972,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusTsalgre
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.tsalgreenfaultlatched = 2;
+    messages->hv_bms_feedback_status.tsalgreenfaultlatched = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_HIGH;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -7049,7 +7049,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusBmscock
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.bmscockpit = 0;
+    messages->hv_bms_feedback_status.bmscockpit = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_LOW;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -7125,7 +7125,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusBmscock
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.bmscockpit = 1;
+    messages->hv_bms_feedback_status.bmscockpit = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_ERROR;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -7201,7 +7201,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusBmscock
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.bmscockpit = 2;
+    messages->hv_bms_feedback_status.bmscockpit = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_HIGH;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -7278,7 +7278,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusExtlatc
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.extlatched = 0;
+    messages->hv_bms_feedback_status.extlatched = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_LOW;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -7354,7 +7354,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusExtlatc
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.extlatched = 1;
+    messages->hv_bms_feedback_status.extlatched = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_ERROR;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -7430,7 +7430,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusExtlatc
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.extlatched = 2;
+    messages->hv_bms_feedback_status.extlatched = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_HIGH;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -7507,7 +7507,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusTsalgre
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.tsalgreen = 0;
+    messages->hv_bms_feedback_status.tsalgreen = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_LOW;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -7583,7 +7583,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusTsalgre
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.tsalgreen = 1;
+    messages->hv_bms_feedback_status.tsalgreen = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_ERROR;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -7659,7 +7659,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusTsalgre
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.tsalgreen = 2;
+    messages->hv_bms_feedback_status.tsalgreen = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_HIGH;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -7736,7 +7736,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusTsover6
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.tsover60v = 0;
+    messages->hv_bms_feedback_status.tsover60v = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_LOW;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -7812,7 +7812,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusTsover6
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.tsover60v = 1;
+    messages->hv_bms_feedback_status.tsover60v = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_ERROR;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -7888,7 +7888,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusTsover6
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.tsover60v = 2;
+    messages->hv_bms_feedback_status.tsover60v = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_HIGH;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -7965,7 +7965,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusAirnsta
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.airnstatus = 0;
+    messages->hv_bms_feedback_status.airnstatus = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_LOW;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -8041,7 +8041,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusAirnsta
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.airnstatus = 1;
+    messages->hv_bms_feedback_status.airnstatus = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_ERROR;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -8117,7 +8117,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusAirnsta
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.airnstatus = 2;
+    messages->hv_bms_feedback_status.airnstatus = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_HIGH;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -8194,7 +8194,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusAirpsta
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.airpstatus = 0;
+    messages->hv_bms_feedback_status.airpstatus = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_LOW;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -8270,7 +8270,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusAirpsta
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.airpstatus = 1;
+    messages->hv_bms_feedback_status.airpstatus = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_ERROR;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -8346,7 +8346,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusAirpsta
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.airpstatus = 2;
+    messages->hv_bms_feedback_status.airpstatus = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_HIGH;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -8423,7 +8423,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusAirpgat
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.airpgate = 0;
+    messages->hv_bms_feedback_status.airpgate = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_LOW;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -8499,7 +8499,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusAirpgat
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.airpgate = 1;
+    messages->hv_bms_feedback_status.airpgate = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_ERROR;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -8575,7 +8575,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusAirpgat
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.airpgate = 2;
+    messages->hv_bms_feedback_status.airpgate = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_HIGH;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -8652,7 +8652,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusAirngat
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.airngate = 0;
+    messages->hv_bms_feedback_status.airngate = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_LOW;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -8728,7 +8728,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusAirngat
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.airngate = 1;
+    messages->hv_bms_feedback_status.airngate = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_ERROR;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -8804,7 +8804,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusAirngat
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.airngate = 2;
+    messages->hv_bms_feedback_status.airngate = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_HIGH;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -8881,7 +8881,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusPrechar
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.prechargestatus = 0;
+    messages->hv_bms_feedback_status.prechargestatus = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_LOW;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -8957,7 +8957,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusPrechar
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.prechargestatus = 1;
+    messages->hv_bms_feedback_status.prechargestatus = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_ERROR;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -9033,7 +9033,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusPrechar
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.prechargestatus = 2;
+    messages->hv_bms_feedback_status.prechargestatus = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_HIGH;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -9110,7 +9110,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusTspover
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.tspover60v = 0;
+    messages->hv_bms_feedback_status.tspover60v = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_LOW;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -9186,7 +9186,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusTspover
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.tspover60v = 1;
+    messages->hv_bms_feedback_status.tspover60v = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_ERROR;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -9262,7 +9262,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusTspover
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.tspover60v = 2;
+    messages->hv_bms_feedback_status.tspover60v = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_HIGH;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -9339,7 +9339,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusImdfaul
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.imdfault = 0;
+    messages->hv_bms_feedback_status.imdfault = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_LOW;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -9415,7 +9415,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusImdfaul
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.imdfault = 1;
+    messages->hv_bms_feedback_status.imdfault = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_ERROR;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -9491,7 +9491,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusImdfaul
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.imdfault = 2;
+    messages->hv_bms_feedback_status.imdfault = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_HIGH;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -9568,7 +9568,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusCheckmu
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.checkmux = 0;
+    messages->hv_bms_feedback_status.checkmux = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_LOW;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -9644,7 +9644,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusCheckmu
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.checkmux = 1;
+    messages->hv_bms_feedback_status.checkmux = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_ERROR;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -9720,7 +9720,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusCheckmu
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.checkmux = 2;
+    messages->hv_bms_feedback_status.checkmux = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_HIGH;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -9797,7 +9797,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusSdendVa
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.sdend = 0;
+    messages->hv_bms_feedback_status.sdend = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_LOW;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -9873,7 +9873,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusSdendVa
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.sdend = 1;
+    messages->hv_bms_feedback_status.sdend = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_ERROR;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -9949,7 +9949,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusSdendVa
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.sdend = 2;
+    messages->hv_bms_feedback_status.sdend = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_HIGH;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -10026,7 +10026,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusSdoutVa
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.sdout = 0;
+    messages->hv_bms_feedback_status.sdout = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_LOW;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -10102,7 +10102,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusSdoutVa
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.sdout = 1;
+    messages->hv_bms_feedback_status.sdout = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_ERROR;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -10178,7 +10178,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusSdoutVa
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.sdout = 2;
+    messages->hv_bms_feedback_status.sdout = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_HIGH;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -10255,7 +10255,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusSdinVal
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.sdin = 0;
+    messages->hv_bms_feedback_status.sdin = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_LOW;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -10331,7 +10331,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusSdinVal
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.sdin = 1;
+    messages->hv_bms_feedback_status.sdin = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_ERROR;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -10407,7 +10407,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusSdinVal
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.sdin = 2;
+    messages->hv_bms_feedback_status.sdin = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_HIGH;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -10484,7 +10484,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusSdbmsVa
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.sdbms = 0;
+    messages->hv_bms_feedback_status.sdbms = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_LOW;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -10560,7 +10560,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusSdbmsVa
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.sdbms = 1;
+    messages->hv_bms_feedback_status.sdbms = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_ERROR;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -10636,7 +10636,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusSdbmsVa
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.sdbms = 2;
+    messages->hv_bms_feedback_status.sdbms = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_HIGH;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -10713,7 +10713,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusSdimdVa
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.sdimd = 0;
+    messages->hv_bms_feedback_status.sdimd = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_LOW;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -10789,7 +10789,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusSdimdVa
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.sdimd = 1;
+    messages->hv_bms_feedback_status.sdimd = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_ERROR;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -10865,7 +10865,7 @@ TEST(TestCanPrimaryHvBmsFeedbackStatus, TestCanPrimaryHvBmsFeedbackStatusSdimdVa
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->hv_bms_feedback_status.sdimd = 2;
+    messages->hv_bms_feedback_status.sdimd = CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_HIGH;
     messages->hv_bms_feedback_status.implausibility = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_MIN;
 
     messages->hv_bms_feedback_status.imdcockpit = PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_MIN;
@@ -11665,7 +11665,7 @@ TEST(TestCanPrimarySteeringWheelSetEcuStatus, TestCanPrimarySteeringWheelSetEcuS
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->steering_wheel_set_ecu_status.targetstatus = 0;
+    messages->steering_wheel_set_ecu_status.targetstatus = CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_IDLE;
     messages->steering_wheel_set_ecu_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_ECU_STATUS, &primary_pack, messages);
@@ -11703,7 +11703,7 @@ TEST(TestCanPrimarySteeringWheelSetEcuStatus, TestCanPrimarySteeringWheelSetEcuS
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->steering_wheel_set_ecu_status.targetstatus = 1;
+    messages->steering_wheel_set_ecu_status.targetstatus = CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_READY;
     messages->steering_wheel_set_ecu_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_ECU_STATUS, &primary_pack, messages);
@@ -11741,7 +11741,7 @@ TEST(TestCanPrimarySteeringWheelSetEcuStatus, TestCanPrimarySteeringWheelSetEcuS
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->steering_wheel_set_ecu_status.targetstatus = 2;
+    messages->steering_wheel_set_ecu_status.targetstatus = CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_DRIVE;
     messages->steering_wheel_set_ecu_status.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_ECU_STATUS, &primary_pack, messages);

@@ -2,8 +2,8 @@
 
 #include <cstdint>
 #include <gtest/gtest.h>
-#include <inverters/inverters-proto-interface.hpp>
-#include <inverters/can-inverters-api.h>
+#include "inverters/inverters-proto-interface.hpp"
+#include "inverters/can-inverters-api.h"
 
 #define INVERTERS_MINUS_ONE (-1)
 #define INVERTERS_ERROR (INVERTERS_MINUS_ONE)
@@ -819,7 +819,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrContro
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_controldisabled = 1;
+    messages->generalerrorbits.err_controldisabled = CAN_INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_ENABLE_LOW_OR_DISABLE_HIGH;
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
 
     messages->generalerrorbits.err_inverter1_2_dc_undervoltage = INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE_MIN;
@@ -955,7 +955,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrContro
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_controldisabled = 0;
+    messages->generalerrorbits.err_controldisabled = CAN_INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_NO_ERROR;
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
 
     messages->generalerrorbits.err_inverter1_2_dc_undervoltage = INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE_MIN;
@@ -1092,7 +1092,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrLvSupp
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_lv_supply = 1;
+    messages->generalerrorbits.err_lv_supply = CAN_INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_SUPPLY_INSUFFICIENT;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_inverter1_2_dc_undervoltage = INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE_MIN;
@@ -1228,7 +1228,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrLvSupp
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_lv_supply = 0;
+    messages->generalerrorbits.err_lv_supply = CAN_INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_inverter1_2_dc_undervoltage = INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE_MIN;
@@ -1365,7 +1365,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_2_dc_undervoltage = 1;
+    messages->generalerrorbits.err_inverter1_2_dc_undervoltage = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE_UNDERVOLTAGE_OCCURED;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -1501,7 +1501,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_2_dc_undervoltage = 0;
+    messages->generalerrorbits.err_inverter1_2_dc_undervoltage = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -1638,7 +1638,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_4_dc_undervoltage = 1;
+    messages->generalerrorbits.err_inverter3_4_dc_undervoltage = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_UNDERVOLTAGE_UNDERVOLTAGE_OCCURED;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -1774,7 +1774,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_4_dc_undervoltage = 0;
+    messages->generalerrorbits.err_inverter3_4_dc_undervoltage = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_UNDERVOLTAGE_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -1911,7 +1911,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_2_dc_overvoltage = 1;
+    messages->generalerrorbits.err_inverter1_2_dc_overvoltage = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_OVERVOLTAGE_OVERVOLTAGE_OCCURED_700V;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -2047,7 +2047,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_2_dc_overvoltage = 0;
+    messages->generalerrorbits.err_inverter1_2_dc_overvoltage = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_OVERVOLTAGE_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -2184,7 +2184,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_4_dc_overvoltage = 1;
+    messages->generalerrorbits.err_inverter3_4_dc_overvoltage = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_OVERVOLTAGE_OVERVOLTAGE_OCCURED_700V;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -2320,7 +2320,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_4_dc_overvoltage = 0;
+    messages->generalerrorbits.err_inverter3_4_dc_overvoltage = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_OVERVOLTAGE_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -2457,7 +2457,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_timeout_comm = 1;
+    messages->generalerrorbits.err_inverter1_timeout_comm = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -2593,7 +2593,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_timeout_comm = 0;
+    messages->generalerrorbits.err_inverter1_timeout_comm = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_TIMEOUT_COMM_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -2730,7 +2730,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_timeout_comm = 1;
+    messages->generalerrorbits.err_inverter2_timeout_comm = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -2866,7 +2866,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_timeout_comm = 0;
+    messages->generalerrorbits.err_inverter2_timeout_comm = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_TIMEOUT_COMM_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -3003,7 +3003,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_timeout_comm = 1;
+    messages->generalerrorbits.err_inverter3_timeout_comm = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -3139,7 +3139,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_timeout_comm = 0;
+    messages->generalerrorbits.err_inverter3_timeout_comm = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_TIMEOUT_COMM_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -3276,7 +3276,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_timeout_comm = 1;
+    messages->generalerrorbits.err_inverter4_timeout_comm = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -3412,7 +3412,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_timeout_comm = 0;
+    messages->generalerrorbits.err_inverter4_timeout_comm = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_TIMEOUT_COMM_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -3549,7 +3549,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_disable_under_load = 1;
+    messages->generalerrorbits.err_inverter1_disable_under_load = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -3685,7 +3685,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_disable_under_load = 0;
+    messages->generalerrorbits.err_inverter1_disable_under_load = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_DISABLE_UNDER_LOAD_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -3822,7 +3822,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_disable_under_load = 1;
+    messages->generalerrorbits.err_inverter2_disable_under_load = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -3958,7 +3958,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_disable_under_load = 0;
+    messages->generalerrorbits.err_inverter2_disable_under_load = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_DISABLE_UNDER_LOAD_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -4095,7 +4095,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_disable_under_load = 1;
+    messages->generalerrorbits.err_inverter3_disable_under_load = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -4231,7 +4231,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_disable_under_load = 0;
+    messages->generalerrorbits.err_inverter3_disable_under_load = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_DISABLE_UNDER_LOAD_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -4368,7 +4368,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_disable_under_load = 1;
+    messages->generalerrorbits.err_inverter4_disable_under_load = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -4504,7 +4504,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_disable_under_load = 0;
+    messages->generalerrorbits.err_inverter4_disable_under_load = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_DISABLE_UNDER_LOAD_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -4641,7 +4641,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_position_sensor = 1;
+    messages->generalerrorbits.err_inverter1_position_sensor = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_POSITION_SENSOR_ERROR_POSITION_SENSOR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -4777,7 +4777,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_position_sensor = 0;
+    messages->generalerrorbits.err_inverter1_position_sensor = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_POSITION_SENSOR_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -4914,7 +4914,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_position_sensor = 1;
+    messages->generalerrorbits.err_inverter2_position_sensor = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_POSITION_SENSOR_ERROR_POSITION_SENSOR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -5050,7 +5050,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_position_sensor = 0;
+    messages->generalerrorbits.err_inverter2_position_sensor = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_POSITION_SENSOR_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -5187,7 +5187,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_position_sensor = 1;
+    messages->generalerrorbits.err_inverter3_position_sensor = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_POSITION_SENSOR_ERROR_POSITION_SENSOR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -5323,7 +5323,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_position_sensor = 0;
+    messages->generalerrorbits.err_inverter3_position_sensor = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_POSITION_SENSOR_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -5460,7 +5460,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_position_sensor = 1;
+    messages->generalerrorbits.err_inverter4_position_sensor = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_POSITION_SENSOR_ERROR_POSITION_SENSOR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -5596,7 +5596,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_position_sensor = 0;
+    messages->generalerrorbits.err_inverter4_position_sensor = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_POSITION_SENSOR_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -5733,7 +5733,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_motortemperature = 1;
+    messages->generalerrorbits.err_inverter1_motortemperature = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -5869,7 +5869,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_motortemperature = 0;
+    messages->generalerrorbits.err_inverter1_motortemperature = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_MOTORTEMPERATURE_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -6006,7 +6006,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_motortemperature = 1;
+    messages->generalerrorbits.err_inverter2_motortemperature = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -6142,7 +6142,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_motortemperature = 0;
+    messages->generalerrorbits.err_inverter2_motortemperature = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_MOTORTEMPERATURE_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -6279,7 +6279,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_motortemperature = 1;
+    messages->generalerrorbits.err_inverter3_motortemperature = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -6415,7 +6415,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_motortemperature = 0;
+    messages->generalerrorbits.err_inverter3_motortemperature = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_MOTORTEMPERATURE_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -6552,7 +6552,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_motortemperature = 1;
+    messages->generalerrorbits.err_inverter4_motortemperature = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -6688,7 +6688,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_motortemperature = 0;
+    messages->generalerrorbits.err_inverter4_motortemperature = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_MOTORTEMPERATURE_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -6825,7 +6825,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_overtemperature = 1;
+    messages->generalerrorbits.err_inverter1_overtemperature = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -6961,7 +6961,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_overtemperature = 0;
+    messages->generalerrorbits.err_inverter1_overtemperature = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERTEMPERATURE_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -7098,7 +7098,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_overtemperature = 1;
+    messages->generalerrorbits.err_inverter2_overtemperature = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -7234,7 +7234,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_overtemperature = 0;
+    messages->generalerrorbits.err_inverter2_overtemperature = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERTEMPERATURE_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -7371,7 +7371,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_overtemperature = 1;
+    messages->generalerrorbits.err_inverter3_overtemperature = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -7507,7 +7507,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_overtemperature = 0;
+    messages->generalerrorbits.err_inverter3_overtemperature = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERTEMPERATURE_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -7644,7 +7644,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_overtemperature = 1;
+    messages->generalerrorbits.err_inverter4_overtemperature = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -7780,7 +7780,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_overtemperature = 0;
+    messages->generalerrorbits.err_inverter4_overtemperature = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERTEMPERATURE_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -7917,7 +7917,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_overspeed = 1;
+    messages->generalerrorbits.err_inverter1_overspeed = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -8053,7 +8053,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_overspeed = 0;
+    messages->generalerrorbits.err_inverter1_overspeed = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERSPEED_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -8190,7 +8190,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_overspeed = 1;
+    messages->generalerrorbits.err_inverter2_overspeed = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -8326,7 +8326,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_overspeed = 0;
+    messages->generalerrorbits.err_inverter2_overspeed = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERSPEED_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -8463,7 +8463,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_overspeed = 1;
+    messages->generalerrorbits.err_inverter3_overspeed = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -8599,7 +8599,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_overspeed = 0;
+    messages->generalerrorbits.err_inverter3_overspeed = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERSPEED_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -8736,7 +8736,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_overspeed = 1;
+    messages->generalerrorbits.err_inverter4_overspeed = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -8872,7 +8872,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_overspeed = 0;
+    messages->generalerrorbits.err_inverter4_overspeed = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERSPEED_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -9009,7 +9009,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_controlerror = 1;
+    messages->generalerrorbits.err_inverter1_controlerror = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -9145,7 +9145,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_controlerror = 0;
+    messages->generalerrorbits.err_inverter1_controlerror = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_CONTROLERROR_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -9282,7 +9282,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_controlerror = 1;
+    messages->generalerrorbits.err_inverter2_controlerror = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -9418,7 +9418,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_controlerror = 0;
+    messages->generalerrorbits.err_inverter2_controlerror = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_CONTROLERROR_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -9555,7 +9555,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_controlerror = 1;
+    messages->generalerrorbits.err_inverter3_controlerror = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -9691,7 +9691,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_controlerror = 0;
+    messages->generalerrorbits.err_inverter3_controlerror = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_CONTROLERROR_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -9828,7 +9828,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_controlerror = 1;
+    messages->generalerrorbits.err_inverter4_controlerror = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -9964,7 +9964,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_controlerror = 0;
+    messages->generalerrorbits.err_inverter4_controlerror = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_CONTROLERROR_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -10101,7 +10101,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_overcurrent = 1;
+    messages->generalerrorbits.err_inverter1_overcurrent = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -10237,7 +10237,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_overcurrent = 0;
+    messages->generalerrorbits.err_inverter1_overcurrent = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERCURRENT_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -10374,7 +10374,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_overcurrent = 1;
+    messages->generalerrorbits.err_inverter2_overcurrent = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -10510,7 +10510,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_overcurrent = 0;
+    messages->generalerrorbits.err_inverter2_overcurrent = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERCURRENT_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -10647,7 +10647,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_overcurrent = 1;
+    messages->generalerrorbits.err_inverter3_overcurrent = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -10783,7 +10783,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_overcurrent = 0;
+    messages->generalerrorbits.err_inverter3_overcurrent = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERCURRENT_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -10920,7 +10920,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_overcurrent = 1;
+    messages->generalerrorbits.err_inverter4_overcurrent = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -11056,7 +11056,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_overcurrent = 0;
+    messages->generalerrorbits.err_inverter4_overcurrent = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERCURRENT_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -11193,7 +11193,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_short_circuit = 1;
+    messages->generalerrorbits.err_inverter1_short_circuit = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -11329,7 +11329,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_short_circuit = 0;
+    messages->generalerrorbits.err_inverter1_short_circuit = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SHORT_CIRCUIT_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -11466,7 +11466,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_short_circuit = 1;
+    messages->generalerrorbits.err_inverter2_short_circuit = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -11602,7 +11602,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_short_circuit = 0;
+    messages->generalerrorbits.err_inverter2_short_circuit = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SHORT_CIRCUIT_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -11739,7 +11739,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_short_circuit = 1;
+    messages->generalerrorbits.err_inverter3_short_circuit = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -11875,7 +11875,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_short_circuit = 0;
+    messages->generalerrorbits.err_inverter3_short_circuit = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SHORT_CIRCUIT_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -12012,7 +12012,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_short_circuit = 1;
+    messages->generalerrorbits.err_inverter4_short_circuit = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -12148,7 +12148,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_short_circuit = 0;
+    messages->generalerrorbits.err_inverter4_short_circuit = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SHORT_CIRCUIT_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -12285,7 +12285,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_sum_phase_currents = 1;
+    messages->generalerrorbits.err_inverter1_sum_phase_currents = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -12421,7 +12421,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_sum_phase_currents = 0;
+    messages->generalerrorbits.err_inverter1_sum_phase_currents = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SUM_PHASE_CURRENTS_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -12558,7 +12558,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_sum_phase_currents = 1;
+    messages->generalerrorbits.err_inverter2_sum_phase_currents = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -12694,7 +12694,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_sum_phase_currents = 0;
+    messages->generalerrorbits.err_inverter2_sum_phase_currents = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SUM_PHASE_CURRENTS_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -12831,7 +12831,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_sum_phase_currents = 1;
+    messages->generalerrorbits.err_inverter3_sum_phase_currents = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -12967,7 +12967,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_sum_phase_currents = 0;
+    messages->generalerrorbits.err_inverter3_sum_phase_currents = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SUM_PHASE_CURRENTS_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -13104,7 +13104,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_sum_phase_currents = 1;
+    messages->generalerrorbits.err_inverter4_sum_phase_currents = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -13240,7 +13240,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_sum_phase_currents = 0;
+    messages->generalerrorbits.err_inverter4_sum_phase_currents = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SUM_PHASE_CURRENTS_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -13377,7 +13377,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_internal_fault = 1;
+    messages->generalerrorbits.err_inverter1_internal_fault = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -13513,7 +13513,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter1_internal_fault = 0;
+    messages->generalerrorbits.err_inverter1_internal_fault = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_INTERNAL_FAULT_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -13650,7 +13650,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_internal_fault = 1;
+    messages->generalerrorbits.err_inverter2_internal_fault = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -13786,7 +13786,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter2_internal_fault = 0;
+    messages->generalerrorbits.err_inverter2_internal_fault = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_INTERNAL_FAULT_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -13923,7 +13923,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_internal_fault = 1;
+    messages->generalerrorbits.err_inverter3_internal_fault = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -14059,7 +14059,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter3_internal_fault = 0;
+    messages->generalerrorbits.err_inverter3_internal_fault = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_INTERNAL_FAULT_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -14196,7 +14196,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_internal_fault = 1;
+    messages->generalerrorbits.err_inverter4_internal_fault = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -14332,7 +14332,7 @@ TEST(TestCanInvertersGeneralerrorbits, TestCanInvertersGeneralerrorbitsErrInvert
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generalerrorbits.err_inverter4_internal_fault = 0;
+    messages->generalerrorbits.err_inverter4_internal_fault = CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_INTERNAL_FAULT_NO_ERROR;
     messages->generalerrorbits.err_controldisabled = INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_MIN;
 
     messages->generalerrorbits.err_lv_supply = INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_MIN;
@@ -14838,7 +14838,7 @@ TEST(TestCanInvertersInverter4outbounda, TestCanInvertersInverter4outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter4outbounda.inverterstate = 3;
+    messages->inverter4outbounda.inverterstate = CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING;
     messages->inverter4outbounda.inverterready = INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_MIN;
 
     messages->inverter4outbounda.deratingindication = INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -14890,7 +14890,7 @@ TEST(TestCanInvertersInverter4outbounda, TestCanInvertersInverter4outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter4outbounda.inverterstate = 2;
+    messages->inverter4outbounda.inverterstate = CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_ERROR;
     messages->inverter4outbounda.inverterready = INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_MIN;
 
     messages->inverter4outbounda.deratingindication = INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -14942,7 +14942,7 @@ TEST(TestCanInvertersInverter4outbounda, TestCanInvertersInverter4outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter4outbounda.inverterstate = 1;
+    messages->inverter4outbounda.inverterstate = CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_DRIVE;
     messages->inverter4outbounda.inverterready = INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_MIN;
 
     messages->inverter4outbounda.deratingindication = INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -14994,7 +14994,7 @@ TEST(TestCanInvertersInverter4outbounda, TestCanInvertersInverter4outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter4outbounda.inverterstate = 0;
+    messages->inverter4outbounda.inverterstate = CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_IDLE;
     messages->inverter4outbounda.inverterready = INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_MIN;
 
     messages->inverter4outbounda.deratingindication = INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -15047,7 +15047,7 @@ TEST(TestCanInvertersInverter4outbounda, TestCanInvertersInverter4outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter4outbounda.inverterready = 1;
+    messages->inverter4outbounda.inverterready = CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_READY;
     messages->inverter4outbounda.inverterstate = INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_MIN;
 
     messages->inverter4outbounda.deratingindication = INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -15099,7 +15099,7 @@ TEST(TestCanInvertersInverter4outbounda, TestCanInvertersInverter4outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter4outbounda.inverterready = 0;
+    messages->inverter4outbounda.inverterready = CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_NOTREADY;
     messages->inverter4outbounda.inverterstate = INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_MIN;
 
     messages->inverter4outbounda.deratingindication = INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -15152,7 +15152,7 @@ TEST(TestCanInvertersInverter4outbounda, TestCanInvertersInverter4outboundaDerat
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter4outbounda.deratingindication = 1;
+    messages->inverter4outbounda.deratingindication = CAN_INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED;
     messages->inverter4outbounda.inverterstate = INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_MIN;
 
     messages->inverter4outbounda.inverterready = INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_MIN;
@@ -15204,7 +15204,7 @@ TEST(TestCanInvertersInverter4outbounda, TestCanInvertersInverter4outboundaDerat
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter4outbounda.deratingindication = 0;
+    messages->inverter4outbounda.deratingindication = CAN_INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED;
     messages->inverter4outbounda.inverterstate = INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_MIN;
 
     messages->inverter4outbounda.inverterready = INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_MIN;
@@ -15374,7 +15374,7 @@ TEST(TestCanInvertersInverter3outbounda, TestCanInvertersInverter3outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter3outbounda.inverterstate = 3;
+    messages->inverter3outbounda.inverterstate = CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING;
     messages->inverter3outbounda.inverterready = INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_MIN;
 
     messages->inverter3outbounda.deratingindication = INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -15426,7 +15426,7 @@ TEST(TestCanInvertersInverter3outbounda, TestCanInvertersInverter3outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter3outbounda.inverterstate = 2;
+    messages->inverter3outbounda.inverterstate = CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_ERROR;
     messages->inverter3outbounda.inverterready = INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_MIN;
 
     messages->inverter3outbounda.deratingindication = INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -15478,7 +15478,7 @@ TEST(TestCanInvertersInverter3outbounda, TestCanInvertersInverter3outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter3outbounda.inverterstate = 1;
+    messages->inverter3outbounda.inverterstate = CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_DRIVE;
     messages->inverter3outbounda.inverterready = INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_MIN;
 
     messages->inverter3outbounda.deratingindication = INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -15530,7 +15530,7 @@ TEST(TestCanInvertersInverter3outbounda, TestCanInvertersInverter3outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter3outbounda.inverterstate = 0;
+    messages->inverter3outbounda.inverterstate = CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_IDLE;
     messages->inverter3outbounda.inverterready = INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_MIN;
 
     messages->inverter3outbounda.deratingindication = INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -15583,7 +15583,7 @@ TEST(TestCanInvertersInverter3outbounda, TestCanInvertersInverter3outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter3outbounda.inverterready = 1;
+    messages->inverter3outbounda.inverterready = CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_READY;
     messages->inverter3outbounda.inverterstate = INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_MIN;
 
     messages->inverter3outbounda.deratingindication = INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -15635,7 +15635,7 @@ TEST(TestCanInvertersInverter3outbounda, TestCanInvertersInverter3outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter3outbounda.inverterready = 0;
+    messages->inverter3outbounda.inverterready = CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_NOTREADY;
     messages->inverter3outbounda.inverterstate = INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_MIN;
 
     messages->inverter3outbounda.deratingindication = INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -15688,7 +15688,7 @@ TEST(TestCanInvertersInverter3outbounda, TestCanInvertersInverter3outboundaDerat
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter3outbounda.deratingindication = 1;
+    messages->inverter3outbounda.deratingindication = CAN_INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED;
     messages->inverter3outbounda.inverterstate = INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_MIN;
 
     messages->inverter3outbounda.inverterready = INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_MIN;
@@ -15740,7 +15740,7 @@ TEST(TestCanInvertersInverter3outbounda, TestCanInvertersInverter3outboundaDerat
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter3outbounda.deratingindication = 0;
+    messages->inverter3outbounda.deratingindication = CAN_INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED;
     messages->inverter3outbounda.inverterstate = INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_MIN;
 
     messages->inverter3outbounda.inverterready = INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_MIN;
@@ -15910,7 +15910,7 @@ TEST(TestCanInvertersInverter2outbounda, TestCanInvertersInverter2outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter2outbounda.inverterstate = 3;
+    messages->inverter2outbounda.inverterstate = CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING;
     messages->inverter2outbounda.inverterready = INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_MIN;
 
     messages->inverter2outbounda.deratingindication = INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -15962,7 +15962,7 @@ TEST(TestCanInvertersInverter2outbounda, TestCanInvertersInverter2outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter2outbounda.inverterstate = 2;
+    messages->inverter2outbounda.inverterstate = CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_ERROR;
     messages->inverter2outbounda.inverterready = INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_MIN;
 
     messages->inverter2outbounda.deratingindication = INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -16014,7 +16014,7 @@ TEST(TestCanInvertersInverter2outbounda, TestCanInvertersInverter2outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter2outbounda.inverterstate = 1;
+    messages->inverter2outbounda.inverterstate = CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_DRIVE;
     messages->inverter2outbounda.inverterready = INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_MIN;
 
     messages->inverter2outbounda.deratingindication = INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -16066,7 +16066,7 @@ TEST(TestCanInvertersInverter2outbounda, TestCanInvertersInverter2outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter2outbounda.inverterstate = 0;
+    messages->inverter2outbounda.inverterstate = CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_IDLE;
     messages->inverter2outbounda.inverterready = INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_MIN;
 
     messages->inverter2outbounda.deratingindication = INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -16119,7 +16119,7 @@ TEST(TestCanInvertersInverter2outbounda, TestCanInvertersInverter2outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter2outbounda.inverterready = 1;
+    messages->inverter2outbounda.inverterready = CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_READY;
     messages->inverter2outbounda.inverterstate = INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_MIN;
 
     messages->inverter2outbounda.deratingindication = INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -16171,7 +16171,7 @@ TEST(TestCanInvertersInverter2outbounda, TestCanInvertersInverter2outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter2outbounda.inverterready = 0;
+    messages->inverter2outbounda.inverterready = CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_NOTREADY;
     messages->inverter2outbounda.inverterstate = INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_MIN;
 
     messages->inverter2outbounda.deratingindication = INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -16224,7 +16224,7 @@ TEST(TestCanInvertersInverter2outbounda, TestCanInvertersInverter2outboundaDerat
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter2outbounda.deratingindication = 1;
+    messages->inverter2outbounda.deratingindication = CAN_INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED;
     messages->inverter2outbounda.inverterstate = INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_MIN;
 
     messages->inverter2outbounda.inverterready = INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_MIN;
@@ -16276,7 +16276,7 @@ TEST(TestCanInvertersInverter2outbounda, TestCanInvertersInverter2outboundaDerat
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter2outbounda.deratingindication = 0;
+    messages->inverter2outbounda.deratingindication = CAN_INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED;
     messages->inverter2outbounda.inverterstate = INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_MIN;
 
     messages->inverter2outbounda.inverterready = INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_MIN;
@@ -16447,7 +16447,7 @@ TEST(TestCanInvertersGeneraloutbound, TestCanInvertersGeneraloutboundDclinkgood1
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generaloutbound.dclinkgood12 = 1;
+    messages->generaloutbound.dclinkgood12 = CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD12_DCLINK_VOLTAGE_GOOD_FOR_INV1_2;
     messages->generaloutbound.dclinkvoltage12actual = INVERTERS_GENERALOUTBOUND_DCLINKVOLTAGE12ACTUAL_MIN;
 
     messages->generaloutbound.dclinkvoltage34actual = INVERTERS_GENERALOUTBOUND_DCLINKVOLTAGE34ACTUAL_MIN;
@@ -16497,7 +16497,7 @@ TEST(TestCanInvertersGeneraloutbound, TestCanInvertersGeneraloutboundDclinkgood1
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generaloutbound.dclinkgood12 = 0;
+    messages->generaloutbound.dclinkgood12 = CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD12_DCLINK_VOLTAGE_LOW_FOR_INV1_2;
     messages->generaloutbound.dclinkvoltage12actual = INVERTERS_GENERALOUTBOUND_DCLINKVOLTAGE12ACTUAL_MIN;
 
     messages->generaloutbound.dclinkvoltage34actual = INVERTERS_GENERALOUTBOUND_DCLINKVOLTAGE34ACTUAL_MIN;
@@ -16548,7 +16548,7 @@ TEST(TestCanInvertersGeneraloutbound, TestCanInvertersGeneraloutboundDclinkgood3
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generaloutbound.dclinkgood34 = 1;
+    messages->generaloutbound.dclinkgood34 = CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD34_DCLINK_VOLTAGE_GOOD_FOR_INV3_4;
     messages->generaloutbound.dclinkvoltage12actual = INVERTERS_GENERALOUTBOUND_DCLINKVOLTAGE12ACTUAL_MIN;
 
     messages->generaloutbound.dclinkvoltage34actual = INVERTERS_GENERALOUTBOUND_DCLINKVOLTAGE34ACTUAL_MIN;
@@ -16598,7 +16598,7 @@ TEST(TestCanInvertersGeneraloutbound, TestCanInvertersGeneraloutboundDclinkgood3
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generaloutbound.dclinkgood34 = 0;
+    messages->generaloutbound.dclinkgood34 = CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD34_DCLINK_VOLTAGE_LOW_FOR_INV3_4;
     messages->generaloutbound.dclinkvoltage12actual = INVERTERS_GENERALOUTBOUND_DCLINKVOLTAGE12ACTUAL_MIN;
 
     messages->generaloutbound.dclinkvoltage34actual = INVERTERS_GENERALOUTBOUND_DCLINKVOLTAGE34ACTUAL_MIN;
@@ -16649,7 +16649,7 @@ TEST(TestCanInvertersGeneraloutbound, TestCanInvertersGeneraloutboundMirrorcontr
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generaloutbound.mirrorcontrolenable = 1;
+    messages->generaloutbound.mirrorcontrolenable = CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLENABLE_CONDITION_FULFILLED;
     messages->generaloutbound.dclinkvoltage12actual = INVERTERS_GENERALOUTBOUND_DCLINKVOLTAGE12ACTUAL_MIN;
 
     messages->generaloutbound.dclinkvoltage34actual = INVERTERS_GENERALOUTBOUND_DCLINKVOLTAGE34ACTUAL_MIN;
@@ -16699,7 +16699,7 @@ TEST(TestCanInvertersGeneraloutbound, TestCanInvertersGeneraloutboundMirrorcontr
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generaloutbound.mirrorcontrolenable = 0;
+    messages->generaloutbound.mirrorcontrolenable = CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLENABLE_CONTROL_DISABLED;
     messages->generaloutbound.dclinkvoltage12actual = INVERTERS_GENERALOUTBOUND_DCLINKVOLTAGE12ACTUAL_MIN;
 
     messages->generaloutbound.dclinkvoltage34actual = INVERTERS_GENERALOUTBOUND_DCLINKVOLTAGE34ACTUAL_MIN;
@@ -16750,7 +16750,7 @@ TEST(TestCanInvertersGeneraloutbound, TestCanInvertersGeneraloutboundMirrorcontr
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generaloutbound.mirrorcontroldisable = 1;
+    messages->generaloutbound.mirrorcontroldisable = CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLDISABLE_CONTROL_DISABLED;
     messages->generaloutbound.dclinkvoltage12actual = INVERTERS_GENERALOUTBOUND_DCLINKVOLTAGE12ACTUAL_MIN;
 
     messages->generaloutbound.dclinkvoltage34actual = INVERTERS_GENERALOUTBOUND_DCLINKVOLTAGE34ACTUAL_MIN;
@@ -16800,7 +16800,7 @@ TEST(TestCanInvertersGeneraloutbound, TestCanInvertersGeneraloutboundMirrorcontr
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->generaloutbound.mirrorcontroldisable = 0;
+    messages->generaloutbound.mirrorcontroldisable = CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLDISABLE_CONDITION_FULFILLED;
     messages->generaloutbound.dclinkvoltage12actual = INVERTERS_GENERALOUTBOUND_DCLINKVOLTAGE12ACTUAL_MIN;
 
     messages->generaloutbound.dclinkvoltage34actual = INVERTERS_GENERALOUTBOUND_DCLINKVOLTAGE34ACTUAL_MIN;
@@ -17052,7 +17052,7 @@ TEST(TestCanInvertersInverter1outbounda, TestCanInvertersInverter1outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter1outbounda.inverterstate = 3;
+    messages->inverter1outbounda.inverterstate = CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING;
     messages->inverter1outbounda.inverterready = INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_MIN;
 
     messages->inverter1outbounda.deratingindication = INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -17104,7 +17104,7 @@ TEST(TestCanInvertersInverter1outbounda, TestCanInvertersInverter1outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter1outbounda.inverterstate = 2;
+    messages->inverter1outbounda.inverterstate = CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_ERROR;
     messages->inverter1outbounda.inverterready = INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_MIN;
 
     messages->inverter1outbounda.deratingindication = INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -17156,7 +17156,7 @@ TEST(TestCanInvertersInverter1outbounda, TestCanInvertersInverter1outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter1outbounda.inverterstate = 1;
+    messages->inverter1outbounda.inverterstate = CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_DRIVE;
     messages->inverter1outbounda.inverterready = INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_MIN;
 
     messages->inverter1outbounda.deratingindication = INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -17208,7 +17208,7 @@ TEST(TestCanInvertersInverter1outbounda, TestCanInvertersInverter1outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter1outbounda.inverterstate = 0;
+    messages->inverter1outbounda.inverterstate = CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_IDLE;
     messages->inverter1outbounda.inverterready = INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_MIN;
 
     messages->inverter1outbounda.deratingindication = INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -17261,7 +17261,7 @@ TEST(TestCanInvertersInverter1outbounda, TestCanInvertersInverter1outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter1outbounda.inverterready = 1;
+    messages->inverter1outbounda.inverterready = CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_READY;
     messages->inverter1outbounda.inverterstate = INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_MIN;
 
     messages->inverter1outbounda.deratingindication = INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -17313,7 +17313,7 @@ TEST(TestCanInvertersInverter1outbounda, TestCanInvertersInverter1outboundaInver
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter1outbounda.inverterready = 0;
+    messages->inverter1outbounda.inverterready = CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_NOTREADY;
     messages->inverter1outbounda.inverterstate = INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_MIN;
 
     messages->inverter1outbounda.deratingindication = INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_MIN;
@@ -17366,7 +17366,7 @@ TEST(TestCanInvertersInverter1outbounda, TestCanInvertersInverter1outboundaDerat
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter1outbounda.deratingindication = 1;
+    messages->inverter1outbounda.deratingindication = CAN_INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED;
     messages->inverter1outbounda.inverterstate = INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_MIN;
 
     messages->inverter1outbounda.inverterready = INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_MIN;
@@ -17418,7 +17418,7 @@ TEST(TestCanInvertersInverter1outbounda, TestCanInvertersInverter1outboundaDerat
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter1outbounda.deratingindication = 0;
+    messages->inverter1outbounda.deratingindication = CAN_INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED;
     messages->inverter1outbounda.inverterstate = INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_MIN;
 
     messages->inverter1outbounda.inverterready = INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_MIN;
@@ -17600,7 +17600,7 @@ TEST(TestCanInvertersInverter4setpoints, TestCanInvertersInverter4setpointsEnabl
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter4setpoints.enableinverter = 1;
+    messages->inverter4setpoints.enableinverter = CAN_INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL;
     messages->inverter4setpoints.reseterror = INVERTERS_INVERTER4SETPOINTS_RESETERROR_MIN;
 
     messages->inverter4setpoints.ascallowed = INVERTERS_INVERTER4SETPOINTS_ASCALLOWED_MIN;
@@ -17652,7 +17652,7 @@ TEST(TestCanInvertersInverter4setpoints, TestCanInvertersInverter4setpointsEnabl
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter4setpoints.enableinverter = 0;
+    messages->inverter4setpoints.enableinverter = CAN_INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL;
     messages->inverter4setpoints.reseterror = INVERTERS_INVERTER4SETPOINTS_RESETERROR_MIN;
 
     messages->inverter4setpoints.ascallowed = INVERTERS_INVERTER4SETPOINTS_ASCALLOWED_MIN;
@@ -17705,7 +17705,7 @@ TEST(TestCanInvertersInverter4setpoints, TestCanInvertersInverter4setpointsReset
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter4setpoints.reseterror = 1;
+    messages->inverter4setpoints.reseterror = CAN_INVERTERS_INVERTER4SETPOINTS_RESETERROR_RESET_ERROR;
     messages->inverter4setpoints.enableinverter = INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter4setpoints.ascallowed = INVERTERS_INVERTER4SETPOINTS_ASCALLOWED_MIN;
@@ -17757,7 +17757,7 @@ TEST(TestCanInvertersInverter4setpoints, TestCanInvertersInverter4setpointsReset
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter4setpoints.reseterror = 0;
+    messages->inverter4setpoints.reseterror = CAN_INVERTERS_INVERTER4SETPOINTS_RESETERROR_;
     messages->inverter4setpoints.enableinverter = INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter4setpoints.ascallowed = INVERTERS_INVERTER4SETPOINTS_ASCALLOWED_MIN;
@@ -17810,7 +17810,7 @@ TEST(TestCanInvertersInverter4setpoints, TestCanInvertersInverter4setpointsAscal
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter4setpoints.ascallowed = 1;
+    messages->inverter4setpoints.ascallowed = CAN_INVERTERS_INVERTER4SETPOINTS_ASCALLOWED_ALLOWED;
     messages->inverter4setpoints.enableinverter = INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter4setpoints.reseterror = INVERTERS_INVERTER4SETPOINTS_RESETERROR_MIN;
@@ -17862,7 +17862,7 @@ TEST(TestCanInvertersInverter4setpoints, TestCanInvertersInverter4setpointsAscal
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter4setpoints.ascallowed = 0;
+    messages->inverter4setpoints.ascallowed = CAN_INVERTERS_INVERTER4SETPOINTS_ASCALLOWED_NOT_ALLOWED;
     messages->inverter4setpoints.enableinverter = INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter4setpoints.reseterror = INVERTERS_INVERTER4SETPOINTS_RESETERROR_MIN;
@@ -17915,7 +17915,7 @@ TEST(TestCanInvertersInverter4setpoints, TestCanInvertersInverter4setpointsCurre
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter4setpoints.currentcontrol = 1;
+    messages->inverter4setpoints.currentcontrol = CAN_INVERTERS_INVERTER4SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL;
     messages->inverter4setpoints.enableinverter = INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter4setpoints.reseterror = INVERTERS_INVERTER4SETPOINTS_RESETERROR_MIN;
@@ -17967,7 +17967,7 @@ TEST(TestCanInvertersInverter4setpoints, TestCanInvertersInverter4setpointsCurre
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter4setpoints.currentcontrol = 0;
+    messages->inverter4setpoints.currentcontrol = CAN_INVERTERS_INVERTER4SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL;
     messages->inverter4setpoints.enableinverter = INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter4setpoints.reseterror = INVERTERS_INVERTER4SETPOINTS_RESETERROR_MIN;
@@ -18020,7 +18020,7 @@ TEST(TestCanInvertersInverter4setpoints, TestCanInvertersInverter4setpointsAcker
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter4setpoints.ackerr = 1;
+    messages->inverter4setpoints.ackerr = CAN_INVERTERS_INVERTER4SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE;
     messages->inverter4setpoints.enableinverter = INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter4setpoints.reseterror = INVERTERS_INVERTER4SETPOINTS_RESETERROR_MIN;
@@ -18072,7 +18072,7 @@ TEST(TestCanInvertersInverter4setpoints, TestCanInvertersInverter4setpointsAcker
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter4setpoints.ackerr = 0;
+    messages->inverter4setpoints.ackerr = CAN_INVERTERS_INVERTER4SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED;
     messages->inverter4setpoints.enableinverter = INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter4setpoints.reseterror = INVERTERS_INVERTER4SETPOINTS_RESETERROR_MIN;
@@ -18254,7 +18254,7 @@ TEST(TestCanInvertersInverter3setpoints, TestCanInvertersInverter3setpointsEnabl
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter3setpoints.enableinverter = 1;
+    messages->inverter3setpoints.enableinverter = CAN_INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL;
     messages->inverter3setpoints.reseterror = INVERTERS_INVERTER3SETPOINTS_RESETERROR_MIN;
 
     messages->inverter3setpoints.ascallowed = INVERTERS_INVERTER3SETPOINTS_ASCALLOWED_MIN;
@@ -18306,7 +18306,7 @@ TEST(TestCanInvertersInverter3setpoints, TestCanInvertersInverter3setpointsEnabl
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter3setpoints.enableinverter = 0;
+    messages->inverter3setpoints.enableinverter = CAN_INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL;
     messages->inverter3setpoints.reseterror = INVERTERS_INVERTER3SETPOINTS_RESETERROR_MIN;
 
     messages->inverter3setpoints.ascallowed = INVERTERS_INVERTER3SETPOINTS_ASCALLOWED_MIN;
@@ -18359,7 +18359,7 @@ TEST(TestCanInvertersInverter3setpoints, TestCanInvertersInverter3setpointsReset
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter3setpoints.reseterror = 1;
+    messages->inverter3setpoints.reseterror = CAN_INVERTERS_INVERTER3SETPOINTS_RESETERROR_RESET_ERROR;
     messages->inverter3setpoints.enableinverter = INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter3setpoints.ascallowed = INVERTERS_INVERTER3SETPOINTS_ASCALLOWED_MIN;
@@ -18411,7 +18411,7 @@ TEST(TestCanInvertersInverter3setpoints, TestCanInvertersInverter3setpointsReset
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter3setpoints.reseterror = 0;
+    messages->inverter3setpoints.reseterror = CAN_INVERTERS_INVERTER3SETPOINTS_RESETERROR_;
     messages->inverter3setpoints.enableinverter = INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter3setpoints.ascallowed = INVERTERS_INVERTER3SETPOINTS_ASCALLOWED_MIN;
@@ -18464,7 +18464,7 @@ TEST(TestCanInvertersInverter3setpoints, TestCanInvertersInverter3setpointsAscal
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter3setpoints.ascallowed = 1;
+    messages->inverter3setpoints.ascallowed = CAN_INVERTERS_INVERTER3SETPOINTS_ASCALLOWED_ALLOWED;
     messages->inverter3setpoints.enableinverter = INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter3setpoints.reseterror = INVERTERS_INVERTER3SETPOINTS_RESETERROR_MIN;
@@ -18516,7 +18516,7 @@ TEST(TestCanInvertersInverter3setpoints, TestCanInvertersInverter3setpointsAscal
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter3setpoints.ascallowed = 0;
+    messages->inverter3setpoints.ascallowed = CAN_INVERTERS_INVERTER3SETPOINTS_ASCALLOWED_NOT_ALLOWED;
     messages->inverter3setpoints.enableinverter = INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter3setpoints.reseterror = INVERTERS_INVERTER3SETPOINTS_RESETERROR_MIN;
@@ -18569,7 +18569,7 @@ TEST(TestCanInvertersInverter3setpoints, TestCanInvertersInverter3setpointsCurre
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter3setpoints.currentcontrol = 1;
+    messages->inverter3setpoints.currentcontrol = CAN_INVERTERS_INVERTER3SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL;
     messages->inverter3setpoints.enableinverter = INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter3setpoints.reseterror = INVERTERS_INVERTER3SETPOINTS_RESETERROR_MIN;
@@ -18621,7 +18621,7 @@ TEST(TestCanInvertersInverter3setpoints, TestCanInvertersInverter3setpointsCurre
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter3setpoints.currentcontrol = 0;
+    messages->inverter3setpoints.currentcontrol = CAN_INVERTERS_INVERTER3SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL;
     messages->inverter3setpoints.enableinverter = INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter3setpoints.reseterror = INVERTERS_INVERTER3SETPOINTS_RESETERROR_MIN;
@@ -18674,7 +18674,7 @@ TEST(TestCanInvertersInverter3setpoints, TestCanInvertersInverter3setpointsAcker
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter3setpoints.ackerr = 1;
+    messages->inverter3setpoints.ackerr = CAN_INVERTERS_INVERTER3SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE;
     messages->inverter3setpoints.enableinverter = INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter3setpoints.reseterror = INVERTERS_INVERTER3SETPOINTS_RESETERROR_MIN;
@@ -18726,7 +18726,7 @@ TEST(TestCanInvertersInverter3setpoints, TestCanInvertersInverter3setpointsAcker
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter3setpoints.ackerr = 0;
+    messages->inverter3setpoints.ackerr = CAN_INVERTERS_INVERTER3SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED;
     messages->inverter3setpoints.enableinverter = INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter3setpoints.reseterror = INVERTERS_INVERTER3SETPOINTS_RESETERROR_MIN;
@@ -18908,7 +18908,7 @@ TEST(TestCanInvertersInverter2setpoints, TestCanInvertersInverter2setpointsEnabl
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter2setpoints.enableinverter = 1;
+    messages->inverter2setpoints.enableinverter = CAN_INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL;
     messages->inverter2setpoints.reseterror = INVERTERS_INVERTER2SETPOINTS_RESETERROR_MIN;
 
     messages->inverter2setpoints.ascallowed = INVERTERS_INVERTER2SETPOINTS_ASCALLOWED_MIN;
@@ -18960,7 +18960,7 @@ TEST(TestCanInvertersInverter2setpoints, TestCanInvertersInverter2setpointsEnabl
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter2setpoints.enableinverter = 0;
+    messages->inverter2setpoints.enableinverter = CAN_INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL;
     messages->inverter2setpoints.reseterror = INVERTERS_INVERTER2SETPOINTS_RESETERROR_MIN;
 
     messages->inverter2setpoints.ascallowed = INVERTERS_INVERTER2SETPOINTS_ASCALLOWED_MIN;
@@ -19013,7 +19013,7 @@ TEST(TestCanInvertersInverter2setpoints, TestCanInvertersInverter2setpointsReset
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter2setpoints.reseterror = 1;
+    messages->inverter2setpoints.reseterror = CAN_INVERTERS_INVERTER2SETPOINTS_RESETERROR_RESET_ERROR;
     messages->inverter2setpoints.enableinverter = INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter2setpoints.ascallowed = INVERTERS_INVERTER2SETPOINTS_ASCALLOWED_MIN;
@@ -19065,7 +19065,7 @@ TEST(TestCanInvertersInverter2setpoints, TestCanInvertersInverter2setpointsReset
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter2setpoints.reseterror = 0;
+    messages->inverter2setpoints.reseterror = CAN_INVERTERS_INVERTER2SETPOINTS_RESETERROR_;
     messages->inverter2setpoints.enableinverter = INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter2setpoints.ascallowed = INVERTERS_INVERTER2SETPOINTS_ASCALLOWED_MIN;
@@ -19118,7 +19118,7 @@ TEST(TestCanInvertersInverter2setpoints, TestCanInvertersInverter2setpointsAscal
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter2setpoints.ascallowed = 1;
+    messages->inverter2setpoints.ascallowed = CAN_INVERTERS_INVERTER2SETPOINTS_ASCALLOWED_ALLOWED;
     messages->inverter2setpoints.enableinverter = INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter2setpoints.reseterror = INVERTERS_INVERTER2SETPOINTS_RESETERROR_MIN;
@@ -19170,7 +19170,7 @@ TEST(TestCanInvertersInverter2setpoints, TestCanInvertersInverter2setpointsAscal
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter2setpoints.ascallowed = 0;
+    messages->inverter2setpoints.ascallowed = CAN_INVERTERS_INVERTER2SETPOINTS_ASCALLOWED_NOT_ALLOWED;
     messages->inverter2setpoints.enableinverter = INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter2setpoints.reseterror = INVERTERS_INVERTER2SETPOINTS_RESETERROR_MIN;
@@ -19223,7 +19223,7 @@ TEST(TestCanInvertersInverter2setpoints, TestCanInvertersInverter2setpointsCurre
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter2setpoints.currentcontrol = 1;
+    messages->inverter2setpoints.currentcontrol = CAN_INVERTERS_INVERTER2SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL;
     messages->inverter2setpoints.enableinverter = INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter2setpoints.reseterror = INVERTERS_INVERTER2SETPOINTS_RESETERROR_MIN;
@@ -19275,7 +19275,7 @@ TEST(TestCanInvertersInverter2setpoints, TestCanInvertersInverter2setpointsCurre
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter2setpoints.currentcontrol = 0;
+    messages->inverter2setpoints.currentcontrol = CAN_INVERTERS_INVERTER2SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL;
     messages->inverter2setpoints.enableinverter = INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter2setpoints.reseterror = INVERTERS_INVERTER2SETPOINTS_RESETERROR_MIN;
@@ -19328,7 +19328,7 @@ TEST(TestCanInvertersInverter2setpoints, TestCanInvertersInverter2setpointsAcker
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter2setpoints.ackerr = 1;
+    messages->inverter2setpoints.ackerr = CAN_INVERTERS_INVERTER2SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE;
     messages->inverter2setpoints.enableinverter = INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter2setpoints.reseterror = INVERTERS_INVERTER2SETPOINTS_RESETERROR_MIN;
@@ -19380,7 +19380,7 @@ TEST(TestCanInvertersInverter2setpoints, TestCanInvertersInverter2setpointsAcker
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter2setpoints.ackerr = 0;
+    messages->inverter2setpoints.ackerr = CAN_INVERTERS_INVERTER2SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED;
     messages->inverter2setpoints.enableinverter = INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter2setpoints.reseterror = INVERTERS_INVERTER2SETPOINTS_RESETERROR_MIN;
@@ -19562,7 +19562,7 @@ TEST(TestCanInvertersInverter1setpoints, TestCanInvertersInverter1setpointsEnabl
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter1setpoints.enableinverter = 1;
+    messages->inverter1setpoints.enableinverter = CAN_INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL;
     messages->inverter1setpoints.reseterror = INVERTERS_INVERTER1SETPOINTS_RESETERROR_MIN;
 
     messages->inverter1setpoints.ascallowed = INVERTERS_INVERTER1SETPOINTS_ASCALLOWED_MIN;
@@ -19614,7 +19614,7 @@ TEST(TestCanInvertersInverter1setpoints, TestCanInvertersInverter1setpointsEnabl
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter1setpoints.enableinverter = 0;
+    messages->inverter1setpoints.enableinverter = CAN_INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL;
     messages->inverter1setpoints.reseterror = INVERTERS_INVERTER1SETPOINTS_RESETERROR_MIN;
 
     messages->inverter1setpoints.ascallowed = INVERTERS_INVERTER1SETPOINTS_ASCALLOWED_MIN;
@@ -19667,7 +19667,7 @@ TEST(TestCanInvertersInverter1setpoints, TestCanInvertersInverter1setpointsReset
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter1setpoints.reseterror = 1;
+    messages->inverter1setpoints.reseterror = CAN_INVERTERS_INVERTER1SETPOINTS_RESETERROR_RESET_ERROR;
     messages->inverter1setpoints.enableinverter = INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter1setpoints.ascallowed = INVERTERS_INVERTER1SETPOINTS_ASCALLOWED_MIN;
@@ -19719,7 +19719,7 @@ TEST(TestCanInvertersInverter1setpoints, TestCanInvertersInverter1setpointsReset
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter1setpoints.reseterror = 0;
+    messages->inverter1setpoints.reseterror = CAN_INVERTERS_INVERTER1SETPOINTS_RESETERROR_;
     messages->inverter1setpoints.enableinverter = INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter1setpoints.ascallowed = INVERTERS_INVERTER1SETPOINTS_ASCALLOWED_MIN;
@@ -19772,7 +19772,7 @@ TEST(TestCanInvertersInverter1setpoints, TestCanInvertersInverter1setpointsAscal
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter1setpoints.ascallowed = 1;
+    messages->inverter1setpoints.ascallowed = CAN_INVERTERS_INVERTER1SETPOINTS_ASCALLOWED_ALLOWED;
     messages->inverter1setpoints.enableinverter = INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter1setpoints.reseterror = INVERTERS_INVERTER1SETPOINTS_RESETERROR_MIN;
@@ -19824,7 +19824,7 @@ TEST(TestCanInvertersInverter1setpoints, TestCanInvertersInverter1setpointsAscal
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter1setpoints.ascallowed = 0;
+    messages->inverter1setpoints.ascallowed = CAN_INVERTERS_INVERTER1SETPOINTS_ASCALLOWED_NOT_ALLOWED;
     messages->inverter1setpoints.enableinverter = INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter1setpoints.reseterror = INVERTERS_INVERTER1SETPOINTS_RESETERROR_MIN;
@@ -19877,7 +19877,7 @@ TEST(TestCanInvertersInverter1setpoints, TestCanInvertersInverter1setpointsCurre
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter1setpoints.currentcontrol = 1;
+    messages->inverter1setpoints.currentcontrol = CAN_INVERTERS_INVERTER1SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL;
     messages->inverter1setpoints.enableinverter = INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter1setpoints.reseterror = INVERTERS_INVERTER1SETPOINTS_RESETERROR_MIN;
@@ -19929,7 +19929,7 @@ TEST(TestCanInvertersInverter1setpoints, TestCanInvertersInverter1setpointsCurre
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter1setpoints.currentcontrol = 0;
+    messages->inverter1setpoints.currentcontrol = CAN_INVERTERS_INVERTER1SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL;
     messages->inverter1setpoints.enableinverter = INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter1setpoints.reseterror = INVERTERS_INVERTER1SETPOINTS_RESETERROR_MIN;
@@ -19982,7 +19982,7 @@ TEST(TestCanInvertersInverter1setpoints, TestCanInvertersInverter1setpointsAcker
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter1setpoints.ackerr = 1;
+    messages->inverter1setpoints.ackerr = CAN_INVERTERS_INVERTER1SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE;
     messages->inverter1setpoints.enableinverter = INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter1setpoints.reseterror = INVERTERS_INVERTER1SETPOINTS_RESETERROR_MIN;
@@ -20034,7 +20034,7 @@ TEST(TestCanInvertersInverter1setpoints, TestCanInvertersInverter1setpointsAcker
     CanInvertersMessages *messages = new CanInvertersMessages();
     inverters::Pack inverters_pack;
 
-    messages->inverter1setpoints.ackerr = 0;
+    messages->inverter1setpoints.ackerr = CAN_INVERTERS_INVERTER1SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED;
     messages->inverter1setpoints.enableinverter = INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_MIN;
 
     messages->inverter1setpoints.reseterror = INVERTERS_INVERTER1SETPOINTS_RESETERROR_MIN;

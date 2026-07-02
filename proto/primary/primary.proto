@@ -4,232 +4,232 @@ syntax = "proto3";
 package primary;
 
 enum primary_telemetry_status_name {
-    primary_telemetry_status_name_INIT = 0;
-    primary_telemetry_status_name_IDLE = 1;
-    primary_telemetry_status_name_SETUP_RUN = 2;
-    primary_telemetry_status_name_RUN = 3;
-    primary_telemetry_status_name_ERROR = 4;
+    PRIMARY_TELEMETRY_STATUS_NAME_INIT = 0;
+    PRIMARY_TELEMETRY_STATUS_NAME_IDLE = 1;
+    PRIMARY_TELEMETRY_STATUS_NAME_SETUP_RUN = 2;
+    PRIMARY_TELEMETRY_STATUS_NAME_RUN = 3;
+    PRIMARY_TELEMETRY_STATUS_NAME_ERROR = 4;
 }
 
 enum primary_ecu_status_name {
-    primary_ecu_status_name_INIT = 0;
-    primary_ecu_status_name_ENABLE_INV_UPDATES = 1;
-    primary_ecu_status_name_CHECK_INV_SETTINGS = 2;
-    primary_ecu_status_name_IDLE = 3;
-    primary_ecu_status_name_FATAL_ERROR = 4;
-    primary_ecu_status_name_START_TS_PRECHARGE = 5;
-    primary_ecu_status_name_WAIT_TS_PRECHARGE = 6;
-    primary_ecu_status_name_START_TS_DISCHARGE = 7;
-    primary_ecu_status_name_WAIT_DRIVER = 8;
-    primary_ecu_status_name_ENABLE_INV_DRIVE = 9;
-    primary_ecu_status_name_DRIVE = 10;
-    primary_ecu_status_name_DISABLE_INV_DRIVE = 11;
-    primary_ecu_status_name_RE_ENABLE_INV_DRIVE = 12;
-    primary_ecu_status_name_WAIT_TS_DISCHARGE = 13;
+    PRIMARY_ECU_STATUS_NAME_INIT = 0;
+    PRIMARY_ECU_STATUS_NAME_ENABLE_INV_UPDATES = 1;
+    PRIMARY_ECU_STATUS_NAME_CHECK_INV_SETTINGS = 2;
+    PRIMARY_ECU_STATUS_NAME_IDLE = 3;
+    PRIMARY_ECU_STATUS_NAME_FATAL_ERROR = 4;
+    PRIMARY_ECU_STATUS_NAME_START_TS_PRECHARGE = 5;
+    PRIMARY_ECU_STATUS_NAME_WAIT_TS_PRECHARGE = 6;
+    PRIMARY_ECU_STATUS_NAME_START_TS_DISCHARGE = 7;
+    PRIMARY_ECU_STATUS_NAME_WAIT_DRIVER = 8;
+    PRIMARY_ECU_STATUS_NAME_ENABLE_INV_DRIVE = 9;
+    PRIMARY_ECU_STATUS_NAME_DRIVE = 10;
+    PRIMARY_ECU_STATUS_NAME_DISABLE_INV_DRIVE = 11;
+    PRIMARY_ECU_STATUS_NAME_RE_ENABLE_INV_DRIVE = 12;
+    PRIMARY_ECU_STATUS_NAME_WAIT_TS_DISCHARGE = 13;
 }
 
 enum primary_pedals_status_name {
-    primary_pedals_status_name_INIT = 0;
-    primary_pedals_status_name_IDLE = 1;
-    primary_pedals_status_name_ERROR = 2;
-    primary_pedals_status_name_FLASH = 3;
+    PRIMARY_PEDALS_STATUS_NAME_INIT = 0;
+    PRIMARY_PEDALS_STATUS_NAME_IDLE = 1;
+    PRIMARY_PEDALS_STATUS_NAME_ERROR = 2;
+    PRIMARY_PEDALS_STATUS_NAME_FLASH = 3;
 }
 
 enum primary_pedals_throttle_status {
-    primary_pedals_throttle_status_OK = 0;
-    primary_pedals_throttle_status_IMPLAUSIBILITY_RECOVERABLE = 1;
-    primary_pedals_throttle_status_IMPLAUSIBILITY_ERROR = 2;
-    primary_pedals_throttle_status_CALLBACK_ERROR = 3;
+    PRIMARY_PEDALS_THROTTLE_STATUS_OK = 0;
+    PRIMARY_PEDALS_THROTTLE_STATUS_IMPLAUSIBILITY_RECOVERABLE = 1;
+    PRIMARY_PEDALS_THROTTLE_STATUS_IMPLAUSIBILITY_ERROR = 2;
+    PRIMARY_PEDALS_THROTTLE_STATUS_CALLBACK_ERROR = 3;
 }
 
 enum primary_hv_bms_status_name {
-    primary_hv_bms_status_name_INIT = 0;
-    primary_hv_bms_status_name_IDLE = 1;
-    primary_hv_bms_status_name_FATAL = 2;
-    primary_hv_bms_status_name_WAIT_AIRN_CLOSE = 3;
-    primary_hv_bms_status_name_WAIT_PRECHARGE = 4;
-    primary_hv_bms_status_name_WAIT_AIRP_CLOSE = 5;
-    primary_hv_bms_status_name_TS_ON = 6;
+    PRIMARY_HV_BMS_STATUS_NAME_INIT = 0;
+    PRIMARY_HV_BMS_STATUS_NAME_IDLE = 1;
+    PRIMARY_HV_BMS_STATUS_NAME_FATAL = 2;
+    PRIMARY_HV_BMS_STATUS_NAME_WAIT_AIRN_CLOSE = 3;
+    PRIMARY_HV_BMS_STATUS_NAME_WAIT_PRECHARGE = 4;
+    PRIMARY_HV_BMS_STATUS_NAME_WAIT_AIRP_CLOSE = 5;
+    PRIMARY_HV_BMS_STATUS_NAME_TS_ON = 6;
 }
 
 enum primary_hv_bms_cellboard_version_id {
-    primary_hv_bms_cellboard_version_id_CELLBOARD_0 = 0;
-    primary_hv_bms_cellboard_version_id_CELLBOARD_1 = 1;
-    primary_hv_bms_cellboard_version_id_CELLBOARD_2 = 2;
-    primary_hv_bms_cellboard_version_id_CELLBOARD_3 = 3;
-    primary_hv_bms_cellboard_version_id_CELLBOARD_4 = 4;
-    primary_hv_bms_cellboard_version_id_CELLBOARD_5 = 5;
+    PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_0 = 0;
+    PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_1 = 1;
+    PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_2 = 2;
+    PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_3 = 3;
+    PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_4 = 4;
+    PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_5 = 5;
 }
 
 enum primary_hv_bms_flash_cellboardid {
-    primary_hv_bms_flash_cellboardid_CELLBOARD_0 = 0;
-    primary_hv_bms_flash_cellboardid_CELLBOARD_1 = 1;
-    primary_hv_bms_flash_cellboardid_CELLBOARD_2 = 2;
-    primary_hv_bms_flash_cellboardid_CELLBOARD_3 = 3;
-    primary_hv_bms_flash_cellboardid_CELLBOARD_4 = 4;
-    primary_hv_bms_flash_cellboardid_CELLBOARD_5 = 5;
+    PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_0 = 0;
+    PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_1 = 1;
+    PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_2 = 2;
+    PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_3 = 3;
+    PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_4 = 4;
+    PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_5 = 5;
 }
 
 enum primary_hv_bms_balancing_status_cellboardid {
-    primary_hv_bms_balancing_status_cellboardid_CELLBOARD_0 = 0;
-    primary_hv_bms_balancing_status_cellboardid_CELLBOARD_1 = 1;
-    primary_hv_bms_balancing_status_cellboardid_CELLBOARD_2 = 2;
-    primary_hv_bms_balancing_status_cellboardid_CELLBOARD_3 = 3;
-    primary_hv_bms_balancing_status_cellboardid_CELLBOARD_4 = 4;
-    primary_hv_bms_balancing_status_cellboardid_CELLBOARD_5 = 5;
+    PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_0 = 0;
+    PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_1 = 1;
+    PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_2 = 2;
+    PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_3 = 3;
+    PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_4 = 4;
+    PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_5 = 5;
 }
 
 enum primary_hv_bms_cellboard_voltages_cellboardid {
-    primary_hv_bms_cellboard_voltages_cellboardid_CELLBOARD_0 = 0;
-    primary_hv_bms_cellboard_voltages_cellboardid_CELLBOARD_1 = 1;
-    primary_hv_bms_cellboard_voltages_cellboardid_CELLBOARD_2 = 2;
-    primary_hv_bms_cellboard_voltages_cellboardid_CELLBOARD_3 = 3;
-    primary_hv_bms_cellboard_voltages_cellboardid_CELLBOARD_4 = 4;
-    primary_hv_bms_cellboard_voltages_cellboardid_CELLBOARD_5 = 5;
+    PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_0 = 0;
+    PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_1 = 1;
+    PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_2 = 2;
+    PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_3 = 3;
+    PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_4 = 4;
+    PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_5 = 5;
 }
 
 enum primary_hv_bms_cellboard_temperatures_cellboardid {
-    primary_hv_bms_cellboard_temperatures_cellboardid_CELLBOARD_0 = 0;
-    primary_hv_bms_cellboard_temperatures_cellboardid_CELLBOARD_1 = 1;
-    primary_hv_bms_cellboard_temperatures_cellboardid_CELLBOARD_2 = 2;
-    primary_hv_bms_cellboard_temperatures_cellboardid_CELLBOARD_3 = 3;
-    primary_hv_bms_cellboard_temperatures_cellboardid_CELLBOARD_4 = 4;
-    primary_hv_bms_cellboard_temperatures_cellboardid_CELLBOARD_5 = 5;
+    PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_0 = 0;
+    PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_1 = 1;
+    PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_2 = 2;
+    PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_3 = 3;
+    PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_4 = 4;
+    PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_5 = 5;
 }
 
 enum primary_hv_bms_imd_status {
-    primary_hv_bms_imd_status_SHORT_CIRCUIT = 0;
-    primary_hv_bms_imd_status_NORMAL = 1;
-    primary_hv_bms_imd_status_UNDER_VOLTAGE = 2;
-    primary_hv_bms_imd_status_START_MEASURE = 3;
-    primary_hv_bms_imd_status_DEVICE_ERROR = 4;
-    primary_hv_bms_imd_status_EARTH_FAULT = 5;
+    PRIMARY_HV_BMS_IMD_STATUS_SHORT_CIRCUIT = 0;
+    PRIMARY_HV_BMS_IMD_STATUS_NORMAL = 1;
+    PRIMARY_HV_BMS_IMD_STATUS_UNDER_VOLTAGE = 2;
+    PRIMARY_HV_BMS_IMD_STATUS_START_MEASURE = 3;
+    PRIMARY_HV_BMS_IMD_STATUS_DEVICE_ERROR = 4;
+    PRIMARY_HV_BMS_IMD_STATUS_EARTH_FAULT = 5;
 }
 
 enum primary_hv_bms_feedback_status_implausibility {
-    primary_hv_bms_feedback_status_implausibility_LOW = 0;
-    primary_hv_bms_feedback_status_implausibility_ERROR = 1;
-    primary_hv_bms_feedback_status_implausibility_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_HIGH = 2;
 }
 
 enum primary_hv_bms_feedback_status_imdcockpit {
-    primary_hv_bms_feedback_status_imdcockpit_LOW = 0;
-    primary_hv_bms_feedback_status_imdcockpit_ERROR = 1;
-    primary_hv_bms_feedback_status_imdcockpit_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_HIGH = 2;
 }
 
 enum primary_hv_bms_feedback_status_tsalgreenfaultlatched {
-    primary_hv_bms_feedback_status_tsalgreenfaultlatched_LOW = 0;
-    primary_hv_bms_feedback_status_tsalgreenfaultlatched_ERROR = 1;
-    primary_hv_bms_feedback_status_tsalgreenfaultlatched_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_HIGH = 2;
 }
 
 enum primary_hv_bms_feedback_status_bmscockpit {
-    primary_hv_bms_feedback_status_bmscockpit_LOW = 0;
-    primary_hv_bms_feedback_status_bmscockpit_ERROR = 1;
-    primary_hv_bms_feedback_status_bmscockpit_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_HIGH = 2;
 }
 
 enum primary_hv_bms_feedback_status_extlatched {
-    primary_hv_bms_feedback_status_extlatched_LOW = 0;
-    primary_hv_bms_feedback_status_extlatched_ERROR = 1;
-    primary_hv_bms_feedback_status_extlatched_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_HIGH = 2;
 }
 
 enum primary_hv_bms_feedback_status_tsalgreen {
-    primary_hv_bms_feedback_status_tsalgreen_LOW = 0;
-    primary_hv_bms_feedback_status_tsalgreen_ERROR = 1;
-    primary_hv_bms_feedback_status_tsalgreen_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_HIGH = 2;
 }
 
 enum primary_hv_bms_feedback_status_tsover60v {
-    primary_hv_bms_feedback_status_tsover60v_LOW = 0;
-    primary_hv_bms_feedback_status_tsover60v_ERROR = 1;
-    primary_hv_bms_feedback_status_tsover60v_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_HIGH = 2;
 }
 
 enum primary_hv_bms_feedback_status_airnstatus {
-    primary_hv_bms_feedback_status_airnstatus_LOW = 0;
-    primary_hv_bms_feedback_status_airnstatus_ERROR = 1;
-    primary_hv_bms_feedback_status_airnstatus_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_HIGH = 2;
 }
 
 enum primary_hv_bms_feedback_status_airpstatus {
-    primary_hv_bms_feedback_status_airpstatus_LOW = 0;
-    primary_hv_bms_feedback_status_airpstatus_ERROR = 1;
-    primary_hv_bms_feedback_status_airpstatus_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_HIGH = 2;
 }
 
 enum primary_hv_bms_feedback_status_airpgate {
-    primary_hv_bms_feedback_status_airpgate_LOW = 0;
-    primary_hv_bms_feedback_status_airpgate_ERROR = 1;
-    primary_hv_bms_feedback_status_airpgate_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_HIGH = 2;
 }
 
 enum primary_hv_bms_feedback_status_airngate {
-    primary_hv_bms_feedback_status_airngate_LOW = 0;
-    primary_hv_bms_feedback_status_airngate_ERROR = 1;
-    primary_hv_bms_feedback_status_airngate_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_HIGH = 2;
 }
 
 enum primary_hv_bms_feedback_status_prechargestatus {
-    primary_hv_bms_feedback_status_prechargestatus_LOW = 0;
-    primary_hv_bms_feedback_status_prechargestatus_ERROR = 1;
-    primary_hv_bms_feedback_status_prechargestatus_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_HIGH = 2;
 }
 
 enum primary_hv_bms_feedback_status_tspover60v {
-    primary_hv_bms_feedback_status_tspover60v_LOW = 0;
-    primary_hv_bms_feedback_status_tspover60v_ERROR = 1;
-    primary_hv_bms_feedback_status_tspover60v_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_HIGH = 2;
 }
 
 enum primary_hv_bms_feedback_status_imdfault {
-    primary_hv_bms_feedback_status_imdfault_LOW = 0;
-    primary_hv_bms_feedback_status_imdfault_ERROR = 1;
-    primary_hv_bms_feedback_status_imdfault_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_HIGH = 2;
 }
 
 enum primary_hv_bms_feedback_status_checkmux {
-    primary_hv_bms_feedback_status_checkmux_LOW = 0;
-    primary_hv_bms_feedback_status_checkmux_ERROR = 1;
-    primary_hv_bms_feedback_status_checkmux_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_HIGH = 2;
 }
 
 enum primary_hv_bms_feedback_status_sdend {
-    primary_hv_bms_feedback_status_sdend_LOW = 0;
-    primary_hv_bms_feedback_status_sdend_ERROR = 1;
-    primary_hv_bms_feedback_status_sdend_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_HIGH = 2;
 }
 
 enum primary_hv_bms_feedback_status_sdout {
-    primary_hv_bms_feedback_status_sdout_LOW = 0;
-    primary_hv_bms_feedback_status_sdout_ERROR = 1;
-    primary_hv_bms_feedback_status_sdout_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_HIGH = 2;
 }
 
 enum primary_hv_bms_feedback_status_sdin {
-    primary_hv_bms_feedback_status_sdin_LOW = 0;
-    primary_hv_bms_feedback_status_sdin_ERROR = 1;
-    primary_hv_bms_feedback_status_sdin_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_HIGH = 2;
 }
 
 enum primary_hv_bms_feedback_status_sdbms {
-    primary_hv_bms_feedback_status_sdbms_LOW = 0;
-    primary_hv_bms_feedback_status_sdbms_ERROR = 1;
-    primary_hv_bms_feedback_status_sdbms_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_HIGH = 2;
 }
 
 enum primary_hv_bms_feedback_status_sdimd {
-    primary_hv_bms_feedback_status_sdimd_LOW = 0;
-    primary_hv_bms_feedback_status_sdimd_ERROR = 1;
-    primary_hv_bms_feedback_status_sdimd_HIGH = 2;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_LOW = 0;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_ERROR = 1;
+    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_HIGH = 2;
 }
 
 enum primary_steering_wheel_set_ecu_status_targetstatus {
-    primary_steering_wheel_set_ecu_status_targetstatus_IDLE = 0;
-    primary_steering_wheel_set_ecu_status_targetstatus_READY = 1;
-    primary_steering_wheel_set_ecu_status_targetstatus_DRIVE = 2;
+    PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_IDLE = 0;
+    PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_READY = 1;
+    PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_DRIVE = 2;
 }
 
 message primary_telemetry_version {

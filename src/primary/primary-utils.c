@@ -1,4 +1,4 @@
-#include "primary-utils.h"
+#include "primary/primary-utils.h"
 
 int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, size_t fields_size, size_t string_size) {
     switch (id) {
@@ -1671,538 +1671,3587 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
     }
     return 0;
 }
-
-int primary_telemetry_status_name_enum_to_string(enum CanPrimaryTelemetryStatusName value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_TELEMETRY_STATUS_NAME_INIT:
-            return sprintf(buffer, "CAN_PRIMARY_TELEMETRY_STATUS_NAME_INIT");
-        case CAN_PRIMARY_TELEMETRY_STATUS_NAME_IDLE:
-            return sprintf(buffer, "CAN_PRIMARY_TELEMETRY_STATUS_NAME_IDLE");
-        case CAN_PRIMARY_TELEMETRY_STATUS_NAME_SETUP_RUN:
-            return sprintf(buffer, "CAN_PRIMARY_TELEMETRY_STATUS_NAME_SETUP_RUN");
-        case CAN_PRIMARY_TELEMETRY_STATUS_NAME_RUN:
-            return sprintf(buffer, "CAN_PRIMARY_TELEMETRY_STATUS_NAME_RUN");
-        case CAN_PRIMARY_TELEMETRY_STATUS_NAME_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_TELEMETRY_STATUS_NAME_ERROR");
+bool primary_id_is_message(enum CanPrimaryMessageFrameId id) {
+    switch (id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_VERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_STATUS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_VERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_SET_HV_BMS_STATUS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_VERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_STATUS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_APPS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_THROTTLE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_BRAKE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_MAINBOARD_TX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_MAINBOARD_RX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_0:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_0:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_1:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_1:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_2:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_2:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_3:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_3:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_4:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_4:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_5:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_BALANCING_STATUS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CURRENT:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_POWER:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_IMD:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_TS_VOLTAGE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_SD_VOLTAGE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_MISC_VOLTAGE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_FLASH:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_OPENBLT_TX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_OPENBLT_RX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_VERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_ECU_STATUS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS:
+            return true;
         default:
-            break;
+            return false;
     }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
 }
 
-int primary_ecu_status_name_enum_to_string(enum CanPrimaryEcuStatusName value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_ECU_STATUS_NAME_INIT:
-            return sprintf(buffer, "CAN_PRIMARY_ECU_STATUS_NAME_INIT");
-        case CAN_PRIMARY_ECU_STATUS_NAME_ENABLE_INV_UPDATES:
-            return sprintf(buffer, "CAN_PRIMARY_ECU_STATUS_NAME_ENABLE_INV_UPDATES");
-        case CAN_PRIMARY_ECU_STATUS_NAME_CHECK_INV_SETTINGS:
-            return sprintf(buffer, "CAN_PRIMARY_ECU_STATUS_NAME_CHECK_INV_SETTINGS");
-        case CAN_PRIMARY_ECU_STATUS_NAME_IDLE:
-            return sprintf(buffer, "CAN_PRIMARY_ECU_STATUS_NAME_IDLE");
-        case CAN_PRIMARY_ECU_STATUS_NAME_FATAL_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_ECU_STATUS_NAME_FATAL_ERROR");
-        case CAN_PRIMARY_ECU_STATUS_NAME_START_TS_PRECHARGE:
-            return sprintf(buffer, "CAN_PRIMARY_ECU_STATUS_NAME_START_TS_PRECHARGE");
-        case CAN_PRIMARY_ECU_STATUS_NAME_WAIT_TS_PRECHARGE:
-            return sprintf(buffer, "CAN_PRIMARY_ECU_STATUS_NAME_WAIT_TS_PRECHARGE");
-        case CAN_PRIMARY_ECU_STATUS_NAME_START_TS_DISCHARGE:
-            return sprintf(buffer, "CAN_PRIMARY_ECU_STATUS_NAME_START_TS_DISCHARGE");
-        case CAN_PRIMARY_ECU_STATUS_NAME_WAIT_DRIVER:
-            return sprintf(buffer, "CAN_PRIMARY_ECU_STATUS_NAME_WAIT_DRIVER");
-        case CAN_PRIMARY_ECU_STATUS_NAME_ENABLE_INV_DRIVE:
-            return sprintf(buffer, "CAN_PRIMARY_ECU_STATUS_NAME_ENABLE_INV_DRIVE");
-        case CAN_PRIMARY_ECU_STATUS_NAME_DRIVE:
-            return sprintf(buffer, "CAN_PRIMARY_ECU_STATUS_NAME_DRIVE");
-        case CAN_PRIMARY_ECU_STATUS_NAME_DISABLE_INV_DRIVE:
-            return sprintf(buffer, "CAN_PRIMARY_ECU_STATUS_NAME_DISABLE_INV_DRIVE");
-        case CAN_PRIMARY_ECU_STATUS_NAME_RE_ENABLE_INV_DRIVE:
-            return sprintf(buffer, "CAN_PRIMARY_ECU_STATUS_NAME_RE_ENABLE_INV_DRIVE");
-        case CAN_PRIMARY_ECU_STATUS_NAME_WAIT_TS_DISCHARGE:
-            return sprintf(buffer, "CAN_PRIMARY_ECU_STATUS_NAME_WAIT_TS_DISCHARGE");
+int primary_telemetry_version_to_string(struct CanPrimaryTelemetryVersion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime_s,
+        message.canlibbuildtime_s
+
+    );
+}
+
+int primary_telemetry_version_to_string_file(struct CanPrimaryTelemetryVersion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime_s,
+        message.canlibbuildtime_s
+
+    );
+}
+
+int primary_telemetry_version_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime_s"
+        ","
+        "canlibbuildtime_s"
+
+    );
+}
+
+int primary_telemetry_version_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime_s"
+        ","
+        "canlibbuildtime_s"
+
+    );
+}
+
+int primary_telemetry_status_to_string(struct CanPrimaryTelemetryStatus message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.name
+
+    );
+}
+
+int primary_telemetry_status_to_string_file(struct CanPrimaryTelemetryStatus message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.name
+
+    );
+}
+
+int primary_telemetry_status_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "name"
+
+    );
+}
+
+int primary_telemetry_status_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "name"
+
+    );
+}
+
+int primary_ecu_version_to_string(struct CanPrimaryEcuVersion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime_s,
+        message.canlibbuildtime_s
+
+    );
+}
+
+int primary_ecu_version_to_string_file(struct CanPrimaryEcuVersion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime_s,
+        message.canlibbuildtime_s
+
+    );
+}
+
+int primary_ecu_version_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime_s"
+        ","
+        "canlibbuildtime_s"
+
+    );
+}
+
+int primary_ecu_version_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime_s"
+        ","
+        "canlibbuildtime_s"
+
+    );
+}
+
+int primary_ecu_status_to_string(struct CanPrimaryEcuStatus message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.name
+
+    );
+}
+
+int primary_ecu_status_to_string_file(struct CanPrimaryEcuStatus message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.name
+
+    );
+}
+
+int primary_ecu_status_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "name"
+
+    );
+}
+
+int primary_ecu_status_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "name"
+
+    );
+}
+
+int primary_ecu_set_hv_bms_status_to_string(struct CanPrimaryEcuSetHvBmsStatus message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.targetstatus
+
+    );
+}
+
+int primary_ecu_set_hv_bms_status_to_string_file(struct CanPrimaryEcuSetHvBmsStatus message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.targetstatus
+
+    );
+}
+
+int primary_ecu_set_hv_bms_status_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "targetstatus"
+
+    );
+}
+
+int primary_ecu_set_hv_bms_status_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "targetstatus"
+
+    );
+}
+
+int primary_pedals_version_to_string(struct CanPrimaryPedalsVersion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime_s,
+        message.canlibbuildtime_s
+
+    );
+}
+
+int primary_pedals_version_to_string_file(struct CanPrimaryPedalsVersion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime_s,
+        message.canlibbuildtime_s
+
+    );
+}
+
+int primary_pedals_version_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime_s"
+        ","
+        "canlibbuildtime_s"
+
+    );
+}
+
+int primary_pedals_version_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime_s"
+        ","
+        "canlibbuildtime_s"
+
+    );
+}
+
+int primary_pedals_status_to_string(struct CanPrimaryPedalsStatus message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.name
+
+    );
+}
+
+int primary_pedals_status_to_string_file(struct CanPrimaryPedalsStatus message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.name
+
+    );
+}
+
+int primary_pedals_status_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "name"
+
+    );
+}
+
+int primary_pedals_status_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "name"
+
+    );
+}
+
+int primary_pedals_apps_to_string(struct CanPrimaryPedalsApps message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.travelfirst_pct,
+        message.travelsecond_pct,
+        message.travelthird_pct
+
+    );
+}
+
+int primary_pedals_apps_to_string_file(struct CanPrimaryPedalsApps message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.travelfirst_pct,
+        message.travelsecond_pct,
+        message.travelthird_pct
+
+    );
+}
+
+int primary_pedals_apps_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "travelfirst_pct"
+        ","
+        "travelsecond_pct"
+        ","
+        "travelthird_pct"
+
+    );
+}
+
+int primary_pedals_apps_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "travelfirst_pct"
+        ","
+        "travelsecond_pct"
+        ","
+        "travelthird_pct"
+
+    );
+}
+
+int primary_pedals_throttle_to_string(struct CanPrimaryPedalsThrottle message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.travel_pct,
+        message.status
+
+    );
+}
+
+int primary_pedals_throttle_to_string_file(struct CanPrimaryPedalsThrottle message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.travel_pct,
+        message.status
+
+    );
+}
+
+int primary_pedals_throttle_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "travel_pct"
+        ","
+        "status"
+
+    );
+}
+
+int primary_pedals_throttle_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "travel_pct"
+        ","
+        "status"
+
+    );
+}
+
+int primary_pedals_brake_to_string(struct CanPrimaryPedalsBrake message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.travel_pct,
+        message.pressurefront_bar,
+        message.pressurerear_bar
+
+    );
+}
+
+int primary_pedals_brake_to_string_file(struct CanPrimaryPedalsBrake message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.travel_pct,
+        message.pressurefront_bar,
+        message.pressurerear_bar
+
+    );
+}
+
+int primary_pedals_brake_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "travel_pct"
+        ","
+        "pressurefront_bar"
+        ","
+        "pressurerear_bar"
+
+    );
+}
+
+int primary_pedals_brake_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "travel_pct"
+        ","
+        "pressurefront_bar"
+        ","
+        "pressurerear_bar"
+
+    );
+}
+
+int primary_hv_bms_status_to_string(struct CanPrimaryHvBmsStatus message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.name
+
+    );
+}
+
+int primary_hv_bms_status_to_string_file(struct CanPrimaryHvBmsStatus message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.name
+
+    );
+}
+
+int primary_hv_bms_status_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "name"
+
+    );
+}
+
+int primary_hv_bms_status_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "name"
+
+    );
+}
+
+int primary_hv_bms_version_to_string(struct CanPrimaryHvBmsVersion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime_s,
+        message.canlibbuildtime_s
+
+    );
+}
+
+int primary_hv_bms_version_to_string_file(struct CanPrimaryHvBmsVersion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime_s,
+        message.canlibbuildtime_s
+
+    );
+}
+
+int primary_hv_bms_version_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime_s"
+        ","
+        "canlibbuildtime_s"
+
+    );
+}
+
+int primary_hv_bms_version_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime_s"
+        ","
+        "canlibbuildtime_s"
+
+    );
+}
+
+int primary_hv_bms_cellboard_version_to_string(struct CanPrimaryHvBmsCellboardVersion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.id,
+        message.buildtime_s,
+        message.canlibbuildtime_s
+
+    );
+}
+
+int primary_hv_bms_cellboard_version_to_string_file(struct CanPrimaryHvBmsCellboardVersion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.id,
+        message.buildtime_s,
+        message.canlibbuildtime_s
+
+    );
+}
+
+int primary_hv_bms_cellboard_version_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "id"
+        ","
+        "buildtime_s"
+        ","
+        "canlibbuildtime_s"
+
+    );
+}
+
+int primary_hv_bms_cellboard_version_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "id"
+        ","
+        "buildtime_s"
+        ","
+        "canlibbuildtime_s"
+
+    );
+}
+
+int primary_hv_bms_flash_to_string(struct CanPrimaryHvBmsFlash message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.forward_bool,
+        message.cellboardid
+
+    );
+}
+
+int primary_hv_bms_flash_to_string_file(struct CanPrimaryHvBmsFlash message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.forward_bool,
+        message.cellboardid
+
+    );
+}
+
+int primary_hv_bms_flash_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "forward_bool"
+        ","
+        "cellboardid"
+
+    );
+}
+
+int primary_hv_bms_flash_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "forward_bool"
+        ","
+        "cellboardid"
+
+    );
+}
+
+int primary_hv_bms_balancing_status_to_string(struct CanPrimaryHvBmsBalancingStatus message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.cellboardid,
+        message.balancing_bool,
+        message.errorcancomm,
+        message.errorltccomm,
+        message.erroropenwire,
+        message.errortempcomm0,
+        message.errortempcomm1,
+        message.errortempcomm2,
+        message.errortempcomm3,
+        message.errortempcomm4,
+        message.errortempcomm5,
+        message.balancingcell0,
+        message.balancingcell1,
+        message.balancingcell2,
+        message.balancingcell3,
+        message.balancingcell4,
+        message.balancingcell5,
+        message.balancingcell6,
+        message.balancingcell7,
+        message.balancingcell8,
+        message.balancingcell9,
+        message.balancingcell10,
+        message.balancingcell11,
+        message.balancingcell12,
+        message.balancingcell13,
+        message.balancingcell14,
+        message.balancingcell15,
+        message.balancingcell16,
+        message.balancingcell17
+
+    );
+}
+
+int primary_hv_bms_balancing_status_to_string_file(struct CanPrimaryHvBmsBalancingStatus message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.cellboardid,
+        message.balancing_bool,
+        message.errorcancomm,
+        message.errorltccomm,
+        message.erroropenwire,
+        message.errortempcomm0,
+        message.errortempcomm1,
+        message.errortempcomm2,
+        message.errortempcomm3,
+        message.errortempcomm4,
+        message.errortempcomm5,
+        message.balancingcell0,
+        message.balancingcell1,
+        message.balancingcell2,
+        message.balancingcell3,
+        message.balancingcell4,
+        message.balancingcell5,
+        message.balancingcell6,
+        message.balancingcell7,
+        message.balancingcell8,
+        message.balancingcell9,
+        message.balancingcell10,
+        message.balancingcell11,
+        message.balancingcell12,
+        message.balancingcell13,
+        message.balancingcell14,
+        message.balancingcell15,
+        message.balancingcell16,
+        message.balancingcell17
+
+    );
+}
+
+int primary_hv_bms_balancing_status_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "cellboardid"
+        ","
+        "balancing_bool"
+        ","
+        "errorcancomm"
+        ","
+        "errorltccomm"
+        ","
+        "erroropenwire"
+        ","
+        "errortempcomm0"
+        ","
+        "errortempcomm1"
+        ","
+        "errortempcomm2"
+        ","
+        "errortempcomm3"
+        ","
+        "errortempcomm4"
+        ","
+        "errortempcomm5"
+        ","
+        "balancingcell0"
+        ","
+        "balancingcell1"
+        ","
+        "balancingcell2"
+        ","
+        "balancingcell3"
+        ","
+        "balancingcell4"
+        ","
+        "balancingcell5"
+        ","
+        "balancingcell6"
+        ","
+        "balancingcell7"
+        ","
+        "balancingcell8"
+        ","
+        "balancingcell9"
+        ","
+        "balancingcell10"
+        ","
+        "balancingcell11"
+        ","
+        "balancingcell12"
+        ","
+        "balancingcell13"
+        ","
+        "balancingcell14"
+        ","
+        "balancingcell15"
+        ","
+        "balancingcell16"
+        ","
+        "balancingcell17"
+
+    );
+}
+
+int primary_hv_bms_balancing_status_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "cellboardid"
+        ","
+        "balancing_bool"
+        ","
+        "errorcancomm"
+        ","
+        "errorltccomm"
+        ","
+        "erroropenwire"
+        ","
+        "errortempcomm0"
+        ","
+        "errortempcomm1"
+        ","
+        "errortempcomm2"
+        ","
+        "errortempcomm3"
+        ","
+        "errortempcomm4"
+        ","
+        "errortempcomm5"
+        ","
+        "balancingcell0"
+        ","
+        "balancingcell1"
+        ","
+        "balancingcell2"
+        ","
+        "balancingcell3"
+        ","
+        "balancingcell4"
+        ","
+        "balancingcell5"
+        ","
+        "balancingcell6"
+        ","
+        "balancingcell7"
+        ","
+        "balancingcell8"
+        ","
+        "balancingcell9"
+        ","
+        "balancingcell10"
+        ","
+        "balancingcell11"
+        ","
+        "balancingcell12"
+        ","
+        "balancingcell13"
+        ","
+        "balancingcell14"
+        ","
+        "balancingcell15"
+        ","
+        "balancingcell16"
+        ","
+        "balancingcell17"
+
+    );
+}
+
+int primary_hv_bms_ts_voltage_to_string(struct CanPrimaryHvBmsTsVoltage message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.pack_v,
+        message.cellsum_v,
+        message.bus_v
+
+    );
+}
+
+int primary_hv_bms_ts_voltage_to_string_file(struct CanPrimaryHvBmsTsVoltage message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.pack_v,
+        message.cellsum_v,
+        message.bus_v
+
+    );
+}
+
+int primary_hv_bms_ts_voltage_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "pack_v"
+        ","
+        "cellsum_v"
+        ","
+        "bus_v"
+
+    );
+}
+
+int primary_hv_bms_ts_voltage_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "pack_v"
+        ","
+        "cellsum_v"
+        ","
+        "bus_v"
+
+    );
+}
+
+int primary_hv_bms_cellboard_voltages_to_string(struct CanPrimaryHvBmsCellboardVoltages message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.cellboardid,
+        message.startindex,
+        message.first_v,
+        message.second_v,
+        message.third_v
+
+    );
+}
+
+int primary_hv_bms_cellboard_voltages_to_string_file(struct CanPrimaryHvBmsCellboardVoltages message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.cellboardid,
+        message.startindex,
+        message.first_v,
+        message.second_v,
+        message.third_v
+
+    );
+}
+
+int primary_hv_bms_cellboard_voltages_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "cellboardid"
+        ","
+        "startindex"
+        ","
+        "first_v"
+        ","
+        "second_v"
+        ","
+        "third_v"
+
+    );
+}
+
+int primary_hv_bms_cellboard_voltages_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "cellboardid"
+        ","
+        "startindex"
+        ","
+        "first_v"
+        ","
+        "second_v"
+        ","
+        "third_v"
+
+    );
+}
+
+int primary_hv_bms_cellboard_voltages_info_to_string(struct CanPrimaryHvBmsCellboardVoltagesInfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.max_v,
+        message.min_v,
+        message.delta_v,
+        message.average_v
+
+    );
+}
+
+int primary_hv_bms_cellboard_voltages_info_to_string_file(struct CanPrimaryHvBmsCellboardVoltagesInfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.max_v,
+        message.min_v,
+        message.delta_v,
+        message.average_v
+
+    );
+}
+
+int primary_hv_bms_cellboard_voltages_info_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "max_v"
+        ","
+        "min_v"
+        ","
+        "delta_v"
+        ","
+        "average_v"
+
+    );
+}
+
+int primary_hv_bms_cellboard_voltages_info_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "max_v"
+        ","
+        "min_v"
+        ","
+        "delta_v"
+        ","
+        "average_v"
+
+    );
+}
+
+int primary_hv_bms_cellboard_temperatures_to_string(struct CanPrimaryHvBmsCellboardTemperatures message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.cellboardid,
+        message.startindex,
+        message.first_c,
+        message.second_c,
+        message.third_c,
+        message.fourth_c
+
+    );
+}
+
+int primary_hv_bms_cellboard_temperatures_to_string_file(struct CanPrimaryHvBmsCellboardTemperatures message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.cellboardid,
+        message.startindex,
+        message.first_c,
+        message.second_c,
+        message.third_c,
+        message.fourth_c
+
+    );
+}
+
+int primary_hv_bms_cellboard_temperatures_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "cellboardid"
+        ","
+        "startindex"
+        ","
+        "first_c"
+        ","
+        "second_c"
+        ","
+        "third_c"
+        ","
+        "fourth_c"
+
+    );
+}
+
+int primary_hv_bms_cellboard_temperatures_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "cellboardid"
+        ","
+        "startindex"
+        ","
+        "first_c"
+        ","
+        "second_c"
+        ","
+        "third_c"
+        ","
+        "fourth_c"
+
+    );
+}
+
+int primary_hv_bms_cellboard_temperatures_info_to_string(struct CanPrimaryHvBmsCellboardTemperaturesInfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.max_c,
+        message.min_c,
+        message.average_c
+
+    );
+}
+
+int primary_hv_bms_cellboard_temperatures_info_to_string_file(struct CanPrimaryHvBmsCellboardTemperaturesInfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.max_c,
+        message.min_c,
+        message.average_c
+
+    );
+}
+
+int primary_hv_bms_cellboard_temperatures_info_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "max_c"
+        ","
+        "min_c"
+        ","
+        "average_c"
+
+    );
+}
+
+int primary_hv_bms_cellboard_temperatures_info_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "max_c"
+        ","
+        "min_c"
+        ","
+        "average_c"
+
+    );
+}
+
+int primary_hv_bms_current_to_string(struct CanPrimaryHvBmsCurrent message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.current_a
+
+    );
+}
+
+int primary_hv_bms_current_to_string_file(struct CanPrimaryHvBmsCurrent message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.current_a
+
+    );
+}
+
+int primary_hv_bms_current_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "current_a"
+
+    );
+}
+
+int primary_hv_bms_current_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "current_a"
+
+    );
+}
+
+int primary_hv_bms_power_to_string(struct CanPrimaryHvBmsPower message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.power_kw
+
+    );
+}
+
+int primary_hv_bms_power_to_string_file(struct CanPrimaryHvBmsPower message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.power_kw
+
+    );
+}
+
+int primary_hv_bms_power_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "power_kw"
+
+    );
+}
+
+int primary_hv_bms_power_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "power_kw"
+
+    );
+}
+
+int primary_hv_bms_imd_to_string(struct CanPrimaryHvBmsImd message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.status,
+        message.frequency_hz,
+        message.dutycycle_pct,
+        message.details,
+        message.fault_bool,
+        message.period_ms
+
+    );
+}
+
+int primary_hv_bms_imd_to_string_file(struct CanPrimaryHvBmsImd message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.status,
+        message.frequency_hz,
+        message.dutycycle_pct,
+        message.details,
+        message.fault_bool,
+        message.period_ms
+
+    );
+}
+
+int primary_hv_bms_imd_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "status"
+        ","
+        "frequency_hz"
+        ","
+        "dutycycle_pct"
+        ","
+        "details"
+        ","
+        "fault_bool"
+        ","
+        "period_ms"
+
+    );
+}
+
+int primary_hv_bms_imd_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "status"
+        ","
+        "frequency_hz"
+        ","
+        "dutycycle_pct"
+        ","
+        "details"
+        ","
+        "fault_bool"
+        ","
+        "period_ms"
+
+    );
+}
+
+int primary_hv_bms_feedback_status_to_string(struct CanPrimaryHvBmsFeedbackStatus message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.implausibility,
+        message.imdcockpit,
+        message.tsalgreenfaultlatched,
+        message.bmscockpit,
+        message.extlatched,
+        message.tsalgreen,
+        message.tsover60v,
+        message.airnstatus,
+        message.airpstatus,
+        message.airpgate,
+        message.airngate,
+        message.prechargestatus,
+        message.tspover60v,
+        message.imdfault,
+        message.checkmux,
+        message.sdend,
+        message.sdout,
+        message.sdin,
+        message.sdbms,
+        message.sdimd
+
+    );
+}
+
+int primary_hv_bms_feedback_status_to_string_file(struct CanPrimaryHvBmsFeedbackStatus message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.implausibility,
+        message.imdcockpit,
+        message.tsalgreenfaultlatched,
+        message.bmscockpit,
+        message.extlatched,
+        message.tsalgreen,
+        message.tsover60v,
+        message.airnstatus,
+        message.airpstatus,
+        message.airpgate,
+        message.airngate,
+        message.prechargestatus,
+        message.tspover60v,
+        message.imdfault,
+        message.checkmux,
+        message.sdend,
+        message.sdout,
+        message.sdin,
+        message.sdbms,
+        message.sdimd
+
+    );
+}
+
+int primary_hv_bms_feedback_status_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "implausibility"
+        ","
+        "imdcockpit"
+        ","
+        "tsalgreenfaultlatched"
+        ","
+        "bmscockpit"
+        ","
+        "extlatched"
+        ","
+        "tsalgreen"
+        ","
+        "tsover60v"
+        ","
+        "airnstatus"
+        ","
+        "airpstatus"
+        ","
+        "airpgate"
+        ","
+        "airngate"
+        ","
+        "prechargestatus"
+        ","
+        "tspover60v"
+        ","
+        "imdfault"
+        ","
+        "checkmux"
+        ","
+        "sdend"
+        ","
+        "sdout"
+        ","
+        "sdin"
+        ","
+        "sdbms"
+        ","
+        "sdimd"
+
+    );
+}
+
+int primary_hv_bms_feedback_status_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "implausibility"
+        ","
+        "imdcockpit"
+        ","
+        "tsalgreenfaultlatched"
+        ","
+        "bmscockpit"
+        ","
+        "extlatched"
+        ","
+        "tsalgreen"
+        ","
+        "tsover60v"
+        ","
+        "airnstatus"
+        ","
+        "airpstatus"
+        ","
+        "airpgate"
+        ","
+        "airngate"
+        ","
+        "prechargestatus"
+        ","
+        "tspover60v"
+        ","
+        "imdfault"
+        ","
+        "checkmux"
+        ","
+        "sdend"
+        ","
+        "sdout"
+        ","
+        "sdin"
+        ","
+        "sdbms"
+        ","
+        "sdimd"
+
+    );
+}
+
+int primary_hv_bms_feedback_ts_voltage_to_string(struct CanPrimaryHvBmsFeedbackTsVoltage message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.airnstatus_v,
+        message.airngate_v,
+        message.prechargestatus_v,
+        message.airpstatus_v,
+        message.airpgate_v,
+        message.tsover60v_v,
+        message.tspover60v_v
+
+    );
+}
+
+int primary_hv_bms_feedback_ts_voltage_to_string_file(struct CanPrimaryHvBmsFeedbackTsVoltage message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.airnstatus_v,
+        message.airngate_v,
+        message.prechargestatus_v,
+        message.airpstatus_v,
+        message.airpgate_v,
+        message.tsover60v_v,
+        message.tspover60v_v
+
+    );
+}
+
+int primary_hv_bms_feedback_ts_voltage_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "airnstatus_v"
+        ","
+        "airngate_v"
+        ","
+        "prechargestatus_v"
+        ","
+        "airpstatus_v"
+        ","
+        "airpgate_v"
+        ","
+        "tsover60v_v"
+        ","
+        "tspover60v_v"
+
+    );
+}
+
+int primary_hv_bms_feedback_ts_voltage_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "airnstatus_v"
+        ","
+        "airngate_v"
+        ","
+        "prechargestatus_v"
+        ","
+        "airpstatus_v"
+        ","
+        "airpgate_v"
+        ","
+        "tsover60v_v"
+        ","
+        "tspover60v_v"
+
+    );
+}
+
+int primary_hv_bms_feedback_sd_voltage_to_string(struct CanPrimaryHvBmsFeedbackSdVoltage message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.sdend_v,
+        message.sdout_v,
+        message.sdin_v,
+        message.sdbms_v,
+        message.sdimd_v
+
+    );
+}
+
+int primary_hv_bms_feedback_sd_voltage_to_string_file(struct CanPrimaryHvBmsFeedbackSdVoltage message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.sdend_v,
+        message.sdout_v,
+        message.sdin_v,
+        message.sdbms_v,
+        message.sdimd_v
+
+    );
+}
+
+int primary_hv_bms_feedback_sd_voltage_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "sdend_v"
+        ","
+        "sdout_v"
+        ","
+        "sdin_v"
+        ","
+        "sdbms_v"
+        ","
+        "sdimd_v"
+
+    );
+}
+
+int primary_hv_bms_feedback_sd_voltage_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "sdend_v"
+        ","
+        "sdout_v"
+        ","
+        "sdin_v"
+        ","
+        "sdbms_v"
+        ","
+        "sdimd_v"
+
+    );
+}
+
+int primary_hv_bms_feedback_misc_voltage_to_string(struct CanPrimaryHvBmsFeedbackMiscVoltage message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.implausibility_v,
+        message.imdcockpit_v,
+        message.tsalgreenfaultlatched_v,
+        message.bmscockpit_v,
+        message.extlatched_v,
+        message.tsalgreen_v,
+        message.imdfault_v,
+        message.checkmux_v
+
+    );
+}
+
+int primary_hv_bms_feedback_misc_voltage_to_string_file(struct CanPrimaryHvBmsFeedbackMiscVoltage message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.implausibility_v,
+        message.imdcockpit_v,
+        message.tsalgreenfaultlatched_v,
+        message.bmscockpit_v,
+        message.extlatched_v,
+        message.tsalgreen_v,
+        message.imdfault_v,
+        message.checkmux_v
+
+    );
+}
+
+int primary_hv_bms_feedback_misc_voltage_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "implausibility_v"
+        ","
+        "imdcockpit_v"
+        ","
+        "tsalgreenfaultlatched_v"
+        ","
+        "bmscockpit_v"
+        ","
+        "extlatched_v"
+        ","
+        "tsalgreen_v"
+        ","
+        "imdfault_v"
+        ","
+        "checkmux_v"
+
+    );
+}
+
+int primary_hv_bms_feedback_misc_voltage_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "implausibility_v"
+        ","
+        "imdcockpit_v"
+        ","
+        "tsalgreenfaultlatched_v"
+        ","
+        "bmscockpit_v"
+        ","
+        "extlatched_v"
+        ","
+        "tsalgreen_v"
+        ","
+        "imdfault_v"
+        ","
+        "checkmux_v"
+
+    );
+}
+
+int primary_hv_bms_errors_to_string(struct CanPrimaryHvBmsErrors message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.cellundervoltage,
+        message.cellovervoltage,
+        message.cellundertemperature,
+        message.cellovertemperature,
+        message.overcurrent,
+        message.cancommunication,
+        message.tsvoltagemismatch,
+        message.cellboardcommunication,
+        message.cellboardinternal,
+        message.connectordisconnected,
+        message.fansdisconnected,
+        message.feedback,
+        message.feedbackcircuitry,
+        message.eepromcommunication,
+        message.eepromwrite
+
+    );
+}
+
+int primary_hv_bms_errors_to_string_file(struct CanPrimaryHvBmsErrors message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.cellundervoltage,
+        message.cellovervoltage,
+        message.cellundertemperature,
+        message.cellovertemperature,
+        message.overcurrent,
+        message.cancommunication,
+        message.tsvoltagemismatch,
+        message.cellboardcommunication,
+        message.cellboardinternal,
+        message.connectordisconnected,
+        message.fansdisconnected,
+        message.feedback,
+        message.feedbackcircuitry,
+        message.eepromcommunication,
+        message.eepromwrite
+
+    );
+}
+
+int primary_hv_bms_errors_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "cellundervoltage"
+        ","
+        "cellovervoltage"
+        ","
+        "cellundertemperature"
+        ","
+        "cellovertemperature"
+        ","
+        "overcurrent"
+        ","
+        "cancommunication"
+        ","
+        "tsvoltagemismatch"
+        ","
+        "cellboardcommunication"
+        ","
+        "cellboardinternal"
+        ","
+        "connectordisconnected"
+        ","
+        "fansdisconnected"
+        ","
+        "feedback"
+        ","
+        "feedbackcircuitry"
+        ","
+        "eepromcommunication"
+        ","
+        "eepromwrite"
+
+    );
+}
+
+int primary_hv_bms_errors_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "cellundervoltage"
+        ","
+        "cellovervoltage"
+        ","
+        "cellundertemperature"
+        ","
+        "cellovertemperature"
+        ","
+        "overcurrent"
+        ","
+        "cancommunication"
+        ","
+        "tsvoltagemismatch"
+        ","
+        "cellboardcommunication"
+        ","
+        "cellboardinternal"
+        ","
+        "connectordisconnected"
+        ","
+        "fansdisconnected"
+        ","
+        "feedback"
+        ","
+        "feedbackcircuitry"
+        ","
+        "eepromcommunication"
+        ","
+        "eepromwrite"
+
+    );
+}
+
+int primary_steering_wheel_version_to_string(struct CanPrimarySteeringWheelVersion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime_s,
+        message.canlibbuildtime_s
+
+    );
+}
+
+int primary_steering_wheel_version_to_string_file(struct CanPrimarySteeringWheelVersion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime_s,
+        message.canlibbuildtime_s
+
+    );
+}
+
+int primary_steering_wheel_version_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime_s"
+        ","
+        "canlibbuildtime_s"
+
+    );
+}
+
+int primary_steering_wheel_version_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime_s"
+        ","
+        "canlibbuildtime_s"
+
+    );
+}
+
+int primary_steering_wheel_set_ecu_status_to_string(struct CanPrimarySteeringWheelSetEcuStatus message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.targetstatus
+
+    );
+}
+
+int primary_steering_wheel_set_ecu_status_to_string_file(struct CanPrimarySteeringWheelSetEcuStatus message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.targetstatus
+
+    );
+}
+
+int primary_steering_wheel_set_ecu_status_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "targetstatus"
+
+    );
+}
+
+int primary_steering_wheel_set_ecu_status_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "targetstatus"
+
+    );
+}
+
+int primary_steering_wheel_set_hv_bms_balancing_status_to_string(struct CanPrimarySteeringWheelSetHvBmsBalancingStatus message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.targetstatus,
+        message.threshold
+
+    );
+}
+
+int primary_steering_wheel_set_hv_bms_balancing_status_to_string_file(struct CanPrimarySteeringWheelSetHvBmsBalancingStatus message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.targetstatus,
+        message.threshold
+
+    );
+}
+
+int primary_steering_wheel_set_hv_bms_balancing_status_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "targetstatus"
+        ","
+        "threshold"
+
+    );
+}
+
+int primary_steering_wheel_set_hv_bms_balancing_status_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "targetstatus"
+        ","
+        "threshold"
+
+    );
+}
+
+int primary_to_string_from_id(enum CanPrimaryMessageFrameId message_id, union CanPrimaryMessages *messages, char *buffer) {
+    switch (message_id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_VERSION:
+            primary_telemetry_version_to_string(messages->telemetry_version, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_STATUS:
+            primary_telemetry_status_to_string(messages->telemetry_status, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_VERSION:
+            primary_ecu_version_to_string(messages->ecu_version, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS:
+            primary_ecu_status_to_string(messages->ecu_status, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_SET_HV_BMS_STATUS:
+            primary_ecu_set_hv_bms_status_to_string(messages->ecu_set_hv_bms_status, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_VERSION:
+            primary_pedals_version_to_string(messages->pedals_version, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_STATUS:
+            primary_pedals_status_to_string(messages->pedals_status, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_APPS:
+            primary_pedals_apps_to_string(messages->pedals_apps, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_THROTTLE:
+            primary_pedals_throttle_to_string(messages->pedals_throttle, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_BRAKE:
+            primary_pedals_brake_to_string(messages->pedals_brake, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS:
+            primary_hv_bms_status_to_string(messages->hv_bms_status, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION:
+            primary_hv_bms_version_to_string(messages->hv_bms_version, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VERSION:
+            primary_hv_bms_cellboard_version_to_string(messages->hv_bms_cellboard_version, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH:
+            primary_hv_bms_flash_to_string(messages->hv_bms_flash, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_BALANCING_STATUS:
+            primary_hv_bms_balancing_status_to_string(messages->hv_bms_balancing_status, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE:
+            primary_hv_bms_ts_voltage_to_string(messages->hv_bms_ts_voltage, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES:
+            primary_hv_bms_cellboard_voltages_to_string(messages->hv_bms_cellboard_voltages, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO:
+            primary_hv_bms_cellboard_voltages_info_to_string(messages->hv_bms_cellboard_voltages_info, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES:
+            primary_hv_bms_cellboard_temperatures_to_string(messages->hv_bms_cellboard_temperatures, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO:
+            primary_hv_bms_cellboard_temperatures_info_to_string(messages->hv_bms_cellboard_temperatures_info, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CURRENT:
+            primary_hv_bms_current_to_string(messages->hv_bms_current, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_POWER:
+            primary_hv_bms_power_to_string(messages->hv_bms_power, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_IMD:
+            primary_hv_bms_imd_to_string(messages->hv_bms_imd, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS:
+            primary_hv_bms_feedback_status_to_string(messages->hv_bms_feedback_status, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_TS_VOLTAGE:
+            primary_hv_bms_feedback_ts_voltage_to_string(messages->hv_bms_feedback_ts_voltage, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_SD_VOLTAGE:
+            primary_hv_bms_feedback_sd_voltage_to_string(messages->hv_bms_feedback_sd_voltage, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_MISC_VOLTAGE:
+            primary_hv_bms_feedback_misc_voltage_to_string(messages->hv_bms_feedback_misc_voltage, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS:
+            primary_hv_bms_errors_to_string(messages->hv_bms_errors, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_VERSION:
+            primary_steering_wheel_version_to_string(messages->steering_wheel_version, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_ECU_STATUS:
+            primary_steering_wheel_set_ecu_status_to_string(messages->steering_wheel_set_ecu_status, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS:
+            primary_steering_wheel_set_hv_bms_balancing_status_to_string(messages->steering_wheel_set_hv_bms_balancing_status, buffer);
         default:
             break;
     }
-    sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
 }
 
-int primary_pedals_status_name_enum_to_string(enum CanPrimaryPedalsStatusName value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_PEDALS_STATUS_NAME_INIT:
-            return sprintf(buffer, "CAN_PRIMARY_PEDALS_STATUS_NAME_INIT");
-        case CAN_PRIMARY_PEDALS_STATUS_NAME_IDLE:
-            return sprintf(buffer, "CAN_PRIMARY_PEDALS_STATUS_NAME_IDLE");
-        case CAN_PRIMARY_PEDALS_STATUS_NAME_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_PEDALS_STATUS_NAME_ERROR");
-        case CAN_PRIMARY_PEDALS_STATUS_NAME_FLASH:
-            return sprintf(buffer, "CAN_PRIMARY_PEDALS_STATUS_NAME_FLASH");
+int primary_to_string_file_from_id(enum CanPrimaryMessageFrameId message_id, union CanPrimaryMessages *messages, FILE *buffer) {
+    switch (message_id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_VERSION:
+            primary_telemetry_version_to_string_file(messages->telemetry_version, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_STATUS:
+            primary_telemetry_status_to_string_file(messages->telemetry_status, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_VERSION:
+            primary_ecu_version_to_string_file(messages->ecu_version, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS:
+            primary_ecu_status_to_string_file(messages->ecu_status, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_SET_HV_BMS_STATUS:
+            primary_ecu_set_hv_bms_status_to_string_file(messages->ecu_set_hv_bms_status, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_VERSION:
+            primary_pedals_version_to_string_file(messages->pedals_version, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_STATUS:
+            primary_pedals_status_to_string_file(messages->pedals_status, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_APPS:
+            primary_pedals_apps_to_string_file(messages->pedals_apps, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_THROTTLE:
+            primary_pedals_throttle_to_string_file(messages->pedals_throttle, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_BRAKE:
+            primary_pedals_brake_to_string_file(messages->pedals_brake, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS:
+            primary_hv_bms_status_to_string_file(messages->hv_bms_status, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION:
+            primary_hv_bms_version_to_string_file(messages->hv_bms_version, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VERSION:
+            primary_hv_bms_cellboard_version_to_string_file(messages->hv_bms_cellboard_version, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH:
+            primary_hv_bms_flash_to_string_file(messages->hv_bms_flash, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_BALANCING_STATUS:
+            primary_hv_bms_balancing_status_to_string_file(messages->hv_bms_balancing_status, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE:
+            primary_hv_bms_ts_voltage_to_string_file(messages->hv_bms_ts_voltage, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES:
+            primary_hv_bms_cellboard_voltages_to_string_file(messages->hv_bms_cellboard_voltages, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO:
+            primary_hv_bms_cellboard_voltages_info_to_string_file(messages->hv_bms_cellboard_voltages_info, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES:
+            primary_hv_bms_cellboard_temperatures_to_string_file(messages->hv_bms_cellboard_temperatures, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO:
+            primary_hv_bms_cellboard_temperatures_info_to_string_file(messages->hv_bms_cellboard_temperatures_info, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CURRENT:
+            primary_hv_bms_current_to_string_file(messages->hv_bms_current, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_POWER:
+            primary_hv_bms_power_to_string_file(messages->hv_bms_power, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_IMD:
+            primary_hv_bms_imd_to_string_file(messages->hv_bms_imd, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS:
+            primary_hv_bms_feedback_status_to_string_file(messages->hv_bms_feedback_status, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_TS_VOLTAGE:
+            primary_hv_bms_feedback_ts_voltage_to_string_file(messages->hv_bms_feedback_ts_voltage, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_SD_VOLTAGE:
+            primary_hv_bms_feedback_sd_voltage_to_string_file(messages->hv_bms_feedback_sd_voltage, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_MISC_VOLTAGE:
+            primary_hv_bms_feedback_misc_voltage_to_string_file(messages->hv_bms_feedback_misc_voltage, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS:
+            primary_hv_bms_errors_to_string_file(messages->hv_bms_errors, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_VERSION:
+            primary_steering_wheel_version_to_string_file(messages->steering_wheel_version, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_ECU_STATUS:
+            primary_steering_wheel_set_ecu_status_to_string_file(messages->steering_wheel_set_ecu_status, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS:
+            primary_steering_wheel_set_hv_bms_balancing_status_to_string_file(messages->steering_wheel_set_hv_bms_balancing_status, buffer);
         default:
             break;
     }
-    sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
 }
 
-int primary_pedals_throttle_status_enum_to_string(enum CanPrimaryPedalsThrottleStatus value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_PEDALS_THROTTLE_STATUS_OK:
-            return sprintf(buffer, "CAN_PRIMARY_PEDALS_THROTTLE_STATUS_OK");
-        case CAN_PRIMARY_PEDALS_THROTTLE_STATUS_IMPLAUSIBILITY_RECOVERABLE:
-            return sprintf(buffer, "CAN_PRIMARY_PEDALS_THROTTLE_STATUS_IMPLAUSIBILITY_RECOVERABLE");
-        case CAN_PRIMARY_PEDALS_THROTTLE_STATUS_IMPLAUSIBILITY_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_PEDALS_THROTTLE_STATUS_IMPLAUSIBILITY_ERROR");
-        case CAN_PRIMARY_PEDALS_THROTTLE_STATUS_CALLBACK_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_PEDALS_THROTTLE_STATUS_CALLBACK_ERROR");
+int primary_fields_file_from_id(enum CanPrimaryMessageFrameId message_id, FILE *buffer) {
+    switch (message_id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_VERSION:
+            primary_telemetry_version_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_STATUS:
+            primary_telemetry_status_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_VERSION:
+            primary_ecu_version_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS:
+            primary_ecu_status_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_SET_HV_BMS_STATUS:
+            primary_ecu_set_hv_bms_status_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_VERSION:
+            primary_pedals_version_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_STATUS:
+            primary_pedals_status_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_APPS:
+            primary_pedals_apps_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_THROTTLE:
+            primary_pedals_throttle_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_BRAKE:
+            primary_pedals_brake_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS:
+            primary_hv_bms_status_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION:
+            primary_hv_bms_version_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VERSION:
+            primary_hv_bms_cellboard_version_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH:
+            primary_hv_bms_flash_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_BALANCING_STATUS:
+            primary_hv_bms_balancing_status_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE:
+            primary_hv_bms_ts_voltage_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES:
+            primary_hv_bms_cellboard_voltages_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO:
+            primary_hv_bms_cellboard_voltages_info_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES:
+            primary_hv_bms_cellboard_temperatures_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO:
+            primary_hv_bms_cellboard_temperatures_info_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CURRENT:
+            primary_hv_bms_current_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_POWER:
+            primary_hv_bms_power_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_IMD:
+            primary_hv_bms_imd_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS:
+            primary_hv_bms_feedback_status_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_TS_VOLTAGE:
+            primary_hv_bms_feedback_ts_voltage_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_SD_VOLTAGE:
+            primary_hv_bms_feedback_sd_voltage_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_MISC_VOLTAGE:
+            primary_hv_bms_feedback_misc_voltage_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS:
+            primary_hv_bms_errors_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_VERSION:
+            primary_steering_wheel_version_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_ECU_STATUS:
+            primary_steering_wheel_set_ecu_status_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS:
+            primary_steering_wheel_set_hv_bms_balancing_status_fields_file(buffer);
         default:
             break;
     }
-    sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
 }
 
-int primary_hv_bms_status_name_enum_to_string(enum CanPrimaryHvBmsStatusName value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_STATUS_NAME_INIT:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_STATUS_NAME_INIT");
-        case CAN_PRIMARY_HV_BMS_STATUS_NAME_IDLE:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_STATUS_NAME_IDLE");
-        case CAN_PRIMARY_HV_BMS_STATUS_NAME_FATAL:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_STATUS_NAME_FATAL");
-        case CAN_PRIMARY_HV_BMS_STATUS_NAME_WAIT_AIRN_CLOSE:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_STATUS_NAME_WAIT_AIRN_CLOSE");
-        case CAN_PRIMARY_HV_BMS_STATUS_NAME_WAIT_PRECHARGE:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_STATUS_NAME_WAIT_PRECHARGE");
-        case CAN_PRIMARY_HV_BMS_STATUS_NAME_WAIT_AIRP_CLOSE:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_STATUS_NAME_WAIT_AIRP_CLOSE");
-        case CAN_PRIMARY_HV_BMS_STATUS_NAME_TS_ON:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_STATUS_NAME_TS_ON");
+int primary_fields_from_id(enum CanPrimaryMessageFrameId message_id, char *buffer) {
+    switch (message_id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_VERSION:
+            primary_telemetry_version_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_STATUS:
+            primary_telemetry_status_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_VERSION:
+            primary_ecu_version_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS:
+            primary_ecu_status_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_SET_HV_BMS_STATUS:
+            primary_ecu_set_hv_bms_status_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_VERSION:
+            primary_pedals_version_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_STATUS:
+            primary_pedals_status_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_APPS:
+            primary_pedals_apps_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_THROTTLE:
+            primary_pedals_throttle_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_BRAKE:
+            primary_pedals_brake_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS:
+            primary_hv_bms_status_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION:
+            primary_hv_bms_version_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VERSION:
+            primary_hv_bms_cellboard_version_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH:
+            primary_hv_bms_flash_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_BALANCING_STATUS:
+            primary_hv_bms_balancing_status_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE:
+            primary_hv_bms_ts_voltage_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES:
+            primary_hv_bms_cellboard_voltages_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO:
+            primary_hv_bms_cellboard_voltages_info_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES:
+            primary_hv_bms_cellboard_temperatures_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO:
+            primary_hv_bms_cellboard_temperatures_info_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CURRENT:
+            primary_hv_bms_current_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_POWER:
+            primary_hv_bms_power_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_IMD:
+            primary_hv_bms_imd_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS:
+            primary_hv_bms_feedback_status_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_TS_VOLTAGE:
+            primary_hv_bms_feedback_ts_voltage_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_SD_VOLTAGE:
+            primary_hv_bms_feedback_sd_voltage_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_MISC_VOLTAGE:
+            primary_hv_bms_feedback_misc_voltage_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS:
+            primary_hv_bms_errors_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_VERSION:
+            primary_steering_wheel_version_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_ECU_STATUS:
+            primary_steering_wheel_set_ecu_status_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS:
+            primary_steering_wheel_set_hv_bms_balancing_status_fields(buffer);
         default:
             break;
     }
-    sprintf(buffer, CANLIB_UNKNOWN);
     return -1;
 }
 
-int primary_hv_bms_cellboard_version_id_enum_to_string(enum CanPrimaryHvBmsCellboardVersionId value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_0:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_0");
-        case CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_1:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_1");
-        case CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_2:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_2");
-        case CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_3:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_3");
-        case CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_4:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_4");
-        case CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_5:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_5");
+int primary_message_name_from_id(enum CanPrimaryMessageFrameId message_id, char *buffer) {
+    switch (message_id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_VERSION:
+            return sprintf(buffer, "%s", "telemetry_version");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_STATUS:
+            return sprintf(buffer, "%s", "telemetry_status");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_VERSION:
+            return sprintf(buffer, "%s", "ecu_version");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS:
+            return sprintf(buffer, "%s", "ecu_status");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_SET_HV_BMS_STATUS:
+            return sprintf(buffer, "%s", "ecu_set_hv_bms_status");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_VERSION:
+            return sprintf(buffer, "%s", "pedals_version");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_STATUS:
+            return sprintf(buffer, "%s", "pedals_status");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_APPS:
+            return sprintf(buffer, "%s", "pedals_apps");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_THROTTLE:
+            return sprintf(buffer, "%s", "pedals_throttle");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_BRAKE:
+            return sprintf(buffer, "%s", "pedals_brake");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS:
+            return sprintf(buffer, "%s", "hv_bms_status");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION:
+            return sprintf(buffer, "%s", "hv_bms_version");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VERSION:
+            return sprintf(buffer, "%s", "hv_bms_cellboard_version");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH:
+            return sprintf(buffer, "%s", "hv_bms_flash");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_MAINBOARD_TX:
+            return sprintf(buffer, "%s", "hv_bms_mainboard_tx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_MAINBOARD_RX:
+            return sprintf(buffer, "%s", "hv_bms_mainboard_rx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_0:
+            return sprintf(buffer, "%s", "hv_bms_cellboard_openblt_tx_0");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_0:
+            return sprintf(buffer, "%s", "hv_bms_cellboard_openblt_rx_0");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_1:
+            return sprintf(buffer, "%s", "hv_bms_cellboard_openblt_tx_1");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_1:
+            return sprintf(buffer, "%s", "hv_bms_cellboard_openblt_rx_1");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_2:
+            return sprintf(buffer, "%s", "hv_bms_cellboard_openblt_tx_2");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_2:
+            return sprintf(buffer, "%s", "hv_bms_cellboard_openblt_rx_2");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_3:
+            return sprintf(buffer, "%s", "hv_bms_cellboard_openblt_tx_3");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_3:
+            return sprintf(buffer, "%s", "hv_bms_cellboard_openblt_rx_3");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_4:
+            return sprintf(buffer, "%s", "hv_bms_cellboard_openblt_tx_4");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_4:
+            return sprintf(buffer, "%s", "hv_bms_cellboard_openblt_rx_4");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_TX_5:
+            return sprintf(buffer, "%s", "hv_bms_cellboard_openblt_tx_5");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_OPENBLT_RX_5:
+            return sprintf(buffer, "%s", "hv_bms_cellboard_openblt_rx_5");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_BALANCING_STATUS:
+            return sprintf(buffer, "%s", "hv_bms_balancing_status");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE:
+            return sprintf(buffer, "%s", "hv_bms_ts_voltage");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES:
+            return sprintf(buffer, "%s", "hv_bms_cellboard_voltages");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO:
+            return sprintf(buffer, "%s", "hv_bms_cellboard_voltages_info");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES:
+            return sprintf(buffer, "%s", "hv_bms_cellboard_temperatures");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO:
+            return sprintf(buffer, "%s", "hv_bms_cellboard_temperatures_info");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CURRENT:
+            return sprintf(buffer, "%s", "hv_bms_current");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_POWER:
+            return sprintf(buffer, "%s", "hv_bms_power");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_IMD:
+            return sprintf(buffer, "%s", "hv_bms_imd");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS:
+            return sprintf(buffer, "%s", "hv_bms_feedback_status");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_TS_VOLTAGE:
+            return sprintf(buffer, "%s", "hv_bms_feedback_ts_voltage");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_SD_VOLTAGE:
+            return sprintf(buffer, "%s", "hv_bms_feedback_sd_voltage");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_MISC_VOLTAGE:
+            return sprintf(buffer, "%s", "hv_bms_feedback_misc_voltage");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS:
+            return sprintf(buffer, "%s", "hv_bms_errors");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_FLASH:
+            return sprintf(buffer, "%s", "steering_wheel_flash");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_OPENBLT_TX:
+            return sprintf(buffer, "%s", "steering_wheel_openblt_tx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_OPENBLT_RX:
+            return sprintf(buffer, "%s", "steering_wheel_openblt_rx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_VERSION:
+            return sprintf(buffer, "%s", "steering_wheel_version");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_ECU_STATUS:
+            return sprintf(buffer, "%s", "steering_wheel_set_ecu_status");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS:
+            return sprintf(buffer, "%s", "steering_wheel_set_hv_bms_balancing_status");
         default:
             break;
     }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-
-int primary_hv_bms_flash_cellboardid_enum_to_string(enum CanPrimaryHvBmsFlashCellboardid value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_0:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_0");
-        case CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_1:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_1");
-        case CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_2:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_2");
-        case CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_3:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_3");
-        case CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_4:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_4");
-        case CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_5:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_5");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-
-int primary_hv_bms_balancing_status_cellboardid_enum_to_string(enum CanPrimaryHvBmsBalancingStatusCellboardid value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_0:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_0");
-        case CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_1:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_1");
-        case CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_2:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_2");
-        case CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_3:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_3");
-        case CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_4:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_4");
-        case CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_5:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_5");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-
-int primary_hv_bms_cellboard_voltages_cellboardid_enum_to_string(enum CanPrimaryHvBmsCellboardVoltagesCellboardid value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_0:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_0");
-        case CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_1:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_1");
-        case CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_2:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_2");
-        case CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_3:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_3");
-        case CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_4:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_4");
-        case CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_5:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_5");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-
-int primary_hv_bms_cellboard_temperatures_cellboardid_enum_to_string(enum CanPrimaryHvBmsCellboardTemperaturesCellboardid value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_0:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_0");
-        case CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_1:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_1");
-        case CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_2:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_2");
-        case CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_3:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_3");
-        case CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_4:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_4");
-        case CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_5:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_5");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-
-int primary_hv_bms_imd_status_enum_to_string(enum CanPrimaryHvBmsImdStatus value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_IMD_STATUS_SHORT_CIRCUIT:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_IMD_STATUS_SHORT_CIRCUIT");
-        case CAN_PRIMARY_HV_BMS_IMD_STATUS_NORMAL:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_IMD_STATUS_NORMAL");
-        case CAN_PRIMARY_HV_BMS_IMD_STATUS_UNDER_VOLTAGE:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_IMD_STATUS_UNDER_VOLTAGE");
-        case CAN_PRIMARY_HV_BMS_IMD_STATUS_START_MEASURE:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_IMD_STATUS_START_MEASURE");
-        case CAN_PRIMARY_HV_BMS_IMD_STATUS_DEVICE_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_IMD_STATUS_DEVICE_ERROR");
-        case CAN_PRIMARY_HV_BMS_IMD_STATUS_EARTH_FAULT:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_IMD_STATUS_EARTH_FAULT");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-
-int primary_hv_bms_feedback_status_implausibility_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusImplausibility value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int primary_hv_bms_feedback_status_imdcockpit_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusImdcockpit value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int primary_hv_bms_feedback_status_tsalgreenfaultlatched_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusTsalgreenfaultlatched value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int primary_hv_bms_feedback_status_bmscockpit_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusBmscockpit value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int primary_hv_bms_feedback_status_extlatched_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusExtlatched value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int primary_hv_bms_feedback_status_tsalgreen_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusTsalgreen value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int primary_hv_bms_feedback_status_tsover60v_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusTsover60v value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int primary_hv_bms_feedback_status_airnstatus_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusAirnstatus value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int primary_hv_bms_feedback_status_airpstatus_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusAirpstatus value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int primary_hv_bms_feedback_status_airpgate_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusAirpgate value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int primary_hv_bms_feedback_status_airngate_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusAirngate value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int primary_hv_bms_feedback_status_prechargestatus_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusPrechargestatus value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int primary_hv_bms_feedback_status_tspover60v_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusTspover60v value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int primary_hv_bms_feedback_status_imdfault_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusImdfault value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int primary_hv_bms_feedback_status_checkmux_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusCheckmux value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int primary_hv_bms_feedback_status_sdend_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusSdend value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int primary_hv_bms_feedback_status_sdout_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusSdout value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int primary_hv_bms_feedback_status_sdin_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusSdin value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int primary_hv_bms_feedback_status_sdbms_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusSdbms value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-int primary_hv_bms_feedback_status_sdimd_enum_to_string(enum CanPrimaryHvBmsFeedbackStatusSdimd value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_LOW:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_LOW");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_ERROR:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_ERROR");
-        case CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_HIGH:
-            return sprintf(buffer, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_HIGH");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
-}
-
-int primary_steering_wheel_set_ecu_status_targetstatus_enum_to_string(enum CanPrimarySteeringWheelSetEcuStatusTargetstatus value, char *buffer) {
-    switch (value) {
-        case CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_IDLE:
-            return sprintf(buffer, "CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_IDLE");
-        case CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_READY:
-            return sprintf(buffer, "CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_READY");
-        case CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_DRIVE:
-            return sprintf(buffer, "CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_DRIVE");
-        default:
-            break;
-    }
-    sprintf(buffer, CANLIB_UNKNOWN);
-    return -1;
+    return 0;
 }

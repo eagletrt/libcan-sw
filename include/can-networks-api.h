@@ -5,6 +5,10 @@
 
 #include "can-networks.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 #include "inverters/can-inverters-api.h"
 #include "primary/can-primary-api.h"
 #include "bms/can-bms-api.h"
@@ -31,4 +35,7 @@ int can_networks_api_serialize(enum CanNetworkName network_name, uint16_t messag
  */
 int can_networks_api_deserialize(enum CanNetworkName network_name, uint16_t message_id, uint8_t *data, union CanNetworkMessage *dst_p);
 
+#ifdef __cplusplus
+}
+#endif // __cplusplus
 #endif // CAN_NETWORKS_API_H

@@ -8,9 +8,10 @@
 #include "bms/can-bms.h"
 
 enum CanNetworkName {
-    CAN_INVERTERS_NETWORK,
-    CAN_PRIMARY_NETWORK,
-    CAN_BMS_NETWORK,
+    CAN_NETWORK_NAME_INVERTERS,
+    CAN_NETWORK_NAME_PRIMARY,
+    CAN_NETWORK_NAME_BMS,
+    CAN_NETWORK_NAME_COUNT
 };
 
 union CanNetworkMessage {

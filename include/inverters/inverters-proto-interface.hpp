@@ -2,10 +2,10 @@
 #ifndef inverters_PROTO_INTERFACE_H
 #define inverters_PROTO_INTERFACE_H
 
-#include <inverters.pb.h>
-#include <inverters/inverters-utils.hpp>
-#include <inverters/can-inverters-api.h>
-#include <common-proto-definition.hpp>
+#include "inverters.pb.h"
+#include "inverters/inverters-utils.hpp"
+#include "inverters/can-inverters-api.h"
+#include "common-proto-definition.hpp"
 
 template <NetworkParserCallable CallableT>
 void inverters_proto_interface_deserialize(inverters::Pack *pack, const CallableT parseFunc, uint64_t resample_us) {
