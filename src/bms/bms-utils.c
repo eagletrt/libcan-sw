@@ -790,11 +790,14 @@ int bms_cellboard_voltages_to_string(struct CanBmsCellboardVoltages message, cha
         ","
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -821,11 +824,14 @@ int bms_cellboard_voltages_to_string_file(struct CanBmsCellboardVoltages message
         ","
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -893,11 +899,14 @@ int bms_cellboard_voltages_info_to_string(struct CanBmsCellboardVoltagesInfo mes
 #endif // LIBCAN_TIMESTAMP
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -921,11 +930,14 @@ int bms_cellboard_voltages_info_to_string_file(struct CanBmsCellboardVoltagesInf
 
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -990,13 +1002,17 @@ int bms_cellboard_temperatures_to_string(struct CanBmsCellboardTemperatures mess
         ","
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -1024,13 +1040,17 @@ int bms_cellboard_temperatures_to_string_file(struct CanBmsCellboardTemperatures
         ","
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -1103,11 +1123,14 @@ int bms_cellboard_temperatures_info_to_string(struct CanBmsCellboardTemperatures
 #endif // LIBCAN_TIMESTAMP
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -1131,11 +1154,14 @@ int bms_cellboard_temperatures_info_to_string_file(struct CanBmsCellboardTempera
 
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,

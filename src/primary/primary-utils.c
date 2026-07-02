@@ -2219,11 +2219,14 @@ int primary_pedals_apps_to_string(struct CanPrimaryPedalsApps message, char *buf
 #ifdef LIBCAN_TIMESTAMP
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -2244,11 +2247,14 @@ int primary_pedals_apps_to_string_file(struct CanPrimaryPedalsApps message, FILE
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -2304,7 +2310,8 @@ int primary_pedals_throttle_to_string(struct CanPrimaryPedalsThrottle message, c
 #ifdef LIBCAN_TIMESTAMP
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
         "%" PRIu8 "",
 
@@ -2326,7 +2333,8 @@ int primary_pedals_throttle_to_string_file(struct CanPrimaryPedalsThrottle messa
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
         "%" PRIu8 "",
 
@@ -2379,11 +2387,14 @@ int primary_pedals_brake_to_string(struct CanPrimaryPedalsBrake message, char *b
 #ifdef LIBCAN_TIMESTAMP
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -2404,11 +2415,14 @@ int primary_pedals_brake_to_string_file(struct CanPrimaryPedalsBrake message, FI
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3109,11 +3123,14 @@ int primary_hv_bms_ts_voltage_to_string(struct CanPrimaryHvBmsTsVoltage message,
 #ifdef LIBCAN_TIMESTAMP
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3134,11 +3151,14 @@ int primary_hv_bms_ts_voltage_to_string_file(struct CanPrimaryHvBmsTsVoltage mes
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3198,11 +3218,14 @@ int primary_hv_bms_cellboard_voltages_to_string(struct CanPrimaryHvBmsCellboardV
         ","
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3229,11 +3252,14 @@ int primary_hv_bms_cellboard_voltages_to_string_file(struct CanPrimaryHvBmsCellb
         ","
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3299,13 +3325,17 @@ int primary_hv_bms_cellboard_voltages_info_to_string(struct CanPrimaryHvBmsCellb
 #ifdef LIBCAN_TIMESTAMP
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3327,13 +3357,17 @@ int primary_hv_bms_cellboard_voltages_info_to_string_file(struct CanPrimaryHvBms
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3398,13 +3432,17 @@ int primary_hv_bms_cellboard_temperatures_to_string(struct CanPrimaryHvBmsCellbo
         ","
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3432,13 +3470,17 @@ int primary_hv_bms_cellboard_temperatures_to_string_file(struct CanPrimaryHvBmsC
         ","
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3509,11 +3551,14 @@ int primary_hv_bms_cellboard_temperatures_info_to_string(struct CanPrimaryHvBmsC
 #ifdef LIBCAN_TIMESTAMP
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3534,11 +3579,14 @@ int primary_hv_bms_cellboard_temperatures_info_to_string_file(struct CanPrimaryH
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3594,7 +3642,8 @@ int primary_hv_bms_current_to_string(struct CanPrimaryHvBmsCurrent message, char
 #ifdef LIBCAN_TIMESTAMP
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
-        "%" PRIu32 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3613,7 +3662,8 @@ int primary_hv_bms_current_to_string_file(struct CanPrimaryHvBmsCurrent message,
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
-        "%" PRIu32 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3659,7 +3709,8 @@ int primary_hv_bms_power_to_string(struct CanPrimaryHvBmsPower message, char *bu
 #ifdef LIBCAN_TIMESTAMP
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
-        "%" PRIu32 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3678,7 +3729,8 @@ int primary_hv_bms_power_to_string_file(struct CanPrimaryHvBmsPower message, FIL
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
-        "%" PRIu32 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3726,9 +3778,11 @@ int primary_hv_bms_imd_to_string(struct CanPrimaryHvBmsImd message, char *buffer
 #endif // LIBCAN_TIMESTAMP
         "%" PRIu8 ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
         "%" PRIu16 ""
         ","
@@ -3760,9 +3814,11 @@ int primary_hv_bms_imd_to_string_file(struct CanPrimaryHvBmsImd message, FILE *b
 
         "%" PRIu8 ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
         "%" PRIu16 ""
         ","
@@ -4094,19 +4150,26 @@ int primary_hv_bms_feedback_ts_voltage_to_string(struct CanPrimaryHvBmsFeedbackT
 #ifdef LIBCAN_TIMESTAMP
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -4131,19 +4194,26 @@ int primary_hv_bms_feedback_ts_voltage_to_string_file(struct CanPrimaryHvBmsFeed
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -4219,15 +4289,20 @@ int primary_hv_bms_feedback_sd_voltage_to_string(struct CanPrimaryHvBmsFeedbackS
 #ifdef LIBCAN_TIMESTAMP
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -4250,15 +4325,20 @@ int primary_hv_bms_feedback_sd_voltage_to_string_file(struct CanPrimaryHvBmsFeed
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -4324,21 +4404,29 @@ int primary_hv_bms_feedback_misc_voltage_to_string(struct CanPrimaryHvBmsFeedbac
 #ifdef LIBCAN_TIMESTAMP
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -4364,21 +4452,29 @@ int primary_hv_bms_feedback_misc_voltage_to_string_file(struct CanPrimaryHvBmsFe
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,

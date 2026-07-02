@@ -1877,13 +1877,17 @@ int inverters_inverter4outboundb_to_string(struct CanInvertersInverter4outboundb
 #ifdef LIBCAN_TIMESTAMP
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
         "%" PRIi16 "",
 
@@ -1908,13 +1912,17 @@ int inverters_inverter4outboundb_to_string_file(struct CanInvertersInverter4outb
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
         "%" PRIi16 "",
 
@@ -1982,13 +1990,17 @@ int inverters_inverter3outboundb_to_string(struct CanInvertersInverter3outboundb
 #ifdef LIBCAN_TIMESTAMP
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
         "%" PRIi16 "",
 
@@ -2013,13 +2025,17 @@ int inverters_inverter3outboundb_to_string_file(struct CanInvertersInverter3outb
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
         "%" PRIi16 "",
 
@@ -2087,13 +2103,17 @@ int inverters_inverter2outboundb_to_string(struct CanInvertersInverter2outboundb
 #ifdef LIBCAN_TIMESTAMP
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
         "%" PRIi16 "",
 
@@ -2118,13 +2138,17 @@ int inverters_inverter2outboundb_to_string_file(struct CanInvertersInverter2outb
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
         "%" PRIi16 "",
 
@@ -2198,15 +2222,20 @@ int inverters_inverter4outbounda_to_string(struct CanInvertersInverter4outbounda
         ","
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -2238,15 +2267,20 @@ int inverters_inverter4outbounda_to_string_file(struct CanInvertersInverter4outb
         ","
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -2333,15 +2367,20 @@ int inverters_inverter3outbounda_to_string(struct CanInvertersInverter3outbounda
         ","
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -2373,15 +2412,20 @@ int inverters_inverter3outbounda_to_string_file(struct CanInvertersInverter3outb
         ","
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -2468,15 +2512,20 @@ int inverters_inverter2outbounda_to_string(struct CanInvertersInverter2outbounda
         ","
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -2508,15 +2557,20 @@ int inverters_inverter2outbounda_to_string_file(struct CanInvertersInverter2outb
         ","
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -2597,11 +2651,14 @@ int inverters_generaloutbound_to_string(struct CanInvertersGeneraloutbound messa
 #ifdef LIBCAN_TIMESTAMP
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
         "%" PRIu8 ""
         ","
@@ -2634,11 +2691,14 @@ int inverters_generaloutbound_to_string_file(struct CanInvertersGeneraloutbound 
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
         "%" PRIu8 ""
         ","
@@ -2722,13 +2782,17 @@ int inverters_inverter1outboundb_to_string(struct CanInvertersInverter1outboundb
 #ifdef LIBCAN_TIMESTAMP
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
         "%" PRIi16 "",
 
@@ -2753,13 +2817,17 @@ int inverters_inverter1outboundb_to_string_file(struct CanInvertersInverter1outb
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
         "%" PRIi16 "",
 
@@ -2833,15 +2901,20 @@ int inverters_inverter1outbounda_to_string(struct CanInvertersInverter1outbounda
         ","
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -2873,15 +2946,20 @@ int inverters_inverter1outbounda_to_string_file(struct CanInvertersInverter1outb
         ","
         "%" PRIu8 ""
         ","
-        "%" PRIu16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIu16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -2974,9 +3052,11 @@ int inverters_inverter4setpoints_to_string(struct CanInvertersInverter4setpoints
         ","
         "%" PRIi16 ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3014,9 +3094,11 @@ int inverters_inverter4setpoints_to_string_file(struct CanInvertersInverter4setp
         ","
         "%" PRIi16 ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3109,9 +3191,11 @@ int inverters_inverter3setpoints_to_string(struct CanInvertersInverter3setpoints
         ","
         "%" PRIi16 ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3149,9 +3233,11 @@ int inverters_inverter3setpoints_to_string_file(struct CanInvertersInverter3setp
         ","
         "%" PRIi16 ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3244,9 +3330,11 @@ int inverters_inverter2setpoints_to_string(struct CanInvertersInverter2setpoints
         ","
         "%" PRIi16 ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3284,9 +3372,11 @@ int inverters_inverter2setpoints_to_string_file(struct CanInvertersInverter2setp
         ","
         "%" PRIi16 ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3379,9 +3469,11 @@ int inverters_inverter1setpoints_to_string(struct CanInvertersInverter1setpoints
         ","
         "%" PRIi16 ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
@@ -3419,9 +3511,11 @@ int inverters_inverter1setpoints_to_string_file(struct CanInvertersInverter1setp
         ","
         "%" PRIi16 ""
         ","
-        "%" PRIi16 ""
+        "%f"
+        ""
         ","
-        "%" PRIi16 "",
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
