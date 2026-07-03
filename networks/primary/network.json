@@ -215,6 +215,12 @@
       "name": "TELEMETRY_VERSION",
       "priority": "debug",
       "sender": "Telemetry",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 400
+        }
+      ],
       "signals": [
         {
           "name": "buildTime_s",
@@ -234,8 +240,8 @@
       "sender": "Telemetry",
       "attributes": [
         {
-          "name": "CycleTime",
-          "value": 100
+          "name": "GenMsgCycleTime",
+          "value": 200
         }
       ],
       "signals": [
@@ -251,7 +257,7 @@
       "sender": "ECU",
       "attributes": [
         {
-          "name": "CycleTime",
+          "name": "GenMsgCycleTime",
           "value": 100
         }
       ],
@@ -274,7 +280,7 @@
       "sender": "ECU",
       "attributes": [
         {
-          "name": "CycleTime",
+          "name": "GenMsgCycleTime",
           "value": 100
         }
       ],
@@ -1423,7 +1429,7 @@
       "sender": "ECU",
       "attributes": [
         {
-          "name": "CycleTime",
+          "name": "GenMsgCycleTime",
           "value": 100
         }
       ],
