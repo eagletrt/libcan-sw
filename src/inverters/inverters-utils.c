@@ -3592,33 +3592,33 @@ int inverters_inverter1setpoints_fields_file(FILE *buffer) {
 int inverters_to_string_from_id(enum CanInvertersMessageFrameId message_id, union CanInvertersMessages *messages, char *buffer) {
     switch (message_id) {
         case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS:
-            inverters_generalerrorbits_to_string(messages->generalerrorbits, buffer);
+            return inverters_generalerrorbits_to_string(messages->generalerrorbits, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB:
-            inverters_inverter4outboundb_to_string(messages->inverter4outboundb, buffer);
+            return inverters_inverter4outboundb_to_string(messages->inverter4outboundb, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB:
-            inverters_inverter3outboundb_to_string(messages->inverter3outboundb, buffer);
+            return inverters_inverter3outboundb_to_string(messages->inverter3outboundb, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB:
-            inverters_inverter2outboundb_to_string(messages->inverter2outboundb, buffer);
+            return inverters_inverter2outboundb_to_string(messages->inverter2outboundb, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA:
-            inverters_inverter4outbounda_to_string(messages->inverter4outbounda, buffer);
+            return inverters_inverter4outbounda_to_string(messages->inverter4outbounda, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA:
-            inverters_inverter3outbounda_to_string(messages->inverter3outbounda, buffer);
+            return inverters_inverter3outbounda_to_string(messages->inverter3outbounda, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA:
-            inverters_inverter2outbounda_to_string(messages->inverter2outbounda, buffer);
+            return inverters_inverter2outbounda_to_string(messages->inverter2outbounda, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND:
-            inverters_generaloutbound_to_string(messages->generaloutbound, buffer);
+            return inverters_generaloutbound_to_string(messages->generaloutbound, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB:
-            inverters_inverter1outboundb_to_string(messages->inverter1outboundb, buffer);
+            return inverters_inverter1outboundb_to_string(messages->inverter1outboundb, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA:
-            inverters_inverter1outbounda_to_string(messages->inverter1outbounda, buffer);
+            return inverters_inverter1outbounda_to_string(messages->inverter1outbounda, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS:
-            inverters_inverter4setpoints_to_string(messages->inverter4setpoints, buffer);
+            return inverters_inverter4setpoints_to_string(messages->inverter4setpoints, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS:
-            inverters_inverter3setpoints_to_string(messages->inverter3setpoints, buffer);
+            return inverters_inverter3setpoints_to_string(messages->inverter3setpoints, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS:
-            inverters_inverter2setpoints_to_string(messages->inverter2setpoints, buffer);
+            return inverters_inverter2setpoints_to_string(messages->inverter2setpoints, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS:
-            inverters_inverter1setpoints_to_string(messages->inverter1setpoints, buffer);
+            return inverters_inverter1setpoints_to_string(messages->inverter1setpoints, buffer);
         default:
             break;
     }
@@ -3628,33 +3628,33 @@ int inverters_to_string_from_id(enum CanInvertersMessageFrameId message_id, unio
 int inverters_to_string_file_from_id(enum CanInvertersMessageFrameId message_id, union CanInvertersMessages *messages, FILE *buffer) {
     switch (message_id) {
         case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS:
-            inverters_generalerrorbits_to_string_file(messages->generalerrorbits, buffer);
+            return inverters_generalerrorbits_to_string_file(messages->generalerrorbits, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB:
-            inverters_inverter4outboundb_to_string_file(messages->inverter4outboundb, buffer);
+            return inverters_inverter4outboundb_to_string_file(messages->inverter4outboundb, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB:
-            inverters_inverter3outboundb_to_string_file(messages->inverter3outboundb, buffer);
+            return inverters_inverter3outboundb_to_string_file(messages->inverter3outboundb, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB:
-            inverters_inverter2outboundb_to_string_file(messages->inverter2outboundb, buffer);
+            return inverters_inverter2outboundb_to_string_file(messages->inverter2outboundb, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA:
-            inverters_inverter4outbounda_to_string_file(messages->inverter4outbounda, buffer);
+            return inverters_inverter4outbounda_to_string_file(messages->inverter4outbounda, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA:
-            inverters_inverter3outbounda_to_string_file(messages->inverter3outbounda, buffer);
+            return inverters_inverter3outbounda_to_string_file(messages->inverter3outbounda, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA:
-            inverters_inverter2outbounda_to_string_file(messages->inverter2outbounda, buffer);
+            return inverters_inverter2outbounda_to_string_file(messages->inverter2outbounda, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND:
-            inverters_generaloutbound_to_string_file(messages->generaloutbound, buffer);
+            return inverters_generaloutbound_to_string_file(messages->generaloutbound, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB:
-            inverters_inverter1outboundb_to_string_file(messages->inverter1outboundb, buffer);
+            return inverters_inverter1outboundb_to_string_file(messages->inverter1outboundb, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA:
-            inverters_inverter1outbounda_to_string_file(messages->inverter1outbounda, buffer);
+            return inverters_inverter1outbounda_to_string_file(messages->inverter1outbounda, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS:
-            inverters_inverter4setpoints_to_string_file(messages->inverter4setpoints, buffer);
+            return inverters_inverter4setpoints_to_string_file(messages->inverter4setpoints, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS:
-            inverters_inverter3setpoints_to_string_file(messages->inverter3setpoints, buffer);
+            return inverters_inverter3setpoints_to_string_file(messages->inverter3setpoints, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS:
-            inverters_inverter2setpoints_to_string_file(messages->inverter2setpoints, buffer);
+            return inverters_inverter2setpoints_to_string_file(messages->inverter2setpoints, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS:
-            inverters_inverter1setpoints_to_string_file(messages->inverter1setpoints, buffer);
+            return inverters_inverter1setpoints_to_string_file(messages->inverter1setpoints, buffer);
         default:
             break;
     }
@@ -3664,33 +3664,33 @@ int inverters_to_string_file_from_id(enum CanInvertersMessageFrameId message_id,
 int inverters_fields_file_from_id(enum CanInvertersMessageFrameId message_id, FILE *buffer) {
     switch (message_id) {
         case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS:
-            inverters_generalerrorbits_fields_file(buffer);
+            return inverters_generalerrorbits_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB:
-            inverters_inverter4outboundb_fields_file(buffer);
+            return inverters_inverter4outboundb_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB:
-            inverters_inverter3outboundb_fields_file(buffer);
+            return inverters_inverter3outboundb_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB:
-            inverters_inverter2outboundb_fields_file(buffer);
+            return inverters_inverter2outboundb_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA:
-            inverters_inverter4outbounda_fields_file(buffer);
+            return inverters_inverter4outbounda_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA:
-            inverters_inverter3outbounda_fields_file(buffer);
+            return inverters_inverter3outbounda_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA:
-            inverters_inverter2outbounda_fields_file(buffer);
+            return inverters_inverter2outbounda_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND:
-            inverters_generaloutbound_fields_file(buffer);
+            return inverters_generaloutbound_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB:
-            inverters_inverter1outboundb_fields_file(buffer);
+            return inverters_inverter1outboundb_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA:
-            inverters_inverter1outbounda_fields_file(buffer);
+            return inverters_inverter1outbounda_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS:
-            inverters_inverter4setpoints_fields_file(buffer);
+            return inverters_inverter4setpoints_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS:
-            inverters_inverter3setpoints_fields_file(buffer);
+            return inverters_inverter3setpoints_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS:
-            inverters_inverter2setpoints_fields_file(buffer);
+            return inverters_inverter2setpoints_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS:
-            inverters_inverter1setpoints_fields_file(buffer);
+            return inverters_inverter1setpoints_fields_file(buffer);
         default:
             break;
     }
@@ -3700,33 +3700,33 @@ int inverters_fields_file_from_id(enum CanInvertersMessageFrameId message_id, FI
 int inverters_fields_from_id(enum CanInvertersMessageFrameId message_id, char *buffer) {
     switch (message_id) {
         case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS:
-            inverters_generalerrorbits_fields(buffer);
+            return inverters_generalerrorbits_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB:
-            inverters_inverter4outboundb_fields(buffer);
+            return inverters_inverter4outboundb_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB:
-            inverters_inverter3outboundb_fields(buffer);
+            return inverters_inverter3outboundb_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB:
-            inverters_inverter2outboundb_fields(buffer);
+            return inverters_inverter2outboundb_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA:
-            inverters_inverter4outbounda_fields(buffer);
+            return inverters_inverter4outbounda_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA:
-            inverters_inverter3outbounda_fields(buffer);
+            return inverters_inverter3outbounda_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA:
-            inverters_inverter2outbounda_fields(buffer);
+            return inverters_inverter2outbounda_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND:
-            inverters_generaloutbound_fields(buffer);
+            return inverters_generaloutbound_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB:
-            inverters_inverter1outboundb_fields(buffer);
+            return inverters_inverter1outboundb_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA:
-            inverters_inverter1outbounda_fields(buffer);
+            return inverters_inverter1outbounda_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS:
-            inverters_inverter4setpoints_fields(buffer);
+            return inverters_inverter4setpoints_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS:
-            inverters_inverter3setpoints_fields(buffer);
+            return inverters_inverter3setpoints_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS:
-            inverters_inverter2setpoints_fields(buffer);
+            return inverters_inverter2setpoints_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS:
-            inverters_inverter1setpoints_fields(buffer);
+            return inverters_inverter1setpoints_fields(buffer);
         default:
             break;
     }

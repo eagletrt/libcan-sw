@@ -1648,21 +1648,21 @@ int bms_cellboard_board_status_fields_file(FILE *buffer) {
 int bms_to_string_from_id(enum CanBmsMessageFrameId message_id, union CanBmsMessages *messages, char *buffer) {
     switch (message_id) {
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH:
-            bms_cellboard_flash_to_string(messages->cellboard_flash, buffer);
+            return bms_cellboard_flash_to_string(messages->cellboard_flash, buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VERSION:
-            bms_cellboard_version_to_string(messages->cellboard_version, buffer);
+            return bms_cellboard_version_to_string(messages->cellboard_version, buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES:
-            bms_cellboard_voltages_to_string(messages->cellboard_voltages, buffer);
+            return bms_cellboard_voltages_to_string(messages->cellboard_voltages, buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES_INFO:
-            bms_cellboard_voltages_info_to_string(messages->cellboard_voltages_info, buffer);
+            return bms_cellboard_voltages_info_to_string(messages->cellboard_voltages_info, buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES:
-            bms_cellboard_temperatures_to_string(messages->cellboard_temperatures, buffer);
+            return bms_cellboard_temperatures_to_string(messages->cellboard_temperatures, buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES_INFO:
-            bms_cellboard_temperatures_info_to_string(messages->cellboard_temperatures_info, buffer);
+            return bms_cellboard_temperatures_info_to_string(messages->cellboard_temperatures_info, buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_SET_BALANCING_STATUS:
-            bms_cellboard_set_balancing_status_to_string(messages->cellboard_set_balancing_status, buffer);
+            return bms_cellboard_set_balancing_status_to_string(messages->cellboard_set_balancing_status, buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_BOARD_STATUS:
-            bms_cellboard_board_status_to_string(messages->cellboard_board_status, buffer);
+            return bms_cellboard_board_status_to_string(messages->cellboard_board_status, buffer);
         default:
             break;
     }
@@ -1672,21 +1672,21 @@ int bms_to_string_from_id(enum CanBmsMessageFrameId message_id, union CanBmsMess
 int bms_to_string_file_from_id(enum CanBmsMessageFrameId message_id, union CanBmsMessages *messages, FILE *buffer) {
     switch (message_id) {
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH:
-            bms_cellboard_flash_to_string_file(messages->cellboard_flash, buffer);
+            return bms_cellboard_flash_to_string_file(messages->cellboard_flash, buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VERSION:
-            bms_cellboard_version_to_string_file(messages->cellboard_version, buffer);
+            return bms_cellboard_version_to_string_file(messages->cellboard_version, buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES:
-            bms_cellboard_voltages_to_string_file(messages->cellboard_voltages, buffer);
+            return bms_cellboard_voltages_to_string_file(messages->cellboard_voltages, buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES_INFO:
-            bms_cellboard_voltages_info_to_string_file(messages->cellboard_voltages_info, buffer);
+            return bms_cellboard_voltages_info_to_string_file(messages->cellboard_voltages_info, buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES:
-            bms_cellboard_temperatures_to_string_file(messages->cellboard_temperatures, buffer);
+            return bms_cellboard_temperatures_to_string_file(messages->cellboard_temperatures, buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES_INFO:
-            bms_cellboard_temperatures_info_to_string_file(messages->cellboard_temperatures_info, buffer);
+            return bms_cellboard_temperatures_info_to_string_file(messages->cellboard_temperatures_info, buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_SET_BALANCING_STATUS:
-            bms_cellboard_set_balancing_status_to_string_file(messages->cellboard_set_balancing_status, buffer);
+            return bms_cellboard_set_balancing_status_to_string_file(messages->cellboard_set_balancing_status, buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_BOARD_STATUS:
-            bms_cellboard_board_status_to_string_file(messages->cellboard_board_status, buffer);
+            return bms_cellboard_board_status_to_string_file(messages->cellboard_board_status, buffer);
         default:
             break;
     }
@@ -1696,21 +1696,21 @@ int bms_to_string_file_from_id(enum CanBmsMessageFrameId message_id, union CanBm
 int bms_fields_file_from_id(enum CanBmsMessageFrameId message_id, FILE *buffer) {
     switch (message_id) {
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH:
-            bms_cellboard_flash_fields_file(buffer);
+            return bms_cellboard_flash_fields_file(buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VERSION:
-            bms_cellboard_version_fields_file(buffer);
+            return bms_cellboard_version_fields_file(buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES:
-            bms_cellboard_voltages_fields_file(buffer);
+            return bms_cellboard_voltages_fields_file(buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES_INFO:
-            bms_cellboard_voltages_info_fields_file(buffer);
+            return bms_cellboard_voltages_info_fields_file(buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES:
-            bms_cellboard_temperatures_fields_file(buffer);
+            return bms_cellboard_temperatures_fields_file(buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES_INFO:
-            bms_cellboard_temperatures_info_fields_file(buffer);
+            return bms_cellboard_temperatures_info_fields_file(buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_SET_BALANCING_STATUS:
-            bms_cellboard_set_balancing_status_fields_file(buffer);
+            return bms_cellboard_set_balancing_status_fields_file(buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_BOARD_STATUS:
-            bms_cellboard_board_status_fields_file(buffer);
+            return bms_cellboard_board_status_fields_file(buffer);
         default:
             break;
     }
@@ -1720,21 +1720,21 @@ int bms_fields_file_from_id(enum CanBmsMessageFrameId message_id, FILE *buffer) 
 int bms_fields_from_id(enum CanBmsMessageFrameId message_id, char *buffer) {
     switch (message_id) {
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH:
-            bms_cellboard_flash_fields(buffer);
+            return bms_cellboard_flash_fields(buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VERSION:
-            bms_cellboard_version_fields(buffer);
+            return bms_cellboard_version_fields(buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES:
-            bms_cellboard_voltages_fields(buffer);
+            return bms_cellboard_voltages_fields(buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES_INFO:
-            bms_cellboard_voltages_info_fields(buffer);
+            return bms_cellboard_voltages_info_fields(buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES:
-            bms_cellboard_temperatures_fields(buffer);
+            return bms_cellboard_temperatures_fields(buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES_INFO:
-            bms_cellboard_temperatures_info_fields(buffer);
+            return bms_cellboard_temperatures_info_fields(buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_SET_BALANCING_STATUS:
-            bms_cellboard_set_balancing_status_fields(buffer);
+            return bms_cellboard_set_balancing_status_fields(buffer);
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_BOARD_STATUS:
-            bms_cellboard_board_status_fields(buffer);
+            return bms_cellboard_board_status_fields(buffer);
         default:
             break;
     }

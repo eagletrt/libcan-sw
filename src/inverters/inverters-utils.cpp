@@ -221,6 +221,540 @@ int inverters_fields_string_from_id(enum CanInvertersMessageFrameId id, char **v
 }
 int inverters_enum_fields(int enum_id, char **v, size_t fields_size, size_t string_size) {
     switch (enum_id) {
+
+        case 0:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_ENABLE_LOW_OR_DISABLE_HIGH");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_NO_ERROR");
+            return 0;
+        case 1:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_SUPPLY_INSUFFICIENT");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_NO_ERROR");
+            return 0;
+        case 2:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE_UNDERVOLTAGE_OCCURED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE_NO_ERROR");
+            return 0;
+        case 3:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_UNDERVOLTAGE_UNDERVOLTAGE_OCCURED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_UNDERVOLTAGE_NO_ERROR");
+            return 0;
+        case 4:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_OVERVOLTAGE_OVERVOLTAGE_OCCURED_700V");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_OVERVOLTAGE_NO_ERROR");
+            return 0;
+        case 5:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_OVERVOLTAGE_OVERVOLTAGE_OCCURED_700V");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_OVERVOLTAGE_NO_ERROR");
+            return 0;
+        case 6:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_TIMEOUT_COMM_NO_ERROR");
+            return 0;
+        case 7:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_TIMEOUT_COMM_NO_ERROR");
+            return 0;
+        case 8:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_TIMEOUT_COMM_NO_ERROR");
+            return 0;
+        case 9:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_TIMEOUT_COMM_NO_ERROR");
+            return 0;
+        case 10:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_DISABLE_UNDER_LOAD_NO_ERROR");
+            return 0;
+        case 11:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_DISABLE_UNDER_LOAD_NO_ERROR");
+            return 0;
+        case 12:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_DISABLE_UNDER_LOAD_NO_ERROR");
+            return 0;
+        case 13:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_DISABLE_UNDER_LOAD_NO_ERROR");
+            return 0;
+        case 14:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_POSITION_SENSOR_ERROR_POSITION_SENSOR");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_POSITION_SENSOR_NO_ERROR");
+            return 0;
+        case 15:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_POSITION_SENSOR_ERROR_POSITION_SENSOR");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_POSITION_SENSOR_NO_ERROR");
+            return 0;
+        case 16:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_POSITION_SENSOR_ERROR_POSITION_SENSOR");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_POSITION_SENSOR_NO_ERROR");
+            return 0;
+        case 17:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_POSITION_SENSOR_ERROR_POSITION_SENSOR");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_POSITION_SENSOR_NO_ERROR");
+            return 0;
+        case 18:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_MOTORTEMPERATURE_NO_ERROR");
+            return 0;
+        case 19:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_MOTORTEMPERATURE_NO_ERROR");
+            return 0;
+        case 20:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_MOTORTEMPERATURE_NO_ERROR");
+            return 0;
+        case 21:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_MOTORTEMPERATURE_NO_ERROR");
+            return 0;
+        case 22:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERTEMPERATURE_NO_ERROR");
+            return 0;
+        case 23:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERTEMPERATURE_NO_ERROR");
+            return 0;
+        case 24:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERTEMPERATURE_NO_ERROR");
+            return 0;
+        case 25:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERTEMPERATURE_NO_ERROR");
+            return 0;
+        case 26:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERSPEED_NO_ERROR");
+            return 0;
+        case 27:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERSPEED_NO_ERROR");
+            return 0;
+        case 28:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERSPEED_NO_ERROR");
+            return 0;
+        case 29:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERSPEED_NO_ERROR");
+            return 0;
+        case 30:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_CONTROLERROR_NO_ERROR");
+            return 0;
+        case 31:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_CONTROLERROR_NO_ERROR");
+            return 0;
+        case 32:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_CONTROLERROR_NO_ERROR");
+            return 0;
+        case 33:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_CONTROLERROR_NO_ERROR");
+            return 0;
+        case 34:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERCURRENT_NO_ERROR");
+            return 0;
+        case 35:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERCURRENT_NO_ERROR");
+            return 0;
+        case 36:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERCURRENT_NO_ERROR");
+            return 0;
+        case 37:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERCURRENT_NO_ERROR");
+            return 0;
+        case 38:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SHORT_CIRCUIT_NO_ERROR");
+            return 0;
+        case 39:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SHORT_CIRCUIT_NO_ERROR");
+            return 0;
+        case 40:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SHORT_CIRCUIT_NO_ERROR");
+            return 0;
+        case 41:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SHORT_CIRCUIT_NO_ERROR");
+            return 0;
+        case 42:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SUM_PHASE_CURRENTS_NO_ERROR");
+            return 0;
+        case 43:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SUM_PHASE_CURRENTS_NO_ERROR");
+            return 0;
+        case 44:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SUM_PHASE_CURRENTS_NO_ERROR");
+            return 0;
+        case 45:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SUM_PHASE_CURRENTS_NO_ERROR");
+            return 0;
+        case 46:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_INTERNAL_FAULT_NO_ERROR");
+            return 0;
+        case 47:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_INTERNAL_FAULT_NO_ERROR");
+            return 0;
+        case 48:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_INTERNAL_FAULT_NO_ERROR");
+            return 0;
+        case 49:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_INTERNAL_FAULT_NO_ERROR");
+            return 0;
+
+        case 50:
+            if (4 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_ERROR");
+            snprintf(v[2], string_size, "CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_DRIVE");
+            snprintf(v[3], string_size, "CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_IDLE");
+            return 0;
+        case 51:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_READY");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_NOTREADY");
+            return 0;
+        case 52:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
+            return 0;
+
+        case 53:
+            if (4 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_ERROR");
+            snprintf(v[2], string_size, "CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_DRIVE");
+            snprintf(v[3], string_size, "CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_IDLE");
+            return 0;
+        case 54:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_READY");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_NOTREADY");
+            return 0;
+        case 55:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
+            return 0;
+
+        case 56:
+            if (4 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_ERROR");
+            snprintf(v[2], string_size, "CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_DRIVE");
+            snprintf(v[3], string_size, "CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_IDLE");
+            return 0;
+        case 57:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_READY");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_NOTREADY");
+            return 0;
+        case 58:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
+            return 0;
+
+        case 59:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD12_DCLINK_VOLTAGE_GOOD_FOR_INV1_2");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD12_DCLINK_VOLTAGE_LOW_FOR_INV1_2");
+            return 0;
+        case 60:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD34_DCLINK_VOLTAGE_GOOD_FOR_INV3_4");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD34_DCLINK_VOLTAGE_LOW_FOR_INV3_4");
+            return 0;
+        case 61:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLENABLE_CONDITION_FULFILLED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLENABLE_CONTROL_DISABLED");
+            return 0;
+        case 62:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLDISABLE_CONTROL_DISABLED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLDISABLE_CONDITION_FULFILLED");
+            return 0;
+
+        case 63:
+            if (4 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_ERROR");
+            snprintf(v[2], string_size, "CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_DRIVE");
+            snprintf(v[3], string_size, "CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_IDLE");
+            return 0;
+        case 64:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_READY");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_NOTREADY");
+            return 0;
+        case 65:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
+            return 0;
+
+        case 66:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL");
+            return 0;
+        case 67:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER4SETPOINTS_RESETERROR_RESET_ERROR");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER4SETPOINTS_RESETERROR_");
+            return 0;
+        case 68:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER4SETPOINTS_ASCALLOWED_ALLOWED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER4SETPOINTS_ASCALLOWED_NOT_ALLOWED");
+            return 0;
+        case 69:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER4SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER4SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL");
+            return 0;
+        case 70:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER4SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER4SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED");
+            return 0;
+
+        case 71:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL");
+            return 0;
+        case 72:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER3SETPOINTS_RESETERROR_RESET_ERROR");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER3SETPOINTS_RESETERROR_");
+            return 0;
+        case 73:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER3SETPOINTS_ASCALLOWED_ALLOWED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER3SETPOINTS_ASCALLOWED_NOT_ALLOWED");
+            return 0;
+        case 74:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER3SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER3SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL");
+            return 0;
+        case 75:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER3SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER3SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED");
+            return 0;
+
+        case 76:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL");
+            return 0;
+        case 77:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER2SETPOINTS_RESETERROR_RESET_ERROR");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER2SETPOINTS_RESETERROR_");
+            return 0;
+        case 78:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER2SETPOINTS_ASCALLOWED_ALLOWED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER2SETPOINTS_ASCALLOWED_NOT_ALLOWED");
+            return 0;
+        case 79:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER2SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER2SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL");
+            return 0;
+        case 80:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER2SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER2SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED");
+            return 0;
+
+        case 81:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL");
+            return 0;
+        case 82:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER1SETPOINTS_RESETERROR_RESET_ERROR");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER1SETPOINTS_RESETERROR_");
+            return 0;
+        case 83:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER1SETPOINTS_ASCALLOWED_ALLOWED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER1SETPOINTS_ASCALLOWED_NOT_ALLOWED");
+            return 0;
+        case 84:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER1SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER1SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL");
+            return 0;
+        case 85:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER1SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER1SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED");
+            return 0;
         default:
             break;
     }
@@ -5134,33 +5668,33 @@ int inverters_inverter1setpoints_fields_file(FILE *buffer) {
 int inverters_to_string_from_id(enum CanInvertersMessageFrameId message_id, union CanInvertersMessages *messages, char *buffer) {
     switch (message_id) {
         case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS:
-            inverters_generalerrorbits_to_string(messages->generalerrorbits, buffer);
+            return inverters_generalerrorbits_to_string(messages->generalerrorbits, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB:
-            inverters_inverter4outboundb_to_string(messages->inverter4outboundb, buffer);
+            return inverters_inverter4outboundb_to_string(messages->inverter4outboundb, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB:
-            inverters_inverter3outboundb_to_string(messages->inverter3outboundb, buffer);
+            return inverters_inverter3outboundb_to_string(messages->inverter3outboundb, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB:
-            inverters_inverter2outboundb_to_string(messages->inverter2outboundb, buffer);
+            return inverters_inverter2outboundb_to_string(messages->inverter2outboundb, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA:
-            inverters_inverter4outbounda_to_string(messages->inverter4outbounda, buffer);
+            return inverters_inverter4outbounda_to_string(messages->inverter4outbounda, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA:
-            inverters_inverter3outbounda_to_string(messages->inverter3outbounda, buffer);
+            return inverters_inverter3outbounda_to_string(messages->inverter3outbounda, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA:
-            inverters_inverter2outbounda_to_string(messages->inverter2outbounda, buffer);
+            return inverters_inverter2outbounda_to_string(messages->inverter2outbounda, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND:
-            inverters_generaloutbound_to_string(messages->generaloutbound, buffer);
+            return inverters_generaloutbound_to_string(messages->generaloutbound, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB:
-            inverters_inverter1outboundb_to_string(messages->inverter1outboundb, buffer);
+            return inverters_inverter1outboundb_to_string(messages->inverter1outboundb, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA:
-            inverters_inverter1outbounda_to_string(messages->inverter1outbounda, buffer);
+            return inverters_inverter1outbounda_to_string(messages->inverter1outbounda, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS:
-            inverters_inverter4setpoints_to_string(messages->inverter4setpoints, buffer);
+            return inverters_inverter4setpoints_to_string(messages->inverter4setpoints, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS:
-            inverters_inverter3setpoints_to_string(messages->inverter3setpoints, buffer);
+            return inverters_inverter3setpoints_to_string(messages->inverter3setpoints, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS:
-            inverters_inverter2setpoints_to_string(messages->inverter2setpoints, buffer);
+            return inverters_inverter2setpoints_to_string(messages->inverter2setpoints, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS:
-            inverters_inverter1setpoints_to_string(messages->inverter1setpoints, buffer);
+            return inverters_inverter1setpoints_to_string(messages->inverter1setpoints, buffer);
         default:
             break;
     }
@@ -5170,33 +5704,33 @@ int inverters_to_string_from_id(enum CanInvertersMessageFrameId message_id, unio
 int inverters_to_string_file_from_id(enum CanInvertersMessageFrameId message_id, union CanInvertersMessages *messages, FILE *buffer) {
     switch (message_id) {
         case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS:
-            inverters_generalerrorbits_to_string_file(messages->generalerrorbits, buffer);
+            return inverters_generalerrorbits_to_string_file(messages->generalerrorbits, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB:
-            inverters_inverter4outboundb_to_string_file(messages->inverter4outboundb, buffer);
+            return inverters_inverter4outboundb_to_string_file(messages->inverter4outboundb, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB:
-            inverters_inverter3outboundb_to_string_file(messages->inverter3outboundb, buffer);
+            return inverters_inverter3outboundb_to_string_file(messages->inverter3outboundb, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB:
-            inverters_inverter2outboundb_to_string_file(messages->inverter2outboundb, buffer);
+            return inverters_inverter2outboundb_to_string_file(messages->inverter2outboundb, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA:
-            inverters_inverter4outbounda_to_string_file(messages->inverter4outbounda, buffer);
+            return inverters_inverter4outbounda_to_string_file(messages->inverter4outbounda, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA:
-            inverters_inverter3outbounda_to_string_file(messages->inverter3outbounda, buffer);
+            return inverters_inverter3outbounda_to_string_file(messages->inverter3outbounda, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA:
-            inverters_inverter2outbounda_to_string_file(messages->inverter2outbounda, buffer);
+            return inverters_inverter2outbounda_to_string_file(messages->inverter2outbounda, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND:
-            inverters_generaloutbound_to_string_file(messages->generaloutbound, buffer);
+            return inverters_generaloutbound_to_string_file(messages->generaloutbound, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB:
-            inverters_inverter1outboundb_to_string_file(messages->inverter1outboundb, buffer);
+            return inverters_inverter1outboundb_to_string_file(messages->inverter1outboundb, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA:
-            inverters_inverter1outbounda_to_string_file(messages->inverter1outbounda, buffer);
+            return inverters_inverter1outbounda_to_string_file(messages->inverter1outbounda, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS:
-            inverters_inverter4setpoints_to_string_file(messages->inverter4setpoints, buffer);
+            return inverters_inverter4setpoints_to_string_file(messages->inverter4setpoints, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS:
-            inverters_inverter3setpoints_to_string_file(messages->inverter3setpoints, buffer);
+            return inverters_inverter3setpoints_to_string_file(messages->inverter3setpoints, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS:
-            inverters_inverter2setpoints_to_string_file(messages->inverter2setpoints, buffer);
+            return inverters_inverter2setpoints_to_string_file(messages->inverter2setpoints, buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS:
-            inverters_inverter1setpoints_to_string_file(messages->inverter1setpoints, buffer);
+            return inverters_inverter1setpoints_to_string_file(messages->inverter1setpoints, buffer);
         default:
             break;
     }
@@ -5206,33 +5740,33 @@ int inverters_to_string_file_from_id(enum CanInvertersMessageFrameId message_id,
 int inverters_fields_file_from_id(enum CanInvertersMessageFrameId message_id, FILE *buffer) {
     switch (message_id) {
         case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS:
-            inverters_generalerrorbits_fields_file(buffer);
+            return inverters_generalerrorbits_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB:
-            inverters_inverter4outboundb_fields_file(buffer);
+            return inverters_inverter4outboundb_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB:
-            inverters_inverter3outboundb_fields_file(buffer);
+            return inverters_inverter3outboundb_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB:
-            inverters_inverter2outboundb_fields_file(buffer);
+            return inverters_inverter2outboundb_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA:
-            inverters_inverter4outbounda_fields_file(buffer);
+            return inverters_inverter4outbounda_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA:
-            inverters_inverter3outbounda_fields_file(buffer);
+            return inverters_inverter3outbounda_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA:
-            inverters_inverter2outbounda_fields_file(buffer);
+            return inverters_inverter2outbounda_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND:
-            inverters_generaloutbound_fields_file(buffer);
+            return inverters_generaloutbound_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB:
-            inverters_inverter1outboundb_fields_file(buffer);
+            return inverters_inverter1outboundb_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA:
-            inverters_inverter1outbounda_fields_file(buffer);
+            return inverters_inverter1outbounda_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS:
-            inverters_inverter4setpoints_fields_file(buffer);
+            return inverters_inverter4setpoints_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS:
-            inverters_inverter3setpoints_fields_file(buffer);
+            return inverters_inverter3setpoints_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS:
-            inverters_inverter2setpoints_fields_file(buffer);
+            return inverters_inverter2setpoints_fields_file(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS:
-            inverters_inverter1setpoints_fields_file(buffer);
+            return inverters_inverter1setpoints_fields_file(buffer);
         default:
             break;
     }
@@ -5242,33 +5776,33 @@ int inverters_fields_file_from_id(enum CanInvertersMessageFrameId message_id, FI
 int inverters_fields_from_id(enum CanInvertersMessageFrameId message_id, char *buffer) {
     switch (message_id) {
         case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS:
-            inverters_generalerrorbits_fields(buffer);
+            return inverters_generalerrorbits_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB:
-            inverters_inverter4outboundb_fields(buffer);
+            return inverters_inverter4outboundb_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB:
-            inverters_inverter3outboundb_fields(buffer);
+            return inverters_inverter3outboundb_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB:
-            inverters_inverter2outboundb_fields(buffer);
+            return inverters_inverter2outboundb_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA:
-            inverters_inverter4outbounda_fields(buffer);
+            return inverters_inverter4outbounda_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA:
-            inverters_inverter3outbounda_fields(buffer);
+            return inverters_inverter3outbounda_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA:
-            inverters_inverter2outbounda_fields(buffer);
+            return inverters_inverter2outbounda_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND:
-            inverters_generaloutbound_fields(buffer);
+            return inverters_generaloutbound_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB:
-            inverters_inverter1outboundb_fields(buffer);
+            return inverters_inverter1outboundb_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA:
-            inverters_inverter1outbounda_fields(buffer);
+            return inverters_inverter1outbounda_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS:
-            inverters_inverter4setpoints_fields(buffer);
+            return inverters_inverter4setpoints_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS:
-            inverters_inverter3setpoints_fields(buffer);
+            return inverters_inverter3setpoints_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS:
-            inverters_inverter2setpoints_fields(buffer);
+            return inverters_inverter2setpoints_fields(buffer);
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS:
-            inverters_inverter1setpoints_fields(buffer);
+            return inverters_inverter1setpoints_fields(buffer);
         default:
             break;
     }
