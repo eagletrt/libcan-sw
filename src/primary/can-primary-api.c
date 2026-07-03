@@ -1956,7 +1956,12 @@ int can_primary_api_serialize_from_id(
 int can_primary_api_deserialize_from_id(
     enum CanPrimaryMessageFrameId message_id,
     uint8_t *data,
-    union CanPrimaryMessages *dst_p) {
+    union CanPrimaryMessages *dst_p
+#ifdef LIBCAN_TIMESTAMP
+    ,
+    uint64_t timestamp
+#endif // LIBCAN_TIMESTAMP
+) {
     switch (message_id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_VERSION: {
             dst_p->telemetry_version.buildtime_s = int_unpack_right_shift_u32(data[0], 0U, 0xffU);
@@ -1967,10 +1972,16 @@ int can_primary_api_deserialize_from_id(
             dst_p->telemetry_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
             dst_p->telemetry_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
             dst_p->telemetry_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[7], 24U, 0xffU);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->telemetry_version.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRY_STATUS: {
             dst_p->telemetry_status.name = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->telemetry_status.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_VERSION: {
@@ -1982,14 +1993,23 @@ int can_primary_api_deserialize_from_id(
             dst_p->ecu_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
             dst_p->ecu_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
             dst_p->ecu_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[7], 24U, 0xffU);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->ecu_version.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_STATUS: {
             dst_p->ecu_status.name = int_unpack_right_shift_u8(data[0], 0U, 0x0fU);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->ecu_status.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_ECU_SET_HV_BMS_STATUS: {
             dst_p->ecu_set_hv_bms_status.targetstatus = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->ecu_set_hv_bms_status.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_VERSION: {
@@ -2001,10 +2021,16 @@ int can_primary_api_deserialize_from_id(
             dst_p->pedals_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
             dst_p->pedals_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
             dst_p->pedals_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[7], 24U, 0xffU);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->pedals_version.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_STATUS: {
             dst_p->pedals_status.name = int_unpack_right_shift_u8(data[0], 0U, 0x03U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->pedals_status.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_APPS: {
@@ -2017,6 +2043,9 @@ int can_primary_api_deserialize_from_id(
             uint8_t travelthird_pct_raw = {};
             travelthird_pct_raw |= int_unpack_right_shift_u8(data[2], 0U, 0xffU);
             dst_p->pedals_apps.travelthird_pct = prv_pedals_apps_travelthird_pct_decode(travelthird_pct_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->pedals_apps.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_THROTTLE: {
@@ -2024,6 +2053,9 @@ int can_primary_api_deserialize_from_id(
             travel_pct_raw |= int_unpack_right_shift_u8(data[0], 0U, 0xffU);
             dst_p->pedals_throttle.travel_pct = prv_pedals_throttle_travel_pct_decode(travel_pct_raw);
             dst_p->pedals_throttle.status = int_unpack_right_shift_u8(data[1], 0U, 0x03U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->pedals_throttle.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALS_BRAKE: {
@@ -2038,10 +2070,16 @@ int can_primary_api_deserialize_from_id(
             pressurerear_bar_raw |= int_unpack_right_shift_u16(data[3], 0U, 0xffU);
             pressurerear_bar_raw |= int_unpack_left_shift_u16(data[4], 8U, 0xffU);
             dst_p->pedals_brake.pressurerear_bar = prv_pedals_brake_pressurerear_bar_decode(pressurerear_bar_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->pedals_brake.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_STATUS: {
             dst_p->hv_bms_status.name = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->hv_bms_status.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_VERSION: {
@@ -2053,6 +2091,9 @@ int can_primary_api_deserialize_from_id(
             dst_p->hv_bms_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
             dst_p->hv_bms_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
             dst_p->hv_bms_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[7], 24U, 0xffU);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->hv_bms_version.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VERSION: {
@@ -2065,11 +2106,17 @@ int can_primary_api_deserialize_from_id(
             dst_p->hv_bms_cellboard_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
             dst_p->hv_bms_cellboard_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
             dst_p->hv_bms_cellboard_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[7], 24U, 0xffU);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->hv_bms_cellboard_version.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FLASH: {
             dst_p->hv_bms_flash.forward_bool = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
             dst_p->hv_bms_flash.cellboardid = int_unpack_right_shift_u8(data[0], 1U, 0x0eU);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->hv_bms_flash.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_MAINBOARD_TX: {
@@ -2172,6 +2219,9 @@ int can_primary_api_deserialize_from_id(
             dst_p->hv_bms_balancing_status.balancingcell15 = int_unpack_right_shift_u8(data[3], 4U, 0x10U);
             dst_p->hv_bms_balancing_status.balancingcell16 = int_unpack_right_shift_u8(data[3], 5U, 0x20U);
             dst_p->hv_bms_balancing_status.balancingcell17 = int_unpack_right_shift_u8(data[3], 6U, 0x40U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->hv_bms_balancing_status.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_TS_VOLTAGE: {
@@ -2187,6 +2237,9 @@ int can_primary_api_deserialize_from_id(
             bus_v_raw |= int_unpack_right_shift_u16(data[4], 0U, 0xffU);
             bus_v_raw |= int_unpack_left_shift_u16(data[5], 8U, 0xffU);
             dst_p->hv_bms_ts_voltage.bus_v = prv_hv_bms_ts_voltage_bus_v_decode(bus_v_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->hv_bms_ts_voltage.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES: {
@@ -2206,6 +2259,9 @@ int can_primary_api_deserialize_from_id(
             third_v_raw |= int_unpack_right_shift_u16(data[4], 3U, 0xf8U);
             third_v_raw |= int_unpack_left_shift_u16(data[5], 5U, 0x7fU);
             dst_p->hv_bms_cellboard_voltages.third_v = prv_hv_bms_cellboard_voltages_third_v_decode(third_v_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->hv_bms_cellboard_voltages.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_VOLTAGES_INFO: {
@@ -2225,6 +2281,9 @@ int can_primary_api_deserialize_from_id(
             average_v_raw |= int_unpack_right_shift_u16(data[6], 0U, 0xffU);
             average_v_raw |= int_unpack_left_shift_u16(data[7], 8U, 0xffU);
             dst_p->hv_bms_cellboard_voltages_info.average_v = prv_hv_bms_cellboard_voltages_info_average_v_decode(average_v_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->hv_bms_cellboard_voltages_info.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES: {
@@ -2249,6 +2308,9 @@ int can_primary_api_deserialize_from_id(
             fourth_c_raw |= int_unpack_left_shift_u16(data[6], 1U, 0xffU);
             fourth_c_raw |= int_unpack_left_shift_u16(data[7], 9U, 0x07U);
             dst_p->hv_bms_cellboard_temperatures.fourth_c = prv_hv_bms_cellboard_temperatures_fourth_c_decode(fourth_c_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->hv_bms_cellboard_temperatures.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CELLBOARD_TEMPERATURES_INFO: {
@@ -2264,6 +2326,9 @@ int can_primary_api_deserialize_from_id(
             average_c_raw |= int_unpack_right_shift_u16(data[4], 0U, 0xffU);
             average_c_raw |= int_unpack_left_shift_u16(data[5], 8U, 0xffU);
             dst_p->hv_bms_cellboard_temperatures_info.average_c = prv_hv_bms_cellboard_temperatures_info_average_c_decode(average_c_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->hv_bms_cellboard_temperatures_info.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_CURRENT: {
@@ -2273,6 +2338,9 @@ int can_primary_api_deserialize_from_id(
             current_a_raw |= int_unpack_left_shift_u32(data[2], 16U, 0xffU);
             current_a_raw |= int_unpack_left_shift_u32(data[3], 24U, 0xffU);
             dst_p->hv_bms_current.current_a = prv_hv_bms_current_current_a_decode(current_a_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->hv_bms_current.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_POWER: {
@@ -2282,6 +2350,9 @@ int can_primary_api_deserialize_from_id(
             power_kw_raw |= int_unpack_left_shift_u32(data[2], 16U, 0xffU);
             power_kw_raw |= int_unpack_left_shift_u32(data[3], 24U, 0xffU);
             dst_p->hv_bms_power.power_kw = prv_hv_bms_power_power_kw_decode(power_kw_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->hv_bms_power.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_IMD: {
@@ -2300,6 +2371,9 @@ int can_primary_api_deserialize_from_id(
             dst_p->hv_bms_imd.fault_bool = int_unpack_right_shift_u8(data[4], 3U, 0x08U);
             dst_p->hv_bms_imd.period_ms = int_unpack_right_shift_u8(data[4], 4U, 0xf0U);
             dst_p->hv_bms_imd.period_ms |= int_unpack_left_shift_u8(data[5], 4U, 0x0fU);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->hv_bms_imd.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_STATUS: {
@@ -2323,6 +2397,9 @@ int can_primary_api_deserialize_from_id(
             dst_p->hv_bms_feedback_status.sdin = int_unpack_right_shift_u8(data[2], 1U, 0x02U);
             dst_p->hv_bms_feedback_status.sdbms = int_unpack_right_shift_u8(data[2], 2U, 0x04U);
             dst_p->hv_bms_feedback_status.sdimd = int_unpack_right_shift_u8(data[2], 3U, 0x08U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->hv_bms_feedback_status.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_TS_VOLTAGE: {
@@ -2347,6 +2424,9 @@ int can_primary_api_deserialize_from_id(
             uint8_t tspover60v_v_raw = {};
             tspover60v_v_raw |= int_unpack_right_shift_u8(data[6], 0U, 0xffU);
             dst_p->hv_bms_feedback_ts_voltage.tspover60v_v = prv_hv_bms_feedback_ts_voltage_tspover60v_v_decode(tspover60v_v_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->hv_bms_feedback_ts_voltage.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_SD_VOLTAGE: {
@@ -2365,6 +2445,9 @@ int can_primary_api_deserialize_from_id(
             uint8_t sdimd_v_raw = {};
             sdimd_v_raw |= int_unpack_right_shift_u8(data[4], 0U, 0xffU);
             dst_p->hv_bms_feedback_sd_voltage.sdimd_v = prv_hv_bms_feedback_sd_voltage_sdimd_v_decode(sdimd_v_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->hv_bms_feedback_sd_voltage.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_FEEDBACK_MISC_VOLTAGE: {
@@ -2392,6 +2475,9 @@ int can_primary_api_deserialize_from_id(
             uint8_t checkmux_v_raw = {};
             checkmux_v_raw |= int_unpack_right_shift_u8(data[7], 0U, 0xffU);
             dst_p->hv_bms_feedback_misc_voltage.checkmux_v = prv_hv_bms_feedback_misc_voltage_checkmux_v_decode(checkmux_v_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->hv_bms_feedback_misc_voltage.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_HV_BMS_ERRORS: {
@@ -2410,6 +2496,9 @@ int can_primary_api_deserialize_from_id(
             dst_p->hv_bms_errors.feedbackcircuitry = int_unpack_right_shift_u8(data[1], 4U, 0x10U);
             dst_p->hv_bms_errors.eepromcommunication = int_unpack_right_shift_u8(data[1], 5U, 0x20U);
             dst_p->hv_bms_errors.eepromwrite = int_unpack_right_shift_u8(data[1], 6U, 0x40U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->hv_bms_errors.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_FLASH: {
@@ -2436,10 +2525,16 @@ int can_primary_api_deserialize_from_id(
             dst_p->steering_wheel_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
             dst_p->steering_wheel_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
             dst_p->steering_wheel_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[7], 24U, 0xffU);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->steering_wheel_version.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_ECU_STATUS: {
             dst_p->steering_wheel_set_ecu_status.targetstatus = int_unpack_right_shift_u8(data[0], 0U, 0x03U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->steering_wheel_set_ecu_status.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS: {
@@ -2447,6 +2542,9 @@ int can_primary_api_deserialize_from_id(
             dst_p->steering_wheel_set_hv_bms_balancing_status.threshold = int_unpack_right_shift_u16(data[0], 1U, 0xfeU);
             dst_p->steering_wheel_set_hv_bms_balancing_status.threshold |= int_unpack_left_shift_u16(data[1], 7U, 0xffU);
             dst_p->steering_wheel_set_hv_bms_balancing_status.threshold |= int_unpack_left_shift_u16(data[2], 15U, 0x01U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->steering_wheel_set_hv_bms_balancing_status.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
 
@@ -2482,11 +2580,21 @@ int can_primary_api_serialize_from_index(
 int can_primary_api_deserialize_from_index(
     enum CanPrimaryMessageIndex message_index,
     uint8_t *data,
-    union CanPrimaryMessages *dst_p) {
+    union CanPrimaryMessages *dst_p
+#ifdef LIBCAN_TIMESTAMP
+    ,
+    uint64_t timestamp
+#endif // LIBCAN_TIMESTAMP
+) {
     int id = can_primary_api_id_from_index(message_index);
     if (id < 0)
         return -1;
-    return can_primary_api_deserialize_from_id((enum CanPrimaryMessageFrameId)id, data, dst_p);
+    return can_primary_api_deserialize_from_id((enum CanPrimaryMessageFrameId)id, data, dst_p
+#ifdef LIBCAN_TIMESTAMP
+                                               ,
+                                               timestamp
+#endif // LIBCAN_TIMESTAMP
+    );
 }
 
 /*! @} */

@@ -709,10 +709,18 @@ int can_bms_api_serialize_from_id(
 int can_bms_api_deserialize_from_id(
     enum CanBmsMessageFrameId message_id,
     uint8_t *data,
-    union CanBmsMessages *dst_p) {
+    union CanBmsMessages *dst_p
+#ifdef LIBCAN_TIMESTAMP
+    ,
+    uint64_t timestamp
+#endif // LIBCAN_TIMESTAMP
+) {
     switch (message_id) {
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_FLASH: {
             dst_p->cellboard_flash.id = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->cellboard_flash.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_OPENBLT_TX_0: {
@@ -785,6 +793,9 @@ int can_bms_api_deserialize_from_id(
             dst_p->cellboard_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
             dst_p->cellboard_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
             dst_p->cellboard_version.canlibbuildtime_s |= int_unpack_left_shift_u32(data[7], 24U, 0xffU);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->cellboard_version.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES: {
@@ -804,6 +815,9 @@ int can_bms_api_deserialize_from_id(
             third_v_raw |= int_unpack_right_shift_u16(data[4], 3U, 0xf8U);
             third_v_raw |= int_unpack_left_shift_u16(data[5], 5U, 0x7fU);
             dst_p->cellboard_voltages.third_v = prv_cellboard_voltages_third_v_decode(third_v_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->cellboard_voltages.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_VOLTAGES_INFO: {
@@ -821,6 +835,9 @@ int can_bms_api_deserialize_from_id(
             average_v_raw |= int_unpack_right_shift_u16(data[3], 3U, 0xf8U);
             average_v_raw |= int_unpack_left_shift_u16(data[4], 5U, 0x7fU);
             dst_p->cellboard_voltages_info.average_v = prv_cellboard_voltages_info_average_v_decode(average_v_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->cellboard_voltages_info.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES: {
@@ -845,6 +862,9 @@ int can_bms_api_deserialize_from_id(
             fourth_c_raw |= int_unpack_left_shift_u16(data[6], 1U, 0xffU);
             fourth_c_raw |= int_unpack_left_shift_u16(data[7], 9U, 0x07U);
             dst_p->cellboard_temperatures.fourth_c = prv_cellboard_temperatures_fourth_c_decode(fourth_c_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->cellboard_temperatures.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_TEMPERATURES_INFO: {
@@ -862,6 +882,9 @@ int can_bms_api_deserialize_from_id(
             average_c_raw |= int_unpack_right_shift_u16(data[3], 3U, 0xf8U);
             average_c_raw |= int_unpack_left_shift_u16(data[4], 5U, 0x7fU);
             dst_p->cellboard_temperatures_info.average_c = prv_cellboard_temperatures_info_average_c_decode(average_c_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->cellboard_temperatures_info.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_SET_BALANCING_STATUS: {
@@ -870,6 +893,9 @@ int can_bms_api_deserialize_from_id(
             dst_p->cellboard_set_balancing_status.threshold = int_unpack_right_shift_u16(data[2], 0U, 0xffU);
             dst_p->cellboard_set_balancing_status.threshold |= int_unpack_left_shift_u16(data[3], 8U, 0xffU);
             dst_p->cellboard_set_balancing_status.balancingstatus = int_unpack_right_shift_u8(data[4], 0U, 0x01U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->cellboard_set_balancing_status.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_BMS_MESSAGE_FRAME_ID_CELLBOARD_BOARD_STATUS: {
@@ -902,6 +928,9 @@ int can_bms_api_deserialize_from_id(
             dst_p->cellboard_board_status.balancingcell15 = int_unpack_right_shift_u8(data[3], 4U, 0x10U);
             dst_p->cellboard_board_status.balancingcell16 = int_unpack_right_shift_u8(data[3], 5U, 0x20U);
             dst_p->cellboard_board_status.balancingcell17 = int_unpack_right_shift_u8(data[3], 6U, 0x40U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->cellboard_board_status.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
 
@@ -937,11 +966,21 @@ int can_bms_api_serialize_from_index(
 int can_bms_api_deserialize_from_index(
     enum CanBmsMessageIndex message_index,
     uint8_t *data,
-    union CanBmsMessages *dst_p) {
+    union CanBmsMessages *dst_p
+#ifdef LIBCAN_TIMESTAMP
+    ,
+    uint64_t timestamp
+#endif // LIBCAN_TIMESTAMP
+) {
     int id = can_bms_api_id_from_index(message_index);
     if (id < 0)
         return -1;
-    return can_bms_api_deserialize_from_id((enum CanBmsMessageFrameId)id, data, dst_p);
+    return can_bms_api_deserialize_from_id((enum CanBmsMessageFrameId)id, data, dst_p
+#ifdef LIBCAN_TIMESTAMP
+                                           ,
+                                           timestamp
+#endif // LIBCAN_TIMESTAMP
+    );
 }
 
 /*! @} */

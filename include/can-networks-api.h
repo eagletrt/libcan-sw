@@ -33,7 +33,12 @@ int can_networks_api_serialize(enum CanNetworkName network_name, uint16_t messag
  * \param[out] dst_p A pointer to the union of all the network message unions
  * \return 0 if successful, -1 if the network's name is invalid or a negative value if an error occourred
  */
-int can_networks_api_deserialize(enum CanNetworkName network_name, uint16_t message_id, uint8_t *data, union CanNetworkMessage *dst_p);
+int can_networks_api_deserialize(enum CanNetworkName network_name, uint16_t message_id, uint8_t *data, union CanNetworkMessage *dst_p
+#ifdef LIBCAN_TIMESTAMP
+                                 ,
+                                 uint64_t timestamp
+#endif // LIBCAN_TIMESTAMP
+);
 
 #ifdef __cplusplus
 }

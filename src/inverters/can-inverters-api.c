@@ -1590,7 +1590,12 @@ int can_inverters_api_serialize_from_id(
 int can_inverters_api_deserialize_from_id(
     enum CanInvertersMessageFrameId message_id,
     uint8_t *data,
-    union CanInvertersMessages *dst_p) {
+    union CanInvertersMessages *dst_p
+#ifdef LIBCAN_TIMESTAMP
+    ,
+    uint64_t timestamp
+#endif // LIBCAN_TIMESTAMP
+) {
     switch (message_id) {
         case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS: {
             dst_p->generalerrorbits.err_controldisabled = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
@@ -1643,6 +1648,9 @@ int can_inverters_api_deserialize_from_id(
             dst_p->generalerrorbits.err_inverter2_internal_fault = int_unpack_right_shift_u8(data[7], 5U, 0x20U);
             dst_p->generalerrorbits.err_inverter3_internal_fault = int_unpack_right_shift_u8(data[7], 6U, 0x40U);
             dst_p->generalerrorbits.err_inverter4_internal_fault = int_unpack_right_shift_u8(data[7], 7U, 0x80U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->generalerrorbits.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB: {
@@ -1666,6 +1674,9 @@ int can_inverters_api_deserialize_from_id(
             speedactual_raw |= int_unpack_right_shift_u16(data[6], 0U, 0xffU);
             speedactual_raw |= int_unpack_left_shift_u16(data[7], 8U, 0xffU);
             dst_p->inverter4outboundb.speedactual = (int16_t)speedactual_raw;
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->inverter4outboundb.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB: {
@@ -1689,6 +1700,9 @@ int can_inverters_api_deserialize_from_id(
             speedactual_raw |= int_unpack_right_shift_u16(data[6], 0U, 0xffU);
             speedactual_raw |= int_unpack_left_shift_u16(data[7], 8U, 0xffU);
             dst_p->inverter3outboundb.speedactual = (int16_t)speedactual_raw;
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->inverter3outboundb.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB: {
@@ -1712,6 +1726,9 @@ int can_inverters_api_deserialize_from_id(
             speedactual_raw |= int_unpack_right_shift_u16(data[6], 0U, 0xffU);
             speedactual_raw |= int_unpack_left_shift_u16(data[7], 8U, 0xffU);
             dst_p->inverter2outboundb.speedactual = (int16_t)speedactual_raw;
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->inverter2outboundb.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA: {
@@ -1738,6 +1755,9 @@ int can_inverters_api_deserialize_from_id(
             temperaturepowerswitches_raw |= int_unpack_right_shift_u16(data[6], 4U, 0xf0U);
             temperaturepowerswitches_raw |= int_unpack_left_shift_u16(data[7], 4U, 0xffU);
             dst_p->inverter4outbounda.temperaturepowerswitches = prv_inverter4outbounda_temperaturepowerswitches_decode(temperaturepowerswitches_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->inverter4outbounda.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA: {
@@ -1764,6 +1784,9 @@ int can_inverters_api_deserialize_from_id(
             temperaturepowerswitches_raw |= int_unpack_right_shift_u16(data[6], 4U, 0xf0U);
             temperaturepowerswitches_raw |= int_unpack_left_shift_u16(data[7], 4U, 0xffU);
             dst_p->inverter3outbounda.temperaturepowerswitches = prv_inverter3outbounda_temperaturepowerswitches_decode(temperaturepowerswitches_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->inverter3outbounda.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA: {
@@ -1790,6 +1813,9 @@ int can_inverters_api_deserialize_from_id(
             temperaturepowerswitches_raw |= int_unpack_right_shift_u16(data[6], 4U, 0xf0U);
             temperaturepowerswitches_raw |= int_unpack_left_shift_u16(data[7], 4U, 0xffU);
             dst_p->inverter2outbounda.temperaturepowerswitches = prv_inverter2outbounda_temperaturepowerswitches_decode(temperaturepowerswitches_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->inverter2outbounda.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND: {
@@ -1809,6 +1835,9 @@ int can_inverters_api_deserialize_from_id(
             dst_p->generaloutbound.dclinkgood34 = int_unpack_right_shift_u8(data[6], 1U, 0x02U);
             dst_p->generaloutbound.mirrorcontrolenable = int_unpack_right_shift_u8(data[6], 2U, 0x04U);
             dst_p->generaloutbound.mirrorcontroldisable = int_unpack_right_shift_u8(data[6], 3U, 0x08U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->generaloutbound.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB: {
@@ -1832,6 +1861,9 @@ int can_inverters_api_deserialize_from_id(
             speedactual_raw |= int_unpack_right_shift_u16(data[6], 0U, 0xffU);
             speedactual_raw |= int_unpack_left_shift_u16(data[7], 8U, 0xffU);
             dst_p->inverter1outboundb.speedactual = (int16_t)speedactual_raw;
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->inverter1outboundb.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA: {
@@ -1858,6 +1890,9 @@ int can_inverters_api_deserialize_from_id(
             temperaturepowerswitches_raw |= int_unpack_right_shift_u16(data[6], 4U, 0xf0U);
             temperaturepowerswitches_raw |= int_unpack_left_shift_u16(data[7], 4U, 0xffU);
             dst_p->inverter1outbounda.temperaturepowerswitches = prv_inverter1outbounda_temperaturepowerswitches_decode(temperaturepowerswitches_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->inverter1outbounda.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS: {
@@ -1878,6 +1913,9 @@ int can_inverters_api_deserialize_from_id(
             torquelimitnegative_raw |= int_unpack_right_shift_u16(data[6], 0U, 0xffU);
             torquelimitnegative_raw |= int_unpack_left_shift_u16(data[7], 8U, 0xffU);
             dst_p->inverter4setpoints.torquelimitnegative = prv_inverter4setpoints_torquelimitnegative_decode(torquelimitnegative_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->inverter4setpoints.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS: {
@@ -1898,6 +1936,9 @@ int can_inverters_api_deserialize_from_id(
             torquelimitnegative_raw |= int_unpack_right_shift_u16(data[6], 0U, 0xffU);
             torquelimitnegative_raw |= int_unpack_left_shift_u16(data[7], 8U, 0xffU);
             dst_p->inverter3setpoints.torquelimitnegative = prv_inverter3setpoints_torquelimitnegative_decode(torquelimitnegative_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->inverter3setpoints.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS: {
@@ -1918,6 +1959,9 @@ int can_inverters_api_deserialize_from_id(
             torquelimitnegative_raw |= int_unpack_right_shift_u16(data[6], 0U, 0xffU);
             torquelimitnegative_raw |= int_unpack_left_shift_u16(data[7], 8U, 0xffU);
             dst_p->inverter2setpoints.torquelimitnegative = prv_inverter2setpoints_torquelimitnegative_decode(torquelimitnegative_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->inverter2setpoints.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS: {
@@ -1938,6 +1982,9 @@ int can_inverters_api_deserialize_from_id(
             torquelimitnegative_raw |= int_unpack_right_shift_u16(data[6], 0U, 0xffU);
             torquelimitnegative_raw |= int_unpack_left_shift_u16(data[7], 8U, 0xffU);
             dst_p->inverter1setpoints.torquelimitnegative = prv_inverter1setpoints_torquelimitnegative_decode(torquelimitnegative_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->inverter1setpoints.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
             return 0;
         }
 
@@ -1973,11 +2020,21 @@ int can_inverters_api_serialize_from_index(
 int can_inverters_api_deserialize_from_index(
     enum CanInvertersMessageIndex message_index,
     uint8_t *data,
-    union CanInvertersMessages *dst_p) {
+    union CanInvertersMessages *dst_p
+#ifdef LIBCAN_TIMESTAMP
+    ,
+    uint64_t timestamp
+#endif // LIBCAN_TIMESTAMP
+) {
     int id = can_inverters_api_id_from_index(message_index);
     if (id < 0)
         return -1;
-    return can_inverters_api_deserialize_from_id((enum CanInvertersMessageFrameId)id, data, dst_p);
+    return can_inverters_api_deserialize_from_id((enum CanInvertersMessageFrameId)id, data, dst_p
+#ifdef LIBCAN_TIMESTAMP
+                                                 ,
+                                                 timestamp
+#endif // LIBCAN_TIMESTAMP
+    );
 }
 
 /*! @} */

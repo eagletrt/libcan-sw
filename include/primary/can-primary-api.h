@@ -65,7 +65,13 @@ int can_primary_api_serialize_from_index(
 int can_primary_api_deserialize_from_index(
     enum CanPrimaryMessageIndex message_index,
     uint8_t *data,
-    union CanPrimaryMessages *dst_p);
+    union CanPrimaryMessages *dst_p
+#ifdef LIBCAN_TIMESTAMP
+    ,
+    uint64_t timestamp
+#endif // LIBCAN_TIMESTAMP
+
+);
 
 /*!
  * \brief Serialize message from index to byte array
@@ -91,7 +97,13 @@ int can_primary_api_serialize_from_id(
 int can_primary_api_deserialize_from_id(
     enum CanPrimaryMessageFrameId message_id,
     uint8_t *data,
-    union CanPrimaryMessages *dst_p);
+    union CanPrimaryMessages *dst_p
+#ifdef LIBCAN_TIMESTAMP
+    ,
+    uint64_t timestamp
+#endif // LIBCAN_TIMESTAMP
+
+);
 
 #ifdef __cplusplus
 }

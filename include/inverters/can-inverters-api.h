@@ -65,7 +65,13 @@ int can_inverters_api_serialize_from_index(
 int can_inverters_api_deserialize_from_index(
     enum CanInvertersMessageIndex message_index,
     uint8_t *data,
-    union CanInvertersMessages *dst_p);
+    union CanInvertersMessages *dst_p
+#ifdef LIBCAN_TIMESTAMP
+    ,
+    uint64_t timestamp
+#endif // LIBCAN_TIMESTAMP
+
+);
 
 /*!
  * \brief Serialize message from index to byte array
@@ -91,7 +97,13 @@ int can_inverters_api_serialize_from_id(
 int can_inverters_api_deserialize_from_id(
     enum CanInvertersMessageFrameId message_id,
     uint8_t *data,
-    union CanInvertersMessages *dst_p);
+    union CanInvertersMessages *dst_p
+#ifdef LIBCAN_TIMESTAMP
+    ,
+    uint64_t timestamp
+#endif // LIBCAN_TIMESTAMP
+
+);
 
 #ifdef __cplusplus
 }

@@ -15,14 +15,34 @@ int can_networks_api_serialize(enum CanNetworkName network_name, uint16_t messag
     }
 }
 
-int can_networks_api_deserialize(enum CanNetworkName network_name, uint16_t message_id, uint8_t *data, union CanNetworkMessage *dst_p) {
+int can_networks_api_deserialize(enum CanNetworkName network_name, uint16_t message_id, uint8_t *data, union CanNetworkMessage *dst_p
+#ifdef LIBCAN_TIMESTAMP
+                                 ,
+                                 uint64_t timestamp
+#endif // LIBCAN_TIMESTAMP
+) {
     switch (network_name) {
         case CAN_NETWORK_NAME_INVERTERS:
-            return can_inverters_api_deserialize_from_id((enum CanInvertersMessageFrameId)message_id, data, &(dst_p->can_inverters_message));
+            return can_inverters_api_deserialize_from_id((enum CanInvertersMessageFrameId)message_id, data, &(dst_p->can_inverters_message
+#ifdef LIBCAN_TIMESTAMP
+                                                                                                              ,
+                                                                                                              timestamp
+#endif // LIBCAN_TIMESTAMP
+                                                                                                              ));
         case CAN_NETWORK_NAME_PRIMARY:
-            return can_primary_api_deserialize_from_id((enum CanPrimaryMessageFrameId)message_id, data, &(dst_p->can_primary_message));
+            return can_primary_api_deserialize_from_id((enum CanPrimaryMessageFrameId)message_id, data, &(dst_p->can_primary_message
+#ifdef LIBCAN_TIMESTAMP
+                                                                                                          ,
+                                                                                                          timestamp
+#endif // LIBCAN_TIMESTAMP
+                                                                                                          ));
         case CAN_NETWORK_NAME_BMS:
-            return can_bms_api_deserialize_from_id((enum CanBmsMessageFrameId)message_id, data, &(dst_p->can_bms_message));
+            return can_bms_api_deserialize_from_id((enum CanBmsMessageFrameId)message_id, data, &(dst_p->can_bms_message
+#ifdef LIBCAN_TIMESTAMP
+                                                                                                  ,
+                                                                                                  timestamp
+#endif // LIBCAN_TIMESTAMP
+                                                                                                  ));
         default:
             return -1;
     }
