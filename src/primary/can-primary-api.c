@@ -368,7 +368,7 @@ prv_pedals_brake_travel_pct_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_pedals_brake_pressurefront_bar_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 0.0f);
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 100.0f);
     return (uint16_t)roundf(clamped / 0.001f);
 }
 /*!
@@ -379,7 +379,7 @@ prv_pedals_brake_pressurefront_bar_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_pedals_brake_pressurerear_bar_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 0.0f);
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 100.0f);
     return (uint16_t)roundf(clamped / 0.001f);
 }
 /*!

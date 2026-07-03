@@ -178,8 +178,8 @@
 #define PRIMARY_NETWORK_TEST_PEDALS_THROTTLE_TRAVEL_PCT_MAX (1.0f)
 #define PRIMARY_NETWORK_TEST_PEDALS_THROTTLE_STATUS_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_PEDALS_BRAKE_TRAVEL_PCT_MAX (1.0f)
-#define PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_MAX (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
-#define PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_MAX (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_MAX (100.0f)
+#define PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_MAX (100.0f)
 #define PRIMARY_NETWORK_TEST_HV_BMS_STATUS_NAME_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_HV_BMS_VERSION_BUILDTIME_S_MAX (static_cast<uint32_t>(4294967295))
 #define PRIMARY_NETWORK_TEST_HV_BMS_VERSION_CANLIBBUILDTIME_S_MAX (static_cast<uint32_t>(4294967295))
@@ -1354,6 +1354,12 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
                 PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
+     PedalsBrakePressurefrontBarEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_pedals_brake_pressurefront_bar_decode(prv_pedals_brake_pressurefront_bar_encode(PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_MAX + 0.001f)),
+                PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_MAX,
+                PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
      PedalsBrakePressurerearBarEncodeDecodeMinimumTest) {
     EXPECT_NEAR(prv_pedals_brake_pressurerear_bar_decode(prv_pedals_brake_pressurerear_bar_encode(PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_MIN)),
                 PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_MIN,
@@ -1362,6 +1368,12 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      PedalsBrakePressurerearBarEncodeDecodeMaximumTest) {
     EXPECT_NEAR(prv_pedals_brake_pressurerear_bar_decode(prv_pedals_brake_pressurerear_bar_encode(PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_MAX)),
+                PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_MAX,
+                PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     PedalsBrakePressurerearBarEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_pedals_brake_pressurerear_bar_decode(prv_pedals_brake_pressurerear_bar_encode(PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_MAX + 0.001f)),
                 PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_MAX,
                 PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_TOLERANCE);
 }
@@ -3067,6 +3079,10 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->pedals_brake.travel_pct =
         PRIMARY_NETWORK_TEST_PEDALS_BRAKE_TRAVEL_PCT_MAX + 0.01f;
+    u1->pedals_brake.pressurefront_bar =
+        PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_MAX + 0.001f;
+    u1->pedals_brake.pressurerear_bar =
+        PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_MAX + 0.001f;
 
     uint8_t *dst_p = new uint8_t[5];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALS_BRAKE, u1, dst_p);
@@ -3076,6 +3092,12 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     EXPECT_NEAR(u2->pedals_brake.travel_pct,
                 PRIMARY_NETWORK_TEST_PEDALS_BRAKE_TRAVEL_PCT_MAX,
                 PRIMARY_NETWORK_TEST_PEDALS_BRAKE_TRAVEL_PCT_TOLERANCE);
+    EXPECT_NEAR(u2->pedals_brake.pressurefront_bar,
+                PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_MAX,
+                PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_TOLERANCE);
+    EXPECT_NEAR(u2->pedals_brake.pressurerear_bar,
+                PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_MAX,
+                PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_TOLERANCE);
 
     delete u2;
     delete[] dst_p;

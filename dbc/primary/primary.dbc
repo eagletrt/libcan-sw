@@ -71,8 +71,8 @@ BO_ 409 PEDALS_THROTTLE: 2 Pedals
 
 BO_ 410 PEDALS_BRAKE: 5 Pedals
  SG_ travel_pct : 0|8@1+ (0.01,0) [0|1] "pct"  Vector__XXX
- SG_ pressureFront_bar : 8|16@1+ (0.001,0) [0|0] "bar"  Vector__XXX
- SG_ pressureRear_bar : 24|16@1+ (0.001,0) [0|0] "bar"  Vector__XXX
+ SG_ pressureFront_bar : 8|16@1+ (0.001,0) [0|100] "bar"  Vector__XXX
+ SG_ pressureRear_bar : 24|16@1+ (0.001,0) [0|100] "bar"  Vector__XXX
 
 BO_ 411 HV_BMS_STATUS: 1 HvBms
  SG_ name : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
