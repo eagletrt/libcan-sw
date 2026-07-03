@@ -773,7 +773,7 @@ struct CAN_PACKING CanPrimaryPedalsApps {
  *
  * \details None [pct]
  *
- *  Scale: 0.01, Offset: None
+ *  Scale: 0.00392156862745098, Offset: 0.0
  */
     float travelfirst_pct;
 
@@ -782,7 +782,7 @@ struct CAN_PACKING CanPrimaryPedalsApps {
  *
  * \details None [pct]
  *
- *  Scale: 0.01, Offset: None
+ *  Scale: 0.00392156862745098, Offset: 0.0
  */
     float travelsecond_pct;
 
@@ -791,7 +791,7 @@ struct CAN_PACKING CanPrimaryPedalsApps {
  *
  * \details None [pct]
  *
- *  Scale: 0.01, Offset: None
+ *  Scale: 0.00392156862745098, Offset: 0.0
  */
     float travelthird_pct;
 #ifdef LIBCAN_TIMESTAMP
@@ -811,7 +811,7 @@ struct CAN_PACKING CanPrimaryPedalsThrottle {
  *
  * \details None [pct]
  *
- *  Scale: 0.01, Offset: None
+ *  Scale: 0.00392156862745098, Offset: 0.0
  */
     float travel_pct;
 
@@ -838,7 +838,7 @@ struct CAN_PACKING CanPrimaryPedalsBrake {
  *
  * \details None [pct]
  *
- *  Scale: 0.01, Offset: None
+ *  Scale: 0.00392156862745098, Offset: 0.0
  */
     float travel_pct;
 
@@ -847,7 +847,7 @@ struct CAN_PACKING CanPrimaryPedalsBrake {
  *
  * \details None [bar]
  *
- *  Scale: 0.001, Offset: None
+ *  Scale: 0.0015259021896696422, Offset: 0.0
  */
     float pressurefront_bar;
 
@@ -856,7 +856,7 @@ struct CAN_PACKING CanPrimaryPedalsBrake {
  *
  * \details None [bar]
  *
- *  Scale: 0.001, Offset: None
+ *  Scale: 0.0015259021896696422, Offset: 0.0
  */
     float pressurerear_bar;
 #ifdef LIBCAN_TIMESTAMP
@@ -1450,7 +1450,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardVoltages {
  *
  * \details None [V]
  *
- *  Scale: 0.001, Offset: None
+ *  Scale: 0.001221001221001221, Offset: 0.0
  */
     float first_v;
 
@@ -1459,7 +1459,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardVoltages {
  *
  * \details None [V]
  *
- *  Scale: 0.001, Offset: None
+ *  Scale: 0.001221001221001221, Offset: 0.0
  */
     float second_v;
 
@@ -1468,7 +1468,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardVoltages {
  *
  * \details None [V]
  *
- *  Scale: 0.001, Offset: None
+ *  Scale: 0.001221001221001221, Offset: 0.0
  */
     float third_v;
 #ifdef LIBCAN_TIMESTAMP
@@ -1488,7 +1488,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardVoltagesInfo {
  *
  * \details None [V]
  *
- *  Scale: 0.001, Offset: None
+ *  Scale: 7.629510948348211e-05, Offset: 0.0
  */
     float max_v;
 
@@ -1497,7 +1497,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardVoltagesInfo {
  *
  * \details None [V]
  *
- *  Scale: 0.001, Offset: None
+ *  Scale: 7.629510948348211e-05, Offset: 0.0
  */
     float min_v;
 
@@ -1515,7 +1515,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardVoltagesInfo {
  *
  * \details None [V]
  *
- *  Scale: 0.001, Offset: None
+ *  Scale: 7.629510948348211e-05, Offset: 0.0
  */
     float average_v;
 #ifdef LIBCAN_TIMESTAMP
@@ -1549,7 +1549,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardTemperatures {
  *
  * \details None [C]
  *
- *  Scale: 0.1, Offset: None
+ *  Scale: 0.02442002442002442, Offset: -20.0
  */
     float first_c;
 
@@ -1558,7 +1558,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardTemperatures {
  *
  * \details None [C]
  *
- *  Scale: 0.1, Offset: None
+ *  Scale: 0.02442002442002442, Offset: -20.0
  */
     float second_c;
 
@@ -1567,7 +1567,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardTemperatures {
  *
  * \details None [C]
  *
- *  Scale: 0.1, Offset: None
+ *  Scale: 0.02442002442002442, Offset: -20.0
  */
     float third_c;
 
@@ -1576,7 +1576,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardTemperatures {
  *
  * \details None [C]
  *
- *  Scale: 0.1, Offset: None
+ *  Scale: 0.02442002442002442, Offset: -20.0
  */
     float fourth_c;
 #ifdef LIBCAN_TIMESTAMP
@@ -1596,7 +1596,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardTemperaturesInfo {
  *
  * \details None [C]
  *
- *  Scale: 0.1, Offset: None
+ *  Scale: 0.0015259021896696422, Offset: -20.0
  */
     float max_c;
 
@@ -1605,7 +1605,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardTemperaturesInfo {
  *
  * \details None [C]
  *
- *  Scale: 0.1, Offset: None
+ *  Scale: 0.0015259021896696422, Offset: -20.0
  */
     float min_c;
 
@@ -1614,7 +1614,7 @@ struct CAN_PACKING CanPrimaryHvBmsCellboardTemperaturesInfo {
  *
  * \details None [C]
  *
- *  Scale: 0.1, Offset: None
+ *  Scale: 0.0015259021896696422, Offset: -20.0
  */
     float average_c;
 #ifdef LIBCAN_TIMESTAMP
@@ -1634,7 +1634,7 @@ struct CAN_PACKING CanPrimaryHvBmsCurrent {
  *
  * \details None [A]
  *
- *  Scale: 0.001, Offset: None
+ *  Scale: 4.0512532005205874e-08, Offset: -39.0
  */
     float current_a;
 #ifdef LIBCAN_TIMESTAMP
@@ -1690,7 +1690,7 @@ struct CAN_PACKING CanPrimaryHvBmsImd {
  *
  * \details None [pct]
  *
- *  Scale: 0.01, Offset: None
+ *  Scale: 0.00392156862745098, Offset: 0.0
  */
     float dutycycle_pct;
 

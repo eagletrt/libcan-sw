@@ -61,18 +61,18 @@ BO_ 1229 PEDALS_STATUS: 1 Pedals
  SG_ name : 0|2@1+ (1,0) [0|0] ""  Vector__XXX
 
 BO_ 1639 PEDALS_APPS: 3 Pedals
- SG_ travelFirst_pct : 0|8@1+ (0.01,0) [0|1] "pct"  Vector__XXX
- SG_ travelSecond_pct : 8|8@1+ (0.01,0) [0|1] "pct"  Vector__XXX
- SG_ travelThird_pct : 16|8@1+ (0.01,0) [0|1] "pct"  Vector__XXX
+ SG_ travelFirst_pct : 0|8@1+ (0.00392156862745098,0) [0|1] "pct"  Vector__XXX
+ SG_ travelSecond_pct : 8|8@1+ (0.00392156862745098,0) [0|1] "pct"  Vector__XXX
+ SG_ travelThird_pct : 16|8@1+ (0.00392156862745098,0) [0|1] "pct"  Vector__XXX
 
 BO_ 409 PEDALS_THROTTLE: 2 Pedals
- SG_ travel_pct : 0|8@1+ (0.01,0) [0|1] "pct"  Vector__XXX
+ SG_ travel_pct : 0|8@1+ (0.00392156862745098,0) [0|1] "pct"  Vector__XXX
  SG_ status : 8|2@1+ (1,0) [0|0] ""  Vector__XXX
 
 BO_ 410 PEDALS_BRAKE: 5 Pedals
- SG_ travel_pct : 0|8@1+ (0.01,0) [0|1] "pct"  Vector__XXX
- SG_ pressureFront_bar : 8|16@1+ (0.001,0) [0|100] "bar"  Vector__XXX
- SG_ pressureRear_bar : 24|16@1+ (0.001,0) [0|100] "bar"  Vector__XXX
+ SG_ travel_pct : 0|8@1+ (0.00392156862745098,0) [0|1] "pct"  Vector__XXX
+ SG_ pressureFront_bar : 8|16@1+ (0.0015259021896696422,0) [0|100] "bar"  Vector__XXX
+ SG_ pressureRear_bar : 24|16@1+ (0.0015259021896696422,0) [0|100] "bar"  Vector__XXX
 
 BO_ 411 HV_BMS_STATUS: 1 HvBms
  SG_ name : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
@@ -157,31 +157,31 @@ BO_ 413 HV_BMS_TS_VOLTAGE: 6 HvBms
 BO_ 414 HV_BMS_CELLBOARD_VOLTAGES: 6 HvBms
  SG_ cellboardId : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
  SG_ startIndex : 3|8@1+ (1,0) [0|255] ""  Vector__XXX
- SG_ first_V : 11|12@1+ (0.001,0) [0|5] "V"  Vector__XXX
- SG_ second_V : 23|12@1+ (0.001,0) [0|5] "V"  Vector__XXX
- SG_ third_V : 35|12@1+ (0.001,0) [0|5] "V"  Vector__XXX
+ SG_ first_V : 11|12@1+ (0.001221001221001221,0) [0|5] "V"  Vector__XXX
+ SG_ second_V : 23|12@1+ (0.001221001221001221,0) [0|5] "V"  Vector__XXX
+ SG_ third_V : 35|12@1+ (0.001221001221001221,0) [0|5] "V"  Vector__XXX
 
 BO_ 415 HV_BMS_CELLBOARD_VOLTAGES_INFO: 8 HvBms
- SG_ max_V : 0|16@1+ (0.001,0) [0|5] "V"  Vector__XXX
- SG_ min_V : 16|16@1+ (0.001,0) [0|5] "V"  Vector__XXX
+ SG_ max_V : 0|16@1+ (7.629510948348211e-05,0) [0|5] "V"  Vector__XXX
+ SG_ min_V : 16|16@1+ (7.629510948348211e-05,0) [0|5] "V"  Vector__XXX
  SG_ delta_V : 32|16@1+ (0.007019150072480354,0) [0|460] "V"  Vector__XXX
- SG_ average_V : 48|16@1+ (0.001,0) [0|5] "V"  Vector__XXX
+ SG_ average_V : 48|16@1+ (7.629510948348211e-05,0) [0|5] "V"  Vector__XXX
 
 BO_ 416 HV_BMS_CELLBOARD_TEMPERATURES: 8 HvBms
  SG_ cellboardId : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
  SG_ startIndex : 3|8@1+ (1,0) [0|255] ""  Vector__XXX
- SG_ first_C : 11|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
- SG_ second_C : 23|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
- SG_ third_C : 35|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
- SG_ fourth_C : 47|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
+ SG_ first_C : 11|12@1+ (0.02442002442002442,-20) [-20|80] "C"  Vector__XXX
+ SG_ second_C : 23|12@1+ (0.02442002442002442,-20) [-20|80] "C"  Vector__XXX
+ SG_ third_C : 35|12@1+ (0.02442002442002442,-20) [-20|80] "C"  Vector__XXX
+ SG_ fourth_C : 47|12@1+ (0.02442002442002442,-20) [-20|80] "C"  Vector__XXX
 
 BO_ 417 HV_BMS_CELLBOARD_TEMPERATURES_IN: 6 HvBms
- SG_ max_C : 0|16@1+ (0.1,0) [-20|80] "C"  Vector__XXX
- SG_ min_C : 16|16@1+ (0.1,0) [-20|80] "C"  Vector__XXX
- SG_ average_C : 32|16@1+ (0.1,0) [-20|80] "C"  Vector__XXX
+ SG_ max_C : 0|16@1+ (0.0015259021896696422,-20) [-20|80] "C"  Vector__XXX
+ SG_ min_C : 16|16@1+ (0.0015259021896696422,-20) [-20|80] "C"  Vector__XXX
+ SG_ average_C : 32|16@1+ (0.0015259021896696422,-20) [-20|80] "C"  Vector__XXX
 
 BO_ 418 HV_BMS_CURRENT: 4 HvBms
- SG_ current_A : 0|32@1+ (0.001,0) [-39|135] "A"  Vector__XXX
+ SG_ current_A : 0|32@1+ (4.0512532005205874e-08,-39) [-39|135] "A"  Vector__XXX
 
 BO_ 419 HV_BMS_POWER: 4 HvBms
  SG_ power_kW : 0|32@1+ (4.656612874161595e-08,-100) [-100|100] "kW"  Vector__XXX
@@ -189,7 +189,7 @@ BO_ 419 HV_BMS_POWER: 4 HvBms
 BO_ 420 HV_BMS_IMD: 6 HvBms
  SG_ status : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
  SG_ frequency_Hz : 3|8@1+ (0.23529411764705882,0) [0|60] "Hz"  Vector__XXX
- SG_ dutyCycle_pct : 11|8@1+ (0.01,0) [0|1] "pct"  Vector__XXX
+ SG_ dutyCycle_pct : 11|8@1+ (0.00392156862745098,0) [0|1] "pct"  Vector__XXX
  SG_ details : 19|16@1+ (1,0) [0|65535] ""  Vector__XXX
  SG_ fault_bool : 35|1@1+ (1,0) [0|0] "bool"  Vector__XXX
  SG_ period_ms : 36|8@1+ (1,0) [0|255] "ms"  Vector__XXX

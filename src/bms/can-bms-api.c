@@ -174,7 +174,7 @@ int can_bms_api_id_from_index(enum CanBmsMessageIndex index) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_cellboard_voltages_first_v_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 5.0f);
-    return (uint16_t)roundf(clamped / 0.001f);
+    return (uint16_t)roundf(clamped / 0.001221001221001221f);
 }
 /*!
  * \brief Encode second_V signal from CELLBOARD_VOLTAGES message
@@ -185,7 +185,7 @@ prv_cellboard_voltages_first_v_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_cellboard_voltages_second_v_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 5.0f);
-    return (uint16_t)roundf(clamped / 0.001f);
+    return (uint16_t)roundf(clamped / 0.001221001221001221f);
 }
 /*!
  * \brief Encode third_V signal from CELLBOARD_VOLTAGES message
@@ -196,7 +196,7 @@ prv_cellboard_voltages_second_v_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_cellboard_voltages_third_v_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 5.0f);
-    return (uint16_t)roundf(clamped / 0.001f);
+    return (uint16_t)roundf(clamped / 0.001221001221001221f);
 }
 /*!
  * \brief Encode min_V signal from CELLBOARD_VOLTAGES_INFO message
@@ -207,7 +207,7 @@ prv_cellboard_voltages_third_v_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_cellboard_voltages_info_min_v_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 5.0f);
-    return (uint16_t)roundf(clamped / 0.001f);
+    return (uint16_t)roundf(clamped / 0.001221001221001221f);
 }
 /*!
  * \brief Encode max_V signal from CELLBOARD_VOLTAGES_INFO message
@@ -218,7 +218,7 @@ prv_cellboard_voltages_info_min_v_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_cellboard_voltages_info_max_v_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 5.0f);
-    return (uint16_t)roundf(clamped / 0.001f);
+    return (uint16_t)roundf(clamped / 0.001221001221001221f);
 }
 /*!
  * \brief Encode average_V signal from CELLBOARD_VOLTAGES_INFO message
@@ -229,7 +229,7 @@ prv_cellboard_voltages_info_max_v_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_cellboard_voltages_info_average_v_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 5.0f);
-    return (uint16_t)roundf(clamped / 0.001f);
+    return (uint16_t)roundf(clamped / 0.001221001221001221f);
 }
 /*!
  * \brief Encode first_C signal from CELLBOARD_TEMPERATURES message
@@ -240,7 +240,7 @@ prv_cellboard_voltages_info_average_v_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_cellboard_temperatures_first_c_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-20.0f)) / 0.02442002442002442f);
 }
 /*!
  * \brief Encode second_C signal from CELLBOARD_TEMPERATURES message
@@ -251,7 +251,7 @@ prv_cellboard_temperatures_first_c_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_cellboard_temperatures_second_c_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-20.0f)) / 0.02442002442002442f);
 }
 /*!
  * \brief Encode third_C signal from CELLBOARD_TEMPERATURES message
@@ -262,7 +262,7 @@ prv_cellboard_temperatures_second_c_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_cellboard_temperatures_third_c_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-20.0f)) / 0.02442002442002442f);
 }
 /*!
  * \brief Encode fourth_C signal from CELLBOARD_TEMPERATURES message
@@ -273,7 +273,7 @@ prv_cellboard_temperatures_third_c_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_cellboard_temperatures_fourth_c_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-20.0f)) / 0.02442002442002442f);
 }
 /*!
  * \brief Encode min_C signal from CELLBOARD_TEMPERATURES_INFO message
@@ -284,7 +284,7 @@ prv_cellboard_temperatures_fourth_c_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_cellboard_temperatures_info_min_c_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-20.0f)) / 0.02442002442002442f);
 }
 /*!
  * \brief Encode max_C signal from CELLBOARD_TEMPERATURES_INFO message
@@ -295,7 +295,7 @@ prv_cellboard_temperatures_info_min_c_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_cellboard_temperatures_info_max_c_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-20.0f)) / 0.02442002442002442f);
 }
 /*!
  * \brief Encode average_C signal from CELLBOARD_TEMPERATURES_INFO message
@@ -306,7 +306,7 @@ prv_cellboard_temperatures_info_max_c_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_cellboard_temperatures_info_average_c_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-20.0f)) / 0.02442002442002442f);
 }
 /*! @} */
 
@@ -323,7 +323,7 @@ prv_cellboard_temperatures_info_average_c_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_cellboard_voltages_first_v_decode(uint16_t raw) {
-    return (float)raw * 0.001f;
+    return (float)raw * 0.001221001221001221f;
 }
 
 /*!
@@ -334,7 +334,7 @@ prv_cellboard_voltages_first_v_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_cellboard_voltages_second_v_decode(uint16_t raw) {
-    return (float)raw * 0.001f;
+    return (float)raw * 0.001221001221001221f;
 }
 
 /*!
@@ -345,7 +345,7 @@ prv_cellboard_voltages_second_v_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_cellboard_voltages_third_v_decode(uint16_t raw) {
-    return (float)raw * 0.001f;
+    return (float)raw * 0.001221001221001221f;
 }
 
 /*!
@@ -356,7 +356,7 @@ prv_cellboard_voltages_third_v_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_cellboard_voltages_info_min_v_decode(uint16_t raw) {
-    return (float)raw * 0.001f;
+    return (float)raw * 0.001221001221001221f;
 }
 
 /*!
@@ -367,7 +367,7 @@ prv_cellboard_voltages_info_min_v_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_cellboard_voltages_info_max_v_decode(uint16_t raw) {
-    return (float)raw * 0.001f;
+    return (float)raw * 0.001221001221001221f;
 }
 
 /*!
@@ -378,7 +378,7 @@ prv_cellboard_voltages_info_max_v_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_cellboard_voltages_info_average_v_decode(uint16_t raw) {
-    return (float)raw * 0.001f;
+    return (float)raw * 0.001221001221001221f;
 }
 
 /*!
@@ -389,7 +389,7 @@ prv_cellboard_voltages_info_average_v_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_cellboard_temperatures_first_c_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.02442002442002442f + (-20.0f);
 }
 
 /*!
@@ -400,7 +400,7 @@ prv_cellboard_temperatures_first_c_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_cellboard_temperatures_second_c_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.02442002442002442f + (-20.0f);
 }
 
 /*!
@@ -411,7 +411,7 @@ prv_cellboard_temperatures_second_c_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_cellboard_temperatures_third_c_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.02442002442002442f + (-20.0f);
 }
 
 /*!
@@ -422,7 +422,7 @@ prv_cellboard_temperatures_third_c_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_cellboard_temperatures_fourth_c_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.02442002442002442f + (-20.0f);
 }
 
 /*!
@@ -433,7 +433,7 @@ prv_cellboard_temperatures_fourth_c_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_cellboard_temperatures_info_min_c_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.02442002442002442f + (-20.0f);
 }
 
 /*!
@@ -444,7 +444,7 @@ prv_cellboard_temperatures_info_min_c_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_cellboard_temperatures_info_max_c_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.02442002442002442f + (-20.0f);
 }
 
 /*!
@@ -455,7 +455,7 @@ prv_cellboard_temperatures_info_max_c_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_cellboard_temperatures_info_average_c_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.02442002442002442f + (-20.0f);
 }
 
 /*! @} */

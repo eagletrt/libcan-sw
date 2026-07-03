@@ -71,29 +71,29 @@ BO_ 1636 CELLBOARD_VERSION: 8 Cellboard
 BO_ 409 CELLBOARD_VOLTAGES: 6 Cellboard
  SG_ id : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
  SG_ startIndex : 3|8@1+ (1,0) [0|255] ""  Vector__XXX
- SG_ first_V : 11|12@1+ (0.001,0) [0|5] "V"  Vector__XXX
- SG_ second_V : 23|12@1+ (0.001,0) [0|5] "V"  Vector__XXX
- SG_ third_V : 35|12@1+ (0.001,0) [0|5] "V"  Vector__XXX
+ SG_ first_V : 11|12@1+ (0.001221001221001221,0) [0|5] "V"  Vector__XXX
+ SG_ second_V : 23|12@1+ (0.001221001221001221,0) [0|5] "V"  Vector__XXX
+ SG_ third_V : 35|12@1+ (0.001221001221001221,0) [0|5] "V"  Vector__XXX
 
 BO_ 410 CELLBOARD_VOLTAGES_INFO: 5 Cellboard
  SG_ id : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ min_V : 3|12@1+ (0.001,0) [0|5] "V"  Vector__XXX
- SG_ max_V : 15|12@1+ (0.001,0) [0|5] "V"  Vector__XXX
- SG_ average_V : 27|12@1+ (0.001,0) [0|5] "V"  Vector__XXX
+ SG_ min_V : 3|12@1+ (0.001221001221001221,0) [0|5] "V"  Vector__XXX
+ SG_ max_V : 15|12@1+ (0.001221001221001221,0) [0|5] "V"  Vector__XXX
+ SG_ average_V : 27|12@1+ (0.001221001221001221,0) [0|5] "V"  Vector__XXX
 
 BO_ 411 CELLBOARD_TEMPERATURES: 8 Cellboard
  SG_ id : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
  SG_ startIndex : 3|8@1+ (1,0) [0|255] ""  Vector__XXX
- SG_ first_C : 11|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
- SG_ second_C : 23|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
- SG_ third_C : 35|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
- SG_ fourth_C : 47|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
+ SG_ first_C : 11|12@1+ (0.02442002442002442,-20) [-20|80] "C"  Vector__XXX
+ SG_ second_C : 23|12@1+ (0.02442002442002442,-20) [-20|80] "C"  Vector__XXX
+ SG_ third_C : 35|12@1+ (0.02442002442002442,-20) [-20|80] "C"  Vector__XXX
+ SG_ fourth_C : 47|12@1+ (0.02442002442002442,-20) [-20|80] "C"  Vector__XXX
 
 BO_ 412 CELLBOARD_TEMPERATURES_INFO: 5 Cellboard
  SG_ id : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ min_C : 3|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
- SG_ max_C : 15|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
- SG_ average_C : 27|12@1+ (0.1,0) [-20|80] "C"  Vector__XXX
+ SG_ min_C : 3|12@1+ (0.02442002442002442,-20) [-20|80] "C"  Vector__XXX
+ SG_ max_C : 15|12@1+ (0.02442002442002442,-20) [-20|80] "C"  Vector__XXX
+ SG_ average_C : 27|12@1+ (0.02442002442002442,-20) [-20|80] "C"  Vector__XXX
 
 BO_ 818 CELLBOARD_SET_BALANCING_STATUS: 5 Mainboard
  SG_ target : 0|16@1+ (1,0) [0|65535] ""  Vector__XXX

@@ -168,7 +168,6 @@
           "name": "first_V",
           "type": "float",
           "length": 12,
-          "scale": 0.001,
           "min": 0,
           "max": 5,
           "unit": "V"
@@ -177,7 +176,6 @@
           "name": "second_V",
           "type": "float",
           "length": 12,
-          "scale": 0.001,
           "min": 0,
           "max": 5,
           "unit": "V"
@@ -186,7 +184,6 @@
           "name": "third_V",
           "type": "float",
           "length": 12,
-          "scale": 0.001,
           "min": 0,
           "max": 5,
           "unit": "V"
@@ -207,7 +204,6 @@
           "name": "min_V",
           "type": "float",
           "length": 12,
-          "scale": 0.001,
           "min": 0,
           "max": 5,
           "unit": "V"
@@ -216,7 +212,6 @@
           "name": "max_V",
           "type": "float",
           "length": 12,
-          "scale": 0.001,
           "min": 0,
           "max": 5,
           "unit": "V"
@@ -225,7 +220,6 @@
           "name": "average_V",
           "type": "float",
           "length": 12,
-          "scale": 0.001,
           "min": 0,
           "max": 5,
           "unit": "V"
@@ -250,7 +244,7 @@
           "name": "first_C",
           "type": "float",
           "length": 12,
-          "scale": 0.1,
+          "offset": -20,
           "min": -20,
           "max": 80,
           "unit": "C"
@@ -259,7 +253,7 @@
           "name": "second_C",
           "type": "float",
           "length": 12,
-          "scale": 0.1,
+          "offset": -20,
           "min": -20,
           "max": 80,
           "unit": "C"
@@ -268,7 +262,7 @@
           "name": "third_C",
           "type": "float",
           "length": 12,
-          "scale": 0.1,
+          "offset": -20,
           "min": -20,
           "max": 80,
           "unit": "C"
@@ -277,7 +271,7 @@
           "name": "fourth_C",
           "type": "float",
           "length": 12,
-          "scale": 0.1,
+          "offset": -20,
           "min": -20,
           "max": 80,
           "unit": "C"
@@ -298,7 +292,7 @@
           "name": "min_C",
           "type": "float",
           "length": 12,
-          "scale": 0.1,
+          "offset": -20,
           "min": -20,
           "max": 80,
           "unit": "C"
@@ -307,7 +301,7 @@
           "name": "max_C",
           "type": "float",
           "length": 12,
-          "scale": 0.1,
+          "offset": -20,
           "min": -20,
           "max": 80,
           "unit": "C"
@@ -316,7 +310,7 @@
           "name": "average_C",
           "type": "float",
           "length": 12,
-          "scale": 0.1,
+          "offset": -20,
           "min": -20,
           "max": 80,
           "unit": "C"

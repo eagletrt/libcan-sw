@@ -314,7 +314,7 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
 EAGLETRT_STATIC_INLINE uint8_t
 prv_pedals_apps_travelfirst_pct_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
-    return (uint8_t)roundf(clamped / 0.01f);
+    return (uint8_t)roundf(clamped / 0.00392156862745098f);
 }
 /*!
  * \brief Encode travelSecond_pct signal from PEDALS_APPS message
@@ -325,7 +325,7 @@ prv_pedals_apps_travelfirst_pct_encode(float value) {
 EAGLETRT_STATIC_INLINE uint8_t
 prv_pedals_apps_travelsecond_pct_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
-    return (uint8_t)roundf(clamped / 0.01f);
+    return (uint8_t)roundf(clamped / 0.00392156862745098f);
 }
 /*!
  * \brief Encode travelThird_pct signal from PEDALS_APPS message
@@ -336,7 +336,7 @@ prv_pedals_apps_travelsecond_pct_encode(float value) {
 EAGLETRT_STATIC_INLINE uint8_t
 prv_pedals_apps_travelthird_pct_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
-    return (uint8_t)roundf(clamped / 0.01f);
+    return (uint8_t)roundf(clamped / 0.00392156862745098f);
 }
 /*!
  * \brief Encode travel_pct signal from PEDALS_THROTTLE message
@@ -347,7 +347,7 @@ prv_pedals_apps_travelthird_pct_encode(float value) {
 EAGLETRT_STATIC_INLINE uint8_t
 prv_pedals_throttle_travel_pct_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
-    return (uint8_t)roundf(clamped / 0.01f);
+    return (uint8_t)roundf(clamped / 0.00392156862745098f);
 }
 /*!
  * \brief Encode travel_pct signal from PEDALS_BRAKE message
@@ -358,7 +358,7 @@ prv_pedals_throttle_travel_pct_encode(float value) {
 EAGLETRT_STATIC_INLINE uint8_t
 prv_pedals_brake_travel_pct_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
-    return (uint8_t)roundf(clamped / 0.01f);
+    return (uint8_t)roundf(clamped / 0.00392156862745098f);
 }
 /*!
  * \brief Encode pressureFront_bar signal from PEDALS_BRAKE message
@@ -369,7 +369,7 @@ prv_pedals_brake_travel_pct_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_pedals_brake_pressurefront_bar_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 100.0f);
-    return (uint16_t)roundf(clamped / 0.001f);
+    return (uint16_t)roundf(clamped / 0.0015259021896696422f);
 }
 /*!
  * \brief Encode pressureRear_bar signal from PEDALS_BRAKE message
@@ -380,7 +380,7 @@ prv_pedals_brake_pressurefront_bar_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_pedals_brake_pressurerear_bar_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 100.0f);
-    return (uint16_t)roundf(clamped / 0.001f);
+    return (uint16_t)roundf(clamped / 0.0015259021896696422f);
 }
 /*!
  * \brief Encode pack_V signal from HV_BMS_TS_VOLTAGE message
@@ -424,7 +424,7 @@ prv_hv_bms_ts_voltage_bus_v_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_hv_bms_cellboard_voltages_first_v_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 5.0f);
-    return (uint16_t)roundf(clamped / 0.001f);
+    return (uint16_t)roundf(clamped / 0.001221001221001221f);
 }
 /*!
  * \brief Encode second_V signal from HV_BMS_CELLBOARD_VOLTAGES message
@@ -435,7 +435,7 @@ prv_hv_bms_cellboard_voltages_first_v_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_hv_bms_cellboard_voltages_second_v_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 5.0f);
-    return (uint16_t)roundf(clamped / 0.001f);
+    return (uint16_t)roundf(clamped / 0.001221001221001221f);
 }
 /*!
  * \brief Encode third_V signal from HV_BMS_CELLBOARD_VOLTAGES message
@@ -446,7 +446,7 @@ prv_hv_bms_cellboard_voltages_second_v_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_hv_bms_cellboard_voltages_third_v_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 5.0f);
-    return (uint16_t)roundf(clamped / 0.001f);
+    return (uint16_t)roundf(clamped / 0.001221001221001221f);
 }
 /*!
  * \brief Encode max_V signal from HV_BMS_CELLBOARD_VOLTAGES_INFO message
@@ -457,7 +457,7 @@ prv_hv_bms_cellboard_voltages_third_v_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_hv_bms_cellboard_voltages_info_max_v_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 5.0f);
-    return (uint16_t)roundf(clamped / 0.001f);
+    return (uint16_t)roundf(clamped / 7.629510948348211e-05f);
 }
 /*!
  * \brief Encode min_V signal from HV_BMS_CELLBOARD_VOLTAGES_INFO message
@@ -468,7 +468,7 @@ prv_hv_bms_cellboard_voltages_info_max_v_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_hv_bms_cellboard_voltages_info_min_v_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 5.0f);
-    return (uint16_t)roundf(clamped / 0.001f);
+    return (uint16_t)roundf(clamped / 7.629510948348211e-05f);
 }
 /*!
  * \brief Encode delta_V signal from HV_BMS_CELLBOARD_VOLTAGES_INFO message
@@ -490,7 +490,7 @@ prv_hv_bms_cellboard_voltages_info_delta_v_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_hv_bms_cellboard_voltages_info_average_v_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 5.0f);
-    return (uint16_t)roundf(clamped / 0.001f);
+    return (uint16_t)roundf(clamped / 7.629510948348211e-05f);
 }
 /*!
  * \brief Encode first_C signal from HV_BMS_CELLBOARD_TEMPERATURES message
@@ -501,7 +501,7 @@ prv_hv_bms_cellboard_voltages_info_average_v_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_hv_bms_cellboard_temperatures_first_c_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-20.0f)) / 0.02442002442002442f);
 }
 /*!
  * \brief Encode second_C signal from HV_BMS_CELLBOARD_TEMPERATURES message
@@ -512,7 +512,7 @@ prv_hv_bms_cellboard_temperatures_first_c_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_hv_bms_cellboard_temperatures_second_c_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-20.0f)) / 0.02442002442002442f);
 }
 /*!
  * \brief Encode third_C signal from HV_BMS_CELLBOARD_TEMPERATURES message
@@ -523,7 +523,7 @@ prv_hv_bms_cellboard_temperatures_second_c_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_hv_bms_cellboard_temperatures_third_c_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-20.0f)) / 0.02442002442002442f);
 }
 /*!
  * \brief Encode fourth_C signal from HV_BMS_CELLBOARD_TEMPERATURES message
@@ -534,7 +534,7 @@ prv_hv_bms_cellboard_temperatures_third_c_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_hv_bms_cellboard_temperatures_fourth_c_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-20.0f)) / 0.02442002442002442f);
 }
 /*!
  * \brief Encode max_C signal from HV_BMS_CELLBOARD_TEMPERATURES_INFO message
@@ -545,7 +545,7 @@ prv_hv_bms_cellboard_temperatures_fourth_c_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_hv_bms_cellboard_temperatures_info_max_c_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-20.0f)) / 0.0015259021896696422f);
 }
 /*!
  * \brief Encode min_C signal from HV_BMS_CELLBOARD_TEMPERATURES_INFO message
@@ -556,7 +556,7 @@ prv_hv_bms_cellboard_temperatures_info_max_c_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_hv_bms_cellboard_temperatures_info_min_c_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-20.0f)) / 0.0015259021896696422f);
 }
 /*!
  * \brief Encode average_C signal from HV_BMS_CELLBOARD_TEMPERATURES_INFO message
@@ -567,7 +567,7 @@ prv_hv_bms_cellboard_temperatures_info_min_c_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_hv_bms_cellboard_temperatures_info_average_c_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 80.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-20.0f)) / 0.0015259021896696422f);
 }
 /*!
  * \brief Encode current_A signal from HV_BMS_CURRENT message
@@ -578,7 +578,7 @@ prv_hv_bms_cellboard_temperatures_info_average_c_encode(float value) {
 EAGLETRT_STATIC_INLINE uint32_t
 prv_hv_bms_current_current_a_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -39.0f, 135.0f);
-    return (uint32_t)roundf(clamped / 0.001f);
+    return (uint32_t)roundf((clamped - (-39.0f)) / 4.0512532005205874e-08f);
 }
 /*!
  * \brief Encode power_kW signal from HV_BMS_POWER message
@@ -611,7 +611,7 @@ prv_hv_bms_imd_frequency_hz_encode(float value) {
 EAGLETRT_STATIC_INLINE uint8_t
 prv_hv_bms_imd_dutycycle_pct_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
-    return (uint8_t)roundf(clamped / 0.01f);
+    return (uint8_t)roundf(clamped / 0.00392156862745098f);
 }
 /*!
  * \brief Encode airnStatus_V signal from HV_BMS_FEEDBACK_TS_VOLTAGE message
@@ -848,7 +848,7 @@ prv_hv_bms_feedback_misc_voltage_checkmux_v_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_pedals_apps_travelfirst_pct_decode(uint8_t raw) {
-    return (float)raw * 0.01f;
+    return (float)raw * 0.00392156862745098f;
 }
 
 /*!
@@ -859,7 +859,7 @@ prv_pedals_apps_travelfirst_pct_decode(uint8_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_pedals_apps_travelsecond_pct_decode(uint8_t raw) {
-    return (float)raw * 0.01f;
+    return (float)raw * 0.00392156862745098f;
 }
 
 /*!
@@ -870,7 +870,7 @@ prv_pedals_apps_travelsecond_pct_decode(uint8_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_pedals_apps_travelthird_pct_decode(uint8_t raw) {
-    return (float)raw * 0.01f;
+    return (float)raw * 0.00392156862745098f;
 }
 
 /*!
@@ -881,7 +881,7 @@ prv_pedals_apps_travelthird_pct_decode(uint8_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_pedals_throttle_travel_pct_decode(uint8_t raw) {
-    return (float)raw * 0.01f;
+    return (float)raw * 0.00392156862745098f;
 }
 
 /*!
@@ -892,7 +892,7 @@ prv_pedals_throttle_travel_pct_decode(uint8_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_pedals_brake_travel_pct_decode(uint8_t raw) {
-    return (float)raw * 0.01f;
+    return (float)raw * 0.00392156862745098f;
 }
 
 /*!
@@ -903,7 +903,7 @@ prv_pedals_brake_travel_pct_decode(uint8_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_pedals_brake_pressurefront_bar_decode(uint16_t raw) {
-    return (float)raw * 0.001f;
+    return (float)raw * 0.0015259021896696422f;
 }
 
 /*!
@@ -914,7 +914,7 @@ prv_pedals_brake_pressurefront_bar_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_pedals_brake_pressurerear_bar_decode(uint16_t raw) {
-    return (float)raw * 0.001f;
+    return (float)raw * 0.0015259021896696422f;
 }
 
 /*!
@@ -958,7 +958,7 @@ prv_hv_bms_ts_voltage_bus_v_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_hv_bms_cellboard_voltages_first_v_decode(uint16_t raw) {
-    return (float)raw * 0.001f;
+    return (float)raw * 0.001221001221001221f;
 }
 
 /*!
@@ -969,7 +969,7 @@ prv_hv_bms_cellboard_voltages_first_v_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_hv_bms_cellboard_voltages_second_v_decode(uint16_t raw) {
-    return (float)raw * 0.001f;
+    return (float)raw * 0.001221001221001221f;
 }
 
 /*!
@@ -980,7 +980,7 @@ prv_hv_bms_cellboard_voltages_second_v_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_hv_bms_cellboard_voltages_third_v_decode(uint16_t raw) {
-    return (float)raw * 0.001f;
+    return (float)raw * 0.001221001221001221f;
 }
 
 /*!
@@ -991,7 +991,7 @@ prv_hv_bms_cellboard_voltages_third_v_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_hv_bms_cellboard_voltages_info_max_v_decode(uint16_t raw) {
-    return (float)raw * 0.001f;
+    return (float)raw * 7.629510948348211e-05f;
 }
 
 /*!
@@ -1002,7 +1002,7 @@ prv_hv_bms_cellboard_voltages_info_max_v_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_hv_bms_cellboard_voltages_info_min_v_decode(uint16_t raw) {
-    return (float)raw * 0.001f;
+    return (float)raw * 7.629510948348211e-05f;
 }
 
 /*!
@@ -1024,7 +1024,7 @@ prv_hv_bms_cellboard_voltages_info_delta_v_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_hv_bms_cellboard_voltages_info_average_v_decode(uint16_t raw) {
-    return (float)raw * 0.001f;
+    return (float)raw * 7.629510948348211e-05f;
 }
 
 /*!
@@ -1035,7 +1035,7 @@ prv_hv_bms_cellboard_voltages_info_average_v_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_hv_bms_cellboard_temperatures_first_c_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.02442002442002442f + (-20.0f);
 }
 
 /*!
@@ -1046,7 +1046,7 @@ prv_hv_bms_cellboard_temperatures_first_c_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_hv_bms_cellboard_temperatures_second_c_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.02442002442002442f + (-20.0f);
 }
 
 /*!
@@ -1057,7 +1057,7 @@ prv_hv_bms_cellboard_temperatures_second_c_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_hv_bms_cellboard_temperatures_third_c_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.02442002442002442f + (-20.0f);
 }
 
 /*!
@@ -1068,7 +1068,7 @@ prv_hv_bms_cellboard_temperatures_third_c_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_hv_bms_cellboard_temperatures_fourth_c_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.02442002442002442f + (-20.0f);
 }
 
 /*!
@@ -1079,7 +1079,7 @@ prv_hv_bms_cellboard_temperatures_fourth_c_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_hv_bms_cellboard_temperatures_info_max_c_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.0015259021896696422f + (-20.0f);
 }
 
 /*!
@@ -1090,7 +1090,7 @@ prv_hv_bms_cellboard_temperatures_info_max_c_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_hv_bms_cellboard_temperatures_info_min_c_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.0015259021896696422f + (-20.0f);
 }
 
 /*!
@@ -1101,7 +1101,7 @@ prv_hv_bms_cellboard_temperatures_info_min_c_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_hv_bms_cellboard_temperatures_info_average_c_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.0015259021896696422f + (-20.0f);
 }
 
 /*!
@@ -1112,7 +1112,7 @@ prv_hv_bms_cellboard_temperatures_info_average_c_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_hv_bms_current_current_a_decode(uint32_t raw) {
-    return (float)raw * 0.001f;
+    return (float)raw * 4.0512532005205874e-08f + (-39.0f);
 }
 
 /*!
@@ -1145,7 +1145,7 @@ prv_hv_bms_imd_frequency_hz_decode(uint8_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_hv_bms_imd_dutycycle_pct_decode(uint8_t raw) {
-    return (float)raw * 0.01f;
+    return (float)raw * 0.00392156862745098f;
 }
 
 /*!

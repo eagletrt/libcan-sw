@@ -129,19 +129,19 @@
 #define BMS_NETWORK_TEST_CELLBOARD_BOARD_STATUS_BALANCINGCELL16_MAX (static_cast<uint8_t>(1))
 #define BMS_NETWORK_TEST_CELLBOARD_BOARD_STATUS_BALANCINGCELL17_MAX (static_cast<uint8_t>(1))
 
-#define BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_FIRST_V_TOLERANCE (0.00101f)
-#define BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_SECOND_V_TOLERANCE (0.00101f)
-#define BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_THIRD_V_TOLERANCE (0.00101f)
-#define BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_MIN_V_TOLERANCE (0.00101f)
-#define BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_MAX_V_TOLERANCE (0.00101f)
-#define BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_TOLERANCE (0.00101f)
-#define BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FIRST_C_TOLERANCE (0.101f)
-#define BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_SECOND_C_TOLERANCE (0.101f)
-#define BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_THIRD_C_TOLERANCE (0.101f)
-#define BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FOURTH_C_TOLERANCE (0.101f)
-#define BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE (0.101f)
-#define BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE (0.101f)
-#define BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE (0.101f)
+#define BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_FIRST_V_TOLERANCE (0.0012332112332112332f)
+#define BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_SECOND_V_TOLERANCE (0.0012332112332112332f)
+#define BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_THIRD_V_TOLERANCE (0.0012332112332112332f)
+#define BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_MIN_V_TOLERANCE (0.0012332112332112332f)
+#define BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_MAX_V_TOLERANCE (0.0012332112332112332f)
+#define BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_TOLERANCE (0.0012332112332112332f)
+#define BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FIRST_C_TOLERANCE (0.024664224664224663f)
+#define BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_SECOND_C_TOLERANCE (0.024664224664224663f)
+#define BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_THIRD_C_TOLERANCE (0.024664224664224663f)
+#define BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FOURTH_C_TOLERANCE (0.024664224664224663f)
+#define BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE (0.024664224664224663f)
+#define BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE (0.024664224664224663f)
+#define BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE (0.024664224664224663f)
 
 TEST(BmsNetworkTestIdIsValidTest,
      CellboardFlashIdTest) {
@@ -548,7 +548,7 @@ TEST(BmsNetworkTestEncodeDecodeTest,
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardVoltagesFirstVEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_cellboard_voltages_first_v_decode(prv_cellboard_voltages_first_v_encode(BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_FIRST_V_MAX + 0.001f)),
+    EXPECT_NEAR(prv_cellboard_voltages_first_v_decode(prv_cellboard_voltages_first_v_encode(BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_FIRST_V_MAX + 0.001221001221001221f)),
                 BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_FIRST_V_MAX,
                 BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_FIRST_V_TOLERANCE);
 }
@@ -566,7 +566,7 @@ TEST(BmsNetworkTestEncodeDecodeTest,
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardVoltagesSecondVEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_cellboard_voltages_second_v_decode(prv_cellboard_voltages_second_v_encode(BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_SECOND_V_MAX + 0.001f)),
+    EXPECT_NEAR(prv_cellboard_voltages_second_v_decode(prv_cellboard_voltages_second_v_encode(BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_SECOND_V_MAX + 0.001221001221001221f)),
                 BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_SECOND_V_MAX,
                 BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_SECOND_V_TOLERANCE);
 }
@@ -584,7 +584,7 @@ TEST(BmsNetworkTestEncodeDecodeTest,
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardVoltagesThirdVEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_cellboard_voltages_third_v_decode(prv_cellboard_voltages_third_v_encode(BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_THIRD_V_MAX + 0.001f)),
+    EXPECT_NEAR(prv_cellboard_voltages_third_v_decode(prv_cellboard_voltages_third_v_encode(BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_THIRD_V_MAX + 0.001221001221001221f)),
                 BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_THIRD_V_MAX,
                 BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_THIRD_V_TOLERANCE);
 }
@@ -602,7 +602,7 @@ TEST(BmsNetworkTestEncodeDecodeTest,
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardVoltagesInfoMinVEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_cellboard_voltages_info_min_v_decode(prv_cellboard_voltages_info_min_v_encode(BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_MIN_V_MAX + 0.001f)),
+    EXPECT_NEAR(prv_cellboard_voltages_info_min_v_decode(prv_cellboard_voltages_info_min_v_encode(BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_MIN_V_MAX + 0.001221001221001221f)),
                 BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_MIN_V_MAX,
                 BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_MIN_V_TOLERANCE);
 }
@@ -620,7 +620,7 @@ TEST(BmsNetworkTestEncodeDecodeTest,
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardVoltagesInfoMaxVEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_cellboard_voltages_info_max_v_decode(prv_cellboard_voltages_info_max_v_encode(BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_MAX_V_MAX + 0.001f)),
+    EXPECT_NEAR(prv_cellboard_voltages_info_max_v_decode(prv_cellboard_voltages_info_max_v_encode(BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_MAX_V_MAX + 0.001221001221001221f)),
                 BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_MAX_V_MAX,
                 BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_MAX_V_TOLERANCE);
 }
@@ -638,7 +638,7 @@ TEST(BmsNetworkTestEncodeDecodeTest,
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardVoltagesInfoAverageVEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_cellboard_voltages_info_average_v_decode(prv_cellboard_voltages_info_average_v_encode(BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX + 0.001f)),
+    EXPECT_NEAR(prv_cellboard_voltages_info_average_v_decode(prv_cellboard_voltages_info_average_v_encode(BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX + 0.001221001221001221f)),
                 BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX,
                 BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_TOLERANCE);
 }
@@ -656,13 +656,13 @@ TEST(BmsNetworkTestEncodeDecodeTest,
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardTemperaturesFirstCEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_cellboard_temperatures_first_c_decode(prv_cellboard_temperatures_first_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FIRST_C_MIN - 0.1f)),
+    EXPECT_NEAR(prv_cellboard_temperatures_first_c_decode(prv_cellboard_temperatures_first_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FIRST_C_MIN - 0.02442002442002442f)),
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FIRST_C_MIN,
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FIRST_C_TOLERANCE);
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardTemperaturesFirstCEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_cellboard_temperatures_first_c_decode(prv_cellboard_temperatures_first_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FIRST_C_MAX + 0.1f)),
+    EXPECT_NEAR(prv_cellboard_temperatures_first_c_decode(prv_cellboard_temperatures_first_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FIRST_C_MAX + 0.02442002442002442f)),
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FIRST_C_MAX,
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FIRST_C_TOLERANCE);
 }
@@ -686,13 +686,13 @@ TEST(BmsNetworkTestEncodeDecodeTest,
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardTemperaturesSecondCEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_cellboard_temperatures_second_c_decode(prv_cellboard_temperatures_second_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_SECOND_C_MIN - 0.1f)),
+    EXPECT_NEAR(prv_cellboard_temperatures_second_c_decode(prv_cellboard_temperatures_second_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_SECOND_C_MIN - 0.02442002442002442f)),
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_SECOND_C_MIN,
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_SECOND_C_TOLERANCE);
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardTemperaturesSecondCEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_cellboard_temperatures_second_c_decode(prv_cellboard_temperatures_second_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_SECOND_C_MAX + 0.1f)),
+    EXPECT_NEAR(prv_cellboard_temperatures_second_c_decode(prv_cellboard_temperatures_second_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_SECOND_C_MAX + 0.02442002442002442f)),
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_SECOND_C_MAX,
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_SECOND_C_TOLERANCE);
 }
@@ -716,13 +716,13 @@ TEST(BmsNetworkTestEncodeDecodeTest,
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardTemperaturesThirdCEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_cellboard_temperatures_third_c_decode(prv_cellboard_temperatures_third_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_THIRD_C_MIN - 0.1f)),
+    EXPECT_NEAR(prv_cellboard_temperatures_third_c_decode(prv_cellboard_temperatures_third_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_THIRD_C_MIN - 0.02442002442002442f)),
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_THIRD_C_MIN,
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_THIRD_C_TOLERANCE);
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardTemperaturesThirdCEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_cellboard_temperatures_third_c_decode(prv_cellboard_temperatures_third_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_THIRD_C_MAX + 0.1f)),
+    EXPECT_NEAR(prv_cellboard_temperatures_third_c_decode(prv_cellboard_temperatures_third_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_THIRD_C_MAX + 0.02442002442002442f)),
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_THIRD_C_MAX,
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_THIRD_C_TOLERANCE);
 }
@@ -746,13 +746,13 @@ TEST(BmsNetworkTestEncodeDecodeTest,
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardTemperaturesFourthCEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_cellboard_temperatures_fourth_c_decode(prv_cellboard_temperatures_fourth_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FOURTH_C_MIN - 0.1f)),
+    EXPECT_NEAR(prv_cellboard_temperatures_fourth_c_decode(prv_cellboard_temperatures_fourth_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FOURTH_C_MIN - 0.02442002442002442f)),
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FOURTH_C_MIN,
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FOURTH_C_TOLERANCE);
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardTemperaturesFourthCEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_cellboard_temperatures_fourth_c_decode(prv_cellboard_temperatures_fourth_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FOURTH_C_MAX + 0.1f)),
+    EXPECT_NEAR(prv_cellboard_temperatures_fourth_c_decode(prv_cellboard_temperatures_fourth_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FOURTH_C_MAX + 0.02442002442002442f)),
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FOURTH_C_MAX,
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FOURTH_C_TOLERANCE);
 }
@@ -776,13 +776,13 @@ TEST(BmsNetworkTestEncodeDecodeTest,
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardTemperaturesInfoMinCEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_cellboard_temperatures_info_min_c_decode(prv_cellboard_temperatures_info_min_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN - 0.1f)),
+    EXPECT_NEAR(prv_cellboard_temperatures_info_min_c_decode(prv_cellboard_temperatures_info_min_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN - 0.02442002442002442f)),
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN,
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE);
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardTemperaturesInfoMinCEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_cellboard_temperatures_info_min_c_decode(prv_cellboard_temperatures_info_min_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MIN_C_MAX + 0.1f)),
+    EXPECT_NEAR(prv_cellboard_temperatures_info_min_c_decode(prv_cellboard_temperatures_info_min_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MIN_C_MAX + 0.02442002442002442f)),
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MIN_C_MAX,
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE);
 }
@@ -806,13 +806,13 @@ TEST(BmsNetworkTestEncodeDecodeTest,
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardTemperaturesInfoMaxCEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_cellboard_temperatures_info_max_c_decode(prv_cellboard_temperatures_info_max_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN - 0.1f)),
+    EXPECT_NEAR(prv_cellboard_temperatures_info_max_c_decode(prv_cellboard_temperatures_info_max_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN - 0.02442002442002442f)),
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN,
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE);
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardTemperaturesInfoMaxCEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_cellboard_temperatures_info_max_c_decode(prv_cellboard_temperatures_info_max_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MAX_C_MAX + 0.1f)),
+    EXPECT_NEAR(prv_cellboard_temperatures_info_max_c_decode(prv_cellboard_temperatures_info_max_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MAX_C_MAX + 0.02442002442002442f)),
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MAX_C_MAX,
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE);
 }
@@ -836,13 +836,13 @@ TEST(BmsNetworkTestEncodeDecodeTest,
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardTemperaturesInfoAverageCEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_cellboard_temperatures_info_average_c_decode(prv_cellboard_temperatures_info_average_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MIN - 0.1f)),
+    EXPECT_NEAR(prv_cellboard_temperatures_info_average_c_decode(prv_cellboard_temperatures_info_average_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MIN - 0.02442002442002442f)),
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MIN,
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE);
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      CellboardTemperaturesInfoAverageCEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_cellboard_temperatures_info_average_c_decode(prv_cellboard_temperatures_info_average_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MAX + 0.1f)),
+    EXPECT_NEAR(prv_cellboard_temperatures_info_average_c_decode(prv_cellboard_temperatures_info_average_c_encode(BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MAX + 0.02442002442002442f)),
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MAX,
                 BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE);
 }
@@ -1117,11 +1117,11 @@ TEST(BmsNetworkTestSerializeDeserializeTest,
      CellboardVoltagesOverflowTest) {
     CanBmsMessages *u1 = new CanBmsMessages;
     u1->cellboard_voltages.first_v =
-        BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_FIRST_V_MAX + 0.001f;
+        BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_FIRST_V_MAX + 0.001221001221001221f;
     u1->cellboard_voltages.second_v =
-        BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_SECOND_V_MAX + 0.001f;
+        BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_SECOND_V_MAX + 0.001221001221001221f;
     u1->cellboard_voltages.third_v =
-        BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_THIRD_V_MAX + 0.001f;
+        BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_THIRD_V_MAX + 0.001221001221001221f;
 
     uint8_t *dst_p = new uint8_t[6];
     (void)can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_CELLBOARD_VOLTAGES, u1, dst_p);
@@ -1240,11 +1240,11 @@ TEST(BmsNetworkTestSerializeDeserializeTest,
      CellboardVoltagesInfoOverflowTest) {
     CanBmsMessages *u1 = new CanBmsMessages;
     u1->cellboard_voltages_info.min_v =
-        BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_MIN_V_MAX + 0.001f;
+        BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_MIN_V_MAX + 0.001221001221001221f;
     u1->cellboard_voltages_info.max_v =
-        BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_MAX_V_MAX + 0.001f;
+        BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_MAX_V_MAX + 0.001221001221001221f;
     u1->cellboard_voltages_info.average_v =
-        BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX + 0.001f;
+        BMS_NETWORK_TEST_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX + 0.001221001221001221f;
 
     uint8_t *dst_p = new uint8_t[5];
     (void)can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_CELLBOARD_VOLTAGES_INFO, u1, dst_p);
@@ -1367,13 +1367,13 @@ TEST(BmsNetworkTestSerializeDeserializeTest,
      CellboardTemperaturesUnderflowTest) {
     CanBmsMessages *u1 = new CanBmsMessages;
     u1->cellboard_temperatures.first_c =
-        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FIRST_C_MIN - 0.1f;
+        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FIRST_C_MIN - 0.02442002442002442f;
     u1->cellboard_temperatures.second_c =
-        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_SECOND_C_MIN - 0.1f;
+        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_SECOND_C_MIN - 0.02442002442002442f;
     u1->cellboard_temperatures.third_c =
-        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_THIRD_C_MIN - 0.1f;
+        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_THIRD_C_MIN - 0.02442002442002442f;
     u1->cellboard_temperatures.fourth_c =
-        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FOURTH_C_MIN - 0.1f;
+        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FOURTH_C_MIN - 0.02442002442002442f;
 
     uint8_t *dst_p = new uint8_t[8];
     (void)can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_CELLBOARD_TEMPERATURES, u1, dst_p);
@@ -1401,13 +1401,13 @@ TEST(BmsNetworkTestSerializeDeserializeTest,
      CellboardTemperaturesOverflowTest) {
     CanBmsMessages *u1 = new CanBmsMessages;
     u1->cellboard_temperatures.first_c =
-        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FIRST_C_MAX + 0.1f;
+        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FIRST_C_MAX + 0.02442002442002442f;
     u1->cellboard_temperatures.second_c =
-        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_SECOND_C_MAX + 0.1f;
+        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_SECOND_C_MAX + 0.02442002442002442f;
     u1->cellboard_temperatures.third_c =
-        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_THIRD_C_MAX + 0.1f;
+        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_THIRD_C_MAX + 0.02442002442002442f;
     u1->cellboard_temperatures.fourth_c =
-        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FOURTH_C_MAX + 0.1f;
+        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_FOURTH_C_MAX + 0.02442002442002442f;
 
     uint8_t *dst_p = new uint8_t[8];
     (void)can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_CELLBOARD_TEMPERATURES, u1, dst_p);
@@ -1531,11 +1531,11 @@ TEST(BmsNetworkTestSerializeDeserializeTest,
      CellboardTemperaturesInfoUnderflowTest) {
     CanBmsMessages *u1 = new CanBmsMessages;
     u1->cellboard_temperatures_info.min_c =
-        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN - 0.1f;
+        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN - 0.02442002442002442f;
     u1->cellboard_temperatures_info.max_c =
-        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN - 0.1f;
+        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN - 0.02442002442002442f;
     u1->cellboard_temperatures_info.average_c =
-        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MIN - 0.1f;
+        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MIN - 0.02442002442002442f;
 
     uint8_t *dst_p = new uint8_t[5];
     (void)can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_CELLBOARD_TEMPERATURES_INFO, u1, dst_p);
@@ -1560,11 +1560,11 @@ TEST(BmsNetworkTestSerializeDeserializeTest,
      CellboardTemperaturesInfoOverflowTest) {
     CanBmsMessages *u1 = new CanBmsMessages;
     u1->cellboard_temperatures_info.min_c =
-        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MIN_C_MAX + 0.1f;
+        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MIN_C_MAX + 0.02442002442002442f;
     u1->cellboard_temperatures_info.max_c =
-        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MAX_C_MAX + 0.1f;
+        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_MAX_C_MAX + 0.02442002442002442f;
     u1->cellboard_temperatures_info.average_c =
-        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MAX + 0.1f;
+        BMS_NETWORK_TEST_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MAX + 0.02442002442002442f;
 
     uint8_t *dst_p = new uint8_t[5];
     (void)can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_CELLBOARD_TEMPERATURES_INFO, u1, dst_p);

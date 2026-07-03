@@ -333,7 +333,6 @@
           "name": "travelFirst_pct",
           "type": "float",
           "length": 8,
-          "scale": 0.01,
           "min": 0,
           "max": 1,
           "unit": "pct"
@@ -342,7 +341,6 @@
           "name": "travelSecond_pct",
           "type": "float",
           "length": 8,
-          "scale": 0.01,
           "min": 0,
           "max": 1,
           "unit": "pct"
@@ -351,7 +349,6 @@
           "name": "travelThird_pct",
           "type": "float",
           "length": 8,
-          "scale": 0.01,
           "min": 0,
           "max": 1,
           "unit": "pct"
@@ -367,7 +364,6 @@
           "name": "travel_pct",
           "type": "float",
           "length": 8,
-          "scale": 0.01,
           "min": 0,
           "max": 1,
           "unit": "pct"
@@ -387,7 +383,6 @@
           "name": "travel_pct",
           "type": "float",
           "length": 8,
-          "scale": 0.01,
           "min": 0,
           "max": 1,
           "unit": "pct"
@@ -396,7 +391,6 @@
           "name": "pressureFront_bar",
           "type": "float",
           "length": 16,
-          "scale": 0.001,
           "min": 0,
           "max": 100,
           "unit": "bar"
@@ -405,7 +399,6 @@
           "name": "pressureRear_bar",
           "type": "float",
           "length": 16,
-          "scale": 0.001,
           "min": 0,
           "max": 100,
           "unit": "bar"
@@ -791,7 +784,6 @@
           "name": "first_V",
           "type": "float",
           "length": 12,
-          "scale": 0.001,
           "min": 0,
           "max": 5,
           "unit": "V"
@@ -800,7 +792,6 @@
           "name": "second_V",
           "type": "float",
           "length": 12,
-          "scale": 0.001,
           "min": 0,
           "max": 5,
           "unit": "V"
@@ -809,7 +800,6 @@
           "name": "third_V",
           "type": "float",
           "length": 12,
-          "scale": 0.001,
           "min": 0,
           "max": 5,
           "unit": "V"
@@ -825,7 +815,6 @@
           "name": "max_V",
           "type": "float",
           "length": 16,
-          "scale": 0.001,
           "min": 0,
           "max": 5,
           "unit": "V"
@@ -834,7 +823,6 @@
           "name": "min_V",
           "type": "float",
           "length": 16,
-          "scale": 0.001,
           "min": 0,
           "max": 5,
           "unit": "V"
@@ -851,7 +839,6 @@
           "name": "average_V",
           "type": "float",
           "length": 16,
-          "scale": 0.001,
           "min": 0,
           "max": 5,
           "unit": "V"
@@ -876,7 +863,6 @@
           "name": "first_C",
           "type": "float",
           "length": 12,
-          "scale": 0.1,
           "min": -20,
           "max": 80,
           "unit": "C"
@@ -885,7 +871,6 @@
           "name": "second_C",
           "type": "float",
           "length": 12,
-          "scale": 0.1,
           "min": -20,
           "max": 80,
           "unit": "C"
@@ -894,7 +879,6 @@
           "name": "third_C",
           "type": "float",
           "length": 12,
-          "scale": 0.1,
           "min": -20,
           "max": 80,
           "unit": "C"
@@ -903,7 +887,6 @@
           "name": "fourth_C",
           "type": "float",
           "length": 12,
-          "scale": 0.1,
           "min": -20,
           "max": 80,
           "unit": "C"
@@ -919,7 +902,6 @@
           "name": "max_C",
           "type": "float",
           "length": 16,
-          "scale": 0.1,
           "min": -20,
           "max": 80,
           "unit": "C"
@@ -928,7 +910,6 @@
           "name": "min_C",
           "type": "float",
           "length": 16,
-          "scale": 0.1,
           "min": -20,
           "max": 80,
           "unit": "C"
@@ -937,7 +918,6 @@
           "name": "average_C",
           "type": "float",
           "length": 16,
-          "scale": 0.1,
           "min": -20,
           "max": 80,
           "unit": "C"
@@ -952,7 +932,6 @@
         {
           "name": "current_A",
           "type": "float",
-          "scale": 0.001,
           "min": -39,
           "max": 135,
           "unit": "A"
@@ -994,7 +973,6 @@
           "name": "dutyCycle_pct",
           "type": "float",
           "length": 8,
-          "scale": 0.01,
           "min": 0,
           "max": 1,
           "unit": "pct"

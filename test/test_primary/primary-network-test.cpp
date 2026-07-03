@@ -307,34 +307,34 @@
 #define PRIMARY_NETWORK_TEST_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS_TARGETSTATUS_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS_THRESHOLD_MAX (static_cast<uint16_t>(200))
 
-#define PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELFIRST_PCT_TOLERANCE (0.0101f)
-#define PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELSECOND_PCT_TOLERANCE (0.0101f)
-#define PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELTHIRD_PCT_TOLERANCE (0.0101f)
-#define PRIMARY_NETWORK_TEST_PEDALS_THROTTLE_TRAVEL_PCT_TOLERANCE (0.0101f)
-#define PRIMARY_NETWORK_TEST_PEDALS_BRAKE_TRAVEL_PCT_TOLERANCE (0.0101f)
-#define PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_TOLERANCE (0.00101f)
-#define PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_TOLERANCE (0.00101f)
+#define PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELFIRST_PCT_TOLERANCE (0.00396078431372549f)
+#define PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELSECOND_PCT_TOLERANCE (0.00396078431372549f)
+#define PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELTHIRD_PCT_TOLERANCE (0.00396078431372549f)
+#define PRIMARY_NETWORK_TEST_PEDALS_THROTTLE_TRAVEL_PCT_TOLERANCE (0.00396078431372549f)
+#define PRIMARY_NETWORK_TEST_PEDALS_BRAKE_TRAVEL_PCT_TOLERANCE (0.00396078431372549f)
+#define PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_TOLERANCE (0.0015411612115663385f)
+#define PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_TOLERANCE (0.0015411612115663385f)
 #define PRIMARY_NETWORK_TEST_HV_BMS_TS_VOLTAGE_PACK_V_TOLERANCE (0.007089341573205158f)
 #define PRIMARY_NETWORK_TEST_HV_BMS_TS_VOLTAGE_CELLSUM_V_TOLERANCE (0.007089341573205158f)
 #define PRIMARY_NETWORK_TEST_HV_BMS_TS_VOLTAGE_BUS_V_TOLERANCE (0.007089341573205158f)
-#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_TOLERANCE (0.00101f)
-#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_TOLERANCE (0.00101f)
-#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_TOLERANCE (0.00101f)
-#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_TOLERANCE (0.00101f)
-#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_TOLERANCE (0.00101f)
+#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_TOLERANCE (0.0012332112332112332f)
+#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_TOLERANCE (0.0012332112332112332f)
+#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_TOLERANCE (0.0012332112332112332f)
+#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_TOLERANCE (7.705806057831693e-05f)
+#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_TOLERANCE (7.705806057831693e-05f)
 #define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_TOLERANCE (0.007089341573205158f)
-#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_TOLERANCE (0.00101f)
-#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_TOLERANCE (0.101f)
-#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_TOLERANCE (0.101f)
-#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_TOLERANCE (0.101f)
-#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_TOLERANCE (0.101f)
-#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE (0.101f)
-#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE (0.101f)
-#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE (0.101f)
-#define PRIMARY_NETWORK_TEST_HV_BMS_CURRENT_CURRENT_A_TOLERANCE (0.00101f)
+#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_TOLERANCE (7.705806057831693e-05f)
+#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_TOLERANCE (0.024664224664224663f)
+#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_TOLERANCE (0.024664224664224663f)
+#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_TOLERANCE (0.024664224664224663f)
+#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_TOLERANCE (0.024664224664224663f)
+#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE (0.0015411612115663385f)
+#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE (0.0015411612115663385f)
+#define PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE (0.0015411612115663385f)
+#define PRIMARY_NETWORK_TEST_HV_BMS_CURRENT_CURRENT_A_TOLERANCE (4.0917657325257935e-08f)
 #define PRIMARY_NETWORK_TEST_HV_BMS_POWER_POWER_KW_TOLERANCE (4.703179002903211e-08f)
 #define PRIMARY_NETWORK_TEST_HV_BMS_IMD_FREQUENCY_HZ_TOLERANCE (0.2376470588235294f)
-#define PRIMARY_NETWORK_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_TOLERANCE (0.0101f)
+#define PRIMARY_NETWORK_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_TOLERANCE (0.00396078431372549f)
 #define PRIMARY_NETWORK_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNSTATUS_V_TOLERANCE (0.013070588235294119f)
 #define PRIMARY_NETWORK_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_AIRNGATE_V_TOLERANCE (0.013070588235294119f)
 #define PRIMARY_NETWORK_TEST_HV_BMS_FEEDBACK_TS_VOLTAGE_PRECHARGESTATUS_V_TOLERANCE (0.013070588235294119f)
@@ -1265,7 +1265,7 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      PedalsAppsTravelfirstPctEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_pedals_apps_travelfirst_pct_decode(prv_pedals_apps_travelfirst_pct_encode(PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELFIRST_PCT_MAX + 0.01f)),
+    EXPECT_NEAR(prv_pedals_apps_travelfirst_pct_decode(prv_pedals_apps_travelfirst_pct_encode(PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELFIRST_PCT_MAX + 0.00392156862745098f)),
                 PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELFIRST_PCT_MAX,
                 PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELFIRST_PCT_TOLERANCE);
 }
@@ -1283,7 +1283,7 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      PedalsAppsTravelsecondPctEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_pedals_apps_travelsecond_pct_decode(prv_pedals_apps_travelsecond_pct_encode(PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELSECOND_PCT_MAX + 0.01f)),
+    EXPECT_NEAR(prv_pedals_apps_travelsecond_pct_decode(prv_pedals_apps_travelsecond_pct_encode(PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELSECOND_PCT_MAX + 0.00392156862745098f)),
                 PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELSECOND_PCT_MAX,
                 PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELSECOND_PCT_TOLERANCE);
 }
@@ -1301,7 +1301,7 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      PedalsAppsTravelthirdPctEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_pedals_apps_travelthird_pct_decode(prv_pedals_apps_travelthird_pct_encode(PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELTHIRD_PCT_MAX + 0.01f)),
+    EXPECT_NEAR(prv_pedals_apps_travelthird_pct_decode(prv_pedals_apps_travelthird_pct_encode(PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELTHIRD_PCT_MAX + 0.00392156862745098f)),
                 PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELTHIRD_PCT_MAX,
                 PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELTHIRD_PCT_TOLERANCE);
 }
@@ -1319,7 +1319,7 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      PedalsThrottleTravelPctEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_pedals_throttle_travel_pct_decode(prv_pedals_throttle_travel_pct_encode(PRIMARY_NETWORK_TEST_PEDALS_THROTTLE_TRAVEL_PCT_MAX + 0.01f)),
+    EXPECT_NEAR(prv_pedals_throttle_travel_pct_decode(prv_pedals_throttle_travel_pct_encode(PRIMARY_NETWORK_TEST_PEDALS_THROTTLE_TRAVEL_PCT_MAX + 0.00392156862745098f)),
                 PRIMARY_NETWORK_TEST_PEDALS_THROTTLE_TRAVEL_PCT_MAX,
                 PRIMARY_NETWORK_TEST_PEDALS_THROTTLE_TRAVEL_PCT_TOLERANCE);
 }
@@ -1337,7 +1337,7 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      PedalsBrakeTravelPctEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_pedals_brake_travel_pct_decode(prv_pedals_brake_travel_pct_encode(PRIMARY_NETWORK_TEST_PEDALS_BRAKE_TRAVEL_PCT_MAX + 0.01f)),
+    EXPECT_NEAR(prv_pedals_brake_travel_pct_decode(prv_pedals_brake_travel_pct_encode(PRIMARY_NETWORK_TEST_PEDALS_BRAKE_TRAVEL_PCT_MAX + 0.00392156862745098f)),
                 PRIMARY_NETWORK_TEST_PEDALS_BRAKE_TRAVEL_PCT_MAX,
                 PRIMARY_NETWORK_TEST_PEDALS_BRAKE_TRAVEL_PCT_TOLERANCE);
 }
@@ -1355,7 +1355,7 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      PedalsBrakePressurefrontBarEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_pedals_brake_pressurefront_bar_decode(prv_pedals_brake_pressurefront_bar_encode(PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_MAX + 0.001f)),
+    EXPECT_NEAR(prv_pedals_brake_pressurefront_bar_decode(prv_pedals_brake_pressurefront_bar_encode(PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_MAX + 0.0015259021896696422f)),
                 PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_MAX,
                 PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_TOLERANCE);
 }
@@ -1373,7 +1373,7 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      PedalsBrakePressurerearBarEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_pedals_brake_pressurerear_bar_decode(prv_pedals_brake_pressurerear_bar_encode(PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_MAX + 0.001f)),
+    EXPECT_NEAR(prv_pedals_brake_pressurerear_bar_decode(prv_pedals_brake_pressurerear_bar_encode(PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_MAX + 0.0015259021896696422f)),
                 PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_MAX,
                 PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_TOLERANCE);
 }
@@ -1445,7 +1445,7 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardVoltagesFirstVEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_first_v_decode(prv_hv_bms_cellboard_voltages_first_v_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MAX + 0.001f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_first_v_decode(prv_hv_bms_cellboard_voltages_first_v_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MAX + 0.001221001221001221f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MAX,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_TOLERANCE);
 }
@@ -1463,7 +1463,7 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardVoltagesSecondVEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_second_v_decode(prv_hv_bms_cellboard_voltages_second_v_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_MAX + 0.001f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_second_v_decode(prv_hv_bms_cellboard_voltages_second_v_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_MAX + 0.001221001221001221f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_MAX,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_TOLERANCE);
 }
@@ -1481,7 +1481,7 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardVoltagesThirdVEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_third_v_decode(prv_hv_bms_cellboard_voltages_third_v_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_MAX + 0.001f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_third_v_decode(prv_hv_bms_cellboard_voltages_third_v_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_MAX + 0.001221001221001221f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_MAX,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_TOLERANCE);
 }
@@ -1499,7 +1499,7 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardVoltagesInfoMaxVEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_max_v_decode(prv_hv_bms_cellboard_voltages_info_max_v_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MAX + 0.001f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_max_v_decode(prv_hv_bms_cellboard_voltages_info_max_v_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MAX + 7.629510948348211e-05f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MAX,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_TOLERANCE);
 }
@@ -1517,7 +1517,7 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardVoltagesInfoMinVEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_min_v_decode(prv_hv_bms_cellboard_voltages_info_min_v_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MAX + 0.001f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_min_v_decode(prv_hv_bms_cellboard_voltages_info_min_v_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MAX + 7.629510948348211e-05f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MAX,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_TOLERANCE);
 }
@@ -1553,7 +1553,7 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardVoltagesInfoAverageVEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_average_v_decode(prv_hv_bms_cellboard_voltages_info_average_v_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX + 0.001f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_voltages_info_average_v_decode(prv_hv_bms_cellboard_voltages_info_average_v_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX + 7.629510948348211e-05f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_TOLERANCE);
 }
@@ -1571,13 +1571,13 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardTemperaturesFirstCEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_first_c_decode(prv_hv_bms_cellboard_temperatures_first_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN - 0.1f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_first_c_decode(prv_hv_bms_cellboard_temperatures_first_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN - 0.02442002442002442f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardTemperaturesFirstCEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_first_c_decode(prv_hv_bms_cellboard_temperatures_first_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MAX + 0.1f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_first_c_decode(prv_hv_bms_cellboard_temperatures_first_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MAX + 0.02442002442002442f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MAX,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_TOLERANCE);
 }
@@ -1601,13 +1601,13 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardTemperaturesSecondCEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_second_c_decode(prv_hv_bms_cellboard_temperatures_second_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MIN - 0.1f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_second_c_decode(prv_hv_bms_cellboard_temperatures_second_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MIN - 0.02442002442002442f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MIN,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardTemperaturesSecondCEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_second_c_decode(prv_hv_bms_cellboard_temperatures_second_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MAX + 0.1f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_second_c_decode(prv_hv_bms_cellboard_temperatures_second_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MAX + 0.02442002442002442f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MAX,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_TOLERANCE);
 }
@@ -1631,13 +1631,13 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardTemperaturesThirdCEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_third_c_decode(prv_hv_bms_cellboard_temperatures_third_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MIN - 0.1f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_third_c_decode(prv_hv_bms_cellboard_temperatures_third_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MIN - 0.02442002442002442f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MIN,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardTemperaturesThirdCEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_third_c_decode(prv_hv_bms_cellboard_temperatures_third_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MAX + 0.1f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_third_c_decode(prv_hv_bms_cellboard_temperatures_third_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MAX + 0.02442002442002442f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MAX,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_TOLERANCE);
 }
@@ -1661,13 +1661,13 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardTemperaturesFourthCEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_fourth_c_decode(prv_hv_bms_cellboard_temperatures_fourth_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MIN - 0.1f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_fourth_c_decode(prv_hv_bms_cellboard_temperatures_fourth_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MIN - 0.02442002442002442f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MIN,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardTemperaturesFourthCEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_fourth_c_decode(prv_hv_bms_cellboard_temperatures_fourth_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MAX + 0.1f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_fourth_c_decode(prv_hv_bms_cellboard_temperatures_fourth_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MAX + 0.02442002442002442f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MAX,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_TOLERANCE);
 }
@@ -1691,13 +1691,13 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardTemperaturesInfoMaxCEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_max_c_decode(prv_hv_bms_cellboard_temperatures_info_max_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN - 0.1f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_max_c_decode(prv_hv_bms_cellboard_temperatures_info_max_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN - 0.0015259021896696422f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardTemperaturesInfoMaxCEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_max_c_decode(prv_hv_bms_cellboard_temperatures_info_max_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MAX + 0.1f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_max_c_decode(prv_hv_bms_cellboard_temperatures_info_max_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MAX + 0.0015259021896696422f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MAX,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_TOLERANCE);
 }
@@ -1721,13 +1721,13 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardTemperaturesInfoMinCEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_min_c_decode(prv_hv_bms_cellboard_temperatures_info_min_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN - 0.1f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_min_c_decode(prv_hv_bms_cellboard_temperatures_info_min_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN - 0.0015259021896696422f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardTemperaturesInfoMinCEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_min_c_decode(prv_hv_bms_cellboard_temperatures_info_min_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MAX + 0.1f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_min_c_decode(prv_hv_bms_cellboard_temperatures_info_min_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MAX + 0.0015259021896696422f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MAX,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_TOLERANCE);
 }
@@ -1751,13 +1751,13 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardTemperaturesInfoAverageCEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_average_c_decode(prv_hv_bms_cellboard_temperatures_info_average_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MIN - 0.1f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_average_c_decode(prv_hv_bms_cellboard_temperatures_info_average_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MIN - 0.0015259021896696422f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MIN,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCellboardTemperaturesInfoAverageCEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_average_c_decode(prv_hv_bms_cellboard_temperatures_info_average_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MAX + 0.1f)),
+    EXPECT_NEAR(prv_hv_bms_cellboard_temperatures_info_average_c_decode(prv_hv_bms_cellboard_temperatures_info_average_c_encode(PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MAX + 0.0015259021896696422f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MAX,
                 PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_TOLERANCE);
 }
@@ -1781,13 +1781,13 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCurrentCurrentAEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_hv_bms_current_current_a_decode(prv_hv_bms_current_current_a_encode(PRIMARY_NETWORK_TEST_HV_BMS_CURRENT_CURRENT_A_MIN - 0.001f)),
+    EXPECT_NEAR(prv_hv_bms_current_current_a_decode(prv_hv_bms_current_current_a_encode(PRIMARY_NETWORK_TEST_HV_BMS_CURRENT_CURRENT_A_MIN - 4.0512532005205874e-08f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CURRENT_CURRENT_A_MIN,
                 PRIMARY_NETWORK_TEST_HV_BMS_CURRENT_CURRENT_A_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsCurrentCurrentAEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_hv_bms_current_current_a_decode(prv_hv_bms_current_current_a_encode(PRIMARY_NETWORK_TEST_HV_BMS_CURRENT_CURRENT_A_MAX + 0.001f)),
+    EXPECT_NEAR(prv_hv_bms_current_current_a_decode(prv_hv_bms_current_current_a_encode(PRIMARY_NETWORK_TEST_HV_BMS_CURRENT_CURRENT_A_MAX + 4.0512532005205874e-08f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_CURRENT_CURRENT_A_MAX,
                 PRIMARY_NETWORK_TEST_HV_BMS_CURRENT_CURRENT_A_TOLERANCE);
 }
@@ -1859,7 +1859,7 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      HvBmsImdDutycyclePctEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_hv_bms_imd_dutycycle_pct_decode(prv_hv_bms_imd_dutycycle_pct_encode(PRIMARY_NETWORK_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_MAX + 0.01f)),
+    EXPECT_NEAR(prv_hv_bms_imd_dutycycle_pct_decode(prv_hv_bms_imd_dutycycle_pct_encode(PRIMARY_NETWORK_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_MAX + 0.00392156862745098f)),
                 PRIMARY_NETWORK_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_MAX,
                 PRIMARY_NETWORK_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_TOLERANCE);
 }
@@ -2870,11 +2870,11 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
      PedalsAppsOverflowTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->pedals_apps.travelfirst_pct =
-        PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELFIRST_PCT_MAX + 0.01f;
+        PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELFIRST_PCT_MAX + 0.00392156862745098f;
     u1->pedals_apps.travelsecond_pct =
-        PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELSECOND_PCT_MAX + 0.01f;
+        PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELSECOND_PCT_MAX + 0.00392156862745098f;
     u1->pedals_apps.travelthird_pct =
-        PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELTHIRD_PCT_MAX + 0.01f;
+        PRIMARY_NETWORK_TEST_PEDALS_APPS_TRAVELTHIRD_PCT_MAX + 0.00392156862745098f;
 
     uint8_t *dst_p = new uint8_t[3];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALS_APPS, u1, dst_p);
@@ -2973,7 +2973,7 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
      PedalsThrottleOverflowTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->pedals_throttle.travel_pct =
-        PRIMARY_NETWORK_TEST_PEDALS_THROTTLE_TRAVEL_PCT_MAX + 0.01f;
+        PRIMARY_NETWORK_TEST_PEDALS_THROTTLE_TRAVEL_PCT_MAX + 0.00392156862745098f;
 
     uint8_t *dst_p = new uint8_t[2];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALS_THROTTLE, u1, dst_p);
@@ -3078,11 +3078,11 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
      PedalsBrakeOverflowTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->pedals_brake.travel_pct =
-        PRIMARY_NETWORK_TEST_PEDALS_BRAKE_TRAVEL_PCT_MAX + 0.01f;
+        PRIMARY_NETWORK_TEST_PEDALS_BRAKE_TRAVEL_PCT_MAX + 0.00392156862745098f;
     u1->pedals_brake.pressurefront_bar =
-        PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_MAX + 0.001f;
+        PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREFRONT_BAR_MAX + 0.0015259021896696422f;
     u1->pedals_brake.pressurerear_bar =
-        PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_MAX + 0.001f;
+        PRIMARY_NETWORK_TEST_PEDALS_BRAKE_PRESSUREREAR_BAR_MAX + 0.0015259021896696422f;
 
     uint8_t *dst_p = new uint8_t[5];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALS_BRAKE, u1, dst_p);
@@ -3970,11 +3970,11 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
      HvBmsCellboardVoltagesOverflowTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->hv_bms_cellboard_voltages.first_v =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MAX + 0.001f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_FIRST_V_MAX + 0.001221001221001221f;
     u1->hv_bms_cellboard_voltages.second_v =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_MAX + 0.001f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_SECOND_V_MAX + 0.001221001221001221f;
     u1->hv_bms_cellboard_voltages.third_v =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_MAX + 0.001f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_THIRD_V_MAX + 0.001221001221001221f;
 
     uint8_t *dst_p = new uint8_t[6];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES, u1, dst_p);
@@ -4095,13 +4095,13 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
      HvBmsCellboardVoltagesInfoOverflowTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->hv_bms_cellboard_voltages_info.max_v =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MAX + 0.001f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MAX_V_MAX + 7.629510948348211e-05f;
     u1->hv_bms_cellboard_voltages_info.min_v =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MAX + 0.001f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_MIN_V_MAX + 7.629510948348211e-05f;
     u1->hv_bms_cellboard_voltages_info.delta_v =
         PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_DELTA_V_MAX + 0.007019150072480354f;
     u1->hv_bms_cellboard_voltages_info.average_v =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX + 0.001f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_VOLTAGES_INFO_AVERAGE_V_MAX + 7.629510948348211e-05f;
 
     uint8_t *dst_p = new uint8_t[8];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_VOLTAGES_INFO, u1, dst_p);
@@ -4227,13 +4227,13 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
      HvBmsCellboardTemperaturesUnderflowTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->hv_bms_cellboard_temperatures.first_c =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN - 0.1f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MIN - 0.02442002442002442f;
     u1->hv_bms_cellboard_temperatures.second_c =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MIN - 0.1f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MIN - 0.02442002442002442f;
     u1->hv_bms_cellboard_temperatures.third_c =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MIN - 0.1f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MIN - 0.02442002442002442f;
     u1->hv_bms_cellboard_temperatures.fourth_c =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MIN - 0.1f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MIN - 0.02442002442002442f;
 
     uint8_t *dst_p = new uint8_t[8];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES, u1, dst_p);
@@ -4261,13 +4261,13 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
      HvBmsCellboardTemperaturesOverflowTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->hv_bms_cellboard_temperatures.first_c =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MAX + 0.1f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FIRST_C_MAX + 0.02442002442002442f;
     u1->hv_bms_cellboard_temperatures.second_c =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MAX + 0.1f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_SECOND_C_MAX + 0.02442002442002442f;
     u1->hv_bms_cellboard_temperatures.third_c =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MAX + 0.1f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_THIRD_C_MAX + 0.02442002442002442f;
     u1->hv_bms_cellboard_temperatures.fourth_c =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MAX + 0.1f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_FOURTH_C_MAX + 0.02442002442002442f;
 
     uint8_t *dst_p = new uint8_t[8];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES, u1, dst_p);
@@ -4383,11 +4383,11 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
      HvBmsCellboardTemperaturesInfoUnderflowTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->hv_bms_cellboard_temperatures_info.max_c =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN - 0.1f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MIN - 0.0015259021896696422f;
     u1->hv_bms_cellboard_temperatures_info.min_c =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN - 0.1f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MIN - 0.0015259021896696422f;
     u1->hv_bms_cellboard_temperatures_info.average_c =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MIN - 0.1f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MIN - 0.0015259021896696422f;
 
     uint8_t *dst_p = new uint8_t[6];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES_INFO, u1, dst_p);
@@ -4412,11 +4412,11 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
      HvBmsCellboardTemperaturesInfoOverflowTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->hv_bms_cellboard_temperatures_info.max_c =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MAX + 0.1f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MAX_C_MAX + 0.0015259021896696422f;
     u1->hv_bms_cellboard_temperatures_info.min_c =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MAX + 0.1f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_MIN_C_MAX + 0.0015259021896696422f;
     u1->hv_bms_cellboard_temperatures_info.average_c =
-        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MAX + 0.1f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CELLBOARD_TEMPERATURES_INFO_AVERAGE_C_MAX + 0.0015259021896696422f;
 
     uint8_t *dst_p = new uint8_t[6];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CELLBOARD_TEMPERATURES_INFO, u1, dst_p);
@@ -4505,7 +4505,7 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
      HvBmsCurrentUnderflowTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->hv_bms_current.current_a =
-        PRIMARY_NETWORK_TEST_HV_BMS_CURRENT_CURRENT_A_MIN - 0.001f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CURRENT_CURRENT_A_MIN - 4.0512532005205874e-08f;
 
     uint8_t *dst_p = new uint8_t[4];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CURRENT, u1, dst_p);
@@ -4524,7 +4524,7 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
      HvBmsCurrentOverflowTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->hv_bms_current.current_a =
-        PRIMARY_NETWORK_TEST_HV_BMS_CURRENT_CURRENT_A_MAX + 0.001f;
+        PRIMARY_NETWORK_TEST_HV_BMS_CURRENT_CURRENT_A_MAX + 4.0512532005205874e-08f;
 
     uint8_t *dst_p = new uint8_t[4];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_CURRENT, u1, dst_p);
@@ -4751,7 +4751,7 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     u1->hv_bms_imd.frequency_hz =
         PRIMARY_NETWORK_TEST_HV_BMS_IMD_FREQUENCY_HZ_MAX + 0.23529411764705882f;
     u1->hv_bms_imd.dutycycle_pct =
-        PRIMARY_NETWORK_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_MAX + 0.01f;
+        PRIMARY_NETWORK_TEST_HV_BMS_IMD_DUTYCYCLE_PCT_MAX + 0.00392156862745098f;
 
     uint8_t *dst_p = new uint8_t[6];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_HV_BMS_IMD, u1, dst_p);
