@@ -309,6 +309,267 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
 }
 int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string_size) {
     switch (enum_id) {
+        case 0:
+            if (5 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_TELEMETRY_STATUS_NAME_INIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_TELEMETRY_STATUS_NAME_IDLE");
+            snprintf(v[2], string_size, "CAN_PRIMARY_TELEMETRY_STATUS_NAME_SETUP_RUN");
+            snprintf(v[3], string_size, "CAN_PRIMARY_TELEMETRY_STATUS_NAME_RUN");
+            snprintf(v[4], string_size, "CAN_PRIMARY_TELEMETRY_STATUS_NAME_ERROR");
+            return 0;
+        case 1:
+            if (14 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_ECU_STATUS_NAME_INIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_ECU_STATUS_NAME_ENABLE_INV_UPDATES");
+            snprintf(v[2], string_size, "CAN_PRIMARY_ECU_STATUS_NAME_CHECK_INV_SETTINGS");
+            snprintf(v[3], string_size, "CAN_PRIMARY_ECU_STATUS_NAME_IDLE");
+            snprintf(v[4], string_size, "CAN_PRIMARY_ECU_STATUS_NAME_FATAL_ERROR");
+            snprintf(v[5], string_size, "CAN_PRIMARY_ECU_STATUS_NAME_START_TS_PRECHARGE");
+            snprintf(v[6], string_size, "CAN_PRIMARY_ECU_STATUS_NAME_WAIT_TS_PRECHARGE");
+            snprintf(v[7], string_size, "CAN_PRIMARY_ECU_STATUS_NAME_START_TS_DISCHARGE");
+            snprintf(v[8], string_size, "CAN_PRIMARY_ECU_STATUS_NAME_WAIT_DRIVER");
+            snprintf(v[9], string_size, "CAN_PRIMARY_ECU_STATUS_NAME_ENABLE_INV_DRIVE");
+            snprintf(v[10], string_size, "CAN_PRIMARY_ECU_STATUS_NAME_DRIVE");
+            snprintf(v[11], string_size, "CAN_PRIMARY_ECU_STATUS_NAME_DISABLE_INV_DRIVE");
+            snprintf(v[12], string_size, "CAN_PRIMARY_ECU_STATUS_NAME_RE_ENABLE_INV_DRIVE");
+            snprintf(v[13], string_size, "CAN_PRIMARY_ECU_STATUS_NAME_WAIT_TS_DISCHARGE");
+            return 0;
+        case 2:
+            if (4 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_PEDALS_STATUS_NAME_INIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_PEDALS_STATUS_NAME_IDLE");
+            snprintf(v[2], string_size, "CAN_PRIMARY_PEDALS_STATUS_NAME_ERROR");
+            snprintf(v[3], string_size, "CAN_PRIMARY_PEDALS_STATUS_NAME_FLASH");
+            return 0;
+        case 3:
+            if (4 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_PEDALS_THROTTLE_STATUS_OK");
+            snprintf(v[1], string_size, "CAN_PRIMARY_PEDALS_THROTTLE_STATUS_IMPLAUSIBILITY_RECOVERABLE");
+            snprintf(v[2], string_size, "CAN_PRIMARY_PEDALS_THROTTLE_STATUS_IMPLAUSIBILITY_ERROR");
+            snprintf(v[3], string_size, "CAN_PRIMARY_PEDALS_THROTTLE_STATUS_CALLBACK_ERROR");
+            return 0;
+        case 4:
+            if (7 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_STATUS_NAME_INIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_STATUS_NAME_IDLE");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_STATUS_NAME_FATAL");
+            snprintf(v[3], string_size, "CAN_PRIMARY_HV_BMS_STATUS_NAME_WAIT_AIRN_CLOSE");
+            snprintf(v[4], string_size, "CAN_PRIMARY_HV_BMS_STATUS_NAME_WAIT_PRECHARGE");
+            snprintf(v[5], string_size, "CAN_PRIMARY_HV_BMS_STATUS_NAME_WAIT_AIRP_CLOSE");
+            snprintf(v[6], string_size, "CAN_PRIMARY_HV_BMS_STATUS_NAME_TS_ON");
+            return 0;
+        case 5:
+            if (6 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_0");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_1");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_2");
+            snprintf(v[3], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_3");
+            snprintf(v[4], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_4");
+            snprintf(v[5], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_5");
+            return 0;
+        case 6:
+            if (6 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_0");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_1");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_2");
+            snprintf(v[3], string_size, "CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_3");
+            snprintf(v[4], string_size, "CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_4");
+            snprintf(v[5], string_size, "CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_5");
+            return 0;
+        case 7:
+            if (6 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_0");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_1");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_2");
+            snprintf(v[3], string_size, "CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_3");
+            snprintf(v[4], string_size, "CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_4");
+            snprintf(v[5], string_size, "CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_5");
+            return 0;
+        case 8:
+            if (6 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_0");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_1");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_2");
+            snprintf(v[3], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_3");
+            snprintf(v[4], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_4");
+            snprintf(v[5], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_5");
+            return 0;
+        case 9:
+            if (6 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_0");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_1");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_2");
+            snprintf(v[3], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_3");
+            snprintf(v[4], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_4");
+            snprintf(v[5], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_5");
+            return 0;
+        case 10:
+            if (6 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_IMD_STATUS_SHORT_CIRCUIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_IMD_STATUS_NORMAL");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_IMD_STATUS_UNDER_VOLTAGE");
+            snprintf(v[3], string_size, "CAN_PRIMARY_HV_BMS_IMD_STATUS_START_MEASURE");
+            snprintf(v[4], string_size, "CAN_PRIMARY_HV_BMS_IMD_STATUS_DEVICE_ERROR");
+            snprintf(v[5], string_size, "CAN_PRIMARY_HV_BMS_IMD_STATUS_EARTH_FAULT");
+            return 0;
+        case 11:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_HIGH");
+            return 0;
+        case 12:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_HIGH");
+            return 0;
+        case 13:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_HIGH");
+            return 0;
+        case 14:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_HIGH");
+            return 0;
+        case 15:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_HIGH");
+            return 0;
+        case 16:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_HIGH");
+            return 0;
+        case 17:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_HIGH");
+            return 0;
+        case 18:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_HIGH");
+            return 0;
+        case 19:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_HIGH");
+            return 0;
+        case 20:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_HIGH");
+            return 0;
+        case 21:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_HIGH");
+            return 0;
+        case 22:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_HIGH");
+            return 0;
+        case 23:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_HIGH");
+            return 0;
+        case 24:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_HIGH");
+            return 0;
+        case 25:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_HIGH");
+            return 0;
+        case 26:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_HIGH");
+            return 0;
+        case 27:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_HIGH");
+            return 0;
+        case 28:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_HIGH");
+            return 0;
+        case 29:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_HIGH");
+            return 0;
+        case 30:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_LOW");
+            snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_ERROR");
+            snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_HIGH");
+            return 0;
+        case 31:
+            if (3 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_IDLE");
+            snprintf(v[1], string_size, "CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_READY");
+            snprintf(v[2], string_size, "CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_DRIVE");
+            return 0;
         default:
             break;
     }

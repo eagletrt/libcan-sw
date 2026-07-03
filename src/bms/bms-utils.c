@@ -105,6 +105,88 @@ int bms_fields_string_from_id(enum CanBmsMessageFrameId id, char **v, size_t fie
 }
 int bms_enum_fields(int enum_id, char **v, size_t fields_size, size_t string_size) {
     switch (enum_id) {
+        case 0:
+            if (6 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_0");
+            snprintf(v[1], string_size, "CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_1");
+            snprintf(v[2], string_size, "CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_2");
+            snprintf(v[3], string_size, "CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_3");
+            snprintf(v[4], string_size, "CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_4");
+            snprintf(v[5], string_size, "CAN_BMS_CELLBOARD_FLASH_ID_CELLBOARD_5");
+            return 0;
+        case 1:
+            if (6 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_0");
+            snprintf(v[1], string_size, "CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_1");
+            snprintf(v[2], string_size, "CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_2");
+            snprintf(v[3], string_size, "CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_3");
+            snprintf(v[4], string_size, "CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_4");
+            snprintf(v[5], string_size, "CAN_BMS_CELLBOARD_VERSION_ID_CELLBOARD_5");
+            return 0;
+        case 2:
+            if (6 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_0");
+            snprintf(v[1], string_size, "CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_1");
+            snprintf(v[2], string_size, "CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_2");
+            snprintf(v[3], string_size, "CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_3");
+            snprintf(v[4], string_size, "CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_4");
+            snprintf(v[5], string_size, "CAN_BMS_CELLBOARD_VOLTAGES_ID_CELLBOARD_5");
+            return 0;
+        case 3:
+            if (6 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_0");
+            snprintf(v[1], string_size, "CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_1");
+            snprintf(v[2], string_size, "CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_2");
+            snprintf(v[3], string_size, "CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_3");
+            snprintf(v[4], string_size, "CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_4");
+            snprintf(v[5], string_size, "CAN_BMS_CELLBOARD_VOLTAGES_INFO_ID_CELLBOARD_5");
+            return 0;
+        case 4:
+            if (6 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_0");
+            snprintf(v[1], string_size, "CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_1");
+            snprintf(v[2], string_size, "CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_2");
+            snprintf(v[3], string_size, "CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_3");
+            snprintf(v[4], string_size, "CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_4");
+            snprintf(v[5], string_size, "CAN_BMS_CELLBOARD_TEMPERATURES_ID_CELLBOARD_5");
+            return 0;
+        case 5:
+            if (6 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_0");
+            snprintf(v[1], string_size, "CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_1");
+            snprintf(v[2], string_size, "CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_2");
+            snprintf(v[3], string_size, "CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_3");
+            snprintf(v[4], string_size, "CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_4");
+            snprintf(v[5], string_size, "CAN_BMS_CELLBOARD_TEMPERATURES_INFO_ID_CELLBOARD_5");
+            return 0;
+        case 6:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_BMS_CELLBOARD_SET_BALANCING_STATUS_BALANCINGSTATUS_OFF");
+            snprintf(v[1], string_size, "CAN_BMS_CELLBOARD_SET_BALANCING_STATUS_BALANCINGSTATUS_DISCHARGE");
+            return 0;
+        case 7:
+            if (6 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_0");
+            snprintf(v[1], string_size, "CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_1");
+            snprintf(v[2], string_size, "CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_2");
+            snprintf(v[3], string_size, "CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_3");
+            snprintf(v[4], string_size, "CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_4");
+            snprintf(v[5], string_size, "CAN_BMS_CELLBOARD_BOARD_STATUS_ID_CELLBOARD_5");
+            return 0;
+        case 8:
+            if (2 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_BMS_CELLBOARD_BOARD_STATUS_BALANCING_OFF");
+            snprintf(v[1], string_size, "CAN_BMS_CELLBOARD_BOARD_STATUS_BALANCING_DISCHARGE");
+            return 0;
         default:
             break;
     }

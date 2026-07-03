@@ -309,7 +309,6 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
 }
 int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string_size) {
     switch (enum_id) {
-
         case 0:
             if (5 > fields_size)
                 return 1;
@@ -319,7 +318,6 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[3], string_size, "CAN_PRIMARY_TELEMETRY_STATUS_NAME_RUN");
             snprintf(v[4], string_size, "CAN_PRIMARY_TELEMETRY_STATUS_NAME_ERROR");
             return 0;
-
         case 1:
             if (14 > fields_size)
                 return 1;
@@ -338,7 +336,6 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[12], string_size, "CAN_PRIMARY_ECU_STATUS_NAME_RE_ENABLE_INV_DRIVE");
             snprintf(v[13], string_size, "CAN_PRIMARY_ECU_STATUS_NAME_WAIT_TS_DISCHARGE");
             return 0;
-
         case 2:
             if (4 > fields_size)
                 return 1;
@@ -347,7 +344,6 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[2], string_size, "CAN_PRIMARY_PEDALS_STATUS_NAME_ERROR");
             snprintf(v[3], string_size, "CAN_PRIMARY_PEDALS_STATUS_NAME_FLASH");
             return 0;
-
         case 3:
             if (4 > fields_size)
                 return 1;
@@ -356,7 +352,6 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[2], string_size, "CAN_PRIMARY_PEDALS_THROTTLE_STATUS_IMPLAUSIBILITY_ERROR");
             snprintf(v[3], string_size, "CAN_PRIMARY_PEDALS_THROTTLE_STATUS_CALLBACK_ERROR");
             return 0;
-
         case 4:
             if (7 > fields_size)
                 return 1;
@@ -368,7 +363,6 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[5], string_size, "CAN_PRIMARY_HV_BMS_STATUS_NAME_WAIT_AIRP_CLOSE");
             snprintf(v[6], string_size, "CAN_PRIMARY_HV_BMS_STATUS_NAME_TS_ON");
             return 0;
-
         case 5:
             if (6 > fields_size)
                 return 1;
@@ -379,7 +373,6 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[4], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_4");
             snprintf(v[5], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_5");
             return 0;
-
         case 6:
             if (6 > fields_size)
                 return 1;
@@ -390,7 +383,6 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[4], string_size, "CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_4");
             snprintf(v[5], string_size, "CAN_PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_5");
             return 0;
-
         case 7:
             if (6 > fields_size)
                 return 1;
@@ -401,7 +393,6 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[4], string_size, "CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_4");
             snprintf(v[5], string_size, "CAN_PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_5");
             return 0;
-
         case 8:
             if (6 > fields_size)
                 return 1;
@@ -412,7 +403,6 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[4], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_4");
             snprintf(v[5], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_5");
             return 0;
-
         case 9:
             if (6 > fields_size)
                 return 1;
@@ -423,7 +413,6 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[4], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_4");
             snprintf(v[5], string_size, "CAN_PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_5");
             return 0;
-
         case 10:
             if (6 > fields_size)
                 return 1;
@@ -434,7 +423,6 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[4], string_size, "CAN_PRIMARY_HV_BMS_IMD_STATUS_DEVICE_ERROR");
             snprintf(v[5], string_size, "CAN_PRIMARY_HV_BMS_IMD_STATUS_EARTH_FAULT");
             return 0;
-
         case 11:
             if (3 > fields_size)
                 return 1;
@@ -575,7 +563,6 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[1], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_ERROR");
             snprintf(v[2], string_size, "CAN_PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_HIGH");
             return 0;
-
         case 31:
             if (3 > fields_size)
                 return 1;
@@ -583,7 +570,6 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[1], string_size, "CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_READY");
             snprintf(v[2], string_size, "CAN_PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_DRIVE");
             return 0;
-
         default:
             break;
     }

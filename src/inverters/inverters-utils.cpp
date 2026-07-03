@@ -221,7 +221,6 @@ int inverters_fields_string_from_id(enum CanInvertersMessageFrameId id, char **v
 }
 int inverters_enum_fields(int enum_id, char **v, size_t fields_size, size_t string_size) {
     switch (enum_id) {
-
         case 0:
             if (2 > fields_size)
                 return 1;
@@ -522,7 +521,6 @@ int inverters_enum_fields(int enum_id, char **v, size_t fields_size, size_t stri
             snprintf(v[0], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT");
             snprintf(v[1], string_size, "CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_INTERNAL_FAULT_NO_ERROR");
             return 0;
-
         case 50:
             if (4 > fields_size)
                 return 1;
@@ -543,7 +541,6 @@ int inverters_enum_fields(int enum_id, char **v, size_t fields_size, size_t stri
             snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
             snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
             return 0;
-
         case 53:
             if (4 > fields_size)
                 return 1;
@@ -564,7 +561,6 @@ int inverters_enum_fields(int enum_id, char **v, size_t fields_size, size_t stri
             snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
             snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
             return 0;
-
         case 56:
             if (4 > fields_size)
                 return 1;
@@ -585,7 +581,6 @@ int inverters_enum_fields(int enum_id, char **v, size_t fields_size, size_t stri
             snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
             snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
             return 0;
-
         case 59:
             if (2 > fields_size)
                 return 1;
@@ -610,7 +605,6 @@ int inverters_enum_fields(int enum_id, char **v, size_t fields_size, size_t stri
             snprintf(v[0], string_size, "CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLDISABLE_CONTROL_DISABLED");
             snprintf(v[1], string_size, "CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLDISABLE_CONDITION_FULFILLED");
             return 0;
-
         case 63:
             if (4 > fields_size)
                 return 1;
@@ -631,7 +625,6 @@ int inverters_enum_fields(int enum_id, char **v, size_t fields_size, size_t stri
             snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
             snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
             return 0;
-
         case 66:
             if (2 > fields_size)
                 return 1;
@@ -662,7 +655,6 @@ int inverters_enum_fields(int enum_id, char **v, size_t fields_size, size_t stri
             snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER4SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE");
             snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER4SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED");
             return 0;
-
         case 71:
             if (2 > fields_size)
                 return 1;
@@ -693,7 +685,6 @@ int inverters_enum_fields(int enum_id, char **v, size_t fields_size, size_t stri
             snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER3SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE");
             snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER3SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED");
             return 0;
-
         case 76:
             if (2 > fields_size)
                 return 1;
@@ -724,7 +715,6 @@ int inverters_enum_fields(int enum_id, char **v, size_t fields_size, size_t stri
             snprintf(v[0], string_size, "CAN_INVERTERS_INVERTER2SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE");
             snprintf(v[1], string_size, "CAN_INVERTERS_INVERTER2SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED");
             return 0;
-
         case 81:
             if (2 > fields_size)
                 return 1;

@@ -185,10 +185,10 @@ constexpr uint8_t can_primary_byte_size_steering_wheel_set_hv_bms_balancing_stat
 /*! \defgroup CAN_Cycle_Times Message Cycle Times
  *  \brief Frame periodicity in milliseconds.
  *  @{ */
-constexpr int32_t can_primary_cycle_time_telemetry_version = can_oneshot;
-constexpr int32_t can_primary_cycle_time_telemetry_status = can_oneshot;
-constexpr int32_t can_primary_cycle_time_ecu_version = can_oneshot;
-constexpr int32_t can_primary_cycle_time_ecu_status = can_oneshot;
+constexpr int32_t can_primary_cycle_time_telemetry_version = 400U;
+constexpr int32_t can_primary_cycle_time_telemetry_status = 200U;
+constexpr int32_t can_primary_cycle_time_ecu_version = 100U;
+constexpr int32_t can_primary_cycle_time_ecu_status = 100U;
 constexpr int32_t can_primary_cycle_time_ecu_set_hv_bms_status = can_oneshot;
 constexpr int32_t can_primary_cycle_time_pedals_version = can_oneshot;
 constexpr int32_t can_primary_cycle_time_pedals_status = can_oneshot;
@@ -230,7 +230,7 @@ constexpr int32_t can_primary_cycle_time_hv_bms_errors = can_oneshot;
 constexpr int32_t can_primary_cycle_time_steering_wheel_flash = can_oneshot;
 constexpr int32_t can_primary_cycle_time_steering_wheel_openblt_tx = can_oneshot;
 constexpr int32_t can_primary_cycle_time_steering_wheel_openblt_rx = can_oneshot;
-constexpr int32_t can_primary_cycle_time_steering_wheel_version = can_oneshot;
+constexpr int32_t can_primary_cycle_time_steering_wheel_version = 100U;
 constexpr int32_t can_primary_cycle_time_steering_wheel_set_ecu_status = can_oneshot;
 constexpr int32_t can_primary_cycle_time_steering_wheel_set_hv_bms_balancing_status = can_oneshot;
 
