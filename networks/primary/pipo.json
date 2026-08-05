@@ -1,0 +1,417 @@
+{
+  "version": 0.1,
+  "nodes": [
+    {
+      "name": "Pipo",
+      "comment": "Power-in Power-out (PIPO) is a device that controls the power supply to various components in the system. It monitors all the low voltage rails."
+    }
+  ],
+  "types": {
+    "PipoStatus": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "INIT"
+        },
+        {
+          "name": "IDLE"
+        },
+        {
+          "name": "ERROR"
+        },
+        {
+          "name": "FLASH"
+        }
+      ]
+    }
+  },
+  "messages": [
+    {
+      "name": "PipoStatus",
+      "priority": "monitoring",
+      "sender": "Pipo",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "status",
+          "type": "PipoStatus",
+          "unit": "enum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoFsm_status_enum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PipoVersion",
+      "priority": "debug",
+      "sender": "Pipo",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "major",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoVersion_major_U"
+            }
+          ]
+        },
+        {
+          "name": "minor",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoVersion_minor_U"
+            }
+          ]
+        },
+        {
+          "name": "patch",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoVersion_patch_U"
+            }
+          ]
+        },
+        {
+          "name": "dirty",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoVersion_dirty_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PipoVersionInfo",
+      "priority": "debug",
+      "sender": "Pipo",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "buildTime",
+          "length": 32,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoVersion_buildTime_s"
+            }
+          ]
+        },
+        {
+          "name": "commitHash",
+          "length": 28,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoVersion_commitHash_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PipoLibcanVersion",
+      "priority": "debug",
+      "sender": "Pipo",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "major",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoVersionLibcan_major_U"
+            }
+          ]
+        },
+        {
+          "name": "minor",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoVersionLibcan_minor_U"
+            }
+          ]
+        },
+        {
+          "name": "patch",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoVersionLibcan_patch_U"
+            }
+          ]
+        },
+        {
+          "name": "dirty",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoVersionLibcan_dirty_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PipoLibcanVersionInfo",
+      "priority": "debug",
+      "sender": "Pipo",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "commitHash",
+          "length": 28,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoVersionLibcan_commitHash_U"
+            }
+          ]
+        },
+        {
+          "name": "generationTime",
+          "length": 32,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoVersionLibcan_generationTime_s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PowerSupply",
+      "priority": "monitoring",
+      "sender": "Pipo",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 50
+        }
+      ],
+      "signals": [
+        {
+          "name": "voltage",
+          "min": 0,
+          "max": 27,
+          "scale": 0.03,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "LowVoltage_PowerSupply_voltage_V"
+            }
+          ]
+        },
+        {
+          "name": "current",
+          "min": 0,
+          "max": 100,
+          "scale": 0.001,
+          "unit": "A",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "LowVoltage_PowerSupply_current_A"
+            }
+          ]
+        },
+        {
+          "name": "power",
+          "min": 0,
+          "max": 2700,
+          "scale": 0.01,
+          "unit": "W",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "LowVoltage_PowerSupply_power_W"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PipoShutdown",
+      "priority": "safety_monitoring",
+      "sender": "Pipo",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "lvms",
+          "min": 0,
+          "max": 27,
+          "scale": 0.03,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "ShutDown_Lvms_voltage_V"
+            }
+          ]
+        },
+        {
+          "name": "hvd",
+          "min": 0,
+          "max": 27,
+          "scale": 0.03,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "ShutDown_Hvd_voltage_V"
+            }
+          ]
+        },
+        {
+          "name": "bspd",
+          "min": 0,
+          "max": 27,
+          "scale": 0.03,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "ShutDown_Bspd_voltage_V"
+            }
+          ]
+        },
+        {
+          "name": "asms",
+          "min": 0,
+          "max": 27,
+          "scale": 0.03,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "ShutDown_Asms_voltage_V"
+            }
+          ]
+        },
+        {
+          "name": "res",
+          "min": 0,
+          "max": 27,
+          "scale": 0.03,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "ShutDown_Res_voltage_V"
+            }
+          ]
+        },
+        {
+          "name": "tsms",
+          "min": 0,
+          "max": 27,
+          "scale": 0.03,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "ShutDown_Tsms_voltage_V"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
