@@ -223,6 +223,7 @@
           "scale": 1,
           "min": 0,
           "max": 1,
+          "type": "bool",
           "unit": "bool",
           "attributes": [
             {
@@ -332,6 +333,7 @@
           "scale": 1,
           "min": 0,
           "max": 1,
+          "type": "bool",
           "unit": "bool",
           "attributes": [
             {
@@ -399,6 +401,7 @@
           "min": 0,
           "max": 1,
           "scale": 1,
+          "type": "bool",
           "unit": "bool",
           "attributes": [
             {
@@ -464,6 +467,7 @@
           "min": 0,
           "max": 1,
           "scale": 1,
+          "type": "bool",
           "unit": "bool",
           "attributes": [
             {
