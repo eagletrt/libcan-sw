@@ -131,7 +131,7 @@
   },
   "messages": [
     {
-      "name": "EcuStatus",
+      "name": "EcuFsm",
       "priority": "safety_critical",
       "sender": "Ecu",
       "attributes": [

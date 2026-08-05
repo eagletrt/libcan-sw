@@ -44,7 +44,7 @@
   },
   "messages": [
     {
-      "name": "PedalsStatus",
+      "name": "PedalsFsm",
       "priority": "monitoring",
       "sender": "Pedals",
       "attributes": [

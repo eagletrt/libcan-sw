@@ -30,7 +30,7 @@
   },
   "messages": [
     {
-      "name": "SteeringWheelStatus",
+      "name": "SteeringWheelFsm",
       "priority": "monitoring",
       "sender": "SteeringWheel",
       "attributes": [

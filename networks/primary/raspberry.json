@@ -30,7 +30,7 @@
   },
   "messages": [
     {
-      "name": "TelemetryStatus",
+      "name": "TelemetryFsm",
       "priority": "monitoring",
       "sender": "Raspberry",
       "attributes": [

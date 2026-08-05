@@ -27,7 +27,7 @@
   },
   "messages": [
     {
-      "name": "PipoStatus",
+      "name": "PipoFsm",
       "priority": "monitoring",
       "sender": "Pipo",
       "attributes": [
