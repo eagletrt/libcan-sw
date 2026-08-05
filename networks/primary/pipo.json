@@ -319,6 +319,240 @@
               "value": "LowVoltage_PowerSupply_power_W"
             }
           ]
+        },
+        {
+          "name": "voltageOut",
+          "min": 0,
+          "max": 27,
+          "scale": 0.03,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoVoltage_lowPower_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LineCurrentLowPower",
+      "priority": "monitoring",
+      "sender": "Pipo",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "tlm",
+          "min": 0,
+          "max": 10,
+          "scale": 0.05,
+          "unit": "A",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoCurrentLowPower_tlm_A"
+            }
+          ]
+        },
+        {
+          "name": "powertrain",
+          "min": 0,
+          "max": 10,
+          "scale": 0.05,
+          "unit": "A",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoCurrentLowPower_powertrain_A"
+            }
+          ]
+        },
+        {
+          "name": "lights",
+          "min": 0,
+          "max": 10,
+          "scale": 0.05,
+          "unit": "A",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoCurrentLowPower_lights_A"
+            }
+          ]
+        },
+        {
+          "name": "driver",
+          "min": 0,
+          "max": 10,
+          "scale": 0.05,
+          "unit": "A",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoCurrentLowPower_driver_A"
+            }
+          ]
+        },
+        {
+          "name": " shutdown",
+          "min": 0,
+          "max": 10,
+          "scale": 0.05,
+          "unit": "A",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoCurrentLowPower_shutdown_A"
+            }
+          ]
+        },
+        {
+          "name": "spare1",
+          "min": 0,
+          "max": 10,
+          "scale": 0.05,
+          "unit": "A",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoCurrentLowPower_spare1_A"
+            }
+          ]
+        },
+        {
+          "name": "spare2",
+          "min": 0,
+          "max": 10,
+          "scale": 0.05,
+          "unit": "A",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoCurrentLowPower_spare2_A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LineCurrentHighPower",
+      "priority": "monitoring",
+      "sender": "Pipo",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "coolingRight",
+          "min": 0,
+          "max": 30,
+          "scale": 0.05,
+          "unit": "A",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoCurrentHighPower_coolingRight_A"
+            }
+          ]
+        },
+        {
+          "name": "coolingLeft",
+          "min": 0,
+          "max": 30,
+          "scale": 0.05,
+          "unit": "A",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoCurrentHighPower_coolingLeft_A"
+            }
+          ]
+        },
+        {
+          "name": "spare",
+          "min": 0,
+          "max": 30,
+          "scale": 0.05,
+          "unit": "A",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoCurrentHighPower_spare_A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LineCurrentHighPowerAs",
+      "priority": "monitoring",
+      "sender": "Pipo",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "vision",
+          "min": 0,
+          "max": 30,
+          "scale": 0.05,
+          "unit": "A",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoCurrentHighPower_vision_A"
+            }
+          ]
+        },
+        {
+          "name": "pcAs",
+          "min": 0,
+          "max": 30,
+          "scale": 0.05,
+          "unit": "A",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoCurrentHighPower_pcAs_A"
+            }
+          ]
+        },
+        {
+          "name": "steering",
+          "min": 0,
+          "max": 30,
+          "scale": 0.05,
+          "unit": "A",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoCurrentHighPower_steer_A"
+            }
+          ]
+        },
+        {
+          "name": "ebs",
+          "min": 0,
+          "max": 30,
+          "scale": 0.05,
+          "unit": "A",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoCurrentHighPower_ebs_A"
+            }
+          ]
         }
       ]
     },
