@@ -119,6 +119,19 @@
               "value": "Kraken_PedalsVersion_patch_U"
             }
           ]
+        },
+        {
+          "name": "dirty",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PedalsVersion_dirty_bool"
+            }
+          ]
         }
       ]
     },
