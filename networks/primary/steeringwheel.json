@@ -1,0 +1,426 @@
+{
+  "version": 0.1,
+  "nodes": [
+    {
+      "name": "SteeringWheel",
+      "comment": "This node represents the steering wheel, which controls parameters in the car via its inputs and displays values in the screen."
+    }
+  ],
+  "types": {
+    "SteeringWheelStatus": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "INIT"
+        },
+        {
+          "name": "IDLE"
+        },
+        {
+          "name": "ERROR"
+        },
+        {
+          "name": "FLASH"
+        },
+        {
+          "name": "AUTONOMOUS"
+        }
+      ]
+    }
+  },
+  "messages": [
+    {
+      "name": "SteeringWheelStatus",
+      "priority": "monitoring",
+      "sender": "SteeringWheel",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "status",
+          "type": "SteeringWheelStatus",
+          "unit": "enum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_SteeringWheelFsm_status_enum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SteeringWheelVersion",
+      "priority": "debug",
+      "sender": "SteeringWheel",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "major",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_SteeringWheelVersion_major_U"
+            }
+          ]
+        },
+        {
+          "name": "minor",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_SteeringWheelVersion_minor_U"
+            }
+          ]
+        },
+        {
+          "name": "patch",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_SteeringWheelVersion_patch_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SteeringWheelVersionInfo",
+      "priority": "debug",
+      "sender": "SteeringWheel",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "buildTime",
+          "length": 32,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_SteeringWheelVersion_buildTime_s"
+            }
+          ]
+        },
+        {
+          "name": "commitHash",
+          "length": 28,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_SteeringWheelVersion_commitHash_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SteeringWheelLibcanVersion",
+      "priority": "debug",
+      "sender": "SteeringWheel",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "major",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_SteeringWheelVersionLibcan_major_U"
+            }
+          ]
+        },
+        {
+          "name": "minor",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_SteeringWheelVersionLibcan_minor_U"
+            }
+          ]
+        },
+        {
+          "name": "patch",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_SteeringWheelVersionLibcan_patch_U"
+            }
+          ]
+        },
+        {
+          "name": "dirty",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_SteeringWheelVersionLibcan_dirty_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SteeringWheelLibcanVersionInfo",
+      "priority": "debug",
+      "sender": "SteeringWheel",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "commitHash",
+          "length": 28,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_SteeringWheelVersionLibcan_commitHash_U"
+            }
+          ]
+        },
+        {
+          "name": "generationTime",
+          "length": 32,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_SteeringWheelVersionLibcan_generationTime_s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ControlMapsSet",
+      "priority": "action",
+      "sender": "SteeringWheel",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 20
+        }
+      ],
+      "signals": [
+        {
+          "name": "power",
+          "min": 0,
+          "max": 1,
+          "scale": 0.1,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_ControlMapsSet_power_U"
+            }
+          ]
+        },
+        {
+          "name": "torqueVectoring",
+          "min": 0,
+          "max": 1,
+          "scale": 0.1,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_ControlMapsSet_torqueVectoring_U"
+            }
+          ]
+        },
+        {
+          "name": "regen",
+          "min": 0,
+          "max": 1,
+          "scale": 0.1,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_ControlMapsSet_regen_U"
+            }
+          ]
+        },
+        {
+          "name": "launchControl",
+          "min": 0,
+          "max": 1,
+          "scale": 1,
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_ControlMapsSet_launchControl_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TelemetrySessionSet",
+      "priority": "action",
+      "sender": "SteeringWheel",
+      "signals": [
+        {
+          "name": "log",
+          "min": 0,
+          "max": 1,
+          "scale": 1,
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Telemetry_SessionSet_log_bool"
+            }
+          ]
+        },
+        {
+          "name": "marker",
+          "min": 0,
+          "max": 1,
+          "scale": 1,
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Telemetry_SessionSet_marker_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DriverFeedback",
+      "priority": "action",
+      "sender": "SteeringWheel",
+      "signals": [
+        {
+          "name": "ok",
+          "min": 0,
+          "max": 1,
+          "scale": 1,
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Driver_Feedback_ok_bool"
+            }
+          ]
+        },
+        {
+          "name": "repeat",
+          "min": 0,
+          "max": 1,
+          "scale": 1,
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Driver_Feedback_repeat_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SteeringWheelButtonStatus",
+      "priority": "safety_critical",
+      "sender": "SteeringWheel",
+      "signals": [
+        {
+          "name": "tson",
+          "min": 0,
+          "max": 1,
+          "scale": 1,
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_SteeringWheelTsonButton_status_bool"
+            }
+          ]
+        },
+        {
+          "name": "ptt",
+          "min": 0,
+          "max": 1,
+          "scale": 1,
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Driver_Ptt_request_bool"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
