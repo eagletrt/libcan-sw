@@ -228,20 +228,6 @@
       ],
       "signals": [
         {
-          "name": "commitHash",
-          "length": 28,
-          "signed": false,
-          "scale": 1,
-          "offset": 0,
-          "unit": "U",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_TsacCellboard1VersionLibcan_commitHash_U"
-            }
-          ]
-        },
-        {
           "name": "generationTime",
           "length": 32,
           "signed": false,
@@ -252,6 +238,20 @@
             {
               "name": "StandardName",
               "value": "Kraken_TsacCellboard1VersionLibcan_generationTime_s"
+            }
+          ]
+        },
+        {
+          "name": "commitHash",
+          "length": 28,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard1VersionLibcan_commitHash_U"
             }
           ]
         },
