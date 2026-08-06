@@ -103,20 +103,6 @@
               "value": "Kraken_TsacCellboard1Version_patch_U"
             }
           ]
-        },
-        {
-          "name": "dirty",
-          "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
-          "unit": "bool",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_TsacCellboard1VersionLibcan_dirty_bool"
-            }
-          ]
         }
       ]
     },
@@ -156,6 +142,20 @@
             {
               "name": "StandardName",
               "value": "Kraken_TsacCellboard1Version_commitHash_U"
+            }
+          ]
+        },
+        {
+          "name": "dirty",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard1VersionLibcan_dirty_bool"
             }
           ]
         }
@@ -213,20 +213,6 @@
               "value": "Kraken_TsacCellboard1VersionLibcan_patch_U"
             }
           ]
-        },
-        {
-          "name": "dirty",
-          "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
-          "unit": "bool",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_TsacCellboard1VersionLibcan_dirty_bool"
-            }
-          ]
         }
       ]
     },
@@ -266,6 +252,20 @@
             {
               "name": "StandardName",
               "value": "Kraken_TsacCellboard1VersionLibcan_generationTime_s"
+            }
+          ]
+        },
+        {
+          "name": "dirty",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard1VersionLibcan_dirty_bool"
             }
           ]
         }
@@ -1119,7 +1119,7 @@
           "name": "group1",
           "min": 0,
           "max": 4,
-          "length": 3,
+          "scale": 1,
           "unit": "U",
           "multiplexed": [
             {
@@ -1198,7 +1198,7 @@
           "name": "group2",
           "min": 0,
           "max": 4,
-          "length": 3,
+          "scale": 1,
           "unit": "U",
           "multiplexed": [
             {
@@ -1277,7 +1277,7 @@
           "name": "group3",
           "min": 0,
           "max": 4,
-          "length": 3,
+          "scale": 1,
           "unit": "U",
           "multiplexed": [
             {
@@ -1356,7 +1356,7 @@
           "name": "group4",
           "min": 0,
           "max": 4,
-          "length": 3,
+          "scale": 1,
           "unit": "U",
           "multiplexed": [
             {
@@ -1435,7 +1435,7 @@
           "name": "group5",
           "min": 0,
           "max": 3,
-          "length": 3,
+          "scale": 1,
           "unit": "U",
           "multiplexed": [
             {
@@ -1565,7 +1565,7 @@
           "name": "group1",
           "min": 0,
           "max": 11,
-          "length": 4,
+          "scale": 1,
           "unit": "U",
           "multiplexed": [
             {
@@ -1742,7 +1742,7 @@
           "name": "group2",
           "min": 0,
           "max": 11,
-          "length": 4,
+          "scale": 1,
           "unit": "U",
           "multiplexed": [
             {
@@ -1919,7 +1919,7 @@
           "name": "group3",
           "min": 0,
           "max": 11,
-          "length": 4,
+          "scale": 1,
           "unit": "U",
           "multiplexed": [
             {
@@ -2096,7 +2096,7 @@
           "name": "group4",
           "min": 0,
           "max": 11,
-          "length": 4,
+          "scale": 1,
           "unit": "U",
           "multiplexed": [
             {
