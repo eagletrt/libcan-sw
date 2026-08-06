@@ -323,8 +323,8 @@
         {
           "name": "heave",
           "min": 0,
-          "max": 1,
-          "scale": 0.001,
+          "max": 50,
+          "scale": 0.01,
           "unit": "mm",
           "attributes": [
             {
@@ -336,9 +336,9 @@
         {
 
           "name": "roll",
-          "min": -1,
-          "max": 1,
-          "scale": 0.001,
+          "min": -50,
+          "max": 50,
+          "scale": 0.01,
           "unit": "mm",
           "attributes": [
             {
