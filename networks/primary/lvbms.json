@@ -271,7 +271,7 @@
       ]
     },
     {
-      "name": "LvbmsAccumulator",
+      "name": "LvbmsAccumulatorVoltageInfo",
       "priority": "monitoring",
       "sender": "Lvbms",
       "attributes": [
@@ -349,7 +349,7 @@
       ]
     },
     {
-      "name": "LvbmsAccumulatorCellVoltages",
+      "name": "LvbmsAccumulatorCellVoltage",
       "priority": "monitoring",
       "sender": "Lvbms",
       "attributes": [
@@ -440,7 +440,7 @@
       ]
     },
     {
-      "name": "LvbmsAccumulatorTemperaturesInfo",
+      "name": "LvbmsAccumulatorTemperatureInfo",
       "priority": "monitoring",
       "sender": "Lvbms",
       "attributes": [
@@ -492,7 +492,7 @@
       ]
     },
     {
-      "name": "LvbmsAccumulatorTemperatures",
+      "name": "LvbmsAccumulatorTemperature",
       "priority": "monitoring",
       "sender": "Lvbms",
       "attributes": [
