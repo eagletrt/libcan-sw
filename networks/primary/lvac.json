@@ -503,7 +503,7 @@
       ],
       "signals": [
         {
-          "name": "group1",
+          "name": "group",
           "min": 0,
           "max": 2,
           "scale": 1,
@@ -524,43 +524,6 @@
               ]
             },
             {
-              "name": "voltage6",
-              "min": 2,
-              "max": 4.5,
-              "scale": 0.005,
-              "unit": "V",
-              "mux_id": 1,
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage6_degC"
-                }
-              ]
-            },
-            {
-              "name": "voltage11",
-              "min": 2,
-              "max": 4.5,
-              "scale": 0.005,
-              "unit": "V",
-              "mux_id": 2,
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage11_degC"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "group2",
-          "min": 0,
-          "max": 2,
-          "scale": 1,
-          "unit": "U",
-          "multiplexed": [
-            {
               "name": "voltage2",
               "min": 2,
               "max": 4.5,
@@ -571,6 +534,62 @@
                 {
                   "name": "StandardName",
                   "value": "Kraken_LowVoltageAccumulatorTemperature_voltage2_degC"
+                }
+              ]
+            },
+            {
+              "name": "voltage3",
+              "min": 2,
+              "max": 4.5,
+              "scale": 0.005,
+              "unit": "V",
+              "mux_id": 0,
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage3_degC"
+                }
+              ]
+            },
+            {
+              "name": "voltage4",
+              "min": 2,
+              "max": 4.5,
+              "scale": 0.005,
+              "unit": "V",
+              "mux_id": 0,
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage4_degC"
+                }
+              ]
+            },
+            {
+              "name": "voltage5",
+              "min": 2,
+              "max": 4.5,
+              "scale": 0.005,
+              "unit": "V",
+              "mux_id": 0,
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage5_degC"
+                }
+              ]
+            },
+            {
+              "name": "voltage6",
+              "min": 2,
+              "max": 4.5,
+              "scale": 0.005,
+              "unit": "V",
+              "mux_id": 0,
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage6_degC"
                 }
               ]
             },
@@ -589,43 +608,6 @@
               ]
             },
             {
-              "name": "voltage12",
-              "min": 2,
-              "max": 4.5,
-              "scale": 0.005,
-              "unit": "V",
-              "mux_id": 2,
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage12_degC"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "group3",
-          "min": 0,
-          "max": 2,
-          "scale": 1,
-          "unit": "U",
-          "multiplexed": [
-            {
-              "name": "voltage3",
-              "min": 2,
-              "max": 4.5,
-              "scale": 0.005,
-              "unit": "V",
-              "mux_id": 0,
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage3_degC"
-                }
-              ]
-            },
-            {
               "name": "voltage8",
               "min": 2,
               "max": 4.5,
@@ -636,29 +618,6 @@
                 {
                   "name": "StandardName",
                   "value": "Kraken_LowVoltageAccumulatorTemperature_voltage8_degC"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "group4",
-          "min": 0,
-          "max": 2,
-          "scale": 1,
-          "unit": "U",
-          "multiplexed": [
-            {
-              "name": "voltage4",
-              "min": 2,
-              "max": 4.5,
-              "scale": 0.005,
-              "unit": "V",
-              "mux_id": 0,
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage4_degC"
                 }
               ]
             },
@@ -675,29 +634,6 @@
                   "value": "Kraken_LowVoltageAccumulatorTemperature_voltage9_degC"
                 }
               ]
-            }
-          ]
-        },
-        {
-          "name": "group5",
-          "min": 0,
-          "max": 2,
-          "scale": 1,
-          "unit": "U",
-          "multiplexed": [
-            {
-              "name": "voltage5",
-              "min": 2,
-              "max": 4.5,
-              "scale": 0.005,
-              "unit": "V",
-              "mux_id": 0,
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage5_degC"
-                }
-              ]
             },
             {
               "name": "voltage10",
@@ -710,6 +646,34 @@
                 {
                   "name": "StandardName",
                   "value": "Kraken_LowVoltageAccumulatorTemperature_voltage10_degC"
+                }
+              ]
+            },
+            {
+              "name": "voltage11",
+              "min": 2,
+              "max": 4.5,
+              "scale": 0.005,
+              "unit": "V",
+              "mux_id": 1,
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage11_degC"
+                }
+              ]
+            },
+            {
+              "name": "voltage12",
+              "min": 2,
+              "max": 4.5,
+              "scale": 0.005,
+              "unit": "V",
+              "mux_id": 1,
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage12_degC"
                 }
               ]
             }
