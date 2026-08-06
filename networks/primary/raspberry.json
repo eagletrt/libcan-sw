@@ -568,6 +568,57 @@
           ]
         }
       ]
+    },
+    {
+      "name": "RaspberryBalancingSet",
+      "priority": "action",
+      "sender": "Raspberry",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 500
+        }
+      ],
+      "signals": [
+        {
+          "name": "start",
+          "type": "bool",
+          "length": 1,
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_RaspberryBalancingSet_tsacMainboardStart_bool"
+            }
+          ]
+        },
+        {
+          "name": "target",
+          "scale": 0.005,
+          "min": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_RaspberryBalancingSet_tsacMainboardTarget_V"
+            }
+          ]
+        },
+        {
+          "name": "threshold",
+          "scale": 0.005,
+          "min": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_RaspberryBalancingSet_tsacMainboardThreshold_V"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
