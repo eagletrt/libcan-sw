@@ -102,20 +102,6 @@
               "value": "Kraken_PipoVersion_patch_U"
             }
           ]
-        },
-        {
-          "name": "dirty",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
-          "type": "bool",
-          "unit": "bool",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_PipoVersion_dirty_bool"
-            }
-          ]
         }
       ]
     },
@@ -155,6 +141,20 @@
             {
               "name": "StandardName",
               "value": "Kraken_PipoVersion_commitHash_U"
+            }
+          ]
+        },
+        {
+          "name": "dirty",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoVersion_dirty_bool"
             }
           ]
         }
@@ -212,20 +212,6 @@
               "value": "Kraken_PipoVersionLibcan_patch_U"
             }
           ]
-        },
-        {
-          "name": "dirty",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
-          "type": "bool",
-          "unit": "bool",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_PipoVersionLibcan_dirty_bool"
-            }
-          ]
         }
       ]
     },
@@ -241,6 +227,20 @@
       ],
       "signals": [
         {
+          "name": "generationTime",
+          "length": 32,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoVersionLibcan_generationTime_s"
+            }
+          ]
+        },
+        {
           "name": "commitHash",
           "length": 28,
           "signed": false,
@@ -255,16 +255,16 @@
           ]
         },
         {
-          "name": "generationTime",
-          "length": 32,
-          "signed": false,
+          "name": "dirty",
           "scale": 1,
-          "offset": 0,
-          "unit": "s",
+          "min": 0,
+          "max": 1,
+          "type": "bool",
+          "unit": "bool",
           "attributes": [
             {
               "name": "StandardName",
-              "value": "Kraken_PipoVersionLibcan_generationTime_s"
+              "value": "Kraken_PipoVersionLibcan_dirty_bool"
             }
           ]
         }
