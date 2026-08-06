@@ -50,7 +50,10 @@
               "value": "Telemetry_Fsm_status_enum"
             }
           ]
-        }
+        },
+        "receivers": [
+          "SteeringWheel"
+        ]
       ]
     },
     {
@@ -351,6 +354,9 @@
               "name": "StandardName",
               "value": "VehicleState_Estimated_u_mps"
             }
+          ],
+          "receivers": [
+            "SteeringWheel"
           ]
         },
         {
@@ -381,6 +387,22 @@
       ],
       "signals": [
         {
+          "name": "number",
+          "min": 0,
+          "max": 127,
+          "scale": 1,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_CurrentLap_number_U"
+            }
+          ],
+          "receivers": [
+            "SteeringWheel"
+          ]
+        },
+        {
           "name": "deltaBestLap",
           "min": -128,
           "max": 127,
@@ -389,8 +411,11 @@
           "attributes": [
             {
               "name": "StandardName",
-              "value": "VehicleState_CurrentLap_deltaBestLap_s"
+              "value": "TrackSession_CurrentLap_deltaBestLap_s"
             }
+          ],
+          "receivers": [
+            "SteeringWheel"
           ]
         }
       ]
@@ -415,7 +440,7 @@
           "attributes": [
             {
               "name": "StandardName",
-              "value": "VehicleState_BestLap_number_U"
+              "value": "TrackSession_BestLap_number_U"
             }
           ]
         },
@@ -428,8 +453,11 @@
           "attributes": [
             {
               "name": "StandardName",
-              "value": "VehicleState_BestLap_time_s"
+              "value": "TrackSession_BestLap_time_s"
             }
+          ],
+          "receivers": [
+            "SteeringWheel"
           ]
         }
       ]
@@ -446,19 +474,6 @@
       ],
       "signals": [
         {
-          "name": "number",
-          "min": 0,
-          "max": 127,
-          "scale": 1,
-          "unit": "U",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "VehicleState_LastLap_number_U"
-            }
-          ]
-        },
-        {
           "name": "time",
           "min": 0,
           "max": 511,
@@ -467,7 +482,7 @@
           "attributes": [
             {
               "name": "StandardName",
-              "value": "VehicleState_LastLap_time_s"
+              "value": "TrackSession_LastLap_time_s"
             }
           ]
         }
@@ -493,8 +508,11 @@
           "attributes": [
             {
               "name": "StandardName",
-              "value": "VehicleState_Laps_totalNumber_U"
+              "value": "TrackSession_Laps_totalNumber_U"
             }
+          ],
+          "receivers": [
+            "SteeringWheel"
           ]
         },
         {
@@ -506,7 +524,7 @@
           "attributes": [
             {
               "name": "StandardName",
-              "value": "VehicleState_Laps_totalTime_s"
+              "value": "TrackSession_Laps_totalTime_s"
             }
           ]
         }
@@ -532,7 +550,7 @@
           "attributes": [
             {
               "name": "StandardName",
-              "value": "VehicleState_CurvilinearCoordinates_s_m"
+              "value": "TrackSession_CurvilinearCoordinates_s_m"
             }
           ]
         },
@@ -545,7 +563,7 @@
           "attributes": [
             {
               "name": "StandardName",
-              "value": "VehicleState_CurvilinearCoordinates_n_m"
+              "value": "TrackSession_CurvilinearCoordinates_n_m"
             }
           ]
         }
