@@ -7,7 +7,7 @@
     }
   ],
   "types": {
-    "CellboardStatus": {
+    "TsacCellboardStatus": {
       "type": "enum",
       "items": [
         {
@@ -1093,7 +1093,7 @@
       "signals": [
         {
           "name": "status",
-          "type": "CellboardStatus",
+          "type": "TsacCellboardStatus",
           "unit": "enum",
           "attributes": [
             {
