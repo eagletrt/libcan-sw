@@ -49,11 +49,11 @@
               "name": "StandardName",
               "value": "Telemetry_Fsm_status_enum"
             }
+          ],
+          "receivers": [
+            "SteeringWheel"
           ]
-        },
-        "receivers": [
-          "SteeringWheel"
-        ]
+        }
       ]
     },
     {
