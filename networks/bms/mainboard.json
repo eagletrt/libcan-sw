@@ -1,0 +1,195 @@
+{
+  "version": 0.1,
+  "nodes": [
+    {
+      "name": "Mainboard",
+      "comment": "Master board of the High-Voltage BMS. Handles all slave boards monitoring voltages, temperatures and errors and controls the TS ON and balancing procedures."
+    }
+  ],
+  "messages": [
+    {
+      "name": "TsacMainboardFlashSet",
+      "priority": "action",
+      "sender": "Mainboard",
+      "signals": [
+        {
+          "name": "start",
+          "type": "bool",
+          "length": 1,
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardFlashSet_start_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacMainboardFlashCellboard1",
+      "priority": "action",
+      "sender": "Mainboard",
+      "length": 8,
+      "signals": [
+        {
+          "name": "tx",
+          "type": "uint64",
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardFlash_cellboard1Tx_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacMainboardFlashCellboard2",
+      "priority": "action",
+      "sender": "Mainboard",
+      "length": 8,
+      "signals": [
+        {
+          "name": "tx",
+          "type": "uint64",
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardFlash_cellboard2Tx_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacMainboardFlashCellboard3",
+      "priority": "action",
+      "sender": "Mainboard",
+      "length": 8,
+      "signals": [
+        {
+          "name": "tx",
+          "type": "uint64",
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardFlash_cellboard3Tx_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacMainboardFlashCellboard4",
+      "priority": "action",
+      "sender": "Mainboard",
+      "length": 8,
+      "signals": [
+        {
+          "name": "tx",
+          "type": "uint64",
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardFlash_cellboard4Tx_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacMainboardFlashCellboard5",
+      "priority": "action",
+      "sender": "Mainboard",
+      "length": 8,
+      "signals": [
+        {
+          "name": "tx",
+          "type": "uint64",
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardFlash_cellboard5Tx_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacMainboardFlashCellboard6",
+      "priority": "action",
+      "sender": "Mainboard",
+      "length": 8,
+      "signals": [
+        {
+          "name": "tx",
+          "type": "uint64",
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardFlash_cellboard6Tx_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacMainboardBalancingSet",
+      "priority": "action",
+      "sender": "Mainboard",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 500
+        }
+      ],
+      "signals": [
+        {
+          "name": "start",
+          "type": "bool",
+          "length": 1,
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardBalancingSet_start_bool"
+            }
+          ]
+        },
+        {
+          "name": "target",
+          "scale": 0.005,
+          "min": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardBalancingSet_target_V"
+            }
+          ]
+        },
+        {
+          "name": "threshold",
+          "scale": 0.005,
+          "min": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardBalancingSet_threshold_V"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
