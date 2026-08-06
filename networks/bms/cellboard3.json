@@ -1,0 +1,2340 @@
+{
+  "version": 0.1,
+  "nodes": [
+    {
+      "name": "Cellboard3",
+      "comment": "First slave board of the High-Voltage BMS. Reads cells voltages, temperatures and errors and manages cells discharge."
+    }
+  ],
+  "types": {
+    "CellboardStatus": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "INIT"
+        },
+        {
+          "name": "IDLE"
+        },
+        {
+          "name": "ERROR"
+        },
+        {
+          "name": "FLASH"
+        },
+        {
+          "name": "DISCHARGE"
+        },
+        {
+          "name": "COOLDOWN"
+        }
+      ]
+    }
+  },
+  "messages": [
+    {
+      "name": "TsacCellboard3Flash",
+      "priority": "action",
+      "sender": "Cellboard3",
+      "length": 8,
+      "signals": [
+        {
+          "name": "mainboardTx",
+          "type": "uint64",
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Flash_mainboardTx_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard3Version",
+      "priority": "debug",
+      "sender": "Cellboard3",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "major",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Version_major_U"
+            }
+          ]
+        },
+        {
+          "name": "minor",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Version_minor_U"
+            }
+          ]
+        },
+        {
+          "name": "patch",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Version_patch_U"
+            }
+          ]
+        },
+        {
+          "name": "dirty",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3VersionLibcan_dirty_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard3VersionInfo",
+      "priority": "debug",
+      "sender": "Cellboard3",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "buildTime",
+          "length": 32,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Version_buildTime_s"
+            }
+          ]
+        },
+        {
+          "name": "commitHash",
+          "length": 28,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Version_commitHash_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard3LibcanVersion",
+      "priority": "debug",
+      "sender": "Cellboard3",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "major",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3VersionLibcan_major_U"
+            }
+          ]
+        },
+        {
+          "name": "minor",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3VersionLibcan_minor_U"
+            }
+          ]
+        },
+        {
+          "name": "patch",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3VersionLibcan_patch_U"
+            }
+          ]
+        },
+        {
+          "name": "dirty",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3VersionLibcan_dirty_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard3LibcanVersionInfo",
+      "priority": "debug",
+      "sender": "Cellboard3",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "commitHash",
+          "length": 28,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3VersionLibcan_commitHash_U"
+            }
+          ]
+        },
+        {
+          "name": "generationTime",
+          "length": 32,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3VersionLibcan_generationTime_s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard3BalancingTemperature",
+      "priority": "monitoring",
+      "sender": "Cellboard3",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 500
+        }
+      ],
+      "signals": [
+        {
+          "name": "dischargeResistor1",
+          "scale": 0.1,
+          "min": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Temperature_dischargeResistor1_degC"
+            }
+          ]
+        },
+        {
+          "name": "dischargeResistor2",
+          "scale": 0.1,
+          "min": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Temperature_dischargeResistor2_degC"
+            }
+          ]
+        },
+        {
+          "name": "dischargeResistor3",
+          "scale": 0.1,
+          "min": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Temperature_dischargeResistor3_degC"
+            }
+          ]
+        },
+        {
+          "name": "dischargeResistor4",
+          "scale": 0.1,
+          "min": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Temperature_dischargeResistor4_degC"
+            }
+          ]
+        },
+        {
+          "name": "dischargeResistor5",
+          "scale": 0.1,
+          "min": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Temperature_dischargeResistor5_degC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard3Balancing",
+      "priority": "monitoring",
+      "sender": "Cellboard3",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 500
+        }
+      ],
+      "signals": [
+        {
+          "name": "cell1",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell1_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell2",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell2_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell3",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell3_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell4",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell4_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell5",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell5_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell6",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell6_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell7",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell7_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell8",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell8_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell9",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell9_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell10",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell10_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell11",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell11_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell12",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell12_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell13",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell13_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell14",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell14_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell15",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell15_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell16",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell16_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell17",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell17_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell18",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell18_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell19",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell19_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell20",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell20_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell21",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell21_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell22",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell22_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell23",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell23_bool"
+            }
+          ]
+        },
+        {
+          "name": "cell24",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Balancing_cell24_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard3Error",
+      "priority": "safety_monitoring",
+      "sender": "Cellboard3",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 250
+        }
+      ],
+      "signals": [
+        {
+          "name": "post",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_post_bool"
+            }
+          ]
+        },
+        {
+          "name": "cellUndervoltage",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_cellUndervoltage_bool"
+            }
+          ]
+        },
+        {
+          "name": "cellOvervoltage",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_cellOvervoltage_bool"
+            }
+          ]
+        },
+        {
+          "name": "cellUndertemperature",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_cellUndertemperature_bool"
+            }
+          ]
+        },
+        {
+          "name": "cellOvertemperature",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_cellOvertemperature_bool"
+            }
+          ]
+        },
+        {
+          "name": "dischargeResistorUndertemperature",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_dischargeResistorUndertemperature_bool"
+            }
+          ]
+        },
+        {
+          "name": "dischargeResistorOvertemperature",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_dischargeResistorOvertemperature_bool"
+            }
+          ]
+        },
+        {
+          "name": "canCommunication",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_canCommunication_bool"
+            }
+          ]
+        },
+        {
+          "name": "flash",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_flash_bool"
+            }
+          ]
+        },
+        {
+          "name": "bmsMonitorCommunication",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_bmsMonitorCommunication_bool"
+            }
+          ]
+        },
+        {
+          "name": "openWire1",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_openWire1_bool"
+            }
+          ]
+        },
+        {
+          "name": "openWire2",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_openWire2_bool"
+            }
+          ]
+        },
+        {
+          "name": "openWire3",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_openWire3_bool"
+            }
+          ]
+        },
+        {
+          "name": "openWire4",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_openWire4_bool"
+            }
+          ]
+        },
+        {
+          "name": "openWire5",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_openWire5_bool"
+            }
+          ]
+        },
+        {
+          "name": "openWire6",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_openWire6_bool"
+            }
+          ]
+        },
+        {
+          "name": "openWire7",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_openWire7_bool"
+            }
+          ]
+        },
+        {
+          "name": "openWire8",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_openWire8_bool"
+            }
+          ]
+        },
+        {
+          "name": "openWire9",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_openWire9_bool"
+            }
+          ]
+        },
+        {
+          "name": "openWire10",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_openWire10_bool"
+            }
+          ]
+        },
+        {
+          "name": "openWire11",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_openWire11_bool"
+            }
+          ]
+        },
+        {
+          "name": "openWire12",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_openWire12_bool"
+            }
+          ]
+        },
+        {
+          "name": "openWire13",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Error_openWire13_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard3Fsm",
+      "priority": "monitoring",
+      "sender": "Cellboard3",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "status",
+          "type": "CellboardStatus",
+          "unit": "enum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Fsm_status_enum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard3Voltage",
+      "priority": "monitoring",
+      "sender": "Cellboard3",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "group1",
+          "min": 0,
+          "max": 4,
+          "length": 3,
+          "unit": "U",
+          "multiplexed": [
+            {
+              "name": "cell1",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell1_V"
+                }
+              ],
+              "mux_id": 0
+            },
+            {
+              "name": "cell6",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell6_V"
+                }
+              ],
+              "mux_id": 1
+            },
+            {
+              "name": "cell11",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell11_V"
+                }
+              ],
+              "mux_id": 2
+            },
+            {
+              "name": "cell16",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell16_V"
+                }
+              ],
+              "mux_id": 3
+            },
+            {
+              "name": "cell21",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell21_V"
+                }
+              ],
+              "mux_id": 4
+            }
+          ]
+        },
+        {
+          "name": "group2",
+          "min": 0,
+          "max": 4,
+          "length": 3,
+          "unit": "U",
+          "multiplexed": [
+            {
+              "name": "cell2",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell2_V"
+                }
+              ],
+              "mux_id": 0
+            },
+            {
+              "name": "cell7",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell7_V"
+                }
+              ],
+              "mux_id": 1
+            },
+            {
+              "name": "cell12",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell12_V"
+                }
+              ],
+              "mux_id": 2
+            },
+            {
+              "name": "cell17",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell17_V"
+                }
+              ],
+              "mux_id": 3
+            },
+            {
+              "name": "cell22",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell22_V"
+                }
+              ],
+              "mux_id": 4
+            }
+          ]
+        },
+        {
+          "name": "group3",
+          "min": 0,
+          "max": 4,
+          "length": 3,
+          "unit": "U",
+          "multiplexed": [
+            {
+              "name": "cell3",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell3_V"
+                }
+              ],
+              "mux_id": 0
+            },
+            {
+              "name": "cell8",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell8_V"
+                }
+              ],
+              "mux_id": 1
+            },
+            {
+              "name": "cell13",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell13_V"
+                }
+              ],
+              "mux_id": 2
+            },
+            {
+              "name": "cell18",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell18_V"
+                }
+              ],
+              "mux_id": 3
+            },
+            {
+              "name": "cell23",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell23_V"
+                }
+              ],
+              "mux_id": 4
+            }
+          ]
+        },
+        {
+          "name": "group4",
+          "min": 0,
+          "max": 4,
+          "length": 3,
+          "unit": "U",
+          "multiplexed": [
+            {
+              "name": "cell4",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell4_V"
+                }
+              ],
+              "mux_id": 0
+            },
+            {
+              "name": "cell9",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell9_V"
+                }
+              ],
+              "mux_id": 1
+            },
+            {
+              "name": "cell14",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell14_V"
+                }
+              ],
+              "mux_id": 2
+            },
+            {
+              "name": "cell19",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell19_V"
+                }
+              ],
+              "mux_id": 3
+            },
+            {
+              "name": "cell24",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell24_V"
+                }
+              ],
+              "mux_id": 4
+            }
+          ]
+        },
+        {
+          "name": "group5",
+          "min": 0,
+          "max": 3,
+          "length": 3,
+          "unit": "U",
+          "multiplexed": [
+            {
+              "name": "cell5",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell5_V"
+                }
+              ],
+              "mux_id": 0
+            },
+            {
+              "name": "cell10",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell10_V"
+                }
+              ],
+              "mux_id": 1
+            },
+            {
+              "name": "cell15",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell15_V"
+                }
+              ],
+              "mux_id": 2
+            },
+            {
+              "name": "cell20",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Voltage_cell20_V"
+                }
+              ],
+              "mux_id": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard3TemperatureInfo",
+      "priority": "monitoring",
+      "sender": "Cellboard3",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "min",
+          "scale": 0.1,
+          "min": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Temperature_min_degC"
+            }
+          ]
+        },
+        {
+          "name": "max",
+          "scale": 0.1,
+          "min": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Temperature_max_degC"
+            }
+          ]
+        },
+        {
+          "name": "average",
+          "scale": 0.1,
+          "min": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Temperature_average_degC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard3Temperature",
+      "priority": "monitoring",
+      "sender": "Cellboard3",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "group1",
+          "min": 0,
+          "max": 11,
+          "length": 4,
+          "unit": "U",
+          "multiplexed": [
+            {
+              "name": "cell1",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell1_degC"
+                }
+              ],
+              "mux_id": 0
+            },
+            {
+              "name": "cell5",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell5_degC"
+                }
+              ],
+              "mux_id": 1
+            },
+            {
+              "name": "cell9",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell9_degC"
+                }
+              ],
+              "mux_id": 2
+            },
+            {
+              "name": "cell13",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell13_degC"
+                }
+              ],
+              "mux_id": 3
+            },
+            {
+              "name": "cell17",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell17_degC"
+                }
+              ],
+              "mux_id": 4
+            },
+            {
+              "name": "cell21",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell21_degC"
+                }
+              ],
+              "mux_id": 5
+            },
+            {
+              "name": "cell25",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell25_degC"
+                }
+              ],
+              "mux_id": 6
+            },
+            {
+              "name": "cell29",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell29_degC"
+                }
+              ],
+              "mux_id": 7
+            },
+            {
+              "name": "cell33",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell33_degC"
+                }
+              ],
+              "mux_id": 8
+            },
+            {
+              "name": "cell37",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell37_degC"
+                }
+              ],
+              "mux_id": 9
+            },
+            {
+              "name": "cell41",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell41_degC"
+                }
+              ],
+              "mux_id": 10
+            },
+            {
+              "name": "cell45",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell45_degC"
+                }
+              ],
+              "mux_id": 11
+            }
+          ]
+        },
+        {
+          "name": "group2",
+          "min": 0,
+          "max": 11,
+          "length": 4,
+          "unit": "U",
+          "multiplexed": [
+            {
+              "name": "cell2",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell2_degC"
+                }
+              ],
+              "mux_id": 0
+            },
+            {
+              "name": "cell6",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell6_degC"
+                }
+              ],
+              "mux_id": 1
+            },
+            {
+              "name": "cell10",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell10_degC"
+                }
+              ],
+              "mux_id": 2
+            },
+            {
+              "name": "cell14",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell14_degC"
+                }
+              ],
+              "mux_id": 3
+            },
+            {
+              "name": "cell18",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell18_degC"
+                }
+              ],
+              "mux_id": 4
+            },
+            {
+              "name": "cell22",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell22_degC"
+                }
+              ],
+              "mux_id": 5
+            },
+            {
+              "name": "cell26",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell26_degC"
+                }
+              ],
+              "mux_id": 6
+            },
+            {
+              "name": "cell30",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell30_degC"
+                }
+              ],
+              "mux_id": 7
+            },
+            {
+              "name": "cell34",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell34_degC"
+                }
+              ],
+              "mux_id": 8
+            },
+            {
+              "name": "cell38",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell38_degC"
+                }
+              ],
+              "mux_id": 9
+            },
+            {
+              "name": "cell42",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell42_degC"
+                }
+              ],
+              "mux_id": 10
+            },
+            {
+              "name": "cell46",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell46_degC"
+                }
+              ],
+              "mux_id": 11
+            }
+          ]
+        },
+        {
+          "name": "group3",
+          "min": 0,
+          "max": 11,
+          "length": 4,
+          "unit": "U",
+          "multiplexed": [
+            {
+              "name": "cell3",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell3_degC"
+                }
+              ],
+              "mux_id": 0
+            },
+            {
+              "name": "cell7",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell7_degC"
+                }
+              ],
+              "mux_id": 1
+            },
+            {
+              "name": "cell11",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell11_degC"
+                }
+              ],
+              "mux_id": 2
+            },
+            {
+              "name": "cell15",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell15_degC"
+                }
+              ],
+              "mux_id": 3
+            },
+            {
+              "name": "cell19",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell19_degC"
+                }
+              ],
+              "mux_id": 4
+            },
+            {
+              "name": "cell23",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell23_degC"
+                }
+              ],
+              "mux_id": 5
+            },
+            {
+              "name": "cell27",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell27_degC"
+                }
+              ],
+              "mux_id": 6
+            },
+            {
+              "name": "cell31",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell31_degC"
+                }
+              ],
+              "mux_id": 7
+            },
+            {
+              "name": "cell35",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell35_degC"
+                }
+              ],
+              "mux_id": 8
+            },
+            {
+              "name": "cell39",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell39_degC"
+                }
+              ],
+              "mux_id": 9
+            },
+            {
+              "name": "cell43",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell43_degC"
+                }
+              ],
+              "mux_id": 10
+            },
+            {
+              "name": "cell47",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell47_degC"
+                }
+              ],
+              "mux_id": 11
+            }
+          ]
+        },
+        {
+          "name": "group4",
+          "min": 0,
+          "max": 11,
+          "length": 4,
+          "unit": "U",
+          "multiplexed": [
+            {
+              "name": "cell4",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell4_degC"
+                }
+              ],
+              "mux_id": 0
+            },
+            {
+              "name": "cell8",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell8_degC"
+                }
+              ],
+              "mux_id": 1
+            },
+            {
+              "name": "cell12",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell12_degC"
+                }
+              ],
+              "mux_id": 2
+            },
+            {
+              "name": "cell16",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell16_degC"
+                }
+              ],
+              "mux_id": 3
+            },
+            {
+              "name": "cell20",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell20_degC"
+                }
+              ],
+              "mux_id": 4
+            },
+            {
+              "name": "cell24",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell24_degC"
+                }
+              ],
+              "mux_id": 5
+            },
+            {
+              "name": "cell28",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell28_degC"
+                }
+              ],
+              "mux_id": 6
+            },
+            {
+              "name": "cell32",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell32_degC"
+                }
+              ],
+              "mux_id": 7
+            },
+            {
+              "name": "cell36",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell36_degC"
+                }
+              ],
+              "mux_id": 8
+            },
+            {
+              "name": "cell40",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell40_degC"
+                }
+              ],
+              "mux_id": 9
+            },
+            {
+              "name": "cell44",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell44_degC"
+                }
+              ],
+              "mux_id": 10
+            },
+            {
+              "name": "cell48",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard3Temperature_cell48_degC"
+                }
+              ],
+              "mux_id": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard3VoltageInfo",
+      "priority": "safety_monitoring",
+      "sender": "Cellboard3",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 50
+        }
+      ],
+      "signals": [
+        {
+          "name": "total",
+          "scale": 0.005,
+          "min": 48,
+          "max": 108,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Voltage_total_V"
+            }
+          ]
+        },
+        {
+          "name": "average",
+          "scale": 0.005,
+          "min": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Voltage_average_V"
+            }
+          ]
+        },
+        {
+          "name": "min",
+          "scale": 0.005,
+          "min": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Voltage_min_V"
+            }
+          ]
+        },
+        {
+          "name": "max",
+          "scale": 0.005,
+          "min": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Voltage_max_V"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
