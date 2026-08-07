@@ -1107,7 +1107,7 @@
     {
       "name": "TsacCellboard4Voltage",
       "priority": "monitoring",
-      "sender": "Cellboard4",
+      "sender": "TsacMainboard",
       "attributes": [
         {
           "name": "GenMsgCycleTime",
@@ -1116,9 +1116,9 @@
       ],
       "signals": [
         {
-          "name": "group1",
+          "name": "group",
           "min": 0,
-          "max": 4,
+          "max": 5,
           "scale": 1,
           "unit": "U",
           "multiplexed": [
@@ -1137,71 +1137,6 @@
               "mux_id": 0
             },
             {
-              "name": "cell6",
-              "scale": 0.005,
-              "min": 2,
-              "max": 4.5,
-              "unit": "V",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Voltage_cell6_V"
-                }
-              ],
-              "mux_id": 1
-            },
-            {
-              "name": "cell11",
-              "scale": 0.005,
-              "min": 2,
-              "max": 4.5,
-              "unit": "V",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Voltage_cell11_V"
-                }
-              ],
-              "mux_id": 2
-            },
-            {
-              "name": "cell16",
-              "scale": 0.005,
-              "min": 2,
-              "max": 4.5,
-              "unit": "V",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Voltage_cell16_V"
-                }
-              ],
-              "mux_id": 3
-            },
-            {
-              "name": "cell21",
-              "scale": 0.005,
-              "min": 2,
-              "max": 4.5,
-              "unit": "V",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Voltage_cell21_V"
-                }
-              ],
-              "mux_id": 4
-            }
-          ]
-        },
-        {
-          "name": "group2",
-          "min": 0,
-          "max": 4,
-          "scale": 1,
-          "unit": "U",
-          "multiplexed": [
-            {
               "name": "cell2",
               "scale": 0.005,
               "min": 2,
@@ -1211,6 +1146,62 @@
                 {
                   "name": "StandardName",
                   "value": "Kraken_TsacCellboard4Voltage_cell2_V"
+                }
+              ],
+              "mux_id": 0
+            },
+            {
+              "name": "cell3",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Voltage_cell3_V"
+                }
+              ],
+              "mux_id": 0
+            },
+            {
+              "name": "cell4",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Voltage_cell4_V"
+                }
+              ],
+              "mux_id": 0
+            },
+            {
+              "name": "cell5",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Voltage_cell5_V"
+                }
+              ],
+              "mux_id": 0
+            },
+            {
+              "name": "cell6",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Voltage_cell6_V"
                 }
               ],
               "mux_id": 0
@@ -1230,71 +1221,6 @@
               "mux_id": 1
             },
             {
-              "name": "cell12",
-              "scale": 0.005,
-              "min": 2,
-              "max": 4.5,
-              "unit": "V",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Voltage_cell12_V"
-                }
-              ],
-              "mux_id": 2
-            },
-            {
-              "name": "cell17",
-              "scale": 0.005,
-              "min": 2,
-              "max": 4.5,
-              "unit": "V",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Voltage_cell17_V"
-                }
-              ],
-              "mux_id": 3
-            },
-            {
-              "name": "cell22",
-              "scale": 0.005,
-              "min": 2,
-              "max": 4.5,
-              "unit": "V",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Voltage_cell22_V"
-                }
-              ],
-              "mux_id": 4
-            }
-          ]
-        },
-        {
-          "name": "group3",
-          "min": 0,
-          "max": 4,
-          "scale": 1,
-          "unit": "U",
-          "multiplexed": [
-            {
-              "name": "cell3",
-              "scale": 0.005,
-              "min": 2,
-              "max": 4.5,
-              "unit": "V",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Voltage_cell3_V"
-                }
-              ],
-              "mux_id": 0
-            },
-            {
               "name": "cell8",
               "scale": 0.005,
               "min": 2,
@@ -1304,6 +1230,62 @@
                 {
                   "name": "StandardName",
                   "value": "Kraken_TsacCellboard4Voltage_cell8_V"
+                }
+              ],
+              "mux_id": 1
+            },
+            {
+              "name": "cell9",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Voltage_cell9_V"
+                }
+              ],
+              "mux_id": 1
+            },
+            {
+              "name": "cell10",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Voltage_cell10_V"
+                }
+              ],
+              "mux_id": 1
+            },
+            {
+              "name": "cell11",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Voltage_cell11_V"
+                }
+              ],
+              "mux_id": 1
+            },
+            {
+              "name": "cell12",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Voltage_cell12_V"
                 }
               ],
               "mux_id": 1
@@ -1323,71 +1305,6 @@
               "mux_id": 2
             },
             {
-              "name": "cell18",
-              "scale": 0.005,
-              "min": 2,
-              "max": 4.5,
-              "unit": "V",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Voltage_cell18_V"
-                }
-              ],
-              "mux_id": 3
-            },
-            {
-              "name": "cell23",
-              "scale": 0.005,
-              "min": 2,
-              "max": 4.5,
-              "unit": "V",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Voltage_cell23_V"
-                }
-              ],
-              "mux_id": 4
-            }
-          ]
-        },
-        {
-          "name": "group4",
-          "min": 0,
-          "max": 4,
-          "scale": 1,
-          "unit": "U",
-          "multiplexed": [
-            {
-              "name": "cell4",
-              "scale": 0.005,
-              "min": 2,
-              "max": 4.5,
-              "unit": "V",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Voltage_cell4_V"
-                }
-              ],
-              "mux_id": 0
-            },
-            {
-              "name": "cell9",
-              "scale": 0.005,
-              "min": 2,
-              "max": 4.5,
-              "unit": "V",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Voltage_cell9_V"
-                }
-              ],
-              "mux_id": 1
-            },
-            {
               "name": "cell14",
               "scale": 0.005,
               "min": 2,
@@ -1397,6 +1314,62 @@
                 {
                   "name": "StandardName",
                   "value": "Kraken_TsacCellboard4Voltage_cell14_V"
+                }
+              ],
+              "mux_id": 2
+            },
+            {
+              "name": "cell15",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Voltage_cell15_V"
+                }
+              ],
+              "mux_id": 2
+            },
+            {
+              "name": "cell16",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Voltage_cell16_V"
+                }
+              ],
+              "mux_id": 2
+            },
+            {
+              "name": "cell17",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Voltage_cell17_V"
+                }
+              ],
+              "mux_id": 2
+            },
+            {
+              "name": "cell18",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Voltage_cell18_V"
                 }
               ],
               "mux_id": 2
@@ -1416,71 +1389,6 @@
               "mux_id": 3
             },
             {
-              "name": "cell24",
-              "scale": 0.005,
-              "min": 2,
-              "max": 4.5,
-              "unit": "V",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Voltage_cell24_V"
-                }
-              ],
-              "mux_id": 4
-            }
-          ]
-        },
-        {
-          "name": "group5",
-          "min": 0,
-          "max": 3,
-          "scale": 1,
-          "unit": "U",
-          "multiplexed": [
-            {
-              "name": "cell5",
-              "scale": 0.005,
-              "min": 2,
-              "max": 4.5,
-              "unit": "V",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Voltage_cell5_V"
-                }
-              ],
-              "mux_id": 0
-            },
-            {
-              "name": "cell10",
-              "scale": 0.005,
-              "min": 2,
-              "max": 4.5,
-              "unit": "V",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Voltage_cell10_V"
-                }
-              ],
-              "mux_id": 1
-            },
-            {
-              "name": "cell15",
-              "scale": 0.005,
-              "min": 2,
-              "max": 4.5,
-              "unit": "V",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Voltage_cell15_V"
-                }
-              ],
-              "mux_id": 2
-            },
-            {
               "name": "cell20",
               "scale": 0.005,
               "min": 2,
@@ -1490,6 +1398,62 @@
                 {
                   "name": "StandardName",
                   "value": "Kraken_TsacCellboard4Voltage_cell20_V"
+                }
+              ],
+              "mux_id": 3
+            },
+            {
+              "name": "cell21",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Voltage_cell21_V"
+                }
+              ],
+              "mux_id": 3
+            },
+            {
+              "name": "cell22",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Voltage_cell22_V"
+                }
+              ],
+              "mux_id": 3
+            },
+            {
+              "name": "cell23",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Voltage_cell23_V"
+                }
+              ],
+              "mux_id": 3
+            },
+            {
+              "name": "cell24",
+              "scale": 0.005,
+              "min": 2,
+              "max": 4.5,
+              "unit": "V",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Voltage_cell24_V"
                 }
               ],
               "mux_id": 3
@@ -1562,9 +1526,9 @@
       ],
       "signals": [
         {
-          "name": "group1",
+          "name": "group",
           "min": 0,
-          "max": 11,
+          "max": 4,
           "scale": 1,
           "unit": "U",
           "multiplexed": [
@@ -1583,169 +1547,6 @@
               "mux_id": 0
             },
             {
-              "name": "cell5",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell5_degC"
-                }
-              ],
-              "mux_id": 1
-            },
-            {
-              "name": "cell9",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell9_degC"
-                }
-              ],
-              "mux_id": 2
-            },
-            {
-              "name": "cell13",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell13_degC"
-                }
-              ],
-              "mux_id": 3
-            },
-            {
-              "name": "cell17",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell17_degC"
-                }
-              ],
-              "mux_id": 4
-            },
-            {
-              "name": "cell21",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell21_degC"
-                }
-              ],
-              "mux_id": 5
-            },
-            {
-              "name": "cell25",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell25_degC"
-                }
-              ],
-              "mux_id": 6
-            },
-            {
-              "name": "cell29",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell29_degC"
-                }
-              ],
-              "mux_id": 7
-            },
-            {
-              "name": "cell33",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell33_degC"
-                }
-              ],
-              "mux_id": 8
-            },
-            {
-              "name": "cell37",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell37_degC"
-                }
-              ],
-              "mux_id": 9
-            },
-            {
-              "name": "cell41",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell41_degC"
-                }
-              ],
-              "mux_id": 10
-            },
-            {
-              "name": "cell45",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell45_degC"
-                }
-              ],
-              "mux_id": 11
-            }
-          ]
-        },
-        {
-          "name": "group2",
-          "min": 0,
-          "max": 11,
-          "scale": 1,
-          "unit": "U",
-          "multiplexed": [
-            {
               "name": "cell2",
               "scale": 0.1,
               "min": -50,
@@ -1755,6 +1556,48 @@
                 {
                   "name": "StandardName",
                   "value": "Kraken_TsacCellboard4Temperature_cell2_degC"
+                }
+              ],
+              "mux_id": 0
+            },
+            {
+              "name": "cell3",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell3_degC"
+                }
+              ],
+              "mux_id": 0
+            },
+            {
+              "name": "cell4",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell4_degC"
+                }
+              ],
+              "mux_id": 0
+            },
+            {
+              "name": "cell5",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell5_degC"
                 }
               ],
               "mux_id": 0
@@ -1774,6 +1617,48 @@
               "mux_id": 1
             },
             {
+              "name": "cell7",
+              "scale": 0.1,
+              "min": -50,
+              "max": 126,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell7_degC"
+                }
+              ],
+              "mux_id": 1
+            },
+            {
+              "name": "cell8",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell8_degC"
+                }
+              ],
+              "mux_id": 1
+            },
+            {
+              "name": "cell9",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell9_degC"
+                }
+              ],
+              "mux_id": 1
+            },
+            {
               "name": "cell10",
               "scale": 0.1,
               "min": -50,
@@ -1783,169 +1668,6 @@
                 {
                   "name": "StandardName",
                   "value": "Kraken_TsacCellboard4Temperature_cell10_degC"
-                }
-              ],
-              "mux_id": 2
-            },
-            {
-              "name": "cell14",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell14_degC"
-                }
-              ],
-              "mux_id": 3
-            },
-            {
-              "name": "cell18",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell18_degC"
-                }
-              ],
-              "mux_id": 4
-            },
-            {
-              "name": "cell22",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell22_degC"
-                }
-              ],
-              "mux_id": 5
-            },
-            {
-              "name": "cell26",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell26_degC"
-                }
-              ],
-              "mux_id": 6
-            },
-            {
-              "name": "cell30",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell30_degC"
-                }
-              ],
-              "mux_id": 7
-            },
-            {
-              "name": "cell34",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell34_degC"
-                }
-              ],
-              "mux_id": 8
-            },
-            {
-              "name": "cell38",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell38_degC"
-                }
-              ],
-              "mux_id": 9
-            },
-            {
-              "name": "cell42",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell42_degC"
-                }
-              ],
-              "mux_id": 10
-            },
-            {
-              "name": "cell46",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell46_degC"
-                }
-              ],
-              "mux_id": 11
-            }
-          ]
-        },
-        {
-          "name": "group3",
-          "min": 0,
-          "max": 11,
-          "scale": 1,
-          "unit": "U",
-          "multiplexed": [
-            {
-              "name": "cell3",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell3_degC"
-                }
-              ],
-              "mux_id": 0
-            },
-            {
-              "name": "cell7",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell7_degC"
                 }
               ],
               "mux_id": 1
@@ -1965,169 +1687,6 @@
               "mux_id": 2
             },
             {
-              "name": "cell15",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell15_degC"
-                }
-              ],
-              "mux_id": 3
-            },
-            {
-              "name": "cell19",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell19_degC"
-                }
-              ],
-              "mux_id": 4
-            },
-            {
-              "name": "cell23",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell23_degC"
-                }
-              ],
-              "mux_id": 5
-            },
-            {
-              "name": "cell27",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell27_degC"
-                }
-              ],
-              "mux_id": 6
-            },
-            {
-              "name": "cell31",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell31_degC"
-                }
-              ],
-              "mux_id": 7
-            },
-            {
-              "name": "cell35",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell35_degC"
-                }
-              ],
-              "mux_id": 8
-            },
-            {
-              "name": "cell39",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell39_degC"
-                }
-              ],
-              "mux_id": 9
-            },
-            {
-              "name": "cell43",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell43_degC"
-                }
-              ],
-              "mux_id": 10
-            },
-            {
-              "name": "cell47",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell47_degC"
-                }
-              ],
-              "mux_id": 11
-            }
-          ]
-        },
-        {
-          "name": "group4",
-          "min": 0,
-          "max": 11,
-          "scale": 1,
-          "unit": "U",
-          "multiplexed": [
-            {
-              "name": "cell4",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell4_degC"
-                }
-              ],
-              "mux_id": 0
-            },
-            {
-              "name": "cell8",
-              "scale": 0.1,
-              "min": -50,
-              "max": 125,
-              "unit": "degC",
-              "attributes": [
-                {
-                  "name": "StandardName",
-                  "value": "Kraken_TsacCellboard4Temperature_cell8_degC"
-                }
-              ],
-              "mux_id": 1
-            },
-            {
               "name": "cell12",
               "scale": 0.1,
               "min": -50,
@@ -2137,6 +1696,34 @@
                 {
                   "name": "StandardName",
                   "value": "Kraken_TsacCellboard4Temperature_cell12_degC"
+                }
+              ],
+              "mux_id": 2
+            },
+            {
+              "name": "cell14",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell14_degC"
+                }
+              ],
+              "mux_id": 2
+            },
+            {
+              "name": "cell15",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell15_degC"
                 }
               ],
               "mux_id": 2
@@ -2156,6 +1743,48 @@
               "mux_id": 3
             },
             {
+              "name": "cell17",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell17_degC"
+                }
+              ],
+              "mux_id": 3
+            },
+            {
+              "name": "cell18",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell18_degC"
+                }
+              ],
+              "mux_id": 3
+            },
+            {
+              "name": "cell19",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell19_degC"
+                }
+              ],
+              "mux_id": 3
+            },
+            {
               "name": "cell20",
               "scale": 0.1,
               "min": -50,
@@ -2165,6 +1794,48 @@
                 {
                   "name": "StandardName",
                   "value": "Kraken_TsacCellboard4Temperature_cell20_degC"
+                }
+              ],
+              "mux_id": 3
+            },
+            {
+              "name": "cell21",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell21_degC"
+                }
+              ],
+              "mux_id": 4
+            },
+            {
+              "name": "cell22",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell22_degC"
+                }
+              ],
+              "mux_id": 4
+            },
+            {
+              "name": "cell23",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell23_degC"
                 }
               ],
               "mux_id": 4
@@ -2181,6 +1852,48 @@
                   "value": "Kraken_TsacCellboard4Temperature_cell24_degC"
                 }
               ],
+              "mux_id": 4
+            },
+            {
+              "name": "cell25",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell25_degC"
+                }
+              ],
+              "mux_id": 4
+            },
+            {
+              "name": "cell26",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell26_degC"
+                }
+              ],
+              "mux_id": 5
+            },
+            {
+              "name": "cell27",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell27_degC"
+                }
+              ],
               "mux_id": 5
             },
             {
@@ -2193,6 +1906,48 @@
                 {
                   "name": "StandardName",
                   "value": "Kraken_TsacCellboard4Temperature_cell28_degC"
+                }
+              ],
+              "mux_id": 5
+            },
+            {
+              "name": "cell29",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell29_degC"
+                }
+              ],
+              "mux_id": 5
+            },
+            {
+              "name": "cell30",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell30_degC"
+                }
+              ],
+              "mux_id": 5
+            },
+            {
+              "name": "cell31",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell31_degC"
                 }
               ],
               "mux_id": 6
@@ -2209,7 +1964,49 @@
                   "value": "Kraken_TsacCellboard4Temperature_cell32_degC"
                 }
               ],
-              "mux_id": 7
+              "mux_id": 6
+            },
+            {
+              "name": "cell33",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell33_degC"
+                }
+              ],
+              "mux_id": 6
+            },
+            {
+              "name": "cell34",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell34_degC"
+                }
+              ],
+              "mux_id": 6
+            },
+            {
+              "name": "cell35",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell35_degC"
+                }
+              ],
+              "mux_id": 6
             },
             {
               "name": "cell36",
@@ -2223,7 +2020,49 @@
                   "value": "Kraken_TsacCellboard4Temperature_cell36_degC"
                 }
               ],
-              "mux_id": 8
+              "mux_id": 7
+            },
+            {
+              "name": "cell37",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell37_degC"
+                }
+              ],
+              "mux_id": 7
+            },
+            {
+              "name": "cell38",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell38_degC"
+                }
+              ],
+              "mux_id": 7
+            },
+            {
+              "name": "cell39",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell39_degC"
+                }
+              ],
+              "mux_id": 7
             },
             {
               "name": "cell40",
@@ -2237,7 +2076,49 @@
                   "value": "Kraken_TsacCellboard4Temperature_cell40_degC"
                 }
               ],
-              "mux_id": 9
+              "mux_id": 7
+            },
+            {
+              "name": "cell41",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell41_degC"
+                }
+              ],
+              "mux_id": 8
+            },
+            {
+              "name": "cell42",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell42_degC"
+                }
+              ],
+              "mux_id": 8
+            },
+            {
+              "name": "cell43",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell43_degC"
+                }
+              ],
+              "mux_id": 8
             },
             {
               "name": "cell44",
@@ -2251,7 +2132,49 @@
                   "value": "Kraken_TsacCellboard4Temperature_cell44_degC"
                 }
               ],
-              "mux_id": 10
+              "mux_id": 8
+            },
+            {
+              "name": "cell45",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell45_degC"
+                }
+              ],
+              "mux_id": 8
+            },
+            {
+              "name": "cell46",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell46_degC"
+                }
+              ],
+              "mux_id": 9
+            },
+            {
+              "name": "cell47",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard4Temperature_cell47_degC"
+                }
+              ],
+              "mux_id": 9
             },
             {
               "name": "cell48",
@@ -2265,7 +2188,7 @@
                   "value": "Kraken_TsacCellboard4Temperature_cell48_degC"
                 }
               ],
-              "mux_id": 11
+              "mux_id": 9
             }
           ]
         }

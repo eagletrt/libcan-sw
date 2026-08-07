@@ -1,6 +1,5 @@
 {
   "version": 0.1,
-  "comment": "WIP: This can messages definition is not complete and should be double checked",
   "nodes": [
     {
       "name": "CurrentSensor",
