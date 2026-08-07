@@ -1,5 +1,6 @@
 {
   "version": 0.1,
+  "comment": "WIP: This can messages definition is not complete and should be double checked",
   "nodes": [
     {
       "name": "CurrentSensor",
@@ -60,35 +61,6 @@
         },
         {
           "name": "LOGDATA_SINCE_ERROR"
-        }
-      ]
-    },
-    "IvtTriggerMessageResult": {
-      "type": "enum",
-      "items": [
-        {
-          "name": "I"
-        },
-        {
-          "name": "U1"
-        },
-        {
-          "name": "U2"
-        },
-        {
-          "name": "U3"
-        },
-        {
-          "name": "T"
-        },
-        {
-          "name": "W"
-        },
-        {
-          "name": "AS"
-        },
-        {
-          "name": "WH"
         }
       ]
     },
@@ -1244,7 +1216,6 @@
             },
             {
               "name": "trigger",
-              "type": "IvtTriggerMessageResult",
               "bit_start": 15,
               "signed": false,
               "scale": 1,
@@ -1438,7 +1409,30 @@
       "sender": "CurrentSensor",
       "comment": "Response to SET and GET command messages. A response-ID-byte is included for identification.",
       "signals": [
-
+        {
+          "name": "muxId",
+          "bit_start": 7,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 8,
+          "endianness": "BigEndian",
+          "unit": "U",
+          "multiplexed": [
+            {
+              "name": "dummy",
+              "comment": "TODO: Add missing mux signals!!! ",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 8,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 128
+            }
+          ]
+        }
       ]
     },
     {
