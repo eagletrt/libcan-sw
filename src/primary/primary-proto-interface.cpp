@@ -146,7 +146,7 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
             proto_msg->set_powertrain(messages->linecurrentlowpower.powertrain);
             proto_msg->set_lights(messages->linecurrentlowpower.lights);
             proto_msg->set_driver(messages->linecurrentlowpower.driver);
-            proto_msg->set_ shutdown(messages->linecurrentlowpower.shutdown);
+            proto_msg->set_shutdown(messages->linecurrentlowpower.shutdown);
             proto_msg->set_spare1(messages->linecurrentlowpower.spare1);
             proto_msg->set_spare2(messages->linecurrentlowpower.spare2);
 
@@ -405,6 +405,94 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
 #endif // LIBCAN_TIMESTAMP
             break;
         }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM: {
+            primary::primary_coolingfsm *proto_msg = pack->add_coolingfsm();
+            proto_msg->set_status((primary::primary_coolingfsm_status)messages->coolingfsm.status);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingfsm.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION: {
+            primary::primary_coolingversion *proto_msg = pack->add_coolingversion();
+            proto_msg->set_major(messages->coolingversion.major);
+            proto_msg->set_minor(messages->coolingversion.minor);
+            proto_msg->set_patch(messages->coolingversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO: {
+            primary::primary_coolingversioninfo *proto_msg = pack->add_coolingversioninfo();
+            proto_msg->set_buildtime(messages->coolingversioninfo.buildtime);
+            proto_msg->set_commithash(messages->coolingversioninfo.commithash);
+            proto_msg->set_dirty(messages->coolingversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION: {
+            primary::primary_coolinglibcanversion *proto_msg = pack->add_coolinglibcanversion();
+            proto_msg->set_major(messages->coolinglibcanversion.major);
+            proto_msg->set_minor(messages->coolinglibcanversion.minor);
+            proto_msg->set_patch(messages->coolinglibcanversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolinglibcanversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO: {
+            primary::primary_coolinglibcanversioninfo *proto_msg = pack->add_coolinglibcanversioninfo();
+            proto_msg->set_generationtime(messages->coolinglibcanversioninfo.generationtime);
+            proto_msg->set_commithash(messages->coolinglibcanversioninfo.commithash);
+            proto_msg->set_dirty(messages->coolinglibcanversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolinglibcanversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE: {
+            primary::primary_coolingmotortemperature *proto_msg = pack->add_coolingmotortemperature();
+            proto_msg->set_frontleft(messages->coolingmotortemperature.frontleft);
+            proto_msg->set_frontright(messages->coolingmotortemperature.frontright);
+            proto_msg->set_rearleft(messages->coolingmotortemperature.rearleft);
+            proto_msg->set_rearright(messages->coolingmotortemperature.rearright);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingmotortemperature.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE: {
+            primary::primary_coolingcircuittemperature *proto_msg = pack->add_coolingcircuittemperature();
+            proto_msg->set_radiatorleft(messages->coolingcircuittemperature.radiatorleft);
+            proto_msg->set_radiatorright(messages->coolingcircuittemperature.radiatorright);
+            proto_msg->set_pumpleft(messages->coolingcircuittemperature.pumpleft);
+            proto_msg->set_pumpright(messages->coolingcircuittemperature.pumpright);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingcircuittemperature.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE: {
+            primary::primary_coolingpowertemperature *proto_msg = pack->add_coolingpowertemperature();
+            proto_msg->set_tsacin(messages->coolingpowertemperature.tsacin);
+            proto_msg->set_tsacout(messages->coolingpowertemperature.tsacout);
+            proto_msg->set_invertersout(messages->coolingpowertemperature.invertersout);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingpowertemperature.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM: {
             primary::primary_dasfrontfsm *proto_msg = pack->add_dasfrontfsm();
             proto_msg->set_status((primary::primary_dasfrontfsm_status)messages->dasfrontfsm.status);
@@ -492,7 +580,7 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM: {
             primary::primary_ecufsm *proto_msg = pack->add_ecufsm();
-            proto_msg->set_vechiclestatus((primary::primary_ecufsm_vechiclestatus)messages->ecufsm.vechiclestatus);
+            proto_msg->set_vehiclestatus((primary::primary_ecufsm_vehiclestatus)messages->ecufsm.vehiclestatus);
             proto_msg->set_krakenstatus((primary::primary_ecufsm_krakenstatus)messages->ecufsm.krakenstatus);
 
 #ifdef LIBCAN_TIMESTAMP

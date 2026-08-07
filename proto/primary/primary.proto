@@ -32,6 +32,13 @@ enum primary_steeringwheelfsm_status {
     PRIMARY_STEERINGWHEELFSM_STATUS_AUTONOMOUS = 4;
 }
 
+enum primary_coolingfsm_status {
+    PRIMARY_COOLINGFSM_STATUS_INIT = 0;
+    PRIMARY_COOLINGFSM_STATUS_IDLE = 1;
+    PRIMARY_COOLINGFSM_STATUS_ERROR = 2;
+    PRIMARY_COOLINGFSM_STATUS_FLASH = 3;
+}
+
 enum primary_dasfrontfsm_status {
     PRIMARY_DASFRONTFSM_STATUS_INIT = 0;
     PRIMARY_DASFRONTFSM_STATUS_IDLE = 1;
@@ -39,47 +46,48 @@ enum primary_dasfrontfsm_status {
     PRIMARY_DASFRONTFSM_STATUS_FLASH = 3;
 }
 
-enum primary_ecufsm_vechiclestatus {
-    PRIMARY_ECUFSM_VECHICLESTATUS_INIT = 0;
-    PRIMARY_ECUFSM_VECHICLESTATUS_IDLE = 1;
-    PRIMARY_ECUFSM_VECHICLESTATUS_PRECHARGE = 2;
-    PRIMARY_ECUFSM_VECHICLESTATUS_TSON = 3;
-    PRIMARY_ECUFSM_VECHICLESTATUS_DISCHARGE = 4;
-    PRIMARY_ECUFSM_VECHICLESTATUS_ASOFF = 5;
-    PRIMARY_ECUFSM_VECHICLESTATUS_AS_READY = 6;
-    PRIMARY_ECUFSM_VECHICLESTATUS_AS_DRIVING = 7;
-    PRIMARY_ECUFSM_VECHICLESTATUS_ERROR = 8;
-    PRIMARY_ECUFSM_VECHICLESTATUS_R2D = 9;
-    PRIMARY_ECUFSM_VECHICLESTATUS_AS_R2D = 10;
-    PRIMARY_ECUFSM_VECHICLESTATUS_AS_FINISHED = 11;
-    PRIMARY_ECUFSM_VECHICLESTATUS_AS_EMERGENCY = 12;
+enum primary_ecufsm_vehiclestatus {
+    PRIMARY_ECUFSM_VEHICLESTATUS_INIT = 0;
+    PRIMARY_ECUFSM_VEHICLESTATUS_IDLE = 1;
+    PRIMARY_ECUFSM_VEHICLESTATUS_PRECHARGE = 2;
+    PRIMARY_ECUFSM_VEHICLESTATUS_TSON = 3;
+    PRIMARY_ECUFSM_VEHICLESTATUS_DISCHARGE = 4;
+    PRIMARY_ECUFSM_VEHICLESTATUS_ASOFF = 5;
+    PRIMARY_ECUFSM_VEHICLESTATUS_AS_READY = 6;
+    PRIMARY_ECUFSM_VEHICLESTATUS_AS_DRIVING = 7;
+    PRIMARY_ECUFSM_VEHICLESTATUS_ERROR = 8;
+    PRIMARY_ECUFSM_VEHICLESTATUS_R2D = 9;
+    PRIMARY_ECUFSM_VEHICLESTATUS_AS_R2D = 10;
+    PRIMARY_ECUFSM_VEHICLESTATUS_AS_FINISHED = 11;
+    PRIMARY_ECUFSM_VEHICLESTATUS_AS_EMERGENCY = 12;
 }
 
 enum primary_ecufsm_krakenstatus {
     PRIMARY_ECUFSM_KRAKENSTATUS_INIT = 0;
     PRIMARY_ECUFSM_KRAKENSTATUS_FATAL = 1;
-    PRIMARY_ECUFSM_KRAKENSTATUS_FLASH = 2;
-    PRIMARY_ECUFSM_KRAKENSTATUS_PAUSE = 3;
-    PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_TS_PRECHARGE = 4;
-    PRIMARY_ECUFSM_KRAKENSTATUS_AS_OFF = 5;
-    PRIMARY_ECUFSM_KRAKENSTATUS_WAIT_DRIVER = 6;
-    PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_TS_DISCHARGE = 7;
-    PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_INV_ENABLE = 8;
-    PRIMARY_ECUFSM_KRAKENSTATUS_DRIVING = 9;
-    PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_INV_DISABLE = 10;
-    PRIMARY_ECUFSM_KRAKENSTATUS_AS_OFF_WAIT_TS_PRECHARGE = 11;
-    PRIMARY_ECUFSM_KRAKENSTATUS_AS_READY = 12;
-    PRIMARY_ECUFSM_KRAKENSTATUS_AS_READY_WAIT_INV_ENABLE = 13;
-    PRIMARY_ECUFSM_KRAKENSTATUS_AS_EMERGENCY = 14;
-    PRIMARY_ECUFSM_KRAKENSTATUS_AS_R2D = 15;
-    PRIMARY_ECUFSM_KRAKENSTATUS_AS_DRIVING = 16;
-    PRIMARY_ECUFSM_KRAKENSTATUS_AS_FINISHED = 17;
-    PRIMARY_ECUFSM_KRAKENSTATUS_AS_OFF_WAIT_TS_DISCHARGE = 18;
-    PRIMARY_ECUFSM_KRAKENSTATUS_AS_READY_WAIT_INV_DISABLE = 19;
-    PRIMARY_ECUFSM_KRAKENSTATUS_AS_FINISHED_WAIT_INV_DISABLE = 20;
-    PRIMARY_ECUFSM_KRAKENSTATUS_AS_FINISHED_WAIT_TS_DISCHARGE = 21;
-    PRIMARY_ECUFSM_KRAKENSTATUS_AS_EMERGENCY_WAIT_INV_DISABLE = 22;
-    PRIMARY_ECUFSM_KRAKENSTATUS_AS_EMERGENCY_WAIT_TS_DISCHARGE = 23;
+    PRIMARY_ECUFSM_KRAKENSTATUS_IDLE = 2;
+    PRIMARY_ECUFSM_KRAKENSTATUS_FLASH = 3;
+    PRIMARY_ECUFSM_KRAKENSTATUS_PAUSE = 4;
+    PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_TS_PRECHARGE = 5;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_OFF = 6;
+    PRIMARY_ECUFSM_KRAKENSTATUS_WAIT_DRIVER = 7;
+    PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_TS_DISCHARGE = 8;
+    PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_INV_ENABLE = 9;
+    PRIMARY_ECUFSM_KRAKENSTATUS_DRIVING = 10;
+    PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_INV_DISABLE = 11;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_OFF_WAIT_TS_PRECHARGE = 12;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_READY = 13;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_READY_WAIT_INV_ENABLE = 14;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_EMERGENCY = 15;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_R2D = 16;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_DRIVING = 17;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_FINISHED = 18;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_OFF_WAIT_TS_DISCHARGE = 19;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_READY_WAIT_INV_DISABLE = 20;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_FINISHED_WAIT_INV_DISABLE = 21;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_FINISHED_WAIT_TS_DISCHARGE = 22;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_EMERGENCY_WAIT_INV_DISABLE = 23;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_EMERGENCY_WAIT_TS_DISCHARGE = 24;
 }
 
 enum primary_telemetryfsm_status {
@@ -452,6 +460,62 @@ message primary_steeringwheelbuttonstatus {
     uint64 inner_timestamp = 3;
 }
 
+message primary_coolingfsm {
+    primary_coolingfsm_status status = 1;
+    uint64 inner_timestamp = 2;
+}
+
+message primary_coolingversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_coolingversioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_coolinglibcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_coolinglibcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_coolingmotortemperature {
+    float frontLeft = 1;
+    float frontRight = 2;
+    float rearLeft = 3;
+    float rearRight = 4;
+    uint64 inner_timestamp = 5;
+}
+
+message primary_coolingcircuittemperature {
+    float radiatorLeft = 1;
+    float radiatorRight = 2;
+    float pumpLeft = 3;
+    float pumpRight = 4;
+    uint64 inner_timestamp = 5;
+}
+
+message primary_coolingpowertemperature {
+    float tsacIn = 1;
+    float tsacOut = 2;
+    float invertersOut = 3;
+    uint64 inner_timestamp = 4;
+}
+
 message primary_dasfrontfsm {
     primary_dasfrontfsm_status status = 1;
     uint64 inner_timestamp = 2;
@@ -506,7 +570,7 @@ message primary_dasshutdown {
 }
 
 message primary_ecufsm {
-    primary_ecufsm_vechiclestatus vechicleStatus = 1;
+    primary_ecufsm_vehiclestatus vehicleStatus = 1;
     primary_ecufsm_krakenstatus krakenStatus = 2;
     uint64 inner_timestamp = 3;
 }
@@ -2287,112 +2351,120 @@ message Pack {
     repeated primary_controlmapsset controlmapsset = 32;
     repeated primary_driveraction driveraction = 33;
     repeated primary_steeringwheelbuttonstatus steeringwheelbuttonstatus = 34;
-    repeated primary_dasfrontfsm dasfrontfsm = 35;
-    repeated primary_dasfrontversion dasfrontversion = 36;
-    repeated primary_dasfrontversioninfo dasfrontversioninfo = 37;
-    repeated primary_dasfrontlibcanversion dasfrontlibcanversion = 38;
-    repeated primary_dasfrontlibcanversioninfo dasfrontlibcanversioninfo = 39;
-    repeated primary_tyretemperaturefront tyretemperaturefront = 40;
-    repeated primary_suspensionfront suspensionfront = 41;
-    repeated primary_dasshutdown dasshutdown = 42;
-    repeated primary_ecufsm ecufsm = 43;
-    repeated primary_ecuversion ecuversion = 44;
-    repeated primary_ecuversioninfo ecuversioninfo = 45;
-    repeated primary_eculibcanversion eculibcanversion = 46;
-    repeated primary_eculibcanversioninfo eculibcanversioninfo = 47;
-    repeated primary_bmsset bmsset = 48;
-    repeated primary_shutdownstate shutdownstate = 49;
-    repeated primary_ptt ptt = 50;
-    repeated primary_invertertemperature invertertemperature = 51;
-    repeated primary_motortemperature motortemperature = 52;
-    repeated primary_motortorque motortorque = 53;
-    repeated primary_telemetryfsm telemetryfsm = 54;
-    repeated primary_telemetryversion telemetryversion = 55;
-    repeated primary_telemetryversioninfo telemetryversioninfo = 56;
-    repeated primary_telemetrylibcanversion telemetrylibcanversion = 57;
-    repeated primary_telemetrylibcanversioninfo telemetrylibcanversioninfo = 58;
-    repeated primary_estimatedvehicleposition estimatedvehicleposition = 59;
-    repeated primary_estimatedvehiclevelocity estimatedvehiclevelocity = 60;
-    repeated primary_currentlap currentlap = 61;
-    repeated primary_bestlap bestlap = 62;
-    repeated primary_lastlap lastlap = 63;
-    repeated primary_laps laps = 64;
-    repeated primary_curvilinearcoordinates curvilinearcoordinates = 65;
-    repeated primary_raspberrybalancingset raspberrybalancingset = 66;
-    repeated primary_pedalsfsm pedalsfsm = 67;
-    repeated primary_pedalsversion pedalsversion = 68;
-    repeated primary_pedalsversioninfo pedalsversioninfo = 69;
-    repeated primary_pedalslibcanversion pedalslibcanversion = 70;
-    repeated primary_pedalslibcanversioninfo pedalslibcanversioninfo = 71;
-    repeated primary_pedalsthrottle pedalsthrottle = 72;
-    repeated primary_pedalsbrake pedalsbrake = 73;
-    repeated primary_brakesebs brakesebs = 74;
-    repeated primary_tsacstatus tsacstatus = 75;
-    repeated primary_tsacmainboardversion tsacmainboardversion = 76;
-    repeated primary_tsacmainboardversioninfo tsacmainboardversioninfo = 77;
-    repeated primary_tsacmainboardlibcanversion tsacmainboardlibcanversion = 78;
-    repeated primary_tsacmainboardlibcanversioninfo tsacmainboardlibcanversioninfo = 79;
-    repeated primary_tsaccellboard1version tsaccellboard1version = 80;
-    repeated primary_tsaccellboard1versioninfo tsaccellboard1versioninfo = 81;
-    repeated primary_tsaccellboard1libcanversion tsaccellboard1libcanversion = 82;
-    repeated primary_tsaccellboard1libcanversioninfo tsaccellboard1libcanversioninfo = 83;
-    repeated primary_tsaccellboard2version tsaccellboard2version = 84;
-    repeated primary_tsaccellboard2versioninfo tsaccellboard2versioninfo = 85;
-    repeated primary_tsaccellboard2libcanversion tsaccellboard2libcanversion = 86;
-    repeated primary_tsaccellboard2libcanversioninfo tsaccellboard2libcanversioninfo = 87;
-    repeated primary_tsaccellboard3version tsaccellboard3version = 88;
-    repeated primary_tsaccellboard3versioninfo tsaccellboard3versioninfo = 89;
-    repeated primary_tsaccellboard3libcanversion tsaccellboard3libcanversion = 90;
-    repeated primary_tsaccellboard3libcanversioninfo tsaccellboard3libcanversioninfo = 91;
-    repeated primary_tsaccellboard4version tsaccellboard4version = 92;
-    repeated primary_tsaccellboard4versioninfo tsaccellboard4versioninfo = 93;
-    repeated primary_tsaccellboard4libcanversion tsaccellboard4libcanversion = 94;
-    repeated primary_tsaccellboard4libcanversioninfo tsaccellboard4libcanversioninfo = 95;
-    repeated primary_tsaccellboard5version tsaccellboard5version = 96;
-    repeated primary_tsaccellboard5versioninfo tsaccellboard5versioninfo = 97;
-    repeated primary_tsaccellboard5libcanversion tsaccellboard5libcanversion = 98;
-    repeated primary_tsaccellboard5libcanversioninfo tsaccellboard5libcanversioninfo = 99;
-    repeated primary_tsaccellboard6version tsaccellboard6version = 100;
-    repeated primary_tsaccellboard6versioninfo tsaccellboard6versioninfo = 101;
-    repeated primary_tsaccellboard6libcanversion tsaccellboard6libcanversion = 102;
-    repeated primary_tsaccellboard6libcanversioninfo tsaccellboard6libcanversioninfo = 103;
-    repeated primary_tsacmainboardcurrentinfo tsacmainboardcurrentinfo = 104;
-    repeated primary_tsacmainboardvoltageinfo tsacmainboardvoltageinfo = 105;
-    repeated primary_tsaccellboard1voltage tsaccellboard1voltage = 106;
-    repeated primary_tsaccellboard2voltage tsaccellboard2voltage = 107;
-    repeated primary_tsaccellboard3voltage tsaccellboard3voltage = 108;
-    repeated primary_tsaccellboard4voltage tsaccellboard4voltage = 109;
-    repeated primary_tsaccellboard5voltage tsaccellboard5voltage = 110;
-    repeated primary_tsaccellboard6voltage tsaccellboard6voltage = 111;
-    repeated primary_tsacmainboardtemperatureinfo tsacmainboardtemperatureinfo = 112;
-    repeated primary_tsaccellboard1temperature tsaccellboard1temperature = 113;
-    repeated primary_tsaccellboard2temperature tsaccellboard2temperature = 114;
-    repeated primary_tsaccellboard3temperature tsaccellboard3temperature = 115;
-    repeated primary_tsaccellboard4temperature tsaccellboard4temperature = 116;
-    repeated primary_tsaccellboard5temperature tsaccellboard5temperature = 117;
-    repeated primary_tsaccellboard6temperature tsaccellboard6temperature = 118;
-    repeated primary_tsacmainboardcoolingtemperature1 tsacmainboardcoolingtemperature1 = 119;
-    repeated primary_tsacmainboardcoolingtemperature2 tsacmainboardcoolingtemperature2 = 120;
-    repeated primary_tsaccellboard1balancingtemperature tsaccellboard1balancingtemperature = 121;
-    repeated primary_tsaccellboard2balancingtemperature tsaccellboard2balancingtemperature = 122;
-    repeated primary_tsaccellboard3balancingtemperature tsaccellboard3balancingtemperature = 123;
-    repeated primary_tsaccellboard4balancingtemperature tsaccellboard4balancingtemperature = 124;
-    repeated primary_tsaccellboard5balancingtemperature tsaccellboard5balancingtemperature = 125;
-    repeated primary_tsaccellboard6balancingtemperature tsaccellboard6balancingtemperature = 126;
-    repeated primary_tsaccellboard1balancing tsaccellboard1balancing = 127;
-    repeated primary_tsaccellboard2balancing tsaccellboard2balancing = 128;
-    repeated primary_tsaccellboard3balancing tsaccellboard3balancing = 129;
-    repeated primary_tsaccellboard4balancing tsaccellboard4balancing = 130;
-    repeated primary_tsaccellboard5balancing tsaccellboard5balancing = 131;
-    repeated primary_tsaccellboard6balancing tsaccellboard6balancing = 132;
-    repeated primary_tsacmainboardimd tsacmainboardimd = 133;
-    repeated primary_tsacmainboardshutdown tsacmainboardshutdown = 134;
-    repeated primary_tsacmainboardfeedback tsacmainboardfeedback = 135;
-    repeated primary_tsacmainboardfeedbackshutdown tsacmainboardfeedbackshutdown = 136;
-    repeated primary_tsacmainboarderror tsacmainboarderror = 137;
-    repeated primary_tsaccellboarderrora tsaccellboarderrora = 138;
-    repeated primary_tsaccellboarderrorb tsaccellboarderrorb = 139;
-    repeated primary_tsaccellboarderrorc tsaccellboarderrorc = 140;
-    repeated primary_imuacceleration imuacceleration = 141;
-    repeated primary_imuangularrate imuangularrate = 142;
+    repeated primary_coolingfsm coolingfsm = 35;
+    repeated primary_coolingversion coolingversion = 36;
+    repeated primary_coolingversioninfo coolingversioninfo = 37;
+    repeated primary_coolinglibcanversion coolinglibcanversion = 38;
+    repeated primary_coolinglibcanversioninfo coolinglibcanversioninfo = 39;
+    repeated primary_coolingmotortemperature coolingmotortemperature = 40;
+    repeated primary_coolingcircuittemperature coolingcircuittemperature = 41;
+    repeated primary_coolingpowertemperature coolingpowertemperature = 42;
+    repeated primary_dasfrontfsm dasfrontfsm = 43;
+    repeated primary_dasfrontversion dasfrontversion = 44;
+    repeated primary_dasfrontversioninfo dasfrontversioninfo = 45;
+    repeated primary_dasfrontlibcanversion dasfrontlibcanversion = 46;
+    repeated primary_dasfrontlibcanversioninfo dasfrontlibcanversioninfo = 47;
+    repeated primary_tyretemperaturefront tyretemperaturefront = 48;
+    repeated primary_suspensionfront suspensionfront = 49;
+    repeated primary_dasshutdown dasshutdown = 50;
+    repeated primary_ecufsm ecufsm = 51;
+    repeated primary_ecuversion ecuversion = 52;
+    repeated primary_ecuversioninfo ecuversioninfo = 53;
+    repeated primary_eculibcanversion eculibcanversion = 54;
+    repeated primary_eculibcanversioninfo eculibcanversioninfo = 55;
+    repeated primary_bmsset bmsset = 56;
+    repeated primary_shutdownstate shutdownstate = 57;
+    repeated primary_ptt ptt = 58;
+    repeated primary_invertertemperature invertertemperature = 59;
+    repeated primary_motortemperature motortemperature = 60;
+    repeated primary_motortorque motortorque = 61;
+    repeated primary_telemetryfsm telemetryfsm = 62;
+    repeated primary_telemetryversion telemetryversion = 63;
+    repeated primary_telemetryversioninfo telemetryversioninfo = 64;
+    repeated primary_telemetrylibcanversion telemetrylibcanversion = 65;
+    repeated primary_telemetrylibcanversioninfo telemetrylibcanversioninfo = 66;
+    repeated primary_estimatedvehicleposition estimatedvehicleposition = 67;
+    repeated primary_estimatedvehiclevelocity estimatedvehiclevelocity = 68;
+    repeated primary_currentlap currentlap = 69;
+    repeated primary_bestlap bestlap = 70;
+    repeated primary_lastlap lastlap = 71;
+    repeated primary_laps laps = 72;
+    repeated primary_curvilinearcoordinates curvilinearcoordinates = 73;
+    repeated primary_raspberrybalancingset raspberrybalancingset = 74;
+    repeated primary_pedalsfsm pedalsfsm = 75;
+    repeated primary_pedalsversion pedalsversion = 76;
+    repeated primary_pedalsversioninfo pedalsversioninfo = 77;
+    repeated primary_pedalslibcanversion pedalslibcanversion = 78;
+    repeated primary_pedalslibcanversioninfo pedalslibcanversioninfo = 79;
+    repeated primary_pedalsthrottle pedalsthrottle = 80;
+    repeated primary_pedalsbrake pedalsbrake = 81;
+    repeated primary_brakesebs brakesebs = 82;
+    repeated primary_tsacstatus tsacstatus = 83;
+    repeated primary_tsacmainboardversion tsacmainboardversion = 84;
+    repeated primary_tsacmainboardversioninfo tsacmainboardversioninfo = 85;
+    repeated primary_tsacmainboardlibcanversion tsacmainboardlibcanversion = 86;
+    repeated primary_tsacmainboardlibcanversioninfo tsacmainboardlibcanversioninfo = 87;
+    repeated primary_tsaccellboard1version tsaccellboard1version = 88;
+    repeated primary_tsaccellboard1versioninfo tsaccellboard1versioninfo = 89;
+    repeated primary_tsaccellboard1libcanversion tsaccellboard1libcanversion = 90;
+    repeated primary_tsaccellboard1libcanversioninfo tsaccellboard1libcanversioninfo = 91;
+    repeated primary_tsaccellboard2version tsaccellboard2version = 92;
+    repeated primary_tsaccellboard2versioninfo tsaccellboard2versioninfo = 93;
+    repeated primary_tsaccellboard2libcanversion tsaccellboard2libcanversion = 94;
+    repeated primary_tsaccellboard2libcanversioninfo tsaccellboard2libcanversioninfo = 95;
+    repeated primary_tsaccellboard3version tsaccellboard3version = 96;
+    repeated primary_tsaccellboard3versioninfo tsaccellboard3versioninfo = 97;
+    repeated primary_tsaccellboard3libcanversion tsaccellboard3libcanversion = 98;
+    repeated primary_tsaccellboard3libcanversioninfo tsaccellboard3libcanversioninfo = 99;
+    repeated primary_tsaccellboard4version tsaccellboard4version = 100;
+    repeated primary_tsaccellboard4versioninfo tsaccellboard4versioninfo = 101;
+    repeated primary_tsaccellboard4libcanversion tsaccellboard4libcanversion = 102;
+    repeated primary_tsaccellboard4libcanversioninfo tsaccellboard4libcanversioninfo = 103;
+    repeated primary_tsaccellboard5version tsaccellboard5version = 104;
+    repeated primary_tsaccellboard5versioninfo tsaccellboard5versioninfo = 105;
+    repeated primary_tsaccellboard5libcanversion tsaccellboard5libcanversion = 106;
+    repeated primary_tsaccellboard5libcanversioninfo tsaccellboard5libcanversioninfo = 107;
+    repeated primary_tsaccellboard6version tsaccellboard6version = 108;
+    repeated primary_tsaccellboard6versioninfo tsaccellboard6versioninfo = 109;
+    repeated primary_tsaccellboard6libcanversion tsaccellboard6libcanversion = 110;
+    repeated primary_tsaccellboard6libcanversioninfo tsaccellboard6libcanversioninfo = 111;
+    repeated primary_tsacmainboardcurrentinfo tsacmainboardcurrentinfo = 112;
+    repeated primary_tsacmainboardvoltageinfo tsacmainboardvoltageinfo = 113;
+    repeated primary_tsaccellboard1voltage tsaccellboard1voltage = 114;
+    repeated primary_tsaccellboard2voltage tsaccellboard2voltage = 115;
+    repeated primary_tsaccellboard3voltage tsaccellboard3voltage = 116;
+    repeated primary_tsaccellboard4voltage tsaccellboard4voltage = 117;
+    repeated primary_tsaccellboard5voltage tsaccellboard5voltage = 118;
+    repeated primary_tsaccellboard6voltage tsaccellboard6voltage = 119;
+    repeated primary_tsacmainboardtemperatureinfo tsacmainboardtemperatureinfo = 120;
+    repeated primary_tsaccellboard1temperature tsaccellboard1temperature = 121;
+    repeated primary_tsaccellboard2temperature tsaccellboard2temperature = 122;
+    repeated primary_tsaccellboard3temperature tsaccellboard3temperature = 123;
+    repeated primary_tsaccellboard4temperature tsaccellboard4temperature = 124;
+    repeated primary_tsaccellboard5temperature tsaccellboard5temperature = 125;
+    repeated primary_tsaccellboard6temperature tsaccellboard6temperature = 126;
+    repeated primary_tsacmainboardcoolingtemperature1 tsacmainboardcoolingtemperature1 = 127;
+    repeated primary_tsacmainboardcoolingtemperature2 tsacmainboardcoolingtemperature2 = 128;
+    repeated primary_tsaccellboard1balancingtemperature tsaccellboard1balancingtemperature = 129;
+    repeated primary_tsaccellboard2balancingtemperature tsaccellboard2balancingtemperature = 130;
+    repeated primary_tsaccellboard3balancingtemperature tsaccellboard3balancingtemperature = 131;
+    repeated primary_tsaccellboard4balancingtemperature tsaccellboard4balancingtemperature = 132;
+    repeated primary_tsaccellboard5balancingtemperature tsaccellboard5balancingtemperature = 133;
+    repeated primary_tsaccellboard6balancingtemperature tsaccellboard6balancingtemperature = 134;
+    repeated primary_tsaccellboard1balancing tsaccellboard1balancing = 135;
+    repeated primary_tsaccellboard2balancing tsaccellboard2balancing = 136;
+    repeated primary_tsaccellboard3balancing tsaccellboard3balancing = 137;
+    repeated primary_tsaccellboard4balancing tsaccellboard4balancing = 138;
+    repeated primary_tsaccellboard5balancing tsaccellboard5balancing = 139;
+    repeated primary_tsaccellboard6balancing tsaccellboard6balancing = 140;
+    repeated primary_tsacmainboardimd tsacmainboardimd = 141;
+    repeated primary_tsacmainboardshutdown tsacmainboardshutdown = 142;
+    repeated primary_tsacmainboardfeedback tsacmainboardfeedback = 143;
+    repeated primary_tsacmainboardfeedbackshutdown tsacmainboardfeedbackshutdown = 144;
+    repeated primary_tsacmainboarderror tsacmainboarderror = 145;
+    repeated primary_tsaccellboarderrora tsaccellboarderrora = 146;
+    repeated primary_tsaccellboarderrorb tsaccellboarderrorb = 147;
+    repeated primary_tsaccellboarderrorc tsaccellboarderrorc = 148;
+    repeated primary_imuacceleration imuacceleration = 149;
+    repeated primary_imuangularrate imuangularrate = 150;
 }

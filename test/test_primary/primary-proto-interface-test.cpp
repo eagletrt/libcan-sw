@@ -58,7 +58,7 @@
 #define PRIMARY_LINECURRENTLOWPOWER_POWERTRAIN_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_LINECURRENTLOWPOWER_LIGHTS_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_LINECURRENTLOWPOWER_DRIVER_MIN (PRIMARY_FLOAT_ZERO)
-#define PRIMARY_LINECURRENTLOWPOWER_ SHUTDOWN_MIN(PRIMARY_FLOAT_ZERO)
+#define PRIMARY_LINECURRENTLOWPOWER_SHUTDOWN_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_LINECURRENTLOWPOWER_SPARE1_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_LINECURRENTLOWPOWER_SPARE2_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_LINECURRENTHIGHPOWER_COOLINGRIGHT_MIN (PRIMARY_FLOAT_ZERO)
@@ -136,6 +136,30 @@
 #define PRIMARY_DRIVERACTION_REPEAT_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_STEERINGWHEELBUTTONSTATUS_TSON_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_STEERINGWHEELBUTTONSTATUS_PTT_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_COOLINGFSM_STATUS_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_COOLINGVERSION_MAJOR_MIN (PRIMARY_UINT16_ZERO)
+#define PRIMARY_COOLINGVERSION_MINOR_MIN (PRIMARY_UINT16_ZERO)
+#define PRIMARY_COOLINGVERSION_PATCH_MIN (PRIMARY_UINT16_ZERO)
+#define PRIMARY_COOLINGVERSIONINFO_BUILDTIME_MIN (PRIMARY_UINT32_ZERO)
+#define PRIMARY_COOLINGVERSIONINFO_COMMITHASH_MIN (PRIMARY_UINT32_ZERO)
+#define PRIMARY_COOLINGVERSIONINFO_DIRTY_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_COOLINGLIBCANVERSION_MAJOR_MIN (PRIMARY_UINT16_ZERO)
+#define PRIMARY_COOLINGLIBCANVERSION_MINOR_MIN (PRIMARY_UINT16_ZERO)
+#define PRIMARY_COOLINGLIBCANVERSION_PATCH_MIN (PRIMARY_UINT16_ZERO)
+#define PRIMARY_COOLINGLIBCANVERSIONINFO_GENERATIONTIME_MIN (PRIMARY_UINT32_ZERO)
+#define PRIMARY_COOLINGLIBCANVERSIONINFO_COMMITHASH_MIN (PRIMARY_UINT32_ZERO)
+#define PRIMARY_COOLINGLIBCANVERSIONINFO_DIRTY_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_COOLINGMOTORTEMPERATURE_FRONTLEFT_MIN (-50.0f)
+#define PRIMARY_COOLINGMOTORTEMPERATURE_FRONTRIGHT_MIN (-50.0f)
+#define PRIMARY_COOLINGMOTORTEMPERATURE_REARLEFT_MIN (-50.0f)
+#define PRIMARY_COOLINGMOTORTEMPERATURE_REARRIGHT_MIN (-50.0f)
+#define PRIMARY_COOLINGCIRCUITTEMPERATURE_RADIATORLEFT_MIN (-50.0f)
+#define PRIMARY_COOLINGCIRCUITTEMPERATURE_RADIATORRIGHT_MIN (-50.0f)
+#define PRIMARY_COOLINGCIRCUITTEMPERATURE_PUMPLEFT_MIN (-50.0f)
+#define PRIMARY_COOLINGCIRCUITTEMPERATURE_PUMPRIGHT_MIN (-50.0f)
+#define PRIMARY_COOLINGPOWERTEMPERATURE_TSACIN_MIN (-50.0f)
+#define PRIMARY_COOLINGPOWERTEMPERATURE_TSACOUT_MIN (-50.0f)
+#define PRIMARY_COOLINGPOWERTEMPERATURE_INVERTERSOUT_MIN (-50.0f)
 #define PRIMARY_DASFRONTFSM_STATUS_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_DASFRONTVERSION_MAJOR_MIN (PRIMARY_UINT16_ZERO)
 #define PRIMARY_DASFRONTVERSION_MINOR_MIN (PRIMARY_UINT16_ZERO)
@@ -157,7 +181,7 @@
 #define PRIMARY_DASSHUTDOWN_MUSHROOMLEFT_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_DASSHUTDOWN_MUSHROOMCOCKPIT_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_DASSHUTDOWN_INERTIA_MIN (PRIMARY_FLOAT_ZERO)
-#define PRIMARY_ECUFSM_VECHICLESTATUS_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_ECUFSM_VEHICLESTATUS_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_ECUFSM_KRAKENSTATUS_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_ECUVERSION_MAJOR_MIN (PRIMARY_UINT16_ZERO)
 #define PRIMARY_ECUVERSION_MINOR_MIN (PRIMARY_UINT16_ZERO)
@@ -2450,7 +2474,7 @@ TEST(TestCanPrimaryLinecurrentlowpower, CheckSerializeDeserialize) {
     messages->linecurrentlowpower.powertrain = PRIMARY_LINECURRENTLOWPOWER_POWERTRAIN_MIN;
     messages->linecurrentlowpower.lights = PRIMARY_LINECURRENTLOWPOWER_LIGHTS_MIN;
     messages->linecurrentlowpower.driver = PRIMARY_LINECURRENTLOWPOWER_DRIVER_MIN;
-    messages->linecurrentlowpower.shutdown = PRIMARY_LINECURRENTLOWPOWER_ SHUTDOWN_MIN;
+    messages->linecurrentlowpower.shutdown = PRIMARY_LINECURRENTLOWPOWER_SHUTDOWN_MIN;
     messages->linecurrentlowpower.spare1 = PRIMARY_LINECURRENTLOWPOWER_SPARE1_MIN;
     messages->linecurrentlowpower.spare2 = PRIMARY_LINECURRENTLOWPOWER_SPARE2_MIN;
     messages->linecurrentlowpower.timestamp = 0;
@@ -2465,7 +2489,7 @@ TEST(TestCanPrimaryLinecurrentlowpower, CheckSerializeDeserialize) {
     EXPECT_EQ(messages->linecurrentlowpower.lights, lights);
     float driver = msg_signals[LINECURRENTLOWPOWER_DRIVER].back();
     EXPECT_EQ(messages->linecurrentlowpower.driver, driver);
-    float shutdown = msg_signals[LINECURRENTLOWPOWER_ SHUTDOWN].back();
+    float shutdown = msg_signals[LINECURRENTLOWPOWER_SHUTDOWN].back();
     EXPECT_EQ(messages->linecurrentlowpower.shutdown, shutdown);
     float spare1 = msg_signals[LINECURRENTLOWPOWER_SPARE1].back();
     EXPECT_EQ(messages->linecurrentlowpower.spare1, spare1);
@@ -2501,7 +2525,7 @@ TEST(TestCanPrimaryLinecurrentlowpower, CheckTimestampDownsampled) {
     messages->linecurrentlowpower.powertrain = PRIMARY_LINECURRENTLOWPOWER_POWERTRAIN_MIN;
     messages->linecurrentlowpower.lights = PRIMARY_LINECURRENTLOWPOWER_LIGHTS_MIN;
     messages->linecurrentlowpower.driver = PRIMARY_LINECURRENTLOWPOWER_DRIVER_MIN;
-    messages->linecurrentlowpower.shutdown = PRIMARY_LINECURRENTLOWPOWER_ SHUTDOWN_MIN;
+    messages->linecurrentlowpower.shutdown = PRIMARY_LINECURRENTLOWPOWER_SHUTDOWN_MIN;
     messages->linecurrentlowpower.spare1 = PRIMARY_LINECURRENTLOWPOWER_SPARE1_MIN;
     messages->linecurrentlowpower.spare2 = PRIMARY_LINECURRENTLOWPOWER_SPARE2_MIN;
     messages->linecurrentlowpower.timestamp = 0;
@@ -2513,7 +2537,7 @@ TEST(TestCanPrimaryLinecurrentlowpower, CheckTimestampDownsampled) {
     EXPECT_TRUE(msg_signals[LINECURRENTLOWPOWER_POWERTRAIN].empty());
     EXPECT_TRUE(msg_signals[LINECURRENTLOWPOWER_LIGHTS].empty());
     EXPECT_TRUE(msg_signals[LINECURRENTLOWPOWER_DRIVER].empty());
-    EXPECT_TRUE(msg_signals[LINECURRENTLOWPOWER_ SHUTDOWN].empty());
+    EXPECT_TRUE(msg_signals[LINECURRENTLOWPOWER_SHUTDOWN].empty());
     EXPECT_TRUE(msg_signals[LINECURRENTLOWPOWER_SPARE1].empty());
     EXPECT_TRUE(msg_signals[LINECURRENTLOWPOWER_SPARE2].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
@@ -4581,6 +4605,756 @@ TEST(TestCanPrimarySteeringwheelbuttonstatus, CheckTimestampDownsampled) {
     delete messages;
 }
 
+TEST(TestCanPrimaryCoolingfsm, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGFSM];
+    message_signals &msg_signals = net_signals[COOLINGFSM];
+    message_strings &msg_strings = net_strings[COOLINGFSM];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingfsm.status = PRIMARY_COOLINGFSM_STATUS_MIN;
+    messages->coolingfsm.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    std::string str_status = msg_strings[COOLINGFSM_STATUS].back();
+    uint8_t status = msg_enums[COOLINGFSM_STATUS].back();
+
+    primary_coolingfsm_status_enum_to_string((CanPrimaryCoolingfsmStatus)(messages->coolingfsm.status), buffer);
+    EXPECT_STREQ(str_status.c_str(), buffer);
+    EXPECT_EQ(messages->coolingfsm.status, status);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->coolingfsm.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingfsm, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGFSM];
+    message_signals &msg_signals = net_signals[COOLINGFSM];
+    message_strings &msg_strings = net_strings[COOLINGFSM];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingfsm.status = PRIMARY_COOLINGFSM_STATUS_MIN;
+    messages->coolingfsm.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_enums[COOLINGFSM_STATUS].empty());
+    EXPECT_TRUE(msg_strings[COOLINGFSM_STATUS].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingfsm, TestCanPrimaryCoolingfsmStatusVal0) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGFSM];
+    message_signals &msg_signals = net_signals[COOLINGFSM];
+    message_strings &msg_strings = net_strings[COOLINGFSM];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+
+    messages->coolingfsm.status = CAN_PRIMARY_COOLINGFSM_STATUS_INIT;
+    messages->coolingfsm.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+
+    std::string str_status = msg_strings[COOLINGFSM_STATUS].back();
+
+    uint8_t status = msg_enums[COOLINGFSM_STATUS].back();
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+
+    primary_coolingfsm_status_enum_to_string((CanPrimaryCoolingfsmStatus)(messages->coolingfsm.status), buffer);
+    EXPECT_STREQ(str_status.c_str(), buffer);
+    EXPECT_EQ(messages->coolingfsm.status, status);
+    EXPECT_EQ(messages->coolingfsm.timestamp, timestamp);
+
+    delete messages;
+}
+TEST(TestCanPrimaryCoolingfsm, TestCanPrimaryCoolingfsmStatusVal1) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGFSM];
+    message_signals &msg_signals = net_signals[COOLINGFSM];
+    message_strings &msg_strings = net_strings[COOLINGFSM];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+
+    messages->coolingfsm.status = CAN_PRIMARY_COOLINGFSM_STATUS_IDLE;
+    messages->coolingfsm.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+
+    std::string str_status = msg_strings[COOLINGFSM_STATUS].back();
+
+    uint8_t status = msg_enums[COOLINGFSM_STATUS].back();
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+
+    primary_coolingfsm_status_enum_to_string((CanPrimaryCoolingfsmStatus)(messages->coolingfsm.status), buffer);
+    EXPECT_STREQ(str_status.c_str(), buffer);
+    EXPECT_EQ(messages->coolingfsm.status, status);
+    EXPECT_EQ(messages->coolingfsm.timestamp, timestamp);
+
+    delete messages;
+}
+TEST(TestCanPrimaryCoolingfsm, TestCanPrimaryCoolingfsmStatusVal2) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGFSM];
+    message_signals &msg_signals = net_signals[COOLINGFSM];
+    message_strings &msg_strings = net_strings[COOLINGFSM];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+
+    messages->coolingfsm.status = CAN_PRIMARY_COOLINGFSM_STATUS_ERROR;
+    messages->coolingfsm.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+
+    std::string str_status = msg_strings[COOLINGFSM_STATUS].back();
+
+    uint8_t status = msg_enums[COOLINGFSM_STATUS].back();
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+
+    primary_coolingfsm_status_enum_to_string((CanPrimaryCoolingfsmStatus)(messages->coolingfsm.status), buffer);
+    EXPECT_STREQ(str_status.c_str(), buffer);
+    EXPECT_EQ(messages->coolingfsm.status, status);
+    EXPECT_EQ(messages->coolingfsm.timestamp, timestamp);
+
+    delete messages;
+}
+TEST(TestCanPrimaryCoolingfsm, TestCanPrimaryCoolingfsmStatusVal3) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGFSM];
+    message_signals &msg_signals = net_signals[COOLINGFSM];
+    message_strings &msg_strings = net_strings[COOLINGFSM];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+
+    messages->coolingfsm.status = CAN_PRIMARY_COOLINGFSM_STATUS_FLASH;
+    messages->coolingfsm.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+
+    std::string str_status = msg_strings[COOLINGFSM_STATUS].back();
+
+    uint8_t status = msg_enums[COOLINGFSM_STATUS].back();
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+
+    primary_coolingfsm_status_enum_to_string((CanPrimaryCoolingfsmStatus)(messages->coolingfsm.status), buffer);
+    EXPECT_STREQ(str_status.c_str(), buffer);
+    EXPECT_EQ(messages->coolingfsm.status, status);
+    EXPECT_EQ(messages->coolingfsm.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingversion, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGVERSION];
+    message_signals &msg_signals = net_signals[COOLINGVERSION];
+    message_strings &msg_strings = net_strings[COOLINGVERSION];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingversion.major = PRIMARY_COOLINGVERSION_MAJOR_MIN;
+    messages->coolingversion.minor = PRIMARY_COOLINGVERSION_MINOR_MIN;
+    messages->coolingversion.patch = PRIMARY_COOLINGVERSION_PATCH_MIN;
+    messages->coolingversion.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint16_t major = msg_signals[COOLINGVERSION_MAJOR].back();
+    EXPECT_EQ(messages->coolingversion.major, major);
+    uint16_t minor = msg_signals[COOLINGVERSION_MINOR].back();
+    EXPECT_EQ(messages->coolingversion.minor, minor);
+    uint16_t patch = msg_signals[COOLINGVERSION_PATCH].back();
+    EXPECT_EQ(messages->coolingversion.patch, patch);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->coolingversion.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingversion, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGVERSION];
+    message_signals &msg_signals = net_signals[COOLINGVERSION];
+    message_strings &msg_strings = net_strings[COOLINGVERSION];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingversion.major = PRIMARY_COOLINGVERSION_MAJOR_MIN;
+    messages->coolingversion.minor = PRIMARY_COOLINGVERSION_MINOR_MIN;
+    messages->coolingversion.patch = PRIMARY_COOLINGVERSION_PATCH_MIN;
+    messages->coolingversion.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[COOLINGVERSION_MAJOR].empty());
+    EXPECT_TRUE(msg_signals[COOLINGVERSION_MINOR].empty());
+    EXPECT_TRUE(msg_signals[COOLINGVERSION_PATCH].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingversioninfo, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGVERSIONINFO];
+    message_signals &msg_signals = net_signals[COOLINGVERSIONINFO];
+    message_strings &msg_strings = net_strings[COOLINGVERSIONINFO];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingversioninfo.buildtime = PRIMARY_COOLINGVERSIONINFO_BUILDTIME_MIN;
+    messages->coolingversioninfo.commithash = PRIMARY_COOLINGVERSIONINFO_COMMITHASH_MIN;
+    messages->coolingversioninfo.dirty = PRIMARY_COOLINGVERSIONINFO_DIRTY_MIN;
+    messages->coolingversioninfo.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint32_t buildtime = msg_signals[COOLINGVERSIONINFO_BUILDTIME].back();
+    EXPECT_EQ(messages->coolingversioninfo.buildtime, buildtime);
+    uint32_t commithash = msg_signals[COOLINGVERSIONINFO_COMMITHASH].back();
+    EXPECT_EQ(messages->coolingversioninfo.commithash, commithash);
+    uint8_t dirty = msg_signals[COOLINGVERSIONINFO_DIRTY].back();
+    EXPECT_EQ(messages->coolingversioninfo.dirty, dirty);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->coolingversioninfo.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingversioninfo, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGVERSIONINFO];
+    message_signals &msg_signals = net_signals[COOLINGVERSIONINFO];
+    message_strings &msg_strings = net_strings[COOLINGVERSIONINFO];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingversioninfo.buildtime = PRIMARY_COOLINGVERSIONINFO_BUILDTIME_MIN;
+    messages->coolingversioninfo.commithash = PRIMARY_COOLINGVERSIONINFO_COMMITHASH_MIN;
+    messages->coolingversioninfo.dirty = PRIMARY_COOLINGVERSIONINFO_DIRTY_MIN;
+    messages->coolingversioninfo.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[COOLINGVERSIONINFO_BUILDTIME].empty());
+    EXPECT_TRUE(msg_signals[COOLINGVERSIONINFO_COMMITHASH].empty());
+    EXPECT_TRUE(msg_signals[COOLINGVERSIONINFO_DIRTY].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolinglibcanversion, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGLIBCANVERSION];
+    message_signals &msg_signals = net_signals[COOLINGLIBCANVERSION];
+    message_strings &msg_strings = net_strings[COOLINGLIBCANVERSION];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolinglibcanversion.major = PRIMARY_COOLINGLIBCANVERSION_MAJOR_MIN;
+    messages->coolinglibcanversion.minor = PRIMARY_COOLINGLIBCANVERSION_MINOR_MIN;
+    messages->coolinglibcanversion.patch = PRIMARY_COOLINGLIBCANVERSION_PATCH_MIN;
+    messages->coolinglibcanversion.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint16_t major = msg_signals[COOLINGLIBCANVERSION_MAJOR].back();
+    EXPECT_EQ(messages->coolinglibcanversion.major, major);
+    uint16_t minor = msg_signals[COOLINGLIBCANVERSION_MINOR].back();
+    EXPECT_EQ(messages->coolinglibcanversion.minor, minor);
+    uint16_t patch = msg_signals[COOLINGLIBCANVERSION_PATCH].back();
+    EXPECT_EQ(messages->coolinglibcanversion.patch, patch);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->coolinglibcanversion.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolinglibcanversion, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGLIBCANVERSION];
+    message_signals &msg_signals = net_signals[COOLINGLIBCANVERSION];
+    message_strings &msg_strings = net_strings[COOLINGLIBCANVERSION];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolinglibcanversion.major = PRIMARY_COOLINGLIBCANVERSION_MAJOR_MIN;
+    messages->coolinglibcanversion.minor = PRIMARY_COOLINGLIBCANVERSION_MINOR_MIN;
+    messages->coolinglibcanversion.patch = PRIMARY_COOLINGLIBCANVERSION_PATCH_MIN;
+    messages->coolinglibcanversion.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[COOLINGLIBCANVERSION_MAJOR].empty());
+    EXPECT_TRUE(msg_signals[COOLINGLIBCANVERSION_MINOR].empty());
+    EXPECT_TRUE(msg_signals[COOLINGLIBCANVERSION_PATCH].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolinglibcanversioninfo, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGLIBCANVERSIONINFO];
+    message_signals &msg_signals = net_signals[COOLINGLIBCANVERSIONINFO];
+    message_strings &msg_strings = net_strings[COOLINGLIBCANVERSIONINFO];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolinglibcanversioninfo.generationtime = PRIMARY_COOLINGLIBCANVERSIONINFO_GENERATIONTIME_MIN;
+    messages->coolinglibcanversioninfo.commithash = PRIMARY_COOLINGLIBCANVERSIONINFO_COMMITHASH_MIN;
+    messages->coolinglibcanversioninfo.dirty = PRIMARY_COOLINGLIBCANVERSIONINFO_DIRTY_MIN;
+    messages->coolinglibcanversioninfo.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint32_t generationtime = msg_signals[COOLINGLIBCANVERSIONINFO_GENERATIONTIME].back();
+    EXPECT_EQ(messages->coolinglibcanversioninfo.generationtime, generationtime);
+    uint32_t commithash = msg_signals[COOLINGLIBCANVERSIONINFO_COMMITHASH].back();
+    EXPECT_EQ(messages->coolinglibcanversioninfo.commithash, commithash);
+    uint8_t dirty = msg_signals[COOLINGLIBCANVERSIONINFO_DIRTY].back();
+    EXPECT_EQ(messages->coolinglibcanversioninfo.dirty, dirty);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->coolinglibcanversioninfo.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolinglibcanversioninfo, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGLIBCANVERSIONINFO];
+    message_signals &msg_signals = net_signals[COOLINGLIBCANVERSIONINFO];
+    message_strings &msg_strings = net_strings[COOLINGLIBCANVERSIONINFO];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolinglibcanversioninfo.generationtime = PRIMARY_COOLINGLIBCANVERSIONINFO_GENERATIONTIME_MIN;
+    messages->coolinglibcanversioninfo.commithash = PRIMARY_COOLINGLIBCANVERSIONINFO_COMMITHASH_MIN;
+    messages->coolinglibcanversioninfo.dirty = PRIMARY_COOLINGLIBCANVERSIONINFO_DIRTY_MIN;
+    messages->coolinglibcanversioninfo.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[COOLINGLIBCANVERSIONINFO_GENERATIONTIME].empty());
+    EXPECT_TRUE(msg_signals[COOLINGLIBCANVERSIONINFO_COMMITHASH].empty());
+    EXPECT_TRUE(msg_signals[COOLINGLIBCANVERSIONINFO_DIRTY].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingmotortemperature, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGMOTORTEMPERATURE];
+    message_signals &msg_signals = net_signals[COOLINGMOTORTEMPERATURE];
+    message_strings &msg_strings = net_strings[COOLINGMOTORTEMPERATURE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingmotortemperature.frontleft = PRIMARY_COOLINGMOTORTEMPERATURE_FRONTLEFT_MIN;
+    messages->coolingmotortemperature.frontright = PRIMARY_COOLINGMOTORTEMPERATURE_FRONTRIGHT_MIN;
+    messages->coolingmotortemperature.rearleft = PRIMARY_COOLINGMOTORTEMPERATURE_REARLEFT_MIN;
+    messages->coolingmotortemperature.rearright = PRIMARY_COOLINGMOTORTEMPERATURE_REARRIGHT_MIN;
+    messages->coolingmotortemperature.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    float frontleft = msg_signals[COOLINGMOTORTEMPERATURE_FRONTLEFT].back();
+    EXPECT_EQ(messages->coolingmotortemperature.frontleft, frontleft);
+    float frontright = msg_signals[COOLINGMOTORTEMPERATURE_FRONTRIGHT].back();
+    EXPECT_EQ(messages->coolingmotortemperature.frontright, frontright);
+    float rearleft = msg_signals[COOLINGMOTORTEMPERATURE_REARLEFT].back();
+    EXPECT_EQ(messages->coolingmotortemperature.rearleft, rearleft);
+    float rearright = msg_signals[COOLINGMOTORTEMPERATURE_REARRIGHT].back();
+    EXPECT_EQ(messages->coolingmotortemperature.rearright, rearright);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->coolingmotortemperature.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingmotortemperature, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGMOTORTEMPERATURE];
+    message_signals &msg_signals = net_signals[COOLINGMOTORTEMPERATURE];
+    message_strings &msg_strings = net_strings[COOLINGMOTORTEMPERATURE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingmotortemperature.frontleft = PRIMARY_COOLINGMOTORTEMPERATURE_FRONTLEFT_MIN;
+    messages->coolingmotortemperature.frontright = PRIMARY_COOLINGMOTORTEMPERATURE_FRONTRIGHT_MIN;
+    messages->coolingmotortemperature.rearleft = PRIMARY_COOLINGMOTORTEMPERATURE_REARLEFT_MIN;
+    messages->coolingmotortemperature.rearright = PRIMARY_COOLINGMOTORTEMPERATURE_REARRIGHT_MIN;
+    messages->coolingmotortemperature.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[COOLINGMOTORTEMPERATURE_FRONTLEFT].empty());
+    EXPECT_TRUE(msg_signals[COOLINGMOTORTEMPERATURE_FRONTRIGHT].empty());
+    EXPECT_TRUE(msg_signals[COOLINGMOTORTEMPERATURE_REARLEFT].empty());
+    EXPECT_TRUE(msg_signals[COOLINGMOTORTEMPERATURE_REARRIGHT].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingcircuittemperature, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGCIRCUITTEMPERATURE];
+    message_signals &msg_signals = net_signals[COOLINGCIRCUITTEMPERATURE];
+    message_strings &msg_strings = net_strings[COOLINGCIRCUITTEMPERATURE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingcircuittemperature.radiatorleft = PRIMARY_COOLINGCIRCUITTEMPERATURE_RADIATORLEFT_MIN;
+    messages->coolingcircuittemperature.radiatorright = PRIMARY_COOLINGCIRCUITTEMPERATURE_RADIATORRIGHT_MIN;
+    messages->coolingcircuittemperature.pumpleft = PRIMARY_COOLINGCIRCUITTEMPERATURE_PUMPLEFT_MIN;
+    messages->coolingcircuittemperature.pumpright = PRIMARY_COOLINGCIRCUITTEMPERATURE_PUMPRIGHT_MIN;
+    messages->coolingcircuittemperature.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    float radiatorleft = msg_signals[COOLINGCIRCUITTEMPERATURE_RADIATORLEFT].back();
+    EXPECT_EQ(messages->coolingcircuittemperature.radiatorleft, radiatorleft);
+    float radiatorright = msg_signals[COOLINGCIRCUITTEMPERATURE_RADIATORRIGHT].back();
+    EXPECT_EQ(messages->coolingcircuittemperature.radiatorright, radiatorright);
+    float pumpleft = msg_signals[COOLINGCIRCUITTEMPERATURE_PUMPLEFT].back();
+    EXPECT_EQ(messages->coolingcircuittemperature.pumpleft, pumpleft);
+    float pumpright = msg_signals[COOLINGCIRCUITTEMPERATURE_PUMPRIGHT].back();
+    EXPECT_EQ(messages->coolingcircuittemperature.pumpright, pumpright);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->coolingcircuittemperature.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingcircuittemperature, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGCIRCUITTEMPERATURE];
+    message_signals &msg_signals = net_signals[COOLINGCIRCUITTEMPERATURE];
+    message_strings &msg_strings = net_strings[COOLINGCIRCUITTEMPERATURE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingcircuittemperature.radiatorleft = PRIMARY_COOLINGCIRCUITTEMPERATURE_RADIATORLEFT_MIN;
+    messages->coolingcircuittemperature.radiatorright = PRIMARY_COOLINGCIRCUITTEMPERATURE_RADIATORRIGHT_MIN;
+    messages->coolingcircuittemperature.pumpleft = PRIMARY_COOLINGCIRCUITTEMPERATURE_PUMPLEFT_MIN;
+    messages->coolingcircuittemperature.pumpright = PRIMARY_COOLINGCIRCUITTEMPERATURE_PUMPRIGHT_MIN;
+    messages->coolingcircuittemperature.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[COOLINGCIRCUITTEMPERATURE_RADIATORLEFT].empty());
+    EXPECT_TRUE(msg_signals[COOLINGCIRCUITTEMPERATURE_RADIATORRIGHT].empty());
+    EXPECT_TRUE(msg_signals[COOLINGCIRCUITTEMPERATURE_PUMPLEFT].empty());
+    EXPECT_TRUE(msg_signals[COOLINGCIRCUITTEMPERATURE_PUMPRIGHT].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingpowertemperature, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGPOWERTEMPERATURE];
+    message_signals &msg_signals = net_signals[COOLINGPOWERTEMPERATURE];
+    message_strings &msg_strings = net_strings[COOLINGPOWERTEMPERATURE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingpowertemperature.tsacin = PRIMARY_COOLINGPOWERTEMPERATURE_TSACIN_MIN;
+    messages->coolingpowertemperature.tsacout = PRIMARY_COOLINGPOWERTEMPERATURE_TSACOUT_MIN;
+    messages->coolingpowertemperature.invertersout = PRIMARY_COOLINGPOWERTEMPERATURE_INVERTERSOUT_MIN;
+    messages->coolingpowertemperature.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    float tsacin = msg_signals[COOLINGPOWERTEMPERATURE_TSACIN].back();
+    EXPECT_EQ(messages->coolingpowertemperature.tsacin, tsacin);
+    float tsacout = msg_signals[COOLINGPOWERTEMPERATURE_TSACOUT].back();
+    EXPECT_EQ(messages->coolingpowertemperature.tsacout, tsacout);
+    float invertersout = msg_signals[COOLINGPOWERTEMPERATURE_INVERTERSOUT].back();
+    EXPECT_EQ(messages->coolingpowertemperature.invertersout, invertersout);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->coolingpowertemperature.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingpowertemperature, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGPOWERTEMPERATURE];
+    message_signals &msg_signals = net_signals[COOLINGPOWERTEMPERATURE];
+    message_strings &msg_strings = net_strings[COOLINGPOWERTEMPERATURE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingpowertemperature.tsacin = PRIMARY_COOLINGPOWERTEMPERATURE_TSACIN_MIN;
+    messages->coolingpowertemperature.tsacout = PRIMARY_COOLINGPOWERTEMPERATURE_TSACOUT_MIN;
+    messages->coolingpowertemperature.invertersout = PRIMARY_COOLINGPOWERTEMPERATURE_INVERTERSOUT_MIN;
+    messages->coolingpowertemperature.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[COOLINGPOWERTEMPERATURE_TSACIN].empty());
+    EXPECT_TRUE(msg_signals[COOLINGPOWERTEMPERATURE_TSACOUT].empty());
+    EXPECT_TRUE(msg_signals[COOLINGPOWERTEMPERATURE_INVERTERSOUT].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
 TEST(TestCanPrimaryDasfrontfsm, CheckSerializeDeserialize) {
     network_enums net_enums;
     network_signals net_signals;
@@ -5335,18 +6109,18 @@ TEST(TestCanPrimaryEcufsm, CheckSerializeDeserialize) {
 
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
     messages->ecufsm.krakenstatus = PRIMARY_ECUFSM_KRAKENSTATUS_MIN;
     messages->ecufsm.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
-    std::string str_vechiclestatus = msg_strings[ECUFSM_VECHICLESTATUS].back();
-    uint8_t vechiclestatus = msg_enums[ECUFSM_VECHICLESTATUS].back();
+    std::string str_vehiclestatus = msg_strings[ECUFSM_VEHICLESTATUS].back();
+    uint8_t vehiclestatus = msg_enums[ECUFSM_VEHICLESTATUS].back();
 
-    primary_ecufsm_vechiclestatus_enum_to_string((CanPrimaryEcufsmVechiclestatus)(messages->ecufsm.vechiclestatus), buffer);
-    EXPECT_STREQ(str_vechiclestatus.c_str(), buffer);
-    EXPECT_EQ(messages->ecufsm.vechiclestatus, vechiclestatus);
+    primary_ecufsm_vehiclestatus_enum_to_string((CanPrimaryEcufsmVehiclestatus)(messages->ecufsm.vehiclestatus), buffer);
+    EXPECT_STREQ(str_vehiclestatus.c_str(), buffer);
+    EXPECT_EQ(messages->ecufsm.vehiclestatus, vehiclestatus);
 
     std::string str_krakenstatus = msg_strings[ECUFSM_KRAKENSTATUS].back();
     uint8_t krakenstatus = msg_enums[ECUFSM_KRAKENSTATUS].back();
@@ -5380,15 +6154,15 @@ TEST(TestCanPrimaryEcufsm, CheckTimestampDownsampled) {
 
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
     messages->ecufsm.krakenstatus = PRIMARY_ECUFSM_KRAKENSTATUS_MIN;
     messages->ecufsm.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
 
-    EXPECT_TRUE(msg_enums[ECUFSM_VECHICLESTATUS].empty());
-    EXPECT_TRUE(msg_strings[ECUFSM_VECHICLESTATUS].empty());
+    EXPECT_TRUE(msg_enums[ECUFSM_VEHICLESTATUS].empty());
+    EXPECT_TRUE(msg_strings[ECUFSM_VEHICLESTATUS].empty());
     EXPECT_TRUE(msg_enums[ECUFSM_KRAKENSTATUS].empty());
     EXPECT_TRUE(msg_strings[ECUFSM_KRAKENSTATUS].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
@@ -5396,7 +6170,7 @@ TEST(TestCanPrimaryEcufsm, CheckTimestampDownsampled) {
     delete messages;
 }
 
-TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal0) {
+TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVehiclestatusVal0) {
     network_enums net_enums;
     network_signals net_signals;
     network_strings net_strings;
@@ -5416,7 +6190,7 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal0) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.vechiclestatus = CAN_PRIMARY_ECUFSM_VECHICLESTATUS_INIT;
+    messages->ecufsm.vehiclestatus = CAN_PRIMARY_ECUFSM_VEHICLESTATUS_INIT;
     messages->ecufsm.krakenstatus = PRIMARY_ECUFSM_KRAKENSTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
@@ -5424,19 +6198,19 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal0) {
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
 
-    std::string str_vechiclestatus = msg_strings[ECUFSM_VECHICLESTATUS].back();
+    std::string str_vehiclestatus = msg_strings[ECUFSM_VEHICLESTATUS].back();
 
-    uint8_t vechiclestatus = msg_enums[ECUFSM_VECHICLESTATUS].back();
+    uint8_t vehiclestatus = msg_enums[ECUFSM_VEHICLESTATUS].back();
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
 
-    primary_ecufsm_vechiclestatus_enum_to_string((CanPrimaryEcufsmVechiclestatus)(messages->ecufsm.vechiclestatus), buffer);
-    EXPECT_STREQ(str_vechiclestatus.c_str(), buffer);
-    EXPECT_EQ(messages->ecufsm.vechiclestatus, vechiclestatus);
+    primary_ecufsm_vehiclestatus_enum_to_string((CanPrimaryEcufsmVehiclestatus)(messages->ecufsm.vehiclestatus), buffer);
+    EXPECT_STREQ(str_vehiclestatus.c_str(), buffer);
+    EXPECT_EQ(messages->ecufsm.vehiclestatus, vehiclestatus);
     EXPECT_EQ(messages->ecufsm.timestamp, timestamp);
 
     delete messages;
 }
-TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal1) {
+TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVehiclestatusVal1) {
     network_enums net_enums;
     network_signals net_signals;
     network_strings net_strings;
@@ -5456,7 +6230,7 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal1) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.vechiclestatus = CAN_PRIMARY_ECUFSM_VECHICLESTATUS_IDLE;
+    messages->ecufsm.vehiclestatus = CAN_PRIMARY_ECUFSM_VEHICLESTATUS_IDLE;
     messages->ecufsm.krakenstatus = PRIMARY_ECUFSM_KRAKENSTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
@@ -5464,19 +6238,19 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal1) {
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
 
-    std::string str_vechiclestatus = msg_strings[ECUFSM_VECHICLESTATUS].back();
+    std::string str_vehiclestatus = msg_strings[ECUFSM_VEHICLESTATUS].back();
 
-    uint8_t vechiclestatus = msg_enums[ECUFSM_VECHICLESTATUS].back();
+    uint8_t vehiclestatus = msg_enums[ECUFSM_VEHICLESTATUS].back();
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
 
-    primary_ecufsm_vechiclestatus_enum_to_string((CanPrimaryEcufsmVechiclestatus)(messages->ecufsm.vechiclestatus), buffer);
-    EXPECT_STREQ(str_vechiclestatus.c_str(), buffer);
-    EXPECT_EQ(messages->ecufsm.vechiclestatus, vechiclestatus);
+    primary_ecufsm_vehiclestatus_enum_to_string((CanPrimaryEcufsmVehiclestatus)(messages->ecufsm.vehiclestatus), buffer);
+    EXPECT_STREQ(str_vehiclestatus.c_str(), buffer);
+    EXPECT_EQ(messages->ecufsm.vehiclestatus, vehiclestatus);
     EXPECT_EQ(messages->ecufsm.timestamp, timestamp);
 
     delete messages;
 }
-TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal2) {
+TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVehiclestatusVal2) {
     network_enums net_enums;
     network_signals net_signals;
     network_strings net_strings;
@@ -5496,7 +6270,7 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal2) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.vechiclestatus = CAN_PRIMARY_ECUFSM_VECHICLESTATUS_PRECHARGE;
+    messages->ecufsm.vehiclestatus = CAN_PRIMARY_ECUFSM_VEHICLESTATUS_PRECHARGE;
     messages->ecufsm.krakenstatus = PRIMARY_ECUFSM_KRAKENSTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
@@ -5504,19 +6278,19 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal2) {
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
 
-    std::string str_vechiclestatus = msg_strings[ECUFSM_VECHICLESTATUS].back();
+    std::string str_vehiclestatus = msg_strings[ECUFSM_VEHICLESTATUS].back();
 
-    uint8_t vechiclestatus = msg_enums[ECUFSM_VECHICLESTATUS].back();
+    uint8_t vehiclestatus = msg_enums[ECUFSM_VEHICLESTATUS].back();
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
 
-    primary_ecufsm_vechiclestatus_enum_to_string((CanPrimaryEcufsmVechiclestatus)(messages->ecufsm.vechiclestatus), buffer);
-    EXPECT_STREQ(str_vechiclestatus.c_str(), buffer);
-    EXPECT_EQ(messages->ecufsm.vechiclestatus, vechiclestatus);
+    primary_ecufsm_vehiclestatus_enum_to_string((CanPrimaryEcufsmVehiclestatus)(messages->ecufsm.vehiclestatus), buffer);
+    EXPECT_STREQ(str_vehiclestatus.c_str(), buffer);
+    EXPECT_EQ(messages->ecufsm.vehiclestatus, vehiclestatus);
     EXPECT_EQ(messages->ecufsm.timestamp, timestamp);
 
     delete messages;
 }
-TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal3) {
+TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVehiclestatusVal3) {
     network_enums net_enums;
     network_signals net_signals;
     network_strings net_strings;
@@ -5536,7 +6310,7 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal3) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.vechiclestatus = CAN_PRIMARY_ECUFSM_VECHICLESTATUS_TSON;
+    messages->ecufsm.vehiclestatus = CAN_PRIMARY_ECUFSM_VEHICLESTATUS_TSON;
     messages->ecufsm.krakenstatus = PRIMARY_ECUFSM_KRAKENSTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
@@ -5544,19 +6318,19 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal3) {
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
 
-    std::string str_vechiclestatus = msg_strings[ECUFSM_VECHICLESTATUS].back();
+    std::string str_vehiclestatus = msg_strings[ECUFSM_VEHICLESTATUS].back();
 
-    uint8_t vechiclestatus = msg_enums[ECUFSM_VECHICLESTATUS].back();
+    uint8_t vehiclestatus = msg_enums[ECUFSM_VEHICLESTATUS].back();
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
 
-    primary_ecufsm_vechiclestatus_enum_to_string((CanPrimaryEcufsmVechiclestatus)(messages->ecufsm.vechiclestatus), buffer);
-    EXPECT_STREQ(str_vechiclestatus.c_str(), buffer);
-    EXPECT_EQ(messages->ecufsm.vechiclestatus, vechiclestatus);
+    primary_ecufsm_vehiclestatus_enum_to_string((CanPrimaryEcufsmVehiclestatus)(messages->ecufsm.vehiclestatus), buffer);
+    EXPECT_STREQ(str_vehiclestatus.c_str(), buffer);
+    EXPECT_EQ(messages->ecufsm.vehiclestatus, vehiclestatus);
     EXPECT_EQ(messages->ecufsm.timestamp, timestamp);
 
     delete messages;
 }
-TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal4) {
+TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVehiclestatusVal4) {
     network_enums net_enums;
     network_signals net_signals;
     network_strings net_strings;
@@ -5576,7 +6350,7 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal4) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.vechiclestatus = CAN_PRIMARY_ECUFSM_VECHICLESTATUS_DISCHARGE;
+    messages->ecufsm.vehiclestatus = CAN_PRIMARY_ECUFSM_VEHICLESTATUS_DISCHARGE;
     messages->ecufsm.krakenstatus = PRIMARY_ECUFSM_KRAKENSTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
@@ -5584,19 +6358,19 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal4) {
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
 
-    std::string str_vechiclestatus = msg_strings[ECUFSM_VECHICLESTATUS].back();
+    std::string str_vehiclestatus = msg_strings[ECUFSM_VEHICLESTATUS].back();
 
-    uint8_t vechiclestatus = msg_enums[ECUFSM_VECHICLESTATUS].back();
+    uint8_t vehiclestatus = msg_enums[ECUFSM_VEHICLESTATUS].back();
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
 
-    primary_ecufsm_vechiclestatus_enum_to_string((CanPrimaryEcufsmVechiclestatus)(messages->ecufsm.vechiclestatus), buffer);
-    EXPECT_STREQ(str_vechiclestatus.c_str(), buffer);
-    EXPECT_EQ(messages->ecufsm.vechiclestatus, vechiclestatus);
+    primary_ecufsm_vehiclestatus_enum_to_string((CanPrimaryEcufsmVehiclestatus)(messages->ecufsm.vehiclestatus), buffer);
+    EXPECT_STREQ(str_vehiclestatus.c_str(), buffer);
+    EXPECT_EQ(messages->ecufsm.vehiclestatus, vehiclestatus);
     EXPECT_EQ(messages->ecufsm.timestamp, timestamp);
 
     delete messages;
 }
-TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal5) {
+TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVehiclestatusVal5) {
     network_enums net_enums;
     network_signals net_signals;
     network_strings net_strings;
@@ -5616,7 +6390,7 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal5) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.vechiclestatus = CAN_PRIMARY_ECUFSM_VECHICLESTATUS_ASOFF;
+    messages->ecufsm.vehiclestatus = CAN_PRIMARY_ECUFSM_VEHICLESTATUS_ASOFF;
     messages->ecufsm.krakenstatus = PRIMARY_ECUFSM_KRAKENSTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
@@ -5624,19 +6398,19 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal5) {
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
 
-    std::string str_vechiclestatus = msg_strings[ECUFSM_VECHICLESTATUS].back();
+    std::string str_vehiclestatus = msg_strings[ECUFSM_VEHICLESTATUS].back();
 
-    uint8_t vechiclestatus = msg_enums[ECUFSM_VECHICLESTATUS].back();
+    uint8_t vehiclestatus = msg_enums[ECUFSM_VEHICLESTATUS].back();
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
 
-    primary_ecufsm_vechiclestatus_enum_to_string((CanPrimaryEcufsmVechiclestatus)(messages->ecufsm.vechiclestatus), buffer);
-    EXPECT_STREQ(str_vechiclestatus.c_str(), buffer);
-    EXPECT_EQ(messages->ecufsm.vechiclestatus, vechiclestatus);
+    primary_ecufsm_vehiclestatus_enum_to_string((CanPrimaryEcufsmVehiclestatus)(messages->ecufsm.vehiclestatus), buffer);
+    EXPECT_STREQ(str_vehiclestatus.c_str(), buffer);
+    EXPECT_EQ(messages->ecufsm.vehiclestatus, vehiclestatus);
     EXPECT_EQ(messages->ecufsm.timestamp, timestamp);
 
     delete messages;
 }
-TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal6) {
+TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVehiclestatusVal6) {
     network_enums net_enums;
     network_signals net_signals;
     network_strings net_strings;
@@ -5656,7 +6430,7 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal6) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.vechiclestatus = CAN_PRIMARY_ECUFSM_VECHICLESTATUS_AS_READY;
+    messages->ecufsm.vehiclestatus = CAN_PRIMARY_ECUFSM_VEHICLESTATUS_AS_READY;
     messages->ecufsm.krakenstatus = PRIMARY_ECUFSM_KRAKENSTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
@@ -5664,19 +6438,19 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal6) {
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
 
-    std::string str_vechiclestatus = msg_strings[ECUFSM_VECHICLESTATUS].back();
+    std::string str_vehiclestatus = msg_strings[ECUFSM_VEHICLESTATUS].back();
 
-    uint8_t vechiclestatus = msg_enums[ECUFSM_VECHICLESTATUS].back();
+    uint8_t vehiclestatus = msg_enums[ECUFSM_VEHICLESTATUS].back();
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
 
-    primary_ecufsm_vechiclestatus_enum_to_string((CanPrimaryEcufsmVechiclestatus)(messages->ecufsm.vechiclestatus), buffer);
-    EXPECT_STREQ(str_vechiclestatus.c_str(), buffer);
-    EXPECT_EQ(messages->ecufsm.vechiclestatus, vechiclestatus);
+    primary_ecufsm_vehiclestatus_enum_to_string((CanPrimaryEcufsmVehiclestatus)(messages->ecufsm.vehiclestatus), buffer);
+    EXPECT_STREQ(str_vehiclestatus.c_str(), buffer);
+    EXPECT_EQ(messages->ecufsm.vehiclestatus, vehiclestatus);
     EXPECT_EQ(messages->ecufsm.timestamp, timestamp);
 
     delete messages;
 }
-TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal7) {
+TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVehiclestatusVal7) {
     network_enums net_enums;
     network_signals net_signals;
     network_strings net_strings;
@@ -5696,7 +6470,7 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal7) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.vechiclestatus = CAN_PRIMARY_ECUFSM_VECHICLESTATUS_AS_DRIVING;
+    messages->ecufsm.vehiclestatus = CAN_PRIMARY_ECUFSM_VEHICLESTATUS_AS_DRIVING;
     messages->ecufsm.krakenstatus = PRIMARY_ECUFSM_KRAKENSTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
@@ -5704,19 +6478,19 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal7) {
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
 
-    std::string str_vechiclestatus = msg_strings[ECUFSM_VECHICLESTATUS].back();
+    std::string str_vehiclestatus = msg_strings[ECUFSM_VEHICLESTATUS].back();
 
-    uint8_t vechiclestatus = msg_enums[ECUFSM_VECHICLESTATUS].back();
+    uint8_t vehiclestatus = msg_enums[ECUFSM_VEHICLESTATUS].back();
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
 
-    primary_ecufsm_vechiclestatus_enum_to_string((CanPrimaryEcufsmVechiclestatus)(messages->ecufsm.vechiclestatus), buffer);
-    EXPECT_STREQ(str_vechiclestatus.c_str(), buffer);
-    EXPECT_EQ(messages->ecufsm.vechiclestatus, vechiclestatus);
+    primary_ecufsm_vehiclestatus_enum_to_string((CanPrimaryEcufsmVehiclestatus)(messages->ecufsm.vehiclestatus), buffer);
+    EXPECT_STREQ(str_vehiclestatus.c_str(), buffer);
+    EXPECT_EQ(messages->ecufsm.vehiclestatus, vehiclestatus);
     EXPECT_EQ(messages->ecufsm.timestamp, timestamp);
 
     delete messages;
 }
-TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal8) {
+TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVehiclestatusVal8) {
     network_enums net_enums;
     network_signals net_signals;
     network_strings net_strings;
@@ -5736,7 +6510,7 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal8) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.vechiclestatus = CAN_PRIMARY_ECUFSM_VECHICLESTATUS_ERROR;
+    messages->ecufsm.vehiclestatus = CAN_PRIMARY_ECUFSM_VEHICLESTATUS_ERROR;
     messages->ecufsm.krakenstatus = PRIMARY_ECUFSM_KRAKENSTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
@@ -5744,19 +6518,19 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal8) {
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
 
-    std::string str_vechiclestatus = msg_strings[ECUFSM_VECHICLESTATUS].back();
+    std::string str_vehiclestatus = msg_strings[ECUFSM_VEHICLESTATUS].back();
 
-    uint8_t vechiclestatus = msg_enums[ECUFSM_VECHICLESTATUS].back();
+    uint8_t vehiclestatus = msg_enums[ECUFSM_VEHICLESTATUS].back();
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
 
-    primary_ecufsm_vechiclestatus_enum_to_string((CanPrimaryEcufsmVechiclestatus)(messages->ecufsm.vechiclestatus), buffer);
-    EXPECT_STREQ(str_vechiclestatus.c_str(), buffer);
-    EXPECT_EQ(messages->ecufsm.vechiclestatus, vechiclestatus);
+    primary_ecufsm_vehiclestatus_enum_to_string((CanPrimaryEcufsmVehiclestatus)(messages->ecufsm.vehiclestatus), buffer);
+    EXPECT_STREQ(str_vehiclestatus.c_str(), buffer);
+    EXPECT_EQ(messages->ecufsm.vehiclestatus, vehiclestatus);
     EXPECT_EQ(messages->ecufsm.timestamp, timestamp);
 
     delete messages;
 }
-TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal9) {
+TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVehiclestatusVal9) {
     network_enums net_enums;
     network_signals net_signals;
     network_strings net_strings;
@@ -5776,7 +6550,7 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal9) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.vechiclestatus = CAN_PRIMARY_ECUFSM_VECHICLESTATUS_R2D;
+    messages->ecufsm.vehiclestatus = CAN_PRIMARY_ECUFSM_VEHICLESTATUS_R2D;
     messages->ecufsm.krakenstatus = PRIMARY_ECUFSM_KRAKENSTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
@@ -5784,19 +6558,19 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal9) {
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
 
-    std::string str_vechiclestatus = msg_strings[ECUFSM_VECHICLESTATUS].back();
+    std::string str_vehiclestatus = msg_strings[ECUFSM_VEHICLESTATUS].back();
 
-    uint8_t vechiclestatus = msg_enums[ECUFSM_VECHICLESTATUS].back();
+    uint8_t vehiclestatus = msg_enums[ECUFSM_VEHICLESTATUS].back();
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
 
-    primary_ecufsm_vechiclestatus_enum_to_string((CanPrimaryEcufsmVechiclestatus)(messages->ecufsm.vechiclestatus), buffer);
-    EXPECT_STREQ(str_vechiclestatus.c_str(), buffer);
-    EXPECT_EQ(messages->ecufsm.vechiclestatus, vechiclestatus);
+    primary_ecufsm_vehiclestatus_enum_to_string((CanPrimaryEcufsmVehiclestatus)(messages->ecufsm.vehiclestatus), buffer);
+    EXPECT_STREQ(str_vehiclestatus.c_str(), buffer);
+    EXPECT_EQ(messages->ecufsm.vehiclestatus, vehiclestatus);
     EXPECT_EQ(messages->ecufsm.timestamp, timestamp);
 
     delete messages;
 }
-TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal10) {
+TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVehiclestatusVal10) {
     network_enums net_enums;
     network_signals net_signals;
     network_strings net_strings;
@@ -5816,7 +6590,7 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal10) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.vechiclestatus = CAN_PRIMARY_ECUFSM_VECHICLESTATUS_AS_R2D;
+    messages->ecufsm.vehiclestatus = CAN_PRIMARY_ECUFSM_VEHICLESTATUS_AS_R2D;
     messages->ecufsm.krakenstatus = PRIMARY_ECUFSM_KRAKENSTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
@@ -5824,19 +6598,19 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal10) {
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
 
-    std::string str_vechiclestatus = msg_strings[ECUFSM_VECHICLESTATUS].back();
+    std::string str_vehiclestatus = msg_strings[ECUFSM_VEHICLESTATUS].back();
 
-    uint8_t vechiclestatus = msg_enums[ECUFSM_VECHICLESTATUS].back();
+    uint8_t vehiclestatus = msg_enums[ECUFSM_VEHICLESTATUS].back();
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
 
-    primary_ecufsm_vechiclestatus_enum_to_string((CanPrimaryEcufsmVechiclestatus)(messages->ecufsm.vechiclestatus), buffer);
-    EXPECT_STREQ(str_vechiclestatus.c_str(), buffer);
-    EXPECT_EQ(messages->ecufsm.vechiclestatus, vechiclestatus);
+    primary_ecufsm_vehiclestatus_enum_to_string((CanPrimaryEcufsmVehiclestatus)(messages->ecufsm.vehiclestatus), buffer);
+    EXPECT_STREQ(str_vehiclestatus.c_str(), buffer);
+    EXPECT_EQ(messages->ecufsm.vehiclestatus, vehiclestatus);
     EXPECT_EQ(messages->ecufsm.timestamp, timestamp);
 
     delete messages;
 }
-TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal11) {
+TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVehiclestatusVal11) {
     network_enums net_enums;
     network_signals net_signals;
     network_strings net_strings;
@@ -5856,7 +6630,7 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal11) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.vechiclestatus = CAN_PRIMARY_ECUFSM_VECHICLESTATUS_AS_FINISHED;
+    messages->ecufsm.vehiclestatus = CAN_PRIMARY_ECUFSM_VEHICLESTATUS_AS_FINISHED;
     messages->ecufsm.krakenstatus = PRIMARY_ECUFSM_KRAKENSTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
@@ -5864,19 +6638,19 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal11) {
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
 
-    std::string str_vechiclestatus = msg_strings[ECUFSM_VECHICLESTATUS].back();
+    std::string str_vehiclestatus = msg_strings[ECUFSM_VEHICLESTATUS].back();
 
-    uint8_t vechiclestatus = msg_enums[ECUFSM_VECHICLESTATUS].back();
+    uint8_t vehiclestatus = msg_enums[ECUFSM_VEHICLESTATUS].back();
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
 
-    primary_ecufsm_vechiclestatus_enum_to_string((CanPrimaryEcufsmVechiclestatus)(messages->ecufsm.vechiclestatus), buffer);
-    EXPECT_STREQ(str_vechiclestatus.c_str(), buffer);
-    EXPECT_EQ(messages->ecufsm.vechiclestatus, vechiclestatus);
+    primary_ecufsm_vehiclestatus_enum_to_string((CanPrimaryEcufsmVehiclestatus)(messages->ecufsm.vehiclestatus), buffer);
+    EXPECT_STREQ(str_vehiclestatus.c_str(), buffer);
+    EXPECT_EQ(messages->ecufsm.vehiclestatus, vehiclestatus);
     EXPECT_EQ(messages->ecufsm.timestamp, timestamp);
 
     delete messages;
 }
-TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal12) {
+TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVehiclestatusVal12) {
     network_enums net_enums;
     network_signals net_signals;
     network_strings net_strings;
@@ -5896,7 +6670,7 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal12) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.vechiclestatus = CAN_PRIMARY_ECUFSM_VECHICLESTATUS_AS_EMERGENCY;
+    messages->ecufsm.vehiclestatus = CAN_PRIMARY_ECUFSM_VEHICLESTATUS_AS_EMERGENCY;
     messages->ecufsm.krakenstatus = PRIMARY_ECUFSM_KRAKENSTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
@@ -5904,14 +6678,14 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmVechiclestatusVal12) {
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
 
-    std::string str_vechiclestatus = msg_strings[ECUFSM_VECHICLESTATUS].back();
+    std::string str_vehiclestatus = msg_strings[ECUFSM_VEHICLESTATUS].back();
 
-    uint8_t vechiclestatus = msg_enums[ECUFSM_VECHICLESTATUS].back();
+    uint8_t vehiclestatus = msg_enums[ECUFSM_VEHICLESTATUS].back();
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
 
-    primary_ecufsm_vechiclestatus_enum_to_string((CanPrimaryEcufsmVechiclestatus)(messages->ecufsm.vechiclestatus), buffer);
-    EXPECT_STREQ(str_vechiclestatus.c_str(), buffer);
-    EXPECT_EQ(messages->ecufsm.vechiclestatus, vechiclestatus);
+    primary_ecufsm_vehiclestatus_enum_to_string((CanPrimaryEcufsmVehiclestatus)(messages->ecufsm.vehiclestatus), buffer);
+    EXPECT_STREQ(str_vehiclestatus.c_str(), buffer);
+    EXPECT_EQ(messages->ecufsm.vehiclestatus, vehiclestatus);
     EXPECT_EQ(messages->ecufsm.timestamp, timestamp);
 
     delete messages;
@@ -5938,7 +6712,7 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal0) {
     primary::Pack primary_pack;
 
     messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_INIT;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -5978,7 +6752,7 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal1) {
     primary::Pack primary_pack;
 
     messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_FATAL;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6017,8 +6791,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal2) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_FLASH;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_IDLE;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6057,8 +6831,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal3) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_PAUSE;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_FLASH;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6097,8 +6871,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal4) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_TS_PRECHARGE;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_PAUSE;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6137,8 +6911,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal5) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_OFF;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_TS_PRECHARGE;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6177,8 +6951,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal6) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_WAIT_DRIVER;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_OFF;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6217,8 +6991,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal7) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_TS_DISCHARGE;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_WAIT_DRIVER;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6257,8 +7031,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal8) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_INV_ENABLE;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_TS_DISCHARGE;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6297,8 +7071,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal9) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_DRIVING;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_INV_ENABLE;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6337,8 +7111,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal10) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_INV_DISABLE;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_DRIVING;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6377,8 +7151,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal11) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_OFF_WAIT_TS_PRECHARGE;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_INV_DISABLE;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6417,8 +7191,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal12) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_READY;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_OFF_WAIT_TS_PRECHARGE;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6457,8 +7231,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal13) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_READY_WAIT_INV_ENABLE;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_READY;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6497,8 +7271,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal14) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_EMERGENCY;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_READY_WAIT_INV_ENABLE;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6537,8 +7311,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal15) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_R2D;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_EMERGENCY;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6577,8 +7351,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal16) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_DRIVING;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_R2D;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6617,8 +7391,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal17) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_FINISHED;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_DRIVING;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6657,8 +7431,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal18) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_OFF_WAIT_TS_DISCHARGE;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_FINISHED;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6697,8 +7471,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal19) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_READY_WAIT_INV_DISABLE;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_OFF_WAIT_TS_DISCHARGE;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6737,8 +7511,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal20) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_FINISHED_WAIT_INV_DISABLE;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_READY_WAIT_INV_DISABLE;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6777,8 +7551,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal21) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_FINISHED_WAIT_TS_DISCHARGE;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_FINISHED_WAIT_INV_DISABLE;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6817,8 +7591,8 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal22) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_EMERGENCY_WAIT_INV_DISABLE;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_FINISHED_WAIT_TS_DISCHARGE;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 
@@ -6857,8 +7631,48 @@ TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal23) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
+    messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_EMERGENCY_WAIT_INV_DISABLE;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
+
+    messages->ecufsm.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+
+    std::string str_krakenstatus = msg_strings[ECUFSM_KRAKENSTATUS].back();
+
+    uint8_t krakenstatus = msg_enums[ECUFSM_KRAKENSTATUS].back();
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+
+    primary_ecufsm_krakenstatus_enum_to_string((CanPrimaryEcufsmKrakenstatus)(messages->ecufsm.krakenstatus), buffer);
+    EXPECT_STREQ(str_krakenstatus.c_str(), buffer);
+    EXPECT_EQ(messages->ecufsm.krakenstatus, krakenstatus);
+    EXPECT_EQ(messages->ecufsm.timestamp, timestamp);
+
+    delete messages;
+}
+TEST(TestCanPrimaryEcufsm, TestCanPrimaryEcufsmKrakenstatusVal24) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[ECUFSM];
+    message_signals &msg_signals = net_signals[ECUFSM];
+    message_strings &msg_strings = net_strings[ECUFSM];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+
     messages->ecufsm.krakenstatus = CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_EMERGENCY_WAIT_TS_DISCHARGE;
-    messages->ecufsm.vechiclestatus = PRIMARY_ECUFSM_VECHICLESTATUS_MIN;
+    messages->ecufsm.vehiclestatus = PRIMARY_ECUFSM_VEHICLESTATUS_MIN;
 
     messages->ecufsm.timestamp = 0;
 

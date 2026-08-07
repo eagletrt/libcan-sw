@@ -119,7 +119,7 @@ extern "C" {
 #define LINECURRENTLOWPOWER_POWERTRAIN "powertrain"
 #define LINECURRENTLOWPOWER_LIGHTS "lights"
 #define LINECURRENTLOWPOWER_DRIVER "driver"
-#define LINECURRENTLOWPOWER_ SHUTDOWN " shutdown"
+#define LINECURRENTLOWPOWER_SHUTDOWN "shutdown"
 #define LINECURRENTLOWPOWER_SPARE1 "spare1"
 #define LINECURRENTLOWPOWER_SPARE2 "spare2"
 /* END */
@@ -303,6 +303,70 @@ extern "C" {
 /* END */
 
 /* START */
+#define COOLINGFSM "COOLINGFSM"
+
+#define COOLINGFSM_STATUS "status"
+/* END */
+
+/* START */
+#define COOLINGVERSION "COOLINGVERSION"
+
+#define COOLINGVERSION_MAJOR "major"
+#define COOLINGVERSION_MINOR "minor"
+#define COOLINGVERSION_PATCH "patch"
+/* END */
+
+/* START */
+#define COOLINGVERSIONINFO "COOLINGVERSIONINFO"
+
+#define COOLINGVERSIONINFO_BUILDTIME "buildtime"
+#define COOLINGVERSIONINFO_COMMITHASH "commithash"
+#define COOLINGVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
+#define COOLINGLIBCANVERSION "COOLINGLIBCANVERSION"
+
+#define COOLINGLIBCANVERSION_MAJOR "major"
+#define COOLINGLIBCANVERSION_MINOR "minor"
+#define COOLINGLIBCANVERSION_PATCH "patch"
+/* END */
+
+/* START */
+#define COOLINGLIBCANVERSIONINFO "COOLINGLIBCANVERSIONINFO"
+
+#define COOLINGLIBCANVERSIONINFO_GENERATIONTIME "generationtime"
+#define COOLINGLIBCANVERSIONINFO_COMMITHASH "commithash"
+#define COOLINGLIBCANVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
+#define COOLINGMOTORTEMPERATURE "COOLINGMOTORTEMPERATURE"
+
+#define COOLINGMOTORTEMPERATURE_FRONTLEFT "frontleft"
+#define COOLINGMOTORTEMPERATURE_FRONTRIGHT "frontright"
+#define COOLINGMOTORTEMPERATURE_REARLEFT "rearleft"
+#define COOLINGMOTORTEMPERATURE_REARRIGHT "rearright"
+/* END */
+
+/* START */
+#define COOLINGCIRCUITTEMPERATURE "COOLINGCIRCUITTEMPERATURE"
+
+#define COOLINGCIRCUITTEMPERATURE_RADIATORLEFT "radiatorleft"
+#define COOLINGCIRCUITTEMPERATURE_RADIATORRIGHT "radiatorright"
+#define COOLINGCIRCUITTEMPERATURE_PUMPLEFT "pumpleft"
+#define COOLINGCIRCUITTEMPERATURE_PUMPRIGHT "pumpright"
+/* END */
+
+/* START */
+#define COOLINGPOWERTEMPERATURE "COOLINGPOWERTEMPERATURE"
+
+#define COOLINGPOWERTEMPERATURE_TSACIN "tsacin"
+#define COOLINGPOWERTEMPERATURE_TSACOUT "tsacout"
+#define COOLINGPOWERTEMPERATURE_INVERTERSOUT "invertersout"
+/* END */
+
+/* START */
 #define DASFRONTFSM "DASFRONTFSM"
 
 #define DASFRONTFSM_STATUS "status"
@@ -366,7 +430,7 @@ extern "C" {
 /* START */
 #define ECUFSM "ECUFSM"
 
-#define ECUFSM_VECHICLESTATUS "vechiclestatus"
+#define ECUFSM_VEHICLESTATUS "vehiclestatus"
 #define ECUFSM_KRAKENSTATUS "krakenstatus"
 /* END */
 
@@ -1993,8 +2057,9 @@ enum primary_types_id {
     e_primary_pipofsm_status,
     e_primary_lvacfsm_status,
     e_primary_steeringwheelfsm_status,
+    e_primary_coolingfsm_status,
     e_primary_dasfrontfsm_status,
-    e_primary_ecufsm_vechiclestatus,
+    e_primary_ecufsm_vehiclestatus,
     e_primary_ecufsm_krakenstatus,
     e_primary_telemetryfsm_status,
     e_primary_pedalsfsm_status,
@@ -2114,6 +2179,14 @@ int primary_steeringwheelfsm_status_enum_to_string(enum CanPrimarySteeringwheelf
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
+int primary_coolingfsm_status_enum_to_string(enum CanPrimaryCoolingfsmStatus value, char *buffer);
+
+/*!
+ * \brief parse enum fiels to a string
+ * \param[in] enum value to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
 int primary_dasfrontfsm_status_enum_to_string(enum CanPrimaryDasfrontfsmStatus value, char *buffer);
 
 /*!
@@ -2122,7 +2195,7 @@ int primary_dasfrontfsm_status_enum_to_string(enum CanPrimaryDasfrontfsmStatus v
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_ecufsm_vechiclestatus_enum_to_string(enum CanPrimaryEcufsmVechiclestatus value, char *buffer);
+int primary_ecufsm_vehiclestatus_enum_to_string(enum CanPrimaryEcufsmVehiclestatus value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -3315,6 +3388,262 @@ int primary_steeringwheelbuttonstatus_fields(char *buffer);
  * \return the written number of bytes, negative value on error
  */
 int primary_steeringwheelbuttonstatus_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingfsm_to_string(struct CanPrimaryCoolingfsm message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingfsm_to_string_file(struct CanPrimaryCoolingfsm message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingfsm_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingfsm_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingversion_to_string(struct CanPrimaryCoolingversion message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingversion_to_string_file(struct CanPrimaryCoolingversion message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingversion_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingversion_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingversioninfo_to_string(struct CanPrimaryCoolingversioninfo message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingversioninfo_to_string_file(struct CanPrimaryCoolingversioninfo message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingversioninfo_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolinglibcanversion_to_string(struct CanPrimaryCoolinglibcanversion message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolinglibcanversion_to_string_file(struct CanPrimaryCoolinglibcanversion message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolinglibcanversion_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolinglibcanversion_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolinglibcanversioninfo_to_string(struct CanPrimaryCoolinglibcanversioninfo message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolinglibcanversioninfo_to_string_file(struct CanPrimaryCoolinglibcanversioninfo message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolinglibcanversioninfo_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolinglibcanversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingmotortemperature_to_string(struct CanPrimaryCoolingmotortemperature message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingmotortemperature_to_string_file(struct CanPrimaryCoolingmotortemperature message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingmotortemperature_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingmotortemperature_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingcircuittemperature_to_string(struct CanPrimaryCoolingcircuittemperature message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingcircuittemperature_to_string_file(struct CanPrimaryCoolingcircuittemperature message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingcircuittemperature_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingcircuittemperature_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingpowertemperature_to_string(struct CanPrimaryCoolingpowertemperature message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingpowertemperature_to_string_file(struct CanPrimaryCoolingpowertemperature message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingpowertemperature_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingpowertemperature_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 

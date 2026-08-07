@@ -298,7 +298,7 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
             parseFunc(LINECURRENTLOWPOWER, LINECURRENTLOWPOWER_POWERTRAIN, static_cast<double>(currentMessage.powertrain()));
             parseFunc(LINECURRENTLOWPOWER, LINECURRENTLOWPOWER_LIGHTS, static_cast<double>(currentMessage.lights()));
             parseFunc(LINECURRENTLOWPOWER, LINECURRENTLOWPOWER_DRIVER, static_cast<double>(currentMessage.driver()));
-            parseFunc(LINECURRENTLOWPOWER, LINECURRENTLOWPOWER_ SHUTDOWN, static_cast<double>(currentMessage.shutdown()));
+            parseFunc(LINECURRENTLOWPOWER, LINECURRENTLOWPOWER_SHUTDOWN, static_cast<double>(currentMessage.shutdown()));
             parseFunc(LINECURRENTLOWPOWER, LINECURRENTLOWPOWER_SPARE1, static_cast<double>(currentMessage.spare1()));
             parseFunc(LINECURRENTLOWPOWER, LINECURRENTLOWPOWER_SPARE2, static_cast<double>(currentMessage.spare2()));
 
@@ -758,6 +758,176 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
         }
     }
+    if (pack->coolingfsm_size() != 0) {
+
+        for (int i = 0; i < pack->coolingfsm_size(); i++) {
+            const primary::primary_coolingfsm &currentMessage = pack->coolingfsm(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGFSM, COOLINGFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
+            primary_coolingfsm_status_enum_to_string((CanPrimaryCoolingfsmStatus)currentMessage.status(), buffer);
+            parseFunc(COOLINGFSM, COOLINGFSM_STATUS, static_cast<std::string>(buffer));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGFSM, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingversion_size() != 0) {
+
+        for (int i = 0; i < pack->coolingversion_size(); i++) {
+            const primary::primary_coolingversion &currentMessage = pack->coolingversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGVERSION, COOLINGVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(COOLINGVERSION, COOLINGVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(COOLINGVERSION, COOLINGVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->coolingversioninfo_size(); i++) {
+            const primary::primary_coolingversioninfo &currentMessage = pack->coolingversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGVERSIONINFO, COOLINGVERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
+            parseFunc(COOLINGVERSIONINFO, COOLINGVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(COOLINGVERSIONINFO, COOLINGVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolinglibcanversion_size() != 0) {
+
+        for (int i = 0; i < pack->coolinglibcanversion_size(); i++) {
+            const primary::primary_coolinglibcanversion &currentMessage = pack->coolinglibcanversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGLIBCANVERSION, COOLINGLIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(COOLINGLIBCANVERSION, COOLINGLIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(COOLINGLIBCANVERSION, COOLINGLIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGLIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolinglibcanversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->coolinglibcanversioninfo_size(); i++) {
+            const primary::primary_coolinglibcanversioninfo &currentMessage = pack->coolinglibcanversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGLIBCANVERSIONINFO, COOLINGLIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
+            parseFunc(COOLINGLIBCANVERSIONINFO, COOLINGLIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(COOLINGLIBCANVERSIONINFO, COOLINGLIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGLIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingmotortemperature_size() != 0) {
+
+        for (int i = 0; i < pack->coolingmotortemperature_size(); i++) {
+            const primary::primary_coolingmotortemperature &currentMessage = pack->coolingmotortemperature(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGMOTORTEMPERATURE, COOLINGMOTORTEMPERATURE_FRONTLEFT, static_cast<double>(currentMessage.frontleft()));
+            parseFunc(COOLINGMOTORTEMPERATURE, COOLINGMOTORTEMPERATURE_FRONTRIGHT, static_cast<double>(currentMessage.frontright()));
+            parseFunc(COOLINGMOTORTEMPERATURE, COOLINGMOTORTEMPERATURE_REARLEFT, static_cast<double>(currentMessage.rearleft()));
+            parseFunc(COOLINGMOTORTEMPERATURE, COOLINGMOTORTEMPERATURE_REARRIGHT, static_cast<double>(currentMessage.rearright()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGMOTORTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingcircuittemperature_size() != 0) {
+
+        for (int i = 0; i < pack->coolingcircuittemperature_size(); i++) {
+            const primary::primary_coolingcircuittemperature &currentMessage = pack->coolingcircuittemperature(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGCIRCUITTEMPERATURE, COOLINGCIRCUITTEMPERATURE_RADIATORLEFT, static_cast<double>(currentMessage.radiatorleft()));
+            parseFunc(COOLINGCIRCUITTEMPERATURE, COOLINGCIRCUITTEMPERATURE_RADIATORRIGHT, static_cast<double>(currentMessage.radiatorright()));
+            parseFunc(COOLINGCIRCUITTEMPERATURE, COOLINGCIRCUITTEMPERATURE_PUMPLEFT, static_cast<double>(currentMessage.pumpleft()));
+            parseFunc(COOLINGCIRCUITTEMPERATURE, COOLINGCIRCUITTEMPERATURE_PUMPRIGHT, static_cast<double>(currentMessage.pumpright()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGCIRCUITTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingpowertemperature_size() != 0) {
+
+        for (int i = 0; i < pack->coolingpowertemperature_size(); i++) {
+            const primary::primary_coolingpowertemperature &currentMessage = pack->coolingpowertemperature(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGPOWERTEMPERATURE, COOLINGPOWERTEMPERATURE_TSACIN, static_cast<double>(currentMessage.tsacin()));
+            parseFunc(COOLINGPOWERTEMPERATURE, COOLINGPOWERTEMPERATURE_TSACOUT, static_cast<double>(currentMessage.tsacout()));
+            parseFunc(COOLINGPOWERTEMPERATURE, COOLINGPOWERTEMPERATURE_INVERTERSOUT, static_cast<double>(currentMessage.invertersout()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGPOWERTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
     if (pack->dasfrontfsm_size() != 0) {
 
         for (int i = 0; i < pack->dasfrontfsm_size(); i++) {
@@ -937,9 +1107,9 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(ECUFSM, ECUFSM_VECHICLESTATUS, static_cast<uint64_t>(currentMessage.vechiclestatus()));
-            primary_ecufsm_vechiclestatus_enum_to_string((CanPrimaryEcufsmVechiclestatus)currentMessage.vechiclestatus(), buffer);
-            parseFunc(ECUFSM, ECUFSM_VECHICLESTATUS, static_cast<std::string>(buffer));
+            parseFunc(ECUFSM, ECUFSM_VEHICLESTATUS, static_cast<uint64_t>(currentMessage.vehiclestatus()));
+            primary_ecufsm_vehiclestatus_enum_to_string((CanPrimaryEcufsmVehiclestatus)currentMessage.vehiclestatus(), buffer);
+            parseFunc(ECUFSM, ECUFSM_VEHICLESTATUS, static_cast<std::string>(buffer));
             parseFunc(ECUFSM, ECUFSM_KRAKENSTATUS, static_cast<uint64_t>(currentMessage.krakenstatus()));
             primary_ecufsm_krakenstatus_enum_to_string((CanPrimaryEcufsmKrakenstatus)currentMessage.krakenstatus(), buffer);
             parseFunc(ECUFSM, ECUFSM_KRAKENSTATUS, static_cast<std::string>(buffer));

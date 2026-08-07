@@ -55,6 +55,14 @@ bool can_primary_api_id_is_valid(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSIONINFO:
@@ -253,6 +261,22 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_DRIVERACTION;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
             return CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELBUTTONSTATUS;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
+            return CAN_PRIMARY_MESSAGE_INDEX_COOLINGFSM;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
+            return CAN_PRIMARY_MESSAGE_INDEX_COOLINGVERSION;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
+            return CAN_PRIMARY_MESSAGE_INDEX_COOLINGVERSIONINFO;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
+            return CAN_PRIMARY_MESSAGE_INDEX_COOLINGLIBCANVERSION;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
+            return CAN_PRIMARY_MESSAGE_INDEX_COOLINGLIBCANVERSIONINFO;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
+            return CAN_PRIMARY_MESSAGE_INDEX_COOLINGMOTORTEMPERATURE;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
+            return CAN_PRIMARY_MESSAGE_INDEX_COOLINGCIRCUITTEMPERATURE;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
+            return CAN_PRIMARY_MESSAGE_INDEX_COOLINGPOWERTEMPERATURE;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             return CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFSM;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
@@ -549,6 +573,22 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION;
         case CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELBUTTONSTATUS:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS;
+        case CAN_PRIMARY_MESSAGE_INDEX_COOLINGFSM:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM;
+        case CAN_PRIMARY_MESSAGE_INDEX_COOLINGVERSION:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION;
+        case CAN_PRIMARY_MESSAGE_INDEX_COOLINGVERSIONINFO:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO;
+        case CAN_PRIMARY_MESSAGE_INDEX_COOLINGLIBCANVERSION:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION;
+        case CAN_PRIMARY_MESSAGE_INDEX_COOLINGLIBCANVERSIONINFO:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO;
+        case CAN_PRIMARY_MESSAGE_INDEX_COOLINGMOTORTEMPERATURE:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE;
+        case CAN_PRIMARY_MESSAGE_INDEX_COOLINGCIRCUITTEMPERATURE:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE;
+        case CAN_PRIMARY_MESSAGE_INDEX_COOLINGPOWERTEMPERATURE:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE;
         case CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFSM:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM;
         case CAN_PRIMARY_MESSAGE_INDEX_DASFRONTVERSION:
@@ -886,13 +926,13 @@ prv_linecurrentlowpower_driver_encode(float value) {
     return (uint8_t)roundf(clamped / 0.05f);
 }
 /*!
- * \brief Encode  shutdown signal from LineCurrentLowPower message
+ * \brief Encode shutdown signal from LineCurrentLowPower message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint8_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint8_t
-    prv_linecurrentlowpower_ shutdown_encode(float value) {
+prv_linecurrentlowpower_shutdown_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 10.0f);
     return (uint8_t)roundf(clamped / 0.05f);
 }
@@ -1379,6 +1419,127 @@ EAGLETRT_STATIC_INLINE uint8_t
 prv_controlmapsset_regen_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
     return (uint8_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode frontLeft signal from CoolingMotorTemperature message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_coolingmotortemperature_frontleft_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode frontRight signal from CoolingMotorTemperature message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_coolingmotortemperature_frontright_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode rearLeft signal from CoolingMotorTemperature message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_coolingmotortemperature_rearleft_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode rearRight signal from CoolingMotorTemperature message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_coolingmotortemperature_rearright_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode radiatorLeft signal from CoolingCircuitTemperature message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_coolingcircuittemperature_radiatorleft_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode radiatorRight signal from CoolingCircuitTemperature message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_coolingcircuittemperature_radiatorright_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode pumpLeft signal from CoolingCircuitTemperature message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_coolingcircuittemperature_pumpleft_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode pumpRight signal from CoolingCircuitTemperature message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_coolingcircuittemperature_pumpright_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode tsacIn signal from CoolingPowerTemperature message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_coolingpowertemperature_tsacin_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode tsacOut signal from CoolingPowerTemperature message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_coolingpowertemperature_tsacout_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode invertersOut signal from CoolingPowerTemperature message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_coolingpowertemperature_invertersout_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
 }
 /*!
  * \brief Encode heave signal from SuspensionFront message
@@ -7471,13 +7632,13 @@ prv_linecurrentlowpower_driver_decode(uint8_t raw) {
 }
 
 /*!
- * \brief Decode  shutdown signal from LineCurrentLowPower message
+ * \brief Decode shutdown signal from LineCurrentLowPower message
  * \param[in] value Encoded value as uint8_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-    prv_linecurrentlowpower_ shutdown_decode(uint8_t raw) {
+prv_linecurrentlowpower_shutdown_decode(uint8_t raw) {
     return (float)raw * 0.05f;
 }
 
@@ -7962,6 +8123,127 @@ prv_controlmapsset_torquevectoring_decode(uint8_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_controlmapsset_regen_decode(uint8_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode frontLeft signal from CoolingMotorTemperature message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingmotortemperature_frontleft_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode frontRight signal from CoolingMotorTemperature message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingmotortemperature_frontright_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode rearLeft signal from CoolingMotorTemperature message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingmotortemperature_rearleft_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode rearRight signal from CoolingMotorTemperature message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingmotortemperature_rearright_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode radiatorLeft signal from CoolingCircuitTemperature message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingcircuittemperature_radiatorleft_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode radiatorRight signal from CoolingCircuitTemperature message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingcircuittemperature_radiatorright_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode pumpLeft signal from CoolingCircuitTemperature message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingcircuittemperature_pumpleft_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode pumpRight signal from CoolingCircuitTemperature message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingcircuittemperature_pumpright_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode tsacIn signal from CoolingPowerTemperature message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingpowertemperature_tsacin_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode tsacOut signal from CoolingPowerTemperature message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingpowertemperature_tsacout_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode invertersOut signal from CoolingPowerTemperature message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingpowertemperature_invertersout_decode(uint16_t raw) {
     return (float)raw * 0.1f;
 }
 
@@ -14125,7 +14407,7 @@ int can_primary_api_serialize_from_id(
             uint8_t powertrain = prv_linecurrentlowpower_powertrain_encode(data->linecurrentlowpower.powertrain);
             uint8_t lights = prv_linecurrentlowpower_lights_encode(data->linecurrentlowpower.lights);
             uint8_t driver = prv_linecurrentlowpower_driver_encode(data->linecurrentlowpower.driver);
-            uint8_t shutdown = prv_linecurrentlowpower_ shutdown_encode(data->linecurrentlowpower.shutdown);
+            uint8_t shutdown = prv_linecurrentlowpower_shutdown_encode(data->linecurrentlowpower.shutdown);
             uint8_t spare1 = prv_linecurrentlowpower_spare1_encode(data->linecurrentlowpower.spare1);
             uint8_t spare2 = prv_linecurrentlowpower_spare2_encode(data->linecurrentlowpower.spare2);
 
@@ -14465,6 +14747,121 @@ int can_primary_api_serialize_from_id(
             return can_primary_byte_size_steeringwheelbuttonstatus;
         }
 
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM: {
+
+            memset(dst_p, 0, 1);
+            dst_p[0] |= int_pack_left_shift_u8(data->coolingfsm.status, 0u, 0x03U);
+            return can_primary_byte_size_coolingfsm;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION: {
+
+            memset(dst_p, 0, 6);
+            dst_p[0] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->coolingversion.major, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->coolingversion.major, (uint16_t)(65535)), 8u, 0xffU);
+            dst_p[2] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->coolingversion.minor, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->coolingversion.minor, (uint16_t)(65535)), 8u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->coolingversion.patch, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->coolingversion.patch, (uint16_t)(65535)), 8u, 0xffU);
+            return can_primary_byte_size_coolingversion;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO: {
+
+            memset(dst_p, 0, 8);
+            dst_p[0] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->coolingversioninfo.buildtime, (uint32_t)(4294967295)), 0u, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->coolingversioninfo.buildtime, (uint32_t)(4294967295)), 8u, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->coolingversioninfo.buildtime, (uint32_t)(4294967295)), 16u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->coolingversioninfo.buildtime, (uint32_t)(4294967295)), 24u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->coolingversioninfo.commithash, (uint32_t)(268435455)), 0u, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->coolingversioninfo.commithash, (uint32_t)(268435455)), 8u, 0xffU);
+            dst_p[6] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->coolingversioninfo.commithash, (uint32_t)(268435455)), 16u, 0xffU);
+            dst_p[7] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->coolingversioninfo.commithash, (uint32_t)(268435455)), 24u, 0x0fU);
+            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->coolingversioninfo.dirty, (uint8_t)(1)), 4u, 0x10U);
+            return can_primary_byte_size_coolingversioninfo;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION: {
+
+            memset(dst_p, 0, 6);
+            dst_p[0] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->coolinglibcanversion.major, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->coolinglibcanversion.major, (uint16_t)(65535)), 8u, 0xffU);
+            dst_p[2] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->coolinglibcanversion.minor, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->coolinglibcanversion.minor, (uint16_t)(65535)), 8u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->coolinglibcanversion.patch, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->coolinglibcanversion.patch, (uint16_t)(65535)), 8u, 0xffU);
+            return can_primary_byte_size_coolinglibcanversion;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO: {
+
+            memset(dst_p, 0, 8);
+            dst_p[0] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->coolinglibcanversioninfo.generationtime, (uint32_t)(4294967295)), 0u, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->coolinglibcanversioninfo.generationtime, (uint32_t)(4294967295)), 8u, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->coolinglibcanversioninfo.generationtime, (uint32_t)(4294967295)), 16u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->coolinglibcanversioninfo.generationtime, (uint32_t)(4294967295)), 24u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->coolinglibcanversioninfo.commithash, (uint32_t)(268435455)), 0u, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->coolinglibcanversioninfo.commithash, (uint32_t)(268435455)), 8u, 0xffU);
+            dst_p[6] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->coolinglibcanversioninfo.commithash, (uint32_t)(268435455)), 16u, 0xffU);
+            dst_p[7] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->coolinglibcanversioninfo.commithash, (uint32_t)(268435455)), 24u, 0x0fU);
+            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->coolinglibcanversioninfo.dirty, (uint8_t)(1)), 4u, 0x10U);
+            return can_primary_byte_size_coolinglibcanversioninfo;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE: {
+            uint16_t frontleft = prv_coolingmotortemperature_frontleft_encode(data->coolingmotortemperature.frontleft);
+            uint16_t frontright = prv_coolingmotortemperature_frontright_encode(data->coolingmotortemperature.frontright);
+            uint16_t rearleft = prv_coolingmotortemperature_rearleft_encode(data->coolingmotortemperature.rearleft);
+            uint16_t rearright = prv_coolingmotortemperature_rearright_encode(data->coolingmotortemperature.rearright);
+
+            memset(dst_p, 0, 6);
+            dst_p[0] |= int_pack_left_shift_u16(frontleft, 0U, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u16(frontleft, 8U, 0x07U);
+            dst_p[1] |= int_pack_left_shift_u16(frontright, 3U, 0xf8U);
+            dst_p[2] |= int_pack_right_shift_u16(frontright, 5U, 0x3fU);
+            dst_p[2] |= int_pack_left_shift_u16(rearleft, 6U, 0xc0U);
+            dst_p[3] |= int_pack_right_shift_u16(rearleft, 2U, 0xffU);
+            dst_p[4] |= int_pack_right_shift_u16(rearleft, 10U, 0x01U);
+            dst_p[4] |= int_pack_left_shift_u16(rearright, 1U, 0xfeU);
+            dst_p[5] |= int_pack_right_shift_u16(rearright, 7U, 0x0fU);
+            return can_primary_byte_size_coolingmotortemperature;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE: {
+            uint16_t radiatorleft = prv_coolingcircuittemperature_radiatorleft_encode(data->coolingcircuittemperature.radiatorleft);
+            uint16_t radiatorright = prv_coolingcircuittemperature_radiatorright_encode(data->coolingcircuittemperature.radiatorright);
+            uint16_t pumpleft = prv_coolingcircuittemperature_pumpleft_encode(data->coolingcircuittemperature.pumpleft);
+            uint16_t pumpright = prv_coolingcircuittemperature_pumpright_encode(data->coolingcircuittemperature.pumpright);
+
+            memset(dst_p, 0, 6);
+            dst_p[0] |= int_pack_left_shift_u16(radiatorleft, 0U, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u16(radiatorleft, 8U, 0x07U);
+            dst_p[1] |= int_pack_left_shift_u16(radiatorright, 3U, 0xf8U);
+            dst_p[2] |= int_pack_right_shift_u16(radiatorright, 5U, 0x3fU);
+            dst_p[2] |= int_pack_left_shift_u16(pumpleft, 6U, 0xc0U);
+            dst_p[3] |= int_pack_right_shift_u16(pumpleft, 2U, 0xffU);
+            dst_p[4] |= int_pack_right_shift_u16(pumpleft, 10U, 0x01U);
+            dst_p[4] |= int_pack_left_shift_u16(pumpright, 1U, 0xfeU);
+            dst_p[5] |= int_pack_right_shift_u16(pumpright, 7U, 0x0fU);
+            return can_primary_byte_size_coolingcircuittemperature;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE: {
+            uint16_t tsacin = prv_coolingpowertemperature_tsacin_encode(data->coolingpowertemperature.tsacin);
+            uint16_t tsacout = prv_coolingpowertemperature_tsacout_encode(data->coolingpowertemperature.tsacout);
+            uint16_t invertersout = prv_coolingpowertemperature_invertersout_encode(data->coolingpowertemperature.invertersout);
+
+            memset(dst_p, 0, 5);
+            dst_p[0] |= int_pack_left_shift_u16(tsacin, 0U, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u16(tsacin, 8U, 0x07U);
+            dst_p[1] |= int_pack_left_shift_u16(tsacout, 3U, 0xf8U);
+            dst_p[2] |= int_pack_right_shift_u16(tsacout, 5U, 0x3fU);
+            dst_p[2] |= int_pack_left_shift_u16(invertersout, 6U, 0xc0U);
+            dst_p[3] |= int_pack_right_shift_u16(invertersout, 2U, 0xffU);
+            dst_p[4] |= int_pack_right_shift_u16(invertersout, 10U, 0x01U);
+            return can_primary_byte_size_coolingpowertemperature;
+        }
+
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM: {
 
             memset(dst_p, 0, 1);
@@ -14568,7 +14965,7 @@ int can_primary_api_serialize_from_id(
         case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM: {
 
             memset(dst_p, 0, 2);
-            dst_p[0] |= int_pack_left_shift_u8(data->ecufsm.vechiclestatus, 0u, 0x0fU);
+            dst_p[0] |= int_pack_left_shift_u8(data->ecufsm.vehiclestatus, 0u, 0x0fU);
             dst_p[0] |= int_pack_left_shift_u8(data->ecufsm.krakenstatus, 4u, 0xf0U);
             dst_p[1] |= int_pack_right_shift_u8(data->ecufsm.krakenstatus, 4u, 0x01U);
             return can_primary_byte_size_ecufsm;
@@ -18068,7 +18465,7 @@ int can_primary_api_deserialize_from_id(
             dst_p->linecurrentlowpower.driver = prv_linecurrentlowpower_driver_decode(driver_raw);
             uint8_t shutdown_raw = {};
             shutdown_raw |= int_unpack_right_shift_u8(data[4], 0U, 0xffU);
-            dst_p->linecurrentlowpower.shutdown = prv_linecurrentlowpower_ shutdown_decode(shutdown_raw);
+            dst_p->linecurrentlowpower.shutdown = prv_linecurrentlowpower_shutdown_decode(shutdown_raw);
             uint8_t spare1_raw = {};
             spare1_raw |= int_unpack_right_shift_u8(data[5], 0U, 0xffU);
             dst_p->linecurrentlowpower.spare1 = prv_linecurrentlowpower_spare1_decode(spare1_raw);
@@ -18451,6 +18848,132 @@ int can_primary_api_deserialize_from_id(
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM: {
+            dst_p->coolingfsm.status = int_unpack_right_shift_u8(data[0], 0U, 0x03U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->coolingfsm.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION: {
+            dst_p->coolingversion.major = int_unpack_right_shift_u16(data[0], 0U, 0xffU);
+            dst_p->coolingversion.major |= int_unpack_left_shift_u16(data[1], 8U, 0xffU);
+            dst_p->coolingversion.minor = int_unpack_right_shift_u16(data[2], 0U, 0xffU);
+            dst_p->coolingversion.minor |= int_unpack_left_shift_u16(data[3], 8U, 0xffU);
+            dst_p->coolingversion.patch = int_unpack_right_shift_u16(data[4], 0U, 0xffU);
+            dst_p->coolingversion.patch |= int_unpack_left_shift_u16(data[5], 8U, 0xffU);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->coolingversion.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO: {
+            dst_p->coolingversioninfo.buildtime = int_unpack_right_shift_u32(data[0], 0U, 0xffU);
+            dst_p->coolingversioninfo.buildtime |= int_unpack_left_shift_u32(data[1], 8U, 0xffU);
+            dst_p->coolingversioninfo.buildtime |= int_unpack_left_shift_u32(data[2], 16U, 0xffU);
+            dst_p->coolingversioninfo.buildtime |= int_unpack_left_shift_u32(data[3], 24U, 0xffU);
+            dst_p->coolingversioninfo.commithash = int_unpack_right_shift_u32(data[4], 0U, 0xffU);
+            dst_p->coolingversioninfo.commithash |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
+            dst_p->coolingversioninfo.commithash |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
+            dst_p->coolingversioninfo.commithash |= int_unpack_left_shift_u32(data[7], 24U, 0x0fU);
+            dst_p->coolingversioninfo.dirty = int_unpack_right_shift_u8(data[7], 4U, 0x10U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->coolingversioninfo.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION: {
+            dst_p->coolinglibcanversion.major = int_unpack_right_shift_u16(data[0], 0U, 0xffU);
+            dst_p->coolinglibcanversion.major |= int_unpack_left_shift_u16(data[1], 8U, 0xffU);
+            dst_p->coolinglibcanversion.minor = int_unpack_right_shift_u16(data[2], 0U, 0xffU);
+            dst_p->coolinglibcanversion.minor |= int_unpack_left_shift_u16(data[3], 8U, 0xffU);
+            dst_p->coolinglibcanversion.patch = int_unpack_right_shift_u16(data[4], 0U, 0xffU);
+            dst_p->coolinglibcanversion.patch |= int_unpack_left_shift_u16(data[5], 8U, 0xffU);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->coolinglibcanversion.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO: {
+            dst_p->coolinglibcanversioninfo.generationtime = int_unpack_right_shift_u32(data[0], 0U, 0xffU);
+            dst_p->coolinglibcanversioninfo.generationtime |= int_unpack_left_shift_u32(data[1], 8U, 0xffU);
+            dst_p->coolinglibcanversioninfo.generationtime |= int_unpack_left_shift_u32(data[2], 16U, 0xffU);
+            dst_p->coolinglibcanversioninfo.generationtime |= int_unpack_left_shift_u32(data[3], 24U, 0xffU);
+            dst_p->coolinglibcanversioninfo.commithash = int_unpack_right_shift_u32(data[4], 0U, 0xffU);
+            dst_p->coolinglibcanversioninfo.commithash |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
+            dst_p->coolinglibcanversioninfo.commithash |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
+            dst_p->coolinglibcanversioninfo.commithash |= int_unpack_left_shift_u32(data[7], 24U, 0x0fU);
+            dst_p->coolinglibcanversioninfo.dirty = int_unpack_right_shift_u8(data[7], 4U, 0x10U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->coolinglibcanversioninfo.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE: {
+            uint16_t frontleft_raw = {};
+            frontleft_raw |= int_unpack_right_shift_u16(data[0], 0U, 0xffU);
+            frontleft_raw |= int_unpack_left_shift_u16(data[1], 8U, 0x07U);
+            dst_p->coolingmotortemperature.frontleft = prv_coolingmotortemperature_frontleft_decode(frontleft_raw);
+            uint16_t frontright_raw = {};
+            frontright_raw |= int_unpack_right_shift_u16(data[1], 3U, 0xf8U);
+            frontright_raw |= int_unpack_left_shift_u16(data[2], 5U, 0x3fU);
+            dst_p->coolingmotortemperature.frontright = prv_coolingmotortemperature_frontright_decode(frontright_raw);
+            uint16_t rearleft_raw = {};
+            rearleft_raw |= int_unpack_right_shift_u16(data[2], 6U, 0xc0U);
+            rearleft_raw |= int_unpack_left_shift_u16(data[3], 2U, 0xffU);
+            rearleft_raw |= int_unpack_left_shift_u16(data[4], 10U, 0x01U);
+            dst_p->coolingmotortemperature.rearleft = prv_coolingmotortemperature_rearleft_decode(rearleft_raw);
+            uint16_t rearright_raw = {};
+            rearright_raw |= int_unpack_right_shift_u16(data[4], 1U, 0xfeU);
+            rearright_raw |= int_unpack_left_shift_u16(data[5], 7U, 0x0fU);
+            dst_p->coolingmotortemperature.rearright = prv_coolingmotortemperature_rearright_decode(rearright_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->coolingmotortemperature.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE: {
+            uint16_t radiatorleft_raw = {};
+            radiatorleft_raw |= int_unpack_right_shift_u16(data[0], 0U, 0xffU);
+            radiatorleft_raw |= int_unpack_left_shift_u16(data[1], 8U, 0x07U);
+            dst_p->coolingcircuittemperature.radiatorleft = prv_coolingcircuittemperature_radiatorleft_decode(radiatorleft_raw);
+            uint16_t radiatorright_raw = {};
+            radiatorright_raw |= int_unpack_right_shift_u16(data[1], 3U, 0xf8U);
+            radiatorright_raw |= int_unpack_left_shift_u16(data[2], 5U, 0x3fU);
+            dst_p->coolingcircuittemperature.radiatorright = prv_coolingcircuittemperature_radiatorright_decode(radiatorright_raw);
+            uint16_t pumpleft_raw = {};
+            pumpleft_raw |= int_unpack_right_shift_u16(data[2], 6U, 0xc0U);
+            pumpleft_raw |= int_unpack_left_shift_u16(data[3], 2U, 0xffU);
+            pumpleft_raw |= int_unpack_left_shift_u16(data[4], 10U, 0x01U);
+            dst_p->coolingcircuittemperature.pumpleft = prv_coolingcircuittemperature_pumpleft_decode(pumpleft_raw);
+            uint16_t pumpright_raw = {};
+            pumpright_raw |= int_unpack_right_shift_u16(data[4], 1U, 0xfeU);
+            pumpright_raw |= int_unpack_left_shift_u16(data[5], 7U, 0x0fU);
+            dst_p->coolingcircuittemperature.pumpright = prv_coolingcircuittemperature_pumpright_decode(pumpright_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->coolingcircuittemperature.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE: {
+            uint16_t tsacin_raw = {};
+            tsacin_raw |= int_unpack_right_shift_u16(data[0], 0U, 0xffU);
+            tsacin_raw |= int_unpack_left_shift_u16(data[1], 8U, 0x07U);
+            dst_p->coolingpowertemperature.tsacin = prv_coolingpowertemperature_tsacin_decode(tsacin_raw);
+            uint16_t tsacout_raw = {};
+            tsacout_raw |= int_unpack_right_shift_u16(data[1], 3U, 0xf8U);
+            tsacout_raw |= int_unpack_left_shift_u16(data[2], 5U, 0x3fU);
+            dst_p->coolingpowertemperature.tsacout = prv_coolingpowertemperature_tsacout_decode(tsacout_raw);
+            uint16_t invertersout_raw = {};
+            invertersout_raw |= int_unpack_right_shift_u16(data[2], 6U, 0xc0U);
+            invertersout_raw |= int_unpack_left_shift_u16(data[3], 2U, 0xffU);
+            invertersout_raw |= int_unpack_left_shift_u16(data[4], 10U, 0x01U);
+            dst_p->coolingpowertemperature.invertersout = prv_coolingpowertemperature_invertersout_decode(invertersout_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->coolingpowertemperature.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM: {
             dst_p->dasfrontfsm.status = int_unpack_right_shift_u8(data[0], 0U, 0x03U);
 #ifdef LIBCAN_TIMESTAMP
@@ -18558,7 +19081,7 @@ int can_primary_api_deserialize_from_id(
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM: {
-            dst_p->ecufsm.vechiclestatus = int_unpack_right_shift_u8(data[0], 0U, 0x0fU);
+            dst_p->ecufsm.vehiclestatus = int_unpack_right_shift_u8(data[0], 0U, 0x0fU);
             dst_p->ecufsm.krakenstatus = int_unpack_right_shift_u8(data[0], 4U, 0xf0U);
             dst_p->ecufsm.krakenstatus |= int_unpack_left_shift_u8(data[1], 4U, 0x01U);
 #ifdef LIBCAN_TIMESTAMP
