@@ -8267,13 +8267,13 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDIMD: {
             union CanPrimaryMessages tmp;
             uint8_t r_status;
-            uint8_t r_frequency;
+            float r_frequency;
             float r_dutycycle;
             uint8_t r_ok;
 
             sscanf(s,
                    "%" SCNu8 ","
-                   "%" SCNu8 ","
+                   "%f,"
                    "%f,"
                    "%" SCNu8 ",",
                    &r_status,
@@ -8284,7 +8284,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
             tmp.tsacmainboardimd.status =
                 (uint8_t)r_status;
             tmp.tsacmainboardimd.frequency =
-                (uint8_t)r_frequency;
+                (float)r_frequency;
             tmp.tsacmainboardimd.dutycycle =
                 (float)r_dutycycle;
             tmp.tsacmainboardimd.ok =
@@ -11132,7 +11132,7 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             if (fields_types_size < 4)
                 return 0;
             fields_types[0] = e_primary_tsacmainboardimd_status;
-            fields_types[1] = e_primary_uint8_t;
+            fields_types[1] = e_primary_float;
             fields_types[2] = e_primary_float;
             fields_types[3] = e_primary_uint8_t;
             return 4;
@@ -29987,7 +29987,8 @@ int primary_tsacmainboardimd_to_string(struct CanPrimaryTsacmainboardimd message
 
         "%" PRIu8 ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
         "%f"
         ""
@@ -30016,7 +30017,8 @@ int primary_tsacmainboardimd_to_string_file(struct CanPrimaryTsacmainboardimd me
 
         "%" PRIu8 ""
         ","
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
         "%f"
         ""

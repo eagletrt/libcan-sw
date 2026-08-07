@@ -7361,6 +7361,17 @@ prv_tsaccellboard6balancingtemperature_dischargeresistor5_encode(float value) {
     return (uint16_t)roundf(clamped / 0.1f);
 }
 /*!
+ * \brief Encode frequency signal from TsacMainboardImd message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_tsacmainboardimd_frequency_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 70.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
  * \brief Encode dutyCycle signal from TsacMainboardImd message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint8_t
@@ -14133,6 +14144,17 @@ prv_tsaccellboard6balancingtemperature_dischargeresistor5_decode(uint16_t raw) {
 }
 
 /*!
+ * \brief Decode frequency signal from TsacMainboardImd message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_tsacmainboardimd_frequency_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
  * \brief Decode dutyCycle signal from TsacMainboardImd message
  * \param[in] value Encoded value as uint8_t
  * \return Decoded floating point value
@@ -18128,14 +18150,16 @@ int can_primary_api_serialize_from_id(
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDIMD: {
+            uint16_t frequency = prv_tsacmainboardimd_frequency_encode(data->tsacmainboardimd.frequency);
             uint8_t dutycycle = prv_tsacmainboardimd_dutycycle_encode(data->tsacmainboardimd.dutycycle);
 
-            memset(dst_p, 0, 2);
+            memset(dst_p, 0, 3);
             dst_p[0] |= int_pack_left_shift_u8(data->tsacmainboardimd.status, 0u, 0x07U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->tsacmainboardimd.frequency, (uint8_t)(60)), 3u, 0x38U);
-            dst_p[0] |= int_pack_left_shift_u8(dutycycle, 6U, 0xc0U);
-            dst_p[1] |= int_pack_right_shift_u8(dutycycle, 2U, 0x1fU);
-            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->tsacmainboardimd.ok, (uint8_t)(1)), 5u, 0x20U);
+            dst_p[0] |= int_pack_left_shift_u16(frequency, 3U, 0xf8U);
+            dst_p[1] |= int_pack_right_shift_u16(frequency, 5U, 0x1fU);
+            dst_p[1] |= int_pack_left_shift_u8(dutycycle, 5U, 0xe0U);
+            dst_p[2] |= int_pack_right_shift_u8(dutycycle, 3U, 0x0fU);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->tsacmainboardimd.ok, (uint8_t)(1)), 4u, 0x10U);
             return can_primary_byte_size_tsacmainboardimd;
         }
 
@@ -22842,12 +22866,15 @@ int can_primary_api_deserialize_from_id(
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDIMD: {
             dst_p->tsacmainboardimd.status = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
-            dst_p->tsacmainboardimd.frequency = int_unpack_right_shift_u8(data[0], 3U, 0x38U);
+            uint16_t frequency_raw = {};
+            frequency_raw |= int_unpack_right_shift_u16(data[0], 3U, 0xf8U);
+            frequency_raw |= int_unpack_left_shift_u16(data[1], 5U, 0x1fU);
+            dst_p->tsacmainboardimd.frequency = prv_tsacmainboardimd_frequency_decode(frequency_raw);
             uint8_t dutycycle_raw = {};
-            dutycycle_raw |= int_unpack_right_shift_u8(data[0], 6U, 0xc0U);
-            dutycycle_raw |= int_unpack_left_shift_u8(data[1], 2U, 0x1fU);
+            dutycycle_raw |= int_unpack_right_shift_u8(data[1], 5U, 0xe0U);
+            dutycycle_raw |= int_unpack_left_shift_u8(data[2], 3U, 0x0fU);
             dst_p->tsacmainboardimd.dutycycle = prv_tsacmainboardimd_dutycycle_decode(dutycycle_raw);
-            dst_p->tsacmainboardimd.ok = int_unpack_right_shift_u8(data[1], 5U, 0x20U);
+            dst_p->tsacmainboardimd.ok = int_unpack_right_shift_u8(data[2], 4U, 0x10U);
 #ifdef LIBCAN_TIMESTAMP
             dst_p->tsacmainboardimd.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP

@@ -990,7 +990,7 @@
 #define PRIMARY_TSACCELLBOARD6BALANCING_CELL23_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_TSACCELLBOARD6BALANCING_CELL24_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_TSACMAINBOARDIMD_STATUS_MIN (PRIMARY_UINT8_ZERO)
-#define PRIMARY_TSACMAINBOARDIMD_FREQUENCY_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_TSACMAINBOARDIMD_FREQUENCY_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_TSACMAINBOARDIMD_DUTYCYCLE_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_TSACMAINBOARDIMD_OK_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_TSACMAINBOARDSHUTDOWN_INTERLOCKTSACVOLTAGE_MIN (PRIMARY_FLOAT_ZERO)
@@ -27968,7 +27968,7 @@ TEST(TestCanPrimaryTsacmainboardimd, CheckSerializeDeserialize) {
     EXPECT_STREQ(str_status.c_str(), buffer);
     EXPECT_EQ(messages->tsacmainboardimd.status, status);
 
-    uint8_t frequency = msg_signals[TSACMAINBOARDIMD_FREQUENCY].back();
+    float frequency = msg_signals[TSACMAINBOARDIMD_FREQUENCY].back();
     EXPECT_EQ(messages->tsacmainboardimd.frequency, frequency);
     float dutycycle = msg_signals[TSACMAINBOARDIMD_DUTYCYCLE].back();
     EXPECT_EQ(messages->tsacmainboardimd.dutycycle, dutycycle);

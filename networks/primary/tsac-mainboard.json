@@ -11087,9 +11087,9 @@
         },
         {
           "name": "frequency",
-          "scale": 10,
+          "scale": 0.1,
           "min": 0,
-          "max": 60,
+          "max": 70,
           "unit": "Hz",
           "attributes": [
             {

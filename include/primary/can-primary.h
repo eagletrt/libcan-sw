@@ -475,7 +475,7 @@ constexpr uint8_t can_primary_byte_size_tsaccellboard3balancing = 3U;
 constexpr uint8_t can_primary_byte_size_tsaccellboard4balancing = 3U;
 constexpr uint8_t can_primary_byte_size_tsaccellboard5balancing = 3U;
 constexpr uint8_t can_primary_byte_size_tsaccellboard6balancing = 3U;
-constexpr uint8_t can_primary_byte_size_tsacmainboardimd = 2U;
+constexpr uint8_t can_primary_byte_size_tsacmainboardimd = 3U;
 constexpr uint8_t can_primary_byte_size_tsacmainboardshutdown = 8U;
 constexpr uint8_t can_primary_byte_size_tsacmainboardfeedback = 7U;
 constexpr uint8_t can_primary_byte_size_tsacmainboardfeedbackshutdown = 3U;
@@ -11650,9 +11650,9 @@ struct CAN_PACKING CanPrimaryTsacmainboardimd {
  *
  * \details None [Hz]
  *
- *  Scale: 10.0, Offset: 0.0
+ *  Scale: 0.1, Offset: 0.0
  */
-    uint8_t frequency;
+    float frequency;
 
     /*!
  * \brief dutyCycle

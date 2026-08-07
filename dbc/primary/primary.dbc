@@ -1298,11 +1298,11 @@ BO_ 1289 TsacCellboard6Balancing: 3 TsacMainboard
  SG_ cell23 : 22|1@1+ (1,0) [0|1] "bool"  Vector__XXX
  SG_ cell24 : 23|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 414 TsacMainboardImd: 2 TsacMainboard
+BO_ 414 TsacMainboardImd: 3 TsacMainboard
  SG_ status : 0|3@1+ (1,0) [0|0] "enum"  Vector__XXX
- SG_ frequency : 3|3@1+ (10,0) [0|60] "Hz"  Vector__XXX
- SG_ dutyCycle : 6|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
- SG_ ok : 13|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ frequency : 3|10@1+ (0.1,0) [0|70] "Hz"  Vector__XXX
+ SG_ dutyCycle : 13|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
+ SG_ ok : 20|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
 BO_ 415 TsacMainboardShutdown: 8 TsacMainboard
  SG_ interlockTsacVoltage : 0|10@1+ (0.03,0) [0|27] "V"  Vector__XXX

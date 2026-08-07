@@ -987,7 +987,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6BALANCING_CELL23_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6BALANCING_CELL24_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_STATUS_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
-#define PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_DUTYCYCLE_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_OK_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDSHUTDOWN_INTERLOCKTSACVOLTAGE_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
@@ -2142,7 +2142,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6BALANCING_CELL23_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6BALANCING_CELL24_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_STATUS_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
-#define PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_MAX (static_cast<uint8_t>(60))
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_MAX (70.0f)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_DUTYCYCLE_MAX (1.0f)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_OK_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDSHUTDOWN_INTERLOCKTSACVOLTAGE_MAX (27.0f)
@@ -2922,6 +2922,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6BALANCINGTEMPERATURE_DISCHARGERESISTOR3_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6BALANCINGTEMPERATURE_DISCHARGERESISTOR4_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6BALANCINGTEMPERATURE_DISCHARGERESISTOR5_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_DUTYCYCLE_TOLERANCE (0.0101f)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDSHUTDOWN_INTERLOCKTSACVOLTAGE_TOLERANCE (0.0303f)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDSHUTDOWN_AMSVOLTAGE_TOLERANCE (0.0303f)
@@ -22757,6 +22758,24 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD6BALANCINGTEMPERATURE_DISCHARGERESISTOR5_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardimdFrequencyEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_tsacmainboardimd_frequency_decode(prv_tsacmainboardimd_frequency_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_MIN)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_MIN,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardimdFrequencyEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_tsacmainboardimd_frequency_decode(prv_tsacmainboardimd_frequency_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_MAX)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardimdFrequencyEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_tsacmainboardimd_frequency_decode(prv_tsacmainboardimd_frequency_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_MAX + 0.1f)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
      TsacmainboardimdDutycycleEncodeDecodeMinimumTest) {
     EXPECT_NEAR(prv_tsacmainboardimd_dutycycle_decode(prv_tsacmainboardimd_dutycycle_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_DUTYCYCLE_MIN)),
                 PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_DUTYCYCLE_MIN,
@@ -38195,15 +38214,16 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     u1->tsacmainboardimd.ok =
         PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_OK_MIN;
 
-    uint8_t *dst_p = new uint8_t[2];
+    uint8_t *dst_p = new uint8_t[3];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDIMD, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
     (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDIMD, dst_p, u2);
     EXPECT_EQ(u1->tsacmainboardimd.status,
               u2->tsacmainboardimd.status);
-    EXPECT_EQ(u1->tsacmainboardimd.frequency,
-              u2->tsacmainboardimd.frequency);
+    EXPECT_NEAR(u1->tsacmainboardimd.frequency,
+                u2->tsacmainboardimd.frequency,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_TOLERANCE);
     EXPECT_NEAR(u1->tsacmainboardimd.dutycycle,
                 u2->tsacmainboardimd.dutycycle,
                 PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_DUTYCYCLE_TOLERANCE);
@@ -38226,15 +38246,16 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     u1->tsacmainboardimd.ok =
         PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_OK_MAX;
 
-    uint8_t *dst_p = new uint8_t[2];
+    uint8_t *dst_p = new uint8_t[3];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDIMD, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
     (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDIMD, dst_p, u2);
     EXPECT_EQ(u1->tsacmainboardimd.status,
               u2->tsacmainboardimd.status);
-    EXPECT_EQ(u1->tsacmainboardimd.frequency,
-              u2->tsacmainboardimd.frequency);
+    EXPECT_NEAR(u1->tsacmainboardimd.frequency,
+                u2->tsacmainboardimd.frequency,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_TOLERANCE);
     EXPECT_NEAR(u1->tsacmainboardimd.dutycycle,
                 u2->tsacmainboardimd.dutycycle,
                 PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_DUTYCYCLE_TOLERANCE);
@@ -38249,7 +38270,7 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
      TsacmainboardimdUnderflowTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
 
-    uint8_t *dst_p = new uint8_t[2];
+    uint8_t *dst_p = new uint8_t[3];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDIMD, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
@@ -38263,17 +38284,18 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
      TsacmainboardimdOverflowTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->tsacmainboardimd.frequency =
-        PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_MAX + 10;
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_MAX + 0.1f;
     u1->tsacmainboardimd.dutycycle =
         PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_DUTYCYCLE_MAX + 0.01f;
 
-    uint8_t *dst_p = new uint8_t[2];
+    uint8_t *dst_p = new uint8_t[3];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDIMD, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
     (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDIMD, dst_p, u2);
-    EXPECT_EQ(u2->tsacmainboardimd.frequency,
-              PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_MAX);
+    EXPECT_NEAR(u2->tsacmainboardimd.frequency,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_FREQUENCY_TOLERANCE);
     EXPECT_NEAR(u2->tsacmainboardimd.dutycycle,
                 PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_DUTYCYCLE_MAX,
                 PRIMARY_NETWORK_TEST_TSACMAINBOARDIMD_DUTYCYCLE_TOLERANCE);
@@ -38286,7 +38308,7 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
      TsacmainboardimdMiddleValueTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
 
-    uint8_t *dst_p = new uint8_t[2];
+    uint8_t *dst_p = new uint8_t[3];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDIMD, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;

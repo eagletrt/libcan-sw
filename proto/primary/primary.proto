@@ -2099,7 +2099,7 @@ message primary_tsaccellboard6balancing {
 
 message primary_tsacmainboardimd {
     primary_tsacmainboardimd_status status = 1;
-    uint32 frequency = 2;
+    float frequency = 2;
     float dutyCycle = 3;
     bool ok = 4;
     uint64 inner_timestamp = 5;
