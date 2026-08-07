@@ -1701,6 +1701,20 @@
               "mux_id": 2
             },
             {
+              "name": "cell13",
+              "scale": 0.1,
+              "min": -50,
+              "max": 125,
+              "unit": "degC",
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_TsacCellboard6Temperature_cell13_degC"
+                }
+              ],
+              "mux_id": 2
+            },
+            {
               "name": "cell14",
               "scale": 0.1,
               "min": -50,
