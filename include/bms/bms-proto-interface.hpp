@@ -357,6 +357,7 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                     const bms::bms_tsaccellboard1temperature_group_mux_2 &mux_ref = currentMessage.group_mux2();
                     parseFunc(TSACCELLBOARD1TEMPERATURE, TSACCELLBOARD1TEMPERATURE_CELL11, static_cast<double>(mux_ref.cell11()));
                     parseFunc(TSACCELLBOARD1TEMPERATURE, TSACCELLBOARD1TEMPERATURE_CELL12, static_cast<double>(mux_ref.cell12()));
+                    parseFunc(TSACCELLBOARD1TEMPERATURE, TSACCELLBOARD1TEMPERATURE_CELL13, static_cast<double>(mux_ref.cell13()));
                     parseFunc(TSACCELLBOARD1TEMPERATURE, TSACCELLBOARD1TEMPERATURE_CELL14, static_cast<double>(mux_ref.cell14()));
                     parseFunc(TSACCELLBOARD1TEMPERATURE, TSACCELLBOARD1TEMPERATURE_CELL15, static_cast<double>(mux_ref.cell15()));
                     break;
@@ -801,6 +802,7 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                     const bms::bms_tsaccellboard6temperature_group_mux_2 &mux_ref = currentMessage.group_mux2();
                     parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL11, static_cast<double>(mux_ref.cell11()));
                     parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL12, static_cast<double>(mux_ref.cell12()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL13, static_cast<double>(mux_ref.cell13()));
                     parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL14, static_cast<double>(mux_ref.cell14()));
                     parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL15, static_cast<double>(mux_ref.cell15()));
                     break;
@@ -1245,6 +1247,7 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                     const bms::bms_tsaccellboard2temperature_group_mux_2 &mux_ref = currentMessage.group_mux2();
                     parseFunc(TSACCELLBOARD2TEMPERATURE, TSACCELLBOARD2TEMPERATURE_CELL11, static_cast<double>(mux_ref.cell11()));
                     parseFunc(TSACCELLBOARD2TEMPERATURE, TSACCELLBOARD2TEMPERATURE_CELL12, static_cast<double>(mux_ref.cell12()));
+                    parseFunc(TSACCELLBOARD2TEMPERATURE, TSACCELLBOARD2TEMPERATURE_CELL13, static_cast<double>(mux_ref.cell13()));
                     parseFunc(TSACCELLBOARD2TEMPERATURE, TSACCELLBOARD2TEMPERATURE_CELL14, static_cast<double>(mux_ref.cell14()));
                     parseFunc(TSACCELLBOARD2TEMPERATURE, TSACCELLBOARD2TEMPERATURE_CELL15, static_cast<double>(mux_ref.cell15()));
                     break;
@@ -1689,6 +1692,7 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                     const bms::bms_tsaccellboard3temperature_group_mux_2 &mux_ref = currentMessage.group_mux2();
                     parseFunc(TSACCELLBOARD3TEMPERATURE, TSACCELLBOARD3TEMPERATURE_CELL11, static_cast<double>(mux_ref.cell11()));
                     parseFunc(TSACCELLBOARD3TEMPERATURE, TSACCELLBOARD3TEMPERATURE_CELL12, static_cast<double>(mux_ref.cell12()));
+                    parseFunc(TSACCELLBOARD3TEMPERATURE, TSACCELLBOARD3TEMPERATURE_CELL13, static_cast<double>(mux_ref.cell13()));
                     parseFunc(TSACCELLBOARD3TEMPERATURE, TSACCELLBOARD3TEMPERATURE_CELL14, static_cast<double>(mux_ref.cell14()));
                     parseFunc(TSACCELLBOARD3TEMPERATURE, TSACCELLBOARD3TEMPERATURE_CELL15, static_cast<double>(mux_ref.cell15()));
                     break;
@@ -2664,6 +2668,7 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                     const bms::bms_tsaccellboard4temperature_group_mux_2 &mux_ref = currentMessage.group_mux2();
                     parseFunc(TSACCELLBOARD4TEMPERATURE, TSACCELLBOARD4TEMPERATURE_CELL11, static_cast<double>(mux_ref.cell11()));
                     parseFunc(TSACCELLBOARD4TEMPERATURE, TSACCELLBOARD4TEMPERATURE_CELL12, static_cast<double>(mux_ref.cell12()));
+                    parseFunc(TSACCELLBOARD4TEMPERATURE, TSACCELLBOARD4TEMPERATURE_CELL13, static_cast<double>(mux_ref.cell13()));
                     parseFunc(TSACCELLBOARD4TEMPERATURE, TSACCELLBOARD4TEMPERATURE_CELL14, static_cast<double>(mux_ref.cell14()));
                     parseFunc(TSACCELLBOARD4TEMPERATURE, TSACCELLBOARD4TEMPERATURE_CELL15, static_cast<double>(mux_ref.cell15()));
                     break;
@@ -3262,6 +3267,7 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                     const bms::bms_tsaccellboard5temperature_group_mux_2 &mux_ref = currentMessage.group_mux2();
                     parseFunc(TSACCELLBOARD5TEMPERATURE, TSACCELLBOARD5TEMPERATURE_CELL11, static_cast<double>(mux_ref.cell11()));
                     parseFunc(TSACCELLBOARD5TEMPERATURE, TSACCELLBOARD5TEMPERATURE_CELL12, static_cast<double>(mux_ref.cell12()));
+                    parseFunc(TSACCELLBOARD5TEMPERATURE, TSACCELLBOARD5TEMPERATURE_CELL13, static_cast<double>(mux_ref.cell13()));
                     parseFunc(TSACCELLBOARD5TEMPERATURE, TSACCELLBOARD5TEMPERATURE_CELL14, static_cast<double>(mux_ref.cell14()));
                     parseFunc(TSACCELLBOARD5TEMPERATURE, TSACCELLBOARD5TEMPERATURE_CELL15, static_cast<double>(mux_ref.cell15()));
                     break;

@@ -3918,6 +3918,17 @@ prv_tsaccellboard1temperature_cell12_encode(float value) {
     return (uint16_t)roundf(clamped / 0.1f);
 }
 /*!
+ * \brief Encode cell13 signal from TsacCellboard1Temperature message (multiplexed)
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_tsaccellboard1temperature_cell13_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
  * \brief Encode cell14 signal from TsacCellboard1Temperature message (multiplexed)
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
@@ -4431,6 +4442,17 @@ prv_tsaccellboard2temperature_cell11_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell12_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode cell13 signal from TsacCellboard2Temperature message (multiplexed)
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_tsaccellboard2temperature_cell13_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
     return (uint16_t)roundf(clamped / 0.1f);
 }
@@ -4952,6 +4974,17 @@ prv_tsaccellboard3temperature_cell12_encode(float value) {
     return (uint16_t)roundf(clamped / 0.1f);
 }
 /*!
+ * \brief Encode cell13 signal from TsacCellboard3Temperature message (multiplexed)
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_tsaccellboard3temperature_cell13_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
  * \brief Encode cell14 signal from TsacCellboard3Temperature message (multiplexed)
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
@@ -5465,6 +5498,17 @@ prv_tsaccellboard4temperature_cell11_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell12_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode cell13 signal from TsacCellboard4Temperature message (multiplexed)
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_tsaccellboard4temperature_cell13_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
     return (uint16_t)roundf(clamped / 0.1f);
 }
@@ -5986,6 +6030,17 @@ prv_tsaccellboard5temperature_cell12_encode(float value) {
     return (uint16_t)roundf(clamped / 0.1f);
 }
 /*!
+ * \brief Encode cell13 signal from TsacCellboard5Temperature message (multiplexed)
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_tsaccellboard5temperature_cell13_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
  * \brief Encode cell14 signal from TsacCellboard5Temperature message (multiplexed)
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
@@ -6499,6 +6554,17 @@ prv_tsaccellboard6temperature_cell11_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell12_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode cell13 signal from TsacCellboard6Temperature message (multiplexed)
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_tsaccellboard6temperature_cell13_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
     return (uint16_t)roundf(clamped / 0.1f);
 }
@@ -10624,6 +10690,17 @@ prv_tsaccellboard1temperature_cell12_decode(uint16_t raw) {
 }
 
 /*!
+ * \brief Decode cell13 signal from TsacCellboard1Temperature message (multiplexed)
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_tsaccellboard1temperature_cell13_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
  * \brief Decode cell14 signal from TsacCellboard1Temperature message (multiplexed)
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
@@ -11137,6 +11214,17 @@ prv_tsaccellboard2temperature_cell11_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell12_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode cell13 signal from TsacCellboard2Temperature message (multiplexed)
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_tsaccellboard2temperature_cell13_decode(uint16_t raw) {
     return (float)raw * 0.1f;
 }
 
@@ -11658,6 +11746,17 @@ prv_tsaccellboard3temperature_cell12_decode(uint16_t raw) {
 }
 
 /*!
+ * \brief Decode cell13 signal from TsacCellboard3Temperature message (multiplexed)
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_tsaccellboard3temperature_cell13_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
  * \brief Decode cell14 signal from TsacCellboard3Temperature message (multiplexed)
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
@@ -12171,6 +12270,17 @@ prv_tsaccellboard4temperature_cell11_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell12_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode cell13 signal from TsacCellboard4Temperature message (multiplexed)
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_tsaccellboard4temperature_cell13_decode(uint16_t raw) {
     return (float)raw * 0.1f;
 }
 
@@ -12692,6 +12802,17 @@ prv_tsaccellboard5temperature_cell12_decode(uint16_t raw) {
 }
 
 /*!
+ * \brief Decode cell13 signal from TsacCellboard5Temperature message (multiplexed)
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_tsaccellboard5temperature_cell13_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
  * \brief Decode cell14 signal from TsacCellboard5Temperature message (multiplexed)
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
@@ -13205,6 +13326,17 @@ prv_tsaccellboard6temperature_cell11_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell12_decode(uint16_t raw) {
+    return (float)raw * 0.1f;
+}
+
+/*!
+ * \brief Decode cell13 signal from TsacCellboard6Temperature message (multiplexed)
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_tsaccellboard6temperature_cell13_decode(uint16_t raw) {
     return (float)raw * 0.1f;
 }
 
@@ -16434,6 +16566,7 @@ int can_primary_api_serialize_from_id(
             uint16_t cell10 = prv_tsaccellboard1temperature_cell10_encode(data->tsaccellboard1temperature.group_payload.mux_1.cell10);
             uint16_t cell11 = prv_tsaccellboard1temperature_cell11_encode(data->tsaccellboard1temperature.group_payload.mux_2.cell11);
             uint16_t cell12 = prv_tsaccellboard1temperature_cell12_encode(data->tsaccellboard1temperature.group_payload.mux_2.cell12);
+            uint16_t cell13 = prv_tsaccellboard1temperature_cell13_encode(data->tsaccellboard1temperature.group_payload.mux_2.cell13);
             uint16_t cell14 = prv_tsaccellboard1temperature_cell14_encode(data->tsaccellboard1temperature.group_payload.mux_2.cell14);
             uint16_t cell15 = prv_tsaccellboard1temperature_cell15_encode(data->tsaccellboard1temperature.group_payload.mux_2.cell15);
             uint16_t cell16 = prv_tsaccellboard1temperature_cell16_encode(data->tsaccellboard1temperature.group_payload.mux_3.cell16);
@@ -16508,10 +16641,13 @@ int can_primary_api_serialize_from_id(
                     dst_p[1] |= int_pack_left_shift_u16(cell12, 6U, 0xc0U);
                     dst_p[2] |= int_pack_right_shift_u16(cell12, 2U, 0xffU);
                     dst_p[3] |= int_pack_right_shift_u16(cell12, 10U, 0x01U);
-                    dst_p[3] |= int_pack_left_shift_u16(cell14, 1U, 0xfeU);
-                    dst_p[4] |= int_pack_right_shift_u16(cell14, 7U, 0x0fU);
-                    dst_p[4] |= int_pack_left_shift_u16(cell15, 4U, 0xf0U);
-                    dst_p[5] |= int_pack_right_shift_u16(cell15, 4U, 0x7fU);
+                    dst_p[3] |= int_pack_left_shift_u16(cell13, 1U, 0xfeU);
+                    dst_p[4] |= int_pack_right_shift_u16(cell13, 7U, 0x0fU);
+                    dst_p[4] |= int_pack_left_shift_u16(cell14, 4U, 0xf0U);
+                    dst_p[5] |= int_pack_right_shift_u16(cell14, 4U, 0x7fU);
+                    dst_p[5] |= int_pack_left_shift_u16(cell15, 7U, 0x80U);
+                    dst_p[6] |= int_pack_right_shift_u16(cell15, 1U, 0xffU);
+                    dst_p[7] |= int_pack_right_shift_u16(cell15, 9U, 0x03U);
                     break;
                 }
                 case 3: {
@@ -16635,6 +16771,7 @@ int can_primary_api_serialize_from_id(
             uint16_t cell10 = prv_tsaccellboard2temperature_cell10_encode(data->tsaccellboard2temperature.group_payload.mux_1.cell10);
             uint16_t cell11 = prv_tsaccellboard2temperature_cell11_encode(data->tsaccellboard2temperature.group_payload.mux_2.cell11);
             uint16_t cell12 = prv_tsaccellboard2temperature_cell12_encode(data->tsaccellboard2temperature.group_payload.mux_2.cell12);
+            uint16_t cell13 = prv_tsaccellboard2temperature_cell13_encode(data->tsaccellboard2temperature.group_payload.mux_2.cell13);
             uint16_t cell14 = prv_tsaccellboard2temperature_cell14_encode(data->tsaccellboard2temperature.group_payload.mux_2.cell14);
             uint16_t cell15 = prv_tsaccellboard2temperature_cell15_encode(data->tsaccellboard2temperature.group_payload.mux_2.cell15);
             uint16_t cell16 = prv_tsaccellboard2temperature_cell16_encode(data->tsaccellboard2temperature.group_payload.mux_3.cell16);
@@ -16709,10 +16846,13 @@ int can_primary_api_serialize_from_id(
                     dst_p[1] |= int_pack_left_shift_u16(cell12, 6U, 0xc0U);
                     dst_p[2] |= int_pack_right_shift_u16(cell12, 2U, 0xffU);
                     dst_p[3] |= int_pack_right_shift_u16(cell12, 10U, 0x01U);
-                    dst_p[3] |= int_pack_left_shift_u16(cell14, 1U, 0xfeU);
-                    dst_p[4] |= int_pack_right_shift_u16(cell14, 7U, 0x0fU);
-                    dst_p[4] |= int_pack_left_shift_u16(cell15, 4U, 0xf0U);
-                    dst_p[5] |= int_pack_right_shift_u16(cell15, 4U, 0x7fU);
+                    dst_p[3] |= int_pack_left_shift_u16(cell13, 1U, 0xfeU);
+                    dst_p[4] |= int_pack_right_shift_u16(cell13, 7U, 0x0fU);
+                    dst_p[4] |= int_pack_left_shift_u16(cell14, 4U, 0xf0U);
+                    dst_p[5] |= int_pack_right_shift_u16(cell14, 4U, 0x7fU);
+                    dst_p[5] |= int_pack_left_shift_u16(cell15, 7U, 0x80U);
+                    dst_p[6] |= int_pack_right_shift_u16(cell15, 1U, 0xffU);
+                    dst_p[7] |= int_pack_right_shift_u16(cell15, 9U, 0x03U);
                     break;
                 }
                 case 3: {
@@ -16836,6 +16976,7 @@ int can_primary_api_serialize_from_id(
             uint16_t cell10 = prv_tsaccellboard3temperature_cell10_encode(data->tsaccellboard3temperature.group_payload.mux_1.cell10);
             uint16_t cell11 = prv_tsaccellboard3temperature_cell11_encode(data->tsaccellboard3temperature.group_payload.mux_2.cell11);
             uint16_t cell12 = prv_tsaccellboard3temperature_cell12_encode(data->tsaccellboard3temperature.group_payload.mux_2.cell12);
+            uint16_t cell13 = prv_tsaccellboard3temperature_cell13_encode(data->tsaccellboard3temperature.group_payload.mux_2.cell13);
             uint16_t cell14 = prv_tsaccellboard3temperature_cell14_encode(data->tsaccellboard3temperature.group_payload.mux_2.cell14);
             uint16_t cell15 = prv_tsaccellboard3temperature_cell15_encode(data->tsaccellboard3temperature.group_payload.mux_2.cell15);
             uint16_t cell16 = prv_tsaccellboard3temperature_cell16_encode(data->tsaccellboard3temperature.group_payload.mux_3.cell16);
@@ -16910,10 +17051,13 @@ int can_primary_api_serialize_from_id(
                     dst_p[1] |= int_pack_left_shift_u16(cell12, 6U, 0xc0U);
                     dst_p[2] |= int_pack_right_shift_u16(cell12, 2U, 0xffU);
                     dst_p[3] |= int_pack_right_shift_u16(cell12, 10U, 0x01U);
-                    dst_p[3] |= int_pack_left_shift_u16(cell14, 1U, 0xfeU);
-                    dst_p[4] |= int_pack_right_shift_u16(cell14, 7U, 0x0fU);
-                    dst_p[4] |= int_pack_left_shift_u16(cell15, 4U, 0xf0U);
-                    dst_p[5] |= int_pack_right_shift_u16(cell15, 4U, 0x7fU);
+                    dst_p[3] |= int_pack_left_shift_u16(cell13, 1U, 0xfeU);
+                    dst_p[4] |= int_pack_right_shift_u16(cell13, 7U, 0x0fU);
+                    dst_p[4] |= int_pack_left_shift_u16(cell14, 4U, 0xf0U);
+                    dst_p[5] |= int_pack_right_shift_u16(cell14, 4U, 0x7fU);
+                    dst_p[5] |= int_pack_left_shift_u16(cell15, 7U, 0x80U);
+                    dst_p[6] |= int_pack_right_shift_u16(cell15, 1U, 0xffU);
+                    dst_p[7] |= int_pack_right_shift_u16(cell15, 9U, 0x03U);
                     break;
                 }
                 case 3: {
@@ -17037,6 +17181,7 @@ int can_primary_api_serialize_from_id(
             uint16_t cell10 = prv_tsaccellboard4temperature_cell10_encode(data->tsaccellboard4temperature.group_payload.mux_1.cell10);
             uint16_t cell11 = prv_tsaccellboard4temperature_cell11_encode(data->tsaccellboard4temperature.group_payload.mux_2.cell11);
             uint16_t cell12 = prv_tsaccellboard4temperature_cell12_encode(data->tsaccellboard4temperature.group_payload.mux_2.cell12);
+            uint16_t cell13 = prv_tsaccellboard4temperature_cell13_encode(data->tsaccellboard4temperature.group_payload.mux_2.cell13);
             uint16_t cell14 = prv_tsaccellboard4temperature_cell14_encode(data->tsaccellboard4temperature.group_payload.mux_2.cell14);
             uint16_t cell15 = prv_tsaccellboard4temperature_cell15_encode(data->tsaccellboard4temperature.group_payload.mux_2.cell15);
             uint16_t cell16 = prv_tsaccellboard4temperature_cell16_encode(data->tsaccellboard4temperature.group_payload.mux_3.cell16);
@@ -17111,10 +17256,13 @@ int can_primary_api_serialize_from_id(
                     dst_p[1] |= int_pack_left_shift_u16(cell12, 6U, 0xc0U);
                     dst_p[2] |= int_pack_right_shift_u16(cell12, 2U, 0xffU);
                     dst_p[3] |= int_pack_right_shift_u16(cell12, 10U, 0x01U);
-                    dst_p[3] |= int_pack_left_shift_u16(cell14, 1U, 0xfeU);
-                    dst_p[4] |= int_pack_right_shift_u16(cell14, 7U, 0x0fU);
-                    dst_p[4] |= int_pack_left_shift_u16(cell15, 4U, 0xf0U);
-                    dst_p[5] |= int_pack_right_shift_u16(cell15, 4U, 0x7fU);
+                    dst_p[3] |= int_pack_left_shift_u16(cell13, 1U, 0xfeU);
+                    dst_p[4] |= int_pack_right_shift_u16(cell13, 7U, 0x0fU);
+                    dst_p[4] |= int_pack_left_shift_u16(cell14, 4U, 0xf0U);
+                    dst_p[5] |= int_pack_right_shift_u16(cell14, 4U, 0x7fU);
+                    dst_p[5] |= int_pack_left_shift_u16(cell15, 7U, 0x80U);
+                    dst_p[6] |= int_pack_right_shift_u16(cell15, 1U, 0xffU);
+                    dst_p[7] |= int_pack_right_shift_u16(cell15, 9U, 0x03U);
                     break;
                 }
                 case 3: {
@@ -17238,6 +17386,7 @@ int can_primary_api_serialize_from_id(
             uint16_t cell10 = prv_tsaccellboard5temperature_cell10_encode(data->tsaccellboard5temperature.group_payload.mux_1.cell10);
             uint16_t cell11 = prv_tsaccellboard5temperature_cell11_encode(data->tsaccellboard5temperature.group_payload.mux_2.cell11);
             uint16_t cell12 = prv_tsaccellboard5temperature_cell12_encode(data->tsaccellboard5temperature.group_payload.mux_2.cell12);
+            uint16_t cell13 = prv_tsaccellboard5temperature_cell13_encode(data->tsaccellboard5temperature.group_payload.mux_2.cell13);
             uint16_t cell14 = prv_tsaccellboard5temperature_cell14_encode(data->tsaccellboard5temperature.group_payload.mux_2.cell14);
             uint16_t cell15 = prv_tsaccellboard5temperature_cell15_encode(data->tsaccellboard5temperature.group_payload.mux_2.cell15);
             uint16_t cell16 = prv_tsaccellboard5temperature_cell16_encode(data->tsaccellboard5temperature.group_payload.mux_3.cell16);
@@ -17312,10 +17461,13 @@ int can_primary_api_serialize_from_id(
                     dst_p[1] |= int_pack_left_shift_u16(cell12, 6U, 0xc0U);
                     dst_p[2] |= int_pack_right_shift_u16(cell12, 2U, 0xffU);
                     dst_p[3] |= int_pack_right_shift_u16(cell12, 10U, 0x01U);
-                    dst_p[3] |= int_pack_left_shift_u16(cell14, 1U, 0xfeU);
-                    dst_p[4] |= int_pack_right_shift_u16(cell14, 7U, 0x0fU);
-                    dst_p[4] |= int_pack_left_shift_u16(cell15, 4U, 0xf0U);
-                    dst_p[5] |= int_pack_right_shift_u16(cell15, 4U, 0x7fU);
+                    dst_p[3] |= int_pack_left_shift_u16(cell13, 1U, 0xfeU);
+                    dst_p[4] |= int_pack_right_shift_u16(cell13, 7U, 0x0fU);
+                    dst_p[4] |= int_pack_left_shift_u16(cell14, 4U, 0xf0U);
+                    dst_p[5] |= int_pack_right_shift_u16(cell14, 4U, 0x7fU);
+                    dst_p[5] |= int_pack_left_shift_u16(cell15, 7U, 0x80U);
+                    dst_p[6] |= int_pack_right_shift_u16(cell15, 1U, 0xffU);
+                    dst_p[7] |= int_pack_right_shift_u16(cell15, 9U, 0x03U);
                     break;
                 }
                 case 3: {
@@ -17439,6 +17591,7 @@ int can_primary_api_serialize_from_id(
             uint16_t cell10 = prv_tsaccellboard6temperature_cell10_encode(data->tsaccellboard6temperature.group_payload.mux_1.cell10);
             uint16_t cell11 = prv_tsaccellboard6temperature_cell11_encode(data->tsaccellboard6temperature.group_payload.mux_2.cell11);
             uint16_t cell12 = prv_tsaccellboard6temperature_cell12_encode(data->tsaccellboard6temperature.group_payload.mux_2.cell12);
+            uint16_t cell13 = prv_tsaccellboard6temperature_cell13_encode(data->tsaccellboard6temperature.group_payload.mux_2.cell13);
             uint16_t cell14 = prv_tsaccellboard6temperature_cell14_encode(data->tsaccellboard6temperature.group_payload.mux_2.cell14);
             uint16_t cell15 = prv_tsaccellboard6temperature_cell15_encode(data->tsaccellboard6temperature.group_payload.mux_2.cell15);
             uint16_t cell16 = prv_tsaccellboard6temperature_cell16_encode(data->tsaccellboard6temperature.group_payload.mux_3.cell16);
@@ -17513,10 +17666,13 @@ int can_primary_api_serialize_from_id(
                     dst_p[1] |= int_pack_left_shift_u16(cell12, 6U, 0xc0U);
                     dst_p[2] |= int_pack_right_shift_u16(cell12, 2U, 0xffU);
                     dst_p[3] |= int_pack_right_shift_u16(cell12, 10U, 0x01U);
-                    dst_p[3] |= int_pack_left_shift_u16(cell14, 1U, 0xfeU);
-                    dst_p[4] |= int_pack_right_shift_u16(cell14, 7U, 0x0fU);
-                    dst_p[4] |= int_pack_left_shift_u16(cell15, 4U, 0xf0U);
-                    dst_p[5] |= int_pack_right_shift_u16(cell15, 4U, 0x7fU);
+                    dst_p[3] |= int_pack_left_shift_u16(cell13, 1U, 0xfeU);
+                    dst_p[4] |= int_pack_right_shift_u16(cell13, 7U, 0x0fU);
+                    dst_p[4] |= int_pack_left_shift_u16(cell14, 4U, 0xf0U);
+                    dst_p[5] |= int_pack_right_shift_u16(cell14, 4U, 0x7fU);
+                    dst_p[5] |= int_pack_left_shift_u16(cell15, 7U, 0x80U);
+                    dst_p[6] |= int_pack_right_shift_u16(cell15, 1U, 0xffU);
+                    dst_p[7] |= int_pack_right_shift_u16(cell15, 9U, 0x03U);
                     break;
                 }
                 case 3: {
@@ -20825,13 +20981,18 @@ int can_primary_api_deserialize_from_id(
                         cell12_raw |= int_unpack_left_shift_u16(data[2], 2U, 0xffU);
                         cell12_raw |= int_unpack_left_shift_u16(data[3], 10U, 0x01U);
                         dst_p->tsaccellboard1temperature.group_payload.mux_2.cell12 = prv_tsaccellboard1temperature_cell12_decode(cell12_raw);
+                        uint16_t cell13_raw = {};
+                        cell13_raw |= int_unpack_right_shift_u16(data[3], 1U, 0xfeU);
+                        cell13_raw |= int_unpack_left_shift_u16(data[4], 7U, 0x0fU);
+                        dst_p->tsaccellboard1temperature.group_payload.mux_2.cell13 = prv_tsaccellboard1temperature_cell13_decode(cell13_raw);
                         uint16_t cell14_raw = {};
-                        cell14_raw |= int_unpack_right_shift_u16(data[3], 1U, 0xfeU);
-                        cell14_raw |= int_unpack_left_shift_u16(data[4], 7U, 0x0fU);
+                        cell14_raw |= int_unpack_right_shift_u16(data[4], 4U, 0xf0U);
+                        cell14_raw |= int_unpack_left_shift_u16(data[5], 4U, 0x7fU);
                         dst_p->tsaccellboard1temperature.group_payload.mux_2.cell14 = prv_tsaccellboard1temperature_cell14_decode(cell14_raw);
                         uint16_t cell15_raw = {};
-                        cell15_raw |= int_unpack_right_shift_u16(data[4], 4U, 0xf0U);
-                        cell15_raw |= int_unpack_left_shift_u16(data[5], 4U, 0x7fU);
+                        cell15_raw |= int_unpack_right_shift_u16(data[5], 7U, 0x80U);
+                        cell15_raw |= int_unpack_left_shift_u16(data[6], 1U, 0xffU);
+                        cell15_raw |= int_unpack_left_shift_u16(data[7], 9U, 0x03U);
                         dst_p->tsaccellboard1temperature.group_payload.mux_2.cell15 = prv_tsaccellboard1temperature_cell15_decode(cell15_raw);
                         break;
                     }
@@ -21077,13 +21238,18 @@ int can_primary_api_deserialize_from_id(
                         cell12_raw |= int_unpack_left_shift_u16(data[2], 2U, 0xffU);
                         cell12_raw |= int_unpack_left_shift_u16(data[3], 10U, 0x01U);
                         dst_p->tsaccellboard2temperature.group_payload.mux_2.cell12 = prv_tsaccellboard2temperature_cell12_decode(cell12_raw);
+                        uint16_t cell13_raw = {};
+                        cell13_raw |= int_unpack_right_shift_u16(data[3], 1U, 0xfeU);
+                        cell13_raw |= int_unpack_left_shift_u16(data[4], 7U, 0x0fU);
+                        dst_p->tsaccellboard2temperature.group_payload.mux_2.cell13 = prv_tsaccellboard2temperature_cell13_decode(cell13_raw);
                         uint16_t cell14_raw = {};
-                        cell14_raw |= int_unpack_right_shift_u16(data[3], 1U, 0xfeU);
-                        cell14_raw |= int_unpack_left_shift_u16(data[4], 7U, 0x0fU);
+                        cell14_raw |= int_unpack_right_shift_u16(data[4], 4U, 0xf0U);
+                        cell14_raw |= int_unpack_left_shift_u16(data[5], 4U, 0x7fU);
                         dst_p->tsaccellboard2temperature.group_payload.mux_2.cell14 = prv_tsaccellboard2temperature_cell14_decode(cell14_raw);
                         uint16_t cell15_raw = {};
-                        cell15_raw |= int_unpack_right_shift_u16(data[4], 4U, 0xf0U);
-                        cell15_raw |= int_unpack_left_shift_u16(data[5], 4U, 0x7fU);
+                        cell15_raw |= int_unpack_right_shift_u16(data[5], 7U, 0x80U);
+                        cell15_raw |= int_unpack_left_shift_u16(data[6], 1U, 0xffU);
+                        cell15_raw |= int_unpack_left_shift_u16(data[7], 9U, 0x03U);
                         dst_p->tsaccellboard2temperature.group_payload.mux_2.cell15 = prv_tsaccellboard2temperature_cell15_decode(cell15_raw);
                         break;
                     }
@@ -21329,13 +21495,18 @@ int can_primary_api_deserialize_from_id(
                         cell12_raw |= int_unpack_left_shift_u16(data[2], 2U, 0xffU);
                         cell12_raw |= int_unpack_left_shift_u16(data[3], 10U, 0x01U);
                         dst_p->tsaccellboard3temperature.group_payload.mux_2.cell12 = prv_tsaccellboard3temperature_cell12_decode(cell12_raw);
+                        uint16_t cell13_raw = {};
+                        cell13_raw |= int_unpack_right_shift_u16(data[3], 1U, 0xfeU);
+                        cell13_raw |= int_unpack_left_shift_u16(data[4], 7U, 0x0fU);
+                        dst_p->tsaccellboard3temperature.group_payload.mux_2.cell13 = prv_tsaccellboard3temperature_cell13_decode(cell13_raw);
                         uint16_t cell14_raw = {};
-                        cell14_raw |= int_unpack_right_shift_u16(data[3], 1U, 0xfeU);
-                        cell14_raw |= int_unpack_left_shift_u16(data[4], 7U, 0x0fU);
+                        cell14_raw |= int_unpack_right_shift_u16(data[4], 4U, 0xf0U);
+                        cell14_raw |= int_unpack_left_shift_u16(data[5], 4U, 0x7fU);
                         dst_p->tsaccellboard3temperature.group_payload.mux_2.cell14 = prv_tsaccellboard3temperature_cell14_decode(cell14_raw);
                         uint16_t cell15_raw = {};
-                        cell15_raw |= int_unpack_right_shift_u16(data[4], 4U, 0xf0U);
-                        cell15_raw |= int_unpack_left_shift_u16(data[5], 4U, 0x7fU);
+                        cell15_raw |= int_unpack_right_shift_u16(data[5], 7U, 0x80U);
+                        cell15_raw |= int_unpack_left_shift_u16(data[6], 1U, 0xffU);
+                        cell15_raw |= int_unpack_left_shift_u16(data[7], 9U, 0x03U);
                         dst_p->tsaccellboard3temperature.group_payload.mux_2.cell15 = prv_tsaccellboard3temperature_cell15_decode(cell15_raw);
                         break;
                     }
@@ -21581,13 +21752,18 @@ int can_primary_api_deserialize_from_id(
                         cell12_raw |= int_unpack_left_shift_u16(data[2], 2U, 0xffU);
                         cell12_raw |= int_unpack_left_shift_u16(data[3], 10U, 0x01U);
                         dst_p->tsaccellboard4temperature.group_payload.mux_2.cell12 = prv_tsaccellboard4temperature_cell12_decode(cell12_raw);
+                        uint16_t cell13_raw = {};
+                        cell13_raw |= int_unpack_right_shift_u16(data[3], 1U, 0xfeU);
+                        cell13_raw |= int_unpack_left_shift_u16(data[4], 7U, 0x0fU);
+                        dst_p->tsaccellboard4temperature.group_payload.mux_2.cell13 = prv_tsaccellboard4temperature_cell13_decode(cell13_raw);
                         uint16_t cell14_raw = {};
-                        cell14_raw |= int_unpack_right_shift_u16(data[3], 1U, 0xfeU);
-                        cell14_raw |= int_unpack_left_shift_u16(data[4], 7U, 0x0fU);
+                        cell14_raw |= int_unpack_right_shift_u16(data[4], 4U, 0xf0U);
+                        cell14_raw |= int_unpack_left_shift_u16(data[5], 4U, 0x7fU);
                         dst_p->tsaccellboard4temperature.group_payload.mux_2.cell14 = prv_tsaccellboard4temperature_cell14_decode(cell14_raw);
                         uint16_t cell15_raw = {};
-                        cell15_raw |= int_unpack_right_shift_u16(data[4], 4U, 0xf0U);
-                        cell15_raw |= int_unpack_left_shift_u16(data[5], 4U, 0x7fU);
+                        cell15_raw |= int_unpack_right_shift_u16(data[5], 7U, 0x80U);
+                        cell15_raw |= int_unpack_left_shift_u16(data[6], 1U, 0xffU);
+                        cell15_raw |= int_unpack_left_shift_u16(data[7], 9U, 0x03U);
                         dst_p->tsaccellboard4temperature.group_payload.mux_2.cell15 = prv_tsaccellboard4temperature_cell15_decode(cell15_raw);
                         break;
                     }
@@ -21833,13 +22009,18 @@ int can_primary_api_deserialize_from_id(
                         cell12_raw |= int_unpack_left_shift_u16(data[2], 2U, 0xffU);
                         cell12_raw |= int_unpack_left_shift_u16(data[3], 10U, 0x01U);
                         dst_p->tsaccellboard5temperature.group_payload.mux_2.cell12 = prv_tsaccellboard5temperature_cell12_decode(cell12_raw);
+                        uint16_t cell13_raw = {};
+                        cell13_raw |= int_unpack_right_shift_u16(data[3], 1U, 0xfeU);
+                        cell13_raw |= int_unpack_left_shift_u16(data[4], 7U, 0x0fU);
+                        dst_p->tsaccellboard5temperature.group_payload.mux_2.cell13 = prv_tsaccellboard5temperature_cell13_decode(cell13_raw);
                         uint16_t cell14_raw = {};
-                        cell14_raw |= int_unpack_right_shift_u16(data[3], 1U, 0xfeU);
-                        cell14_raw |= int_unpack_left_shift_u16(data[4], 7U, 0x0fU);
+                        cell14_raw |= int_unpack_right_shift_u16(data[4], 4U, 0xf0U);
+                        cell14_raw |= int_unpack_left_shift_u16(data[5], 4U, 0x7fU);
                         dst_p->tsaccellboard5temperature.group_payload.mux_2.cell14 = prv_tsaccellboard5temperature_cell14_decode(cell14_raw);
                         uint16_t cell15_raw = {};
-                        cell15_raw |= int_unpack_right_shift_u16(data[4], 4U, 0xf0U);
-                        cell15_raw |= int_unpack_left_shift_u16(data[5], 4U, 0x7fU);
+                        cell15_raw |= int_unpack_right_shift_u16(data[5], 7U, 0x80U);
+                        cell15_raw |= int_unpack_left_shift_u16(data[6], 1U, 0xffU);
+                        cell15_raw |= int_unpack_left_shift_u16(data[7], 9U, 0x03U);
                         dst_p->tsaccellboard5temperature.group_payload.mux_2.cell15 = prv_tsaccellboard5temperature_cell15_decode(cell15_raw);
                         break;
                     }
@@ -22085,13 +22266,18 @@ int can_primary_api_deserialize_from_id(
                         cell12_raw |= int_unpack_left_shift_u16(data[2], 2U, 0xffU);
                         cell12_raw |= int_unpack_left_shift_u16(data[3], 10U, 0x01U);
                         dst_p->tsaccellboard6temperature.group_payload.mux_2.cell12 = prv_tsaccellboard6temperature_cell12_decode(cell12_raw);
+                        uint16_t cell13_raw = {};
+                        cell13_raw |= int_unpack_right_shift_u16(data[3], 1U, 0xfeU);
+                        cell13_raw |= int_unpack_left_shift_u16(data[4], 7U, 0x0fU);
+                        dst_p->tsaccellboard6temperature.group_payload.mux_2.cell13 = prv_tsaccellboard6temperature_cell13_decode(cell13_raw);
                         uint16_t cell14_raw = {};
-                        cell14_raw |= int_unpack_right_shift_u16(data[3], 1U, 0xfeU);
-                        cell14_raw |= int_unpack_left_shift_u16(data[4], 7U, 0x0fU);
+                        cell14_raw |= int_unpack_right_shift_u16(data[4], 4U, 0xf0U);
+                        cell14_raw |= int_unpack_left_shift_u16(data[5], 4U, 0x7fU);
                         dst_p->tsaccellboard6temperature.group_payload.mux_2.cell14 = prv_tsaccellboard6temperature_cell14_decode(cell14_raw);
                         uint16_t cell15_raw = {};
-                        cell15_raw |= int_unpack_right_shift_u16(data[4], 4U, 0xf0U);
-                        cell15_raw |= int_unpack_left_shift_u16(data[5], 4U, 0x7fU);
+                        cell15_raw |= int_unpack_right_shift_u16(data[5], 7U, 0x80U);
+                        cell15_raw |= int_unpack_left_shift_u16(data[6], 1U, 0xffU);
+                        cell15_raw |= int_unpack_left_shift_u16(data[7], 9U, 0x03U);
                         dst_p->tsaccellboard6temperature.group_payload.mux_2.cell15 = prv_tsaccellboard6temperature_cell15_decode(cell15_raw);
                         break;
                     }

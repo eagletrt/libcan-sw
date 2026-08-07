@@ -125,6 +125,7 @@
 #define BMS_TSACCELLBOARD1TEMPERATURE_CELL10_MIN (-50.0f)
 #define BMS_TSACCELLBOARD1TEMPERATURE_CELL11_MIN (-50.0f)
 #define BMS_TSACCELLBOARD1TEMPERATURE_CELL12_MIN (-50.0f)
+#define BMS_TSACCELLBOARD1TEMPERATURE_CELL13_MIN (-50.0f)
 #define BMS_TSACCELLBOARD1TEMPERATURE_CELL14_MIN (-50.0f)
 #define BMS_TSACCELLBOARD1TEMPERATURE_CELL15_MIN (-50.0f)
 #define BMS_TSACCELLBOARD1TEMPERATURE_CELL16_MIN (-50.0f)
@@ -269,6 +270,7 @@
 #define BMS_TSACCELLBOARD6TEMPERATURE_CELL10_MIN (-50.0f)
 #define BMS_TSACCELLBOARD6TEMPERATURE_CELL11_MIN (-50.0f)
 #define BMS_TSACCELLBOARD6TEMPERATURE_CELL12_MIN (-50.0f)
+#define BMS_TSACCELLBOARD6TEMPERATURE_CELL13_MIN (-50.0f)
 #define BMS_TSACCELLBOARD6TEMPERATURE_CELL14_MIN (-50.0f)
 #define BMS_TSACCELLBOARD6TEMPERATURE_CELL15_MIN (-50.0f)
 #define BMS_TSACCELLBOARD6TEMPERATURE_CELL16_MIN (-50.0f)
@@ -413,6 +415,7 @@
 #define BMS_TSACCELLBOARD2TEMPERATURE_CELL10_MIN (-50.0f)
 #define BMS_TSACCELLBOARD2TEMPERATURE_CELL11_MIN (-50.0f)
 #define BMS_TSACCELLBOARD2TEMPERATURE_CELL12_MIN (-50.0f)
+#define BMS_TSACCELLBOARD2TEMPERATURE_CELL13_MIN (-50.0f)
 #define BMS_TSACCELLBOARD2TEMPERATURE_CELL14_MIN (-50.0f)
 #define BMS_TSACCELLBOARD2TEMPERATURE_CELL15_MIN (-50.0f)
 #define BMS_TSACCELLBOARD2TEMPERATURE_CELL16_MIN (-50.0f)
@@ -557,6 +560,7 @@
 #define BMS_TSACCELLBOARD3TEMPERATURE_CELL10_MIN (-50.0f)
 #define BMS_TSACCELLBOARD3TEMPERATURE_CELL11_MIN (-50.0f)
 #define BMS_TSACCELLBOARD3TEMPERATURE_CELL12_MIN (-50.0f)
+#define BMS_TSACCELLBOARD3TEMPERATURE_CELL13_MIN (-50.0f)
 #define BMS_TSACCELLBOARD3TEMPERATURE_CELL14_MIN (-50.0f)
 #define BMS_TSACCELLBOARD3TEMPERATURE_CELL15_MIN (-50.0f)
 #define BMS_TSACCELLBOARD3TEMPERATURE_CELL16_MIN (-50.0f)
@@ -844,6 +848,7 @@
 #define BMS_TSACCELLBOARD4TEMPERATURE_CELL10_MIN (-50.0f)
 #define BMS_TSACCELLBOARD4TEMPERATURE_CELL11_MIN (-50.0f)
 #define BMS_TSACCELLBOARD4TEMPERATURE_CELL12_MIN (-50.0f)
+#define BMS_TSACCELLBOARD4TEMPERATURE_CELL13_MIN (-50.0f)
 #define BMS_TSACCELLBOARD4TEMPERATURE_CELL14_MIN (-50.0f)
 #define BMS_TSACCELLBOARD4TEMPERATURE_CELL15_MIN (-50.0f)
 #define BMS_TSACCELLBOARD4TEMPERATURE_CELL16_MIN (-50.0f)
@@ -998,6 +1003,7 @@
 #define BMS_TSACCELLBOARD5TEMPERATURE_CELL10_MIN (-50.0f)
 #define BMS_TSACCELLBOARD5TEMPERATURE_CELL11_MIN (-50.0f)
 #define BMS_TSACCELLBOARD5TEMPERATURE_CELL12_MIN (-50.0f)
+#define BMS_TSACCELLBOARD5TEMPERATURE_CELL13_MIN (-50.0f)
 #define BMS_TSACCELLBOARD5TEMPERATURE_CELL14_MIN (-50.0f)
 #define BMS_TSACCELLBOARD5TEMPERATURE_CELL15_MIN (-50.0f)
 #define BMS_TSACCELLBOARD5TEMPERATURE_CELL16_MIN (-50.0f)
@@ -3059,6 +3065,7 @@ TEST(TestCanBmsTsaccellboard1temperature, CheckSerializeDeserializeGroupMux2) {
     messages->tsaccellboard1temperature.group = 2;
     messages->tsaccellboard1temperature.group_payload.mux_2.cell11 = BMS_TSACCELLBOARD1TEMPERATURE_CELL11_MIN;
     messages->tsaccellboard1temperature.group_payload.mux_2.cell12 = BMS_TSACCELLBOARD1TEMPERATURE_CELL12_MIN;
+    messages->tsaccellboard1temperature.group_payload.mux_2.cell13 = BMS_TSACCELLBOARD1TEMPERATURE_CELL13_MIN;
     messages->tsaccellboard1temperature.group_payload.mux_2.cell14 = BMS_TSACCELLBOARD1TEMPERATURE_CELL14_MIN;
     messages->tsaccellboard1temperature.group_payload.mux_2.cell15 = BMS_TSACCELLBOARD1TEMPERATURE_CELL15_MIN;
     messages->tsaccellboard1temperature.timestamp = 0;
@@ -3069,6 +3076,8 @@ TEST(TestCanBmsTsaccellboard1temperature, CheckSerializeDeserializeGroupMux2) {
     EXPECT_EQ(messages->tsaccellboard1temperature.group_payload.mux_2.cell11, cell11);
     float cell12 = msg_signals[TSACCELLBOARD1TEMPERATURE_CELL12].back();
     EXPECT_EQ(messages->tsaccellboard1temperature.group_payload.mux_2.cell12, cell12);
+    float cell13 = msg_signals[TSACCELLBOARD1TEMPERATURE_CELL13].back();
+    EXPECT_EQ(messages->tsaccellboard1temperature.group_payload.mux_2.cell13, cell13);
     float cell14 = msg_signals[TSACCELLBOARD1TEMPERATURE_CELL14].back();
     EXPECT_EQ(messages->tsaccellboard1temperature.group_payload.mux_2.cell14, cell14);
     float cell15 = msg_signals[TSACCELLBOARD1TEMPERATURE_CELL15].back();
@@ -3103,6 +3112,7 @@ TEST(TestCanBmsTsaccellboard1temperature, CheckTimestampDownsampledGroupMux2) {
     messages->tsaccellboard1temperature.group = 2;
     messages->tsaccellboard1temperature.group_payload.mux_2.cell11 = BMS_TSACCELLBOARD1TEMPERATURE_CELL11_MIN;
     messages->tsaccellboard1temperature.group_payload.mux_2.cell12 = BMS_TSACCELLBOARD1TEMPERATURE_CELL12_MIN;
+    messages->tsaccellboard1temperature.group_payload.mux_2.cell13 = BMS_TSACCELLBOARD1TEMPERATURE_CELL13_MIN;
     messages->tsaccellboard1temperature.group_payload.mux_2.cell14 = BMS_TSACCELLBOARD1TEMPERATURE_CELL14_MIN;
     messages->tsaccellboard1temperature.group_payload.mux_2.cell15 = BMS_TSACCELLBOARD1TEMPERATURE_CELL15_MIN;
     messages->tsaccellboard1temperature.timestamp = 0;
@@ -3113,6 +3123,7 @@ TEST(TestCanBmsTsaccellboard1temperature, CheckTimestampDownsampledGroupMux2) {
     EXPECT_TRUE(msg_enums["group"].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD1TEMPERATURE_CELL11].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD1TEMPERATURE_CELL12].empty());
+    EXPECT_TRUE(msg_signals[TSACCELLBOARD1TEMPERATURE_CELL13].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD1TEMPERATURE_CELL14].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD1TEMPERATURE_CELL15].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
@@ -6132,6 +6143,7 @@ TEST(TestCanBmsTsaccellboard6temperature, CheckSerializeDeserializeGroupMux2) {
     messages->tsaccellboard6temperature.group = 2;
     messages->tsaccellboard6temperature.group_payload.mux_2.cell11 = BMS_TSACCELLBOARD6TEMPERATURE_CELL11_MIN;
     messages->tsaccellboard6temperature.group_payload.mux_2.cell12 = BMS_TSACCELLBOARD6TEMPERATURE_CELL12_MIN;
+    messages->tsaccellboard6temperature.group_payload.mux_2.cell13 = BMS_TSACCELLBOARD6TEMPERATURE_CELL13_MIN;
     messages->tsaccellboard6temperature.group_payload.mux_2.cell14 = BMS_TSACCELLBOARD6TEMPERATURE_CELL14_MIN;
     messages->tsaccellboard6temperature.group_payload.mux_2.cell15 = BMS_TSACCELLBOARD6TEMPERATURE_CELL15_MIN;
     messages->tsaccellboard6temperature.timestamp = 0;
@@ -6142,6 +6154,8 @@ TEST(TestCanBmsTsaccellboard6temperature, CheckSerializeDeserializeGroupMux2) {
     EXPECT_EQ(messages->tsaccellboard6temperature.group_payload.mux_2.cell11, cell11);
     float cell12 = msg_signals[TSACCELLBOARD6TEMPERATURE_CELL12].back();
     EXPECT_EQ(messages->tsaccellboard6temperature.group_payload.mux_2.cell12, cell12);
+    float cell13 = msg_signals[TSACCELLBOARD6TEMPERATURE_CELL13].back();
+    EXPECT_EQ(messages->tsaccellboard6temperature.group_payload.mux_2.cell13, cell13);
     float cell14 = msg_signals[TSACCELLBOARD6TEMPERATURE_CELL14].back();
     EXPECT_EQ(messages->tsaccellboard6temperature.group_payload.mux_2.cell14, cell14);
     float cell15 = msg_signals[TSACCELLBOARD6TEMPERATURE_CELL15].back();
@@ -6176,6 +6190,7 @@ TEST(TestCanBmsTsaccellboard6temperature, CheckTimestampDownsampledGroupMux2) {
     messages->tsaccellboard6temperature.group = 2;
     messages->tsaccellboard6temperature.group_payload.mux_2.cell11 = BMS_TSACCELLBOARD6TEMPERATURE_CELL11_MIN;
     messages->tsaccellboard6temperature.group_payload.mux_2.cell12 = BMS_TSACCELLBOARD6TEMPERATURE_CELL12_MIN;
+    messages->tsaccellboard6temperature.group_payload.mux_2.cell13 = BMS_TSACCELLBOARD6TEMPERATURE_CELL13_MIN;
     messages->tsaccellboard6temperature.group_payload.mux_2.cell14 = BMS_TSACCELLBOARD6TEMPERATURE_CELL14_MIN;
     messages->tsaccellboard6temperature.group_payload.mux_2.cell15 = BMS_TSACCELLBOARD6TEMPERATURE_CELL15_MIN;
     messages->tsaccellboard6temperature.timestamp = 0;
@@ -6186,6 +6201,7 @@ TEST(TestCanBmsTsaccellboard6temperature, CheckTimestampDownsampledGroupMux2) {
     EXPECT_TRUE(msg_enums["group"].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD6TEMPERATURE_CELL11].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD6TEMPERATURE_CELL12].empty());
+    EXPECT_TRUE(msg_signals[TSACCELLBOARD6TEMPERATURE_CELL13].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD6TEMPERATURE_CELL14].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD6TEMPERATURE_CELL15].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
@@ -9205,6 +9221,7 @@ TEST(TestCanBmsTsaccellboard2temperature, CheckSerializeDeserializeGroupMux2) {
     messages->tsaccellboard2temperature.group = 2;
     messages->tsaccellboard2temperature.group_payload.mux_2.cell11 = BMS_TSACCELLBOARD2TEMPERATURE_CELL11_MIN;
     messages->tsaccellboard2temperature.group_payload.mux_2.cell12 = BMS_TSACCELLBOARD2TEMPERATURE_CELL12_MIN;
+    messages->tsaccellboard2temperature.group_payload.mux_2.cell13 = BMS_TSACCELLBOARD2TEMPERATURE_CELL13_MIN;
     messages->tsaccellboard2temperature.group_payload.mux_2.cell14 = BMS_TSACCELLBOARD2TEMPERATURE_CELL14_MIN;
     messages->tsaccellboard2temperature.group_payload.mux_2.cell15 = BMS_TSACCELLBOARD2TEMPERATURE_CELL15_MIN;
     messages->tsaccellboard2temperature.timestamp = 0;
@@ -9215,6 +9232,8 @@ TEST(TestCanBmsTsaccellboard2temperature, CheckSerializeDeserializeGroupMux2) {
     EXPECT_EQ(messages->tsaccellboard2temperature.group_payload.mux_2.cell11, cell11);
     float cell12 = msg_signals[TSACCELLBOARD2TEMPERATURE_CELL12].back();
     EXPECT_EQ(messages->tsaccellboard2temperature.group_payload.mux_2.cell12, cell12);
+    float cell13 = msg_signals[TSACCELLBOARD2TEMPERATURE_CELL13].back();
+    EXPECT_EQ(messages->tsaccellboard2temperature.group_payload.mux_2.cell13, cell13);
     float cell14 = msg_signals[TSACCELLBOARD2TEMPERATURE_CELL14].back();
     EXPECT_EQ(messages->tsaccellboard2temperature.group_payload.mux_2.cell14, cell14);
     float cell15 = msg_signals[TSACCELLBOARD2TEMPERATURE_CELL15].back();
@@ -9249,6 +9268,7 @@ TEST(TestCanBmsTsaccellboard2temperature, CheckTimestampDownsampledGroupMux2) {
     messages->tsaccellboard2temperature.group = 2;
     messages->tsaccellboard2temperature.group_payload.mux_2.cell11 = BMS_TSACCELLBOARD2TEMPERATURE_CELL11_MIN;
     messages->tsaccellboard2temperature.group_payload.mux_2.cell12 = BMS_TSACCELLBOARD2TEMPERATURE_CELL12_MIN;
+    messages->tsaccellboard2temperature.group_payload.mux_2.cell13 = BMS_TSACCELLBOARD2TEMPERATURE_CELL13_MIN;
     messages->tsaccellboard2temperature.group_payload.mux_2.cell14 = BMS_TSACCELLBOARD2TEMPERATURE_CELL14_MIN;
     messages->tsaccellboard2temperature.group_payload.mux_2.cell15 = BMS_TSACCELLBOARD2TEMPERATURE_CELL15_MIN;
     messages->tsaccellboard2temperature.timestamp = 0;
@@ -9259,6 +9279,7 @@ TEST(TestCanBmsTsaccellboard2temperature, CheckTimestampDownsampledGroupMux2) {
     EXPECT_TRUE(msg_enums["group"].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD2TEMPERATURE_CELL11].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD2TEMPERATURE_CELL12].empty());
+    EXPECT_TRUE(msg_signals[TSACCELLBOARD2TEMPERATURE_CELL13].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD2TEMPERATURE_CELL14].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD2TEMPERATURE_CELL15].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
@@ -12278,6 +12299,7 @@ TEST(TestCanBmsTsaccellboard3temperature, CheckSerializeDeserializeGroupMux2) {
     messages->tsaccellboard3temperature.group = 2;
     messages->tsaccellboard3temperature.group_payload.mux_2.cell11 = BMS_TSACCELLBOARD3TEMPERATURE_CELL11_MIN;
     messages->tsaccellboard3temperature.group_payload.mux_2.cell12 = BMS_TSACCELLBOARD3TEMPERATURE_CELL12_MIN;
+    messages->tsaccellboard3temperature.group_payload.mux_2.cell13 = BMS_TSACCELLBOARD3TEMPERATURE_CELL13_MIN;
     messages->tsaccellboard3temperature.group_payload.mux_2.cell14 = BMS_TSACCELLBOARD3TEMPERATURE_CELL14_MIN;
     messages->tsaccellboard3temperature.group_payload.mux_2.cell15 = BMS_TSACCELLBOARD3TEMPERATURE_CELL15_MIN;
     messages->tsaccellboard3temperature.timestamp = 0;
@@ -12288,6 +12310,8 @@ TEST(TestCanBmsTsaccellboard3temperature, CheckSerializeDeserializeGroupMux2) {
     EXPECT_EQ(messages->tsaccellboard3temperature.group_payload.mux_2.cell11, cell11);
     float cell12 = msg_signals[TSACCELLBOARD3TEMPERATURE_CELL12].back();
     EXPECT_EQ(messages->tsaccellboard3temperature.group_payload.mux_2.cell12, cell12);
+    float cell13 = msg_signals[TSACCELLBOARD3TEMPERATURE_CELL13].back();
+    EXPECT_EQ(messages->tsaccellboard3temperature.group_payload.mux_2.cell13, cell13);
     float cell14 = msg_signals[TSACCELLBOARD3TEMPERATURE_CELL14].back();
     EXPECT_EQ(messages->tsaccellboard3temperature.group_payload.mux_2.cell14, cell14);
     float cell15 = msg_signals[TSACCELLBOARD3TEMPERATURE_CELL15].back();
@@ -12322,6 +12346,7 @@ TEST(TestCanBmsTsaccellboard3temperature, CheckTimestampDownsampledGroupMux2) {
     messages->tsaccellboard3temperature.group = 2;
     messages->tsaccellboard3temperature.group_payload.mux_2.cell11 = BMS_TSACCELLBOARD3TEMPERATURE_CELL11_MIN;
     messages->tsaccellboard3temperature.group_payload.mux_2.cell12 = BMS_TSACCELLBOARD3TEMPERATURE_CELL12_MIN;
+    messages->tsaccellboard3temperature.group_payload.mux_2.cell13 = BMS_TSACCELLBOARD3TEMPERATURE_CELL13_MIN;
     messages->tsaccellboard3temperature.group_payload.mux_2.cell14 = BMS_TSACCELLBOARD3TEMPERATURE_CELL14_MIN;
     messages->tsaccellboard3temperature.group_payload.mux_2.cell15 = BMS_TSACCELLBOARD3TEMPERATURE_CELL15_MIN;
     messages->tsaccellboard3temperature.timestamp = 0;
@@ -12332,6 +12357,7 @@ TEST(TestCanBmsTsaccellboard3temperature, CheckTimestampDownsampledGroupMux2) {
     EXPECT_TRUE(msg_enums["group"].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD3TEMPERATURE_CELL11].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD3TEMPERATURE_CELL12].empty());
+    EXPECT_TRUE(msg_signals[TSACCELLBOARD3TEMPERATURE_CELL13].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD3TEMPERATURE_CELL14].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD3TEMPERATURE_CELL15].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
@@ -25435,6 +25461,7 @@ TEST(TestCanBmsTsaccellboard4temperature, CheckSerializeDeserializeGroupMux2) {
     messages->tsaccellboard4temperature.group = 2;
     messages->tsaccellboard4temperature.group_payload.mux_2.cell11 = BMS_TSACCELLBOARD4TEMPERATURE_CELL11_MIN;
     messages->tsaccellboard4temperature.group_payload.mux_2.cell12 = BMS_TSACCELLBOARD4TEMPERATURE_CELL12_MIN;
+    messages->tsaccellboard4temperature.group_payload.mux_2.cell13 = BMS_TSACCELLBOARD4TEMPERATURE_CELL13_MIN;
     messages->tsaccellboard4temperature.group_payload.mux_2.cell14 = BMS_TSACCELLBOARD4TEMPERATURE_CELL14_MIN;
     messages->tsaccellboard4temperature.group_payload.mux_2.cell15 = BMS_TSACCELLBOARD4TEMPERATURE_CELL15_MIN;
     messages->tsaccellboard4temperature.timestamp = 0;
@@ -25445,6 +25472,8 @@ TEST(TestCanBmsTsaccellboard4temperature, CheckSerializeDeserializeGroupMux2) {
     EXPECT_EQ(messages->tsaccellboard4temperature.group_payload.mux_2.cell11, cell11);
     float cell12 = msg_signals[TSACCELLBOARD4TEMPERATURE_CELL12].back();
     EXPECT_EQ(messages->tsaccellboard4temperature.group_payload.mux_2.cell12, cell12);
+    float cell13 = msg_signals[TSACCELLBOARD4TEMPERATURE_CELL13].back();
+    EXPECT_EQ(messages->tsaccellboard4temperature.group_payload.mux_2.cell13, cell13);
     float cell14 = msg_signals[TSACCELLBOARD4TEMPERATURE_CELL14].back();
     EXPECT_EQ(messages->tsaccellboard4temperature.group_payload.mux_2.cell14, cell14);
     float cell15 = msg_signals[TSACCELLBOARD4TEMPERATURE_CELL15].back();
@@ -25479,6 +25508,7 @@ TEST(TestCanBmsTsaccellboard4temperature, CheckTimestampDownsampledGroupMux2) {
     messages->tsaccellboard4temperature.group = 2;
     messages->tsaccellboard4temperature.group_payload.mux_2.cell11 = BMS_TSACCELLBOARD4TEMPERATURE_CELL11_MIN;
     messages->tsaccellboard4temperature.group_payload.mux_2.cell12 = BMS_TSACCELLBOARD4TEMPERATURE_CELL12_MIN;
+    messages->tsaccellboard4temperature.group_payload.mux_2.cell13 = BMS_TSACCELLBOARD4TEMPERATURE_CELL13_MIN;
     messages->tsaccellboard4temperature.group_payload.mux_2.cell14 = BMS_TSACCELLBOARD4TEMPERATURE_CELL14_MIN;
     messages->tsaccellboard4temperature.group_payload.mux_2.cell15 = BMS_TSACCELLBOARD4TEMPERATURE_CELL15_MIN;
     messages->tsaccellboard4temperature.timestamp = 0;
@@ -25489,6 +25519,7 @@ TEST(TestCanBmsTsaccellboard4temperature, CheckTimestampDownsampledGroupMux2) {
     EXPECT_TRUE(msg_enums["group"].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD4TEMPERATURE_CELL11].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD4TEMPERATURE_CELL12].empty());
+    EXPECT_TRUE(msg_signals[TSACCELLBOARD4TEMPERATURE_CELL13].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD4TEMPERATURE_CELL14].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD4TEMPERATURE_CELL15].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
@@ -29030,6 +29061,7 @@ TEST(TestCanBmsTsaccellboard5temperature, CheckSerializeDeserializeGroupMux2) {
     messages->tsaccellboard5temperature.group = 2;
     messages->tsaccellboard5temperature.group_payload.mux_2.cell11 = BMS_TSACCELLBOARD5TEMPERATURE_CELL11_MIN;
     messages->tsaccellboard5temperature.group_payload.mux_2.cell12 = BMS_TSACCELLBOARD5TEMPERATURE_CELL12_MIN;
+    messages->tsaccellboard5temperature.group_payload.mux_2.cell13 = BMS_TSACCELLBOARD5TEMPERATURE_CELL13_MIN;
     messages->tsaccellboard5temperature.group_payload.mux_2.cell14 = BMS_TSACCELLBOARD5TEMPERATURE_CELL14_MIN;
     messages->tsaccellboard5temperature.group_payload.mux_2.cell15 = BMS_TSACCELLBOARD5TEMPERATURE_CELL15_MIN;
     messages->tsaccellboard5temperature.timestamp = 0;
@@ -29040,6 +29072,8 @@ TEST(TestCanBmsTsaccellboard5temperature, CheckSerializeDeserializeGroupMux2) {
     EXPECT_EQ(messages->tsaccellboard5temperature.group_payload.mux_2.cell11, cell11);
     float cell12 = msg_signals[TSACCELLBOARD5TEMPERATURE_CELL12].back();
     EXPECT_EQ(messages->tsaccellboard5temperature.group_payload.mux_2.cell12, cell12);
+    float cell13 = msg_signals[TSACCELLBOARD5TEMPERATURE_CELL13].back();
+    EXPECT_EQ(messages->tsaccellboard5temperature.group_payload.mux_2.cell13, cell13);
     float cell14 = msg_signals[TSACCELLBOARD5TEMPERATURE_CELL14].back();
     EXPECT_EQ(messages->tsaccellboard5temperature.group_payload.mux_2.cell14, cell14);
     float cell15 = msg_signals[TSACCELLBOARD5TEMPERATURE_CELL15].back();
@@ -29074,6 +29108,7 @@ TEST(TestCanBmsTsaccellboard5temperature, CheckTimestampDownsampledGroupMux2) {
     messages->tsaccellboard5temperature.group = 2;
     messages->tsaccellboard5temperature.group_payload.mux_2.cell11 = BMS_TSACCELLBOARD5TEMPERATURE_CELL11_MIN;
     messages->tsaccellboard5temperature.group_payload.mux_2.cell12 = BMS_TSACCELLBOARD5TEMPERATURE_CELL12_MIN;
+    messages->tsaccellboard5temperature.group_payload.mux_2.cell13 = BMS_TSACCELLBOARD5TEMPERATURE_CELL13_MIN;
     messages->tsaccellboard5temperature.group_payload.mux_2.cell14 = BMS_TSACCELLBOARD5TEMPERATURE_CELL14_MIN;
     messages->tsaccellboard5temperature.group_payload.mux_2.cell15 = BMS_TSACCELLBOARD5TEMPERATURE_CELL15_MIN;
     messages->tsaccellboard5temperature.timestamp = 0;
@@ -29084,6 +29119,7 @@ TEST(TestCanBmsTsaccellboard5temperature, CheckTimestampDownsampledGroupMux2) {
     EXPECT_TRUE(msg_enums["group"].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD5TEMPERATURE_CELL11].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD5TEMPERATURE_CELL12].empty());
+    EXPECT_TRUE(msg_signals[TSACCELLBOARD5TEMPERATURE_CELL13].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD5TEMPERATURE_CELL14].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD5TEMPERATURE_CELL15].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());

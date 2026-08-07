@@ -231,6 +231,7 @@ void bms_proto_interface_serialize_from_id(CanBmsMessageFrameId id, bms::Pack *p
                     bms::bms_tsaccellboard1temperature_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
                     mux_submessage->set_cell11((messages->tsaccellboard1temperature.group_payload).mux_2.cell11);
                     mux_submessage->set_cell12((messages->tsaccellboard1temperature.group_payload).mux_2.cell12);
+                    mux_submessage->set_cell13((messages->tsaccellboard1temperature.group_payload).mux_2.cell13);
                     mux_submessage->set_cell14((messages->tsaccellboard1temperature.group_payload).mux_2.cell14);
                     mux_submessage->set_cell15((messages->tsaccellboard1temperature.group_payload).mux_2.cell15);
                     break;
@@ -549,6 +550,7 @@ void bms_proto_interface_serialize_from_id(CanBmsMessageFrameId id, bms::Pack *p
                     bms::bms_tsaccellboard6temperature_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
                     mux_submessage->set_cell11((messages->tsaccellboard6temperature.group_payload).mux_2.cell11);
                     mux_submessage->set_cell12((messages->tsaccellboard6temperature.group_payload).mux_2.cell12);
+                    mux_submessage->set_cell13((messages->tsaccellboard6temperature.group_payload).mux_2.cell13);
                     mux_submessage->set_cell14((messages->tsaccellboard6temperature.group_payload).mux_2.cell14);
                     mux_submessage->set_cell15((messages->tsaccellboard6temperature.group_payload).mux_2.cell15);
                     break;
@@ -867,6 +869,7 @@ void bms_proto_interface_serialize_from_id(CanBmsMessageFrameId id, bms::Pack *p
                     bms::bms_tsaccellboard2temperature_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
                     mux_submessage->set_cell11((messages->tsaccellboard2temperature.group_payload).mux_2.cell11);
                     mux_submessage->set_cell12((messages->tsaccellboard2temperature.group_payload).mux_2.cell12);
+                    mux_submessage->set_cell13((messages->tsaccellboard2temperature.group_payload).mux_2.cell13);
                     mux_submessage->set_cell14((messages->tsaccellboard2temperature.group_payload).mux_2.cell14);
                     mux_submessage->set_cell15((messages->tsaccellboard2temperature.group_payload).mux_2.cell15);
                     break;
@@ -1185,6 +1188,7 @@ void bms_proto_interface_serialize_from_id(CanBmsMessageFrameId id, bms::Pack *p
                     bms::bms_tsaccellboard3temperature_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
                     mux_submessage->set_cell11((messages->tsaccellboard3temperature.group_payload).mux_2.cell11);
                     mux_submessage->set_cell12((messages->tsaccellboard3temperature.group_payload).mux_2.cell12);
+                    mux_submessage->set_cell13((messages->tsaccellboard3temperature.group_payload).mux_2.cell13);
                     mux_submessage->set_cell14((messages->tsaccellboard3temperature.group_payload).mux_2.cell14);
                     mux_submessage->set_cell15((messages->tsaccellboard3temperature.group_payload).mux_2.cell15);
                     break;
@@ -1872,6 +1876,7 @@ void bms_proto_interface_serialize_from_id(CanBmsMessageFrameId id, bms::Pack *p
                     bms::bms_tsaccellboard4temperature_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
                     mux_submessage->set_cell11((messages->tsaccellboard4temperature.group_payload).mux_2.cell11);
                     mux_submessage->set_cell12((messages->tsaccellboard4temperature.group_payload).mux_2.cell12);
+                    mux_submessage->set_cell13((messages->tsaccellboard4temperature.group_payload).mux_2.cell13);
                     mux_submessage->set_cell14((messages->tsaccellboard4temperature.group_payload).mux_2.cell14);
                     mux_submessage->set_cell15((messages->tsaccellboard4temperature.group_payload).mux_2.cell15);
                     break;
@@ -2264,6 +2269,7 @@ void bms_proto_interface_serialize_from_id(CanBmsMessageFrameId id, bms::Pack *p
                     bms::bms_tsaccellboard5temperature_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
                     mux_submessage->set_cell11((messages->tsaccellboard5temperature.group_payload).mux_2.cell11);
                     mux_submessage->set_cell12((messages->tsaccellboard5temperature.group_payload).mux_2.cell12);
+                    mux_submessage->set_cell13((messages->tsaccellboard5temperature.group_payload).mux_2.cell13);
                     mux_submessage->set_cell14((messages->tsaccellboard5temperature.group_payload).mux_2.cell14);
                     mux_submessage->set_cell15((messages->tsaccellboard5temperature.group_payload).mux_2.cell15);
                     break;

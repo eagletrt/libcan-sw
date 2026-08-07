@@ -440,8 +440,9 @@ message bms_tsaccellboard1temperature_group_mux_1 {
 message bms_tsaccellboard1temperature_group_mux_2 {
     float cell11 = 1;
     float cell12 = 2;
-    float cell14 = 3;
-    float cell15 = 4;
+    float cell13 = 3;
+    float cell14 = 4;
+    float cell15 = 5;
 }
 
 message bms_tsaccellboard1temperature_group_mux_3 {
@@ -696,8 +697,9 @@ message bms_tsaccellboard6temperature_group_mux_1 {
 message bms_tsaccellboard6temperature_group_mux_2 {
     float cell11 = 1;
     float cell12 = 2;
-    float cell14 = 3;
-    float cell15 = 4;
+    float cell13 = 3;
+    float cell14 = 4;
+    float cell15 = 5;
 }
 
 message bms_tsaccellboard6temperature_group_mux_3 {
@@ -952,8 +954,9 @@ message bms_tsaccellboard2temperature_group_mux_1 {
 message bms_tsaccellboard2temperature_group_mux_2 {
     float cell11 = 1;
     float cell12 = 2;
-    float cell14 = 3;
-    float cell15 = 4;
+    float cell13 = 3;
+    float cell14 = 4;
+    float cell15 = 5;
 }
 
 message bms_tsaccellboard2temperature_group_mux_3 {
@@ -1208,8 +1211,9 @@ message bms_tsaccellboard3temperature_group_mux_1 {
 message bms_tsaccellboard3temperature_group_mux_2 {
     float cell11 = 1;
     float cell12 = 2;
-    float cell14 = 3;
-    float cell15 = 4;
+    float cell13 = 3;
+    float cell14 = 4;
+    float cell15 = 5;
 }
 
 message bms_tsaccellboard3temperature_group_mux_3 {
@@ -1779,8 +1783,9 @@ message bms_tsaccellboard4temperature_group_mux_1 {
 message bms_tsaccellboard4temperature_group_mux_2 {
     float cell11 = 1;
     float cell12 = 2;
-    float cell14 = 3;
-    float cell15 = 4;
+    float cell13 = 3;
+    float cell14 = 4;
+    float cell15 = 5;
 }
 
 message bms_tsaccellboard4temperature_group_mux_3 {
@@ -2077,8 +2082,9 @@ message bms_tsaccellboard5temperature_group_mux_1 {
 message bms_tsaccellboard5temperature_group_mux_2 {
     float cell11 = 1;
     float cell12 = 2;
-    float cell14 = 3;
-    float cell15 = 4;
+    float cell13 = 3;
+    float cell14 = 4;
+    float cell15 = 5;
 }
 
 message bms_tsaccellboard5temperature_group_mux_3 {

@@ -1314,8 +1314,9 @@ message primary_tsaccellboard1temperature_group_mux_1 {
 message primary_tsaccellboard1temperature_group_mux_2 {
     float cell11 = 1;
     float cell12 = 2;
-    float cell14 = 3;
-    float cell15 = 4;
+    float cell13 = 3;
+    float cell14 = 4;
+    float cell15 = 5;
 }
 
 message primary_tsaccellboard1temperature_group_mux_3 {
@@ -1407,8 +1408,9 @@ message primary_tsaccellboard2temperature_group_mux_1 {
 message primary_tsaccellboard2temperature_group_mux_2 {
     float cell11 = 1;
     float cell12 = 2;
-    float cell14 = 3;
-    float cell15 = 4;
+    float cell13 = 3;
+    float cell14 = 4;
+    float cell15 = 5;
 }
 
 message primary_tsaccellboard2temperature_group_mux_3 {
@@ -1500,8 +1502,9 @@ message primary_tsaccellboard3temperature_group_mux_1 {
 message primary_tsaccellboard3temperature_group_mux_2 {
     float cell11 = 1;
     float cell12 = 2;
-    float cell14 = 3;
-    float cell15 = 4;
+    float cell13 = 3;
+    float cell14 = 4;
+    float cell15 = 5;
 }
 
 message primary_tsaccellboard3temperature_group_mux_3 {
@@ -1593,8 +1596,9 @@ message primary_tsaccellboard4temperature_group_mux_1 {
 message primary_tsaccellboard4temperature_group_mux_2 {
     float cell11 = 1;
     float cell12 = 2;
-    float cell14 = 3;
-    float cell15 = 4;
+    float cell13 = 3;
+    float cell14 = 4;
+    float cell15 = 5;
 }
 
 message primary_tsaccellboard4temperature_group_mux_3 {
@@ -1686,8 +1690,9 @@ message primary_tsaccellboard5temperature_group_mux_1 {
 message primary_tsaccellboard5temperature_group_mux_2 {
     float cell11 = 1;
     float cell12 = 2;
-    float cell14 = 3;
-    float cell15 = 4;
+    float cell13 = 3;
+    float cell14 = 4;
+    float cell15 = 5;
 }
 
 message primary_tsaccellboard5temperature_group_mux_3 {
@@ -1779,8 +1784,9 @@ message primary_tsaccellboard6temperature_group_mux_1 {
 message primary_tsaccellboard6temperature_group_mux_2 {
     float cell11 = 1;
     float cell12 = 2;
-    float cell14 = 3;
-    float cell15 = 4;
+    float cell13 = 3;
+    float cell14 = 4;
+    float cell15 = 5;
 }
 
 message primary_tsaccellboard6temperature_group_mux_3 {

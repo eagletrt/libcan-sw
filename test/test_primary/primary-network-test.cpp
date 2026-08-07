@@ -529,6 +529,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL10_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL11_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL12_MIN (-50.0f)
+#define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL14_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL15_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL16_MIN (-50.0f)
@@ -576,6 +577,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL10_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL11_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL12_MIN (-50.0f)
+#define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL14_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL15_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL16_MIN (-50.0f)
@@ -623,6 +625,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL10_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL11_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL12_MIN (-50.0f)
+#define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL14_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL15_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL16_MIN (-50.0f)
@@ -670,6 +673,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL10_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL11_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL12_MIN (-50.0f)
+#define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL14_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL15_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL16_MIN (-50.0f)
@@ -717,6 +721,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL10_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL11_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL12_MIN (-50.0f)
+#define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL14_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL15_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL16_MIN (-50.0f)
@@ -764,6 +769,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL10_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL11_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL12_MIN (-50.0f)
+#define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL14_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL15_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL16_MIN (-50.0f)
@@ -1678,6 +1684,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL10_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL11_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL12_MAX (125.0f)
+#define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL14_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL15_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL16_MAX (125.0f)
@@ -1725,6 +1732,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL10_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL11_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL12_MAX (125.0f)
+#define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL14_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL15_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL16_MAX (125.0f)
@@ -1772,6 +1780,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL10_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL11_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL12_MAX (125.0f)
+#define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL14_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL15_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL16_MAX (125.0f)
@@ -1819,6 +1828,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL10_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL11_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL12_MAX (125.0f)
+#define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL14_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL15_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL16_MAX (125.0f)
@@ -1866,6 +1876,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL10_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL11_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL12_MAX (125.0f)
+#define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL14_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL15_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL16_MAX (125.0f)
@@ -1913,6 +1924,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL10_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL11_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL12_MAX (125.0f)
+#define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL14_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL15_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL16_MAX (125.0f)
@@ -2597,6 +2609,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL10_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL11_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL12_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL14_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL15_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL16_TOLERANCE (0.101f)
@@ -2644,6 +2657,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL10_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL11_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL12_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL14_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL15_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL16_TOLERANCE (0.101f)
@@ -2691,6 +2705,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL10_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL11_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL12_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL14_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL15_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL16_TOLERANCE (0.101f)
@@ -2738,6 +2753,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL10_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL11_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL12_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL14_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL15_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL16_TOLERANCE (0.101f)
@@ -2785,6 +2801,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL10_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL11_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL12_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL14_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL15_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL16_TOLERANCE (0.101f)
@@ -2832,6 +2849,7 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL10_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL11_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL12_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL14_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL15_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL16_TOLERANCE (0.101f)
@@ -13349,6 +13367,36 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL12_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard1temperatureCell13EncodeDecodeMinimumTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard1temperature_cell13_decode(prv_tsaccellboard1temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_MIN)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_MIN,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard1temperatureCell13EncodeDecodeMaximumTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard1temperature_cell13_decode(prv_tsaccellboard1temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_MAX)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_MAX,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard1temperatureCell13EncodeDecodeUnderflowTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard1temperature_cell13_decode(prv_tsaccellboard1temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_MIN - 0.1f)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_MIN,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard1temperatureCell13EncodeDecodeOverflowTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard1temperature_cell13_decode(prv_tsaccellboard1temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_MAX + 0.1f)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_MAX,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard1temperatureCell13EncodeDecodeMiddleValueTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard1temperature_cell13_decode(prv_tsaccellboard1temperature_cell13_encode(37.5f)),
+                37.5f,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
      Tsaccellboard1temperatureCell14EncodeDecodeMinimumTestGroupMux2) {
     EXPECT_NEAR(prv_tsaccellboard1temperature_cell14_decode(prv_tsaccellboard1temperature_cell14_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL14_MIN)),
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL14_MIN,
@@ -14757,6 +14805,36 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
     EXPECT_NEAR(prv_tsaccellboard2temperature_cell12_decode(prv_tsaccellboard2temperature_cell12_encode(37.5f)),
                 37.5f,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL12_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard2temperatureCell13EncodeDecodeMinimumTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard2temperature_cell13_decode(prv_tsaccellboard2temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_MIN)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_MIN,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard2temperatureCell13EncodeDecodeMaximumTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard2temperature_cell13_decode(prv_tsaccellboard2temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_MAX)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_MAX,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard2temperatureCell13EncodeDecodeUnderflowTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard2temperature_cell13_decode(prv_tsaccellboard2temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_MIN - 0.1f)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_MIN,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard2temperatureCell13EncodeDecodeOverflowTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard2temperature_cell13_decode(prv_tsaccellboard2temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_MAX + 0.1f)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_MAX,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard2temperatureCell13EncodeDecodeMiddleValueTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard2temperature_cell13_decode(prv_tsaccellboard2temperature_cell13_encode(37.5f)),
+                37.5f,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      Tsaccellboard2temperatureCell14EncodeDecodeMinimumTestGroupMux2) {
@@ -16169,6 +16247,36 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL12_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard3temperatureCell13EncodeDecodeMinimumTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard3temperature_cell13_decode(prv_tsaccellboard3temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_MIN)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_MIN,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard3temperatureCell13EncodeDecodeMaximumTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard3temperature_cell13_decode(prv_tsaccellboard3temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_MAX)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_MAX,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard3temperatureCell13EncodeDecodeUnderflowTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard3temperature_cell13_decode(prv_tsaccellboard3temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_MIN - 0.1f)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_MIN,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard3temperatureCell13EncodeDecodeOverflowTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard3temperature_cell13_decode(prv_tsaccellboard3temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_MAX + 0.1f)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_MAX,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard3temperatureCell13EncodeDecodeMiddleValueTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard3temperature_cell13_decode(prv_tsaccellboard3temperature_cell13_encode(37.5f)),
+                37.5f,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
      Tsaccellboard3temperatureCell14EncodeDecodeMinimumTestGroupMux2) {
     EXPECT_NEAR(prv_tsaccellboard3temperature_cell14_decode(prv_tsaccellboard3temperature_cell14_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL14_MIN)),
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL14_MIN,
@@ -17577,6 +17685,36 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
     EXPECT_NEAR(prv_tsaccellboard4temperature_cell12_decode(prv_tsaccellboard4temperature_cell12_encode(37.5f)),
                 37.5f,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL12_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard4temperatureCell13EncodeDecodeMinimumTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard4temperature_cell13_decode(prv_tsaccellboard4temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_MIN)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_MIN,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard4temperatureCell13EncodeDecodeMaximumTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard4temperature_cell13_decode(prv_tsaccellboard4temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_MAX)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_MAX,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard4temperatureCell13EncodeDecodeUnderflowTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard4temperature_cell13_decode(prv_tsaccellboard4temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_MIN - 0.1f)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_MIN,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard4temperatureCell13EncodeDecodeOverflowTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard4temperature_cell13_decode(prv_tsaccellboard4temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_MAX + 0.1f)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_MAX,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard4temperatureCell13EncodeDecodeMiddleValueTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard4temperature_cell13_decode(prv_tsaccellboard4temperature_cell13_encode(37.5f)),
+                37.5f,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      Tsaccellboard4temperatureCell14EncodeDecodeMinimumTestGroupMux2) {
@@ -18989,6 +19127,36 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL12_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard5temperatureCell13EncodeDecodeMinimumTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard5temperature_cell13_decode(prv_tsaccellboard5temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_MIN)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_MIN,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard5temperatureCell13EncodeDecodeMaximumTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard5temperature_cell13_decode(prv_tsaccellboard5temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_MAX)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_MAX,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard5temperatureCell13EncodeDecodeUnderflowTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard5temperature_cell13_decode(prv_tsaccellboard5temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_MIN - 0.1f)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_MIN,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard5temperatureCell13EncodeDecodeOverflowTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard5temperature_cell13_decode(prv_tsaccellboard5temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_MAX + 0.1f)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_MAX,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard5temperatureCell13EncodeDecodeMiddleValueTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard5temperature_cell13_decode(prv_tsaccellboard5temperature_cell13_encode(37.5f)),
+                37.5f,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
      Tsaccellboard5temperatureCell14EncodeDecodeMinimumTestGroupMux2) {
     EXPECT_NEAR(prv_tsaccellboard5temperature_cell14_decode(prv_tsaccellboard5temperature_cell14_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL14_MIN)),
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL14_MIN,
@@ -20397,6 +20565,36 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
     EXPECT_NEAR(prv_tsaccellboard6temperature_cell12_decode(prv_tsaccellboard6temperature_cell12_encode(37.5f)),
                 37.5f,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL12_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard6temperatureCell13EncodeDecodeMinimumTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard6temperature_cell13_decode(prv_tsaccellboard6temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_MIN)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_MIN,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard6temperatureCell13EncodeDecodeMaximumTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard6temperature_cell13_decode(prv_tsaccellboard6temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_MAX)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_MAX,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard6temperatureCell13EncodeDecodeUnderflowTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard6temperature_cell13_decode(prv_tsaccellboard6temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_MIN - 0.1f)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_MIN,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard6temperatureCell13EncodeDecodeOverflowTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard6temperature_cell13_decode(prv_tsaccellboard6temperature_cell13_encode(PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_MAX + 0.1f)),
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_MAX,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     Tsaccellboard6temperatureCell13EncodeDecodeMiddleValueTestGroupMux2) {
+    EXPECT_NEAR(prv_tsaccellboard6temperature_cell13_decode(prv_tsaccellboard6temperature_cell13_encode(37.5f)),
+                37.5f,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      Tsaccellboard6temperatureCell14EncodeDecodeMinimumTestGroupMux2) {
@@ -46884,6 +47082,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL11_MIN;
     u1->tsaccellboard1temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL12_MIN;
+    u1->tsaccellboard1temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_MIN;
     u1->tsaccellboard1temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL14_MIN;
     u1->tsaccellboard1temperature.group_payload.mux_2.cell15 =
@@ -46903,6 +47103,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u1->tsaccellboard1temperature.group_payload.mux_2.cell12,
                 u2->tsaccellboard1temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u1->tsaccellboard1temperature.group_payload.mux_2.cell13,
+                u2->tsaccellboard1temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u1->tsaccellboard1temperature.group_payload.mux_2.cell14,
                 u2->tsaccellboard1temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL14_TOLERANCE);
@@ -46922,6 +47125,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL11_MAX;
     u1->tsaccellboard1temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL12_MAX;
+    u1->tsaccellboard1temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_MAX;
     u1->tsaccellboard1temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL14_MAX;
     u1->tsaccellboard1temperature.group_payload.mux_2.cell15 =
@@ -46941,6 +47146,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u1->tsaccellboard1temperature.group_payload.mux_2.cell12,
                 u2->tsaccellboard1temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u1->tsaccellboard1temperature.group_payload.mux_2.cell13,
+                u2->tsaccellboard1temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u1->tsaccellboard1temperature.group_payload.mux_2.cell14,
                 u2->tsaccellboard1temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL14_TOLERANCE);
@@ -46960,6 +47168,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL11_MIN - 0.1f;
     u1->tsaccellboard1temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL12_MIN - 0.1f;
+    u1->tsaccellboard1temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_MIN - 0.1f;
     u1->tsaccellboard1temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL14_MIN - 0.1f;
     u1->tsaccellboard1temperature.group_payload.mux_2.cell15 =
@@ -46979,6 +47189,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u2->tsaccellboard1temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL12_MIN,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u2->tsaccellboard1temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_MIN,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u2->tsaccellboard1temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL14_MIN,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL14_TOLERANCE);
@@ -46998,6 +47211,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL11_MAX + 0.1f;
     u1->tsaccellboard1temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL12_MAX + 0.1f;
+    u1->tsaccellboard1temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_MAX + 0.1f;
     u1->tsaccellboard1temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL14_MAX + 0.1f;
     u1->tsaccellboard1temperature.group_payload.mux_2.cell15 =
@@ -47017,6 +47232,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u2->tsaccellboard1temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL12_MAX,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u2->tsaccellboard1temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_MAX,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u2->tsaccellboard1temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL14_MAX,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL14_TOLERANCE);
@@ -47034,6 +47252,7 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     u1->tsaccellboard1temperature.group = 2;
     u1->tsaccellboard1temperature.group_payload.mux_2.cell11 = 37.5f;
     u1->tsaccellboard1temperature.group_payload.mux_2.cell12 = 37.5f;
+    u1->tsaccellboard1temperature.group_payload.mux_2.cell13 = 37.5f;
     u1->tsaccellboard1temperature.group_payload.mux_2.cell14 = 37.5f;
     u1->tsaccellboard1temperature.group_payload.mux_2.cell15 = 37.5f;
 
@@ -47051,6 +47270,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     EXPECT_NEAR(u1->tsaccellboard1temperature.group_payload.mux_2.cell12,
                 u2->tsaccellboard1temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u1->tsaccellboard1temperature.group_payload.mux_2.cell13,
+                u2->tsaccellboard1temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u1->tsaccellboard1temperature.group_payload.mux_2.cell14,
                 u2->tsaccellboard1temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL14_TOLERANCE);
@@ -48912,6 +49134,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL11_MIN;
     u1->tsaccellboard2temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL12_MIN;
+    u1->tsaccellboard2temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_MIN;
     u1->tsaccellboard2temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL14_MIN;
     u1->tsaccellboard2temperature.group_payload.mux_2.cell15 =
@@ -48931,6 +49155,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u1->tsaccellboard2temperature.group_payload.mux_2.cell12,
                 u2->tsaccellboard2temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u1->tsaccellboard2temperature.group_payload.mux_2.cell13,
+                u2->tsaccellboard2temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u1->tsaccellboard2temperature.group_payload.mux_2.cell14,
                 u2->tsaccellboard2temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL14_TOLERANCE);
@@ -48950,6 +49177,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL11_MAX;
     u1->tsaccellboard2temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL12_MAX;
+    u1->tsaccellboard2temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_MAX;
     u1->tsaccellboard2temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL14_MAX;
     u1->tsaccellboard2temperature.group_payload.mux_2.cell15 =
@@ -48969,6 +49198,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u1->tsaccellboard2temperature.group_payload.mux_2.cell12,
                 u2->tsaccellboard2temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u1->tsaccellboard2temperature.group_payload.mux_2.cell13,
+                u2->tsaccellboard2temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u1->tsaccellboard2temperature.group_payload.mux_2.cell14,
                 u2->tsaccellboard2temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL14_TOLERANCE);
@@ -48988,6 +49220,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL11_MIN - 0.1f;
     u1->tsaccellboard2temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL12_MIN - 0.1f;
+    u1->tsaccellboard2temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_MIN - 0.1f;
     u1->tsaccellboard2temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL14_MIN - 0.1f;
     u1->tsaccellboard2temperature.group_payload.mux_2.cell15 =
@@ -49007,6 +49241,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u2->tsaccellboard2temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL12_MIN,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u2->tsaccellboard2temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_MIN,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u2->tsaccellboard2temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL14_MIN,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL14_TOLERANCE);
@@ -49026,6 +49263,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL11_MAX + 0.1f;
     u1->tsaccellboard2temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL12_MAX + 0.1f;
+    u1->tsaccellboard2temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_MAX + 0.1f;
     u1->tsaccellboard2temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL14_MAX + 0.1f;
     u1->tsaccellboard2temperature.group_payload.mux_2.cell15 =
@@ -49045,6 +49284,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u2->tsaccellboard2temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL12_MAX,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u2->tsaccellboard2temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_MAX,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u2->tsaccellboard2temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL14_MAX,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL14_TOLERANCE);
@@ -49062,6 +49304,7 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     u1->tsaccellboard2temperature.group = 2;
     u1->tsaccellboard2temperature.group_payload.mux_2.cell11 = 37.5f;
     u1->tsaccellboard2temperature.group_payload.mux_2.cell12 = 37.5f;
+    u1->tsaccellboard2temperature.group_payload.mux_2.cell13 = 37.5f;
     u1->tsaccellboard2temperature.group_payload.mux_2.cell14 = 37.5f;
     u1->tsaccellboard2temperature.group_payload.mux_2.cell15 = 37.5f;
 
@@ -49079,6 +49322,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     EXPECT_NEAR(u1->tsaccellboard2temperature.group_payload.mux_2.cell12,
                 u2->tsaccellboard2temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u1->tsaccellboard2temperature.group_payload.mux_2.cell13,
+                u2->tsaccellboard2temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u1->tsaccellboard2temperature.group_payload.mux_2.cell14,
                 u2->tsaccellboard2temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL14_TOLERANCE);
@@ -50940,6 +51186,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL11_MIN;
     u1->tsaccellboard3temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL12_MIN;
+    u1->tsaccellboard3temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_MIN;
     u1->tsaccellboard3temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL14_MIN;
     u1->tsaccellboard3temperature.group_payload.mux_2.cell15 =
@@ -50959,6 +51207,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u1->tsaccellboard3temperature.group_payload.mux_2.cell12,
                 u2->tsaccellboard3temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u1->tsaccellboard3temperature.group_payload.mux_2.cell13,
+                u2->tsaccellboard3temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u1->tsaccellboard3temperature.group_payload.mux_2.cell14,
                 u2->tsaccellboard3temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL14_TOLERANCE);
@@ -50978,6 +51229,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL11_MAX;
     u1->tsaccellboard3temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL12_MAX;
+    u1->tsaccellboard3temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_MAX;
     u1->tsaccellboard3temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL14_MAX;
     u1->tsaccellboard3temperature.group_payload.mux_2.cell15 =
@@ -50997,6 +51250,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u1->tsaccellboard3temperature.group_payload.mux_2.cell12,
                 u2->tsaccellboard3temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u1->tsaccellboard3temperature.group_payload.mux_2.cell13,
+                u2->tsaccellboard3temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u1->tsaccellboard3temperature.group_payload.mux_2.cell14,
                 u2->tsaccellboard3temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL14_TOLERANCE);
@@ -51016,6 +51272,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL11_MIN - 0.1f;
     u1->tsaccellboard3temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL12_MIN - 0.1f;
+    u1->tsaccellboard3temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_MIN - 0.1f;
     u1->tsaccellboard3temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL14_MIN - 0.1f;
     u1->tsaccellboard3temperature.group_payload.mux_2.cell15 =
@@ -51035,6 +51293,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u2->tsaccellboard3temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL12_MIN,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u2->tsaccellboard3temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_MIN,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u2->tsaccellboard3temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL14_MIN,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL14_TOLERANCE);
@@ -51054,6 +51315,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL11_MAX + 0.1f;
     u1->tsaccellboard3temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL12_MAX + 0.1f;
+    u1->tsaccellboard3temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_MAX + 0.1f;
     u1->tsaccellboard3temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL14_MAX + 0.1f;
     u1->tsaccellboard3temperature.group_payload.mux_2.cell15 =
@@ -51073,6 +51336,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u2->tsaccellboard3temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL12_MAX,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u2->tsaccellboard3temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_MAX,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u2->tsaccellboard3temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL14_MAX,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL14_TOLERANCE);
@@ -51090,6 +51356,7 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     u1->tsaccellboard3temperature.group = 2;
     u1->tsaccellboard3temperature.group_payload.mux_2.cell11 = 37.5f;
     u1->tsaccellboard3temperature.group_payload.mux_2.cell12 = 37.5f;
+    u1->tsaccellboard3temperature.group_payload.mux_2.cell13 = 37.5f;
     u1->tsaccellboard3temperature.group_payload.mux_2.cell14 = 37.5f;
     u1->tsaccellboard3temperature.group_payload.mux_2.cell15 = 37.5f;
 
@@ -51107,6 +51374,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     EXPECT_NEAR(u1->tsaccellboard3temperature.group_payload.mux_2.cell12,
                 u2->tsaccellboard3temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u1->tsaccellboard3temperature.group_payload.mux_2.cell13,
+                u2->tsaccellboard3temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u1->tsaccellboard3temperature.group_payload.mux_2.cell14,
                 u2->tsaccellboard3temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL14_TOLERANCE);
@@ -52968,6 +53238,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL11_MIN;
     u1->tsaccellboard4temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL12_MIN;
+    u1->tsaccellboard4temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_MIN;
     u1->tsaccellboard4temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL14_MIN;
     u1->tsaccellboard4temperature.group_payload.mux_2.cell15 =
@@ -52987,6 +53259,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u1->tsaccellboard4temperature.group_payload.mux_2.cell12,
                 u2->tsaccellboard4temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u1->tsaccellboard4temperature.group_payload.mux_2.cell13,
+                u2->tsaccellboard4temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u1->tsaccellboard4temperature.group_payload.mux_2.cell14,
                 u2->tsaccellboard4temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL14_TOLERANCE);
@@ -53006,6 +53281,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL11_MAX;
     u1->tsaccellboard4temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL12_MAX;
+    u1->tsaccellboard4temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_MAX;
     u1->tsaccellboard4temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL14_MAX;
     u1->tsaccellboard4temperature.group_payload.mux_2.cell15 =
@@ -53025,6 +53302,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u1->tsaccellboard4temperature.group_payload.mux_2.cell12,
                 u2->tsaccellboard4temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u1->tsaccellboard4temperature.group_payload.mux_2.cell13,
+                u2->tsaccellboard4temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u1->tsaccellboard4temperature.group_payload.mux_2.cell14,
                 u2->tsaccellboard4temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL14_TOLERANCE);
@@ -53044,6 +53324,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL11_MIN - 0.1f;
     u1->tsaccellboard4temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL12_MIN - 0.1f;
+    u1->tsaccellboard4temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_MIN - 0.1f;
     u1->tsaccellboard4temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL14_MIN - 0.1f;
     u1->tsaccellboard4temperature.group_payload.mux_2.cell15 =
@@ -53063,6 +53345,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u2->tsaccellboard4temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL12_MIN,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u2->tsaccellboard4temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_MIN,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u2->tsaccellboard4temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL14_MIN,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL14_TOLERANCE);
@@ -53082,6 +53367,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL11_MAX + 0.1f;
     u1->tsaccellboard4temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL12_MAX + 0.1f;
+    u1->tsaccellboard4temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_MAX + 0.1f;
     u1->tsaccellboard4temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL14_MAX + 0.1f;
     u1->tsaccellboard4temperature.group_payload.mux_2.cell15 =
@@ -53101,6 +53388,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u2->tsaccellboard4temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL12_MAX,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u2->tsaccellboard4temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_MAX,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u2->tsaccellboard4temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL14_MAX,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL14_TOLERANCE);
@@ -53118,6 +53408,7 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     u1->tsaccellboard4temperature.group = 2;
     u1->tsaccellboard4temperature.group_payload.mux_2.cell11 = 37.5f;
     u1->tsaccellboard4temperature.group_payload.mux_2.cell12 = 37.5f;
+    u1->tsaccellboard4temperature.group_payload.mux_2.cell13 = 37.5f;
     u1->tsaccellboard4temperature.group_payload.mux_2.cell14 = 37.5f;
     u1->tsaccellboard4temperature.group_payload.mux_2.cell15 = 37.5f;
 
@@ -53135,6 +53426,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     EXPECT_NEAR(u1->tsaccellboard4temperature.group_payload.mux_2.cell12,
                 u2->tsaccellboard4temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u1->tsaccellboard4temperature.group_payload.mux_2.cell13,
+                u2->tsaccellboard4temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u1->tsaccellboard4temperature.group_payload.mux_2.cell14,
                 u2->tsaccellboard4temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL14_TOLERANCE);
@@ -54996,6 +55290,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL11_MIN;
     u1->tsaccellboard5temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL12_MIN;
+    u1->tsaccellboard5temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_MIN;
     u1->tsaccellboard5temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL14_MIN;
     u1->tsaccellboard5temperature.group_payload.mux_2.cell15 =
@@ -55015,6 +55311,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u1->tsaccellboard5temperature.group_payload.mux_2.cell12,
                 u2->tsaccellboard5temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u1->tsaccellboard5temperature.group_payload.mux_2.cell13,
+                u2->tsaccellboard5temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u1->tsaccellboard5temperature.group_payload.mux_2.cell14,
                 u2->tsaccellboard5temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL14_TOLERANCE);
@@ -55034,6 +55333,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL11_MAX;
     u1->tsaccellboard5temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL12_MAX;
+    u1->tsaccellboard5temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_MAX;
     u1->tsaccellboard5temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL14_MAX;
     u1->tsaccellboard5temperature.group_payload.mux_2.cell15 =
@@ -55053,6 +55354,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u1->tsaccellboard5temperature.group_payload.mux_2.cell12,
                 u2->tsaccellboard5temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u1->tsaccellboard5temperature.group_payload.mux_2.cell13,
+                u2->tsaccellboard5temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u1->tsaccellboard5temperature.group_payload.mux_2.cell14,
                 u2->tsaccellboard5temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL14_TOLERANCE);
@@ -55072,6 +55376,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL11_MIN - 0.1f;
     u1->tsaccellboard5temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL12_MIN - 0.1f;
+    u1->tsaccellboard5temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_MIN - 0.1f;
     u1->tsaccellboard5temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL14_MIN - 0.1f;
     u1->tsaccellboard5temperature.group_payload.mux_2.cell15 =
@@ -55091,6 +55397,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u2->tsaccellboard5temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL12_MIN,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u2->tsaccellboard5temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_MIN,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u2->tsaccellboard5temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL14_MIN,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL14_TOLERANCE);
@@ -55110,6 +55419,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL11_MAX + 0.1f;
     u1->tsaccellboard5temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL12_MAX + 0.1f;
+    u1->tsaccellboard5temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_MAX + 0.1f;
     u1->tsaccellboard5temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL14_MAX + 0.1f;
     u1->tsaccellboard5temperature.group_payload.mux_2.cell15 =
@@ -55129,6 +55440,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u2->tsaccellboard5temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL12_MAX,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u2->tsaccellboard5temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_MAX,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u2->tsaccellboard5temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL14_MAX,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL14_TOLERANCE);
@@ -55146,6 +55460,7 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     u1->tsaccellboard5temperature.group = 2;
     u1->tsaccellboard5temperature.group_payload.mux_2.cell11 = 37.5f;
     u1->tsaccellboard5temperature.group_payload.mux_2.cell12 = 37.5f;
+    u1->tsaccellboard5temperature.group_payload.mux_2.cell13 = 37.5f;
     u1->tsaccellboard5temperature.group_payload.mux_2.cell14 = 37.5f;
     u1->tsaccellboard5temperature.group_payload.mux_2.cell15 = 37.5f;
 
@@ -55163,6 +55478,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     EXPECT_NEAR(u1->tsaccellboard5temperature.group_payload.mux_2.cell12,
                 u2->tsaccellboard5temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u1->tsaccellboard5temperature.group_payload.mux_2.cell13,
+                u2->tsaccellboard5temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u1->tsaccellboard5temperature.group_payload.mux_2.cell14,
                 u2->tsaccellboard5temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL14_TOLERANCE);
@@ -57024,6 +57342,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL11_MIN;
     u1->tsaccellboard6temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL12_MIN;
+    u1->tsaccellboard6temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_MIN;
     u1->tsaccellboard6temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL14_MIN;
     u1->tsaccellboard6temperature.group_payload.mux_2.cell15 =
@@ -57043,6 +57363,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u1->tsaccellboard6temperature.group_payload.mux_2.cell12,
                 u2->tsaccellboard6temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u1->tsaccellboard6temperature.group_payload.mux_2.cell13,
+                u2->tsaccellboard6temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u1->tsaccellboard6temperature.group_payload.mux_2.cell14,
                 u2->tsaccellboard6temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL14_TOLERANCE);
@@ -57062,6 +57385,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL11_MAX;
     u1->tsaccellboard6temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL12_MAX;
+    u1->tsaccellboard6temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_MAX;
     u1->tsaccellboard6temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL14_MAX;
     u1->tsaccellboard6temperature.group_payload.mux_2.cell15 =
@@ -57081,6 +57406,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u1->tsaccellboard6temperature.group_payload.mux_2.cell12,
                 u2->tsaccellboard6temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u1->tsaccellboard6temperature.group_payload.mux_2.cell13,
+                u2->tsaccellboard6temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u1->tsaccellboard6temperature.group_payload.mux_2.cell14,
                 u2->tsaccellboard6temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL14_TOLERANCE);
@@ -57100,6 +57428,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL11_MIN - 0.1f;
     u1->tsaccellboard6temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL12_MIN - 0.1f;
+    u1->tsaccellboard6temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_MIN - 0.1f;
     u1->tsaccellboard6temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL14_MIN - 0.1f;
     u1->tsaccellboard6temperature.group_payload.mux_2.cell15 =
@@ -57119,6 +57449,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u2->tsaccellboard6temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL12_MIN,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u2->tsaccellboard6temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_MIN,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u2->tsaccellboard6temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL14_MIN,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL14_TOLERANCE);
@@ -57138,6 +57471,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL11_MAX + 0.1f;
     u1->tsaccellboard6temperature.group_payload.mux_2.cell12 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL12_MAX + 0.1f;
+    u1->tsaccellboard6temperature.group_payload.mux_2.cell13 =
+        PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_MAX + 0.1f;
     u1->tsaccellboard6temperature.group_payload.mux_2.cell14 =
         PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL14_MAX + 0.1f;
     u1->tsaccellboard6temperature.group_payload.mux_2.cell15 =
@@ -57157,6 +57492,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u2->tsaccellboard6temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL12_MAX,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u2->tsaccellboard6temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_MAX,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u2->tsaccellboard6temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL14_MAX,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL14_TOLERANCE);
@@ -57174,6 +57512,7 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     u1->tsaccellboard6temperature.group = 2;
     u1->tsaccellboard6temperature.group_payload.mux_2.cell11 = 37.5f;
     u1->tsaccellboard6temperature.group_payload.mux_2.cell12 = 37.5f;
+    u1->tsaccellboard6temperature.group_payload.mux_2.cell13 = 37.5f;
     u1->tsaccellboard6temperature.group_payload.mux_2.cell14 = 37.5f;
     u1->tsaccellboard6temperature.group_payload.mux_2.cell15 = 37.5f;
 
@@ -57191,6 +57530,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     EXPECT_NEAR(u1->tsaccellboard6temperature.group_payload.mux_2.cell12,
                 u2->tsaccellboard6temperature.group_payload.mux_2.cell12,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL12_TOLERANCE);
+    EXPECT_NEAR(u1->tsaccellboard6temperature.group_payload.mux_2.cell13,
+                u2->tsaccellboard6temperature.group_payload.mux_2.cell13,
+                PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL13_TOLERANCE);
     EXPECT_NEAR(u1->tsaccellboard6temperature.group_payload.mux_2.cell14,
                 u2->tsaccellboard6temperature.group_payload.mux_2.cell14,
                 PRIMARY_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL14_TOLERANCE);

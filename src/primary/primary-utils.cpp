@@ -1104,7 +1104,7 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[4], string_size, TSACMAINBOARDTEMPERATUREINFO_LINEARREGULATOR);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1TEMPERATURE:
-            if (fields_size < 48)
+            if (fields_size < 49)
                 return 1;
             snprintf(v[0], string_size, TSACCELLBOARD1TEMPERATURE_GROUP);
             snprintf(v[1], string_size, TSACCELLBOARD1TEMPERATURE_CELL1);
@@ -1119,44 +1119,45 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[10], string_size, TSACCELLBOARD1TEMPERATURE_CELL10);
             snprintf(v[11], string_size, TSACCELLBOARD1TEMPERATURE_CELL11);
             snprintf(v[12], string_size, TSACCELLBOARD1TEMPERATURE_CELL12);
-            snprintf(v[13], string_size, TSACCELLBOARD1TEMPERATURE_CELL14);
-            snprintf(v[14], string_size, TSACCELLBOARD1TEMPERATURE_CELL15);
-            snprintf(v[15], string_size, TSACCELLBOARD1TEMPERATURE_CELL16);
-            snprintf(v[16], string_size, TSACCELLBOARD1TEMPERATURE_CELL17);
-            snprintf(v[17], string_size, TSACCELLBOARD1TEMPERATURE_CELL18);
-            snprintf(v[18], string_size, TSACCELLBOARD1TEMPERATURE_CELL19);
-            snprintf(v[19], string_size, TSACCELLBOARD1TEMPERATURE_CELL20);
-            snprintf(v[20], string_size, TSACCELLBOARD1TEMPERATURE_CELL21);
-            snprintf(v[21], string_size, TSACCELLBOARD1TEMPERATURE_CELL22);
-            snprintf(v[22], string_size, TSACCELLBOARD1TEMPERATURE_CELL23);
-            snprintf(v[23], string_size, TSACCELLBOARD1TEMPERATURE_CELL24);
-            snprintf(v[24], string_size, TSACCELLBOARD1TEMPERATURE_CELL25);
-            snprintf(v[25], string_size, TSACCELLBOARD1TEMPERATURE_CELL26);
-            snprintf(v[26], string_size, TSACCELLBOARD1TEMPERATURE_CELL27);
-            snprintf(v[27], string_size, TSACCELLBOARD1TEMPERATURE_CELL28);
-            snprintf(v[28], string_size, TSACCELLBOARD1TEMPERATURE_CELL29);
-            snprintf(v[29], string_size, TSACCELLBOARD1TEMPERATURE_CELL30);
-            snprintf(v[30], string_size, TSACCELLBOARD1TEMPERATURE_CELL31);
-            snprintf(v[31], string_size, TSACCELLBOARD1TEMPERATURE_CELL32);
-            snprintf(v[32], string_size, TSACCELLBOARD1TEMPERATURE_CELL33);
-            snprintf(v[33], string_size, TSACCELLBOARD1TEMPERATURE_CELL34);
-            snprintf(v[34], string_size, TSACCELLBOARD1TEMPERATURE_CELL35);
-            snprintf(v[35], string_size, TSACCELLBOARD1TEMPERATURE_CELL36);
-            snprintf(v[36], string_size, TSACCELLBOARD1TEMPERATURE_CELL37);
-            snprintf(v[37], string_size, TSACCELLBOARD1TEMPERATURE_CELL38);
-            snprintf(v[38], string_size, TSACCELLBOARD1TEMPERATURE_CELL39);
-            snprintf(v[39], string_size, TSACCELLBOARD1TEMPERATURE_CELL40);
-            snprintf(v[40], string_size, TSACCELLBOARD1TEMPERATURE_CELL41);
-            snprintf(v[41], string_size, TSACCELLBOARD1TEMPERATURE_CELL42);
-            snprintf(v[42], string_size, TSACCELLBOARD1TEMPERATURE_CELL43);
-            snprintf(v[43], string_size, TSACCELLBOARD1TEMPERATURE_CELL44);
-            snprintf(v[44], string_size, TSACCELLBOARD1TEMPERATURE_CELL45);
-            snprintf(v[45], string_size, TSACCELLBOARD1TEMPERATURE_CELL46);
-            snprintf(v[46], string_size, TSACCELLBOARD1TEMPERATURE_CELL47);
-            snprintf(v[47], string_size, TSACCELLBOARD1TEMPERATURE_CELL48);
+            snprintf(v[13], string_size, TSACCELLBOARD1TEMPERATURE_CELL13);
+            snprintf(v[14], string_size, TSACCELLBOARD1TEMPERATURE_CELL14);
+            snprintf(v[15], string_size, TSACCELLBOARD1TEMPERATURE_CELL15);
+            snprintf(v[16], string_size, TSACCELLBOARD1TEMPERATURE_CELL16);
+            snprintf(v[17], string_size, TSACCELLBOARD1TEMPERATURE_CELL17);
+            snprintf(v[18], string_size, TSACCELLBOARD1TEMPERATURE_CELL18);
+            snprintf(v[19], string_size, TSACCELLBOARD1TEMPERATURE_CELL19);
+            snprintf(v[20], string_size, TSACCELLBOARD1TEMPERATURE_CELL20);
+            snprintf(v[21], string_size, TSACCELLBOARD1TEMPERATURE_CELL21);
+            snprintf(v[22], string_size, TSACCELLBOARD1TEMPERATURE_CELL22);
+            snprintf(v[23], string_size, TSACCELLBOARD1TEMPERATURE_CELL23);
+            snprintf(v[24], string_size, TSACCELLBOARD1TEMPERATURE_CELL24);
+            snprintf(v[25], string_size, TSACCELLBOARD1TEMPERATURE_CELL25);
+            snprintf(v[26], string_size, TSACCELLBOARD1TEMPERATURE_CELL26);
+            snprintf(v[27], string_size, TSACCELLBOARD1TEMPERATURE_CELL27);
+            snprintf(v[28], string_size, TSACCELLBOARD1TEMPERATURE_CELL28);
+            snprintf(v[29], string_size, TSACCELLBOARD1TEMPERATURE_CELL29);
+            snprintf(v[30], string_size, TSACCELLBOARD1TEMPERATURE_CELL30);
+            snprintf(v[31], string_size, TSACCELLBOARD1TEMPERATURE_CELL31);
+            snprintf(v[32], string_size, TSACCELLBOARD1TEMPERATURE_CELL32);
+            snprintf(v[33], string_size, TSACCELLBOARD1TEMPERATURE_CELL33);
+            snprintf(v[34], string_size, TSACCELLBOARD1TEMPERATURE_CELL34);
+            snprintf(v[35], string_size, TSACCELLBOARD1TEMPERATURE_CELL35);
+            snprintf(v[36], string_size, TSACCELLBOARD1TEMPERATURE_CELL36);
+            snprintf(v[37], string_size, TSACCELLBOARD1TEMPERATURE_CELL37);
+            snprintf(v[38], string_size, TSACCELLBOARD1TEMPERATURE_CELL38);
+            snprintf(v[39], string_size, TSACCELLBOARD1TEMPERATURE_CELL39);
+            snprintf(v[40], string_size, TSACCELLBOARD1TEMPERATURE_CELL40);
+            snprintf(v[41], string_size, TSACCELLBOARD1TEMPERATURE_CELL41);
+            snprintf(v[42], string_size, TSACCELLBOARD1TEMPERATURE_CELL42);
+            snprintf(v[43], string_size, TSACCELLBOARD1TEMPERATURE_CELL43);
+            snprintf(v[44], string_size, TSACCELLBOARD1TEMPERATURE_CELL44);
+            snprintf(v[45], string_size, TSACCELLBOARD1TEMPERATURE_CELL45);
+            snprintf(v[46], string_size, TSACCELLBOARD1TEMPERATURE_CELL46);
+            snprintf(v[47], string_size, TSACCELLBOARD1TEMPERATURE_CELL47);
+            snprintf(v[48], string_size, TSACCELLBOARD1TEMPERATURE_CELL48);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2TEMPERATURE:
-            if (fields_size < 48)
+            if (fields_size < 49)
                 return 1;
             snprintf(v[0], string_size, TSACCELLBOARD2TEMPERATURE_GROUP);
             snprintf(v[1], string_size, TSACCELLBOARD2TEMPERATURE_CELL1);
@@ -1171,44 +1172,45 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[10], string_size, TSACCELLBOARD2TEMPERATURE_CELL10);
             snprintf(v[11], string_size, TSACCELLBOARD2TEMPERATURE_CELL11);
             snprintf(v[12], string_size, TSACCELLBOARD2TEMPERATURE_CELL12);
-            snprintf(v[13], string_size, TSACCELLBOARD2TEMPERATURE_CELL14);
-            snprintf(v[14], string_size, TSACCELLBOARD2TEMPERATURE_CELL15);
-            snprintf(v[15], string_size, TSACCELLBOARD2TEMPERATURE_CELL16);
-            snprintf(v[16], string_size, TSACCELLBOARD2TEMPERATURE_CELL17);
-            snprintf(v[17], string_size, TSACCELLBOARD2TEMPERATURE_CELL18);
-            snprintf(v[18], string_size, TSACCELLBOARD2TEMPERATURE_CELL19);
-            snprintf(v[19], string_size, TSACCELLBOARD2TEMPERATURE_CELL20);
-            snprintf(v[20], string_size, TSACCELLBOARD2TEMPERATURE_CELL21);
-            snprintf(v[21], string_size, TSACCELLBOARD2TEMPERATURE_CELL22);
-            snprintf(v[22], string_size, TSACCELLBOARD2TEMPERATURE_CELL23);
-            snprintf(v[23], string_size, TSACCELLBOARD2TEMPERATURE_CELL24);
-            snprintf(v[24], string_size, TSACCELLBOARD2TEMPERATURE_CELL25);
-            snprintf(v[25], string_size, TSACCELLBOARD2TEMPERATURE_CELL26);
-            snprintf(v[26], string_size, TSACCELLBOARD2TEMPERATURE_CELL27);
-            snprintf(v[27], string_size, TSACCELLBOARD2TEMPERATURE_CELL28);
-            snprintf(v[28], string_size, TSACCELLBOARD2TEMPERATURE_CELL29);
-            snprintf(v[29], string_size, TSACCELLBOARD2TEMPERATURE_CELL30);
-            snprintf(v[30], string_size, TSACCELLBOARD2TEMPERATURE_CELL31);
-            snprintf(v[31], string_size, TSACCELLBOARD2TEMPERATURE_CELL32);
-            snprintf(v[32], string_size, TSACCELLBOARD2TEMPERATURE_CELL33);
-            snprintf(v[33], string_size, TSACCELLBOARD2TEMPERATURE_CELL34);
-            snprintf(v[34], string_size, TSACCELLBOARD2TEMPERATURE_CELL35);
-            snprintf(v[35], string_size, TSACCELLBOARD2TEMPERATURE_CELL36);
-            snprintf(v[36], string_size, TSACCELLBOARD2TEMPERATURE_CELL37);
-            snprintf(v[37], string_size, TSACCELLBOARD2TEMPERATURE_CELL38);
-            snprintf(v[38], string_size, TSACCELLBOARD2TEMPERATURE_CELL39);
-            snprintf(v[39], string_size, TSACCELLBOARD2TEMPERATURE_CELL40);
-            snprintf(v[40], string_size, TSACCELLBOARD2TEMPERATURE_CELL41);
-            snprintf(v[41], string_size, TSACCELLBOARD2TEMPERATURE_CELL42);
-            snprintf(v[42], string_size, TSACCELLBOARD2TEMPERATURE_CELL43);
-            snprintf(v[43], string_size, TSACCELLBOARD2TEMPERATURE_CELL44);
-            snprintf(v[44], string_size, TSACCELLBOARD2TEMPERATURE_CELL45);
-            snprintf(v[45], string_size, TSACCELLBOARD2TEMPERATURE_CELL46);
-            snprintf(v[46], string_size, TSACCELLBOARD2TEMPERATURE_CELL47);
-            snprintf(v[47], string_size, TSACCELLBOARD2TEMPERATURE_CELL48);
+            snprintf(v[13], string_size, TSACCELLBOARD2TEMPERATURE_CELL13);
+            snprintf(v[14], string_size, TSACCELLBOARD2TEMPERATURE_CELL14);
+            snprintf(v[15], string_size, TSACCELLBOARD2TEMPERATURE_CELL15);
+            snprintf(v[16], string_size, TSACCELLBOARD2TEMPERATURE_CELL16);
+            snprintf(v[17], string_size, TSACCELLBOARD2TEMPERATURE_CELL17);
+            snprintf(v[18], string_size, TSACCELLBOARD2TEMPERATURE_CELL18);
+            snprintf(v[19], string_size, TSACCELLBOARD2TEMPERATURE_CELL19);
+            snprintf(v[20], string_size, TSACCELLBOARD2TEMPERATURE_CELL20);
+            snprintf(v[21], string_size, TSACCELLBOARD2TEMPERATURE_CELL21);
+            snprintf(v[22], string_size, TSACCELLBOARD2TEMPERATURE_CELL22);
+            snprintf(v[23], string_size, TSACCELLBOARD2TEMPERATURE_CELL23);
+            snprintf(v[24], string_size, TSACCELLBOARD2TEMPERATURE_CELL24);
+            snprintf(v[25], string_size, TSACCELLBOARD2TEMPERATURE_CELL25);
+            snprintf(v[26], string_size, TSACCELLBOARD2TEMPERATURE_CELL26);
+            snprintf(v[27], string_size, TSACCELLBOARD2TEMPERATURE_CELL27);
+            snprintf(v[28], string_size, TSACCELLBOARD2TEMPERATURE_CELL28);
+            snprintf(v[29], string_size, TSACCELLBOARD2TEMPERATURE_CELL29);
+            snprintf(v[30], string_size, TSACCELLBOARD2TEMPERATURE_CELL30);
+            snprintf(v[31], string_size, TSACCELLBOARD2TEMPERATURE_CELL31);
+            snprintf(v[32], string_size, TSACCELLBOARD2TEMPERATURE_CELL32);
+            snprintf(v[33], string_size, TSACCELLBOARD2TEMPERATURE_CELL33);
+            snprintf(v[34], string_size, TSACCELLBOARD2TEMPERATURE_CELL34);
+            snprintf(v[35], string_size, TSACCELLBOARD2TEMPERATURE_CELL35);
+            snprintf(v[36], string_size, TSACCELLBOARD2TEMPERATURE_CELL36);
+            snprintf(v[37], string_size, TSACCELLBOARD2TEMPERATURE_CELL37);
+            snprintf(v[38], string_size, TSACCELLBOARD2TEMPERATURE_CELL38);
+            snprintf(v[39], string_size, TSACCELLBOARD2TEMPERATURE_CELL39);
+            snprintf(v[40], string_size, TSACCELLBOARD2TEMPERATURE_CELL40);
+            snprintf(v[41], string_size, TSACCELLBOARD2TEMPERATURE_CELL41);
+            snprintf(v[42], string_size, TSACCELLBOARD2TEMPERATURE_CELL42);
+            snprintf(v[43], string_size, TSACCELLBOARD2TEMPERATURE_CELL43);
+            snprintf(v[44], string_size, TSACCELLBOARD2TEMPERATURE_CELL44);
+            snprintf(v[45], string_size, TSACCELLBOARD2TEMPERATURE_CELL45);
+            snprintf(v[46], string_size, TSACCELLBOARD2TEMPERATURE_CELL46);
+            snprintf(v[47], string_size, TSACCELLBOARD2TEMPERATURE_CELL47);
+            snprintf(v[48], string_size, TSACCELLBOARD2TEMPERATURE_CELL48);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3TEMPERATURE:
-            if (fields_size < 48)
+            if (fields_size < 49)
                 return 1;
             snprintf(v[0], string_size, TSACCELLBOARD3TEMPERATURE_GROUP);
             snprintf(v[1], string_size, TSACCELLBOARD3TEMPERATURE_CELL1);
@@ -1223,44 +1225,45 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[10], string_size, TSACCELLBOARD3TEMPERATURE_CELL10);
             snprintf(v[11], string_size, TSACCELLBOARD3TEMPERATURE_CELL11);
             snprintf(v[12], string_size, TSACCELLBOARD3TEMPERATURE_CELL12);
-            snprintf(v[13], string_size, TSACCELLBOARD3TEMPERATURE_CELL14);
-            snprintf(v[14], string_size, TSACCELLBOARD3TEMPERATURE_CELL15);
-            snprintf(v[15], string_size, TSACCELLBOARD3TEMPERATURE_CELL16);
-            snprintf(v[16], string_size, TSACCELLBOARD3TEMPERATURE_CELL17);
-            snprintf(v[17], string_size, TSACCELLBOARD3TEMPERATURE_CELL18);
-            snprintf(v[18], string_size, TSACCELLBOARD3TEMPERATURE_CELL19);
-            snprintf(v[19], string_size, TSACCELLBOARD3TEMPERATURE_CELL20);
-            snprintf(v[20], string_size, TSACCELLBOARD3TEMPERATURE_CELL21);
-            snprintf(v[21], string_size, TSACCELLBOARD3TEMPERATURE_CELL22);
-            snprintf(v[22], string_size, TSACCELLBOARD3TEMPERATURE_CELL23);
-            snprintf(v[23], string_size, TSACCELLBOARD3TEMPERATURE_CELL24);
-            snprintf(v[24], string_size, TSACCELLBOARD3TEMPERATURE_CELL25);
-            snprintf(v[25], string_size, TSACCELLBOARD3TEMPERATURE_CELL26);
-            snprintf(v[26], string_size, TSACCELLBOARD3TEMPERATURE_CELL27);
-            snprintf(v[27], string_size, TSACCELLBOARD3TEMPERATURE_CELL28);
-            snprintf(v[28], string_size, TSACCELLBOARD3TEMPERATURE_CELL29);
-            snprintf(v[29], string_size, TSACCELLBOARD3TEMPERATURE_CELL30);
-            snprintf(v[30], string_size, TSACCELLBOARD3TEMPERATURE_CELL31);
-            snprintf(v[31], string_size, TSACCELLBOARD3TEMPERATURE_CELL32);
-            snprintf(v[32], string_size, TSACCELLBOARD3TEMPERATURE_CELL33);
-            snprintf(v[33], string_size, TSACCELLBOARD3TEMPERATURE_CELL34);
-            snprintf(v[34], string_size, TSACCELLBOARD3TEMPERATURE_CELL35);
-            snprintf(v[35], string_size, TSACCELLBOARD3TEMPERATURE_CELL36);
-            snprintf(v[36], string_size, TSACCELLBOARD3TEMPERATURE_CELL37);
-            snprintf(v[37], string_size, TSACCELLBOARD3TEMPERATURE_CELL38);
-            snprintf(v[38], string_size, TSACCELLBOARD3TEMPERATURE_CELL39);
-            snprintf(v[39], string_size, TSACCELLBOARD3TEMPERATURE_CELL40);
-            snprintf(v[40], string_size, TSACCELLBOARD3TEMPERATURE_CELL41);
-            snprintf(v[41], string_size, TSACCELLBOARD3TEMPERATURE_CELL42);
-            snprintf(v[42], string_size, TSACCELLBOARD3TEMPERATURE_CELL43);
-            snprintf(v[43], string_size, TSACCELLBOARD3TEMPERATURE_CELL44);
-            snprintf(v[44], string_size, TSACCELLBOARD3TEMPERATURE_CELL45);
-            snprintf(v[45], string_size, TSACCELLBOARD3TEMPERATURE_CELL46);
-            snprintf(v[46], string_size, TSACCELLBOARD3TEMPERATURE_CELL47);
-            snprintf(v[47], string_size, TSACCELLBOARD3TEMPERATURE_CELL48);
+            snprintf(v[13], string_size, TSACCELLBOARD3TEMPERATURE_CELL13);
+            snprintf(v[14], string_size, TSACCELLBOARD3TEMPERATURE_CELL14);
+            snprintf(v[15], string_size, TSACCELLBOARD3TEMPERATURE_CELL15);
+            snprintf(v[16], string_size, TSACCELLBOARD3TEMPERATURE_CELL16);
+            snprintf(v[17], string_size, TSACCELLBOARD3TEMPERATURE_CELL17);
+            snprintf(v[18], string_size, TSACCELLBOARD3TEMPERATURE_CELL18);
+            snprintf(v[19], string_size, TSACCELLBOARD3TEMPERATURE_CELL19);
+            snprintf(v[20], string_size, TSACCELLBOARD3TEMPERATURE_CELL20);
+            snprintf(v[21], string_size, TSACCELLBOARD3TEMPERATURE_CELL21);
+            snprintf(v[22], string_size, TSACCELLBOARD3TEMPERATURE_CELL22);
+            snprintf(v[23], string_size, TSACCELLBOARD3TEMPERATURE_CELL23);
+            snprintf(v[24], string_size, TSACCELLBOARD3TEMPERATURE_CELL24);
+            snprintf(v[25], string_size, TSACCELLBOARD3TEMPERATURE_CELL25);
+            snprintf(v[26], string_size, TSACCELLBOARD3TEMPERATURE_CELL26);
+            snprintf(v[27], string_size, TSACCELLBOARD3TEMPERATURE_CELL27);
+            snprintf(v[28], string_size, TSACCELLBOARD3TEMPERATURE_CELL28);
+            snprintf(v[29], string_size, TSACCELLBOARD3TEMPERATURE_CELL29);
+            snprintf(v[30], string_size, TSACCELLBOARD3TEMPERATURE_CELL30);
+            snprintf(v[31], string_size, TSACCELLBOARD3TEMPERATURE_CELL31);
+            snprintf(v[32], string_size, TSACCELLBOARD3TEMPERATURE_CELL32);
+            snprintf(v[33], string_size, TSACCELLBOARD3TEMPERATURE_CELL33);
+            snprintf(v[34], string_size, TSACCELLBOARD3TEMPERATURE_CELL34);
+            snprintf(v[35], string_size, TSACCELLBOARD3TEMPERATURE_CELL35);
+            snprintf(v[36], string_size, TSACCELLBOARD3TEMPERATURE_CELL36);
+            snprintf(v[37], string_size, TSACCELLBOARD3TEMPERATURE_CELL37);
+            snprintf(v[38], string_size, TSACCELLBOARD3TEMPERATURE_CELL38);
+            snprintf(v[39], string_size, TSACCELLBOARD3TEMPERATURE_CELL39);
+            snprintf(v[40], string_size, TSACCELLBOARD3TEMPERATURE_CELL40);
+            snprintf(v[41], string_size, TSACCELLBOARD3TEMPERATURE_CELL41);
+            snprintf(v[42], string_size, TSACCELLBOARD3TEMPERATURE_CELL42);
+            snprintf(v[43], string_size, TSACCELLBOARD3TEMPERATURE_CELL43);
+            snprintf(v[44], string_size, TSACCELLBOARD3TEMPERATURE_CELL44);
+            snprintf(v[45], string_size, TSACCELLBOARD3TEMPERATURE_CELL45);
+            snprintf(v[46], string_size, TSACCELLBOARD3TEMPERATURE_CELL46);
+            snprintf(v[47], string_size, TSACCELLBOARD3TEMPERATURE_CELL47);
+            snprintf(v[48], string_size, TSACCELLBOARD3TEMPERATURE_CELL48);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4TEMPERATURE:
-            if (fields_size < 48)
+            if (fields_size < 49)
                 return 1;
             snprintf(v[0], string_size, TSACCELLBOARD4TEMPERATURE_GROUP);
             snprintf(v[1], string_size, TSACCELLBOARD4TEMPERATURE_CELL1);
@@ -1275,44 +1278,45 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[10], string_size, TSACCELLBOARD4TEMPERATURE_CELL10);
             snprintf(v[11], string_size, TSACCELLBOARD4TEMPERATURE_CELL11);
             snprintf(v[12], string_size, TSACCELLBOARD4TEMPERATURE_CELL12);
-            snprintf(v[13], string_size, TSACCELLBOARD4TEMPERATURE_CELL14);
-            snprintf(v[14], string_size, TSACCELLBOARD4TEMPERATURE_CELL15);
-            snprintf(v[15], string_size, TSACCELLBOARD4TEMPERATURE_CELL16);
-            snprintf(v[16], string_size, TSACCELLBOARD4TEMPERATURE_CELL17);
-            snprintf(v[17], string_size, TSACCELLBOARD4TEMPERATURE_CELL18);
-            snprintf(v[18], string_size, TSACCELLBOARD4TEMPERATURE_CELL19);
-            snprintf(v[19], string_size, TSACCELLBOARD4TEMPERATURE_CELL20);
-            snprintf(v[20], string_size, TSACCELLBOARD4TEMPERATURE_CELL21);
-            snprintf(v[21], string_size, TSACCELLBOARD4TEMPERATURE_CELL22);
-            snprintf(v[22], string_size, TSACCELLBOARD4TEMPERATURE_CELL23);
-            snprintf(v[23], string_size, TSACCELLBOARD4TEMPERATURE_CELL24);
-            snprintf(v[24], string_size, TSACCELLBOARD4TEMPERATURE_CELL25);
-            snprintf(v[25], string_size, TSACCELLBOARD4TEMPERATURE_CELL26);
-            snprintf(v[26], string_size, TSACCELLBOARD4TEMPERATURE_CELL27);
-            snprintf(v[27], string_size, TSACCELLBOARD4TEMPERATURE_CELL28);
-            snprintf(v[28], string_size, TSACCELLBOARD4TEMPERATURE_CELL29);
-            snprintf(v[29], string_size, TSACCELLBOARD4TEMPERATURE_CELL30);
-            snprintf(v[30], string_size, TSACCELLBOARD4TEMPERATURE_CELL31);
-            snprintf(v[31], string_size, TSACCELLBOARD4TEMPERATURE_CELL32);
-            snprintf(v[32], string_size, TSACCELLBOARD4TEMPERATURE_CELL33);
-            snprintf(v[33], string_size, TSACCELLBOARD4TEMPERATURE_CELL34);
-            snprintf(v[34], string_size, TSACCELLBOARD4TEMPERATURE_CELL35);
-            snprintf(v[35], string_size, TSACCELLBOARD4TEMPERATURE_CELL36);
-            snprintf(v[36], string_size, TSACCELLBOARD4TEMPERATURE_CELL37);
-            snprintf(v[37], string_size, TSACCELLBOARD4TEMPERATURE_CELL38);
-            snprintf(v[38], string_size, TSACCELLBOARD4TEMPERATURE_CELL39);
-            snprintf(v[39], string_size, TSACCELLBOARD4TEMPERATURE_CELL40);
-            snprintf(v[40], string_size, TSACCELLBOARD4TEMPERATURE_CELL41);
-            snprintf(v[41], string_size, TSACCELLBOARD4TEMPERATURE_CELL42);
-            snprintf(v[42], string_size, TSACCELLBOARD4TEMPERATURE_CELL43);
-            snprintf(v[43], string_size, TSACCELLBOARD4TEMPERATURE_CELL44);
-            snprintf(v[44], string_size, TSACCELLBOARD4TEMPERATURE_CELL45);
-            snprintf(v[45], string_size, TSACCELLBOARD4TEMPERATURE_CELL46);
-            snprintf(v[46], string_size, TSACCELLBOARD4TEMPERATURE_CELL47);
-            snprintf(v[47], string_size, TSACCELLBOARD4TEMPERATURE_CELL48);
+            snprintf(v[13], string_size, TSACCELLBOARD4TEMPERATURE_CELL13);
+            snprintf(v[14], string_size, TSACCELLBOARD4TEMPERATURE_CELL14);
+            snprintf(v[15], string_size, TSACCELLBOARD4TEMPERATURE_CELL15);
+            snprintf(v[16], string_size, TSACCELLBOARD4TEMPERATURE_CELL16);
+            snprintf(v[17], string_size, TSACCELLBOARD4TEMPERATURE_CELL17);
+            snprintf(v[18], string_size, TSACCELLBOARD4TEMPERATURE_CELL18);
+            snprintf(v[19], string_size, TSACCELLBOARD4TEMPERATURE_CELL19);
+            snprintf(v[20], string_size, TSACCELLBOARD4TEMPERATURE_CELL20);
+            snprintf(v[21], string_size, TSACCELLBOARD4TEMPERATURE_CELL21);
+            snprintf(v[22], string_size, TSACCELLBOARD4TEMPERATURE_CELL22);
+            snprintf(v[23], string_size, TSACCELLBOARD4TEMPERATURE_CELL23);
+            snprintf(v[24], string_size, TSACCELLBOARD4TEMPERATURE_CELL24);
+            snprintf(v[25], string_size, TSACCELLBOARD4TEMPERATURE_CELL25);
+            snprintf(v[26], string_size, TSACCELLBOARD4TEMPERATURE_CELL26);
+            snprintf(v[27], string_size, TSACCELLBOARD4TEMPERATURE_CELL27);
+            snprintf(v[28], string_size, TSACCELLBOARD4TEMPERATURE_CELL28);
+            snprintf(v[29], string_size, TSACCELLBOARD4TEMPERATURE_CELL29);
+            snprintf(v[30], string_size, TSACCELLBOARD4TEMPERATURE_CELL30);
+            snprintf(v[31], string_size, TSACCELLBOARD4TEMPERATURE_CELL31);
+            snprintf(v[32], string_size, TSACCELLBOARD4TEMPERATURE_CELL32);
+            snprintf(v[33], string_size, TSACCELLBOARD4TEMPERATURE_CELL33);
+            snprintf(v[34], string_size, TSACCELLBOARD4TEMPERATURE_CELL34);
+            snprintf(v[35], string_size, TSACCELLBOARD4TEMPERATURE_CELL35);
+            snprintf(v[36], string_size, TSACCELLBOARD4TEMPERATURE_CELL36);
+            snprintf(v[37], string_size, TSACCELLBOARD4TEMPERATURE_CELL37);
+            snprintf(v[38], string_size, TSACCELLBOARD4TEMPERATURE_CELL38);
+            snprintf(v[39], string_size, TSACCELLBOARD4TEMPERATURE_CELL39);
+            snprintf(v[40], string_size, TSACCELLBOARD4TEMPERATURE_CELL40);
+            snprintf(v[41], string_size, TSACCELLBOARD4TEMPERATURE_CELL41);
+            snprintf(v[42], string_size, TSACCELLBOARD4TEMPERATURE_CELL42);
+            snprintf(v[43], string_size, TSACCELLBOARD4TEMPERATURE_CELL43);
+            snprintf(v[44], string_size, TSACCELLBOARD4TEMPERATURE_CELL44);
+            snprintf(v[45], string_size, TSACCELLBOARD4TEMPERATURE_CELL45);
+            snprintf(v[46], string_size, TSACCELLBOARD4TEMPERATURE_CELL46);
+            snprintf(v[47], string_size, TSACCELLBOARD4TEMPERATURE_CELL47);
+            snprintf(v[48], string_size, TSACCELLBOARD4TEMPERATURE_CELL48);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5TEMPERATURE:
-            if (fields_size < 48)
+            if (fields_size < 49)
                 return 1;
             snprintf(v[0], string_size, TSACCELLBOARD5TEMPERATURE_GROUP);
             snprintf(v[1], string_size, TSACCELLBOARD5TEMPERATURE_CELL1);
@@ -1327,44 +1331,45 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[10], string_size, TSACCELLBOARD5TEMPERATURE_CELL10);
             snprintf(v[11], string_size, TSACCELLBOARD5TEMPERATURE_CELL11);
             snprintf(v[12], string_size, TSACCELLBOARD5TEMPERATURE_CELL12);
-            snprintf(v[13], string_size, TSACCELLBOARD5TEMPERATURE_CELL14);
-            snprintf(v[14], string_size, TSACCELLBOARD5TEMPERATURE_CELL15);
-            snprintf(v[15], string_size, TSACCELLBOARD5TEMPERATURE_CELL16);
-            snprintf(v[16], string_size, TSACCELLBOARD5TEMPERATURE_CELL17);
-            snprintf(v[17], string_size, TSACCELLBOARD5TEMPERATURE_CELL18);
-            snprintf(v[18], string_size, TSACCELLBOARD5TEMPERATURE_CELL19);
-            snprintf(v[19], string_size, TSACCELLBOARD5TEMPERATURE_CELL20);
-            snprintf(v[20], string_size, TSACCELLBOARD5TEMPERATURE_CELL21);
-            snprintf(v[21], string_size, TSACCELLBOARD5TEMPERATURE_CELL22);
-            snprintf(v[22], string_size, TSACCELLBOARD5TEMPERATURE_CELL23);
-            snprintf(v[23], string_size, TSACCELLBOARD5TEMPERATURE_CELL24);
-            snprintf(v[24], string_size, TSACCELLBOARD5TEMPERATURE_CELL25);
-            snprintf(v[25], string_size, TSACCELLBOARD5TEMPERATURE_CELL26);
-            snprintf(v[26], string_size, TSACCELLBOARD5TEMPERATURE_CELL27);
-            snprintf(v[27], string_size, TSACCELLBOARD5TEMPERATURE_CELL28);
-            snprintf(v[28], string_size, TSACCELLBOARD5TEMPERATURE_CELL29);
-            snprintf(v[29], string_size, TSACCELLBOARD5TEMPERATURE_CELL30);
-            snprintf(v[30], string_size, TSACCELLBOARD5TEMPERATURE_CELL31);
-            snprintf(v[31], string_size, TSACCELLBOARD5TEMPERATURE_CELL32);
-            snprintf(v[32], string_size, TSACCELLBOARD5TEMPERATURE_CELL33);
-            snprintf(v[33], string_size, TSACCELLBOARD5TEMPERATURE_CELL34);
-            snprintf(v[34], string_size, TSACCELLBOARD5TEMPERATURE_CELL35);
-            snprintf(v[35], string_size, TSACCELLBOARD5TEMPERATURE_CELL36);
-            snprintf(v[36], string_size, TSACCELLBOARD5TEMPERATURE_CELL37);
-            snprintf(v[37], string_size, TSACCELLBOARD5TEMPERATURE_CELL38);
-            snprintf(v[38], string_size, TSACCELLBOARD5TEMPERATURE_CELL39);
-            snprintf(v[39], string_size, TSACCELLBOARD5TEMPERATURE_CELL40);
-            snprintf(v[40], string_size, TSACCELLBOARD5TEMPERATURE_CELL41);
-            snprintf(v[41], string_size, TSACCELLBOARD5TEMPERATURE_CELL42);
-            snprintf(v[42], string_size, TSACCELLBOARD5TEMPERATURE_CELL43);
-            snprintf(v[43], string_size, TSACCELLBOARD5TEMPERATURE_CELL44);
-            snprintf(v[44], string_size, TSACCELLBOARD5TEMPERATURE_CELL45);
-            snprintf(v[45], string_size, TSACCELLBOARD5TEMPERATURE_CELL46);
-            snprintf(v[46], string_size, TSACCELLBOARD5TEMPERATURE_CELL47);
-            snprintf(v[47], string_size, TSACCELLBOARD5TEMPERATURE_CELL48);
+            snprintf(v[13], string_size, TSACCELLBOARD5TEMPERATURE_CELL13);
+            snprintf(v[14], string_size, TSACCELLBOARD5TEMPERATURE_CELL14);
+            snprintf(v[15], string_size, TSACCELLBOARD5TEMPERATURE_CELL15);
+            snprintf(v[16], string_size, TSACCELLBOARD5TEMPERATURE_CELL16);
+            snprintf(v[17], string_size, TSACCELLBOARD5TEMPERATURE_CELL17);
+            snprintf(v[18], string_size, TSACCELLBOARD5TEMPERATURE_CELL18);
+            snprintf(v[19], string_size, TSACCELLBOARD5TEMPERATURE_CELL19);
+            snprintf(v[20], string_size, TSACCELLBOARD5TEMPERATURE_CELL20);
+            snprintf(v[21], string_size, TSACCELLBOARD5TEMPERATURE_CELL21);
+            snprintf(v[22], string_size, TSACCELLBOARD5TEMPERATURE_CELL22);
+            snprintf(v[23], string_size, TSACCELLBOARD5TEMPERATURE_CELL23);
+            snprintf(v[24], string_size, TSACCELLBOARD5TEMPERATURE_CELL24);
+            snprintf(v[25], string_size, TSACCELLBOARD5TEMPERATURE_CELL25);
+            snprintf(v[26], string_size, TSACCELLBOARD5TEMPERATURE_CELL26);
+            snprintf(v[27], string_size, TSACCELLBOARD5TEMPERATURE_CELL27);
+            snprintf(v[28], string_size, TSACCELLBOARD5TEMPERATURE_CELL28);
+            snprintf(v[29], string_size, TSACCELLBOARD5TEMPERATURE_CELL29);
+            snprintf(v[30], string_size, TSACCELLBOARD5TEMPERATURE_CELL30);
+            snprintf(v[31], string_size, TSACCELLBOARD5TEMPERATURE_CELL31);
+            snprintf(v[32], string_size, TSACCELLBOARD5TEMPERATURE_CELL32);
+            snprintf(v[33], string_size, TSACCELLBOARD5TEMPERATURE_CELL33);
+            snprintf(v[34], string_size, TSACCELLBOARD5TEMPERATURE_CELL34);
+            snprintf(v[35], string_size, TSACCELLBOARD5TEMPERATURE_CELL35);
+            snprintf(v[36], string_size, TSACCELLBOARD5TEMPERATURE_CELL36);
+            snprintf(v[37], string_size, TSACCELLBOARD5TEMPERATURE_CELL37);
+            snprintf(v[38], string_size, TSACCELLBOARD5TEMPERATURE_CELL38);
+            snprintf(v[39], string_size, TSACCELLBOARD5TEMPERATURE_CELL39);
+            snprintf(v[40], string_size, TSACCELLBOARD5TEMPERATURE_CELL40);
+            snprintf(v[41], string_size, TSACCELLBOARD5TEMPERATURE_CELL41);
+            snprintf(v[42], string_size, TSACCELLBOARD5TEMPERATURE_CELL42);
+            snprintf(v[43], string_size, TSACCELLBOARD5TEMPERATURE_CELL43);
+            snprintf(v[44], string_size, TSACCELLBOARD5TEMPERATURE_CELL44);
+            snprintf(v[45], string_size, TSACCELLBOARD5TEMPERATURE_CELL45);
+            snprintf(v[46], string_size, TSACCELLBOARD5TEMPERATURE_CELL46);
+            snprintf(v[47], string_size, TSACCELLBOARD5TEMPERATURE_CELL47);
+            snprintf(v[48], string_size, TSACCELLBOARD5TEMPERATURE_CELL48);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6TEMPERATURE:
-            if (fields_size < 48)
+            if (fields_size < 49)
                 return 1;
             snprintf(v[0], string_size, TSACCELLBOARD6TEMPERATURE_GROUP);
             snprintf(v[1], string_size, TSACCELLBOARD6TEMPERATURE_CELL1);
@@ -1379,41 +1384,42 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[10], string_size, TSACCELLBOARD6TEMPERATURE_CELL10);
             snprintf(v[11], string_size, TSACCELLBOARD6TEMPERATURE_CELL11);
             snprintf(v[12], string_size, TSACCELLBOARD6TEMPERATURE_CELL12);
-            snprintf(v[13], string_size, TSACCELLBOARD6TEMPERATURE_CELL14);
-            snprintf(v[14], string_size, TSACCELLBOARD6TEMPERATURE_CELL15);
-            snprintf(v[15], string_size, TSACCELLBOARD6TEMPERATURE_CELL16);
-            snprintf(v[16], string_size, TSACCELLBOARD6TEMPERATURE_CELL17);
-            snprintf(v[17], string_size, TSACCELLBOARD6TEMPERATURE_CELL18);
-            snprintf(v[18], string_size, TSACCELLBOARD6TEMPERATURE_CELL19);
-            snprintf(v[19], string_size, TSACCELLBOARD6TEMPERATURE_CELL20);
-            snprintf(v[20], string_size, TSACCELLBOARD6TEMPERATURE_CELL21);
-            snprintf(v[21], string_size, TSACCELLBOARD6TEMPERATURE_CELL22);
-            snprintf(v[22], string_size, TSACCELLBOARD6TEMPERATURE_CELL23);
-            snprintf(v[23], string_size, TSACCELLBOARD6TEMPERATURE_CELL24);
-            snprintf(v[24], string_size, TSACCELLBOARD6TEMPERATURE_CELL25);
-            snprintf(v[25], string_size, TSACCELLBOARD6TEMPERATURE_CELL26);
-            snprintf(v[26], string_size, TSACCELLBOARD6TEMPERATURE_CELL27);
-            snprintf(v[27], string_size, TSACCELLBOARD6TEMPERATURE_CELL28);
-            snprintf(v[28], string_size, TSACCELLBOARD6TEMPERATURE_CELL29);
-            snprintf(v[29], string_size, TSACCELLBOARD6TEMPERATURE_CELL30);
-            snprintf(v[30], string_size, TSACCELLBOARD6TEMPERATURE_CELL31);
-            snprintf(v[31], string_size, TSACCELLBOARD6TEMPERATURE_CELL32);
-            snprintf(v[32], string_size, TSACCELLBOARD6TEMPERATURE_CELL33);
-            snprintf(v[33], string_size, TSACCELLBOARD6TEMPERATURE_CELL34);
-            snprintf(v[34], string_size, TSACCELLBOARD6TEMPERATURE_CELL35);
-            snprintf(v[35], string_size, TSACCELLBOARD6TEMPERATURE_CELL36);
-            snprintf(v[36], string_size, TSACCELLBOARD6TEMPERATURE_CELL37);
-            snprintf(v[37], string_size, TSACCELLBOARD6TEMPERATURE_CELL38);
-            snprintf(v[38], string_size, TSACCELLBOARD6TEMPERATURE_CELL39);
-            snprintf(v[39], string_size, TSACCELLBOARD6TEMPERATURE_CELL40);
-            snprintf(v[40], string_size, TSACCELLBOARD6TEMPERATURE_CELL41);
-            snprintf(v[41], string_size, TSACCELLBOARD6TEMPERATURE_CELL42);
-            snprintf(v[42], string_size, TSACCELLBOARD6TEMPERATURE_CELL43);
-            snprintf(v[43], string_size, TSACCELLBOARD6TEMPERATURE_CELL44);
-            snprintf(v[44], string_size, TSACCELLBOARD6TEMPERATURE_CELL45);
-            snprintf(v[45], string_size, TSACCELLBOARD6TEMPERATURE_CELL46);
-            snprintf(v[46], string_size, TSACCELLBOARD6TEMPERATURE_CELL47);
-            snprintf(v[47], string_size, TSACCELLBOARD6TEMPERATURE_CELL48);
+            snprintf(v[13], string_size, TSACCELLBOARD6TEMPERATURE_CELL13);
+            snprintf(v[14], string_size, TSACCELLBOARD6TEMPERATURE_CELL14);
+            snprintf(v[15], string_size, TSACCELLBOARD6TEMPERATURE_CELL15);
+            snprintf(v[16], string_size, TSACCELLBOARD6TEMPERATURE_CELL16);
+            snprintf(v[17], string_size, TSACCELLBOARD6TEMPERATURE_CELL17);
+            snprintf(v[18], string_size, TSACCELLBOARD6TEMPERATURE_CELL18);
+            snprintf(v[19], string_size, TSACCELLBOARD6TEMPERATURE_CELL19);
+            snprintf(v[20], string_size, TSACCELLBOARD6TEMPERATURE_CELL20);
+            snprintf(v[21], string_size, TSACCELLBOARD6TEMPERATURE_CELL21);
+            snprintf(v[22], string_size, TSACCELLBOARD6TEMPERATURE_CELL22);
+            snprintf(v[23], string_size, TSACCELLBOARD6TEMPERATURE_CELL23);
+            snprintf(v[24], string_size, TSACCELLBOARD6TEMPERATURE_CELL24);
+            snprintf(v[25], string_size, TSACCELLBOARD6TEMPERATURE_CELL25);
+            snprintf(v[26], string_size, TSACCELLBOARD6TEMPERATURE_CELL26);
+            snprintf(v[27], string_size, TSACCELLBOARD6TEMPERATURE_CELL27);
+            snprintf(v[28], string_size, TSACCELLBOARD6TEMPERATURE_CELL28);
+            snprintf(v[29], string_size, TSACCELLBOARD6TEMPERATURE_CELL29);
+            snprintf(v[30], string_size, TSACCELLBOARD6TEMPERATURE_CELL30);
+            snprintf(v[31], string_size, TSACCELLBOARD6TEMPERATURE_CELL31);
+            snprintf(v[32], string_size, TSACCELLBOARD6TEMPERATURE_CELL32);
+            snprintf(v[33], string_size, TSACCELLBOARD6TEMPERATURE_CELL33);
+            snprintf(v[34], string_size, TSACCELLBOARD6TEMPERATURE_CELL34);
+            snprintf(v[35], string_size, TSACCELLBOARD6TEMPERATURE_CELL35);
+            snprintf(v[36], string_size, TSACCELLBOARD6TEMPERATURE_CELL36);
+            snprintf(v[37], string_size, TSACCELLBOARD6TEMPERATURE_CELL37);
+            snprintf(v[38], string_size, TSACCELLBOARD6TEMPERATURE_CELL38);
+            snprintf(v[39], string_size, TSACCELLBOARD6TEMPERATURE_CELL39);
+            snprintf(v[40], string_size, TSACCELLBOARD6TEMPERATURE_CELL40);
+            snprintf(v[41], string_size, TSACCELLBOARD6TEMPERATURE_CELL41);
+            snprintf(v[42], string_size, TSACCELLBOARD6TEMPERATURE_CELL42);
+            snprintf(v[43], string_size, TSACCELLBOARD6TEMPERATURE_CELL43);
+            snprintf(v[44], string_size, TSACCELLBOARD6TEMPERATURE_CELL44);
+            snprintf(v[45], string_size, TSACCELLBOARD6TEMPERATURE_CELL45);
+            snprintf(v[46], string_size, TSACCELLBOARD6TEMPERATURE_CELL46);
+            snprintf(v[47], string_size, TSACCELLBOARD6TEMPERATURE_CELL47);
+            snprintf(v[48], string_size, TSACCELLBOARD6TEMPERATURE_CELL48);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCOOLINGTEMPERATURE1:
             if (fields_size < 4)
@@ -5700,6 +5706,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
             float r_cell10;
             float r_cell11;
             float r_cell12;
+            float r_cell13;
             float r_cell14;
             float r_cell15;
             float r_cell16;
@@ -5788,6 +5795,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    "%f,"
                    "%f,"
                    "%f,"
+                   "%f,"
                    "%n",
                    &r_cell1,
                    &r_cell2,
@@ -5801,6 +5809,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    &r_cell10,
                    &r_cell11,
                    &r_cell12,
+                   &r_cell13,
                    &r_cell14,
                    &r_cell15,
                    &r_cell16,
@@ -5861,6 +5870,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                 case 2: {
                     tmp.tsaccellboard1temperature.group_payload.mux_2.cell11 = (float)r_cell11;
                     tmp.tsaccellboard1temperature.group_payload.mux_2.cell12 = (float)r_cell12;
+                    tmp.tsaccellboard1temperature.group_payload.mux_2.cell13 = (float)r_cell13;
                     tmp.tsaccellboard1temperature.group_payload.mux_2.cell14 = (float)r_cell14;
                     tmp.tsaccellboard1temperature.group_payload.mux_2.cell15 = (float)r_cell15;
 
@@ -5956,6 +5966,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
             float r_cell10;
             float r_cell11;
             float r_cell12;
+            float r_cell13;
             float r_cell14;
             float r_cell15;
             float r_cell16;
@@ -6044,6 +6055,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    "%f,"
                    "%f,"
                    "%f,"
+                   "%f,"
                    "%n",
                    &r_cell1,
                    &r_cell2,
@@ -6057,6 +6069,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    &r_cell10,
                    &r_cell11,
                    &r_cell12,
+                   &r_cell13,
                    &r_cell14,
                    &r_cell15,
                    &r_cell16,
@@ -6117,6 +6130,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                 case 2: {
                     tmp.tsaccellboard2temperature.group_payload.mux_2.cell11 = (float)r_cell11;
                     tmp.tsaccellboard2temperature.group_payload.mux_2.cell12 = (float)r_cell12;
+                    tmp.tsaccellboard2temperature.group_payload.mux_2.cell13 = (float)r_cell13;
                     tmp.tsaccellboard2temperature.group_payload.mux_2.cell14 = (float)r_cell14;
                     tmp.tsaccellboard2temperature.group_payload.mux_2.cell15 = (float)r_cell15;
 
@@ -6212,6 +6226,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
             float r_cell10;
             float r_cell11;
             float r_cell12;
+            float r_cell13;
             float r_cell14;
             float r_cell15;
             float r_cell16;
@@ -6300,6 +6315,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    "%f,"
                    "%f,"
                    "%f,"
+                   "%f,"
                    "%n",
                    &r_cell1,
                    &r_cell2,
@@ -6313,6 +6329,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    &r_cell10,
                    &r_cell11,
                    &r_cell12,
+                   &r_cell13,
                    &r_cell14,
                    &r_cell15,
                    &r_cell16,
@@ -6373,6 +6390,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                 case 2: {
                     tmp.tsaccellboard3temperature.group_payload.mux_2.cell11 = (float)r_cell11;
                     tmp.tsaccellboard3temperature.group_payload.mux_2.cell12 = (float)r_cell12;
+                    tmp.tsaccellboard3temperature.group_payload.mux_2.cell13 = (float)r_cell13;
                     tmp.tsaccellboard3temperature.group_payload.mux_2.cell14 = (float)r_cell14;
                     tmp.tsaccellboard3temperature.group_payload.mux_2.cell15 = (float)r_cell15;
 
@@ -6468,6 +6486,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
             float r_cell10;
             float r_cell11;
             float r_cell12;
+            float r_cell13;
             float r_cell14;
             float r_cell15;
             float r_cell16;
@@ -6556,6 +6575,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    "%f,"
                    "%f,"
                    "%f,"
+                   "%f,"
                    "%n",
                    &r_cell1,
                    &r_cell2,
@@ -6569,6 +6589,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    &r_cell10,
                    &r_cell11,
                    &r_cell12,
+                   &r_cell13,
                    &r_cell14,
                    &r_cell15,
                    &r_cell16,
@@ -6629,6 +6650,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                 case 2: {
                     tmp.tsaccellboard4temperature.group_payload.mux_2.cell11 = (float)r_cell11;
                     tmp.tsaccellboard4temperature.group_payload.mux_2.cell12 = (float)r_cell12;
+                    tmp.tsaccellboard4temperature.group_payload.mux_2.cell13 = (float)r_cell13;
                     tmp.tsaccellboard4temperature.group_payload.mux_2.cell14 = (float)r_cell14;
                     tmp.tsaccellboard4temperature.group_payload.mux_2.cell15 = (float)r_cell15;
 
@@ -6724,6 +6746,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
             float r_cell10;
             float r_cell11;
             float r_cell12;
+            float r_cell13;
             float r_cell14;
             float r_cell15;
             float r_cell16;
@@ -6812,6 +6835,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    "%f,"
                    "%f,"
                    "%f,"
+                   "%f,"
                    "%n",
                    &r_cell1,
                    &r_cell2,
@@ -6825,6 +6849,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    &r_cell10,
                    &r_cell11,
                    &r_cell12,
+                   &r_cell13,
                    &r_cell14,
                    &r_cell15,
                    &r_cell16,
@@ -6885,6 +6910,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                 case 2: {
                     tmp.tsaccellboard5temperature.group_payload.mux_2.cell11 = (float)r_cell11;
                     tmp.tsaccellboard5temperature.group_payload.mux_2.cell12 = (float)r_cell12;
+                    tmp.tsaccellboard5temperature.group_payload.mux_2.cell13 = (float)r_cell13;
                     tmp.tsaccellboard5temperature.group_payload.mux_2.cell14 = (float)r_cell14;
                     tmp.tsaccellboard5temperature.group_payload.mux_2.cell15 = (float)r_cell15;
 
@@ -6980,6 +7006,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
             float r_cell10;
             float r_cell11;
             float r_cell12;
+            float r_cell13;
             float r_cell14;
             float r_cell15;
             float r_cell16;
@@ -7068,6 +7095,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    "%f,"
                    "%f,"
                    "%f,"
+                   "%f,"
                    "%n",
                    &r_cell1,
                    &r_cell2,
@@ -7081,6 +7109,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    &r_cell10,
                    &r_cell11,
                    &r_cell12,
+                   &r_cell13,
                    &r_cell14,
                    &r_cell15,
                    &r_cell16,
@@ -7141,6 +7170,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                 case 2: {
                     tmp.tsaccellboard6temperature.group_payload.mux_2.cell11 = (float)r_cell11;
                     tmp.tsaccellboard6temperature.group_payload.mux_2.cell12 = (float)r_cell12;
+                    tmp.tsaccellboard6temperature.group_payload.mux_2.cell13 = (float)r_cell13;
                     tmp.tsaccellboard6temperature.group_payload.mux_2.cell14 = (float)r_cell14;
                     tmp.tsaccellboard6temperature.group_payload.mux_2.cell15 = (float)r_cell15;
 
@@ -9489,17 +9519,17 @@ int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDTEMPERATUREINFO:
             return 5;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1TEMPERATURE:
-            return 48;
+            return 49;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2TEMPERATURE:
-            return 48;
+            return 49;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3TEMPERATURE:
-            return 48;
+            return 49;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4TEMPERATURE:
-            return 48;
+            return 49;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5TEMPERATURE:
-            return 48;
+            return 49;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6TEMPERATURE:
-            return 48;
+            return 49;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCOOLINGTEMPERATURE1:
             return 4;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCOOLINGTEMPERATURE2:
@@ -10544,7 +10574,7 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[4] = e_primary_float;
             return 5;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1TEMPERATURE:
-            if (fields_types_size < 48)
+            if (fields_types_size < 49)
                 return 0;
             fields_types[0] = e_primary_float;
             fields_types[1] = e_primary_float;
@@ -10593,10 +10623,11 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[44] = e_primary_float;
             fields_types[45] = e_primary_float;
             fields_types[46] = e_primary_float;
-            fields_types[47] = e_primary_uint8_t;
-            return 48;
+            fields_types[47] = e_primary_float;
+            fields_types[48] = e_primary_uint8_t;
+            return 49;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2TEMPERATURE:
-            if (fields_types_size < 48)
+            if (fields_types_size < 49)
                 return 0;
             fields_types[0] = e_primary_float;
             fields_types[1] = e_primary_float;
@@ -10645,10 +10676,11 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[44] = e_primary_float;
             fields_types[45] = e_primary_float;
             fields_types[46] = e_primary_float;
-            fields_types[47] = e_primary_uint8_t;
-            return 48;
+            fields_types[47] = e_primary_float;
+            fields_types[48] = e_primary_uint8_t;
+            return 49;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3TEMPERATURE:
-            if (fields_types_size < 48)
+            if (fields_types_size < 49)
                 return 0;
             fields_types[0] = e_primary_float;
             fields_types[1] = e_primary_float;
@@ -10697,10 +10729,11 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[44] = e_primary_float;
             fields_types[45] = e_primary_float;
             fields_types[46] = e_primary_float;
-            fields_types[47] = e_primary_uint8_t;
-            return 48;
+            fields_types[47] = e_primary_float;
+            fields_types[48] = e_primary_uint8_t;
+            return 49;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4TEMPERATURE:
-            if (fields_types_size < 48)
+            if (fields_types_size < 49)
                 return 0;
             fields_types[0] = e_primary_float;
             fields_types[1] = e_primary_float;
@@ -10749,10 +10782,11 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[44] = e_primary_float;
             fields_types[45] = e_primary_float;
             fields_types[46] = e_primary_float;
-            fields_types[47] = e_primary_uint8_t;
-            return 48;
+            fields_types[47] = e_primary_float;
+            fields_types[48] = e_primary_uint8_t;
+            return 49;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5TEMPERATURE:
-            if (fields_types_size < 48)
+            if (fields_types_size < 49)
                 return 0;
             fields_types[0] = e_primary_float;
             fields_types[1] = e_primary_float;
@@ -10801,10 +10835,11 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[44] = e_primary_float;
             fields_types[45] = e_primary_float;
             fields_types[46] = e_primary_float;
-            fields_types[47] = e_primary_uint8_t;
-            return 48;
+            fields_types[47] = e_primary_float;
+            fields_types[48] = e_primary_uint8_t;
+            return 49;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6TEMPERATURE:
-            if (fields_types_size < 48)
+            if (fields_types_size < 49)
                 return 0;
             fields_types[0] = e_primary_float;
             fields_types[1] = e_primary_float;
@@ -10853,8 +10888,9 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[44] = e_primary_float;
             fields_types[45] = e_primary_float;
             fields_types[46] = e_primary_float;
-            fields_types[47] = e_primary_uint8_t;
-            return 48;
+            fields_types[47] = e_primary_float;
+            fields_types[48] = e_primary_uint8_t;
+            return 49;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCOOLINGTEMPERATURE1:
             if (fields_types_size < 4)
                 return 0;
@@ -24134,6 +24170,8 @@ int primary_tsaccellboard1temperature_to_string(struct CanPrimaryTsaccellboard1t
         "%f"
         ","
         "%f"
+        ","
+        "%f"
         "",
 
 #ifdef LIBCAN_TIMESTAMP
@@ -24153,6 +24191,7 @@ int primary_tsaccellboard1temperature_to_string(struct CanPrimaryTsaccellboard1t
         (message.group_payload).mux_1.cell10,
         (message.group_payload).mux_2.cell11,
         (message.group_payload).mux_2.cell12,
+        (message.group_payload).mux_2.cell13,
         (message.group_payload).mux_2.cell14,
         (message.group_payload).mux_2.cell15,
         (message.group_payload).mux_3.cell16,
@@ -24293,6 +24332,8 @@ int primary_tsaccellboard1temperature_to_string_file(struct CanPrimaryTsaccellbo
         "%f"
         ","
         "%f"
+        ","
+        "%f"
         "",
 
 #ifdef LIBCAN_TIMESTAMP
@@ -24312,6 +24353,7 @@ int primary_tsaccellboard1temperature_to_string_file(struct CanPrimaryTsaccellbo
         (message.group_payload).mux_1.cell10,
         (message.group_payload).mux_2.cell11,
         (message.group_payload).mux_2.cell12,
+        (message.group_payload).mux_2.cell13,
         (message.group_payload).mux_2.cell14,
         (message.group_payload).mux_2.cell15,
         (message.group_payload).mux_3.cell16,
@@ -24383,6 +24425,8 @@ int primary_tsaccellboard1temperature_fields(char *buffer) {
         "cell11"
         ","
         "cell12"
+        ","
+        "cell13"
         ","
         "cell14"
         ","
@@ -24489,6 +24533,8 @@ int primary_tsaccellboard1temperature_fields_file(FILE *buffer) {
         "cell11"
         ","
         "cell12"
+        ","
+        "cell13"
         ","
         "cell14"
         ","
@@ -24664,6 +24710,8 @@ int primary_tsaccellboard2temperature_to_string(struct CanPrimaryTsaccellboard2t
         "%f"
         ","
         "%f"
+        ","
+        "%f"
         "",
 
 #ifdef LIBCAN_TIMESTAMP
@@ -24683,6 +24731,7 @@ int primary_tsaccellboard2temperature_to_string(struct CanPrimaryTsaccellboard2t
         (message.group_payload).mux_1.cell10,
         (message.group_payload).mux_2.cell11,
         (message.group_payload).mux_2.cell12,
+        (message.group_payload).mux_2.cell13,
         (message.group_payload).mux_2.cell14,
         (message.group_payload).mux_2.cell15,
         (message.group_payload).mux_3.cell16,
@@ -24823,6 +24872,8 @@ int primary_tsaccellboard2temperature_to_string_file(struct CanPrimaryTsaccellbo
         "%f"
         ","
         "%f"
+        ","
+        "%f"
         "",
 
 #ifdef LIBCAN_TIMESTAMP
@@ -24842,6 +24893,7 @@ int primary_tsaccellboard2temperature_to_string_file(struct CanPrimaryTsaccellbo
         (message.group_payload).mux_1.cell10,
         (message.group_payload).mux_2.cell11,
         (message.group_payload).mux_2.cell12,
+        (message.group_payload).mux_2.cell13,
         (message.group_payload).mux_2.cell14,
         (message.group_payload).mux_2.cell15,
         (message.group_payload).mux_3.cell16,
@@ -24913,6 +24965,8 @@ int primary_tsaccellboard2temperature_fields(char *buffer) {
         "cell11"
         ","
         "cell12"
+        ","
+        "cell13"
         ","
         "cell14"
         ","
@@ -25019,6 +25073,8 @@ int primary_tsaccellboard2temperature_fields_file(FILE *buffer) {
         "cell11"
         ","
         "cell12"
+        ","
+        "cell13"
         ","
         "cell14"
         ","
@@ -25194,6 +25250,8 @@ int primary_tsaccellboard3temperature_to_string(struct CanPrimaryTsaccellboard3t
         "%f"
         ","
         "%f"
+        ","
+        "%f"
         "",
 
 #ifdef LIBCAN_TIMESTAMP
@@ -25213,6 +25271,7 @@ int primary_tsaccellboard3temperature_to_string(struct CanPrimaryTsaccellboard3t
         (message.group_payload).mux_1.cell10,
         (message.group_payload).mux_2.cell11,
         (message.group_payload).mux_2.cell12,
+        (message.group_payload).mux_2.cell13,
         (message.group_payload).mux_2.cell14,
         (message.group_payload).mux_2.cell15,
         (message.group_payload).mux_3.cell16,
@@ -25353,6 +25412,8 @@ int primary_tsaccellboard3temperature_to_string_file(struct CanPrimaryTsaccellbo
         "%f"
         ","
         "%f"
+        ","
+        "%f"
         "",
 
 #ifdef LIBCAN_TIMESTAMP
@@ -25372,6 +25433,7 @@ int primary_tsaccellboard3temperature_to_string_file(struct CanPrimaryTsaccellbo
         (message.group_payload).mux_1.cell10,
         (message.group_payload).mux_2.cell11,
         (message.group_payload).mux_2.cell12,
+        (message.group_payload).mux_2.cell13,
         (message.group_payload).mux_2.cell14,
         (message.group_payload).mux_2.cell15,
         (message.group_payload).mux_3.cell16,
@@ -25443,6 +25505,8 @@ int primary_tsaccellboard3temperature_fields(char *buffer) {
         "cell11"
         ","
         "cell12"
+        ","
+        "cell13"
         ","
         "cell14"
         ","
@@ -25549,6 +25613,8 @@ int primary_tsaccellboard3temperature_fields_file(FILE *buffer) {
         "cell11"
         ","
         "cell12"
+        ","
+        "cell13"
         ","
         "cell14"
         ","
@@ -25724,6 +25790,8 @@ int primary_tsaccellboard4temperature_to_string(struct CanPrimaryTsaccellboard4t
         "%f"
         ","
         "%f"
+        ","
+        "%f"
         "",
 
 #ifdef LIBCAN_TIMESTAMP
@@ -25743,6 +25811,7 @@ int primary_tsaccellboard4temperature_to_string(struct CanPrimaryTsaccellboard4t
         (message.group_payload).mux_1.cell10,
         (message.group_payload).mux_2.cell11,
         (message.group_payload).mux_2.cell12,
+        (message.group_payload).mux_2.cell13,
         (message.group_payload).mux_2.cell14,
         (message.group_payload).mux_2.cell15,
         (message.group_payload).mux_3.cell16,
@@ -25883,6 +25952,8 @@ int primary_tsaccellboard4temperature_to_string_file(struct CanPrimaryTsaccellbo
         "%f"
         ","
         "%f"
+        ","
+        "%f"
         "",
 
 #ifdef LIBCAN_TIMESTAMP
@@ -25902,6 +25973,7 @@ int primary_tsaccellboard4temperature_to_string_file(struct CanPrimaryTsaccellbo
         (message.group_payload).mux_1.cell10,
         (message.group_payload).mux_2.cell11,
         (message.group_payload).mux_2.cell12,
+        (message.group_payload).mux_2.cell13,
         (message.group_payload).mux_2.cell14,
         (message.group_payload).mux_2.cell15,
         (message.group_payload).mux_3.cell16,
@@ -25973,6 +26045,8 @@ int primary_tsaccellboard4temperature_fields(char *buffer) {
         "cell11"
         ","
         "cell12"
+        ","
+        "cell13"
         ","
         "cell14"
         ","
@@ -26079,6 +26153,8 @@ int primary_tsaccellboard4temperature_fields_file(FILE *buffer) {
         "cell11"
         ","
         "cell12"
+        ","
+        "cell13"
         ","
         "cell14"
         ","
@@ -26254,6 +26330,8 @@ int primary_tsaccellboard5temperature_to_string(struct CanPrimaryTsaccellboard5t
         "%f"
         ","
         "%f"
+        ","
+        "%f"
         "",
 
 #ifdef LIBCAN_TIMESTAMP
@@ -26273,6 +26351,7 @@ int primary_tsaccellboard5temperature_to_string(struct CanPrimaryTsaccellboard5t
         (message.group_payload).mux_1.cell10,
         (message.group_payload).mux_2.cell11,
         (message.group_payload).mux_2.cell12,
+        (message.group_payload).mux_2.cell13,
         (message.group_payload).mux_2.cell14,
         (message.group_payload).mux_2.cell15,
         (message.group_payload).mux_3.cell16,
@@ -26413,6 +26492,8 @@ int primary_tsaccellboard5temperature_to_string_file(struct CanPrimaryTsaccellbo
         "%f"
         ","
         "%f"
+        ","
+        "%f"
         "",
 
 #ifdef LIBCAN_TIMESTAMP
@@ -26432,6 +26513,7 @@ int primary_tsaccellboard5temperature_to_string_file(struct CanPrimaryTsaccellbo
         (message.group_payload).mux_1.cell10,
         (message.group_payload).mux_2.cell11,
         (message.group_payload).mux_2.cell12,
+        (message.group_payload).mux_2.cell13,
         (message.group_payload).mux_2.cell14,
         (message.group_payload).mux_2.cell15,
         (message.group_payload).mux_3.cell16,
@@ -26503,6 +26585,8 @@ int primary_tsaccellboard5temperature_fields(char *buffer) {
         "cell11"
         ","
         "cell12"
+        ","
+        "cell13"
         ","
         "cell14"
         ","
@@ -26609,6 +26693,8 @@ int primary_tsaccellboard5temperature_fields_file(FILE *buffer) {
         "cell11"
         ","
         "cell12"
+        ","
+        "cell13"
         ","
         "cell14"
         ","
@@ -26784,6 +26870,8 @@ int primary_tsaccellboard6temperature_to_string(struct CanPrimaryTsaccellboard6t
         "%f"
         ","
         "%f"
+        ","
+        "%f"
         "",
 
 #ifdef LIBCAN_TIMESTAMP
@@ -26803,6 +26891,7 @@ int primary_tsaccellboard6temperature_to_string(struct CanPrimaryTsaccellboard6t
         (message.group_payload).mux_1.cell10,
         (message.group_payload).mux_2.cell11,
         (message.group_payload).mux_2.cell12,
+        (message.group_payload).mux_2.cell13,
         (message.group_payload).mux_2.cell14,
         (message.group_payload).mux_2.cell15,
         (message.group_payload).mux_3.cell16,
@@ -26943,6 +27032,8 @@ int primary_tsaccellboard6temperature_to_string_file(struct CanPrimaryTsaccellbo
         "%f"
         ","
         "%f"
+        ","
+        "%f"
         "",
 
 #ifdef LIBCAN_TIMESTAMP
@@ -26962,6 +27053,7 @@ int primary_tsaccellboard6temperature_to_string_file(struct CanPrimaryTsaccellbo
         (message.group_payload).mux_1.cell10,
         (message.group_payload).mux_2.cell11,
         (message.group_payload).mux_2.cell12,
+        (message.group_payload).mux_2.cell13,
         (message.group_payload).mux_2.cell14,
         (message.group_payload).mux_2.cell15,
         (message.group_payload).mux_3.cell16,
@@ -27033,6 +27125,8 @@ int primary_tsaccellboard6temperature_fields(char *buffer) {
         "cell11"
         ","
         "cell12"
+        ","
+        "cell13"
         ","
         "cell14"
         ","
@@ -27139,6 +27233,8 @@ int primary_tsaccellboard6temperature_fields_file(FILE *buffer) {
         "cell11"
         ","
         "cell12"
+        ","
+        "cell13"
         ","
         "cell14"
         ","

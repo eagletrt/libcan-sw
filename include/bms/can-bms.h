@@ -1216,6 +1216,15 @@ struct CAN_PACKING CanBmsTsaccellboard1temperatureGroupMux2 {
     float cell12;
 
     /*!
+ * \brief cell13
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: 0.0
+ */
+    float cell13;
+
+    /*!
  * \brief cell14
  *
  * \details None [degC]
@@ -1945,6 +1954,15 @@ struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux2 {
  *  Scale: 0.1, Offset: 0.0
  */
     float cell12;
+
+    /*!
+ * \brief cell13
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: 0.0
+ */
+    float cell13;
 
     /*!
  * \brief cell14
@@ -2678,6 +2696,15 @@ struct CAN_PACKING CanBmsTsaccellboard2temperatureGroupMux2 {
     float cell12;
 
     /*!
+ * \brief cell13
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: 0.0
+ */
+    float cell13;
+
+    /*!
  * \brief cell14
  *
  * \details None [degC]
@@ -3407,6 +3434,15 @@ struct CAN_PACKING CanBmsTsaccellboard3temperatureGroupMux2 {
  *  Scale: 0.1, Offset: 0.0
  */
     float cell12;
+
+    /*!
+ * \brief cell13
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: 0.0
+ */
+    float cell13;
 
     /*!
  * \brief cell14
@@ -5078,6 +5114,15 @@ struct CAN_PACKING CanBmsTsaccellboard4temperatureGroupMux2 {
     float cell12;
 
     /*!
+ * \brief cell13
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: 0.0
+ */
+    float cell13;
+
+    /*!
  * \brief cell14
  *
  * \details None [degC]
@@ -5807,6 +5852,15 @@ struct CAN_PACKING CanBmsTsaccellboard5temperatureGroupMux2 {
  *  Scale: 0.1, Offset: 0.0
  */
     float cell12;
+
+    /*!
+ * \brief cell13
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: 0.0
+ */
+    float cell13;
 
     /*!
  * \brief cell14
