@@ -14,214 +14,214 @@ extern "C" {
 #endif
 
 /* START */
-#define GENERALERRORBITS "GENERALERRORBITS"
+#define EPHORUSERROR "EPHORUSERROR"
 
-#define GENERALERRORBITS_ERR_CONTROLDISABLED "err_controldisabled"
-#define GENERALERRORBITS_ERR_LV_SUPPLY "err_lv_supply"
-#define GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE "err_inverter1_2_dc_undervoltage"
-#define GENERALERRORBITS_ERR_INVERTER3_4_DC_UNDERVOLTAGE "err_inverter3_4_dc_undervoltage"
-#define GENERALERRORBITS_ERR_INVERTER1_2_DC_OVERVOLTAGE "err_inverter1_2_dc_overvoltage"
-#define GENERALERRORBITS_ERR_INVERTER3_4_DC_OVERVOLTAGE "err_inverter3_4_dc_overvoltage"
-#define GENERALERRORBITS_ERR_INVERTER1_TIMEOUT_COMM "err_inverter1_timeout_comm"
-#define GENERALERRORBITS_ERR_INVERTER2_TIMEOUT_COMM "err_inverter2_timeout_comm"
-#define GENERALERRORBITS_ERR_INVERTER3_TIMEOUT_COMM "err_inverter3_timeout_comm"
-#define GENERALERRORBITS_ERR_INVERTER4_TIMEOUT_COMM "err_inverter4_timeout_comm"
-#define GENERALERRORBITS_ERR_INVERTER1_DISABLE_UNDER_LOAD "err_inverter1_disable_under_load"
-#define GENERALERRORBITS_ERR_INVERTER2_DISABLE_UNDER_LOAD "err_inverter2_disable_under_load"
-#define GENERALERRORBITS_ERR_INVERTER3_DISABLE_UNDER_LOAD "err_inverter3_disable_under_load"
-#define GENERALERRORBITS_ERR_INVERTER4_DISABLE_UNDER_LOAD "err_inverter4_disable_under_load"
-#define GENERALERRORBITS_ERR_INVERTER1_POSITION_SENSOR "err_inverter1_position_sensor"
-#define GENERALERRORBITS_ERR_INVERTER2_POSITION_SENSOR "err_inverter2_position_sensor"
-#define GENERALERRORBITS_ERR_INVERTER3_POSITION_SENSOR "err_inverter3_position_sensor"
-#define GENERALERRORBITS_ERR_INVERTER4_POSITION_SENSOR "err_inverter4_position_sensor"
-#define GENERALERRORBITS_ERR_INVERTER1_MOTORTEMPERATURE "err_inverter1_motortemperature"
-#define GENERALERRORBITS_ERR_INVERTER2_MOTORTEMPERATURE "err_inverter2_motortemperature"
-#define GENERALERRORBITS_ERR_INVERTER3_MOTORTEMPERATURE "err_inverter3_motortemperature"
-#define GENERALERRORBITS_ERR_INVERTER4_MOTORTEMPERATURE "err_inverter4_motortemperature"
-#define GENERALERRORBITS_ERR_INVERTER1_OVERTEMPERATURE "err_inverter1_overtemperature"
-#define GENERALERRORBITS_ERR_INVERTER2_OVERTEMPERATURE "err_inverter2_overtemperature"
-#define GENERALERRORBITS_ERR_INVERTER3_OVERTEMPERATURE "err_inverter3_overtemperature"
-#define GENERALERRORBITS_ERR_INVERTER4_OVERTEMPERATURE "err_inverter4_overtemperature"
-#define GENERALERRORBITS_ERR_INVERTER1_OVERSPEED "err_inverter1_overspeed"
-#define GENERALERRORBITS_ERR_INVERTER2_OVERSPEED "err_inverter2_overspeed"
-#define GENERALERRORBITS_ERR_INVERTER3_OVERSPEED "err_inverter3_overspeed"
-#define GENERALERRORBITS_ERR_INVERTER4_OVERSPEED "err_inverter4_overspeed"
-#define GENERALERRORBITS_ERR_INVERTER1_CONTROLERROR "err_inverter1_controlerror"
-#define GENERALERRORBITS_ERR_INVERTER2_CONTROLERROR "err_inverter2_controlerror"
-#define GENERALERRORBITS_ERR_INVERTER3_CONTROLERROR "err_inverter3_controlerror"
-#define GENERALERRORBITS_ERR_INVERTER4_CONTROLERROR "err_inverter4_controlerror"
-#define GENERALERRORBITS_ERR_INVERTER1_OVERCURRENT "err_inverter1_overcurrent"
-#define GENERALERRORBITS_ERR_INVERTER2_OVERCURRENT "err_inverter2_overcurrent"
-#define GENERALERRORBITS_ERR_INVERTER3_OVERCURRENT "err_inverter3_overcurrent"
-#define GENERALERRORBITS_ERR_INVERTER4_OVERCURRENT "err_inverter4_overcurrent"
-#define GENERALERRORBITS_ERR_INVERTER1_SHORT_CIRCUIT "err_inverter1_short_circuit"
-#define GENERALERRORBITS_ERR_INVERTER2_SHORT_CIRCUIT "err_inverter2_short_circuit"
-#define GENERALERRORBITS_ERR_INVERTER3_SHORT_CIRCUIT "err_inverter3_short_circuit"
-#define GENERALERRORBITS_ERR_INVERTER4_SHORT_CIRCUIT "err_inverter4_short_circuit"
-#define GENERALERRORBITS_ERR_INVERTER1_SUM_PHASE_CURRENTS "err_inverter1_sum_phase_currents"
-#define GENERALERRORBITS_ERR_INVERTER2_SUM_PHASE_CURRENTS "err_inverter2_sum_phase_currents"
-#define GENERALERRORBITS_ERR_INVERTER3_SUM_PHASE_CURRENTS "err_inverter3_sum_phase_currents"
-#define GENERALERRORBITS_ERR_INVERTER4_SUM_PHASE_CURRENTS "err_inverter4_sum_phase_currents"
-#define GENERALERRORBITS_ERR_INVERTER1_INTERNAL_FAULT "err_inverter1_internal_fault"
-#define GENERALERRORBITS_ERR_INVERTER2_INTERNAL_FAULT "err_inverter2_internal_fault"
-#define GENERALERRORBITS_ERR_INVERTER3_INTERNAL_FAULT "err_inverter3_internal_fault"
-#define GENERALERRORBITS_ERR_INVERTER4_INTERNAL_FAULT "err_inverter4_internal_fault"
+#define EPHORUSERROR_CONTROLDISABLED "controldisabled"
+#define EPHORUSERROR_LVSUPPLY "lvsupply"
+#define EPHORUSERROR_INVERTER12DCUNDERVOLTAGE "inverter12dcundervoltage"
+#define EPHORUSERROR_INVERTER34DCUNDERVOLTAGE "inverter34dcundervoltage"
+#define EPHORUSERROR_INVERTER12DCOVERVOLTAGE "inverter12dcovervoltage"
+#define EPHORUSERROR_INVERTER34DCOVERVOLTAGE "inverter34dcovervoltage"
+#define EPHORUSERROR_INVERTER1TIMEOUTCOMM "inverter1timeoutcomm"
+#define EPHORUSERROR_INVERTER2TIMEOUTCOMM "inverter2timeoutcomm"
+#define EPHORUSERROR_INVERTER3TIMEOUTCOMM "inverter3timeoutcomm"
+#define EPHORUSERROR_INVERTER4TIMEOUTCOMM "inverter4timeoutcomm"
+#define EPHORUSERROR_INVERTER1DISABLEUNDERLOAD "inverter1disableunderload"
+#define EPHORUSERROR_INVERTER2DISABLEUNDERLOAD "inverter2disableunderload"
+#define EPHORUSERROR_INVERTER3DISABLEUNDERLOAD "inverter3disableunderload"
+#define EPHORUSERROR_INVERTER4DISABLEUNDERLOAD "inverter4disableunderload"
+#define EPHORUSERROR_INVERTER1POSITIONSENSOR "inverter1positionsensor"
+#define EPHORUSERROR_INVERTER2POSITIONSENSOR "inverter2positionsensor"
+#define EPHORUSERROR_INVERTER3POSITIONSENSOR "inverter3positionsensor"
+#define EPHORUSERROR_INVERTER4POSITIONSENSOR "inverter4positionsensor"
+#define EPHORUSERROR_INVERTER1MOTORTEMPERATURE "inverter1motortemperature"
+#define EPHORUSERROR_INVERTER2MOTORTEMPERATURE "inverter2motortemperature"
+#define EPHORUSERROR_INVERTER3MOTORTEMPERATURE "inverter3motortemperature"
+#define EPHORUSERROR_INVERTER4MOTORTEMPERATURE "inverter4motortemperature"
+#define EPHORUSERROR_INVERTER1OVERTEMPERATURE "inverter1overtemperature"
+#define EPHORUSERROR_INVERTER2OVERTEMPERATURE "inverter2overtemperature"
+#define EPHORUSERROR_INVERTER3OVERTEMPERATURE "inverter3overtemperature"
+#define EPHORUSERROR_INVERTER4OVERTEMPERATURE "inverter4overtemperature"
+#define EPHORUSERROR_INVERTER1OVERSPEED "inverter1overspeed"
+#define EPHORUSERROR_INVERTER2OVERSPEED "inverter2overspeed"
+#define EPHORUSERROR_INVERTER3OVERSPEED "inverter3overspeed"
+#define EPHORUSERROR_INVERTER4OVERSPEED "inverter4overspeed"
+#define EPHORUSERROR_INVERTER1CONTROLERROR "inverter1controlerror"
+#define EPHORUSERROR_INVERTER2CONTROLERROR "inverter2controlerror"
+#define EPHORUSERROR_INVERTER3CONTROLERROR "inverter3controlerror"
+#define EPHORUSERROR_INVERTER4CONTROLERROR "inverter4controlerror"
+#define EPHORUSERROR_INVERTER1OVERCURRENT "inverter1overcurrent"
+#define EPHORUSERROR_INVERTER2OVERCURRENT "inverter2overcurrent"
+#define EPHORUSERROR_INVERTER3OVERCURRENT "inverter3overcurrent"
+#define EPHORUSERROR_INVERTER4OVERCURRENT "inverter4overcurrent"
+#define EPHORUSERROR_INVERTER1SHORTCIRCUIT "inverter1shortcircuit"
+#define EPHORUSERROR_INVERTER2SHORTCIRCUIT "inverter2shortcircuit"
+#define EPHORUSERROR_INVERTER3SHORTCIRCUIT "inverter3shortcircuit"
+#define EPHORUSERROR_INVERTER4SHORTCIRCUIT "inverter4shortcircuit"
+#define EPHORUSERROR_INVERTER1SUMPHASECURRENTS "inverter1sumphasecurrents"
+#define EPHORUSERROR_INVERTER2SUMPHASECURRENTS "inverter2sumphasecurrents"
+#define EPHORUSERROR_INVERTER3SUMPHASECURRENTS "inverter3sumphasecurrents"
+#define EPHORUSERROR_INVERTER4SUMPHASECURRENTS "inverter4sumphasecurrents"
+#define EPHORUSERROR_INVERTER1INTERNALFAULT "inverter1internalfault"
+#define EPHORUSERROR_INVERTER2INTERNALFAULT "inverter2internalfault"
+#define EPHORUSERROR_INVERTER3INTERNALFAULT "inverter3internalfault"
+#define EPHORUSERROR_INVERTER4INTERNALFAULT "inverter4internalfault"
 /* END */
 
 /* START */
-#define INVERTER4OUTBOUNDB "INVERTER4OUTBOUNDB"
+#define EPHORUSINVERTER4TELEMETRYB "EPHORUSINVERTER4TELEMETRYB"
 
-#define INVERTER4OUTBOUNDB_IDSETPOINT "idsetpoint"
-#define INVERTER4OUTBOUNDB_IDACTUAL "idactual"
-#define INVERTER4OUTBOUNDB_IQSETPOINT "iqsetpoint"
-#define INVERTER4OUTBOUNDB_IQACTUAL "iqactual"
-#define INVERTER4OUTBOUNDB_SPEEDACTUAL "speedactual"
+#define EPHORUSINVERTER4TELEMETRYB_IDSETPOINT "idsetpoint"
+#define EPHORUSINVERTER4TELEMETRYB_IDACTUAL "idactual"
+#define EPHORUSINVERTER4TELEMETRYB_IQSETPOINT "iqsetpoint"
+#define EPHORUSINVERTER4TELEMETRYB_IQACTUAL "iqactual"
+#define EPHORUSINVERTER4TELEMETRYB_SPEEDACTUAL "speedactual"
 /* END */
 
 /* START */
-#define INVERTER3OUTBOUNDB "INVERTER3OUTBOUNDB"
+#define EPHORUSINVERTER3TELEMETRYB "EPHORUSINVERTER3TELEMETRYB"
 
-#define INVERTER3OUTBOUNDB_IDSETPOINT "idsetpoint"
-#define INVERTER3OUTBOUNDB_IDACTUAL "idactual"
-#define INVERTER3OUTBOUNDB_IQSETPOINT "iqsetpoint"
-#define INVERTER3OUTBOUNDB_IQACTUAL "iqactual"
-#define INVERTER3OUTBOUNDB_SPEEDACTUAL "speedactual"
+#define EPHORUSINVERTER3TELEMETRYB_IDSETPOINT "idsetpoint"
+#define EPHORUSINVERTER3TELEMETRYB_IDACTUAL "idactual"
+#define EPHORUSINVERTER3TELEMETRYB_IQSETPOINT "iqsetpoint"
+#define EPHORUSINVERTER3TELEMETRYB_IQACTUAL "iqactual"
+#define EPHORUSINVERTER3TELEMETRYB_SPEEDACTUAL "speedactual"
 /* END */
 
 /* START */
-#define INVERTER2OUTBOUNDB "INVERTER2OUTBOUNDB"
+#define EPHORUSINVERTER2TELEMETRYB "EPHORUSINVERTER2TELEMETRYB"
 
-#define INVERTER2OUTBOUNDB_IDSETPOINT "idsetpoint"
-#define INVERTER2OUTBOUNDB_IDACTUAL "idactual"
-#define INVERTER2OUTBOUNDB_IQSETPOINT "iqsetpoint"
-#define INVERTER2OUTBOUNDB_IQACTUAL "iqactual"
-#define INVERTER2OUTBOUNDB_SPEEDACTUAL "speedactual"
+#define EPHORUSINVERTER2TELEMETRYB_IDSETPOINT "idsetpoint"
+#define EPHORUSINVERTER2TELEMETRYB_IDACTUAL "idactual"
+#define EPHORUSINVERTER2TELEMETRYB_IQSETPOINT "iqsetpoint"
+#define EPHORUSINVERTER2TELEMETRYB_IQACTUAL "iqactual"
+#define EPHORUSINVERTER2TELEMETRYB_SPEEDACTUAL "speedactual"
 /* END */
 
 /* START */
-#define INVERTER4OUTBOUNDA "INVERTER4OUTBOUNDA"
+#define EPHORUSINVERTER4TELEMETRYA "EPHORUSINVERTER4TELEMETRYA"
 
-#define INVERTER4OUTBOUNDA_INVERTERSTATE "inverterstate"
-#define INVERTER4OUTBOUNDA_INVERTERREADY "inverterready"
-#define INVERTER4OUTBOUNDA_DERATINGINDICATION "deratingindication"
-#define INVERTER4OUTBOUNDA_DERATINGCURRENT "deratingcurrent"
-#define INVERTER4OUTBOUNDA_TORQUEACTUAL "torqueactual"
-#define INVERTER4OUTBOUNDA_TORQUESETPOINT "torquesetpoint"
-#define INVERTER4OUTBOUNDA_TEMPERATUREMOTOR "temperaturemotor"
-#define INVERTER4OUTBOUNDA_TEMPERATUREPOWERSWITCHES "temperaturepowerswitches"
+#define EPHORUSINVERTER4TELEMETRYA_INVERTERSTATE "inverterstate"
+#define EPHORUSINVERTER4TELEMETRYA_INVERTERREADY "inverterready"
+#define EPHORUSINVERTER4TELEMETRYA_DERATINGINDICATION "deratingindication"
+#define EPHORUSINVERTER4TELEMETRYA_DERATINGCURRENT "deratingcurrent"
+#define EPHORUSINVERTER4TELEMETRYA_TORQUEACTUAL "torqueactual"
+#define EPHORUSINVERTER4TELEMETRYA_TORQUESETPOINT "torquesetpoint"
+#define EPHORUSINVERTER4TELEMETRYA_TEMPERATUREMOTOR "temperaturemotor"
+#define EPHORUSINVERTER4TELEMETRYA_TEMPERATUREPOWERSWITCHES "temperaturepowerswitches"
 /* END */
 
 /* START */
-#define INVERTER3OUTBOUNDA "INVERTER3OUTBOUNDA"
+#define EPHORUSINVERTER3TELEMETRYA "EPHORUSINVERTER3TELEMETRYA"
 
-#define INVERTER3OUTBOUNDA_INVERTERSTATE "inverterstate"
-#define INVERTER3OUTBOUNDA_INVERTERREADY "inverterready"
-#define INVERTER3OUTBOUNDA_DERATINGINDICATION "deratingindication"
-#define INVERTER3OUTBOUNDA_DERATINGCURRENT "deratingcurrent"
-#define INVERTER3OUTBOUNDA_TORQUEACTUAL "torqueactual"
-#define INVERTER3OUTBOUNDA_TORQUESETPOINT "torquesetpoint"
-#define INVERTER3OUTBOUNDA_TEMPERATUREMOTOR "temperaturemotor"
-#define INVERTER3OUTBOUNDA_TEMPERATUREPOWERSWITCHES "temperaturepowerswitches"
+#define EPHORUSINVERTER3TELEMETRYA_INVERTERSTATE "inverterstate"
+#define EPHORUSINVERTER3TELEMETRYA_INVERTERREADY "inverterready"
+#define EPHORUSINVERTER3TELEMETRYA_DERATINGINDICATION "deratingindication"
+#define EPHORUSINVERTER3TELEMETRYA_DERATINGCURRENT "deratingcurrent"
+#define EPHORUSINVERTER3TELEMETRYA_TORQUEACTUAL "torqueactual"
+#define EPHORUSINVERTER3TELEMETRYA_TORQUESETPOINT "torquesetpoint"
+#define EPHORUSINVERTER3TELEMETRYA_TEMPERATUREMOTOR "temperaturemotor"
+#define EPHORUSINVERTER3TELEMETRYA_TEMPERATUREPOWERSWITCHES "temperaturepowerswitches"
 /* END */
 
 /* START */
-#define INVERTER2OUTBOUNDA "INVERTER2OUTBOUNDA"
+#define EPHORUSINVERTER2TELEMETRYA "EPHORUSINVERTER2TELEMETRYA"
 
-#define INVERTER2OUTBOUNDA_INVERTERSTATE "inverterstate"
-#define INVERTER2OUTBOUNDA_INVERTERREADY "inverterready"
-#define INVERTER2OUTBOUNDA_DERATINGINDICATION "deratingindication"
-#define INVERTER2OUTBOUNDA_DERATINGCURRENT "deratingcurrent"
-#define INVERTER2OUTBOUNDA_TORQUEACTUAL "torqueactual"
-#define INVERTER2OUTBOUNDA_TORQUESETPOINT "torquesetpoint"
-#define INVERTER2OUTBOUNDA_TEMPERATUREMOTOR "temperaturemotor"
-#define INVERTER2OUTBOUNDA_TEMPERATUREPOWERSWITCHES "temperaturepowerswitches"
+#define EPHORUSINVERTER2TELEMETRYA_INVERTERSTATE "inverterstate"
+#define EPHORUSINVERTER2TELEMETRYA_INVERTERREADY "inverterready"
+#define EPHORUSINVERTER2TELEMETRYA_DERATINGINDICATION "deratingindication"
+#define EPHORUSINVERTER2TELEMETRYA_DERATINGCURRENT "deratingcurrent"
+#define EPHORUSINVERTER2TELEMETRYA_TORQUEACTUAL "torqueactual"
+#define EPHORUSINVERTER2TELEMETRYA_TORQUESETPOINT "torquesetpoint"
+#define EPHORUSINVERTER2TELEMETRYA_TEMPERATUREMOTOR "temperaturemotor"
+#define EPHORUSINVERTER2TELEMETRYA_TEMPERATUREPOWERSWITCHES "temperaturepowerswitches"
 /* END */
 
 /* START */
-#define GENERALOUTBOUND "GENERALOUTBOUND"
+#define EPHORUSTELEMETRY "EPHORUSTELEMETRY"
 
-#define GENERALOUTBOUND_DCLINKVOLTAGE12ACTUAL "dclinkvoltage12actual"
-#define GENERALOUTBOUND_DCLINKVOLTAGE34ACTUAL "dclinkvoltage34actual"
-#define GENERALOUTBOUND_SWITCHINGFREQUENCY "switchingfrequency"
-#define GENERALOUTBOUND_DCLINKGOOD12 "dclinkgood12"
-#define GENERALOUTBOUND_DCLINKGOOD34 "dclinkgood34"
-#define GENERALOUTBOUND_MIRRORCONTROLENABLE "mirrorcontrolenable"
-#define GENERALOUTBOUND_MIRRORCONTROLDISABLE "mirrorcontroldisable"
+#define EPHORUSTELEMETRY_DCLINKVOLTAGE12ACTUAL "dclinkvoltage12actual"
+#define EPHORUSTELEMETRY_DCLINKVOLTAGE34ACTUAL "dclinkvoltage34actual"
+#define EPHORUSTELEMETRY_SWITCHINGFREQUENCY "switchingfrequency"
+#define EPHORUSTELEMETRY_DCLINKGOOD12 "dclinkgood12"
+#define EPHORUSTELEMETRY_DCLINKGOOD34 "dclinkgood34"
+#define EPHORUSTELEMETRY_MIRRORCONTROLENABLE "mirrorcontrolenable"
+#define EPHORUSTELEMETRY_MIRRORCONTROLDISABLE "mirrorcontroldisable"
 /* END */
 
 /* START */
-#define INVERTER1OUTBOUNDB "INVERTER1OUTBOUNDB"
+#define EPHORUSINVERTER1TELEMETRYB "EPHORUSINVERTER1TELEMETRYB"
 
-#define INVERTER1OUTBOUNDB_IDSETPOINT "idsetpoint"
-#define INVERTER1OUTBOUNDB_IDACTUAL "idactual"
-#define INVERTER1OUTBOUNDB_IQSETPOINT "iqsetpoint"
-#define INVERTER1OUTBOUNDB_IQACTUAL "iqactual"
-#define INVERTER1OUTBOUNDB_SPEEDACTUAL "speedactual"
+#define EPHORUSINVERTER1TELEMETRYB_IDSETPOINT "idsetpoint"
+#define EPHORUSINVERTER1TELEMETRYB_IDACTUAL "idactual"
+#define EPHORUSINVERTER1TELEMETRYB_IQSETPOINT "iqsetpoint"
+#define EPHORUSINVERTER1TELEMETRYB_IQACTUAL "iqactual"
+#define EPHORUSINVERTER1TELEMETRYB_SPEEDACTUAL "speedactual"
 /* END */
 
 /* START */
-#define INVERTER1OUTBOUNDA "INVERTER1OUTBOUNDA"
+#define EPHORUSINVERTER1TELEMETRYA "EPHORUSINVERTER1TELEMETRYA"
 
-#define INVERTER1OUTBOUNDA_INVERTERSTATE "inverterstate"
-#define INVERTER1OUTBOUNDA_INVERTERREADY "inverterready"
-#define INVERTER1OUTBOUNDA_DERATINGINDICATION "deratingindication"
-#define INVERTER1OUTBOUNDA_DERATINGCURRENT "deratingcurrent"
-#define INVERTER1OUTBOUNDA_TORQUEACTUAL "torqueactual"
-#define INVERTER1OUTBOUNDA_TORQUESETPOINT "torquesetpoint"
-#define INVERTER1OUTBOUNDA_TEMPERATUREMOTOR "temperaturemotor"
-#define INVERTER1OUTBOUNDA_TEMPERATUREPOWERSWITCHES "temperaturepowerswitches"
+#define EPHORUSINVERTER1TELEMETRYA_INVERTERSTATE "inverterstate"
+#define EPHORUSINVERTER1TELEMETRYA_INVERTERREADY "inverterready"
+#define EPHORUSINVERTER1TELEMETRYA_DERATINGINDICATION "deratingindication"
+#define EPHORUSINVERTER1TELEMETRYA_DERATINGCURRENT "deratingcurrent"
+#define EPHORUSINVERTER1TELEMETRYA_TORQUEACTUAL "torqueactual"
+#define EPHORUSINVERTER1TELEMETRYA_TORQUESETPOINT "torquesetpoint"
+#define EPHORUSINVERTER1TELEMETRYA_TEMPERATUREMOTOR "temperaturemotor"
+#define EPHORUSINVERTER1TELEMETRYA_TEMPERATUREPOWERSWITCHES "temperaturepowerswitches"
 /* END */
 
 /* START */
-#define INVERTER4SETPOINTS "INVERTER4SETPOINTS"
+#define EPHORUSINVERTER4SETPOINTS "EPHORUSINVERTER4SETPOINTS"
 
-#define INVERTER4SETPOINTS_ENABLEINVERTER "enableinverter"
-#define INVERTER4SETPOINTS_RESETERROR "reseterror"
-#define INVERTER4SETPOINTS_ASCALLOWED "ascallowed"
-#define INVERTER4SETPOINTS_CURRENTCONTROL "currentcontrol"
-#define INVERTER4SETPOINTS_ACKERR "ackerr"
-#define INVERTER4SETPOINTS_SPEEDSETPOINT "speedsetpoint"
-#define INVERTER4SETPOINTS_TORQUELIMITPOSITIVE "torquelimitpositive"
-#define INVERTER4SETPOINTS_TORQUELIMITNEGATIVE "torquelimitnegative"
+#define EPHORUSINVERTER4SETPOINTS_ENABLEINVERTER "enableinverter"
+#define EPHORUSINVERTER4SETPOINTS_RESETERROR "reseterror"
+#define EPHORUSINVERTER4SETPOINTS_ASCALLOWED "ascallowed"
+#define EPHORUSINVERTER4SETPOINTS_CURRENTCONTROL "currentcontrol"
+#define EPHORUSINVERTER4SETPOINTS_ACKERR "ackerr"
+#define EPHORUSINVERTER4SETPOINTS_SPEEDSETPOINT "speedsetpoint"
+#define EPHORUSINVERTER4SETPOINTS_TORQUELIMITPOSITIVE "torquelimitpositive"
+#define EPHORUSINVERTER4SETPOINTS_TORQUELIMITNEGATIVE "torquelimitnegative"
 /* END */
 
 /* START */
-#define INVERTER3SETPOINTS "INVERTER3SETPOINTS"
+#define EPHORUSINVERTER3SETPOINTS "EPHORUSINVERTER3SETPOINTS"
 
-#define INVERTER3SETPOINTS_ENABLEINVERTER "enableinverter"
-#define INVERTER3SETPOINTS_RESETERROR "reseterror"
-#define INVERTER3SETPOINTS_ASCALLOWED "ascallowed"
-#define INVERTER3SETPOINTS_CURRENTCONTROL "currentcontrol"
-#define INVERTER3SETPOINTS_ACKERR "ackerr"
-#define INVERTER3SETPOINTS_SPEEDSETPOINT "speedsetpoint"
-#define INVERTER3SETPOINTS_TORQUELIMITPOSITIVE "torquelimitpositive"
-#define INVERTER3SETPOINTS_TORQUELIMITNEGATIVE "torquelimitnegative"
+#define EPHORUSINVERTER3SETPOINTS_ENABLEINVERTER "enableinverter"
+#define EPHORUSINVERTER3SETPOINTS_RESETERROR "reseterror"
+#define EPHORUSINVERTER3SETPOINTS_ASCALLOWED "ascallowed"
+#define EPHORUSINVERTER3SETPOINTS_CURRENTCONTROL "currentcontrol"
+#define EPHORUSINVERTER3SETPOINTS_ACKERR "ackerr"
+#define EPHORUSINVERTER3SETPOINTS_SPEEDSETPOINT "speedsetpoint"
+#define EPHORUSINVERTER3SETPOINTS_TORQUELIMITPOSITIVE "torquelimitpositive"
+#define EPHORUSINVERTER3SETPOINTS_TORQUELIMITNEGATIVE "torquelimitnegative"
 /* END */
 
 /* START */
-#define INVERTER2SETPOINTS "INVERTER2SETPOINTS"
+#define EPHORUSINVERTER2SETPOINTS "EPHORUSINVERTER2SETPOINTS"
 
-#define INVERTER2SETPOINTS_ENABLEINVERTER "enableinverter"
-#define INVERTER2SETPOINTS_RESETERROR "reseterror"
-#define INVERTER2SETPOINTS_ASCALLOWED "ascallowed"
-#define INVERTER2SETPOINTS_CURRENTCONTROL "currentcontrol"
-#define INVERTER2SETPOINTS_ACKERR "ackerr"
-#define INVERTER2SETPOINTS_SPEEDSETPOINT "speedsetpoint"
-#define INVERTER2SETPOINTS_TORQUELIMITPOSITIVE "torquelimitpositive"
-#define INVERTER2SETPOINTS_TORQUELIMITNEGATIVE "torquelimitnegative"
+#define EPHORUSINVERTER2SETPOINTS_ENABLEINVERTER "enableinverter"
+#define EPHORUSINVERTER2SETPOINTS_RESETERROR "reseterror"
+#define EPHORUSINVERTER2SETPOINTS_ASCALLOWED "ascallowed"
+#define EPHORUSINVERTER2SETPOINTS_CURRENTCONTROL "currentcontrol"
+#define EPHORUSINVERTER2SETPOINTS_ACKERR "ackerr"
+#define EPHORUSINVERTER2SETPOINTS_SPEEDSETPOINT "speedsetpoint"
+#define EPHORUSINVERTER2SETPOINTS_TORQUELIMITPOSITIVE "torquelimitpositive"
+#define EPHORUSINVERTER2SETPOINTS_TORQUELIMITNEGATIVE "torquelimitnegative"
 /* END */
 
 /* START */
-#define INVERTER1SETPOINTS "INVERTER1SETPOINTS"
+#define EPHORUSINVERTER1SETPOINTS "EPHORUSINVERTER1SETPOINTS"
 
-#define INVERTER1SETPOINTS_ENABLEINVERTER "enableinverter"
-#define INVERTER1SETPOINTS_RESETERROR "reseterror"
-#define INVERTER1SETPOINTS_ASCALLOWED "ascallowed"
-#define INVERTER1SETPOINTS_CURRENTCONTROL "currentcontrol"
-#define INVERTER1SETPOINTS_ACKERR "ackerr"
-#define INVERTER1SETPOINTS_SPEEDSETPOINT "speedsetpoint"
-#define INVERTER1SETPOINTS_TORQUELIMITPOSITIVE "torquelimitpositive"
-#define INVERTER1SETPOINTS_TORQUELIMITNEGATIVE "torquelimitnegative"
+#define EPHORUSINVERTER1SETPOINTS_ENABLEINVERTER "enableinverter"
+#define EPHORUSINVERTER1SETPOINTS_RESETERROR "reseterror"
+#define EPHORUSINVERTER1SETPOINTS_ASCALLOWED "ascallowed"
+#define EPHORUSINVERTER1SETPOINTS_CURRENTCONTROL "currentcontrol"
+#define EPHORUSINVERTER1SETPOINTS_ACKERR "ackerr"
+#define EPHORUSINVERTER1SETPOINTS_SPEEDSETPOINT "speedsetpoint"
+#define EPHORUSINVERTER1SETPOINTS_TORQUELIMITPOSITIVE "torquelimitpositive"
+#define EPHORUSINVERTER1SETPOINTS_TORQUELIMITNEGATIVE "torquelimitnegative"
 /* END */
 
 /* START CANLIB UNKNOWN */
@@ -239,92 +239,92 @@ enum inverters_types_id {
     e_inverters_float = -2,
     e_inverters_int16_t,
 
-    e_inverters_generalerrorbits_err_controldisabled,
-    e_inverters_generalerrorbits_err_lv_supply,
-    e_inverters_generalerrorbits_err_inverter1_2_dc_undervoltage,
-    e_inverters_generalerrorbits_err_inverter3_4_dc_undervoltage,
-    e_inverters_generalerrorbits_err_inverter1_2_dc_overvoltage,
-    e_inverters_generalerrorbits_err_inverter3_4_dc_overvoltage,
-    e_inverters_generalerrorbits_err_inverter1_timeout_comm,
-    e_inverters_generalerrorbits_err_inverter2_timeout_comm,
-    e_inverters_generalerrorbits_err_inverter3_timeout_comm,
-    e_inverters_generalerrorbits_err_inverter4_timeout_comm,
-    e_inverters_generalerrorbits_err_inverter1_disable_under_load,
-    e_inverters_generalerrorbits_err_inverter2_disable_under_load,
-    e_inverters_generalerrorbits_err_inverter3_disable_under_load,
-    e_inverters_generalerrorbits_err_inverter4_disable_under_load,
-    e_inverters_generalerrorbits_err_inverter1_position_sensor,
-    e_inverters_generalerrorbits_err_inverter2_position_sensor,
-    e_inverters_generalerrorbits_err_inverter3_position_sensor,
-    e_inverters_generalerrorbits_err_inverter4_position_sensor,
-    e_inverters_generalerrorbits_err_inverter1_motortemperature,
-    e_inverters_generalerrorbits_err_inverter2_motortemperature,
-    e_inverters_generalerrorbits_err_inverter3_motortemperature,
-    e_inverters_generalerrorbits_err_inverter4_motortemperature,
-    e_inverters_generalerrorbits_err_inverter1_overtemperature,
-    e_inverters_generalerrorbits_err_inverter2_overtemperature,
-    e_inverters_generalerrorbits_err_inverter3_overtemperature,
-    e_inverters_generalerrorbits_err_inverter4_overtemperature,
-    e_inverters_generalerrorbits_err_inverter1_overspeed,
-    e_inverters_generalerrorbits_err_inverter2_overspeed,
-    e_inverters_generalerrorbits_err_inverter3_overspeed,
-    e_inverters_generalerrorbits_err_inverter4_overspeed,
-    e_inverters_generalerrorbits_err_inverter1_controlerror,
-    e_inverters_generalerrorbits_err_inverter2_controlerror,
-    e_inverters_generalerrorbits_err_inverter3_controlerror,
-    e_inverters_generalerrorbits_err_inverter4_controlerror,
-    e_inverters_generalerrorbits_err_inverter1_overcurrent,
-    e_inverters_generalerrorbits_err_inverter2_overcurrent,
-    e_inverters_generalerrorbits_err_inverter3_overcurrent,
-    e_inverters_generalerrorbits_err_inverter4_overcurrent,
-    e_inverters_generalerrorbits_err_inverter1_short_circuit,
-    e_inverters_generalerrorbits_err_inverter2_short_circuit,
-    e_inverters_generalerrorbits_err_inverter3_short_circuit,
-    e_inverters_generalerrorbits_err_inverter4_short_circuit,
-    e_inverters_generalerrorbits_err_inverter1_sum_phase_currents,
-    e_inverters_generalerrorbits_err_inverter2_sum_phase_currents,
-    e_inverters_generalerrorbits_err_inverter3_sum_phase_currents,
-    e_inverters_generalerrorbits_err_inverter4_sum_phase_currents,
-    e_inverters_generalerrorbits_err_inverter1_internal_fault,
-    e_inverters_generalerrorbits_err_inverter2_internal_fault,
-    e_inverters_generalerrorbits_err_inverter3_internal_fault,
-    e_inverters_generalerrorbits_err_inverter4_internal_fault,
-    e_inverters_inverter4outbounda_inverterstate,
-    e_inverters_inverter4outbounda_inverterready,
-    e_inverters_inverter4outbounda_deratingindication,
-    e_inverters_inverter3outbounda_inverterstate,
-    e_inverters_inverter3outbounda_inverterready,
-    e_inverters_inverter3outbounda_deratingindication,
-    e_inverters_inverter2outbounda_inverterstate,
-    e_inverters_inverter2outbounda_inverterready,
-    e_inverters_inverter2outbounda_deratingindication,
-    e_inverters_generaloutbound_dclinkgood12,
-    e_inverters_generaloutbound_dclinkgood34,
-    e_inverters_generaloutbound_mirrorcontrolenable,
-    e_inverters_generaloutbound_mirrorcontroldisable,
-    e_inverters_inverter1outbounda_inverterstate,
-    e_inverters_inverter1outbounda_inverterready,
-    e_inverters_inverter1outbounda_deratingindication,
-    e_inverters_inverter4setpoints_enableinverter,
-    e_inverters_inverter4setpoints_reseterror,
-    e_inverters_inverter4setpoints_ascallowed,
-    e_inverters_inverter4setpoints_currentcontrol,
-    e_inverters_inverter4setpoints_ackerr,
-    e_inverters_inverter3setpoints_enableinverter,
-    e_inverters_inverter3setpoints_reseterror,
-    e_inverters_inverter3setpoints_ascallowed,
-    e_inverters_inverter3setpoints_currentcontrol,
-    e_inverters_inverter3setpoints_ackerr,
-    e_inverters_inverter2setpoints_enableinverter,
-    e_inverters_inverter2setpoints_reseterror,
-    e_inverters_inverter2setpoints_ascallowed,
-    e_inverters_inverter2setpoints_currentcontrol,
-    e_inverters_inverter2setpoints_ackerr,
-    e_inverters_inverter1setpoints_enableinverter,
-    e_inverters_inverter1setpoints_reseterror,
-    e_inverters_inverter1setpoints_ascallowed,
-    e_inverters_inverter1setpoints_currentcontrol,
-    e_inverters_inverter1setpoints_ackerr
+    e_inverters_ephoruserror_controldisabled,
+    e_inverters_ephoruserror_lvsupply,
+    e_inverters_ephoruserror_inverter12dcundervoltage,
+    e_inverters_ephoruserror_inverter34dcundervoltage,
+    e_inverters_ephoruserror_inverter12dcovervoltage,
+    e_inverters_ephoruserror_inverter34dcovervoltage,
+    e_inverters_ephoruserror_inverter1timeoutcomm,
+    e_inverters_ephoruserror_inverter2timeoutcomm,
+    e_inverters_ephoruserror_inverter3timeoutcomm,
+    e_inverters_ephoruserror_inverter4timeoutcomm,
+    e_inverters_ephoruserror_inverter1disableunderload,
+    e_inverters_ephoruserror_inverter2disableunderload,
+    e_inverters_ephoruserror_inverter3disableunderload,
+    e_inverters_ephoruserror_inverter4disableunderload,
+    e_inverters_ephoruserror_inverter1positionsensor,
+    e_inverters_ephoruserror_inverter2positionsensor,
+    e_inverters_ephoruserror_inverter3positionsensor,
+    e_inverters_ephoruserror_inverter4positionsensor,
+    e_inverters_ephoruserror_inverter1motortemperature,
+    e_inverters_ephoruserror_inverter2motortemperature,
+    e_inverters_ephoruserror_inverter3motortemperature,
+    e_inverters_ephoruserror_inverter4motortemperature,
+    e_inverters_ephoruserror_inverter1overtemperature,
+    e_inverters_ephoruserror_inverter2overtemperature,
+    e_inverters_ephoruserror_inverter3overtemperature,
+    e_inverters_ephoruserror_inverter4overtemperature,
+    e_inverters_ephoruserror_inverter1overspeed,
+    e_inverters_ephoruserror_inverter2overspeed,
+    e_inverters_ephoruserror_inverter3overspeed,
+    e_inverters_ephoruserror_inverter4overspeed,
+    e_inverters_ephoruserror_inverter1controlerror,
+    e_inverters_ephoruserror_inverter2controlerror,
+    e_inverters_ephoruserror_inverter3controlerror,
+    e_inverters_ephoruserror_inverter4controlerror,
+    e_inverters_ephoruserror_inverter1overcurrent,
+    e_inverters_ephoruserror_inverter2overcurrent,
+    e_inverters_ephoruserror_inverter3overcurrent,
+    e_inverters_ephoruserror_inverter4overcurrent,
+    e_inverters_ephoruserror_inverter1shortcircuit,
+    e_inverters_ephoruserror_inverter2shortcircuit,
+    e_inverters_ephoruserror_inverter3shortcircuit,
+    e_inverters_ephoruserror_inverter4shortcircuit,
+    e_inverters_ephoruserror_inverter1sumphasecurrents,
+    e_inverters_ephoruserror_inverter2sumphasecurrents,
+    e_inverters_ephoruserror_inverter3sumphasecurrents,
+    e_inverters_ephoruserror_inverter4sumphasecurrents,
+    e_inverters_ephoruserror_inverter1internalfault,
+    e_inverters_ephoruserror_inverter2internalfault,
+    e_inverters_ephoruserror_inverter3internalfault,
+    e_inverters_ephoruserror_inverter4internalfault,
+    e_inverters_ephorusinverter4telemetrya_inverterstate,
+    e_inverters_ephorusinverter4telemetrya_inverterready,
+    e_inverters_ephorusinverter4telemetrya_deratingindication,
+    e_inverters_ephorusinverter3telemetrya_inverterstate,
+    e_inverters_ephorusinverter3telemetrya_inverterready,
+    e_inverters_ephorusinverter3telemetrya_deratingindication,
+    e_inverters_ephorusinverter2telemetrya_inverterstate,
+    e_inverters_ephorusinverter2telemetrya_inverterready,
+    e_inverters_ephorusinverter2telemetrya_deratingindication,
+    e_inverters_ephorustelemetry_dclinkgood12,
+    e_inverters_ephorustelemetry_dclinkgood34,
+    e_inverters_ephorustelemetry_mirrorcontrolenable,
+    e_inverters_ephorustelemetry_mirrorcontroldisable,
+    e_inverters_ephorusinverter1telemetrya_inverterstate,
+    e_inverters_ephorusinverter1telemetrya_inverterready,
+    e_inverters_ephorusinverter1telemetrya_deratingindication,
+    e_inverters_ephorusinverter4setpoints_enableinverter,
+    e_inverters_ephorusinverter4setpoints_reseterror,
+    e_inverters_ephorusinverter4setpoints_ascallowed,
+    e_inverters_ephorusinverter4setpoints_currentcontrol,
+    e_inverters_ephorusinverter4setpoints_ackerr,
+    e_inverters_ephorusinverter3setpoints_enableinverter,
+    e_inverters_ephorusinverter3setpoints_reseterror,
+    e_inverters_ephorusinverter3setpoints_ascallowed,
+    e_inverters_ephorusinverter3setpoints_currentcontrol,
+    e_inverters_ephorusinverter3setpoints_ackerr,
+    e_inverters_ephorusinverter2setpoints_enableinverter,
+    e_inverters_ephorusinverter2setpoints_reseterror,
+    e_inverters_ephorusinverter2setpoints_ascallowed,
+    e_inverters_ephorusinverter2setpoints_currentcontrol,
+    e_inverters_ephorusinverter2setpoints_ackerr,
+    e_inverters_ephorusinverter1setpoints_enableinverter,
+    e_inverters_ephorusinverter1setpoints_reseterror,
+    e_inverters_ephorusinverter1setpoints_ascallowed,
+    e_inverters_ephorusinverter1setpoints_currentcontrol,
+    e_inverters_ephorusinverter1setpoints_ackerr
 };
 
 /**
@@ -399,7 +399,7 @@ int inverters_enum_fields_from_name(const char *msg_name, const char *sgn_name, 
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_controldisabled_enum_to_string(enum CanInvertersGeneralerrorbitsErrControldisabled value, char *buffer);
+int inverters_ephoruserror_controldisabled_enum_to_string(enum CanInvertersEphoruserrorControldisabled value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -407,7 +407,7 @@ int inverters_generalerrorbits_err_controldisabled_enum_to_string(enum CanInvert
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_lv_supply_enum_to_string(enum CanInvertersGeneralerrorbitsErrLvSupply value, char *buffer);
+int inverters_ephoruserror_lvsupply_enum_to_string(enum CanInvertersEphoruserrorLvsupply value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -415,7 +415,7 @@ int inverters_generalerrorbits_err_lv_supply_enum_to_string(enum CanInvertersGen
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter1_2_dc_undervoltage_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter12DcUndervoltage value, char *buffer);
+int inverters_ephoruserror_inverter12dcundervoltage_enum_to_string(enum CanInvertersEphoruserrorInverter12dcundervoltage value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -423,7 +423,7 @@ int inverters_generalerrorbits_err_inverter1_2_dc_undervoltage_enum_to_string(en
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter3_4_dc_undervoltage_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter34DcUndervoltage value, char *buffer);
+int inverters_ephoruserror_inverter34dcundervoltage_enum_to_string(enum CanInvertersEphoruserrorInverter34dcundervoltage value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -431,7 +431,7 @@ int inverters_generalerrorbits_err_inverter3_4_dc_undervoltage_enum_to_string(en
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter1_2_dc_overvoltage_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter12DcOvervoltage value, char *buffer);
+int inverters_ephoruserror_inverter12dcovervoltage_enum_to_string(enum CanInvertersEphoruserrorInverter12dcovervoltage value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -439,7 +439,7 @@ int inverters_generalerrorbits_err_inverter1_2_dc_overvoltage_enum_to_string(enu
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter3_4_dc_overvoltage_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter34DcOvervoltage value, char *buffer);
+int inverters_ephoruserror_inverter34dcovervoltage_enum_to_string(enum CanInvertersEphoruserrorInverter34dcovervoltage value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -447,7 +447,7 @@ int inverters_generalerrorbits_err_inverter3_4_dc_overvoltage_enum_to_string(enu
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter1_timeout_comm_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1TimeoutComm value, char *buffer);
+int inverters_ephoruserror_inverter1timeoutcomm_enum_to_string(enum CanInvertersEphoruserrorInverter1timeoutcomm value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -455,7 +455,7 @@ int inverters_generalerrorbits_err_inverter1_timeout_comm_enum_to_string(enum Ca
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter2_timeout_comm_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2TimeoutComm value, char *buffer);
+int inverters_ephoruserror_inverter2timeoutcomm_enum_to_string(enum CanInvertersEphoruserrorInverter2timeoutcomm value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -463,7 +463,7 @@ int inverters_generalerrorbits_err_inverter2_timeout_comm_enum_to_string(enum Ca
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter3_timeout_comm_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3TimeoutComm value, char *buffer);
+int inverters_ephoruserror_inverter3timeoutcomm_enum_to_string(enum CanInvertersEphoruserrorInverter3timeoutcomm value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -471,7 +471,7 @@ int inverters_generalerrorbits_err_inverter3_timeout_comm_enum_to_string(enum Ca
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter4_timeout_comm_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4TimeoutComm value, char *buffer);
+int inverters_ephoruserror_inverter4timeoutcomm_enum_to_string(enum CanInvertersEphoruserrorInverter4timeoutcomm value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -479,7 +479,7 @@ int inverters_generalerrorbits_err_inverter4_timeout_comm_enum_to_string(enum Ca
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter1_disable_under_load_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1DisableUnderLoad value, char *buffer);
+int inverters_ephoruserror_inverter1disableunderload_enum_to_string(enum CanInvertersEphoruserrorInverter1disableunderload value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -487,7 +487,7 @@ int inverters_generalerrorbits_err_inverter1_disable_under_load_enum_to_string(e
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter2_disable_under_load_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2DisableUnderLoad value, char *buffer);
+int inverters_ephoruserror_inverter2disableunderload_enum_to_string(enum CanInvertersEphoruserrorInverter2disableunderload value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -495,7 +495,7 @@ int inverters_generalerrorbits_err_inverter2_disable_under_load_enum_to_string(e
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter3_disable_under_load_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3DisableUnderLoad value, char *buffer);
+int inverters_ephoruserror_inverter3disableunderload_enum_to_string(enum CanInvertersEphoruserrorInverter3disableunderload value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -503,7 +503,7 @@ int inverters_generalerrorbits_err_inverter3_disable_under_load_enum_to_string(e
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter4_disable_under_load_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4DisableUnderLoad value, char *buffer);
+int inverters_ephoruserror_inverter4disableunderload_enum_to_string(enum CanInvertersEphoruserrorInverter4disableunderload value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -511,7 +511,7 @@ int inverters_generalerrorbits_err_inverter4_disable_under_load_enum_to_string(e
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter1_position_sensor_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1PositionSensor value, char *buffer);
+int inverters_ephoruserror_inverter1positionsensor_enum_to_string(enum CanInvertersEphoruserrorInverter1positionsensor value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -519,7 +519,7 @@ int inverters_generalerrorbits_err_inverter1_position_sensor_enum_to_string(enum
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter2_position_sensor_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2PositionSensor value, char *buffer);
+int inverters_ephoruserror_inverter2positionsensor_enum_to_string(enum CanInvertersEphoruserrorInverter2positionsensor value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -527,7 +527,7 @@ int inverters_generalerrorbits_err_inverter2_position_sensor_enum_to_string(enum
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter3_position_sensor_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3PositionSensor value, char *buffer);
+int inverters_ephoruserror_inverter3positionsensor_enum_to_string(enum CanInvertersEphoruserrorInverter3positionsensor value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -535,7 +535,7 @@ int inverters_generalerrorbits_err_inverter3_position_sensor_enum_to_string(enum
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter4_position_sensor_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4PositionSensor value, char *buffer);
+int inverters_ephoruserror_inverter4positionsensor_enum_to_string(enum CanInvertersEphoruserrorInverter4positionsensor value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -543,7 +543,7 @@ int inverters_generalerrorbits_err_inverter4_position_sensor_enum_to_string(enum
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter1_motortemperature_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1Motortemperature value, char *buffer);
+int inverters_ephoruserror_inverter1motortemperature_enum_to_string(enum CanInvertersEphoruserrorInverter1motortemperature value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -551,7 +551,7 @@ int inverters_generalerrorbits_err_inverter1_motortemperature_enum_to_string(enu
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter2_motortemperature_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2Motortemperature value, char *buffer);
+int inverters_ephoruserror_inverter2motortemperature_enum_to_string(enum CanInvertersEphoruserrorInverter2motortemperature value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -559,7 +559,7 @@ int inverters_generalerrorbits_err_inverter2_motortemperature_enum_to_string(enu
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter3_motortemperature_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3Motortemperature value, char *buffer);
+int inverters_ephoruserror_inverter3motortemperature_enum_to_string(enum CanInvertersEphoruserrorInverter3motortemperature value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -567,7 +567,7 @@ int inverters_generalerrorbits_err_inverter3_motortemperature_enum_to_string(enu
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter4_motortemperature_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4Motortemperature value, char *buffer);
+int inverters_ephoruserror_inverter4motortemperature_enum_to_string(enum CanInvertersEphoruserrorInverter4motortemperature value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -575,7 +575,7 @@ int inverters_generalerrorbits_err_inverter4_motortemperature_enum_to_string(enu
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter1_overtemperature_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1Overtemperature value, char *buffer);
+int inverters_ephoruserror_inverter1overtemperature_enum_to_string(enum CanInvertersEphoruserrorInverter1overtemperature value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -583,7 +583,7 @@ int inverters_generalerrorbits_err_inverter1_overtemperature_enum_to_string(enum
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter2_overtemperature_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2Overtemperature value, char *buffer);
+int inverters_ephoruserror_inverter2overtemperature_enum_to_string(enum CanInvertersEphoruserrorInverter2overtemperature value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -591,7 +591,7 @@ int inverters_generalerrorbits_err_inverter2_overtemperature_enum_to_string(enum
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter3_overtemperature_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3Overtemperature value, char *buffer);
+int inverters_ephoruserror_inverter3overtemperature_enum_to_string(enum CanInvertersEphoruserrorInverter3overtemperature value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -599,7 +599,7 @@ int inverters_generalerrorbits_err_inverter3_overtemperature_enum_to_string(enum
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter4_overtemperature_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4Overtemperature value, char *buffer);
+int inverters_ephoruserror_inverter4overtemperature_enum_to_string(enum CanInvertersEphoruserrorInverter4overtemperature value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -607,7 +607,7 @@ int inverters_generalerrorbits_err_inverter4_overtemperature_enum_to_string(enum
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter1_overspeed_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1Overspeed value, char *buffer);
+int inverters_ephoruserror_inverter1overspeed_enum_to_string(enum CanInvertersEphoruserrorInverter1overspeed value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -615,7 +615,7 @@ int inverters_generalerrorbits_err_inverter1_overspeed_enum_to_string(enum CanIn
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter2_overspeed_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2Overspeed value, char *buffer);
+int inverters_ephoruserror_inverter2overspeed_enum_to_string(enum CanInvertersEphoruserrorInverter2overspeed value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -623,7 +623,7 @@ int inverters_generalerrorbits_err_inverter2_overspeed_enum_to_string(enum CanIn
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter3_overspeed_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3Overspeed value, char *buffer);
+int inverters_ephoruserror_inverter3overspeed_enum_to_string(enum CanInvertersEphoruserrorInverter3overspeed value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -631,7 +631,7 @@ int inverters_generalerrorbits_err_inverter3_overspeed_enum_to_string(enum CanIn
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter4_overspeed_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4Overspeed value, char *buffer);
+int inverters_ephoruserror_inverter4overspeed_enum_to_string(enum CanInvertersEphoruserrorInverter4overspeed value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -639,7 +639,7 @@ int inverters_generalerrorbits_err_inverter4_overspeed_enum_to_string(enum CanIn
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter1_controlerror_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1Controlerror value, char *buffer);
+int inverters_ephoruserror_inverter1controlerror_enum_to_string(enum CanInvertersEphoruserrorInverter1controlerror value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -647,7 +647,7 @@ int inverters_generalerrorbits_err_inverter1_controlerror_enum_to_string(enum Ca
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter2_controlerror_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2Controlerror value, char *buffer);
+int inverters_ephoruserror_inverter2controlerror_enum_to_string(enum CanInvertersEphoruserrorInverter2controlerror value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -655,7 +655,7 @@ int inverters_generalerrorbits_err_inverter2_controlerror_enum_to_string(enum Ca
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter3_controlerror_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3Controlerror value, char *buffer);
+int inverters_ephoruserror_inverter3controlerror_enum_to_string(enum CanInvertersEphoruserrorInverter3controlerror value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -663,7 +663,7 @@ int inverters_generalerrorbits_err_inverter3_controlerror_enum_to_string(enum Ca
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter4_controlerror_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4Controlerror value, char *buffer);
+int inverters_ephoruserror_inverter4controlerror_enum_to_string(enum CanInvertersEphoruserrorInverter4controlerror value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -671,7 +671,7 @@ int inverters_generalerrorbits_err_inverter4_controlerror_enum_to_string(enum Ca
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter1_overcurrent_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1Overcurrent value, char *buffer);
+int inverters_ephoruserror_inverter1overcurrent_enum_to_string(enum CanInvertersEphoruserrorInverter1overcurrent value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -679,7 +679,7 @@ int inverters_generalerrorbits_err_inverter1_overcurrent_enum_to_string(enum Can
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter2_overcurrent_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2Overcurrent value, char *buffer);
+int inverters_ephoruserror_inverter2overcurrent_enum_to_string(enum CanInvertersEphoruserrorInverter2overcurrent value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -687,7 +687,7 @@ int inverters_generalerrorbits_err_inverter2_overcurrent_enum_to_string(enum Can
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter3_overcurrent_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3Overcurrent value, char *buffer);
+int inverters_ephoruserror_inverter3overcurrent_enum_to_string(enum CanInvertersEphoruserrorInverter3overcurrent value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -695,7 +695,7 @@ int inverters_generalerrorbits_err_inverter3_overcurrent_enum_to_string(enum Can
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter4_overcurrent_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4Overcurrent value, char *buffer);
+int inverters_ephoruserror_inverter4overcurrent_enum_to_string(enum CanInvertersEphoruserrorInverter4overcurrent value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -703,7 +703,7 @@ int inverters_generalerrorbits_err_inverter4_overcurrent_enum_to_string(enum Can
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter1_short_circuit_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1ShortCircuit value, char *buffer);
+int inverters_ephoruserror_inverter1shortcircuit_enum_to_string(enum CanInvertersEphoruserrorInverter1shortcircuit value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -711,7 +711,7 @@ int inverters_generalerrorbits_err_inverter1_short_circuit_enum_to_string(enum C
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter2_short_circuit_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2ShortCircuit value, char *buffer);
+int inverters_ephoruserror_inverter2shortcircuit_enum_to_string(enum CanInvertersEphoruserrorInverter2shortcircuit value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -719,7 +719,7 @@ int inverters_generalerrorbits_err_inverter2_short_circuit_enum_to_string(enum C
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter3_short_circuit_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3ShortCircuit value, char *buffer);
+int inverters_ephoruserror_inverter3shortcircuit_enum_to_string(enum CanInvertersEphoruserrorInverter3shortcircuit value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -727,7 +727,7 @@ int inverters_generalerrorbits_err_inverter3_short_circuit_enum_to_string(enum C
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter4_short_circuit_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4ShortCircuit value, char *buffer);
+int inverters_ephoruserror_inverter4shortcircuit_enum_to_string(enum CanInvertersEphoruserrorInverter4shortcircuit value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -735,7 +735,7 @@ int inverters_generalerrorbits_err_inverter4_short_circuit_enum_to_string(enum C
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter1_sum_phase_currents_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1SumPhaseCurrents value, char *buffer);
+int inverters_ephoruserror_inverter1sumphasecurrents_enum_to_string(enum CanInvertersEphoruserrorInverter1sumphasecurrents value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -743,7 +743,7 @@ int inverters_generalerrorbits_err_inverter1_sum_phase_currents_enum_to_string(e
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter2_sum_phase_currents_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2SumPhaseCurrents value, char *buffer);
+int inverters_ephoruserror_inverter2sumphasecurrents_enum_to_string(enum CanInvertersEphoruserrorInverter2sumphasecurrents value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -751,7 +751,7 @@ int inverters_generalerrorbits_err_inverter2_sum_phase_currents_enum_to_string(e
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter3_sum_phase_currents_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3SumPhaseCurrents value, char *buffer);
+int inverters_ephoruserror_inverter3sumphasecurrents_enum_to_string(enum CanInvertersEphoruserrorInverter3sumphasecurrents value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -759,7 +759,7 @@ int inverters_generalerrorbits_err_inverter3_sum_phase_currents_enum_to_string(e
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter4_sum_phase_currents_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4SumPhaseCurrents value, char *buffer);
+int inverters_ephoruserror_inverter4sumphasecurrents_enum_to_string(enum CanInvertersEphoruserrorInverter4sumphasecurrents value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -767,7 +767,7 @@ int inverters_generalerrorbits_err_inverter4_sum_phase_currents_enum_to_string(e
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter1_internal_fault_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter1InternalFault value, char *buffer);
+int inverters_ephoruserror_inverter1internalfault_enum_to_string(enum CanInvertersEphoruserrorInverter1internalfault value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -775,7 +775,7 @@ int inverters_generalerrorbits_err_inverter1_internal_fault_enum_to_string(enum 
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter2_internal_fault_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter2InternalFault value, char *buffer);
+int inverters_ephoruserror_inverter2internalfault_enum_to_string(enum CanInvertersEphoruserrorInverter2internalfault value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -783,7 +783,7 @@ int inverters_generalerrorbits_err_inverter2_internal_fault_enum_to_string(enum 
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter3_internal_fault_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter3InternalFault value, char *buffer);
+int inverters_ephoruserror_inverter3internalfault_enum_to_string(enum CanInvertersEphoruserrorInverter3internalfault value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -791,7 +791,7 @@ int inverters_generalerrorbits_err_inverter3_internal_fault_enum_to_string(enum 
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_err_inverter4_internal_fault_enum_to_string(enum CanInvertersGeneralerrorbitsErrInverter4InternalFault value, char *buffer);
+int inverters_ephoruserror_inverter4internalfault_enum_to_string(enum CanInvertersEphoruserrorInverter4internalfault value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -799,7 +799,7 @@ int inverters_generalerrorbits_err_inverter4_internal_fault_enum_to_string(enum 
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4outbounda_inverterstate_enum_to_string(enum CanInvertersInverter4outboundaInverterstate value, char *buffer);
+int inverters_ephorusinverter4telemetrya_inverterstate_enum_to_string(enum CanInvertersEphorusinverter4telemetryaInverterstate value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -807,7 +807,7 @@ int inverters_inverter4outbounda_inverterstate_enum_to_string(enum CanInvertersI
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4outbounda_inverterready_enum_to_string(enum CanInvertersInverter4outboundaInverterready value, char *buffer);
+int inverters_ephorusinverter4telemetrya_inverterready_enum_to_string(enum CanInvertersEphorusinverter4telemetryaInverterready value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -815,7 +815,7 @@ int inverters_inverter4outbounda_inverterready_enum_to_string(enum CanInvertersI
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4outbounda_deratingindication_enum_to_string(enum CanInvertersInverter4outboundaDeratingindication value, char *buffer);
+int inverters_ephorusinverter4telemetrya_deratingindication_enum_to_string(enum CanInvertersEphorusinverter4telemetryaDeratingindication value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -823,7 +823,7 @@ int inverters_inverter4outbounda_deratingindication_enum_to_string(enum CanInver
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3outbounda_inverterstate_enum_to_string(enum CanInvertersInverter3outboundaInverterstate value, char *buffer);
+int inverters_ephorusinverter3telemetrya_inverterstate_enum_to_string(enum CanInvertersEphorusinverter3telemetryaInverterstate value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -831,7 +831,7 @@ int inverters_inverter3outbounda_inverterstate_enum_to_string(enum CanInvertersI
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3outbounda_inverterready_enum_to_string(enum CanInvertersInverter3outboundaInverterready value, char *buffer);
+int inverters_ephorusinverter3telemetrya_inverterready_enum_to_string(enum CanInvertersEphorusinverter3telemetryaInverterready value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -839,7 +839,7 @@ int inverters_inverter3outbounda_inverterready_enum_to_string(enum CanInvertersI
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3outbounda_deratingindication_enum_to_string(enum CanInvertersInverter3outboundaDeratingindication value, char *buffer);
+int inverters_ephorusinverter3telemetrya_deratingindication_enum_to_string(enum CanInvertersEphorusinverter3telemetryaDeratingindication value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -847,7 +847,7 @@ int inverters_inverter3outbounda_deratingindication_enum_to_string(enum CanInver
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2outbounda_inverterstate_enum_to_string(enum CanInvertersInverter2outboundaInverterstate value, char *buffer);
+int inverters_ephorusinverter2telemetrya_inverterstate_enum_to_string(enum CanInvertersEphorusinverter2telemetryaInverterstate value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -855,7 +855,7 @@ int inverters_inverter2outbounda_inverterstate_enum_to_string(enum CanInvertersI
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2outbounda_inverterready_enum_to_string(enum CanInvertersInverter2outboundaInverterready value, char *buffer);
+int inverters_ephorusinverter2telemetrya_inverterready_enum_to_string(enum CanInvertersEphorusinverter2telemetryaInverterready value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -863,7 +863,7 @@ int inverters_inverter2outbounda_inverterready_enum_to_string(enum CanInvertersI
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2outbounda_deratingindication_enum_to_string(enum CanInvertersInverter2outboundaDeratingindication value, char *buffer);
+int inverters_ephorusinverter2telemetrya_deratingindication_enum_to_string(enum CanInvertersEphorusinverter2telemetryaDeratingindication value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -871,7 +871,7 @@ int inverters_inverter2outbounda_deratingindication_enum_to_string(enum CanInver
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generaloutbound_dclinkgood12_enum_to_string(enum CanInvertersGeneraloutboundDclinkgood12 value, char *buffer);
+int inverters_ephorustelemetry_dclinkgood12_enum_to_string(enum CanInvertersEphorustelemetryDclinkgood12 value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -879,7 +879,7 @@ int inverters_generaloutbound_dclinkgood12_enum_to_string(enum CanInvertersGener
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generaloutbound_dclinkgood34_enum_to_string(enum CanInvertersGeneraloutboundDclinkgood34 value, char *buffer);
+int inverters_ephorustelemetry_dclinkgood34_enum_to_string(enum CanInvertersEphorustelemetryDclinkgood34 value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -887,7 +887,7 @@ int inverters_generaloutbound_dclinkgood34_enum_to_string(enum CanInvertersGener
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generaloutbound_mirrorcontrolenable_enum_to_string(enum CanInvertersGeneraloutboundMirrorcontrolenable value, char *buffer);
+int inverters_ephorustelemetry_mirrorcontrolenable_enum_to_string(enum CanInvertersEphorustelemetryMirrorcontrolenable value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -895,7 +895,7 @@ int inverters_generaloutbound_mirrorcontrolenable_enum_to_string(enum CanInverte
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generaloutbound_mirrorcontroldisable_enum_to_string(enum CanInvertersGeneraloutboundMirrorcontroldisable value, char *buffer);
+int inverters_ephorustelemetry_mirrorcontroldisable_enum_to_string(enum CanInvertersEphorustelemetryMirrorcontroldisable value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -903,7 +903,7 @@ int inverters_generaloutbound_mirrorcontroldisable_enum_to_string(enum CanInvert
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1outbounda_inverterstate_enum_to_string(enum CanInvertersInverter1outboundaInverterstate value, char *buffer);
+int inverters_ephorusinverter1telemetrya_inverterstate_enum_to_string(enum CanInvertersEphorusinverter1telemetryaInverterstate value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -911,7 +911,7 @@ int inverters_inverter1outbounda_inverterstate_enum_to_string(enum CanInvertersI
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1outbounda_inverterready_enum_to_string(enum CanInvertersInverter1outboundaInverterready value, char *buffer);
+int inverters_ephorusinverter1telemetrya_inverterready_enum_to_string(enum CanInvertersEphorusinverter1telemetryaInverterready value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -919,7 +919,7 @@ int inverters_inverter1outbounda_inverterready_enum_to_string(enum CanInvertersI
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1outbounda_deratingindication_enum_to_string(enum CanInvertersInverter1outboundaDeratingindication value, char *buffer);
+int inverters_ephorusinverter1telemetrya_deratingindication_enum_to_string(enum CanInvertersEphorusinverter1telemetryaDeratingindication value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -927,7 +927,7 @@ int inverters_inverter1outbounda_deratingindication_enum_to_string(enum CanInver
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4setpoints_enableinverter_enum_to_string(enum CanInvertersInverter4setpointsEnableinverter value, char *buffer);
+int inverters_ephorusinverter4setpoints_enableinverter_enum_to_string(enum CanInvertersEphorusinverter4setpointsEnableinverter value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -935,7 +935,7 @@ int inverters_inverter4setpoints_enableinverter_enum_to_string(enum CanInverters
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4setpoints_reseterror_enum_to_string(enum CanInvertersInverter4setpointsReseterror value, char *buffer);
+int inverters_ephorusinverter4setpoints_reseterror_enum_to_string(enum CanInvertersEphorusinverter4setpointsReseterror value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -943,7 +943,7 @@ int inverters_inverter4setpoints_reseterror_enum_to_string(enum CanInvertersInve
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4setpoints_ascallowed_enum_to_string(enum CanInvertersInverter4setpointsAscallowed value, char *buffer);
+int inverters_ephorusinverter4setpoints_ascallowed_enum_to_string(enum CanInvertersEphorusinverter4setpointsAscallowed value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -951,7 +951,7 @@ int inverters_inverter4setpoints_ascallowed_enum_to_string(enum CanInvertersInve
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4setpoints_currentcontrol_enum_to_string(enum CanInvertersInverter4setpointsCurrentcontrol value, char *buffer);
+int inverters_ephorusinverter4setpoints_currentcontrol_enum_to_string(enum CanInvertersEphorusinverter4setpointsCurrentcontrol value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -959,7 +959,7 @@ int inverters_inverter4setpoints_currentcontrol_enum_to_string(enum CanInverters
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4setpoints_ackerr_enum_to_string(enum CanInvertersInverter4setpointsAckerr value, char *buffer);
+int inverters_ephorusinverter4setpoints_ackerr_enum_to_string(enum CanInvertersEphorusinverter4setpointsAckerr value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -967,7 +967,7 @@ int inverters_inverter4setpoints_ackerr_enum_to_string(enum CanInvertersInverter
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3setpoints_enableinverter_enum_to_string(enum CanInvertersInverter3setpointsEnableinverter value, char *buffer);
+int inverters_ephorusinverter3setpoints_enableinverter_enum_to_string(enum CanInvertersEphorusinverter3setpointsEnableinverter value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -975,7 +975,7 @@ int inverters_inverter3setpoints_enableinverter_enum_to_string(enum CanInverters
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3setpoints_reseterror_enum_to_string(enum CanInvertersInverter3setpointsReseterror value, char *buffer);
+int inverters_ephorusinverter3setpoints_reseterror_enum_to_string(enum CanInvertersEphorusinverter3setpointsReseterror value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -983,7 +983,7 @@ int inverters_inverter3setpoints_reseterror_enum_to_string(enum CanInvertersInve
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3setpoints_ascallowed_enum_to_string(enum CanInvertersInverter3setpointsAscallowed value, char *buffer);
+int inverters_ephorusinverter3setpoints_ascallowed_enum_to_string(enum CanInvertersEphorusinverter3setpointsAscallowed value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -991,7 +991,7 @@ int inverters_inverter3setpoints_ascallowed_enum_to_string(enum CanInvertersInve
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3setpoints_currentcontrol_enum_to_string(enum CanInvertersInverter3setpointsCurrentcontrol value, char *buffer);
+int inverters_ephorusinverter3setpoints_currentcontrol_enum_to_string(enum CanInvertersEphorusinverter3setpointsCurrentcontrol value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -999,7 +999,7 @@ int inverters_inverter3setpoints_currentcontrol_enum_to_string(enum CanInverters
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3setpoints_ackerr_enum_to_string(enum CanInvertersInverter3setpointsAckerr value, char *buffer);
+int inverters_ephorusinverter3setpoints_ackerr_enum_to_string(enum CanInvertersEphorusinverter3setpointsAckerr value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -1007,7 +1007,7 @@ int inverters_inverter3setpoints_ackerr_enum_to_string(enum CanInvertersInverter
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2setpoints_enableinverter_enum_to_string(enum CanInvertersInverter2setpointsEnableinverter value, char *buffer);
+int inverters_ephorusinverter2setpoints_enableinverter_enum_to_string(enum CanInvertersEphorusinverter2setpointsEnableinverter value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -1015,7 +1015,7 @@ int inverters_inverter2setpoints_enableinverter_enum_to_string(enum CanInverters
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2setpoints_reseterror_enum_to_string(enum CanInvertersInverter2setpointsReseterror value, char *buffer);
+int inverters_ephorusinverter2setpoints_reseterror_enum_to_string(enum CanInvertersEphorusinverter2setpointsReseterror value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -1023,7 +1023,7 @@ int inverters_inverter2setpoints_reseterror_enum_to_string(enum CanInvertersInve
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2setpoints_ascallowed_enum_to_string(enum CanInvertersInverter2setpointsAscallowed value, char *buffer);
+int inverters_ephorusinverter2setpoints_ascallowed_enum_to_string(enum CanInvertersEphorusinverter2setpointsAscallowed value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -1031,7 +1031,7 @@ int inverters_inverter2setpoints_ascallowed_enum_to_string(enum CanInvertersInve
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2setpoints_currentcontrol_enum_to_string(enum CanInvertersInverter2setpointsCurrentcontrol value, char *buffer);
+int inverters_ephorusinverter2setpoints_currentcontrol_enum_to_string(enum CanInvertersEphorusinverter2setpointsCurrentcontrol value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -1039,7 +1039,7 @@ int inverters_inverter2setpoints_currentcontrol_enum_to_string(enum CanInverters
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2setpoints_ackerr_enum_to_string(enum CanInvertersInverter2setpointsAckerr value, char *buffer);
+int inverters_ephorusinverter2setpoints_ackerr_enum_to_string(enum CanInvertersEphorusinverter2setpointsAckerr value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -1047,7 +1047,7 @@ int inverters_inverter2setpoints_ackerr_enum_to_string(enum CanInvertersInverter
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1setpoints_enableinverter_enum_to_string(enum CanInvertersInverter1setpointsEnableinverter value, char *buffer);
+int inverters_ephorusinverter1setpoints_enableinverter_enum_to_string(enum CanInvertersEphorusinverter1setpointsEnableinverter value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -1055,7 +1055,7 @@ int inverters_inverter1setpoints_enableinverter_enum_to_string(enum CanInverters
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1setpoints_reseterror_enum_to_string(enum CanInvertersInverter1setpointsReseterror value, char *buffer);
+int inverters_ephorusinverter1setpoints_reseterror_enum_to_string(enum CanInvertersEphorusinverter1setpointsReseterror value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -1063,7 +1063,7 @@ int inverters_inverter1setpoints_reseterror_enum_to_string(enum CanInvertersInve
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1setpoints_ascallowed_enum_to_string(enum CanInvertersInverter1setpointsAscallowed value, char *buffer);
+int inverters_ephorusinverter1setpoints_ascallowed_enum_to_string(enum CanInvertersEphorusinverter1setpointsAscallowed value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -1071,7 +1071,7 @@ int inverters_inverter1setpoints_ascallowed_enum_to_string(enum CanInvertersInve
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1setpoints_currentcontrol_enum_to_string(enum CanInvertersInverter1setpointsCurrentcontrol value, char *buffer);
+int inverters_ephorusinverter1setpoints_currentcontrol_enum_to_string(enum CanInvertersEphorusinverter1setpointsCurrentcontrol value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -1079,7 +1079,7 @@ int inverters_inverter1setpoints_currentcontrol_enum_to_string(enum CanInverters
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1setpoints_ackerr_enum_to_string(enum CanInvertersInverter1setpointsAckerr value, char *buffer);
+int inverters_ephorusinverter1setpoints_ackerr_enum_to_string(enum CanInvertersEphorusinverter1setpointsAckerr value, char *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1087,7 +1087,7 @@ int inverters_inverter1setpoints_ackerr_enum_to_string(enum CanInvertersInverter
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_to_string(struct CanInvertersGeneralerrorbits message, char *buffer);
+int inverters_ephoruserror_to_string(struct CanInvertersEphoruserror message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1095,7 +1095,7 @@ int inverters_generalerrorbits_to_string(struct CanInvertersGeneralerrorbits mes
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_to_string_file(struct CanInvertersGeneralerrorbits message, FILE *buffer);
+int inverters_ephoruserror_to_string_file(struct CanInvertersEphoruserror message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1103,7 +1103,7 @@ int inverters_generalerrorbits_to_string_file(struct CanInvertersGeneralerrorbit
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_fields(char *buffer);
+int inverters_ephoruserror_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1111,7 +1111,7 @@ int inverters_generalerrorbits_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generalerrorbits_fields_file(FILE *buffer);
+int inverters_ephoruserror_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1119,7 +1119,7 @@ int inverters_generalerrorbits_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4outboundb_to_string(struct CanInvertersInverter4outboundb message, char *buffer);
+int inverters_ephorusinverter4telemetryb_to_string(struct CanInvertersEphorusinverter4telemetryb message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1127,7 +1127,7 @@ int inverters_inverter4outboundb_to_string(struct CanInvertersInverter4outboundb
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4outboundb_to_string_file(struct CanInvertersInverter4outboundb message, FILE *buffer);
+int inverters_ephorusinverter4telemetryb_to_string_file(struct CanInvertersEphorusinverter4telemetryb message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1135,7 +1135,7 @@ int inverters_inverter4outboundb_to_string_file(struct CanInvertersInverter4outb
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4outboundb_fields(char *buffer);
+int inverters_ephorusinverter4telemetryb_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1143,7 +1143,7 @@ int inverters_inverter4outboundb_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4outboundb_fields_file(FILE *buffer);
+int inverters_ephorusinverter4telemetryb_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1151,7 +1151,7 @@ int inverters_inverter4outboundb_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3outboundb_to_string(struct CanInvertersInverter3outboundb message, char *buffer);
+int inverters_ephorusinverter3telemetryb_to_string(struct CanInvertersEphorusinverter3telemetryb message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1159,7 +1159,7 @@ int inverters_inverter3outboundb_to_string(struct CanInvertersInverter3outboundb
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3outboundb_to_string_file(struct CanInvertersInverter3outboundb message, FILE *buffer);
+int inverters_ephorusinverter3telemetryb_to_string_file(struct CanInvertersEphorusinverter3telemetryb message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1167,7 +1167,7 @@ int inverters_inverter3outboundb_to_string_file(struct CanInvertersInverter3outb
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3outboundb_fields(char *buffer);
+int inverters_ephorusinverter3telemetryb_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1175,7 +1175,7 @@ int inverters_inverter3outboundb_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3outboundb_fields_file(FILE *buffer);
+int inverters_ephorusinverter3telemetryb_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1183,7 +1183,7 @@ int inverters_inverter3outboundb_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2outboundb_to_string(struct CanInvertersInverter2outboundb message, char *buffer);
+int inverters_ephorusinverter2telemetryb_to_string(struct CanInvertersEphorusinverter2telemetryb message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1191,7 +1191,7 @@ int inverters_inverter2outboundb_to_string(struct CanInvertersInverter2outboundb
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2outboundb_to_string_file(struct CanInvertersInverter2outboundb message, FILE *buffer);
+int inverters_ephorusinverter2telemetryb_to_string_file(struct CanInvertersEphorusinverter2telemetryb message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1199,7 +1199,7 @@ int inverters_inverter2outboundb_to_string_file(struct CanInvertersInverter2outb
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2outboundb_fields(char *buffer);
+int inverters_ephorusinverter2telemetryb_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1207,7 +1207,7 @@ int inverters_inverter2outboundb_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2outboundb_fields_file(FILE *buffer);
+int inverters_ephorusinverter2telemetryb_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1215,7 +1215,7 @@ int inverters_inverter2outboundb_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4outbounda_to_string(struct CanInvertersInverter4outbounda message, char *buffer);
+int inverters_ephorusinverter4telemetrya_to_string(struct CanInvertersEphorusinverter4telemetrya message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1223,7 +1223,7 @@ int inverters_inverter4outbounda_to_string(struct CanInvertersInverter4outbounda
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4outbounda_to_string_file(struct CanInvertersInverter4outbounda message, FILE *buffer);
+int inverters_ephorusinverter4telemetrya_to_string_file(struct CanInvertersEphorusinverter4telemetrya message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1231,7 +1231,7 @@ int inverters_inverter4outbounda_to_string_file(struct CanInvertersInverter4outb
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4outbounda_fields(char *buffer);
+int inverters_ephorusinverter4telemetrya_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1239,7 +1239,7 @@ int inverters_inverter4outbounda_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4outbounda_fields_file(FILE *buffer);
+int inverters_ephorusinverter4telemetrya_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1247,7 +1247,7 @@ int inverters_inverter4outbounda_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3outbounda_to_string(struct CanInvertersInverter3outbounda message, char *buffer);
+int inverters_ephorusinverter3telemetrya_to_string(struct CanInvertersEphorusinverter3telemetrya message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1255,7 +1255,7 @@ int inverters_inverter3outbounda_to_string(struct CanInvertersInverter3outbounda
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3outbounda_to_string_file(struct CanInvertersInverter3outbounda message, FILE *buffer);
+int inverters_ephorusinverter3telemetrya_to_string_file(struct CanInvertersEphorusinverter3telemetrya message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1263,7 +1263,7 @@ int inverters_inverter3outbounda_to_string_file(struct CanInvertersInverter3outb
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3outbounda_fields(char *buffer);
+int inverters_ephorusinverter3telemetrya_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1271,7 +1271,7 @@ int inverters_inverter3outbounda_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3outbounda_fields_file(FILE *buffer);
+int inverters_ephorusinverter3telemetrya_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1279,7 +1279,7 @@ int inverters_inverter3outbounda_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2outbounda_to_string(struct CanInvertersInverter2outbounda message, char *buffer);
+int inverters_ephorusinverter2telemetrya_to_string(struct CanInvertersEphorusinverter2telemetrya message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1287,7 +1287,7 @@ int inverters_inverter2outbounda_to_string(struct CanInvertersInverter2outbounda
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2outbounda_to_string_file(struct CanInvertersInverter2outbounda message, FILE *buffer);
+int inverters_ephorusinverter2telemetrya_to_string_file(struct CanInvertersEphorusinverter2telemetrya message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1295,7 +1295,7 @@ int inverters_inverter2outbounda_to_string_file(struct CanInvertersInverter2outb
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2outbounda_fields(char *buffer);
+int inverters_ephorusinverter2telemetrya_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1303,7 +1303,7 @@ int inverters_inverter2outbounda_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2outbounda_fields_file(FILE *buffer);
+int inverters_ephorusinverter2telemetrya_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1311,7 +1311,7 @@ int inverters_inverter2outbounda_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generaloutbound_to_string(struct CanInvertersGeneraloutbound message, char *buffer);
+int inverters_ephorustelemetry_to_string(struct CanInvertersEphorustelemetry message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1319,7 +1319,7 @@ int inverters_generaloutbound_to_string(struct CanInvertersGeneraloutbound messa
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generaloutbound_to_string_file(struct CanInvertersGeneraloutbound message, FILE *buffer);
+int inverters_ephorustelemetry_to_string_file(struct CanInvertersEphorustelemetry message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1327,7 +1327,7 @@ int inverters_generaloutbound_to_string_file(struct CanInvertersGeneraloutbound 
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generaloutbound_fields(char *buffer);
+int inverters_ephorustelemetry_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1335,7 +1335,7 @@ int inverters_generaloutbound_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_generaloutbound_fields_file(FILE *buffer);
+int inverters_ephorustelemetry_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1343,7 +1343,7 @@ int inverters_generaloutbound_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1outboundb_to_string(struct CanInvertersInverter1outboundb message, char *buffer);
+int inverters_ephorusinverter1telemetryb_to_string(struct CanInvertersEphorusinverter1telemetryb message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1351,7 +1351,7 @@ int inverters_inverter1outboundb_to_string(struct CanInvertersInverter1outboundb
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1outboundb_to_string_file(struct CanInvertersInverter1outboundb message, FILE *buffer);
+int inverters_ephorusinverter1telemetryb_to_string_file(struct CanInvertersEphorusinverter1telemetryb message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1359,7 +1359,7 @@ int inverters_inverter1outboundb_to_string_file(struct CanInvertersInverter1outb
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1outboundb_fields(char *buffer);
+int inverters_ephorusinverter1telemetryb_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1367,7 +1367,7 @@ int inverters_inverter1outboundb_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1outboundb_fields_file(FILE *buffer);
+int inverters_ephorusinverter1telemetryb_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1375,7 +1375,7 @@ int inverters_inverter1outboundb_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1outbounda_to_string(struct CanInvertersInverter1outbounda message, char *buffer);
+int inverters_ephorusinverter1telemetrya_to_string(struct CanInvertersEphorusinverter1telemetrya message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1383,7 +1383,7 @@ int inverters_inverter1outbounda_to_string(struct CanInvertersInverter1outbounda
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1outbounda_to_string_file(struct CanInvertersInverter1outbounda message, FILE *buffer);
+int inverters_ephorusinverter1telemetrya_to_string_file(struct CanInvertersEphorusinverter1telemetrya message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1391,7 +1391,7 @@ int inverters_inverter1outbounda_to_string_file(struct CanInvertersInverter1outb
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1outbounda_fields(char *buffer);
+int inverters_ephorusinverter1telemetrya_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1399,7 +1399,7 @@ int inverters_inverter1outbounda_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1outbounda_fields_file(FILE *buffer);
+int inverters_ephorusinverter1telemetrya_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1407,7 +1407,7 @@ int inverters_inverter1outbounda_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4setpoints_to_string(struct CanInvertersInverter4setpoints message, char *buffer);
+int inverters_ephorusinverter4setpoints_to_string(struct CanInvertersEphorusinverter4setpoints message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1415,7 +1415,7 @@ int inverters_inverter4setpoints_to_string(struct CanInvertersInverter4setpoints
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4setpoints_to_string_file(struct CanInvertersInverter4setpoints message, FILE *buffer);
+int inverters_ephorusinverter4setpoints_to_string_file(struct CanInvertersEphorusinverter4setpoints message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1423,7 +1423,7 @@ int inverters_inverter4setpoints_to_string_file(struct CanInvertersInverter4setp
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4setpoints_fields(char *buffer);
+int inverters_ephorusinverter4setpoints_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1431,7 +1431,7 @@ int inverters_inverter4setpoints_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter4setpoints_fields_file(FILE *buffer);
+int inverters_ephorusinverter4setpoints_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1439,7 +1439,7 @@ int inverters_inverter4setpoints_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3setpoints_to_string(struct CanInvertersInverter3setpoints message, char *buffer);
+int inverters_ephorusinverter3setpoints_to_string(struct CanInvertersEphorusinverter3setpoints message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1447,7 +1447,7 @@ int inverters_inverter3setpoints_to_string(struct CanInvertersInverter3setpoints
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3setpoints_to_string_file(struct CanInvertersInverter3setpoints message, FILE *buffer);
+int inverters_ephorusinverter3setpoints_to_string_file(struct CanInvertersEphorusinverter3setpoints message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1455,7 +1455,7 @@ int inverters_inverter3setpoints_to_string_file(struct CanInvertersInverter3setp
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3setpoints_fields(char *buffer);
+int inverters_ephorusinverter3setpoints_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1463,7 +1463,7 @@ int inverters_inverter3setpoints_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter3setpoints_fields_file(FILE *buffer);
+int inverters_ephorusinverter3setpoints_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1471,7 +1471,7 @@ int inverters_inverter3setpoints_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2setpoints_to_string(struct CanInvertersInverter2setpoints message, char *buffer);
+int inverters_ephorusinverter2setpoints_to_string(struct CanInvertersEphorusinverter2setpoints message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1479,7 +1479,7 @@ int inverters_inverter2setpoints_to_string(struct CanInvertersInverter2setpoints
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2setpoints_to_string_file(struct CanInvertersInverter2setpoints message, FILE *buffer);
+int inverters_ephorusinverter2setpoints_to_string_file(struct CanInvertersEphorusinverter2setpoints message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1487,7 +1487,7 @@ int inverters_inverter2setpoints_to_string_file(struct CanInvertersInverter2setp
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2setpoints_fields(char *buffer);
+int inverters_ephorusinverter2setpoints_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1495,7 +1495,7 @@ int inverters_inverter2setpoints_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter2setpoints_fields_file(FILE *buffer);
+int inverters_ephorusinverter2setpoints_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1503,7 +1503,7 @@ int inverters_inverter2setpoints_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1setpoints_to_string(struct CanInvertersInverter1setpoints message, char *buffer);
+int inverters_ephorusinverter1setpoints_to_string(struct CanInvertersEphorusinverter1setpoints message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1511,7 +1511,7 @@ int inverters_inverter1setpoints_to_string(struct CanInvertersInverter1setpoints
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1setpoints_to_string_file(struct CanInvertersInverter1setpoints message, FILE *buffer);
+int inverters_ephorusinverter1setpoints_to_string_file(struct CanInvertersEphorusinverter1setpoints message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -1519,7 +1519,7 @@ int inverters_inverter1setpoints_to_string_file(struct CanInvertersInverter1setp
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1setpoints_fields(char *buffer);
+int inverters_ephorusinverter1setpoints_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -1527,7 +1527,7 @@ int inverters_inverter1setpoints_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int inverters_inverter1setpoints_fields_file(FILE *buffer);
+int inverters_ephorusinverter1setpoints_fields_file(FILE *buffer);
 
 /*!
  * \brief put signal names of messages in a string given a specific message id 

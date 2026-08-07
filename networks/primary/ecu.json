@@ -1,0 +1,678 @@
+{
+  "version": 0.1,
+  "nodes": [
+    {
+      "name": "Ecu",
+      "comment": "Ecu of the vehicle, talks to inverters and keeps car state."
+    }
+  ],
+  "types": {
+    "VehicleStatus": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "INIT"
+        },
+        {
+          "name": "IDLE"
+        },
+        {
+          "name": "PRECHARGE"
+        },
+        {
+          "name": "TSON"
+        },
+        {
+          "name": "DISCHARGE"
+        },
+        {
+          "name": "ASOFF"
+        },
+        {
+          "name": "AS_READY"
+        },
+        {
+          "name": "AS_DRIVING"
+        },
+        {
+          "name": "ERROR"
+        },
+        {
+          "name": "R2D"
+        },
+        {
+          "name": "AS_R2D"
+        },
+        {
+          "name": "AS_FINISHED"
+        },
+        {
+          "name": "AS_EMERGENCY"
+        }
+      ]
+    },
+    "KrakenStatus": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "INIT"
+        },
+        {
+          "name": "FATAL"
+        },
+        {
+          "name": "FLASH"
+        },
+        {
+          "name": "PAUSE"
+        },
+        {
+          "name": "MANUAL_WAIT_TS_PRECHARGE"
+        },
+        {
+          "name": "AS_OFF"
+        },
+        {
+          "name": "WAIT_DRIVER"
+        },
+        {
+          "name": "MANUAL_WAIT_TS_DISCHARGE"
+        },
+        {
+          "name": "MANUAL_WAIT_INV_ENABLE"
+        },
+        {
+          "name": "DRIVING"
+        },
+        {
+          "name": "MANUAL_WAIT_INV_DISABLE"
+        },
+        {
+          "name": "AS_OFF_WAIT_TS_PRECHARGE"
+        },
+        {
+          "name": "AS_READY"
+        },
+        {
+          "name": "AS_READY_WAIT_INV_ENABLE"
+        },
+        {
+          "name": "AS_EMERGENCY"
+        },
+        {
+          "name": "AS_R2D"
+        },
+        {
+          "name": "AS_DRIVING"
+        },
+        {
+          "name": "AS_FINISHED"
+        },
+        {
+          "name": "AS_OFF_WAIT_TS_DISCHARGE"
+        },
+        {
+          "name": "AS_READY_WAIT_INV_DISABLE"
+        },
+        {
+          "name": "AS_FINISHED_WAIT_INV_DISABLE"
+        },
+        {
+          "name": "AS_FINISHED_WAIT_TS_DISCHARGE"
+        },
+        {
+          "name": "AS_EMERGENCY_WAIT_INV_DISABLE"
+        },
+        {
+          "name": "AS_EMERGENCY_WAIT_TS_DISCHARGE"
+        }
+      ]
+    }
+  },
+  "messages": [
+    {
+      "name": "EcuFsm",
+      "priority": "safety_critical",
+      "sender": "Ecu",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "vechicleStatus",
+          "type": "VehicleStatus",
+          "unit": "enum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_Fsm_status_enum"
+            }
+          ]
+        },
+        {
+          "name": "krakenStatus",
+          "type": "KrakenStatus",
+          "unit": "enum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuFsm_status_enum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EcuVersion",
+      "priority": "debug",
+      "sender": "Ecu",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "major",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuVersion_major_U"
+            }
+          ]
+        },
+        {
+          "name": "minor",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuVersion_minor_U"
+            }
+          ]
+        },
+        {
+          "name": "patch",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuVersion_patch_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EcuVersionInfo",
+      "priority": "debug",
+      "sender": "Ecu",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "buildTime",
+          "length": 32,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuVersion_buildTime_s"
+            }
+          ]
+        },
+        {
+          "name": "commitHash",
+          "length": 28,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuVersion_commitHash_U"
+            }
+          ]
+        },
+        {
+          "name": "dirty",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuVersion_dirty_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EcuLibcanVersion",
+      "priority": "debug",
+      "sender": "Ecu",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "major",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_VersionLibcan_major_U"
+            }
+          ]
+        },
+        {
+          "name": "minor",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_VersionLibcan_minor_U"
+            }
+          ]
+        },
+        {
+          "name": "patch",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_VersionLibcan_patch_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EcuLibcanVersionInfo",
+      "priority": "debug",
+      "sender": "Ecu",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "generationTime",
+          "length": 32,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_VersionLibcan_generationTime_s"
+            }
+          ]
+        },
+        {
+          "name": "commitHash",
+          "length": 28,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_VersionLibcan_commitHash_U"
+            }
+          ]
+        },
+        {
+          "name": "dirty",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_VersionLibcan_dirty_bool"
+            }
+          ]
+        }
+
+      ]
+    },
+    {
+      "name": "BmsSet",
+      "priority": "safety_critical",
+      "sender": "Ecu",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "status",
+          "min": 0,
+          "max": 1,
+          "scale": 1,
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_BmsSet_status_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ShutdownState",
+      "priority": "safety_monitoring",
+      "sender": "Ecu",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "voltageIn",
+          "min": 0,
+          "max": 27,
+          "scale": 0.03,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuShutdownRelayIn_voltage_V"
+            }
+          ]
+        },
+        {
+          "name": "voltageOut",
+          "min": 0,
+          "max": 27,
+          "scale": 0.03,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "ShutDown_Ecu_voltage_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ptt",
+      "priority": "monitoring",
+      "sender": "Ecu",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "status",
+          "min": 0,
+          "max": 1,
+          "scale": 1,
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_Ptt_status_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "InverterTemperature",
+      "priority": "monitoring",
+      "sender": "Ecu",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "temperatureFL",
+          "min": 0,
+          "max": 255.9375,
+          "scale": 0.0625,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_InverterFL_temperature_degC"
+            }
+          ]
+        },
+        {
+          "name": "temperatureFR",
+          "min": 0,
+          "max": 255.9375,
+          "scale": 0.0625,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_InverterFR_temperature_degC"
+            }
+          ]
+        },
+        {
+          "name": "temperatureRL",
+          "min": 0,
+          "max": 255.9375,
+          "scale": 0.0625,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_InverterRL_temperature_degC"
+            }
+          ]
+        },
+        {
+          "name": "temperatureRR",
+          "min": 0,
+          "max": 255.9375,
+          "scale": 0.0625,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_InverterRR_temperature_degC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MotorTemperature",
+      "priority": "monitoring",
+      "sender": "Ecu",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "temperatureFL",
+          "min": -256,
+          "max": 255.875,
+          "scale": 0.125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_MotorFL_temperature_degC"
+            }
+          ]
+        },
+        {
+          "name": "temperatureFR",
+          "min": -256,
+          "max": 255.875,
+          "scale": 0.125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_MotorFR_temperature_degC"
+            }
+          ]
+        },
+        {
+          "name": "temperatureRL",
+          "min": -256,
+          "max": 255.875,
+          "scale": 0.125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_MotorRL_temperature_degC"
+            }
+          ]
+        },
+        {
+          "name": "temperatureRR",
+          "min": -256,
+          "max": 255.875,
+          "scale": 0.125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_MotorRR_temperature_degC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MotorTorque",
+      "priority": "monitoring",
+      "sender": "Ecu",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 50
+        }
+      ],
+      "signals": [
+        {
+          "name": "torqueFL",
+          "min": -128,
+          "max": 127.99609375,
+          "scale": 0.00390625,
+          "unit": "Nm",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_WheelFL_torque_Nm"
+            }
+          ]
+        },
+        {
+          "name": "torqueFR",
+          "min": -128,
+          "max": 127.99609375,
+          "scale": 0.00390625,
+          "unit": "Nm",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_WheelFR_torque_Nm"
+            }
+          ]
+        },
+        {
+          "name": "torqueRL",
+          "min": -128,
+          "max": 127.99609375,
+          "scale": 0.00390625,
+          "unit": "Nm",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_WheelRL_torque_Nm"
+            }
+          ]
+        },
+        {
+          "name": "torqueRR",
+          "min": -128,
+          "max": 127.99609375,
+          "scale": 0.00390625,
+          "unit": "Nm",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_WheelRR_torque_Nm"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

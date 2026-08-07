@@ -33,649 +33,2517 @@ NS_ :
 
 BS_:
 
-BU_: 
+BU_: DasFront DasRear Ecu Imu Lvac Pedals Pipo Raspberry SteeringWheel TsacMainboard
 
 
-BO_ 1636 TELEMETRY_VERSION: 8 Telemetry
- SG_ buildTime_s : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
- SG_ canlibBuildTime_s : 32|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+BO_ 1227 DasRearFsm: 1 DasRear
+ SG_ status : 0|2@1+ (1,0) [0|0] "enum"  Vector__XXX
 
-BO_ 1227 TELEMETRY_STATUS: 1 Telemetry
- SG_ name : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
+BO_ 1636 DasRearVersion: 6 DasRear
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 1637 ECU_VERSION: 8 ECU
- SG_ buildTime_s : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
- SG_ canlibBuildTime_s : 32|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+BO_ 1637 DasRearVersionInfo: 8 DasRear
+ SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1228 ECU_STATUS: 1 ECU
- SG_ name : 0|4@1+ (1,0) [0|0] ""  Vector__XXX
+BO_ 1638 DasRearLibcanVersion: 6 DasRear
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 818 ECU_SET_HV_BMS_STATUS: 1 ECU
- SG_ targetStatus : 0|1@1+ (1,0) [0|0] ""  Vector__XXX
+BO_ 1639 DasRearLibcanVersionInfo: 8 DasRear
+ SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1638 PEDALS_VERSION: 8 Pedals
- SG_ buildTime_s : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
- SG_ canlibBuildTime_s : 32|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+BO_ 1228 TyreTemperatureRear: 2 DasRear
+ SG_ rearRight : 0|8@1+ (1,0) [-20|150] "degC"  Vector__XXX
+ SG_ rearLeft : 8|8@1+ (1,0) [-20|150] "degC"  Vector__XXX
 
-BO_ 1229 PEDALS_STATUS: 1 Pedals
- SG_ name : 0|2@1+ (1,0) [0|0] ""  Vector__XXX
+BO_ 1229 SuspensionRear: 4 DasRear
+ SG_ heave : 0|13@1+ (0.01,0) [0|50] "mm"  Vector__XXX
+ SG_ roll : 13|14@1+ (0.01,0) [-50|50] "mm"  Vector__XXX
 
-BO_ 1639 PEDALS_APPS: 3 Pedals
- SG_ travelFirst_pct : 0|8@1+ (0.00392156862745098,0) [0|1] "pct"  Vector__XXX
- SG_ travelSecond_pct : 8|8@1+ (0.00392156862745098,0) [0|1] "pct"  Vector__XXX
- SG_ travelThird_pct : 16|8@1+ (0.00392156862745098,0) [0|1] "pct"  Vector__XXX
+BO_ 1230 PipoFsm: 1 Pipo
+ SG_ status : 0|2@1+ (1,0) [0|0] "enum"  Vector__XXX
 
-BO_ 409 PEDALS_THROTTLE: 2 Pedals
- SG_ travel_pct : 0|8@1+ (0.00392156862745098,0) [0|1] "pct"  Vector__XXX
- SG_ status : 8|2@1+ (1,0) [0|0] ""  Vector__XXX
+BO_ 1640 PipoVersion: 6 Pipo
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 410 PEDALS_BRAKE: 5 Pedals
- SG_ travel_pct : 0|8@1+ (0.00392156862745098,0) [0|1] "pct"  Vector__XXX
- SG_ pressureFront_bar : 8|16@1+ (0.0015259021896696422,0) [0|100] "bar"  Vector__XXX
- SG_ pressureRear_bar : 24|16@1+ (0.0015259021896696422,0) [0|100] "bar"  Vector__XXX
+BO_ 1641 PipoVersionInfo: 8 Pipo
+ SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 411 HV_BMS_STATUS: 1 HvBms
- SG_ name : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
+BO_ 1642 PipoLibcanVersion: 6 Pipo
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 1640 HV_BMS_VERSION: 8 HvBms
- SG_ buildTime_s : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
- SG_ canlibBuildTime_s : 32|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+BO_ 1643 PipoLibcanVersionInfo: 8 Pipo
+ SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1641 HV_BMS_CELLBOARD_VERSION: 8 HvBms
- SG_ id : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ buildTime_s : 3|29@1+ (1,0) [0|536870911] "s"  Vector__XXX
- SG_ canlibBuildTime_s : 32|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+BO_ 1231 PowerSupply: 7 Pipo
+ SG_ voltage : 0|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+ SG_ current : 10|17@1+ (0.001,0) [0|100] "A"  Vector__XXX
+ SG_ power : 27|19@1+ (0.01,0) [0|2700] "W"  Vector__XXX
+ SG_ voltageOut : 46|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
 
-BO_ 0 HV_BMS_FLASH: 1 Raspberry
- SG_ forward_bool : 0|1@1+ (1,0) [0|0] "bool"  Vector__XXX
- SG_ cellboardId : 1|3@1+ (1,0) [0|0] ""  Vector__XXX
+BO_ 1232 LineCurrentLowPower: 7 Pipo
+ SG_ tlm : 0|8@1+ (0.05,0) [0|10] "A"  Vector__XXX
+ SG_ powertrain : 8|8@1+ (0.05,0) [0|10] "A"  Vector__XXX
+ SG_ lights : 16|8@1+ (0.05,0) [0|10] "A"  Vector__XXX
+ SG_ driver : 24|8@1+ (0.05,0) [0|10] "A"  Vector__XXX
+ SG_ _shutdown : 32|8@1+ (0.05,0) [0|10] "A"  Vector__XXX
+ SG_ spare1 : 40|8@1+ (0.05,0) [0|10] "A"  Vector__XXX
+ SG_ spare2 : 48|8@1+ (0.05,0) [0|10] "A"  Vector__XXX
 
-BO_ 1 HV_BMS_MAINBOARD_TX: 0 HvBms
+BO_ 1233 LineCurrentHighPower: 4 Pipo
+ SG_ coolingRight : 0|10@1+ (0.05,0) [0|30] "A"  Vector__XXX
+ SG_ coolingLeft : 10|10@1+ (0.05,0) [0|30] "A"  Vector__XXX
+ SG_ spare : 20|10@1+ (0.05,0) [0|30] "A"  Vector__XXX
 
-BO_ 2 HV_BMS_MAINBOARD_RX: 0 Raspberry
+BO_ 1234 LineCurrentHighPowerAs: 5 Pipo
+ SG_ vision : 0|10@1+ (0.05,0) [0|30] "A"  Vector__XXX
+ SG_ pcAs : 10|10@1+ (0.05,0) [0|30] "A"  Vector__XXX
+ SG_ steering : 20|10@1+ (0.05,0) [0|30] "A"  Vector__XXX
+ SG_ ebs : 30|10@1+ (0.05,0) [0|30] "A"  Vector__XXX
 
-BO_ 4 HV_BMS_CELLBOARD_OPENBLT_TX_0: 0 HvBms
+BO_ 409 PipoShutdown: 8 Pipo
+ SG_ lvms : 0|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+ SG_ hvd : 10|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+ SG_ bspd : 20|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+ SG_ asms : 30|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+ SG_ res : 40|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+ SG_ tsms : 50|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
 
-BO_ 5 HV_BMS_CELLBOARD_OPENBLT_RX_0: 0 Raspberry
+BO_ 1235 LvacFsm: 1 Lvac
+ SG_ status : 0|2@1+ (1,0) [0|0] "enum"  Vector__XXX
 
-BO_ 6 HV_BMS_CELLBOARD_OPENBLT_TX_1: 0 HvBms
+BO_ 1644 LvacVersion: 6 Lvac
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 7 HV_BMS_CELLBOARD_OPENBLT_RX_1: 0 Raspberry
+BO_ 1645 LvacVersionInfo: 8 Lvac
+ SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 8 HV_BMS_CELLBOARD_OPENBLT_TX_2: 0 HvBms
+BO_ 1646 LvacLibcanVersion: 6 Lvac
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 9 HV_BMS_CELLBOARD_OPENBLT_RX_2: 0 Raspberry
+BO_ 1647 LvacLibcanVersionInfo: 8 Lvac
+ SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 10 HV_BMS_CELLBOARD_OPENBLT_TX_3: 0 HvBms
+BO_ 1236 LvacVoltageInfo: 7 Lvac
+ SG_ total : 0|12@1+ (0.01,0) [0|27] "V"  Vector__XXX
+ SG_ min : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ max : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ average : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ current : 39|10@1+ (0.05,0) [0|30] "A"  Vector__XXX
 
-BO_ 11 HV_BMS_CELLBOARD_OPENBLT_RX_3: 0 Raspberry
+BO_ 1237 LvacCellVoltage: 7 Lvac
+ SG_ voltage1 : 0|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ voltage2 : 9|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ voltage3 : 18|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ voltage4 : 27|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ voltage5 : 36|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ voltage6 : 45|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
 
-BO_ 12 HV_BMS_CELLBOARD_OPENBLT_TX_4: 0 HvBms
+BO_ 1238 LvacTemperatureInfo: 6 Lvac
+ SG_ min : 0|16@1+ (0.005,0) [-50|125] "degC"  Vector__XXX
+ SG_ max : 16|16@1+ (0.005,0) [-50|125] "degC"  Vector__XXX
+ SG_ average : 32|16@1+ (0.005,0) [-50|125] "degC"  Vector__XXX
 
-BO_ 13 HV_BMS_CELLBOARD_OPENBLT_RX_4: 0 Raspberry
+BO_ 1239 LvacTemperature: 7 Lvac
+ SG_ group M : 0|2@1+ (1,0) [0|2] "U"  Vector__XXX
+ SG_ voltage1 m0 : 2|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ voltage2 m0 : 11|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ voltage3 m0 : 20|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ voltage4 m0 : 29|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ voltage5 m0 : 38|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ voltage6 m0 : 47|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ voltage7 m1 : 2|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ voltage8 m1 : 11|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ voltage9 m1 : 20|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ voltage10 m1 : 29|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ voltage11 m1 : 38|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ voltage12 m1 : 47|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
 
-BO_ 14 HV_BMS_CELLBOARD_OPENBLT_TX_5: 0 HvBms
+BO_ 1240 SteeringWheelFsm: 1 SteeringWheel
+ SG_ status : 0|3@1+ (1,0) [0|0] "enum"  Vector__XXX
 
-BO_ 15 HV_BMS_CELLBOARD_OPENBLT_RX_5: 0 Raspberry
+BO_ 1648 SteeringWheelVersion: 6 SteeringWheel
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 412 HV_BMS_BALANCING_STATUS: 4 HvBms
- SG_ cellboardId : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ balancing_bool : 3|1@1+ (1,0) [0|0] "bool"  Vector__XXX
- SG_ errorCanComm : 4|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ errorLtcComm : 5|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ errorOpenWire : 6|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ errorTempComm0 : 7|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ errorTempComm1 : 8|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ errorTempComm2 : 9|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ errorTempComm3 : 10|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ errorTempComm4 : 11|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ errorTempComm5 : 12|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ balancingCell0 : 13|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ balancingCell1 : 14|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ balancingCell2 : 15|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ balancingCell3 : 16|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ balancingCell4 : 17|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ balancingCell5 : 18|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ balancingCell6 : 19|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ balancingCell7 : 20|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ balancingCell8 : 21|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ balancingCell9 : 22|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ balancingCell10 : 23|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ balancingCell11 : 24|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ balancingCell12 : 25|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ balancingCell13 : 26|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ balancingCell14 : 27|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ balancingCell15 : 28|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ balancingCell16 : 29|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ balancingCell17 : 30|1@1+ (1,0) [0|1] ""  Vector__XXX
+BO_ 1649 SteeringWheelVersionInfo: 8 SteeringWheel
+ SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 413 HV_BMS_TS_VOLTAGE: 6 HvBms
- SG_ pack_V : 0|16@1+ (0.007019150072480354,0) [0|460] "V"  Vector__XXX
- SG_ cellSum_V : 16|16@1+ (0.007019150072480354,0) [0|460] "V"  Vector__XXX
- SG_ bus_V : 32|16@1+ (0.007019150072480354,0) [0|460] "V"  Vector__XXX
+BO_ 1650 SteeringWheelLibcanVersion: 6 SteeringWheel
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 414 HV_BMS_CELLBOARD_VOLTAGES: 6 HvBms
- SG_ cellboardId : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ startIndex : 3|8@1+ (1,0) [0|255] ""  Vector__XXX
- SG_ first_V : 11|12@1+ (0.001221001221001221,0) [0|5] "V"  Vector__XXX
- SG_ second_V : 23|12@1+ (0.001221001221001221,0) [0|5] "V"  Vector__XXX
- SG_ third_V : 35|12@1+ (0.001221001221001221,0) [0|5] "V"  Vector__XXX
+BO_ 1651 SteeringWheelLibcanVersionInfo: 8 SteeringWheel
+ SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 415 HV_BMS_CELLBOARD_VOLTAGES_INFO: 8 HvBms
- SG_ max_V : 0|16@1+ (7.629510948348211e-05,0) [0|5] "V"  Vector__XXX
- SG_ min_V : 16|16@1+ (7.629510948348211e-05,0) [0|5] "V"  Vector__XXX
- SG_ delta_V : 32|16@1+ (0.007019150072480354,0) [0|460] "V"  Vector__XXX
- SG_ average_V : 48|16@1+ (7.629510948348211e-05,0) [0|5] "V"  Vector__XXX
+BO_ 818 ControlMapsSet: 2 SteeringWheel
+ SG_ power : 0|4@1+ (0.1,0) [0|1] "U"  Vector__XXX
+ SG_ torqueVectoring : 4|4@1+ (0.1,0) [0|1] "U"  Vector__XXX
+ SG_ regen : 8|4@1+ (0.1,0) [0|1] "U"  Vector__XXX
+ SG_ launchControl : 12|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 416 HV_BMS_CELLBOARD_TEMPERATURES: 8 HvBms
- SG_ cellboardId : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ startIndex : 3|8@1+ (1,0) [0|255] ""  Vector__XXX
- SG_ first_C : 11|12@1+ (0.02442002442002442,-20) [-20|80] "C"  Vector__XXX
- SG_ second_C : 23|12@1+ (0.02442002442002442,-20) [-20|80] "C"  Vector__XXX
- SG_ third_C : 35|12@1+ (0.02442002442002442,-20) [-20|80] "C"  Vector__XXX
- SG_ fourth_C : 47|12@1+ (0.02442002442002442,-20) [-20|80] "C"  Vector__XXX
+BO_ 819 DriverAction: 1 SteeringWheel
+ SG_ log : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ marker : 1|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ ok : 2|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ repeat : 3|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 417 HV_BMS_CELLBOARD_TEMPERATURES_IN: 6 HvBms
- SG_ max_C : 0|16@1+ (0.0015259021896696422,-20) [-20|80] "C"  Vector__XXX
- SG_ min_C : 16|16@1+ (0.0015259021896696422,-20) [-20|80] "C"  Vector__XXX
- SG_ average_C : 32|16@1+ (0.0015259021896696422,-20) [-20|80] "C"  Vector__XXX
+BO_ 0 SteeringWheelButtonStatus: 1 SteeringWheel
+ SG_ tson : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ ptt : 1|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 418 HV_BMS_CURRENT: 4 HvBms
- SG_ current_A : 0|32@1+ (4.0512532005205874e-08,-39) [-39|135] "A"  Vector__XXX
+BO_ 1241 DasFrontFsm: 1 DasFront
+ SG_ status : 0|2@1+ (1,0) [0|0] "enum"  Vector__XXX
 
-BO_ 419 HV_BMS_POWER: 4 HvBms
- SG_ power_kW : 0|32@1+ (4.656612874161595e-08,-100) [-100|100] "kW"  Vector__XXX
+BO_ 1652 DasFrontVersion: 6 DasFront
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 420 HV_BMS_IMD: 6 HvBms
- SG_ status : 0|3@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ frequency_Hz : 3|8@1+ (0.23529411764705882,0) [0|60] "Hz"  Vector__XXX
- SG_ dutyCycle_pct : 11|8@1+ (0.00392156862745098,0) [0|1] "pct"  Vector__XXX
- SG_ details : 19|16@1+ (1,0) [0|65535] ""  Vector__XXX
- SG_ fault_bool : 35|1@1+ (1,0) [0|0] "bool"  Vector__XXX
- SG_ period_ms : 36|8@1+ (1,0) [0|255] "ms"  Vector__XXX
+BO_ 1653 DasFrontVersionInfo: 8 DasFront
+ SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1230 HV_BMS_FEEDBACK_STATUS: 3 HvBms
- SG_ implausibility : 0|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ imdCockpit : 1|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ tsalGreenFaultLatched : 2|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ bmsCockpit : 3|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ extLatched : 4|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ tsalGreen : 5|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ tsOver60V : 6|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ airnStatus : 7|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ airpStatus : 8|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ airpGate : 9|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ airnGate : 10|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ prechargeStatus : 11|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ tspOver60V : 12|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ imdFault : 13|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ checkMux : 14|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ sdEnd : 15|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ sdOut : 16|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ sdIn : 17|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ sdBms : 18|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ sdImd : 19|1@1+ (1,0) [0|0] ""  Vector__XXX
+BO_ 1654 DasFrontLibcanVersion: 6 DasFront
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 1231 HV_BMS_FEEDBACK_TS_VOLTAGE: 7 HvBms
- SG_ airnStatus_V : 0|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
- SG_ airnGate_V : 8|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
- SG_ prechargeStatus_V : 16|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
- SG_ airpStatus_V : 24|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
- SG_ airpGate_V : 32|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
- SG_ tsOver60V_V : 40|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
- SG_ tspOver60V_V : 48|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+BO_ 1655 DasFrontLibcanVersionInfo: 8 DasFront
+ SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1232 HV_BMS_FEEDBACK_SD_VOLTAGE: 5 HvBms
- SG_ sdEnd_V : 0|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
- SG_ sdOut_V : 8|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
- SG_ sdIn_V : 16|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
- SG_ sdBms_V : 24|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
- SG_ sdImd_V : 32|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+BO_ 1242 TyreTemperatureFront: 2 DasFront
+ SG_ frontRight : 0|8@1+ (1,0) [-20|150] "degC"  Vector__XXX
+ SG_ frontLeft : 8|8@1+ (1,0) [-20|150] "degC"  Vector__XXX
 
-BO_ 1233 HV_BMS_FEEDBACK_MISC_VOLTAGE: 8 HvBms
- SG_ implausibility_V : 0|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
- SG_ imdCockpit_V : 8|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
- SG_ tsalGreenFaultLatched_V : 16|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
- SG_ bmsCockpit_V : 24|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
- SG_ extLatched_V : 32|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
- SG_ tsalGreen_V : 40|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
- SG_ imdFault_V : 48|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
- SG_ checkMux_V : 56|8@1+ (0.012941176470588235,0) [0|3.3] "V"  Vector__XXX
+BO_ 1243 SuspensionFront: 4 DasFront
+ SG_ heave : 0|13@1+ (0.01,0) [0|50] "mm"  Vector__XXX
+ SG_ roll : 13|14@1+ (0.01,0) [-50|50] "mm"  Vector__XXX
 
-BO_ 421 HV_BMS_ERRORS: 2 HvBms
- SG_ cellUnderVoltage : 0|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ cellOverVoltage : 1|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ cellUnderTemperature : 2|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ cellOverTemperature : 3|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ overCurrent : 4|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ canCommunication : 5|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ tsVoltageMismatch : 6|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ cellboardCommunication : 7|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ cellboardInternal : 8|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ connectorDisconnected : 9|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ fansDisconnected : 10|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ feedback : 11|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ feedbackCircuitry : 12|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ eepromCommunication : 13|1@1+ (1,0) [0|1] ""  Vector__XXX
- SG_ eepromWrite : 14|1@1+ (1,0) [0|1] ""  Vector__XXX
+BO_ 410 DasShutdown: 5 Das
+ SG_ mushroomRight : 0|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+ SG_ mushroomLeft : 10|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+ SG_ mushroomCockpit : 20|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+ SG_ inertia : 30|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
 
-BO_ 22 STEERING_WHEEL_FLASH: 0 Raspberry
+BO_ 1 EcuFsm: 2 Ecu
+ SG_ vechicleStatus : 0|4@1+ (1,0) [0|0] "enum"  Vector__XXX
+ SG_ krakenStatus : 4|5@1+ (1,0) [0|0] "enum"  Vector__XXX
 
-BO_ 23 STEERING_WHEEL_OPENBLT_TX: 0 SteeringWheel
+BO_ 1656 EcuVersion: 6 Ecu
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 24 STEERING_WHEEL_OPENBLT_RX: 0 Raspberry
+BO_ 1657 EcuVersionInfo: 8 Ecu
+ SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1642 STEERING_WHEEL_VERSION: 8 ECU
- SG_ buildTime_s : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
- SG_ canlibBuildTime_s : 32|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+BO_ 1658 EcuLibcanVersion: 6 Ecu
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 819 STEERING_WHEEL_SET_ECU_STATUS: 1 SteeringWheel
- SG_ targetStatus : 0|2@1+ (1,0) [0|0] ""  Vector__XXX
+BO_ 1659 EcuLibcanVersionInfo: 8 Ecu
+ SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 820 STEERING_WHEEL_SET_HV_BMS_BALANC: 3 SteeringWheel
- SG_ targetStatus : 0|1@1+ (1,0) [0|0] ""  Vector__XXX
- SG_ threshold : 1|16@1+ (1,0) [5|200] ""  Vector__XXX
+BO_ 2 BmsSet: 1 Ecu
+ SG_ status : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 411 ShutdownState: 3 Ecu
+ SG_ voltageIn : 0|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+ SG_ voltageOut : 10|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+
+BO_ 1244 Ptt: 1 Ecu
+ SG_ status : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1245 InverterTemperature: 6 Ecu
+ SG_ temperatureFL : 0|12@1+ (0.0625,0) [0|255.9375] "degC"  Vector__XXX
+ SG_ temperatureFR : 12|12@1+ (0.0625,0) [0|255.9375] "degC"  Vector__XXX
+ SG_ temperatureRL : 24|12@1+ (0.0625,0) [0|255.9375] "degC"  Vector__XXX
+ SG_ temperatureRR : 36|12@1+ (0.0625,0) [0|255.9375] "degC"  Vector__XXX
+
+BO_ 1246 MotorTemperature: 6 Ecu
+ SG_ temperatureFL : 0|12@1+ (0.125,0) [-256|255.875] "degC"  Vector__XXX
+ SG_ temperatureFR : 12|12@1+ (0.125,0) [-256|255.875] "degC"  Vector__XXX
+ SG_ temperatureRL : 24|12@1+ (0.125,0) [-256|255.875] "degC"  Vector__XXX
+ SG_ temperatureRR : 36|12@1+ (0.125,0) [-256|255.875] "degC"  Vector__XXX
+
+BO_ 1247 MotorTorque: 8 Ecu
+ SG_ torqueFL : 0|16@1+ (0.00390625,0) [-128|127.99609375] "Nm"  Vector__XXX
+ SG_ torqueFR : 16|16@1+ (0.00390625,0) [-128|127.99609375] "Nm"  Vector__XXX
+ SG_ torqueRL : 32|16@1+ (0.00390625,0) [-128|127.99609375] "Nm"  Vector__XXX
+ SG_ torqueRR : 48|16@1+ (0.00390625,0) [-128|127.99609375] "Nm"  Vector__XXX
+
+BO_ 1248 TelemetryFsm: 1 Raspberry
+ SG_ status : 0|3@1+ (1,0) [0|0] "enum"  SteeringWheel
+
+BO_ 1660 TelemetryVersion: 6 Raspberry
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1661 TelemetryVersionInfo: 8 Raspberry
+ SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1662 TelemetryLibcanVersion: 6 Raspberry
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1663 TelemetryLibcanVersionInfo: 8 Raspberry
+ SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1249 EstimatedVehiclePosition: 8 Raspberry
+ SG_ x : 0|22@1+ (0.001,0) [-2000|2000] "m"  Vector__XXX
+ SG_ y : 22|22@1+ (0.001,0) [-2000|2000] "m"  Vector__XXX
+ SG_ psi : 44|18@1+ (1e-05,0) [0|6.283185307179586] "rad"  Vector__XXX
+
+BO_ 1250 EstimatedVehicleVelocity: 4 Raspberry
+ SG_ u : 0|16@1+ (0.001,0) [0|45] "mps"  SteeringWheel
+ SG_ v : 16|16@1+ (0.001,0) [-20|20] "mps"  Vector__XXX
+
+BO_ 1251 CurrentLap: 4 Raspberry
+ SG_ number : 0|7@1+ (1,0) [0|127] "U"  SteeringWheel
+ SG_ deltaBestLap : 7|18@1+ (0.001,0) [-128|127] "s"  SteeringWheel
+
+BO_ 1252 BestLap: 4 Raspberry
+ SG_ number : 0|7@1+ (1,0) [0|127] "U"  Vector__XXX
+ SG_ time : 7|19@1+ (0.001,0) [0|511] "s"  SteeringWheel
+
+BO_ 1253 LastLap: 3 Raspberry
+ SG_ time : 0|19@1+ (0.001,0) [0|511] "s"  Vector__XXX
+
+BO_ 1254 Laps: 3 Raspberry
+ SG_ totalNumber : 0|7@1+ (1,0) [0|127] "U"  SteeringWheel
+ SG_ totalTime : 7|13@1+ (1,0) [0|8191] "s"  Vector__XXX
+
+BO_ 1255 CurvilinearCoordinates: 4 Raspberry
+ SG_ s : 0|18@1+ (0.01,0) [0|2000] "m"  Vector__XXX
+ SG_ n : 18|13@1+ (0.01,0) [-25|25] "m"  Vector__XXX
+
+BO_ 820 RaspberryBalancingSet: 3 Raspberry
+ SG_ start : 0|1@1+ (1,0) [0|0] "bool"  Vector__XXX
+ SG_ target : 1|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ threshold : 10|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+
+BO_ 1256 PedalsFsm: 1 Pedals
+ SG_ status : 0|2@1+ (1,0) [0|0] "enum"  Vector__XXX
+
+BO_ 1664 PedalsVersion: 6 Pedals
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1665 PedalsVersionInfo: 8 Pedals
+ SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1666 PedalsLibcanVersion: 6 Pedals
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1667 PedalsLibcanVersionInfo: 8 Pedals
+ SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 3 PedalsThrottle: 4 Pedals
+ SG_ apps1 : 0|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
+ SG_ apps2 : 7|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
+ SG_ apps3 : 14|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
+ SG_ travel : 21|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
+ SG_ plausibility : 28|2@1+ (1,0) [0|0] "enum"  Vector__XXX
+
+BO_ 1257 PedalsBrake: 8 Pedals
+ SG_ pressureFL : 0|10@1+ (0.1,0) [0|100] "bar"  Vector__XXX
+ SG_ pressureFR : 10|10@1+ (0.1,0) [0|100] "bar"  Vector__XXX
+ SG_ pressureRL : 20|10@1+ (0.1,0) [0|100] "bar"  Vector__XXX
+ SG_ pressureRR : 30|10@1+ (0.1,0) [0|100] "bar"  Vector__XXX
+ SG_ travel : 40|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
+ SG_ botsVoltage : 47|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+
+BO_ 4 BrakesEBS: 8 Pedals
+ SG_ pressureTank1 : 0|8@1+ (0.1,0) [0|15] "bar"  Vector__XXX
+ SG_ pressureTank2 : 8|8@1+ (0.1,0) [0|15] "bar"  Vector__XXX
+ SG_ pressureLine1 : 16|8@1+ (0.1,0) [0|15] "bar"  Vector__XXX
+ SG_ pressureLine2 : 24|8@1+ (0.1,0) [0|15] "bar"  Vector__XXX
+ SG_ loadLine1 : 32|10@1+ (1,0) [0|800] "N"  Vector__XXX
+ SG_ loadLine2 : 42|10@1+ (1,0) [0|800] "N"  Vector__XXX
+ SG_ shutdownVoltage : 52|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+
+BO_ 1258 TsacStatus: 3 TsacMainboard
+ SG_ mainboardStatus : 0|4@1+ (1,0) [0|0] "enum"  Vector__XXX
+ SG_ cellboard1Status : 4|3@1+ (1,0) [0|0] "enum"  Vector__XXX
+ SG_ cellboard2Status : 7|3@1+ (1,0) [0|0] "enum"  Vector__XXX
+ SG_ cellboard3Status : 10|3@1+ (1,0) [0|0] "enum"  Vector__XXX
+ SG_ cellboard4Status : 13|3@1+ (1,0) [0|0] "enum"  Vector__XXX
+ SG_ cellboard5Status : 16|3@1+ (1,0) [0|0] "enum"  Vector__XXX
+ SG_ cellboard6Status : 19|3@1+ (1,0) [0|0] "enum"  Vector__XXX
+
+BO_ 1668 TsacMainboardVersion: 6 TsacMainboard
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1669 TsacMainboardVersionInfo: 8 TsacMainboard
+ SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1670 TsacMainboardLibcanVersion: 6 TsacMainboard
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1671 TsacMainboardLibcanVersionInfo: 8 TsacMainboard
+ SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1672 TsacCellboard1Version: 6 TsacMainboard
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1673 TsacCellboard1VersionInfo: 8 TsacMainboard
+ SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1674 TsacCellboard1LibcanVersion: 6 TsacMainboard
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1675 TsacCellboard1LibcanVersionInfo: 8 TsacMainboard
+ SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1676 TsacCellboard2Version: 6 TsacMainboard
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1677 TsacCellboard2VersionInfo: 8 TsacMainboard
+ SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1678 TsacCellboard2LibcanVersion: 6 TsacMainboard
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1679 TsacCellboard2LibcanVersionInfo: 8 TsacMainboard
+ SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1680 TsacCellboard3Version: 6 TsacMainboard
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1681 TsacCellboard3VersionInfo: 8 TsacMainboard
+ SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1682 TsacCellboard3LibcanVersion: 6 TsacMainboard
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1683 TsacCellboard3LibcanVersionInfo: 8 TsacMainboard
+ SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1684 TsacCellboard4Version: 6 TsacMainboard
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1685 TsacCellboard4VersionInfo: 8 TsacMainboard
+ SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1686 TsacCellboard4LibcanVersion: 6 TsacMainboard
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1687 TsacCellboard4LibcanVersionInfo: 8 TsacMainboard
+ SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1688 TsacCellboard5Version: 6 TsacMainboard
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1689 TsacCellboard5VersionInfo: 8 TsacMainboard
+ SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1690 TsacCellboard5LibcanVersion: 6 TsacMainboard
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1691 TsacCellboard5LibcanVersionInfo: 8 TsacMainboard
+ SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1692 TsacCellboard6Version: 6 TsacMainboard
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1693 TsacCellboard6VersionInfo: 8 TsacMainboard
+ SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1694 TsacCellboard6LibcanVersion: 6 TsacMainboard
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1695 TsacCellboard6LibcanVersionInfo: 8 TsacMainboard
+ SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 412 TsacMainboardCurrentInfo: 3 TsacMainboard
+ SG_ current : 0|12@1+ (0.1,0) [-150|250] "A"  Vector__XXX
+ SG_ power : 12|11@1+ (0.1,0) [-100|100] "kW"  Vector__XXX
+
+BO_ 413 TsacMainboardVoltageInfo: 8 TsacMainboard
+ SG_ ts : 0|11@1+ (0.5,0) [0|650] "V"  Vector__XXX
+ SG_ total : 11|11@1+ (0.5,0) [0|650] "V"  Vector__XXX
+ SG_ cellSum : 22|11@1+ (0.5,0) [0|650] "V"  Vector__XXX
+ SG_ average : 33|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ min : 42|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ max : 51|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+
+BO_ 1259 TsacCellboard1Voltage: 8 TsacMainboard
+ SG_ group M : 0|3@1+ (1,0) [0|5] "U"  Vector__XXX
+ SG_ cell1 m0 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell2 m0 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell3 m0 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell4 m0 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell5 m0 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell6 m0 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell7 m1 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell8 m1 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell9 m1 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell10 m1 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell11 m1 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell12 m1 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell13 m2 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell14 m2 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell15 m2 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell16 m2 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell17 m2 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell18 m2 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell19 m3 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell20 m3 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell21 m3 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell22 m3 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell23 m3 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell24 m3 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+
+BO_ 1260 TsacCellboard2Voltage: 8 TsacMainboard
+ SG_ group M : 0|3@1+ (1,0) [0|5] "U"  Vector__XXX
+ SG_ cell1 m0 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell2 m0 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell3 m0 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell4 m0 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell5 m0 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell6 m0 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell7 m1 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell8 m1 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell9 m1 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell10 m1 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell11 m1 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell12 m1 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell13 m2 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell14 m2 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell15 m2 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell16 m2 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell17 m2 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell18 m2 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell19 m3 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell20 m3 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell21 m3 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell22 m3 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell23 m3 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell24 m3 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+
+BO_ 1261 TsacCellboard3Voltage: 8 TsacMainboard
+ SG_ group M : 0|3@1+ (1,0) [0|5] "U"  Vector__XXX
+ SG_ cell1 m0 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell2 m0 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell3 m0 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell4 m0 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell5 m0 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell6 m0 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell7 m1 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell8 m1 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell9 m1 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell10 m1 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell11 m1 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell12 m1 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell13 m2 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell14 m2 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell15 m2 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell16 m2 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell17 m2 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell18 m2 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell19 m3 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell20 m3 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell21 m3 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell22 m3 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell23 m3 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell24 m3 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+
+BO_ 1262 TsacCellboard4Voltage: 8 TsacMainboard
+ SG_ group M : 0|3@1+ (1,0) [0|5] "U"  Vector__XXX
+ SG_ cell1 m0 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell2 m0 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell3 m0 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell4 m0 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell5 m0 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell6 m0 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell7 m1 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell8 m1 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell9 m1 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell10 m1 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell11 m1 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell12 m1 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell13 m2 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell14 m2 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell15 m2 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell16 m2 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell17 m2 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell18 m2 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell19 m3 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell20 m3 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell21 m3 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell22 m3 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell23 m3 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell24 m3 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+
+BO_ 1263 TsacCellboard5Voltage: 8 TsacMainboard
+ SG_ group M : 0|3@1+ (1,0) [0|5] "U"  Vector__XXX
+ SG_ cell1 m0 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell2 m0 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell3 m0 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell4 m0 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell5 m0 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell6 m0 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell7 m1 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell8 m1 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell9 m1 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell10 m1 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell11 m1 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell12 m1 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell13 m2 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell14 m2 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell15 m2 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell16 m2 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell17 m2 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell18 m2 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell19 m3 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell20 m3 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell21 m3 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell22 m3 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell23 m3 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell24 m3 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+
+BO_ 1264 TsacCellboard6Voltage: 8 TsacMainboard
+ SG_ group M : 0|3@1+ (1,0) [0|5] "U"  Vector__XXX
+ SG_ cell1 m0 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell2 m0 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell3 m0 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell4 m0 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell5 m0 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell6 m0 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell7 m1 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell8 m1 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell9 m1 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell10 m1 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell11 m1 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell12 m1 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell13 m2 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell14 m2 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell15 m2 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell16 m2 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell17 m2 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell18 m2 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell19 m3 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell20 m3 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell21 m3 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell22 m3 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell23 m3 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell24 m3 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+
+BO_ 1265 TsacMainboardTemperatureInfo: 7 Mainboard
+ SG_ min : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ max : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ average : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ precharge : 33|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ linearRegulator : 44|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+
+BO_ 1266 TsacCellboard1Temperature: 8 TsacMainboard
+ SG_ group M : 0|3@1+ (1,0) [0|4] "U"  Vector__XXX
+ SG_ cell1 m0 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell2 m0 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell3 m0 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell4 m0 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell5 m0 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell6 m1 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell7 m1 : 14|11@1+ (0.1,0) [-50|126] "degC"  Vector__XXX
+ SG_ cell8 m1 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell9 m1 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell10 m1 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell11 m2 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell12 m2 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell14 m2 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell15 m2 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell16 m3 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell17 m3 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell18 m3 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell19 m3 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell20 m3 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell21 m4 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell22 m4 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell23 m4 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell24 m4 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell25 m4 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell26 m5 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell27 m5 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell28 m5 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell29 m5 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell30 m5 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell31 m6 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell32 m6 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell33 m6 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell34 m6 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell35 m6 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell36 m7 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell37 m7 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell38 m7 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell39 m7 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell40 m7 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell41 m8 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell42 m8 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell43 m8 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell44 m8 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell45 m8 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell46 m9 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell47 m9 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell48 m9 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+
+BO_ 1267 TsacCellboard2Temperature: 8 TsacMainboard
+ SG_ group M : 0|3@1+ (1,0) [0|4] "U"  Vector__XXX
+ SG_ cell1 m0 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell2 m0 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell3 m0 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell4 m0 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell5 m0 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell6 m1 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell7 m1 : 14|11@1+ (0.1,0) [-50|126] "degC"  Vector__XXX
+ SG_ cell8 m1 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell9 m1 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell10 m1 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell11 m2 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell12 m2 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell14 m2 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell15 m2 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell16 m3 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell17 m3 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell18 m3 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell19 m3 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell20 m3 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell21 m4 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell22 m4 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell23 m4 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell24 m4 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell25 m4 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell26 m5 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell27 m5 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell28 m5 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell29 m5 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell30 m5 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell31 m6 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell32 m6 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell33 m6 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell34 m6 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell35 m6 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell36 m7 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell37 m7 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell38 m7 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell39 m7 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell40 m7 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell41 m8 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell42 m8 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell43 m8 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell44 m8 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell45 m8 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell46 m9 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell47 m9 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell48 m9 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+
+BO_ 1268 TsacCellboard3Temperature: 8 TsacMainboard
+ SG_ group M : 0|3@1+ (1,0) [0|4] "U"  Vector__XXX
+ SG_ cell1 m0 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell2 m0 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell3 m0 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell4 m0 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell5 m0 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell6 m1 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell7 m1 : 14|11@1+ (0.1,0) [-50|126] "degC"  Vector__XXX
+ SG_ cell8 m1 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell9 m1 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell10 m1 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell11 m2 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell12 m2 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell14 m2 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell15 m2 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell16 m3 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell17 m3 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell18 m3 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell19 m3 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell20 m3 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell21 m4 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell22 m4 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell23 m4 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell24 m4 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell25 m4 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell26 m5 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell27 m5 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell28 m5 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell29 m5 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell30 m5 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell31 m6 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell32 m6 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell33 m6 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell34 m6 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell35 m6 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell36 m7 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell37 m7 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell38 m7 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell39 m7 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell40 m7 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell41 m8 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell42 m8 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell43 m8 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell44 m8 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell45 m8 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell46 m9 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell47 m9 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell48 m9 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+
+BO_ 1269 TsacCellboard4Temperature: 8 TsacMainboard
+ SG_ group M : 0|3@1+ (1,0) [0|4] "U"  Vector__XXX
+ SG_ cell1 m0 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell2 m0 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell3 m0 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell4 m0 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell5 m0 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell6 m1 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell7 m1 : 14|11@1+ (0.1,0) [-50|126] "degC"  Vector__XXX
+ SG_ cell8 m1 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell9 m1 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell10 m1 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell11 m2 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell12 m2 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell14 m2 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell15 m2 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell16 m3 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell17 m3 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell18 m3 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell19 m3 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell20 m3 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell21 m4 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell22 m4 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell23 m4 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell24 m4 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell25 m4 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell26 m5 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell27 m5 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell28 m5 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell29 m5 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell30 m5 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell31 m6 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell32 m6 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell33 m6 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell34 m6 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell35 m6 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell36 m7 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell37 m7 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell38 m7 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell39 m7 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell40 m7 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell41 m8 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell42 m8 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell43 m8 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell44 m8 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell45 m8 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell46 m9 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell47 m9 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell48 m9 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+
+BO_ 1270 TsacCellboard5Temperature: 8 TsacMainboard
+ SG_ group M : 0|3@1+ (1,0) [0|4] "U"  Vector__XXX
+ SG_ cell1 m0 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell2 m0 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell3 m0 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell4 m0 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell5 m0 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell6 m1 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell7 m1 : 14|11@1+ (0.1,0) [-50|126] "degC"  Vector__XXX
+ SG_ cell8 m1 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell9 m1 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell10 m1 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell11 m2 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell12 m2 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell14 m2 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell15 m2 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell16 m3 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell17 m3 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell18 m3 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell19 m3 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell20 m3 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell21 m4 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell22 m4 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell23 m4 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell24 m4 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell25 m4 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell26 m5 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell27 m5 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell28 m5 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell29 m5 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell30 m5 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell31 m6 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell32 m6 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell33 m6 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell34 m6 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell35 m6 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell36 m7 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell37 m7 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell38 m7 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell39 m7 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell40 m7 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell41 m8 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell42 m8 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell43 m8 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell44 m8 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell45 m8 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell46 m9 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell47 m9 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell48 m9 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+
+BO_ 1271 TsacCellboard6Temperature: 8 TsacMainboard
+ SG_ group M : 0|3@1+ (1,0) [0|4] "U"  Vector__XXX
+ SG_ cell1 m0 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell2 m0 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell3 m0 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell4 m0 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell5 m0 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell6 m1 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell7 m1 : 14|11@1+ (0.1,0) [-50|126] "degC"  Vector__XXX
+ SG_ cell8 m1 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell9 m1 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell10 m1 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell11 m2 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell12 m2 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell14 m2 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell15 m2 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell16 m3 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell17 m3 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell18 m3 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell19 m3 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell20 m3 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell21 m4 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell22 m4 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell23 m4 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell24 m4 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell25 m4 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell26 m5 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell27 m5 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell28 m5 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell29 m5 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell30 m5 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell31 m6 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell32 m6 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell33 m6 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell34 m6 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell35 m6 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell36 m7 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell37 m7 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell38 m7 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell39 m7 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell40 m7 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell41 m8 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell42 m8 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell43 m8 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell44 m8 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell45 m8 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell46 m9 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell47 m9 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell48 m9 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+
+BO_ 1272 TsacMainboardCoolingTemperature1: 6 TsacMainboard
+ SG_ inlet : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ outlet1 : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ outlet2 : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ outlet3 : 33|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+
+BO_ 1273 TsacMainboardCoolingTemperature2: 5 TsacMainboard
+ SG_ outlet4 : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ outlet5 : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ outlet6 : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+
+BO_ 1274 TsacCellboard1BalancingTemperatu: 7 TsacMainboard
+ SG_ dischargeResistor1 : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor2 : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor3 : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor4 : 33|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor5 : 44|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+
+BO_ 1275 TsacCellboard2BalancingTemperatu: 7 TsacMainboard
+ SG_ dischargeResistor1 : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor2 : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor3 : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor4 : 33|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor5 : 44|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+
+BO_ 1276 TsacCellboard3BalancingTemperatu: 7 TsacMainboard
+ SG_ dischargeResistor1 : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor2 : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor3 : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor4 : 33|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor5 : 44|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+
+BO_ 1277 TsacCellboard4BalancingTemperatu: 7 TsacMainboard
+ SG_ dischargeResistor1 : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor2 : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor3 : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor4 : 33|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor5 : 44|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+
+BO_ 1278 TsacCellboard5BalancingTemperatu: 7 TsacMainboard
+ SG_ dischargeResistor1 : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor2 : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor3 : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor4 : 33|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor5 : 44|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+
+BO_ 1279 TsacCellboard6BalancingTemperatu: 7 TsacMainboard
+ SG_ dischargeResistor1 : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor2 : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor3 : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor4 : 33|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor5 : 44|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+
+BO_ 1280 TsacCellboard1Balancing: 3 TsacMainboard
+ SG_ cell1 : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell2 : 1|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell3 : 2|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell4 : 3|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell5 : 4|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell6 : 5|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell7 : 6|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell8 : 7|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell9 : 8|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell10 : 9|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell11 : 10|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell12 : 11|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell13 : 12|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell14 : 13|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell15 : 14|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell16 : 15|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell17 : 16|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell18 : 17|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell19 : 18|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell20 : 19|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell21 : 20|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell22 : 21|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell23 : 22|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell24 : 23|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1281 TsacCellboard2Balancing: 3 TsacMainboard
+ SG_ cell1 : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell2 : 1|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell3 : 2|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell4 : 3|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell5 : 4|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell6 : 5|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell7 : 6|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell8 : 7|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell9 : 8|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell10 : 9|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell11 : 10|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell12 : 11|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell13 : 12|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell14 : 13|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell15 : 14|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell16 : 15|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell17 : 16|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell18 : 17|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell19 : 18|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell20 : 19|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell21 : 20|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell22 : 21|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell23 : 22|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell24 : 23|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1282 TsacCellboard3Balancing: 3 TsacMainboard
+ SG_ cell1 : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell2 : 1|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell3 : 2|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell4 : 3|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell5 : 4|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell6 : 5|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell7 : 6|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell8 : 7|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell9 : 8|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell10 : 9|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell11 : 10|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell12 : 11|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell13 : 12|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell14 : 13|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell15 : 14|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell16 : 15|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell17 : 16|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell18 : 17|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell19 : 18|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell20 : 19|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell21 : 20|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell22 : 21|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell23 : 22|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell24 : 23|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1283 TsacCellboard4Balancing: 3 TsacMainboard
+ SG_ cell1 : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell2 : 1|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell3 : 2|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell4 : 3|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell5 : 4|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell6 : 5|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell7 : 6|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell8 : 7|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell9 : 8|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell10 : 9|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell11 : 10|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell12 : 11|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell13 : 12|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell14 : 13|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell15 : 14|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell16 : 15|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell17 : 16|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell18 : 17|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell19 : 18|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell20 : 19|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell21 : 20|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell22 : 21|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell23 : 22|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell24 : 23|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1284 TsacCellboard5Balancing: 3 TsacMainboard
+ SG_ cell1 : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell2 : 1|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell3 : 2|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell4 : 3|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell5 : 4|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell6 : 5|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell7 : 6|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell8 : 7|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell9 : 8|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell10 : 9|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell11 : 10|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell12 : 11|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell13 : 12|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell14 : 13|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell15 : 14|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell16 : 15|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell17 : 16|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell18 : 17|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell19 : 18|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell20 : 19|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell21 : 20|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell22 : 21|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell23 : 22|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell24 : 23|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1285 TsacCellboard6Balancing: 3 TsacMainboard
+ SG_ cell1 : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell2 : 1|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell3 : 2|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell4 : 3|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell5 : 4|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell6 : 5|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell7 : 6|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell8 : 7|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell9 : 8|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell10 : 9|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell11 : 10|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell12 : 11|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell13 : 12|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell14 : 13|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell15 : 14|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell16 : 15|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell17 : 16|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell18 : 17|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell19 : 18|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell20 : 19|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell21 : 20|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell22 : 21|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell23 : 22|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cell24 : 23|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 414 TsacMainboardImd: 2 TsacMainboard
+ SG_ status : 0|3@1+ (1,0) [0|0] "enum"  Vector__XXX
+ SG_ frequency : 3|3@1+ (10,0) [0|60] "Hz"  Vector__XXX
+ SG_ dutyCycle : 6|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
+ SG_ ok : 13|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 415 TsacMainboardShutdown: 8 TsacMainboard
+ SG_ interlockTsacVoltage : 0|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+ SG_ amsVoltage : 10|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+ SG_ imdStatus : 20|3@1+ (1,0) [0|0] "enum"  Vector__XXX
+ SG_ imdVoltage : 23|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+ SG_ airnVoltage : 33|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+ SG_ airpVoltage : 43|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+ SG_ prechargeVoltage : 53|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+
+BO_ 1286 TsacMainboardFeedback: 7 TsacMainboard
+ SG_ airnOpenCom : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ prechargeOpenCom : 1|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ airpOpenCom : 2|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ airnOpenMec : 3|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+ SG_ prechargeOpenMec : 13|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ airpOpenMec : 14|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+ SG_ tsLessThan60V : 24|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ plausibleStateLatched : 25|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ plausibleStatePersisted : 26|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ plausibleState : 27|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ plausibleStateRc : 28|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+ SG_ bmsFaultCockpitLed : 38|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ imdFaultCockpitLed : 39|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ extFaultCockpitLed : 40|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ tsalGreen : 41|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+
+BO_ 416 TsacMainboardFeedbackShutdown: 3 TsacMainboard
+ SG_ sdIn : 0|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+ SG_ sdEnd : 10|10@1+ (0.03,0) [0|27] "V"  Vector__XXX
+
+BO_ 417 TsacMainboardError: 2 TsacMainboard
+ SG_ post : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ overcurrent : 1|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ overpower : 2|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ undervoltage : 3|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ overvoltage : 4|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ undertemperature : 5|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ overtemperature : 6|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ canCommunication : 7|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ currentSensorCommunication : 8|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ coolingUndertemperature : 9|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ coolingOvertemperature : 10|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard : 11|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 418 TsacCellboardErrorA: 6 TsacMainboard
+ SG_ cellboard1Post : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1CellUndervoltage : 1|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1CellOvervoltage : 2|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1CellUndertemperature : 3|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1CellOvertemperature : 4|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1DischargeResistorUnder : 5|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1DischargeResistorOvert : 6|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1CanCommunication : 7|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1Flash : 8|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1BmsMonitorCommunicatio : 9|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1OpenWire1 : 10|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1OpenWire2 : 11|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1OpenWire3 : 12|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1OpenWire4 : 13|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1OpenWire5 : 14|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1OpenWire6 : 15|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1OpenWire7 : 16|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1OpenWire8 : 17|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1OpenWire9 : 18|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1OpenWire10 : 19|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1OpenWire11 : 20|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1OpenWire12 : 21|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard1OpenWire13 : 22|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2Post : 23|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2CellUndervoltage : 24|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2CellOvervoltage : 25|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2CellUndertemperature : 26|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2CellOvertemperature : 27|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2DischargeResistorUnder : 28|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2DischargeResistorOvert : 29|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2CanCommunication : 30|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2Flash : 31|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2BmsMonitorCommunicatio : 32|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2OpenWire1 : 33|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2OpenWire2 : 34|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2OpenWire3 : 35|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2OpenWire4 : 36|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2OpenWire5 : 37|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2OpenWire6 : 38|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2OpenWire7 : 39|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2OpenWire8 : 40|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2OpenWire9 : 41|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2OpenWire10 : 42|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2OpenWire11 : 43|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2OpenWire12 : 44|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard2OpenWire13 : 45|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 419 TsacCellboardErrorB: 6 TsacMainboard
+ SG_ cellboard3Post : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3CellUndervoltage : 1|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3CellOvervoltage : 2|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3CellUndertemperature : 3|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3CellOvertemperature : 4|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3DischargeResistorUnder : 5|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3DischargeResistorOvert : 6|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3CanCommunication : 7|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3Flash : 8|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3BmsMonitorCommunicatio : 9|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3OpenWire1 : 10|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3OpenWire2 : 11|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3OpenWire3 : 12|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3OpenWire4 : 13|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3OpenWire5 : 14|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3OpenWire6 : 15|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3OpenWire7 : 16|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3OpenWire8 : 17|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3OpenWire9 : 18|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3OpenWire10 : 19|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3OpenWire11 : 20|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3OpenWire12 : 21|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard3OpenWire13 : 22|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4Post : 23|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4CellUndervoltage : 24|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4CellOvervoltage : 25|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4CellUndertemperature : 26|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4CellOvertemperature : 27|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4DischargeResistorUnder : 28|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4DischargeResistorOvert : 29|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4CanCommunication : 30|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4Flash : 31|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4BmsMonitorCommunicatio : 32|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4OpenWire1 : 33|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4OpenWire2 : 34|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4OpenWire3 : 35|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4OpenWire4 : 36|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4OpenWire5 : 37|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4OpenWire6 : 38|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4OpenWire7 : 39|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4OpenWire8 : 40|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4OpenWire9 : 41|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4OpenWire10 : 42|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4OpenWire11 : 43|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4OpenWire12 : 44|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard4OpenWire13 : 45|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 420 TsacCellboardErrorC: 6 TsacMainboard
+ SG_ cellboard5Post : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5CellUndervoltage : 1|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5CellOvervoltage : 2|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5CellUndertemperature : 3|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5CellOvertemperature : 4|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5DischargeResistorUnder : 5|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5DischargeResistorOvert : 6|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5CanCommunication : 7|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5Flash : 8|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5BmsMonitorCommunicatio : 9|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5OpenWire1 : 10|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5OpenWire2 : 11|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5OpenWire3 : 12|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5OpenWire4 : 13|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5OpenWire5 : 14|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5OpenWire6 : 15|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5OpenWire7 : 16|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5OpenWire8 : 17|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5OpenWire9 : 18|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5OpenWire10 : 19|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5OpenWire11 : 20|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5OpenWire12 : 21|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard5OpenWire13 : 22|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6Post : 23|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6CellUndervoltage : 24|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6CellOvervoltage : 25|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6CellUndertemperature : 26|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6CellOvertemperature : 27|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6DischargeResistorUnder : 28|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6DischargeResistorOvert : 29|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6CanCommunication : 30|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6Flash : 31|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6BmsMonitorCommunicatio : 32|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6OpenWire1 : 33|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6OpenWire2 : 34|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6OpenWire3 : 35|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6OpenWire4 : 36|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6OpenWire5 : 37|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6OpenWire6 : 38|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6OpenWire7 : 39|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6OpenWire8 : 40|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6OpenWire9 : 41|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6OpenWire10 : 42|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6OpenWire11 : 43|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6OpenWire12 : 44|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ cellboard6OpenWire13 : 45|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1287 ImuAcceleration: 5 Imu
+ SG_ x : 0|10@1+ (0.01,0) [-4|4] "g"  Vector__XXX
+ SG_ y : 10|10@1+ (0.01,0) [-4|4] "g"  Vector__XXX
+ SG_ z : 20|10@1+ (0.01,0) [-4|4] "g"  Vector__XXX
+ SG_ temperature : 30|7@1+ (0.1,0) [-20|125] "degC"  Vector__XXX
+
+BO_ 1288 ImuAngularRate: 5 Imu
+ SG_ x : 0|13@1+ (0.1,0) [-250|250] "dps"  Vector__XXX
+ SG_ y : 13|13@1+ (0.1,0) [-250|250] "dps"  Vector__XXX
+ SG_ z : 26|13@1+ (0.1,0) [-250|250] "dps"  Vector__XXX
 
 
 
 
-
-BA_DEF_  "CANLIB IMPORTANT MESSAGE" STRING ;
+CM_ BU_ DasFront "Front Das is a board that receives data from multiple sources and sends it resampled to the main network.";
+CM_ BU_ DasRear "Rear Das is a board that receives data from multiple sources and sends it resampled to the main network.";
+CM_ BU_ Ecu "Ecu of the vehicle, talks to inverters and keeps car state.";
+CM_ BU_ Imu "Inertial Measurement Unit, reads acceleration and angular velocity from the IMU sensor and provides it to other nodes.";
+CM_ BU_ Lvac "Low Voltage Battery Management System (LVBMS) is a device that monitors and manages the low voltage battery system. It provides information about the battery status, voltage, current, and other parameters.";
+CM_ BU_ Pedals "Pedals handle throttle and brake inputs, as well as BOTS and brake pressures.";
+CM_ BU_ Pipo "Power-in Power-out (PIPO) is a device that controls the power supply to various components in the system. It monitors all the low voltage rails.";
+CM_ BU_ Raspberry "Reads and writes";
+CM_ BU_ SteeringWheel "This node represents the steering wheel, which controls parameters in the car via its inputs and displays values in the screen.";
+CM_ BU_ TsacMainboard "High Voltage Battery Management System (HVBMS) is a device that monitors and manages the high voltage battery system. It provides information about the battery status, voltage, current, and other parameters.";
 BA_DEF_ SG_  "SignalTypeName" STRING ;
 BA_DEF_ SG_  "SignalType" STRING ;
 BA_DEF_ SG_  "Bitfield" STRING ;
 BA_DEF_ BO_  "SystemMessageLongSymbol" STRING ;
+BA_DEF_ SG_  "SystemSignalLongSymbol" STRING ;
 BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
-BA_DEF_DEF_  "CANLIB IMPORTANT MESSAGE" "THIS VERSION OF THE CANLIB IS MADE ONLY FOR THE VSV AND IT IS TEMPORARY";
 BA_DEF_DEF_  "SignalTypeName" "";
 BA_DEF_DEF_  "SignalType" "";
 BA_DEF_DEF_  "Bitfield" "false";
 BA_DEF_DEF_  "SystemMessageLongSymbol" "";
+BA_DEF_DEF_  "SystemSignalLongSymbol" "";
 BA_DEF_DEF_  "GenMsgCycleTime" 0;
-BA_ "SignalTypeName" SG_ 1636 canlibBuildTime_s "uint32";
-BA_ "SignalType" SG_ 1636 canlibBuildTime_s "uint";
-BA_ "SignalTypeName" SG_ 1636 buildTime_s "uint32";
-BA_ "SignalType" SG_ 1636 buildTime_s "uint";
-BA_ "SignalTypeName" SG_ 1227 name "TelemetryStatus";
-BA_ "SignalType" SG_ 1227 name "enum";
-BA_ "SignalTypeName" SG_ 1637 canlibBuildTime_s "uint32";
-BA_ "SignalType" SG_ 1637 canlibBuildTime_s "uint";
-BA_ "SignalTypeName" SG_ 1637 buildTime_s "uint32";
-BA_ "SignalType" SG_ 1637 buildTime_s "uint";
-BA_ "SignalTypeName" SG_ 1228 name "ECUStatus";
-BA_ "SignalType" SG_ 1228 name "enum";
-BA_ "SignalTypeName" SG_ 818 targetStatus "bool";
-BA_ "SignalType" SG_ 818 targetStatus "bool";
-BA_ "SignalTypeName" SG_ 1638 canlibBuildTime_s "uint32";
-BA_ "SignalType" SG_ 1638 canlibBuildTime_s "uint";
-BA_ "SignalTypeName" SG_ 1638 buildTime_s "uint32";
-BA_ "SignalType" SG_ 1638 buildTime_s "uint";
-BA_ "SignalTypeName" SG_ 1229 name "PedalsStatus";
-BA_ "SignalType" SG_ 1229 name "enum";
-BA_ "SignalTypeName" SG_ 1639 travelThird_pct "float";
-BA_ "SignalType" SG_ 1639 travelThird_pct "float";
-BA_ "SignalTypeName" SG_ 1639 travelSecond_pct "float";
-BA_ "SignalType" SG_ 1639 travelSecond_pct "float";
-BA_ "SignalTypeName" SG_ 1639 travelFirst_pct "float";
-BA_ "SignalType" SG_ 1639 travelFirst_pct "float";
-BA_ "SignalTypeName" SG_ 409 status "PedalsThrottleStatus";
-BA_ "SignalType" SG_ 409 status "enum";
-BA_ "SignalTypeName" SG_ 409 travel_pct "float";
-BA_ "SignalType" SG_ 409 travel_pct "float";
-BA_ "SignalTypeName" SG_ 410 pressureRear_bar "float";
-BA_ "SignalType" SG_ 410 pressureRear_bar "float";
-BA_ "SignalTypeName" SG_ 410 pressureFront_bar "float";
-BA_ "SignalType" SG_ 410 pressureFront_bar "float";
-BA_ "SignalTypeName" SG_ 410 travel_pct "float";
-BA_ "SignalType" SG_ 410 travel_pct "float";
-BA_ "SignalTypeName" SG_ 411 name "HvBmsStatus";
-BA_ "SignalType" SG_ 411 name "enum";
-BA_ "SignalTypeName" SG_ 1640 canlibBuildTime_s "uint32";
-BA_ "SignalType" SG_ 1640 canlibBuildTime_s "uint";
-BA_ "SignalTypeName" SG_ 1640 buildTime_s "uint32";
-BA_ "SignalType" SG_ 1640 buildTime_s "uint";
-BA_ "SignalTypeName" SG_ 1641 canlibBuildTime_s "uint32";
-BA_ "SignalType" SG_ 1641 canlibBuildTime_s "uint";
-BA_ "SignalTypeName" SG_ 1641 buildTime_s "uint32";
-BA_ "SignalType" SG_ 1641 buildTime_s "uint";
-BA_ "SignalTypeName" SG_ 1641 id "HvBmsCellboardId";
-BA_ "SignalType" SG_ 1641 id "enum";
-BA_ "SignalTypeName" SG_ 0 cellboardId "HvBmsCellboardId";
-BA_ "SignalType" SG_ 0 cellboardId "enum";
-BA_ "SignalTypeName" SG_ 0 forward_bool "bool";
-BA_ "SignalType" SG_ 0 forward_bool "bool";
-BA_ "SignalTypeName" SG_ 412 balancingCell17 "uint8";
-BA_ "SignalType" SG_ 412 balancingCell17 "uint";
-BA_ "Bitfield" SG_ 412 balancingCell17 "true";
-BA_ "SignalTypeName" SG_ 412 balancingCell16 "uint8";
-BA_ "SignalType" SG_ 412 balancingCell16 "uint";
-BA_ "Bitfield" SG_ 412 balancingCell16 "true";
-BA_ "SignalTypeName" SG_ 412 balancingCell15 "uint8";
-BA_ "SignalType" SG_ 412 balancingCell15 "uint";
-BA_ "Bitfield" SG_ 412 balancingCell15 "true";
-BA_ "SignalTypeName" SG_ 412 balancingCell14 "uint8";
-BA_ "SignalType" SG_ 412 balancingCell14 "uint";
-BA_ "Bitfield" SG_ 412 balancingCell14 "true";
-BA_ "SignalTypeName" SG_ 412 balancingCell13 "uint8";
-BA_ "SignalType" SG_ 412 balancingCell13 "uint";
-BA_ "Bitfield" SG_ 412 balancingCell13 "true";
-BA_ "SignalTypeName" SG_ 412 balancingCell12 "uint8";
-BA_ "SignalType" SG_ 412 balancingCell12 "uint";
-BA_ "Bitfield" SG_ 412 balancingCell12 "true";
-BA_ "SignalTypeName" SG_ 412 balancingCell11 "uint8";
-BA_ "SignalType" SG_ 412 balancingCell11 "uint";
-BA_ "Bitfield" SG_ 412 balancingCell11 "true";
-BA_ "SignalTypeName" SG_ 412 balancingCell10 "uint8";
-BA_ "SignalType" SG_ 412 balancingCell10 "uint";
-BA_ "Bitfield" SG_ 412 balancingCell10 "true";
-BA_ "SignalTypeName" SG_ 412 balancingCell9 "uint8";
-BA_ "SignalType" SG_ 412 balancingCell9 "uint";
-BA_ "Bitfield" SG_ 412 balancingCell9 "true";
-BA_ "SignalTypeName" SG_ 412 balancingCell8 "uint8";
-BA_ "SignalType" SG_ 412 balancingCell8 "uint";
-BA_ "Bitfield" SG_ 412 balancingCell8 "true";
-BA_ "SignalTypeName" SG_ 412 balancingCell7 "uint8";
-BA_ "SignalType" SG_ 412 balancingCell7 "uint";
-BA_ "Bitfield" SG_ 412 balancingCell7 "true";
-BA_ "SignalTypeName" SG_ 412 balancingCell6 "uint8";
-BA_ "SignalType" SG_ 412 balancingCell6 "uint";
-BA_ "Bitfield" SG_ 412 balancingCell6 "true";
-BA_ "SignalTypeName" SG_ 412 balancingCell5 "uint8";
-BA_ "SignalType" SG_ 412 balancingCell5 "uint";
-BA_ "Bitfield" SG_ 412 balancingCell5 "true";
-BA_ "SignalTypeName" SG_ 412 balancingCell4 "uint8";
-BA_ "SignalType" SG_ 412 balancingCell4 "uint";
-BA_ "Bitfield" SG_ 412 balancingCell4 "true";
-BA_ "SignalTypeName" SG_ 412 balancingCell3 "uint8";
-BA_ "SignalType" SG_ 412 balancingCell3 "uint";
-BA_ "Bitfield" SG_ 412 balancingCell3 "true";
-BA_ "SignalTypeName" SG_ 412 balancingCell2 "uint8";
-BA_ "SignalType" SG_ 412 balancingCell2 "uint";
-BA_ "Bitfield" SG_ 412 balancingCell2 "true";
-BA_ "SignalTypeName" SG_ 412 balancingCell1 "uint8";
-BA_ "SignalType" SG_ 412 balancingCell1 "uint";
-BA_ "Bitfield" SG_ 412 balancingCell1 "true";
-BA_ "SignalTypeName" SG_ 412 balancingCell0 "uint8";
-BA_ "SignalType" SG_ 412 balancingCell0 "uint";
-BA_ "Bitfield" SG_ 412 balancingCell0 "true";
-BA_ "SignalTypeName" SG_ 412 errorTempComm5 "uint8";
-BA_ "SignalType" SG_ 412 errorTempComm5 "uint";
-BA_ "Bitfield" SG_ 412 errorTempComm5 "true";
-BA_ "SignalTypeName" SG_ 412 errorTempComm4 "uint8";
-BA_ "SignalType" SG_ 412 errorTempComm4 "uint";
-BA_ "Bitfield" SG_ 412 errorTempComm4 "true";
-BA_ "SignalTypeName" SG_ 412 errorTempComm3 "uint8";
-BA_ "SignalType" SG_ 412 errorTempComm3 "uint";
-BA_ "Bitfield" SG_ 412 errorTempComm3 "true";
-BA_ "SignalTypeName" SG_ 412 errorTempComm2 "uint8";
-BA_ "SignalType" SG_ 412 errorTempComm2 "uint";
-BA_ "Bitfield" SG_ 412 errorTempComm2 "true";
-BA_ "SignalTypeName" SG_ 412 errorTempComm1 "uint8";
-BA_ "SignalType" SG_ 412 errorTempComm1 "uint";
-BA_ "Bitfield" SG_ 412 errorTempComm1 "true";
-BA_ "SignalTypeName" SG_ 412 errorTempComm0 "uint8";
-BA_ "SignalType" SG_ 412 errorTempComm0 "uint";
-BA_ "Bitfield" SG_ 412 errorTempComm0 "true";
-BA_ "SignalTypeName" SG_ 412 errorOpenWire "uint8";
-BA_ "SignalType" SG_ 412 errorOpenWire "uint";
-BA_ "Bitfield" SG_ 412 errorOpenWire "true";
-BA_ "SignalTypeName" SG_ 412 errorLtcComm "uint8";
-BA_ "SignalType" SG_ 412 errorLtcComm "uint";
-BA_ "Bitfield" SG_ 412 errorLtcComm "true";
-BA_ "SignalTypeName" SG_ 412 errorCanComm "uint8";
-BA_ "SignalType" SG_ 412 errorCanComm "uint";
-BA_ "Bitfield" SG_ 412 errorCanComm "true";
-BA_ "SignalTypeName" SG_ 412 balancing_bool "bool";
-BA_ "SignalType" SG_ 412 balancing_bool "bool";
-BA_ "SignalTypeName" SG_ 412 cellboardId "HvBmsCellboardId";
-BA_ "SignalType" SG_ 412 cellboardId "enum";
-BA_ "SignalTypeName" SG_ 413 bus_V "float";
-BA_ "SignalType" SG_ 413 bus_V "float";
-BA_ "SignalTypeName" SG_ 413 cellSum_V "float";
-BA_ "SignalType" SG_ 413 cellSum_V "float";
-BA_ "SignalTypeName" SG_ 413 pack_V "float";
-BA_ "SignalType" SG_ 413 pack_V "float";
-BA_ "SignalTypeName" SG_ 414 third_V "float";
-BA_ "SignalType" SG_ 414 third_V "float";
-BA_ "SignalTypeName" SG_ 414 second_V "float";
-BA_ "SignalType" SG_ 414 second_V "float";
-BA_ "SignalTypeName" SG_ 414 first_V "float";
-BA_ "SignalType" SG_ 414 first_V "float";
-BA_ "SignalTypeName" SG_ 414 startIndex "uint8";
-BA_ "SignalType" SG_ 414 startIndex "uint";
-BA_ "SignalTypeName" SG_ 414 cellboardId "HvBmsCellboardId";
-BA_ "SignalType" SG_ 414 cellboardId "enum";
-BA_ "SignalTypeName" SG_ 415 average_V "float";
-BA_ "SignalType" SG_ 415 average_V "float";
-BA_ "SignalTypeName" SG_ 415 delta_V "float";
-BA_ "SignalType" SG_ 415 delta_V "float";
-BA_ "SignalTypeName" SG_ 415 min_V "float";
-BA_ "SignalType" SG_ 415 min_V "float";
-BA_ "SignalTypeName" SG_ 415 max_V "float";
-BA_ "SignalType" SG_ 415 max_V "float";
-BA_ "SignalTypeName" SG_ 416 fourth_C "float";
-BA_ "SignalType" SG_ 416 fourth_C "float";
-BA_ "SignalTypeName" SG_ 416 third_C "float";
-BA_ "SignalType" SG_ 416 third_C "float";
-BA_ "SignalTypeName" SG_ 416 second_C "float";
-BA_ "SignalType" SG_ 416 second_C "float";
-BA_ "SignalTypeName" SG_ 416 first_C "float";
-BA_ "SignalType" SG_ 416 first_C "float";
-BA_ "SignalTypeName" SG_ 416 startIndex "uint8";
-BA_ "SignalType" SG_ 416 startIndex "uint";
-BA_ "SignalTypeName" SG_ 416 cellboardId "HvBmsCellboardId";
-BA_ "SignalType" SG_ 416 cellboardId "enum";
-BA_ "SystemMessageLongSymbol" BO_ 417 "HV_BMS_CELLBOARD_TEMPERATURES_INFO";
-BA_ "SignalTypeName" SG_ 417 average_C "float";
-BA_ "SignalType" SG_ 417 average_C "float";
-BA_ "SignalTypeName" SG_ 417 min_C "float";
-BA_ "SignalType" SG_ 417 min_C "float";
-BA_ "SignalTypeName" SG_ 417 max_C "float";
-BA_ "SignalType" SG_ 417 max_C "float";
-BA_ "SignalTypeName" SG_ 418 current_A "float";
-BA_ "SignalType" SG_ 418 current_A "float";
-BA_ "SignalTypeName" SG_ 419 power_kW "float";
-BA_ "SignalType" SG_ 419 power_kW "float";
-BA_ "SignalTypeName" SG_ 420 period_ms "uint8";
-BA_ "SignalType" SG_ 420 period_ms "uint";
-BA_ "SignalTypeName" SG_ 420 fault_bool "bool";
-BA_ "SignalType" SG_ 420 fault_bool "bool";
-BA_ "SignalTypeName" SG_ 420 details "uint16";
-BA_ "SignalType" SG_ 420 details "uint";
-BA_ "SignalTypeName" SG_ 420 dutyCycle_pct "float";
-BA_ "SignalType" SG_ 420 dutyCycle_pct "float";
-BA_ "SignalTypeName" SG_ 420 frequency_Hz "float";
-BA_ "SignalType" SG_ 420 frequency_Hz "float";
-BA_ "SignalTypeName" SG_ 420 status "HvBmsImdStatus";
-BA_ "SignalType" SG_ 420 status "enum";
-BA_ "SignalTypeName" SG_ 1230 sdImd "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 sdImd "enum";
-BA_ "Bitfield" SG_ 1230 sdImd "true";
-BA_ "SignalTypeName" SG_ 1230 sdBms "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 sdBms "enum";
-BA_ "Bitfield" SG_ 1230 sdBms "true";
-BA_ "SignalTypeName" SG_ 1230 sdIn "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 sdIn "enum";
-BA_ "Bitfield" SG_ 1230 sdIn "true";
-BA_ "SignalTypeName" SG_ 1230 sdOut "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 sdOut "enum";
-BA_ "Bitfield" SG_ 1230 sdOut "true";
-BA_ "SignalTypeName" SG_ 1230 sdEnd "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 sdEnd "enum";
-BA_ "Bitfield" SG_ 1230 sdEnd "true";
-BA_ "SignalTypeName" SG_ 1230 checkMux "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 checkMux "enum";
-BA_ "Bitfield" SG_ 1230 checkMux "true";
-BA_ "SignalTypeName" SG_ 1230 imdFault "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 imdFault "enum";
-BA_ "Bitfield" SG_ 1230 imdFault "true";
-BA_ "SignalTypeName" SG_ 1230 tspOver60V "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 tspOver60V "enum";
-BA_ "Bitfield" SG_ 1230 tspOver60V "true";
-BA_ "SignalTypeName" SG_ 1230 prechargeStatus "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 prechargeStatus "enum";
-BA_ "Bitfield" SG_ 1230 prechargeStatus "true";
-BA_ "SignalTypeName" SG_ 1230 airnGate "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 airnGate "enum";
-BA_ "Bitfield" SG_ 1230 airnGate "true";
-BA_ "SignalTypeName" SG_ 1230 airpGate "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 airpGate "enum";
-BA_ "Bitfield" SG_ 1230 airpGate "true";
-BA_ "SignalTypeName" SG_ 1230 airpStatus "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 airpStatus "enum";
-BA_ "Bitfield" SG_ 1230 airpStatus "true";
-BA_ "SignalTypeName" SG_ 1230 airnStatus "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 airnStatus "enum";
-BA_ "Bitfield" SG_ 1230 airnStatus "true";
-BA_ "SignalTypeName" SG_ 1230 tsOver60V "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 tsOver60V "enum";
-BA_ "Bitfield" SG_ 1230 tsOver60V "true";
-BA_ "SignalTypeName" SG_ 1230 tsalGreen "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 tsalGreen "enum";
-BA_ "Bitfield" SG_ 1230 tsalGreen "true";
-BA_ "SignalTypeName" SG_ 1230 extLatched "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 extLatched "enum";
-BA_ "Bitfield" SG_ 1230 extLatched "true";
-BA_ "SignalTypeName" SG_ 1230 bmsCockpit "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 bmsCockpit "enum";
-BA_ "Bitfield" SG_ 1230 bmsCockpit "true";
-BA_ "SignalTypeName" SG_ 1230 tsalGreenFaultLatched "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 tsalGreenFaultLatched "enum";
-BA_ "Bitfield" SG_ 1230 tsalGreenFaultLatched "true";
-BA_ "SignalTypeName" SG_ 1230 imdCockpit "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 imdCockpit "enum";
-BA_ "Bitfield" SG_ 1230 imdCockpit "true";
-BA_ "SignalTypeName" SG_ 1230 implausibility "HvBmsFeedbackStatus";
-BA_ "SignalType" SG_ 1230 implausibility "enum";
-BA_ "Bitfield" SG_ 1230 implausibility "true";
-BA_ "SignalTypeName" SG_ 1231 tspOver60V_V "float";
-BA_ "SignalType" SG_ 1231 tspOver60V_V "float";
-BA_ "SignalTypeName" SG_ 1231 tsOver60V_V "float";
-BA_ "SignalType" SG_ 1231 tsOver60V_V "float";
-BA_ "SignalTypeName" SG_ 1231 airpGate_V "float";
-BA_ "SignalType" SG_ 1231 airpGate_V "float";
-BA_ "SignalTypeName" SG_ 1231 airpStatus_V "float";
-BA_ "SignalType" SG_ 1231 airpStatus_V "float";
-BA_ "SignalTypeName" SG_ 1231 prechargeStatus_V "float";
-BA_ "SignalType" SG_ 1231 prechargeStatus_V "float";
-BA_ "SignalTypeName" SG_ 1231 airnGate_V "float";
-BA_ "SignalType" SG_ 1231 airnGate_V "float";
-BA_ "SignalTypeName" SG_ 1231 airnStatus_V "float";
-BA_ "SignalType" SG_ 1231 airnStatus_V "float";
-BA_ "SignalTypeName" SG_ 1232 sdImd_V "float";
-BA_ "SignalType" SG_ 1232 sdImd_V "float";
-BA_ "SignalTypeName" SG_ 1232 sdBms_V "float";
-BA_ "SignalType" SG_ 1232 sdBms_V "float";
-BA_ "SignalTypeName" SG_ 1232 sdIn_V "float";
-BA_ "SignalType" SG_ 1232 sdIn_V "float";
-BA_ "SignalTypeName" SG_ 1232 sdOut_V "float";
-BA_ "SignalType" SG_ 1232 sdOut_V "float";
-BA_ "SignalTypeName" SG_ 1232 sdEnd_V "float";
-BA_ "SignalType" SG_ 1232 sdEnd_V "float";
-BA_ "SignalTypeName" SG_ 1233 checkMux_V "float";
-BA_ "SignalType" SG_ 1233 checkMux_V "float";
-BA_ "SignalTypeName" SG_ 1233 imdFault_V "float";
-BA_ "SignalType" SG_ 1233 imdFault_V "float";
-BA_ "SignalTypeName" SG_ 1233 tsalGreen_V "float";
-BA_ "SignalType" SG_ 1233 tsalGreen_V "float";
-BA_ "SignalTypeName" SG_ 1233 extLatched_V "float";
-BA_ "SignalType" SG_ 1233 extLatched_V "float";
-BA_ "SignalTypeName" SG_ 1233 bmsCockpit_V "float";
-BA_ "SignalType" SG_ 1233 bmsCockpit_V "float";
-BA_ "SignalTypeName" SG_ 1233 tsalGreenFaultLatched_V "float";
-BA_ "SignalType" SG_ 1233 tsalGreenFaultLatched_V "float";
-BA_ "SignalTypeName" SG_ 1233 imdCockpit_V "float";
-BA_ "SignalType" SG_ 1233 imdCockpit_V "float";
-BA_ "SignalTypeName" SG_ 1233 implausibility_V "float";
-BA_ "SignalType" SG_ 1233 implausibility_V "float";
-BA_ "SignalTypeName" SG_ 421 eepromWrite "uint8";
-BA_ "SignalType" SG_ 421 eepromWrite "uint";
-BA_ "Bitfield" SG_ 421 eepromWrite "true";
-BA_ "SignalTypeName" SG_ 421 eepromCommunication "uint8";
-BA_ "SignalType" SG_ 421 eepromCommunication "uint";
-BA_ "Bitfield" SG_ 421 eepromCommunication "true";
-BA_ "SignalTypeName" SG_ 421 feedbackCircuitry "uint8";
-BA_ "SignalType" SG_ 421 feedbackCircuitry "uint";
-BA_ "Bitfield" SG_ 421 feedbackCircuitry "true";
-BA_ "SignalTypeName" SG_ 421 feedback "uint8";
-BA_ "SignalType" SG_ 421 feedback "uint";
-BA_ "Bitfield" SG_ 421 feedback "true";
-BA_ "SignalTypeName" SG_ 421 fansDisconnected "uint8";
-BA_ "SignalType" SG_ 421 fansDisconnected "uint";
-BA_ "Bitfield" SG_ 421 fansDisconnected "true";
-BA_ "SignalTypeName" SG_ 421 connectorDisconnected "uint8";
-BA_ "SignalType" SG_ 421 connectorDisconnected "uint";
-BA_ "Bitfield" SG_ 421 connectorDisconnected "true";
-BA_ "SignalTypeName" SG_ 421 cellboardInternal "uint8";
-BA_ "SignalType" SG_ 421 cellboardInternal "uint";
-BA_ "Bitfield" SG_ 421 cellboardInternal "true";
-BA_ "SignalTypeName" SG_ 421 cellboardCommunication "uint8";
-BA_ "SignalType" SG_ 421 cellboardCommunication "uint";
-BA_ "Bitfield" SG_ 421 cellboardCommunication "true";
-BA_ "SignalTypeName" SG_ 421 tsVoltageMismatch "uint8";
-BA_ "SignalType" SG_ 421 tsVoltageMismatch "uint";
-BA_ "Bitfield" SG_ 421 tsVoltageMismatch "true";
-BA_ "SignalTypeName" SG_ 421 canCommunication "uint8";
-BA_ "SignalType" SG_ 421 canCommunication "uint";
-BA_ "Bitfield" SG_ 421 canCommunication "true";
-BA_ "SignalTypeName" SG_ 421 overCurrent "uint8";
-BA_ "SignalType" SG_ 421 overCurrent "uint";
-BA_ "Bitfield" SG_ 421 overCurrent "true";
-BA_ "SignalTypeName" SG_ 421 cellOverTemperature "uint8";
-BA_ "SignalType" SG_ 421 cellOverTemperature "uint";
-BA_ "Bitfield" SG_ 421 cellOverTemperature "true";
-BA_ "SignalTypeName" SG_ 421 cellUnderTemperature "uint8";
-BA_ "SignalType" SG_ 421 cellUnderTemperature "uint";
-BA_ "Bitfield" SG_ 421 cellUnderTemperature "true";
-BA_ "SignalTypeName" SG_ 421 cellOverVoltage "uint8";
-BA_ "SignalType" SG_ 421 cellOverVoltage "uint";
-BA_ "Bitfield" SG_ 421 cellOverVoltage "true";
-BA_ "SignalTypeName" SG_ 421 cellUnderVoltage "uint8";
-BA_ "SignalType" SG_ 421 cellUnderVoltage "uint";
-BA_ "Bitfield" SG_ 421 cellUnderVoltage "true";
-BA_ "SignalTypeName" SG_ 1642 canlibBuildTime_s "uint32";
-BA_ "SignalType" SG_ 1642 canlibBuildTime_s "uint";
-BA_ "SignalTypeName" SG_ 1642 buildTime_s "uint32";
-BA_ "SignalType" SG_ 1642 buildTime_s "uint";
-BA_ "SignalTypeName" SG_ 819 targetStatus "EcuTargetStatus";
-BA_ "SignalType" SG_ 819 targetStatus "enum";
-BA_ "SystemMessageLongSymbol" BO_ 820 "STEERING_WHEEL_SET_HV_BMS_BALANCING_STATUS";
-BA_ "SignalTypeName" SG_ 820 threshold "uint16";
-BA_ "SignalType" SG_ 820 threshold "uint";
-BA_ "SignalTypeName" SG_ 820 targetStatus "bool";
-BA_ "SignalType" SG_ 820 targetStatus "bool";
-VAL_ 1227 name 0 "INIT" 1 "IDLE" 2 "SETUP_RUN" 3 "RUN" 4 "ERROR" ;
-VAL_ 1228 name 0 "INIT" 1 "ENABLE_INV_UPDATES" 2 "CHECK_INV_SETTINGS" 3 "IDLE" 4 "FATAL_ERROR" 5 "START_TS_PRECHARGE" 6 "WAIT_TS_PRECHARGE" 7 "START_TS_DISCHARGE" 8 "WAIT_DRIVER" 9 "ENABLE_INV_DRIVE" 10 "DRIVE" 11 "DISABLE_INV_DRIVE" 12 "RE_ENABLE_INV_DRIVE" 13 "WAIT_TS_DISCHARGE" ;
-VAL_ 1229 name 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" ;
-VAL_ 409 status 0 "OK" 1 "IMPLAUSIBILITY_RECOVERABLE" 2 "IMPLAUSIBILITY_ERROR" 3 "CALLBACK_ERROR" ;
-VAL_ 411 name 0 "INIT" 1 "IDLE" 2 "FATAL" 3 "WAIT_AIRN_CLOSE" 4 "WAIT_PRECHARGE" 5 "WAIT_AIRP_CLOSE" 6 "TS_ON" ;
-VAL_ 1641 id 0 "CELLBOARD_0" 1 "CELLBOARD_1" 2 "CELLBOARD_2" 3 "CELLBOARD_3" 4 "CELLBOARD_4" 5 "CELLBOARD_5" ;
-VAL_ 0 cellboardId 0 "CELLBOARD_0" 1 "CELLBOARD_1" 2 "CELLBOARD_2" 3 "CELLBOARD_3" 4 "CELLBOARD_4" 5 "CELLBOARD_5" ;
-VAL_ 412 cellboardId 0 "CELLBOARD_0" 1 "CELLBOARD_1" 2 "CELLBOARD_2" 3 "CELLBOARD_3" 4 "CELLBOARD_4" 5 "CELLBOARD_5" ;
-VAL_ 414 cellboardId 0 "CELLBOARD_0" 1 "CELLBOARD_1" 2 "CELLBOARD_2" 3 "CELLBOARD_3" 4 "CELLBOARD_4" 5 "CELLBOARD_5" ;
-VAL_ 416 cellboardId 0 "CELLBOARD_0" 1 "CELLBOARD_1" 2 "CELLBOARD_2" 3 "CELLBOARD_3" 4 "CELLBOARD_4" 5 "CELLBOARD_5" ;
-VAL_ 420 status 0 "SHORT_CIRCUIT" 1 "NORMAL" 2 "UNDER_VOLTAGE" 3 "START_MEASURE" 4 "DEVICE_ERROR" 5 "EARTH_FAULT" ;
-VAL_ 1230 sdImd 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 1230 sdBms 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 1230 sdIn 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 1230 sdOut 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 1230 sdEnd 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 1230 checkMux 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 1230 imdFault 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 1230 tspOver60V 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 1230 prechargeStatus 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 1230 airnGate 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 1230 airpGate 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 1230 airpStatus 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 1230 airnStatus 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 1230 tsOver60V 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 1230 tsalGreen 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 1230 extLatched 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 1230 bmsCockpit 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 1230 tsalGreenFaultLatched 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 1230 imdCockpit 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 1230 implausibility 0 "LOW" 1 "ERROR" 2 "HIGH" ;
-VAL_ 819 targetStatus 0 "IDLE" 1 "READY" 2 "DRIVE" ;
+BA_ "SignalTypeName" SG_ 1227 status "DasRearStatus";
+BA_ "SignalType" SG_ 1227 status "enum";
+BA_ "SignalTypeName" SG_ 1637 dirty "bool";
+BA_ "SignalType" SG_ 1637 dirty "bool";
+BA_ "SignalTypeName" SG_ 1639 dirty "bool";
+BA_ "SignalType" SG_ 1639 dirty "bool";
+BA_ "SignalTypeName" SG_ 1230 status "PipoStatus";
+BA_ "SignalType" SG_ 1230 status "enum";
+BA_ "SignalTypeName" SG_ 1641 dirty "bool";
+BA_ "SignalType" SG_ 1641 dirty "bool";
+BA_ "SignalTypeName" SG_ 1643 dirty "bool";
+BA_ "SignalType" SG_ 1643 dirty "bool";
+BA_ "SignalTypeName" SG_ 1235 status "LvacStatus";
+BA_ "SignalType" SG_ 1235 status "enum";
+BA_ "SignalTypeName" SG_ 1645 dirty "bool";
+BA_ "SignalType" SG_ 1645 dirty "bool";
+BA_ "SignalTypeName" SG_ 1647 dirty "bool";
+BA_ "SignalType" SG_ 1647 dirty "bool";
+BA_ "SignalTypeName" SG_ 1240 status "SteeringWheelStatus";
+BA_ "SignalType" SG_ 1240 status "enum";
+BA_ "SignalTypeName" SG_ 1649 dirty "bool";
+BA_ "SignalType" SG_ 1649 dirty "bool";
+BA_ "SignalTypeName" SG_ 1651 dirty "bool";
+BA_ "SignalType" SG_ 1651 dirty "bool";
+BA_ "SignalTypeName" SG_ 818 launchControl "bool";
+BA_ "SignalType" SG_ 818 launchControl "bool";
+BA_ "SignalTypeName" SG_ 819 repeat "bool";
+BA_ "SignalType" SG_ 819 repeat "bool";
+BA_ "SignalTypeName" SG_ 819 ok "bool";
+BA_ "SignalType" SG_ 819 ok "bool";
+BA_ "SignalTypeName" SG_ 819 marker "bool";
+BA_ "SignalType" SG_ 819 marker "bool";
+BA_ "SignalTypeName" SG_ 819 log "bool";
+BA_ "SignalType" SG_ 819 log "bool";
+BA_ "SignalTypeName" SG_ 0 ptt "bool";
+BA_ "SignalType" SG_ 0 ptt "bool";
+BA_ "SignalTypeName" SG_ 0 tson "bool";
+BA_ "SignalType" SG_ 0 tson "bool";
+BA_ "SignalTypeName" SG_ 1241 status "DasFrontStatus";
+BA_ "SignalType" SG_ 1241 status "enum";
+BA_ "SignalTypeName" SG_ 1653 dirty "bool";
+BA_ "SignalType" SG_ 1653 dirty "bool";
+BA_ "SignalTypeName" SG_ 1655 dirty "bool";
+BA_ "SignalType" SG_ 1655 dirty "bool";
+BA_ "SignalTypeName" SG_ 1 krakenStatus "KrakenStatus";
+BA_ "SignalType" SG_ 1 krakenStatus "enum";
+BA_ "SignalTypeName" SG_ 1 vechicleStatus "VehicleStatus";
+BA_ "SignalType" SG_ 1 vechicleStatus "enum";
+BA_ "SignalTypeName" SG_ 1657 dirty "bool";
+BA_ "SignalType" SG_ 1657 dirty "bool";
+BA_ "SignalTypeName" SG_ 1659 dirty "bool";
+BA_ "SignalType" SG_ 1659 dirty "bool";
+BA_ "SignalTypeName" SG_ 2 status "bool";
+BA_ "SignalType" SG_ 2 status "bool";
+BA_ "SignalTypeName" SG_ 1244 status "bool";
+BA_ "SignalType" SG_ 1244 status "bool";
+BA_ "SignalTypeName" SG_ 1248 status "TelemetryStatus";
+BA_ "SignalType" SG_ 1248 status "enum";
+BA_ "SignalTypeName" SG_ 1661 dirty "bool";
+BA_ "SignalType" SG_ 1661 dirty "bool";
+BA_ "SignalTypeName" SG_ 1663 dirty "bool";
+BA_ "SignalType" SG_ 1663 dirty "bool";
+BA_ "SignalTypeName" SG_ 820 start "bool";
+BA_ "SignalType" SG_ 820 start "bool";
+BA_ "SignalTypeName" SG_ 1256 status "PedalsStatus";
+BA_ "SignalType" SG_ 1256 status "enum";
+BA_ "SignalTypeName" SG_ 1665 dirty "bool";
+BA_ "SignalType" SG_ 1665 dirty "bool";
+BA_ "SignalTypeName" SG_ 1667 dirty "bool";
+BA_ "SignalType" SG_ 1667 dirty "bool";
+BA_ "SignalTypeName" SG_ 3 plausibility "ThrottlePlausibility";
+BA_ "SignalType" SG_ 3 plausibility "enum";
+BA_ "SignalTypeName" SG_ 1258 cellboard6Status "TsacCellboardStatus";
+BA_ "SignalType" SG_ 1258 cellboard6Status "enum";
+BA_ "SignalTypeName" SG_ 1258 cellboard5Status "TsacCellboardStatus";
+BA_ "SignalType" SG_ 1258 cellboard5Status "enum";
+BA_ "SignalTypeName" SG_ 1258 cellboard4Status "TsacCellboardStatus";
+BA_ "SignalType" SG_ 1258 cellboard4Status "enum";
+BA_ "SignalTypeName" SG_ 1258 cellboard3Status "TsacCellboardStatus";
+BA_ "SignalType" SG_ 1258 cellboard3Status "enum";
+BA_ "SignalTypeName" SG_ 1258 cellboard2Status "TsacCellboardStatus";
+BA_ "SignalType" SG_ 1258 cellboard2Status "enum";
+BA_ "SignalTypeName" SG_ 1258 cellboard1Status "TsacCellboardStatus";
+BA_ "SignalType" SG_ 1258 cellboard1Status "enum";
+BA_ "SignalTypeName" SG_ 1258 mainboardStatus "TsacMainboardStatus";
+BA_ "SignalType" SG_ 1258 mainboardStatus "enum";
+BA_ "SignalTypeName" SG_ 1669 dirty "bool";
+BA_ "SignalType" SG_ 1669 dirty "bool";
+BA_ "SignalTypeName" SG_ 1671 dirty "bool";
+BA_ "SignalType" SG_ 1671 dirty "bool";
+BA_ "SignalTypeName" SG_ 1673 dirty "bool";
+BA_ "SignalType" SG_ 1673 dirty "bool";
+BA_ "SignalTypeName" SG_ 1675 dirty "bool";
+BA_ "SignalType" SG_ 1675 dirty "bool";
+BA_ "SignalTypeName" SG_ 1677 dirty "bool";
+BA_ "SignalType" SG_ 1677 dirty "bool";
+BA_ "SignalTypeName" SG_ 1679 dirty "bool";
+BA_ "SignalType" SG_ 1679 dirty "bool";
+BA_ "SignalTypeName" SG_ 1681 dirty "bool";
+BA_ "SignalType" SG_ 1681 dirty "bool";
+BA_ "SignalTypeName" SG_ 1683 dirty "bool";
+BA_ "SignalType" SG_ 1683 dirty "bool";
+BA_ "SignalTypeName" SG_ 1685 dirty "bool";
+BA_ "SignalType" SG_ 1685 dirty "bool";
+BA_ "SignalTypeName" SG_ 1687 dirty "bool";
+BA_ "SignalType" SG_ 1687 dirty "bool";
+BA_ "SignalTypeName" SG_ 1689 dirty "bool";
+BA_ "SignalType" SG_ 1689 dirty "bool";
+BA_ "SignalTypeName" SG_ 1691 dirty "bool";
+BA_ "SignalType" SG_ 1691 dirty "bool";
+BA_ "SignalTypeName" SG_ 1693 dirty "bool";
+BA_ "SignalType" SG_ 1693 dirty "bool";
+BA_ "SignalTypeName" SG_ 1695 dirty "bool";
+BA_ "SignalType" SG_ 1695 dirty "bool";
+BA_ "SystemMessageLongSymbol" BO_ 1274 "TsacCellboard1BalancingTemperature";
+BA_ "GenMsgCycleTime" BO_ 1274 500;
+BA_ "SystemMessageLongSymbol" BO_ 1275 "TsacCellboard2BalancingTemperature";
+BA_ "GenMsgCycleTime" BO_ 1275 500;
+BA_ "SystemMessageLongSymbol" BO_ 1276 "TsacCellboard3BalancingTemperature";
+BA_ "GenMsgCycleTime" BO_ 1276 500;
+BA_ "SystemMessageLongSymbol" BO_ 1277 "TsacCellboard4BalancingTemperature";
+BA_ "GenMsgCycleTime" BO_ 1277 500;
+BA_ "SystemMessageLongSymbol" BO_ 1278 "TsacCellboard5BalancingTemperature";
+BA_ "GenMsgCycleTime" BO_ 1278 500;
+BA_ "SystemMessageLongSymbol" BO_ 1279 "TsacCellboard6BalancingTemperature";
+BA_ "GenMsgCycleTime" BO_ 1279 500;
+BA_ "SignalTypeName" SG_ 1280 cell24 "bool";
+BA_ "SignalType" SG_ 1280 cell24 "bool";
+BA_ "Bitfield" SG_ 1280 cell24 "true";
+BA_ "SignalTypeName" SG_ 1280 cell23 "bool";
+BA_ "SignalType" SG_ 1280 cell23 "bool";
+BA_ "Bitfield" SG_ 1280 cell23 "true";
+BA_ "SignalTypeName" SG_ 1280 cell22 "bool";
+BA_ "SignalType" SG_ 1280 cell22 "bool";
+BA_ "Bitfield" SG_ 1280 cell22 "true";
+BA_ "SignalTypeName" SG_ 1280 cell21 "bool";
+BA_ "SignalType" SG_ 1280 cell21 "bool";
+BA_ "Bitfield" SG_ 1280 cell21 "true";
+BA_ "SignalTypeName" SG_ 1280 cell20 "bool";
+BA_ "SignalType" SG_ 1280 cell20 "bool";
+BA_ "Bitfield" SG_ 1280 cell20 "true";
+BA_ "SignalTypeName" SG_ 1280 cell19 "bool";
+BA_ "SignalType" SG_ 1280 cell19 "bool";
+BA_ "Bitfield" SG_ 1280 cell19 "true";
+BA_ "SignalTypeName" SG_ 1280 cell18 "bool";
+BA_ "SignalType" SG_ 1280 cell18 "bool";
+BA_ "Bitfield" SG_ 1280 cell18 "true";
+BA_ "SignalTypeName" SG_ 1280 cell17 "bool";
+BA_ "SignalType" SG_ 1280 cell17 "bool";
+BA_ "Bitfield" SG_ 1280 cell17 "true";
+BA_ "SignalTypeName" SG_ 1280 cell16 "bool";
+BA_ "SignalType" SG_ 1280 cell16 "bool";
+BA_ "Bitfield" SG_ 1280 cell16 "true";
+BA_ "SignalTypeName" SG_ 1280 cell15 "bool";
+BA_ "SignalType" SG_ 1280 cell15 "bool";
+BA_ "Bitfield" SG_ 1280 cell15 "true";
+BA_ "SignalTypeName" SG_ 1280 cell14 "bool";
+BA_ "SignalType" SG_ 1280 cell14 "bool";
+BA_ "Bitfield" SG_ 1280 cell14 "true";
+BA_ "SignalTypeName" SG_ 1280 cell13 "bool";
+BA_ "SignalType" SG_ 1280 cell13 "bool";
+BA_ "Bitfield" SG_ 1280 cell13 "true";
+BA_ "SignalTypeName" SG_ 1280 cell12 "bool";
+BA_ "SignalType" SG_ 1280 cell12 "bool";
+BA_ "Bitfield" SG_ 1280 cell12 "true";
+BA_ "SignalTypeName" SG_ 1280 cell11 "bool";
+BA_ "SignalType" SG_ 1280 cell11 "bool";
+BA_ "Bitfield" SG_ 1280 cell11 "true";
+BA_ "SignalTypeName" SG_ 1280 cell10 "bool";
+BA_ "SignalType" SG_ 1280 cell10 "bool";
+BA_ "Bitfield" SG_ 1280 cell10 "true";
+BA_ "SignalTypeName" SG_ 1280 cell9 "bool";
+BA_ "SignalType" SG_ 1280 cell9 "bool";
+BA_ "Bitfield" SG_ 1280 cell9 "true";
+BA_ "SignalTypeName" SG_ 1280 cell8 "bool";
+BA_ "SignalType" SG_ 1280 cell8 "bool";
+BA_ "Bitfield" SG_ 1280 cell8 "true";
+BA_ "SignalTypeName" SG_ 1280 cell7 "bool";
+BA_ "SignalType" SG_ 1280 cell7 "bool";
+BA_ "Bitfield" SG_ 1280 cell7 "true";
+BA_ "SignalTypeName" SG_ 1280 cell6 "bool";
+BA_ "SignalType" SG_ 1280 cell6 "bool";
+BA_ "Bitfield" SG_ 1280 cell6 "true";
+BA_ "SignalTypeName" SG_ 1280 cell5 "bool";
+BA_ "SignalType" SG_ 1280 cell5 "bool";
+BA_ "Bitfield" SG_ 1280 cell5 "true";
+BA_ "SignalTypeName" SG_ 1280 cell4 "bool";
+BA_ "SignalType" SG_ 1280 cell4 "bool";
+BA_ "Bitfield" SG_ 1280 cell4 "true";
+BA_ "SignalTypeName" SG_ 1280 cell3 "bool";
+BA_ "SignalType" SG_ 1280 cell3 "bool";
+BA_ "Bitfield" SG_ 1280 cell3 "true";
+BA_ "SignalTypeName" SG_ 1280 cell2 "bool";
+BA_ "SignalType" SG_ 1280 cell2 "bool";
+BA_ "Bitfield" SG_ 1280 cell2 "true";
+BA_ "SignalTypeName" SG_ 1280 cell1 "bool";
+BA_ "SignalType" SG_ 1280 cell1 "bool";
+BA_ "Bitfield" SG_ 1280 cell1 "true";
+BA_ "SignalTypeName" SG_ 1281 cell24 "bool";
+BA_ "SignalType" SG_ 1281 cell24 "bool";
+BA_ "Bitfield" SG_ 1281 cell24 "true";
+BA_ "SignalTypeName" SG_ 1281 cell23 "bool";
+BA_ "SignalType" SG_ 1281 cell23 "bool";
+BA_ "Bitfield" SG_ 1281 cell23 "true";
+BA_ "SignalTypeName" SG_ 1281 cell22 "bool";
+BA_ "SignalType" SG_ 1281 cell22 "bool";
+BA_ "Bitfield" SG_ 1281 cell22 "true";
+BA_ "SignalTypeName" SG_ 1281 cell21 "bool";
+BA_ "SignalType" SG_ 1281 cell21 "bool";
+BA_ "Bitfield" SG_ 1281 cell21 "true";
+BA_ "SignalTypeName" SG_ 1281 cell20 "bool";
+BA_ "SignalType" SG_ 1281 cell20 "bool";
+BA_ "Bitfield" SG_ 1281 cell20 "true";
+BA_ "SignalTypeName" SG_ 1281 cell19 "bool";
+BA_ "SignalType" SG_ 1281 cell19 "bool";
+BA_ "Bitfield" SG_ 1281 cell19 "true";
+BA_ "SignalTypeName" SG_ 1281 cell18 "bool";
+BA_ "SignalType" SG_ 1281 cell18 "bool";
+BA_ "Bitfield" SG_ 1281 cell18 "true";
+BA_ "SignalTypeName" SG_ 1281 cell17 "bool";
+BA_ "SignalType" SG_ 1281 cell17 "bool";
+BA_ "Bitfield" SG_ 1281 cell17 "true";
+BA_ "SignalTypeName" SG_ 1281 cell16 "bool";
+BA_ "SignalType" SG_ 1281 cell16 "bool";
+BA_ "Bitfield" SG_ 1281 cell16 "true";
+BA_ "SignalTypeName" SG_ 1281 cell15 "bool";
+BA_ "SignalType" SG_ 1281 cell15 "bool";
+BA_ "Bitfield" SG_ 1281 cell15 "true";
+BA_ "SignalTypeName" SG_ 1281 cell14 "bool";
+BA_ "SignalType" SG_ 1281 cell14 "bool";
+BA_ "Bitfield" SG_ 1281 cell14 "true";
+BA_ "SignalTypeName" SG_ 1281 cell13 "bool";
+BA_ "SignalType" SG_ 1281 cell13 "bool";
+BA_ "Bitfield" SG_ 1281 cell13 "true";
+BA_ "SignalTypeName" SG_ 1281 cell12 "bool";
+BA_ "SignalType" SG_ 1281 cell12 "bool";
+BA_ "Bitfield" SG_ 1281 cell12 "true";
+BA_ "SignalTypeName" SG_ 1281 cell11 "bool";
+BA_ "SignalType" SG_ 1281 cell11 "bool";
+BA_ "Bitfield" SG_ 1281 cell11 "true";
+BA_ "SignalTypeName" SG_ 1281 cell10 "bool";
+BA_ "SignalType" SG_ 1281 cell10 "bool";
+BA_ "Bitfield" SG_ 1281 cell10 "true";
+BA_ "SignalTypeName" SG_ 1281 cell9 "bool";
+BA_ "SignalType" SG_ 1281 cell9 "bool";
+BA_ "Bitfield" SG_ 1281 cell9 "true";
+BA_ "SignalTypeName" SG_ 1281 cell8 "bool";
+BA_ "SignalType" SG_ 1281 cell8 "bool";
+BA_ "Bitfield" SG_ 1281 cell8 "true";
+BA_ "SignalTypeName" SG_ 1281 cell7 "bool";
+BA_ "SignalType" SG_ 1281 cell7 "bool";
+BA_ "Bitfield" SG_ 1281 cell7 "true";
+BA_ "SignalTypeName" SG_ 1281 cell6 "bool";
+BA_ "SignalType" SG_ 1281 cell6 "bool";
+BA_ "Bitfield" SG_ 1281 cell6 "true";
+BA_ "SignalTypeName" SG_ 1281 cell5 "bool";
+BA_ "SignalType" SG_ 1281 cell5 "bool";
+BA_ "Bitfield" SG_ 1281 cell5 "true";
+BA_ "SignalTypeName" SG_ 1281 cell4 "bool";
+BA_ "SignalType" SG_ 1281 cell4 "bool";
+BA_ "Bitfield" SG_ 1281 cell4 "true";
+BA_ "SignalTypeName" SG_ 1281 cell3 "bool";
+BA_ "SignalType" SG_ 1281 cell3 "bool";
+BA_ "Bitfield" SG_ 1281 cell3 "true";
+BA_ "SignalTypeName" SG_ 1281 cell2 "bool";
+BA_ "SignalType" SG_ 1281 cell2 "bool";
+BA_ "Bitfield" SG_ 1281 cell2 "true";
+BA_ "SignalTypeName" SG_ 1281 cell1 "bool";
+BA_ "SignalType" SG_ 1281 cell1 "bool";
+BA_ "Bitfield" SG_ 1281 cell1 "true";
+BA_ "SignalTypeName" SG_ 1282 cell24 "bool";
+BA_ "SignalType" SG_ 1282 cell24 "bool";
+BA_ "Bitfield" SG_ 1282 cell24 "true";
+BA_ "SignalTypeName" SG_ 1282 cell23 "bool";
+BA_ "SignalType" SG_ 1282 cell23 "bool";
+BA_ "Bitfield" SG_ 1282 cell23 "true";
+BA_ "SignalTypeName" SG_ 1282 cell22 "bool";
+BA_ "SignalType" SG_ 1282 cell22 "bool";
+BA_ "Bitfield" SG_ 1282 cell22 "true";
+BA_ "SignalTypeName" SG_ 1282 cell21 "bool";
+BA_ "SignalType" SG_ 1282 cell21 "bool";
+BA_ "Bitfield" SG_ 1282 cell21 "true";
+BA_ "SignalTypeName" SG_ 1282 cell20 "bool";
+BA_ "SignalType" SG_ 1282 cell20 "bool";
+BA_ "Bitfield" SG_ 1282 cell20 "true";
+BA_ "SignalTypeName" SG_ 1282 cell19 "bool";
+BA_ "SignalType" SG_ 1282 cell19 "bool";
+BA_ "Bitfield" SG_ 1282 cell19 "true";
+BA_ "SignalTypeName" SG_ 1282 cell18 "bool";
+BA_ "SignalType" SG_ 1282 cell18 "bool";
+BA_ "Bitfield" SG_ 1282 cell18 "true";
+BA_ "SignalTypeName" SG_ 1282 cell17 "bool";
+BA_ "SignalType" SG_ 1282 cell17 "bool";
+BA_ "Bitfield" SG_ 1282 cell17 "true";
+BA_ "SignalTypeName" SG_ 1282 cell16 "bool";
+BA_ "SignalType" SG_ 1282 cell16 "bool";
+BA_ "Bitfield" SG_ 1282 cell16 "true";
+BA_ "SignalTypeName" SG_ 1282 cell15 "bool";
+BA_ "SignalType" SG_ 1282 cell15 "bool";
+BA_ "Bitfield" SG_ 1282 cell15 "true";
+BA_ "SignalTypeName" SG_ 1282 cell14 "bool";
+BA_ "SignalType" SG_ 1282 cell14 "bool";
+BA_ "Bitfield" SG_ 1282 cell14 "true";
+BA_ "SignalTypeName" SG_ 1282 cell13 "bool";
+BA_ "SignalType" SG_ 1282 cell13 "bool";
+BA_ "Bitfield" SG_ 1282 cell13 "true";
+BA_ "SignalTypeName" SG_ 1282 cell12 "bool";
+BA_ "SignalType" SG_ 1282 cell12 "bool";
+BA_ "Bitfield" SG_ 1282 cell12 "true";
+BA_ "SignalTypeName" SG_ 1282 cell11 "bool";
+BA_ "SignalType" SG_ 1282 cell11 "bool";
+BA_ "Bitfield" SG_ 1282 cell11 "true";
+BA_ "SignalTypeName" SG_ 1282 cell10 "bool";
+BA_ "SignalType" SG_ 1282 cell10 "bool";
+BA_ "Bitfield" SG_ 1282 cell10 "true";
+BA_ "SignalTypeName" SG_ 1282 cell9 "bool";
+BA_ "SignalType" SG_ 1282 cell9 "bool";
+BA_ "Bitfield" SG_ 1282 cell9 "true";
+BA_ "SignalTypeName" SG_ 1282 cell8 "bool";
+BA_ "SignalType" SG_ 1282 cell8 "bool";
+BA_ "Bitfield" SG_ 1282 cell8 "true";
+BA_ "SignalTypeName" SG_ 1282 cell7 "bool";
+BA_ "SignalType" SG_ 1282 cell7 "bool";
+BA_ "Bitfield" SG_ 1282 cell7 "true";
+BA_ "SignalTypeName" SG_ 1282 cell6 "bool";
+BA_ "SignalType" SG_ 1282 cell6 "bool";
+BA_ "Bitfield" SG_ 1282 cell6 "true";
+BA_ "SignalTypeName" SG_ 1282 cell5 "bool";
+BA_ "SignalType" SG_ 1282 cell5 "bool";
+BA_ "Bitfield" SG_ 1282 cell5 "true";
+BA_ "SignalTypeName" SG_ 1282 cell4 "bool";
+BA_ "SignalType" SG_ 1282 cell4 "bool";
+BA_ "Bitfield" SG_ 1282 cell4 "true";
+BA_ "SignalTypeName" SG_ 1282 cell3 "bool";
+BA_ "SignalType" SG_ 1282 cell3 "bool";
+BA_ "Bitfield" SG_ 1282 cell3 "true";
+BA_ "SignalTypeName" SG_ 1282 cell2 "bool";
+BA_ "SignalType" SG_ 1282 cell2 "bool";
+BA_ "Bitfield" SG_ 1282 cell2 "true";
+BA_ "SignalTypeName" SG_ 1282 cell1 "bool";
+BA_ "SignalType" SG_ 1282 cell1 "bool";
+BA_ "Bitfield" SG_ 1282 cell1 "true";
+BA_ "SignalTypeName" SG_ 1283 cell24 "bool";
+BA_ "SignalType" SG_ 1283 cell24 "bool";
+BA_ "Bitfield" SG_ 1283 cell24 "true";
+BA_ "SignalTypeName" SG_ 1283 cell23 "bool";
+BA_ "SignalType" SG_ 1283 cell23 "bool";
+BA_ "Bitfield" SG_ 1283 cell23 "true";
+BA_ "SignalTypeName" SG_ 1283 cell22 "bool";
+BA_ "SignalType" SG_ 1283 cell22 "bool";
+BA_ "Bitfield" SG_ 1283 cell22 "true";
+BA_ "SignalTypeName" SG_ 1283 cell21 "bool";
+BA_ "SignalType" SG_ 1283 cell21 "bool";
+BA_ "Bitfield" SG_ 1283 cell21 "true";
+BA_ "SignalTypeName" SG_ 1283 cell20 "bool";
+BA_ "SignalType" SG_ 1283 cell20 "bool";
+BA_ "Bitfield" SG_ 1283 cell20 "true";
+BA_ "SignalTypeName" SG_ 1283 cell19 "bool";
+BA_ "SignalType" SG_ 1283 cell19 "bool";
+BA_ "Bitfield" SG_ 1283 cell19 "true";
+BA_ "SignalTypeName" SG_ 1283 cell18 "bool";
+BA_ "SignalType" SG_ 1283 cell18 "bool";
+BA_ "Bitfield" SG_ 1283 cell18 "true";
+BA_ "SignalTypeName" SG_ 1283 cell17 "bool";
+BA_ "SignalType" SG_ 1283 cell17 "bool";
+BA_ "Bitfield" SG_ 1283 cell17 "true";
+BA_ "SignalTypeName" SG_ 1283 cell16 "bool";
+BA_ "SignalType" SG_ 1283 cell16 "bool";
+BA_ "Bitfield" SG_ 1283 cell16 "true";
+BA_ "SignalTypeName" SG_ 1283 cell15 "bool";
+BA_ "SignalType" SG_ 1283 cell15 "bool";
+BA_ "Bitfield" SG_ 1283 cell15 "true";
+BA_ "SignalTypeName" SG_ 1283 cell14 "bool";
+BA_ "SignalType" SG_ 1283 cell14 "bool";
+BA_ "Bitfield" SG_ 1283 cell14 "true";
+BA_ "SignalTypeName" SG_ 1283 cell13 "bool";
+BA_ "SignalType" SG_ 1283 cell13 "bool";
+BA_ "Bitfield" SG_ 1283 cell13 "true";
+BA_ "SignalTypeName" SG_ 1283 cell12 "bool";
+BA_ "SignalType" SG_ 1283 cell12 "bool";
+BA_ "Bitfield" SG_ 1283 cell12 "true";
+BA_ "SignalTypeName" SG_ 1283 cell11 "bool";
+BA_ "SignalType" SG_ 1283 cell11 "bool";
+BA_ "Bitfield" SG_ 1283 cell11 "true";
+BA_ "SignalTypeName" SG_ 1283 cell10 "bool";
+BA_ "SignalType" SG_ 1283 cell10 "bool";
+BA_ "Bitfield" SG_ 1283 cell10 "true";
+BA_ "SignalTypeName" SG_ 1283 cell9 "bool";
+BA_ "SignalType" SG_ 1283 cell9 "bool";
+BA_ "Bitfield" SG_ 1283 cell9 "true";
+BA_ "SignalTypeName" SG_ 1283 cell8 "bool";
+BA_ "SignalType" SG_ 1283 cell8 "bool";
+BA_ "Bitfield" SG_ 1283 cell8 "true";
+BA_ "SignalTypeName" SG_ 1283 cell7 "bool";
+BA_ "SignalType" SG_ 1283 cell7 "bool";
+BA_ "Bitfield" SG_ 1283 cell7 "true";
+BA_ "SignalTypeName" SG_ 1283 cell6 "bool";
+BA_ "SignalType" SG_ 1283 cell6 "bool";
+BA_ "Bitfield" SG_ 1283 cell6 "true";
+BA_ "SignalTypeName" SG_ 1283 cell5 "bool";
+BA_ "SignalType" SG_ 1283 cell5 "bool";
+BA_ "Bitfield" SG_ 1283 cell5 "true";
+BA_ "SignalTypeName" SG_ 1283 cell4 "bool";
+BA_ "SignalType" SG_ 1283 cell4 "bool";
+BA_ "Bitfield" SG_ 1283 cell4 "true";
+BA_ "SignalTypeName" SG_ 1283 cell3 "bool";
+BA_ "SignalType" SG_ 1283 cell3 "bool";
+BA_ "Bitfield" SG_ 1283 cell3 "true";
+BA_ "SignalTypeName" SG_ 1283 cell2 "bool";
+BA_ "SignalType" SG_ 1283 cell2 "bool";
+BA_ "Bitfield" SG_ 1283 cell2 "true";
+BA_ "SignalTypeName" SG_ 1283 cell1 "bool";
+BA_ "SignalType" SG_ 1283 cell1 "bool";
+BA_ "Bitfield" SG_ 1283 cell1 "true";
+BA_ "SignalTypeName" SG_ 1284 cell24 "bool";
+BA_ "SignalType" SG_ 1284 cell24 "bool";
+BA_ "Bitfield" SG_ 1284 cell24 "true";
+BA_ "SignalTypeName" SG_ 1284 cell23 "bool";
+BA_ "SignalType" SG_ 1284 cell23 "bool";
+BA_ "Bitfield" SG_ 1284 cell23 "true";
+BA_ "SignalTypeName" SG_ 1284 cell22 "bool";
+BA_ "SignalType" SG_ 1284 cell22 "bool";
+BA_ "Bitfield" SG_ 1284 cell22 "true";
+BA_ "SignalTypeName" SG_ 1284 cell21 "bool";
+BA_ "SignalType" SG_ 1284 cell21 "bool";
+BA_ "Bitfield" SG_ 1284 cell21 "true";
+BA_ "SignalTypeName" SG_ 1284 cell20 "bool";
+BA_ "SignalType" SG_ 1284 cell20 "bool";
+BA_ "Bitfield" SG_ 1284 cell20 "true";
+BA_ "SignalTypeName" SG_ 1284 cell19 "bool";
+BA_ "SignalType" SG_ 1284 cell19 "bool";
+BA_ "Bitfield" SG_ 1284 cell19 "true";
+BA_ "SignalTypeName" SG_ 1284 cell18 "bool";
+BA_ "SignalType" SG_ 1284 cell18 "bool";
+BA_ "Bitfield" SG_ 1284 cell18 "true";
+BA_ "SignalTypeName" SG_ 1284 cell17 "bool";
+BA_ "SignalType" SG_ 1284 cell17 "bool";
+BA_ "Bitfield" SG_ 1284 cell17 "true";
+BA_ "SignalTypeName" SG_ 1284 cell16 "bool";
+BA_ "SignalType" SG_ 1284 cell16 "bool";
+BA_ "Bitfield" SG_ 1284 cell16 "true";
+BA_ "SignalTypeName" SG_ 1284 cell15 "bool";
+BA_ "SignalType" SG_ 1284 cell15 "bool";
+BA_ "Bitfield" SG_ 1284 cell15 "true";
+BA_ "SignalTypeName" SG_ 1284 cell14 "bool";
+BA_ "SignalType" SG_ 1284 cell14 "bool";
+BA_ "Bitfield" SG_ 1284 cell14 "true";
+BA_ "SignalTypeName" SG_ 1284 cell13 "bool";
+BA_ "SignalType" SG_ 1284 cell13 "bool";
+BA_ "Bitfield" SG_ 1284 cell13 "true";
+BA_ "SignalTypeName" SG_ 1284 cell12 "bool";
+BA_ "SignalType" SG_ 1284 cell12 "bool";
+BA_ "Bitfield" SG_ 1284 cell12 "true";
+BA_ "SignalTypeName" SG_ 1284 cell11 "bool";
+BA_ "SignalType" SG_ 1284 cell11 "bool";
+BA_ "Bitfield" SG_ 1284 cell11 "true";
+BA_ "SignalTypeName" SG_ 1284 cell10 "bool";
+BA_ "SignalType" SG_ 1284 cell10 "bool";
+BA_ "Bitfield" SG_ 1284 cell10 "true";
+BA_ "SignalTypeName" SG_ 1284 cell9 "bool";
+BA_ "SignalType" SG_ 1284 cell9 "bool";
+BA_ "Bitfield" SG_ 1284 cell9 "true";
+BA_ "SignalTypeName" SG_ 1284 cell8 "bool";
+BA_ "SignalType" SG_ 1284 cell8 "bool";
+BA_ "Bitfield" SG_ 1284 cell8 "true";
+BA_ "SignalTypeName" SG_ 1284 cell7 "bool";
+BA_ "SignalType" SG_ 1284 cell7 "bool";
+BA_ "Bitfield" SG_ 1284 cell7 "true";
+BA_ "SignalTypeName" SG_ 1284 cell6 "bool";
+BA_ "SignalType" SG_ 1284 cell6 "bool";
+BA_ "Bitfield" SG_ 1284 cell6 "true";
+BA_ "SignalTypeName" SG_ 1284 cell5 "bool";
+BA_ "SignalType" SG_ 1284 cell5 "bool";
+BA_ "Bitfield" SG_ 1284 cell5 "true";
+BA_ "SignalTypeName" SG_ 1284 cell4 "bool";
+BA_ "SignalType" SG_ 1284 cell4 "bool";
+BA_ "Bitfield" SG_ 1284 cell4 "true";
+BA_ "SignalTypeName" SG_ 1284 cell3 "bool";
+BA_ "SignalType" SG_ 1284 cell3 "bool";
+BA_ "Bitfield" SG_ 1284 cell3 "true";
+BA_ "SignalTypeName" SG_ 1284 cell2 "bool";
+BA_ "SignalType" SG_ 1284 cell2 "bool";
+BA_ "Bitfield" SG_ 1284 cell2 "true";
+BA_ "SignalTypeName" SG_ 1284 cell1 "bool";
+BA_ "SignalType" SG_ 1284 cell1 "bool";
+BA_ "Bitfield" SG_ 1284 cell1 "true";
+BA_ "SignalTypeName" SG_ 1285 cell24 "bool";
+BA_ "SignalType" SG_ 1285 cell24 "bool";
+BA_ "Bitfield" SG_ 1285 cell24 "true";
+BA_ "SignalTypeName" SG_ 1285 cell23 "bool";
+BA_ "SignalType" SG_ 1285 cell23 "bool";
+BA_ "Bitfield" SG_ 1285 cell23 "true";
+BA_ "SignalTypeName" SG_ 1285 cell22 "bool";
+BA_ "SignalType" SG_ 1285 cell22 "bool";
+BA_ "Bitfield" SG_ 1285 cell22 "true";
+BA_ "SignalTypeName" SG_ 1285 cell21 "bool";
+BA_ "SignalType" SG_ 1285 cell21 "bool";
+BA_ "Bitfield" SG_ 1285 cell21 "true";
+BA_ "SignalTypeName" SG_ 1285 cell20 "bool";
+BA_ "SignalType" SG_ 1285 cell20 "bool";
+BA_ "Bitfield" SG_ 1285 cell20 "true";
+BA_ "SignalTypeName" SG_ 1285 cell19 "bool";
+BA_ "SignalType" SG_ 1285 cell19 "bool";
+BA_ "Bitfield" SG_ 1285 cell19 "true";
+BA_ "SignalTypeName" SG_ 1285 cell18 "bool";
+BA_ "SignalType" SG_ 1285 cell18 "bool";
+BA_ "Bitfield" SG_ 1285 cell18 "true";
+BA_ "SignalTypeName" SG_ 1285 cell17 "bool";
+BA_ "SignalType" SG_ 1285 cell17 "bool";
+BA_ "Bitfield" SG_ 1285 cell17 "true";
+BA_ "SignalTypeName" SG_ 1285 cell16 "bool";
+BA_ "SignalType" SG_ 1285 cell16 "bool";
+BA_ "Bitfield" SG_ 1285 cell16 "true";
+BA_ "SignalTypeName" SG_ 1285 cell15 "bool";
+BA_ "SignalType" SG_ 1285 cell15 "bool";
+BA_ "Bitfield" SG_ 1285 cell15 "true";
+BA_ "SignalTypeName" SG_ 1285 cell14 "bool";
+BA_ "SignalType" SG_ 1285 cell14 "bool";
+BA_ "Bitfield" SG_ 1285 cell14 "true";
+BA_ "SignalTypeName" SG_ 1285 cell13 "bool";
+BA_ "SignalType" SG_ 1285 cell13 "bool";
+BA_ "Bitfield" SG_ 1285 cell13 "true";
+BA_ "SignalTypeName" SG_ 1285 cell12 "bool";
+BA_ "SignalType" SG_ 1285 cell12 "bool";
+BA_ "Bitfield" SG_ 1285 cell12 "true";
+BA_ "SignalTypeName" SG_ 1285 cell11 "bool";
+BA_ "SignalType" SG_ 1285 cell11 "bool";
+BA_ "Bitfield" SG_ 1285 cell11 "true";
+BA_ "SignalTypeName" SG_ 1285 cell10 "bool";
+BA_ "SignalType" SG_ 1285 cell10 "bool";
+BA_ "Bitfield" SG_ 1285 cell10 "true";
+BA_ "SignalTypeName" SG_ 1285 cell9 "bool";
+BA_ "SignalType" SG_ 1285 cell9 "bool";
+BA_ "Bitfield" SG_ 1285 cell9 "true";
+BA_ "SignalTypeName" SG_ 1285 cell8 "bool";
+BA_ "SignalType" SG_ 1285 cell8 "bool";
+BA_ "Bitfield" SG_ 1285 cell8 "true";
+BA_ "SignalTypeName" SG_ 1285 cell7 "bool";
+BA_ "SignalType" SG_ 1285 cell7 "bool";
+BA_ "Bitfield" SG_ 1285 cell7 "true";
+BA_ "SignalTypeName" SG_ 1285 cell6 "bool";
+BA_ "SignalType" SG_ 1285 cell6 "bool";
+BA_ "Bitfield" SG_ 1285 cell6 "true";
+BA_ "SignalTypeName" SG_ 1285 cell5 "bool";
+BA_ "SignalType" SG_ 1285 cell5 "bool";
+BA_ "Bitfield" SG_ 1285 cell5 "true";
+BA_ "SignalTypeName" SG_ 1285 cell4 "bool";
+BA_ "SignalType" SG_ 1285 cell4 "bool";
+BA_ "Bitfield" SG_ 1285 cell4 "true";
+BA_ "SignalTypeName" SG_ 1285 cell3 "bool";
+BA_ "SignalType" SG_ 1285 cell3 "bool";
+BA_ "Bitfield" SG_ 1285 cell3 "true";
+BA_ "SignalTypeName" SG_ 1285 cell2 "bool";
+BA_ "SignalType" SG_ 1285 cell2 "bool";
+BA_ "Bitfield" SG_ 1285 cell2 "true";
+BA_ "SignalTypeName" SG_ 1285 cell1 "bool";
+BA_ "SignalType" SG_ 1285 cell1 "bool";
+BA_ "Bitfield" SG_ 1285 cell1 "true";
+BA_ "SignalTypeName" SG_ 414 ok "bool";
+BA_ "SignalType" SG_ 414 ok "bool";
+BA_ "SignalTypeName" SG_ 414 status "TsacMainboardImdStatus";
+BA_ "SignalType" SG_ 414 status "enum";
+BA_ "SignalTypeName" SG_ 415 imdStatus "TsacMainboardImdStatus";
+BA_ "SignalType" SG_ 415 imdStatus "enum";
+BA_ "Bitfield" SG_ 1286 extFaultCockpitLed "true";
+BA_ "Bitfield" SG_ 1286 imdFaultCockpitLed "true";
+BA_ "Bitfield" SG_ 1286 bmsFaultCockpitLed "true";
+BA_ "Bitfield" SG_ 1286 plausibleState "true";
+BA_ "Bitfield" SG_ 1286 plausibleStatePersisted "true";
+BA_ "Bitfield" SG_ 1286 plausibleStateLatched "true";
+BA_ "Bitfield" SG_ 1286 tsLessThan60V "true";
+BA_ "Bitfield" SG_ 1286 prechargeOpenMec "true";
+BA_ "Bitfield" SG_ 1286 airpOpenCom "true";
+BA_ "Bitfield" SG_ 1286 prechargeOpenCom "true";
+BA_ "Bitfield" SG_ 1286 airnOpenCom "true";
+BA_ "SignalTypeName" SG_ 417 cellboard "bool";
+BA_ "SignalType" SG_ 417 cellboard "bool";
+BA_ "Bitfield" SG_ 417 cellboard "true";
+BA_ "SignalTypeName" SG_ 417 coolingOvertemperature "bool";
+BA_ "SignalType" SG_ 417 coolingOvertemperature "bool";
+BA_ "Bitfield" SG_ 417 coolingOvertemperature "true";
+BA_ "SignalTypeName" SG_ 417 coolingUndertemperature "bool";
+BA_ "SignalType" SG_ 417 coolingUndertemperature "bool";
+BA_ "Bitfield" SG_ 417 coolingUndertemperature "true";
+BA_ "SignalTypeName" SG_ 417 currentSensorCommunication "bool";
+BA_ "SignalType" SG_ 417 currentSensorCommunication "bool";
+BA_ "Bitfield" SG_ 417 currentSensorCommunication "true";
+BA_ "SignalTypeName" SG_ 417 canCommunication "bool";
+BA_ "SignalType" SG_ 417 canCommunication "bool";
+BA_ "Bitfield" SG_ 417 canCommunication "true";
+BA_ "SignalTypeName" SG_ 417 overtemperature "bool";
+BA_ "SignalType" SG_ 417 overtemperature "bool";
+BA_ "Bitfield" SG_ 417 overtemperature "true";
+BA_ "SignalTypeName" SG_ 417 undertemperature "bool";
+BA_ "SignalType" SG_ 417 undertemperature "bool";
+BA_ "Bitfield" SG_ 417 undertemperature "true";
+BA_ "SignalTypeName" SG_ 417 overvoltage "bool";
+BA_ "SignalType" SG_ 417 overvoltage "bool";
+BA_ "Bitfield" SG_ 417 overvoltage "true";
+BA_ "SignalTypeName" SG_ 417 undervoltage "bool";
+BA_ "SignalType" SG_ 417 undervoltage "bool";
+BA_ "Bitfield" SG_ 417 undervoltage "true";
+BA_ "SignalTypeName" SG_ 417 overpower "bool";
+BA_ "SignalType" SG_ 417 overpower "bool";
+BA_ "Bitfield" SG_ 417 overpower "true";
+BA_ "SignalTypeName" SG_ 417 overcurrent "bool";
+BA_ "SignalType" SG_ 417 overcurrent "bool";
+BA_ "Bitfield" SG_ 417 overcurrent "true";
+BA_ "SignalTypeName" SG_ 417 post "bool";
+BA_ "SignalType" SG_ 417 post "bool";
+BA_ "Bitfield" SG_ 417 post "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2OpenWire13 "bool";
+BA_ "SignalType" SG_ 418 cellboard2OpenWire13 "bool";
+BA_ "Bitfield" SG_ 418 cellboard2OpenWire13 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2OpenWire12 "bool";
+BA_ "SignalType" SG_ 418 cellboard2OpenWire12 "bool";
+BA_ "Bitfield" SG_ 418 cellboard2OpenWire12 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2OpenWire11 "bool";
+BA_ "SignalType" SG_ 418 cellboard2OpenWire11 "bool";
+BA_ "Bitfield" SG_ 418 cellboard2OpenWire11 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2OpenWire10 "bool";
+BA_ "SignalType" SG_ 418 cellboard2OpenWire10 "bool";
+BA_ "Bitfield" SG_ 418 cellboard2OpenWire10 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2OpenWire9 "bool";
+BA_ "SignalType" SG_ 418 cellboard2OpenWire9 "bool";
+BA_ "Bitfield" SG_ 418 cellboard2OpenWire9 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2OpenWire8 "bool";
+BA_ "SignalType" SG_ 418 cellboard2OpenWire8 "bool";
+BA_ "Bitfield" SG_ 418 cellboard2OpenWire8 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2OpenWire7 "bool";
+BA_ "SignalType" SG_ 418 cellboard2OpenWire7 "bool";
+BA_ "Bitfield" SG_ 418 cellboard2OpenWire7 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2OpenWire6 "bool";
+BA_ "SignalType" SG_ 418 cellboard2OpenWire6 "bool";
+BA_ "Bitfield" SG_ 418 cellboard2OpenWire6 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2OpenWire5 "bool";
+BA_ "SignalType" SG_ 418 cellboard2OpenWire5 "bool";
+BA_ "Bitfield" SG_ 418 cellboard2OpenWire5 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2OpenWire4 "bool";
+BA_ "SignalType" SG_ 418 cellboard2OpenWire4 "bool";
+BA_ "Bitfield" SG_ 418 cellboard2OpenWire4 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2OpenWire3 "bool";
+BA_ "SignalType" SG_ 418 cellboard2OpenWire3 "bool";
+BA_ "Bitfield" SG_ 418 cellboard2OpenWire3 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2OpenWire2 "bool";
+BA_ "SignalType" SG_ 418 cellboard2OpenWire2 "bool";
+BA_ "Bitfield" SG_ 418 cellboard2OpenWire2 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2OpenWire1 "bool";
+BA_ "SignalType" SG_ 418 cellboard2OpenWire1 "bool";
+BA_ "Bitfield" SG_ 418 cellboard2OpenWire1 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2BmsMonitorCommunicatio "bool";
+BA_ "SignalType" SG_ 418 cellboard2BmsMonitorCommunicatio "bool";
+BA_ "Bitfield" SG_ 418 cellboard2BmsMonitorCommunicatio "true";
+BA_ "SystemSignalLongSymbol" SG_ 418 cellboard2BmsMonitorCommunicatio "cellboard2BmsMonitorCommunication";
+BA_ "SignalTypeName" SG_ 418 cellboard2Flash "bool";
+BA_ "SignalType" SG_ 418 cellboard2Flash "bool";
+BA_ "Bitfield" SG_ 418 cellboard2Flash "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2CanCommunication "bool";
+BA_ "SignalType" SG_ 418 cellboard2CanCommunication "bool";
+BA_ "Bitfield" SG_ 418 cellboard2CanCommunication "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2DischargeResistorOvert "bool";
+BA_ "SignalType" SG_ 418 cellboard2DischargeResistorOvert "bool";
+BA_ "Bitfield" SG_ 418 cellboard2DischargeResistorOvert "true";
+BA_ "SystemSignalLongSymbol" SG_ 418 cellboard2DischargeResistorOvert "cellboard2DischargeResistorOvertemperature";
+BA_ "SignalTypeName" SG_ 418 cellboard2DischargeResistorUnder "bool";
+BA_ "SignalType" SG_ 418 cellboard2DischargeResistorUnder "bool";
+BA_ "Bitfield" SG_ 418 cellboard2DischargeResistorUnder "true";
+BA_ "SystemSignalLongSymbol" SG_ 418 cellboard2DischargeResistorUnder "cellboard2DischargeResistorUndertemperature";
+BA_ "SignalTypeName" SG_ 418 cellboard2CellOvertemperature "bool";
+BA_ "SignalType" SG_ 418 cellboard2CellOvertemperature "bool";
+BA_ "Bitfield" SG_ 418 cellboard2CellOvertemperature "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2CellUndertemperature "bool";
+BA_ "SignalType" SG_ 418 cellboard2CellUndertemperature "bool";
+BA_ "Bitfield" SG_ 418 cellboard2CellUndertemperature "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2CellOvervoltage "bool";
+BA_ "SignalType" SG_ 418 cellboard2CellOvervoltage "bool";
+BA_ "Bitfield" SG_ 418 cellboard2CellOvervoltage "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2CellUndervoltage "bool";
+BA_ "SignalType" SG_ 418 cellboard2CellUndervoltage "bool";
+BA_ "Bitfield" SG_ 418 cellboard2CellUndervoltage "true";
+BA_ "SignalTypeName" SG_ 418 cellboard2Post "bool";
+BA_ "SignalType" SG_ 418 cellboard2Post "bool";
+BA_ "Bitfield" SG_ 418 cellboard2Post "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1OpenWire13 "bool";
+BA_ "SignalType" SG_ 418 cellboard1OpenWire13 "bool";
+BA_ "Bitfield" SG_ 418 cellboard1OpenWire13 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1OpenWire12 "bool";
+BA_ "SignalType" SG_ 418 cellboard1OpenWire12 "bool";
+BA_ "Bitfield" SG_ 418 cellboard1OpenWire12 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1OpenWire11 "bool";
+BA_ "SignalType" SG_ 418 cellboard1OpenWire11 "bool";
+BA_ "Bitfield" SG_ 418 cellboard1OpenWire11 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1OpenWire10 "bool";
+BA_ "SignalType" SG_ 418 cellboard1OpenWire10 "bool";
+BA_ "Bitfield" SG_ 418 cellboard1OpenWire10 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1OpenWire9 "bool";
+BA_ "SignalType" SG_ 418 cellboard1OpenWire9 "bool";
+BA_ "Bitfield" SG_ 418 cellboard1OpenWire9 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1OpenWire8 "bool";
+BA_ "SignalType" SG_ 418 cellboard1OpenWire8 "bool";
+BA_ "Bitfield" SG_ 418 cellboard1OpenWire8 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1OpenWire7 "bool";
+BA_ "SignalType" SG_ 418 cellboard1OpenWire7 "bool";
+BA_ "Bitfield" SG_ 418 cellboard1OpenWire7 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1OpenWire6 "bool";
+BA_ "SignalType" SG_ 418 cellboard1OpenWire6 "bool";
+BA_ "Bitfield" SG_ 418 cellboard1OpenWire6 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1OpenWire5 "bool";
+BA_ "SignalType" SG_ 418 cellboard1OpenWire5 "bool";
+BA_ "Bitfield" SG_ 418 cellboard1OpenWire5 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1OpenWire4 "bool";
+BA_ "SignalType" SG_ 418 cellboard1OpenWire4 "bool";
+BA_ "Bitfield" SG_ 418 cellboard1OpenWire4 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1OpenWire3 "bool";
+BA_ "SignalType" SG_ 418 cellboard1OpenWire3 "bool";
+BA_ "Bitfield" SG_ 418 cellboard1OpenWire3 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1OpenWire2 "bool";
+BA_ "SignalType" SG_ 418 cellboard1OpenWire2 "bool";
+BA_ "Bitfield" SG_ 418 cellboard1OpenWire2 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1OpenWire1 "bool";
+BA_ "SignalType" SG_ 418 cellboard1OpenWire1 "bool";
+BA_ "Bitfield" SG_ 418 cellboard1OpenWire1 "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1BmsMonitorCommunicatio "bool";
+BA_ "SignalType" SG_ 418 cellboard1BmsMonitorCommunicatio "bool";
+BA_ "Bitfield" SG_ 418 cellboard1BmsMonitorCommunicatio "true";
+BA_ "SystemSignalLongSymbol" SG_ 418 cellboard1BmsMonitorCommunicatio "cellboard1BmsMonitorCommunication";
+BA_ "SignalTypeName" SG_ 418 cellboard1Flash "bool";
+BA_ "SignalType" SG_ 418 cellboard1Flash "bool";
+BA_ "Bitfield" SG_ 418 cellboard1Flash "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1CanCommunication "bool";
+BA_ "SignalType" SG_ 418 cellboard1CanCommunication "bool";
+BA_ "Bitfield" SG_ 418 cellboard1CanCommunication "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1DischargeResistorOvert "bool";
+BA_ "SignalType" SG_ 418 cellboard1DischargeResistorOvert "bool";
+BA_ "Bitfield" SG_ 418 cellboard1DischargeResistorOvert "true";
+BA_ "SystemSignalLongSymbol" SG_ 418 cellboard1DischargeResistorOvert "cellboard1DischargeResistorOvertemperature";
+BA_ "SignalTypeName" SG_ 418 cellboard1DischargeResistorUnder "bool";
+BA_ "SignalType" SG_ 418 cellboard1DischargeResistorUnder "bool";
+BA_ "Bitfield" SG_ 418 cellboard1DischargeResistorUnder "true";
+BA_ "SystemSignalLongSymbol" SG_ 418 cellboard1DischargeResistorUnder "cellboard1DischargeResistorUndertemperature";
+BA_ "SignalTypeName" SG_ 418 cellboard1CellOvertemperature "bool";
+BA_ "SignalType" SG_ 418 cellboard1CellOvertemperature "bool";
+BA_ "Bitfield" SG_ 418 cellboard1CellOvertemperature "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1CellUndertemperature "bool";
+BA_ "SignalType" SG_ 418 cellboard1CellUndertemperature "bool";
+BA_ "Bitfield" SG_ 418 cellboard1CellUndertemperature "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1CellOvervoltage "bool";
+BA_ "SignalType" SG_ 418 cellboard1CellOvervoltage "bool";
+BA_ "Bitfield" SG_ 418 cellboard1CellOvervoltage "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1CellUndervoltage "bool";
+BA_ "SignalType" SG_ 418 cellboard1CellUndervoltage "bool";
+BA_ "Bitfield" SG_ 418 cellboard1CellUndervoltage "true";
+BA_ "SignalTypeName" SG_ 418 cellboard1Post "bool";
+BA_ "SignalType" SG_ 418 cellboard1Post "bool";
+BA_ "Bitfield" SG_ 418 cellboard1Post "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4OpenWire13 "bool";
+BA_ "SignalType" SG_ 419 cellboard4OpenWire13 "bool";
+BA_ "Bitfield" SG_ 419 cellboard4OpenWire13 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4OpenWire12 "bool";
+BA_ "SignalType" SG_ 419 cellboard4OpenWire12 "bool";
+BA_ "Bitfield" SG_ 419 cellboard4OpenWire12 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4OpenWire11 "bool";
+BA_ "SignalType" SG_ 419 cellboard4OpenWire11 "bool";
+BA_ "Bitfield" SG_ 419 cellboard4OpenWire11 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4OpenWire10 "bool";
+BA_ "SignalType" SG_ 419 cellboard4OpenWire10 "bool";
+BA_ "Bitfield" SG_ 419 cellboard4OpenWire10 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4OpenWire9 "bool";
+BA_ "SignalType" SG_ 419 cellboard4OpenWire9 "bool";
+BA_ "Bitfield" SG_ 419 cellboard4OpenWire9 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4OpenWire8 "bool";
+BA_ "SignalType" SG_ 419 cellboard4OpenWire8 "bool";
+BA_ "Bitfield" SG_ 419 cellboard4OpenWire8 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4OpenWire7 "bool";
+BA_ "SignalType" SG_ 419 cellboard4OpenWire7 "bool";
+BA_ "Bitfield" SG_ 419 cellboard4OpenWire7 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4OpenWire6 "bool";
+BA_ "SignalType" SG_ 419 cellboard4OpenWire6 "bool";
+BA_ "Bitfield" SG_ 419 cellboard4OpenWire6 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4OpenWire5 "bool";
+BA_ "SignalType" SG_ 419 cellboard4OpenWire5 "bool";
+BA_ "Bitfield" SG_ 419 cellboard4OpenWire5 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4OpenWire4 "bool";
+BA_ "SignalType" SG_ 419 cellboard4OpenWire4 "bool";
+BA_ "Bitfield" SG_ 419 cellboard4OpenWire4 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4OpenWire3 "bool";
+BA_ "SignalType" SG_ 419 cellboard4OpenWire3 "bool";
+BA_ "Bitfield" SG_ 419 cellboard4OpenWire3 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4OpenWire2 "bool";
+BA_ "SignalType" SG_ 419 cellboard4OpenWire2 "bool";
+BA_ "Bitfield" SG_ 419 cellboard4OpenWire2 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4OpenWire1 "bool";
+BA_ "SignalType" SG_ 419 cellboard4OpenWire1 "bool";
+BA_ "Bitfield" SG_ 419 cellboard4OpenWire1 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4BmsMonitorCommunicatio "bool";
+BA_ "SignalType" SG_ 419 cellboard4BmsMonitorCommunicatio "bool";
+BA_ "Bitfield" SG_ 419 cellboard4BmsMonitorCommunicatio "true";
+BA_ "SystemSignalLongSymbol" SG_ 419 cellboard4BmsMonitorCommunicatio "cellboard4BmsMonitorCommunication";
+BA_ "SignalTypeName" SG_ 419 cellboard4Flash "bool";
+BA_ "SignalType" SG_ 419 cellboard4Flash "bool";
+BA_ "Bitfield" SG_ 419 cellboard4Flash "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4CanCommunication "bool";
+BA_ "SignalType" SG_ 419 cellboard4CanCommunication "bool";
+BA_ "Bitfield" SG_ 419 cellboard4CanCommunication "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4DischargeResistorOvert "bool";
+BA_ "SignalType" SG_ 419 cellboard4DischargeResistorOvert "bool";
+BA_ "Bitfield" SG_ 419 cellboard4DischargeResistorOvert "true";
+BA_ "SystemSignalLongSymbol" SG_ 419 cellboard4DischargeResistorOvert "cellboard4DischargeResistorOvertemperature";
+BA_ "SignalTypeName" SG_ 419 cellboard4DischargeResistorUnder "bool";
+BA_ "SignalType" SG_ 419 cellboard4DischargeResistorUnder "bool";
+BA_ "Bitfield" SG_ 419 cellboard4DischargeResistorUnder "true";
+BA_ "SystemSignalLongSymbol" SG_ 419 cellboard4DischargeResistorUnder "cellboard4DischargeResistorUndertemperature";
+BA_ "SignalTypeName" SG_ 419 cellboard4CellOvertemperature "bool";
+BA_ "SignalType" SG_ 419 cellboard4CellOvertemperature "bool";
+BA_ "Bitfield" SG_ 419 cellboard4CellOvertemperature "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4CellUndertemperature "bool";
+BA_ "SignalType" SG_ 419 cellboard4CellUndertemperature "bool";
+BA_ "Bitfield" SG_ 419 cellboard4CellUndertemperature "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4CellOvervoltage "bool";
+BA_ "SignalType" SG_ 419 cellboard4CellOvervoltage "bool";
+BA_ "Bitfield" SG_ 419 cellboard4CellOvervoltage "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4CellUndervoltage "bool";
+BA_ "SignalType" SG_ 419 cellboard4CellUndervoltage "bool";
+BA_ "Bitfield" SG_ 419 cellboard4CellUndervoltage "true";
+BA_ "SignalTypeName" SG_ 419 cellboard4Post "bool";
+BA_ "SignalType" SG_ 419 cellboard4Post "bool";
+BA_ "Bitfield" SG_ 419 cellboard4Post "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3OpenWire13 "bool";
+BA_ "SignalType" SG_ 419 cellboard3OpenWire13 "bool";
+BA_ "Bitfield" SG_ 419 cellboard3OpenWire13 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3OpenWire12 "bool";
+BA_ "SignalType" SG_ 419 cellboard3OpenWire12 "bool";
+BA_ "Bitfield" SG_ 419 cellboard3OpenWire12 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3OpenWire11 "bool";
+BA_ "SignalType" SG_ 419 cellboard3OpenWire11 "bool";
+BA_ "Bitfield" SG_ 419 cellboard3OpenWire11 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3OpenWire10 "bool";
+BA_ "SignalType" SG_ 419 cellboard3OpenWire10 "bool";
+BA_ "Bitfield" SG_ 419 cellboard3OpenWire10 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3OpenWire9 "bool";
+BA_ "SignalType" SG_ 419 cellboard3OpenWire9 "bool";
+BA_ "Bitfield" SG_ 419 cellboard3OpenWire9 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3OpenWire8 "bool";
+BA_ "SignalType" SG_ 419 cellboard3OpenWire8 "bool";
+BA_ "Bitfield" SG_ 419 cellboard3OpenWire8 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3OpenWire7 "bool";
+BA_ "SignalType" SG_ 419 cellboard3OpenWire7 "bool";
+BA_ "Bitfield" SG_ 419 cellboard3OpenWire7 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3OpenWire6 "bool";
+BA_ "SignalType" SG_ 419 cellboard3OpenWire6 "bool";
+BA_ "Bitfield" SG_ 419 cellboard3OpenWire6 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3OpenWire5 "bool";
+BA_ "SignalType" SG_ 419 cellboard3OpenWire5 "bool";
+BA_ "Bitfield" SG_ 419 cellboard3OpenWire5 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3OpenWire4 "bool";
+BA_ "SignalType" SG_ 419 cellboard3OpenWire4 "bool";
+BA_ "Bitfield" SG_ 419 cellboard3OpenWire4 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3OpenWire3 "bool";
+BA_ "SignalType" SG_ 419 cellboard3OpenWire3 "bool";
+BA_ "Bitfield" SG_ 419 cellboard3OpenWire3 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3OpenWire2 "bool";
+BA_ "SignalType" SG_ 419 cellboard3OpenWire2 "bool";
+BA_ "Bitfield" SG_ 419 cellboard3OpenWire2 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3OpenWire1 "bool";
+BA_ "SignalType" SG_ 419 cellboard3OpenWire1 "bool";
+BA_ "Bitfield" SG_ 419 cellboard3OpenWire1 "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3BmsMonitorCommunicatio "bool";
+BA_ "SignalType" SG_ 419 cellboard3BmsMonitorCommunicatio "bool";
+BA_ "Bitfield" SG_ 419 cellboard3BmsMonitorCommunicatio "true";
+BA_ "SystemSignalLongSymbol" SG_ 419 cellboard3BmsMonitorCommunicatio "cellboard3BmsMonitorCommunication";
+BA_ "SignalTypeName" SG_ 419 cellboard3Flash "bool";
+BA_ "SignalType" SG_ 419 cellboard3Flash "bool";
+BA_ "Bitfield" SG_ 419 cellboard3Flash "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3CanCommunication "bool";
+BA_ "SignalType" SG_ 419 cellboard3CanCommunication "bool";
+BA_ "Bitfield" SG_ 419 cellboard3CanCommunication "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3DischargeResistorOvert "bool";
+BA_ "SignalType" SG_ 419 cellboard3DischargeResistorOvert "bool";
+BA_ "Bitfield" SG_ 419 cellboard3DischargeResistorOvert "true";
+BA_ "SystemSignalLongSymbol" SG_ 419 cellboard3DischargeResistorOvert "cellboard3DischargeResistorOvertemperature";
+BA_ "SignalTypeName" SG_ 419 cellboard3DischargeResistorUnder "bool";
+BA_ "SignalType" SG_ 419 cellboard3DischargeResistorUnder "bool";
+BA_ "Bitfield" SG_ 419 cellboard3DischargeResistorUnder "true";
+BA_ "SystemSignalLongSymbol" SG_ 419 cellboard3DischargeResistorUnder "cellboard3DischargeResistorUndertemperature";
+BA_ "SignalTypeName" SG_ 419 cellboard3CellOvertemperature "bool";
+BA_ "SignalType" SG_ 419 cellboard3CellOvertemperature "bool";
+BA_ "Bitfield" SG_ 419 cellboard3CellOvertemperature "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3CellUndertemperature "bool";
+BA_ "SignalType" SG_ 419 cellboard3CellUndertemperature "bool";
+BA_ "Bitfield" SG_ 419 cellboard3CellUndertemperature "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3CellOvervoltage "bool";
+BA_ "SignalType" SG_ 419 cellboard3CellOvervoltage "bool";
+BA_ "Bitfield" SG_ 419 cellboard3CellOvervoltage "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3CellUndervoltage "bool";
+BA_ "SignalType" SG_ 419 cellboard3CellUndervoltage "bool";
+BA_ "Bitfield" SG_ 419 cellboard3CellUndervoltage "true";
+BA_ "SignalTypeName" SG_ 419 cellboard3Post "bool";
+BA_ "SignalType" SG_ 419 cellboard3Post "bool";
+BA_ "Bitfield" SG_ 419 cellboard3Post "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6OpenWire13 "bool";
+BA_ "SignalType" SG_ 420 cellboard6OpenWire13 "bool";
+BA_ "Bitfield" SG_ 420 cellboard6OpenWire13 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6OpenWire12 "bool";
+BA_ "SignalType" SG_ 420 cellboard6OpenWire12 "bool";
+BA_ "Bitfield" SG_ 420 cellboard6OpenWire12 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6OpenWire11 "bool";
+BA_ "SignalType" SG_ 420 cellboard6OpenWire11 "bool";
+BA_ "Bitfield" SG_ 420 cellboard6OpenWire11 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6OpenWire10 "bool";
+BA_ "SignalType" SG_ 420 cellboard6OpenWire10 "bool";
+BA_ "Bitfield" SG_ 420 cellboard6OpenWire10 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6OpenWire9 "bool";
+BA_ "SignalType" SG_ 420 cellboard6OpenWire9 "bool";
+BA_ "Bitfield" SG_ 420 cellboard6OpenWire9 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6OpenWire8 "bool";
+BA_ "SignalType" SG_ 420 cellboard6OpenWire8 "bool";
+BA_ "Bitfield" SG_ 420 cellboard6OpenWire8 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6OpenWire7 "bool";
+BA_ "SignalType" SG_ 420 cellboard6OpenWire7 "bool";
+BA_ "Bitfield" SG_ 420 cellboard6OpenWire7 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6OpenWire6 "bool";
+BA_ "SignalType" SG_ 420 cellboard6OpenWire6 "bool";
+BA_ "Bitfield" SG_ 420 cellboard6OpenWire6 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6OpenWire5 "bool";
+BA_ "SignalType" SG_ 420 cellboard6OpenWire5 "bool";
+BA_ "Bitfield" SG_ 420 cellboard6OpenWire5 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6OpenWire4 "bool";
+BA_ "SignalType" SG_ 420 cellboard6OpenWire4 "bool";
+BA_ "Bitfield" SG_ 420 cellboard6OpenWire4 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6OpenWire3 "bool";
+BA_ "SignalType" SG_ 420 cellboard6OpenWire3 "bool";
+BA_ "Bitfield" SG_ 420 cellboard6OpenWire3 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6OpenWire2 "bool";
+BA_ "SignalType" SG_ 420 cellboard6OpenWire2 "bool";
+BA_ "Bitfield" SG_ 420 cellboard6OpenWire2 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6OpenWire1 "bool";
+BA_ "SignalType" SG_ 420 cellboard6OpenWire1 "bool";
+BA_ "Bitfield" SG_ 420 cellboard6OpenWire1 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6BmsMonitorCommunicatio "bool";
+BA_ "SignalType" SG_ 420 cellboard6BmsMonitorCommunicatio "bool";
+BA_ "Bitfield" SG_ 420 cellboard6BmsMonitorCommunicatio "true";
+BA_ "SystemSignalLongSymbol" SG_ 420 cellboard6BmsMonitorCommunicatio "cellboard6BmsMonitorCommunication";
+BA_ "SignalTypeName" SG_ 420 cellboard6Flash "bool";
+BA_ "SignalType" SG_ 420 cellboard6Flash "bool";
+BA_ "Bitfield" SG_ 420 cellboard6Flash "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6CanCommunication "bool";
+BA_ "SignalType" SG_ 420 cellboard6CanCommunication "bool";
+BA_ "Bitfield" SG_ 420 cellboard6CanCommunication "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6DischargeResistorOvert "bool";
+BA_ "SignalType" SG_ 420 cellboard6DischargeResistorOvert "bool";
+BA_ "Bitfield" SG_ 420 cellboard6DischargeResistorOvert "true";
+BA_ "SystemSignalLongSymbol" SG_ 420 cellboard6DischargeResistorOvert "cellboard6DischargeResistorOvertemperature";
+BA_ "SignalTypeName" SG_ 420 cellboard6DischargeResistorUnder "bool";
+BA_ "SignalType" SG_ 420 cellboard6DischargeResistorUnder "bool";
+BA_ "Bitfield" SG_ 420 cellboard6DischargeResistorUnder "true";
+BA_ "SystemSignalLongSymbol" SG_ 420 cellboard6DischargeResistorUnder "cellboard6DischargeResistorUndertemperature";
+BA_ "SignalTypeName" SG_ 420 cellboard6CellOvertemperature "bool";
+BA_ "SignalType" SG_ 420 cellboard6CellOvertemperature "bool";
+BA_ "Bitfield" SG_ 420 cellboard6CellOvertemperature "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6CellUndertemperature "bool";
+BA_ "SignalType" SG_ 420 cellboard6CellUndertemperature "bool";
+BA_ "Bitfield" SG_ 420 cellboard6CellUndertemperature "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6CellOvervoltage "bool";
+BA_ "SignalType" SG_ 420 cellboard6CellOvervoltage "bool";
+BA_ "Bitfield" SG_ 420 cellboard6CellOvervoltage "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6CellUndervoltage "bool";
+BA_ "SignalType" SG_ 420 cellboard6CellUndervoltage "bool";
+BA_ "Bitfield" SG_ 420 cellboard6CellUndervoltage "true";
+BA_ "SignalTypeName" SG_ 420 cellboard6Post "bool";
+BA_ "SignalType" SG_ 420 cellboard6Post "bool";
+BA_ "Bitfield" SG_ 420 cellboard6Post "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5OpenWire13 "bool";
+BA_ "SignalType" SG_ 420 cellboard5OpenWire13 "bool";
+BA_ "Bitfield" SG_ 420 cellboard5OpenWire13 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5OpenWire12 "bool";
+BA_ "SignalType" SG_ 420 cellboard5OpenWire12 "bool";
+BA_ "Bitfield" SG_ 420 cellboard5OpenWire12 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5OpenWire11 "bool";
+BA_ "SignalType" SG_ 420 cellboard5OpenWire11 "bool";
+BA_ "Bitfield" SG_ 420 cellboard5OpenWire11 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5OpenWire10 "bool";
+BA_ "SignalType" SG_ 420 cellboard5OpenWire10 "bool";
+BA_ "Bitfield" SG_ 420 cellboard5OpenWire10 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5OpenWire9 "bool";
+BA_ "SignalType" SG_ 420 cellboard5OpenWire9 "bool";
+BA_ "Bitfield" SG_ 420 cellboard5OpenWire9 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5OpenWire8 "bool";
+BA_ "SignalType" SG_ 420 cellboard5OpenWire8 "bool";
+BA_ "Bitfield" SG_ 420 cellboard5OpenWire8 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5OpenWire7 "bool";
+BA_ "SignalType" SG_ 420 cellboard5OpenWire7 "bool";
+BA_ "Bitfield" SG_ 420 cellboard5OpenWire7 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5OpenWire6 "bool";
+BA_ "SignalType" SG_ 420 cellboard5OpenWire6 "bool";
+BA_ "Bitfield" SG_ 420 cellboard5OpenWire6 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5OpenWire5 "bool";
+BA_ "SignalType" SG_ 420 cellboard5OpenWire5 "bool";
+BA_ "Bitfield" SG_ 420 cellboard5OpenWire5 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5OpenWire4 "bool";
+BA_ "SignalType" SG_ 420 cellboard5OpenWire4 "bool";
+BA_ "Bitfield" SG_ 420 cellboard5OpenWire4 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5OpenWire3 "bool";
+BA_ "SignalType" SG_ 420 cellboard5OpenWire3 "bool";
+BA_ "Bitfield" SG_ 420 cellboard5OpenWire3 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5OpenWire2 "bool";
+BA_ "SignalType" SG_ 420 cellboard5OpenWire2 "bool";
+BA_ "Bitfield" SG_ 420 cellboard5OpenWire2 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5OpenWire1 "bool";
+BA_ "SignalType" SG_ 420 cellboard5OpenWire1 "bool";
+BA_ "Bitfield" SG_ 420 cellboard5OpenWire1 "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5BmsMonitorCommunicatio "bool";
+BA_ "SignalType" SG_ 420 cellboard5BmsMonitorCommunicatio "bool";
+BA_ "Bitfield" SG_ 420 cellboard5BmsMonitorCommunicatio "true";
+BA_ "SystemSignalLongSymbol" SG_ 420 cellboard5BmsMonitorCommunicatio "cellboard5BmsMonitorCommunication";
+BA_ "SignalTypeName" SG_ 420 cellboard5Flash "bool";
+BA_ "SignalType" SG_ 420 cellboard5Flash "bool";
+BA_ "Bitfield" SG_ 420 cellboard5Flash "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5CanCommunication "bool";
+BA_ "SignalType" SG_ 420 cellboard5CanCommunication "bool";
+BA_ "Bitfield" SG_ 420 cellboard5CanCommunication "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5DischargeResistorOvert "bool";
+BA_ "SignalType" SG_ 420 cellboard5DischargeResistorOvert "bool";
+BA_ "Bitfield" SG_ 420 cellboard5DischargeResistorOvert "true";
+BA_ "SystemSignalLongSymbol" SG_ 420 cellboard5DischargeResistorOvert "cellboard5DischargeResistorOvertemperature";
+BA_ "SignalTypeName" SG_ 420 cellboard5DischargeResistorUnder "bool";
+BA_ "SignalType" SG_ 420 cellboard5DischargeResistorUnder "bool";
+BA_ "Bitfield" SG_ 420 cellboard5DischargeResistorUnder "true";
+BA_ "SystemSignalLongSymbol" SG_ 420 cellboard5DischargeResistorUnder "cellboard5DischargeResistorUndertemperature";
+BA_ "SignalTypeName" SG_ 420 cellboard5CellOvertemperature "bool";
+BA_ "SignalType" SG_ 420 cellboard5CellOvertemperature "bool";
+BA_ "Bitfield" SG_ 420 cellboard5CellOvertemperature "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5CellUndertemperature "bool";
+BA_ "SignalType" SG_ 420 cellboard5CellUndertemperature "bool";
+BA_ "Bitfield" SG_ 420 cellboard5CellUndertemperature "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5CellOvervoltage "bool";
+BA_ "SignalType" SG_ 420 cellboard5CellOvervoltage "bool";
+BA_ "Bitfield" SG_ 420 cellboard5CellOvervoltage "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5CellUndervoltage "bool";
+BA_ "SignalType" SG_ 420 cellboard5CellUndervoltage "bool";
+BA_ "Bitfield" SG_ 420 cellboard5CellUndervoltage "true";
+BA_ "SignalTypeName" SG_ 420 cellboard5Post "bool";
+BA_ "SignalType" SG_ 420 cellboard5Post "bool";
+BA_ "Bitfield" SG_ 420 cellboard5Post "true";
+VAL_ 1227 status 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" ;
+VAL_ 1230 status 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" ;
+VAL_ 1235 status 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" ;
+VAL_ 1240 status 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" 4 "AUTONOMOUS" ;
+VAL_ 1241 status 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" ;
+VAL_ 1 krakenStatus 0 "INIT" 1 "FATAL" 2 "FLASH" 3 "PAUSE" 4 "MANUAL_WAIT_TS_PRECHARGE" 5 "AS_OFF" 6 "WAIT_DRIVER" 7 "MANUAL_WAIT_TS_DISCHARGE" 8 "MANUAL_WAIT_INV_ENABLE" 9 "DRIVING" 10 "MANUAL_WAIT_INV_DISABLE" 11 "AS_OFF_WAIT_TS_PRECHARGE" 12 "AS_READY" 13 "AS_READY_WAIT_INV_ENABLE" 14 "AS_EMERGENCY" 15 "AS_R2D" 16 "AS_DRIVING" 17 "AS_FINISHED" 18 "AS_OFF_WAIT_TS_DISCHARGE" 19 "AS_READY_WAIT_INV_DISABLE" 20 "AS_FINISHED_WAIT_INV_DISABLE" 21 "AS_FINISHED_WAIT_TS_DISCHARGE" 22 "AS_EMERGENCY_WAIT_INV_DISABLE" 23 "AS_EMERGENCY_WAIT_TS_DISCHARGE" ;
+VAL_ 1 vechicleStatus 0 "INIT" 1 "IDLE" 2 "PRECHARGE" 3 "TSON" 4 "DISCHARGE" 5 "ASOFF" 6 "AS_READY" 7 "AS_DRIVING" 8 "ERROR" 9 "R2D" 10 "AS_R2D" 11 "AS_FINISHED" 12 "AS_EMERGENCY" ;
+VAL_ 1248 status 0 "INIT" 1 "IDLE" 2 "SETUP_RUN" 3 "RUN" 4 "ERROR" ;
+VAL_ 1256 status 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" ;
+VAL_ 3 plausibility 0 "OK" 1 "IMPLAUSIBILITY_RECOVERABLE" 2 "IMPLAUSIBILITY_ERROR" 3 "CALLBACK_ERROR" ;
+VAL_ 1258 cellboard6Status 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" 4 "DISCHARGE" 5 "COOLDOWN" ;
+VAL_ 1258 cellboard5Status 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" 4 "DISCHARGE" 5 "COOLDOWN" ;
+VAL_ 1258 cellboard4Status 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" 4 "DISCHARGE" 5 "COOLDOWN" ;
+VAL_ 1258 cellboard3Status 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" 4 "DISCHARGE" 5 "COOLDOWN" ;
+VAL_ 1258 cellboard2Status 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" 4 "DISCHARGE" 5 "COOLDOWN" ;
+VAL_ 1258 cellboard1Status 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" 4 "DISCHARGE" 5 "COOLDOWN" ;
+VAL_ 1258 mainboardStatus 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" 4 "BALANCING" 5 "AIRN_CHECK" 6 "PRECHARGE" 7 "AIRP_CHECK" 8 "TS_ON" ;
+VAL_ 414 status 0 "SHORT_CIRCUIT" 1 "NORMAL" 2 "UNDERVOLTAGE" 3 "START_MEASURE" 4 "DEVICE_ERROR" 5 "EARTH_FAULT" 6 "INVALID" ;
+VAL_ 415 imdStatus 0 "SHORT_CIRCUIT" 1 "NORMAL" 2 "UNDERVOLTAGE" 3 "START_MEASURE" 4 "DEVICE_ERROR" 5 "EARTH_FAULT" 6 "INVALID" ;
 
 
 

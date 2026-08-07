@@ -1,0 +1,562 @@
+{
+  "version": 0.1,
+  "nodes": [
+    {
+      "name": "Pedals",
+      "comment": "Pedals handle throttle and brake inputs, as well as BOTS and brake pressures."
+    }
+  ],
+  "types": {
+    "PedalsStatus": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "INIT"
+        },
+        {
+          "name": "IDLE"
+        },
+        {
+          "name": "ERROR"
+        },
+        {
+          "name": "FLASH"
+        }
+      ]
+    },
+    "ThrottlePlausibility": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "OK"
+        },
+        {
+          "name": "IMPLAUSIBILITY_RECOVERABLE"
+        },
+        {
+          "name": "IMPLAUSIBILITY_ERROR"
+        },
+        {
+          "name": "CALLBACK_ERROR"
+        }
+      ]
+    }
+  },
+  "messages": [
+    {
+      "name": "PedalsFsm",
+      "priority": "monitoring",
+      "sender": "Pedals",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "status",
+          "type": "PedalsStatus",
+          "unit": "enum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PedalsFsm_status_enum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PedalsVersion",
+      "priority": "debug",
+      "sender": "Pedals",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "major",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PedalsVersion_major_U"
+            }
+          ]
+        },
+        {
+          "name": "minor",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PedalsVersion_minor_U"
+            }
+          ]
+        },
+        {
+          "name": "patch",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PedalsVersion_patch_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PedalsVersionInfo",
+      "priority": "debug",
+      "sender": "Pedals",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "buildTime",
+          "length": 32,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PedalsVersion_buildTime_s"
+            }
+          ]
+        },
+        {
+          "name": "commitHash",
+          "length": 28,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PedalsVersion_commitHash_U"
+            }
+          ]
+        },
+        {
+          "name": "dirty",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PedalsVersion_dirty_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PedalsLibcanVersion",
+      "priority": "debug",
+      "sender": "Pedals",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "major",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PedalsVersionLibcan_major_U"
+            }
+          ]
+        },
+        {
+          "name": "minor",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PedalsVersionLibcan_minor_U"
+            }
+          ]
+        },
+        {
+          "name": "patch",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PedalsVersionLibcan_patch_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PedalsLibcanVersionInfo",
+      "priority": "debug",
+      "sender": "Pedals",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "generationTime",
+          "length": 32,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PedalsVersionLibcan_generationTime_s"
+            }
+          ]
+        },
+        {
+          "name": "commitHash",
+          "length": 28,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PedalsVersionLibcan_commitHash_U"
+            }
+          ]
+        },
+        {
+          "name": "dirty",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PedalsVersionLibcan_dirty_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PedalsThrottle",
+      "priority": "safety_critical",
+      "sender": "Pedals",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 5
+        }
+      ],
+      "signals": [
+        {
+          "name": "apps1",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_Pedals_apps1_U"
+            }
+          ]
+        },
+        {
+          "name": "apps2",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_Pedals_apps2_U"
+            }
+          ]
+        },
+        {
+          "name": "apps3",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_Pedals_apps3_U"
+            }
+          ]
+        },
+        {
+          "name": "travel",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_PedalThrottle_travel_U"
+            }
+          ]
+        },
+        {
+          "name": "plausibility",
+          "type": "ThrottlePlausibility",
+          "unit": "enum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_PedalThrottle_plausibility_enum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PedalsBrake",
+      "priority": "monitoring",
+      "sender": "Pedals",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 5
+        }
+      ],
+      "signals": [
+        {
+          "name": "pressureFL",
+          "min": 0,
+          "max": 100,
+          "scale": 0.1,
+          "unit": "bar",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_WheelFL_pressure_bar"
+            }
+          ]
+        },
+        {
+          "name": "pressureFR",
+          "min": 0,
+          "max": 100,
+          "scale": 0.1,
+          "unit": "bar",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_WheelFR_pressure_bar"
+            }
+          ]
+        },
+        {
+          "name": "pressureRL",
+          "min": 0,
+          "max": 100,
+          "scale": 0.1,
+          "unit": "bar",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_WheelRL_pressure_bar"
+            }
+          ]
+        },
+        {
+          "name": "pressureRR",
+          "min": 0,
+          "max": 100,
+          "scale": 0.1,
+          "unit": "bar",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_WheelRR_pressure_bar"
+            }
+          ]
+        },
+        {
+          "name": "travel",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_PedalBrake_travel_U"
+            }
+          ]
+        },
+        {
+          "name": "botsVoltage",
+          "min": 0,
+          "max": 27,
+          "scale": 0.03,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "ShutDown_Bots_voltage_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BrakesEBS",
+      "priority": "safety_critical",
+      "sender": "Pedals",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 20
+        }
+      ],
+      "signals": [
+        {
+          "name": "pressureTank1",
+          "min": 0,
+          "max": 15,
+          "scale": 0.1,
+          "unit": "bar",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_Ebs_pressureTank1_bar"
+            }
+          ]
+        },
+        {
+          "name": "pressureTank2",
+          "min": 0,
+          "max": 15,
+          "scale": 0.1,
+          "unit": "bar",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_Ebs_pressureTank2_bar"
+            }
+          ]
+        },
+        {
+          "name": "pressureLine1",
+          "min": 0,
+          "max": 15,
+          "scale": 0.1,
+          "unit": "bar",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_Ebs_pressureLine1_bar"
+            }
+          ]
+        },
+        {
+          "name": "pressureLine2",
+          "min": 0,
+          "max": 15,
+          "scale": 0.1,
+          "unit": "bar",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_Ebs_pressureLine2_bar"
+            }
+          ]
+        },
+        {
+          "name": "loadLine1",
+          "min": 0,
+          "max": 800,
+          "scale": 1,
+          "unit": "N",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_Ebs_loadLine1_N"
+            }
+          ]
+        },
+        {
+          "name": "loadLine2",
+          "min": 0,
+          "max": 800,
+          "scale": 1,
+          "unit": "N",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_Ebs_loadLine2_N"
+            }
+          ]
+        },
+        {
+          "name": "shutdownVoltage",
+          "min": 0,
+          "max": 27,
+          "scale": 0.03,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "ShutDown_Ebs_voltage_V"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

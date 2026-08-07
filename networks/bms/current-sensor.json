@@ -1,0 +1,2118 @@
+{
+  "version": 0.1,
+  "nodes": [
+    {
+      "name": "CurrentSensor",
+      "comment": "IVT-S current sensor from IsabellenHutte."
+    },
+    {
+      "name": "Host",
+      "comment": "Host board reading from the sensor."
+    }
+  ],
+  "types": {
+    "IvtTriggerMode": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "DISABLED"
+        },
+        {
+          "name": "TRIGGERED"
+        },
+        {
+          "name": "CYCLIC_RUNNING"
+        }
+      ]
+    },
+    "IvtEndianness": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "BIG_ENDIAN"
+        },
+        {
+          "name": "LITTLE_ENDIAN"
+        }
+      ]
+    },
+    "IvtSign": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "UNCHANGED",
+          "comment": "Size remains unchanged."
+        },
+        {
+          "name": "CHANGED",
+          "comment": "Size is changed to its opposite (+ <-> -)."
+        }
+      ]
+    },
+    "IvtResetItem": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "MEASUREMENT_ERROR"
+        },
+        {
+          "name": "SYSTEM_ERROR"
+        },
+        {
+          "name": "LOGDATA_SINCE_ERROR"
+        }
+      ]
+    },
+    "IvtOperationMode": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "STOP"
+        },
+        {
+          "name": "RUN"
+        }
+      ]
+    },
+    "IvtMeasurementError": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "ALL",
+          "value": 0,
+          "comment": "Get bitmask of occurred measurement errors (specific counter != 0)."
+        },
+        {
+          "name": "ADC_INTERRUPT",
+          "value": 1,
+          "comment": "Error ADC interrupt."
+        },
+        {
+          "name": "ADC_OVERFLOW_CHANNEL_1",
+          "value": 2,
+          "comment": "Error Overflow ADC channel 1"
+        },
+        {
+          "name": "ADC_UNDERFLOW_CHANNEL_1",
+          "value": 3,
+          "comment": "Error Underflow ADC channel 1"
+        },
+        {
+          "name": "ADC_OVERFLOW_CHANNEL_2",
+          "value": 4,
+          "comment": "Error Overflow ADC channel 2"
+        },
+        {
+          "name": "ADC_UNDERFLOW_CHANNEL_2",
+          "value": 5,
+          "comment": "Error Underflow ADC channel 2"
+        },
+        {
+          "name": "VREF",
+          "value": 6,
+          "comment": "Error Vref"
+        },
+        {
+          "name": "IMPLAUSIBLE_I1_I2",
+          "value": 7,
+          "comment": "Error current measurement implausible I1 – I2 (check in nominal range)"
+        },
+        {
+          "name": "THERMAL_EMF_CORRECTION",
+          "value": 8,
+          "comment": "Error thermal EMF correction"
+        },
+        {
+          "name": "OPEN_CIRCUIT_I1",
+          "value": 9,
+          "comment": "Error current measurement I1 open circuit"
+        },
+        {
+          "name": "OPEN_CIRCUIT_U1",
+          "value": 10,
+          "comment": "Error current measurement U1 open circuit"
+        },
+        {
+          "name": "OPEN_CIRCUIT_U2",
+          "value": 11,
+          "comment": "Error current measurement U2 open circuit"
+        },
+        {
+          "name": "OPEN_CIRCUIT_U3",
+          "value": 12,
+          "comment": "Error current measurement U3 open circuit"
+        },
+        {
+          "name": "OPEN_CIRCUIT_NTC_H",
+          "value": 13,
+          "comment": "Error ntc-h open circuit"
+        },
+        {
+          "name": "OPEN_CIRCUIT_NTC_L",
+          "value": 14,
+          "comment": "Error ntc-l open circuit"
+        },
+        {
+          "name": "CALIBRATION_DATA",
+          "value": 15,
+          "comment": "Error calibration data (offset-, gain error to high)"
+        }
+      ]
+    },
+    "IvtSystemError": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "ALL",
+          "value": 0,
+          "comment": "Get bitmask of occurred system errors (specific counter != 0)"
+        },
+        {
+          "name": "CODE_CRC",
+          "value": 1,
+          "comment": "Error Code CRC"
+        },
+        {
+          "name": "PARAMETER_CRC",
+          "value": 2,
+          "comment": "Error Parameter CRC"
+        },
+        {
+          "name": "CAN_BUS_RX",
+          "value": 3,
+          "comment": "Error CAN bus receive Data"
+        },
+        {
+          "name": "CAN_BUS_TX",
+          "value": 4,
+          "comment": "Error CAN bus transmit Data"
+        },
+        {
+          "name": "OVERTEMPERATURE",
+          "value": 5,
+          "comment": "Error overtemperature"
+        },
+        {
+          "name": "UNDERTEMPERATURE",
+          "value": 6,
+          "comment": "Error undertemperature"
+        },
+        {
+          "name": "POWER_FAILURE",
+          "value": 7,
+          "comment": "Error power failure"
+        },
+        {
+          "name": "SYSTEM_CLOCK",
+          "value": 8,
+          "comment": "Error system clock"
+        },
+        {
+          "name": "SYSTEM_INIT",
+          "value": 9,
+          "comment": "Error system init"
+        },
+        {
+          "name": "CONFIGURATION",
+          "value": 10,
+          "comment": "Error configuration"
+        },
+        {
+          "name": "INTERNAL_ADC",
+          "value": 11,
+          "comment": "Error internal ADC"
+        },
+        {
+          "name": "EEPROM_RW",
+          "value": 12,
+          "comment": "Error eeprom r/w"
+        },
+        {
+          "name": "ADC_CLOCK",
+          "value": 13,
+          "comment": "Error ADC clock"
+        },
+        {
+          "name": "RESET_ILLEGAL_OPCODE",
+          "value": 14,
+          "comment": "Error Reset illegal opcode"
+        },
+        {
+          "name": "RESET_WATCHDOG",
+          "value": 15,
+          "comment": "Error Reset watchdog"
+        },
+        {
+          "name": "RESET_EMC",
+          "value": 16,
+          "comment": "Error Reset EMC"
+        }
+      ]
+    },
+    "IvtLogData": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "ELECTRIC_CHARGE_COUNTER_OVERALL",
+          "value": 1,
+          "comment": "Ampere hour counter overall (As)"
+        },
+        {
+          "name": "ELECTRIC_CHARGE_COUNTER_CHARGING",
+          "value": 2,
+          "comment": "Ampere hour counter charging (As)"
+        },
+        {
+          "name": "ELECTRIC_CHARGE_COUNTER_DISCHARGING",
+          "value": 3,
+          "comment": "Ampere hour counter discharging (As)"
+        },
+        {
+          "name": "ENERGY_COUNTER_OVERALL",
+          "value": 4,
+          "comment": "Energy counter overall (Wh)"
+        },
+        {
+          "name": "ENERGY_COUNTER_CHARGING",
+          "value": 5,
+          "comment": "Energy counter charging (Wh)"
+        },
+        {
+          "name": "ENERGY_COUNTER_DISCHARGING",
+          "value": 6,
+          "comment": "Energy counter discharging (Wh)"
+        },
+        {
+          "name": "RUNTIME_OVERALL",
+          "value": 16,
+          "comment": "Runtime overall (s)"
+        },
+        {
+          "name": "RUNTIME_CURRENT_WITHIN_LIMITS",
+          "value": 17,
+          "comment": "Runtime current within specified limits (s)"
+        },
+        {
+          "name": "RUNTIME_CURRENT_OUTSIDE_LIMITS",
+          "value": 18,
+          "comment": "Runtime current outside specified limits (s)"
+        },
+        {
+          "name": "RUNTIME_VOLTAGE_1_WITHIN_LIMITS",
+          "value": 19,
+          "comment": "Runtime voltage 1 within specified limits (s)"
+        },
+        {
+          "name": "RUNTIME_VOLTAGE_1_OUTSIDE_LIMITS",
+          "value": 20,
+          "comment": "Runtime voltage 1 outside specified limits (s)"
+        },
+        {
+          "name": "RUNTIME_VOLTAGE_2_WITHIN_LIMITS",
+          "value": 21,
+          "comment": "Runtime voltage 2 within specified limits (s)"
+        },
+        {
+          "name": "RUNTIME_VOLTAGE_2_OUTSIDE_LIMITS",
+          "value": 22,
+          "comment": "Runtime voltage 2 outside specified limits (s)"
+        },
+        {
+          "name": "RUNTIME_VOLTAGE_3_WITHIN_LIMITS",
+          "value": 23,
+          "comment": "Runtime voltage 3 within specified limits (s)"
+        },
+        {
+          "name": "RUNTIME_VOLTAGE_3_OUTSIDE_LIMITS",
+          "value": 24,
+          "comment": "Runtime voltage 3 outside specified limits (s)"
+        },
+        {
+          "name": "RUNTIME_TEMPERATURE_WITHIN_LIMITS",
+          "value": 25,
+          "comment": "Runtime temperature within specified limits (s)"
+        },
+        {
+          "name": "RUNTIME_TEMPERATURE_OUTSIDE_LIMITS",
+          "value": 26,
+          "comment": "Runtime temperature outside specified limits (s)"
+        },
+        {
+          "name": "RUNTIME_OVERCURRENT_POSITIVE_ACTIVATED",
+          "value": 27,
+          "comment": "Runtime overcurrent positive activated (s)"
+        },
+        {
+          "name": "RUNTIME_OVERCURRENT_NEGATIVE_ACTIVATED",
+          "value": 28,
+          "comment": "Runtime overcurrent negative activated (s)"
+        },
+        {
+          "name": "CURRENT_MAXIMUM",
+          "value": 33,
+          "comment": "Current maximum (A)"
+        },
+        {
+          "name": "CURRENT_MINIMUM",
+          "value": 34,
+          "comment": "Current minimum (A)"
+        },
+        {
+          "name": "VOLTAGE_1_MAXIMUM",
+          "value": 35,
+          "comment": "U1 maximum (V)"
+        },
+        {
+          "name": "VOLTAGE_1_MINIMUM",
+          "value": 36,
+          "comment": "U1 minimum (V)"
+        },
+        {
+          "name": "VOLTAGE_2_MAXIMUM",
+          "value": 37,
+          "comment": "U2 maximum (V)"
+        },
+        {
+          "name": "VOLTAGE_2_MINIMUM",
+          "value": 38,
+          "comment": "U2 minimum (V)"
+        },
+        {
+          "name": "VOLTAGE_3_MAXIMUM",
+          "value": 39,
+          "comment": "U3 maximum (V)"
+        },
+        {
+          "name": "VOLTAGE_3_MINIMUM",
+          "value": 40,
+          "comment": "U3 minimum (V)"
+        },
+        {
+          "name": "TEMPERATURE_MAXIMUM",
+          "value": 41,
+          "comment": "Temperature maximum (°C)"
+        },
+        {
+          "name": "TEMPERATURE_MINIMUM",
+          "value": 42,
+          "comment": "Temperature minimum (°C)"
+        }
+      ]
+    }
+  },
+  "messages": [
+    {
+      "name": "IvtMessageCommand",
+      "can_id": 1041,
+      "length": 8,
+      "sender": "CurrentSensor",
+      "comment": "Function commands, SET and GET commands. A command-ID-byte is included for identification.",
+      "signals": [
+        {
+          "name": "muxId",
+          "bit_start": 7,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 8,
+          "endianness": "BigEndian",
+          "unit": "U",
+          "multiplexed": [
+            {
+              "name": "setCanIdMessageResultICanId",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 16
+            },
+            {
+              "name": "setCanIdMessageResultISerialNumber",
+              "bit_start": 31,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 32,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 16
+            },
+            {
+              "name": "setCanIdMessageResultU1CanId",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 17
+            },
+            {
+              "name": "setCanIdMessageResultU1SerialNumber",
+              "bit_start": 31,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 32,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 17
+            },
+            {
+              "name": "setCanIdMessageResultU2CanId",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 18
+            },
+            {
+              "name": "setCanIdMessageResultU2SerialNumber",
+              "bit_start": 31,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 32,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 18
+            },
+            {
+              "name": "setCanIdMessageResultU3CanId",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 19
+            },
+            {
+              "name": "setCanIdMessageResultU3SerialNumber",
+              "bit_start": 31,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 32,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 19
+            },
+            {
+              "name": "setCanIdMessageResultTCanId",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 20
+            },
+            {
+              "name": "setCanIdMessageResultTSerialNumber",
+              "bit_start": 31,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 32,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 20
+            },
+            {
+              "name": "setCanIdMessageResultWCanId",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 21
+            },
+            {
+              "name": "setCanIdMessageResultWSerialNumber",
+              "bit_start": 31,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 32,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 21
+            },
+            {
+              "name": "setCanIdMessageResultAsCanId",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 22
+            },
+            {
+              "name": "setCanIdMessageResultAsSerialNumber",
+              "bit_start": 31,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 32,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 22
+            },
+            {
+              "name": "setCanIdMessageResultWhCanId",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 23
+            },
+            {
+              "name": "setCanIdMessageResultWhSerialNumber",
+              "bit_start": 31,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 32,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 23
+            },
+            {
+              "name": "setCanIdMessageCommandCanId",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 29
+            },
+            {
+              "name": "setCanIdMessageCommandSerialNumber",
+              "bit_start": 31,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 32,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 29
+            },
+            {
+              "name": "setCanIdMessageResponseCanId",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 31
+            },
+            {
+              "name": "setCanIdMessageResponseSerialNumber",
+              "bit_start": 31,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 32,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 31
+            },
+            {
+              "name": "configMessageResultITriggerMode",
+              "type": "IvtTriggerMode",
+              "bit_start": 9,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 2,
+              "endianness": "BigEndian",
+              "unit": "enum",
+              "mux_id": 32
+            },
+            {
+              "name": "configMessageResultIReserved",
+              "bit_start": 12,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 32
+            },
+            {
+              "name": "configMessageResultIReportError",
+              "bit_start": 13,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 32
+            },
+            {
+              "name": "configMessageResultIEndianness",
+              "type": "IvtEndianness",
+              "bit_start": 14,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 32
+            },
+            {
+              "name": "configMessageResultISign",
+              "type": "IvtSign",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 32
+            },
+            {
+              "name": "configMessageResultICycleTime",
+              "bit_start": 23,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "ms",
+              "mux_id": 32
+            },
+            {
+              "name": "configMessageResultU1TriggerMode",
+              "type": "IvtTriggerMode",
+              "bit_start": 9,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 2,
+              "endianness": "BigEndian",
+              "unit": "enum",
+              "mux_id": 33
+            },
+            {
+              "name": "configMessageResultU1Reserved",
+              "bit_start": 12,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 33
+            },
+            {
+              "name": "configMessageResultU1ReportError",
+              "bit_start": 13,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 33
+            },
+            {
+              "name": "configMessageResultU1Endianness",
+              "type": "IvtEndianness",
+              "bit_start": 14,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 33
+            },
+            {
+              "name": "configMessageResultU1Sign",
+              "type": "IvtSign",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 33
+            },
+            {
+              "name": "configMessageResultU1CycleTime",
+              "bit_start": 23,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "ms",
+              "mux_id": 33
+            },
+            {
+              "name": "configMessageResultU2TriggerMode",
+              "type": "IvtTriggerMode",
+              "bit_start": 9,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 2,
+              "endianness": "BigEndian",
+              "unit": "enum",
+              "mux_id": 34
+            },
+            {
+              "name": "configMessageResultU2Reserved",
+              "bit_start": 12,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 34
+            },
+            {
+              "name": "configMessageResultU2ReportError",
+              "bit_start": 13,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 34
+            },
+            {
+              "name": "configMessageResultU2Endianness",
+              "type": "IvtEndianness",
+              "bit_start": 14,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 34
+            },
+            {
+              "name": "configMessageResultU2Sign",
+              "type": "IvtSign",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 34
+            },
+            {
+              "name": "configMessageResultU2CycleTime",
+              "bit_start": 23,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "ms",
+              "mux_id": 34
+            },
+            {
+              "name": "configMessageResultU3TriggerMode",
+              "type": "IvtTriggerMode",
+              "bit_start": 9,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 2,
+              "endianness": "BigEndian",
+              "unit": "enum",
+              "mux_id": 35
+            },
+            {
+              "name": "configMessageResultU3Reserved",
+              "bit_start": 12,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 35
+            },
+            {
+              "name": "configMessageResultU3ReportError",
+              "bit_start": 13,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 35
+            },
+            {
+              "name": "configMessageResultU3Endianness",
+              "type": "IvtEndianness",
+              "bit_start": 14,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 35
+            },
+            {
+              "name": "configMessageResultU3Sign",
+              "type": "IvtSign",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 35
+            },
+            {
+              "name": "configMessageResultU3CycleTime",
+              "bit_start": 23,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "ms",
+              "mux_id": 35
+            },
+            {
+              "name": "configMessageResultTTriggerMode",
+              "type": "IvtTriggerMode",
+              "bit_start": 9,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 2,
+              "endianness": "BigEndian",
+              "unit": "enum",
+              "mux_id": 36
+            },
+            {
+              "name": "configMessageResultTReserved",
+              "bit_start": 12,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 36
+            },
+            {
+              "name": "configMessageResultTReportError",
+              "bit_start": 13,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 36
+            },
+            {
+              "name": "configMessageResultTEndianness",
+              "type": "IvtEndianness",
+              "bit_start": 14,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 36
+            },
+            {
+              "name": "configMessageResultTSign",
+              "type": "IvtSign",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 36
+            },
+            {
+              "name": "configMessageResultTCycleTime",
+              "bit_start": 23,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "ms",
+              "mux_id": 36
+            },
+            {
+              "name": "configMessageResultWTriggerMode",
+              "type": "IvtTriggerMode",
+              "bit_start": 9,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 2,
+              "endianness": "BigEndian",
+              "unit": "enum",
+              "mux_id": 37
+            },
+            {
+              "name": "configMessageResultWReserved",
+              "bit_start": 12,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 37
+            },
+            {
+              "name": "configMessageResultWReportError",
+              "bit_start": 13,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 37
+            },
+            {
+              "name": "configMessageResultWEndianness",
+              "type": "IvtEndianness",
+              "bit_start": 14,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 37
+            },
+            {
+              "name": "configMessageResultWSign",
+              "type": "IvtSign",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 37
+            },
+            {
+              "name": "configMessageResultWCycleTime",
+              "bit_start": 23,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "ms",
+              "mux_id": 37
+            },
+            {
+              "name": "configMessageResultAsTriggerMode",
+              "type": "IvtTriggerMode",
+              "bit_start": 9,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 2,
+              "endianness": "BigEndian",
+              "unit": "enum",
+              "mux_id": 38
+            },
+            {
+              "name": "configMessageResultAsReserved",
+              "bit_start": 12,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 38
+            },
+            {
+              "name": "configMessageResultAsReportError",
+              "bit_start": 13,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 38
+            },
+            {
+              "name": "configMessageResultAsEndianness",
+              "type": "IvtEndianness",
+              "bit_start": 14,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 38
+            },
+            {
+              "name": "configMessageResultAsSign",
+              "type": "IvtSign",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 38
+            },
+            {
+              "name": "configMessageResultAsCycleTime",
+              "bit_start": 23,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "ms",
+              "mux_id": 38
+            },
+            {
+              "name": "configMessageResultWhTriggerMode",
+              "type": "IvtTriggerMode",
+              "bit_start": 9,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 2,
+              "endianness": "BigEndian",
+              "unit": "enum",
+              "mux_id": 39
+            },
+            {
+              "name": "configMessageResultWhReserved",
+              "bit_start": 12,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 39
+            },
+            {
+              "name": "configMessageResultWhReportError",
+              "bit_start": 13,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 39
+            },
+            {
+              "name": "configMessageResultWhEndianness",
+              "type": "IvtEndianness",
+              "bit_start": 14,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 39
+            },
+            {
+              "name": "configMessageResultWhSign",
+              "type": "IvtSign",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 1,
+              "endianness": "BigEndian",
+              "unit": "bool",
+              "mux_id": 39
+            },
+            {
+              "name": "resetItem",
+              "type": "IvtResetItem",
+              "bit_start": 9,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 2,
+              "endianness": "BigEndian",
+              "unit": "enum",
+              "mux_id": 48
+            },
+            {
+              "name": "resetByte",
+              "bit_start": 23,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 8,
+              "endianness": "BigEndian",
+              "unit": "enum",
+              "mux_id": 48
+            },
+            {
+              "name": "resetSerialNumber",
+              "bit_start": 31,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 32,
+              "endianness": "BigEndian",
+              "unit": "enum",
+              "mux_id": 48
+            },
+            {
+              "name": "trigger",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 8,
+              "endianness": "BigEndian",
+              "unit": "enum",
+              "mux_id": 49
+            },
+            {
+              "name": "overCurrentTestDuration",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "ms",
+              "mux_id": 51
+            },
+            {
+              "name": "setModeActual",
+              "type": "IvtOperationMode",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 8,
+              "endianness": "BigEndian",
+              "unit": "enum",
+              "mux_id": 52
+            },
+            {
+              "name": "setModeOperation",
+              "type": "IvtOperationMode",
+              "bit_start": 23,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 8,
+              "endianness": "BigEndian",
+              "unit": "enum",
+              "mux_id": 52
+            },
+            {
+              "name": "setModeAccessLevelCode",
+              "bit_start": 31,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 52
+            },
+            {
+              "name": "overCurrentThresholdPositiveSet",
+              "bit_start": 15,
+              "signed": true,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 53
+            },
+            {
+              "name": "overCurrentThresholdPositiveReset",
+              "bit_start": 31,
+              "signed": true,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 53
+            },
+            {
+              "name": "overCurrentThresholdNegativeSet",
+              "bit_start": 15,
+              "signed": true,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 54
+            },
+            {
+              "name": "overCurrentThresholdNegativeReset",
+              "bit_start": 31,
+              "signed": true,
+              "scale": 1,
+              "offset": 0,
+              "length": 16,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 54
+            },
+            {
+              "name": "restartBitrate",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 8,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 58
+            },
+            {
+              "name": "measurementErrorItem",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 8,
+              "endianness": "BigEndian",
+              "unit": "enum",
+              "mux_id": 64
+            },
+            {
+              "name": "systemErrorItem",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 8,
+              "endianness": "BigEndian",
+              "unit": "enum",
+              "mux_id": 65
+            },
+            {
+              "name": "overallLogDataErrorItem",
+              "type": "IvtLogData",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 8,
+              "endianness": "BigEndian",
+              "unit": "enum",
+              "mux_id": 66
+            },
+            {
+              "name": "logdataErrorItem",
+              "type": "IvtLogData",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 8,
+              "endianness": "BigEndian",
+              "unit": "enum",
+              "mux_id": 67
+            },
+            {
+              "name": "canIdSerialNumber",
+              "bit_start": 31,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 32,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IvtMessageDebug",
+      "can_id": 1296,
+      "length": 8,
+      "sender": "CurrentSensor",
+      "comment": "Message only for internal use.",
+      "signals": [
+        {
+          "name": "dummy",
+          "type": "uint64",
+          "endianness": "BigEndian",
+          "unit": "U"
+        }
+      ]
+    },
+    {
+      "name": "IvtMessageResponse",
+      "can_id": 1297,
+      "length": 8,
+      "sender": "CurrentSensor",
+      "comment": "Response to SET and GET command messages. A response-ID-byte is included for identification.",
+      "signals": [
+        {
+          "name": "muxId",
+          "bit_start": 7,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 8,
+          "endianness": "BigEndian",
+          "unit": "U",
+          "multiplexed": [
+            {
+              "name": "dummy",
+              "comment": "TODO: Add missing mux signals!!! ",
+              "bit_start": 15,
+              "signed": false,
+              "scale": 1,
+              "offset": 0,
+              "length": 8,
+              "endianness": "BigEndian",
+              "unit": "U",
+              "mux_id": 128
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IvtMessageResultI",
+      "can_id": 1313,
+      "length": 6,
+      "sender": "CurrentSensor",
+      "comment": "Current.",
+      "signals": [
+        {
+          "name": "muxId",
+          "bit_start": 7,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 8,
+          "endianness": "BigEndian",
+          "unit": "U"
+        },
+        {
+          "name": "messageCount",
+          "bit_start": 11,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 4,
+          "endianness": "BigEndian",
+          "unit": "U"
+        },
+        {
+          "name": "ocs",
+          "bit_start": 12,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "channelError",
+          "bit_start": 13,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "measurementError",
+          "bit_start": 14,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "systemError",
+          "bit_start": 15,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "current",
+          "bit_start": 23,
+          "signed": true,
+          "scale": 1,
+          "offset": 0,
+          "length": 32,
+          "endianness": "BigEndian",
+          "unit": "mA",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_IvtResult_current_mA"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IvtMessageResultU1",
+      "can_id": 1314,
+      "length": 6,
+      "sender": "CurrentSensor",
+      "comment": "Voltage 1.",
+      "signals": [
+        {
+          "name": "muxId",
+          "bit_start": 7,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 8,
+          "endianness": "BigEndian",
+          "unit": "U"
+        },
+        {
+          "name": "messageCount",
+          "bit_start": 11,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 4,
+          "endianness": "BigEndian",
+          "unit": "U"
+        },
+        {
+          "name": "ocs",
+          "bit_start": 12,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "channelError",
+          "bit_start": 13,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "measurementError",
+          "bit_start": 14,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "systemError",
+          "bit_start": 15,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "voltage",
+          "bit_start": 23,
+          "signed": true,
+          "scale": 1,
+          "offset": 0,
+          "length": 32,
+          "endianness": "BigEndian",
+          "unit": "mV",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_IvtResult_voltage1_mV"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IvtMessageResultU2",
+      "can_id": 1315,
+      "length": 6,
+      "sender": "CurrentSensor",
+      "comment": "Voltage 2.",
+      "signals": [
+        {
+          "name": "muxId",
+          "bit_start": 7,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 8,
+          "endianness": "BigEndian",
+          "unit": "U"
+        },
+        {
+          "name": "messageCount",
+          "bit_start": 11,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 4,
+          "endianness": "BigEndian",
+          "unit": "U"
+        },
+        {
+          "name": "ocs",
+          "bit_start": 12,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "channelError",
+          "bit_start": 13,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "measurementError",
+          "bit_start": 14,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "systemError",
+          "bit_start": 15,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "voltage",
+          "bit_start": 23,
+          "signed": true,
+          "scale": 1,
+          "offset": 0,
+          "length": 32,
+          "endianness": "BigEndian",
+          "unit": "mV",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_IvtResult_voltage2_mV"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IvtMessageResultU3",
+      "can_id": 1316,
+      "length": 6,
+      "sender": "CurrentSensor",
+      "comment": "Voltage 3.",
+      "signals": [
+        {
+          "name": "muxId",
+          "bit_start": 7,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 8,
+          "endianness": "BigEndian",
+          "unit": "U"
+        },
+        {
+          "name": "messageCount",
+          "bit_start": 11,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 4,
+          "endianness": "BigEndian",
+          "unit": "U"
+        },
+        {
+          "name": "ocs",
+          "bit_start": 12,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "channelError",
+          "bit_start": 13,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "measurementError",
+          "bit_start": 14,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "systemError",
+          "bit_start": 15,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "voltage",
+          "bit_start": 23,
+          "signed": true,
+          "scale": 1,
+          "offset": 0,
+          "length": 32,
+          "endianness": "BigEndian",
+          "unit": "mV",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_IvtResult_voltage3_mV"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IvtMessageResultT",
+      "can_id": 1317,
+      "length": 6,
+      "sender": "CurrentSensor",
+      "comment": "Temperature.",
+      "signals": [
+        {
+          "name": "muxId",
+          "bit_start": 7,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 8,
+          "endianness": "BigEndian",
+          "unit": "U"
+        },
+        {
+          "name": "messageCount",
+          "bit_start": 11,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 4,
+          "endianness": "BigEndian",
+          "unit": "U"
+        },
+        {
+          "name": "ocs",
+          "bit_start": 12,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "channelError",
+          "bit_start": 13,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "measurementError",
+          "bit_start": 14,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "systemError",
+          "bit_start": 15,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "temperature",
+          "bit_start": 23,
+          "signed": true,
+          "scale": 1,
+          "offset": 0,
+          "length": 32,
+          "endianness": "BigEndian",
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_IvtResult_temperature_degC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IvtMessageResultW",
+      "can_id": 1318,
+      "length": 6,
+      "sender": "CurrentSensor",
+      "comment": "Power (referring to current and voltage U1).",
+      "signals": [
+        {
+          "name": "muxId",
+          "bit_start": 7,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 8,
+          "endianness": "BigEndian",
+          "unit": "U"
+        },
+        {
+          "name": "messageCount",
+          "bit_start": 11,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 4,
+          "endianness": "BigEndian",
+          "unit": "U"
+        },
+        {
+          "name": "ocs",
+          "bit_start": 12,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "channelError",
+          "bit_start": 13,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "measurementError",
+          "bit_start": 14,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "systemError",
+          "bit_start": 15,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "power",
+          "bit_start": 23,
+          "signed": true,
+          "scale": 1,
+          "offset": 0,
+          "length": 32,
+          "endianness": "BigEndian",
+          "unit": "W",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_IvtResult_power_W"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IvtMessageResultAs",
+      "can_id": 1319,
+      "length": 6,
+      "sender": "CurrentSensor",
+      "comment": "Current counter.",
+      "signals": [
+        {
+          "name": "muxId",
+          "bit_start": 7,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 8,
+          "endianness": "BigEndian",
+          "unit": "U"
+        },
+        {
+          "name": "messageCount",
+          "bit_start": 11,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 4,
+          "endianness": "BigEndian",
+          "unit": "U"
+        },
+        {
+          "name": "ocs",
+          "bit_start": 12,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "channelError",
+          "bit_start": 13,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "measurementError",
+          "bit_start": 14,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "systemError",
+          "bit_start": 15,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "electricCharge",
+          "bit_start": 23,
+          "signed": true,
+          "scale": 1,
+          "offset": 0,
+          "length": 32,
+          "endianness": "BigEndian",
+          "unit": "C",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_IvtResult_electricCharge_C"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IvtMessageResultWh",
+      "can_id": 1320,
+      "length": 6,
+      "sender": "CurrentSensor",
+      "comment": "Energy counter (referring to current and voltage U1).",
+      "signals": [
+        {
+          "name": "muxId",
+          "bit_start": 7,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 8,
+          "endianness": "BigEndian",
+          "unit": "U"
+        },
+        {
+          "name": "messageCount",
+          "bit_start": 11,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 4,
+          "endianness": "BigEndian",
+          "unit": "U"
+        },
+        {
+          "name": "ocs",
+          "bit_start": 12,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "channelError",
+          "bit_start": 13,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "measurementError",
+          "bit_start": 14,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "systemError",
+          "bit_start": 15,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "length": 1,
+          "endianness": "BigEndian",
+          "unit": "bool"
+        },
+        {
+          "name": "energy",
+          "bit_start": 23,
+          "signed": true,
+          "scale": 1,
+          "offset": 0,
+          "length": 32,
+          "endianness": "BigEndian",
+          "unit": "C",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_IvtResult_energy_Wh"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

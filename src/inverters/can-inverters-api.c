@@ -21,20 +21,20 @@
  */
 bool can_inverters_api_id_is_valid(enum CanInvertersMessageFrameId id) {
     switch (id) {
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS:
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB:
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB:
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB:
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA:
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA:
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA:
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND:
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB:
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA:
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS:
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS:
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS:
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSERROR:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYB:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3TELEMETRYB:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2TELEMETRYB:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYA:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3TELEMETRYA:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2TELEMETRYA:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSTELEMETRY:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYB:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYA:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4SETPOINTS:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3SETPOINTS:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2SETPOINTS:
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1SETPOINTS:
             return true;
         default:
             return false;
@@ -57,34 +57,34 @@ bool can_inverters_api_index_is_valid(enum CanInvertersMessageIndex index) {
  */
 int can_inverters_api_index_from_id(enum CanInvertersMessageFrameId id) {
     switch (id) {
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS:
-            return CAN_INVERTERS_MESSAGE_INDEX_GENERALERRORBITS;
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB:
-            return CAN_INVERTERS_MESSAGE_INDEX_INVERTER4OUTBOUNDB;
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB:
-            return CAN_INVERTERS_MESSAGE_INDEX_INVERTER3OUTBOUNDB;
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB:
-            return CAN_INVERTERS_MESSAGE_INDEX_INVERTER2OUTBOUNDB;
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA:
-            return CAN_INVERTERS_MESSAGE_INDEX_INVERTER4OUTBOUNDA;
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA:
-            return CAN_INVERTERS_MESSAGE_INDEX_INVERTER3OUTBOUNDA;
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA:
-            return CAN_INVERTERS_MESSAGE_INDEX_INVERTER2OUTBOUNDA;
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND:
-            return CAN_INVERTERS_MESSAGE_INDEX_GENERALOUTBOUND;
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB:
-            return CAN_INVERTERS_MESSAGE_INDEX_INVERTER1OUTBOUNDB;
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA:
-            return CAN_INVERTERS_MESSAGE_INDEX_INVERTER1OUTBOUNDA;
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS:
-            return CAN_INVERTERS_MESSAGE_INDEX_INVERTER4SETPOINTS;
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS:
-            return CAN_INVERTERS_MESSAGE_INDEX_INVERTER3SETPOINTS;
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS:
-            return CAN_INVERTERS_MESSAGE_INDEX_INVERTER2SETPOINTS;
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS:
-            return CAN_INVERTERS_MESSAGE_INDEX_INVERTER1SETPOINTS;
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSERROR:
+            return CAN_INVERTERS_MESSAGE_INDEX_EPHORUSERROR;
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYB:
+            return CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER4TELEMETRYB;
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3TELEMETRYB:
+            return CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER3TELEMETRYB;
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2TELEMETRYB:
+            return CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER2TELEMETRYB;
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYA:
+            return CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER4TELEMETRYA;
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3TELEMETRYA:
+            return CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER3TELEMETRYA;
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2TELEMETRYA:
+            return CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER2TELEMETRYA;
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSTELEMETRY:
+            return CAN_INVERTERS_MESSAGE_INDEX_EPHORUSTELEMETRY;
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYB:
+            return CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER1TELEMETRYB;
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYA:
+            return CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER1TELEMETRYA;
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4SETPOINTS:
+            return CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER4SETPOINTS;
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3SETPOINTS:
+            return CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER3SETPOINTS;
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2SETPOINTS:
+            return CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER2SETPOINTS;
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1SETPOINTS:
+            return CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER1SETPOINTS;
         default:
             return -1;
     }
@@ -97,34 +97,34 @@ int can_inverters_api_index_from_id(enum CanInvertersMessageFrameId id) {
  */
 int can_inverters_api_id_from_index(enum CanInvertersMessageIndex index) {
     switch (index) {
-        case CAN_INVERTERS_MESSAGE_INDEX_GENERALERRORBITS:
-            return CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS;
-        case CAN_INVERTERS_MESSAGE_INDEX_INVERTER4OUTBOUNDB:
-            return CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB;
-        case CAN_INVERTERS_MESSAGE_INDEX_INVERTER3OUTBOUNDB:
-            return CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB;
-        case CAN_INVERTERS_MESSAGE_INDEX_INVERTER2OUTBOUNDB:
-            return CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB;
-        case CAN_INVERTERS_MESSAGE_INDEX_INVERTER4OUTBOUNDA:
-            return CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA;
-        case CAN_INVERTERS_MESSAGE_INDEX_INVERTER3OUTBOUNDA:
-            return CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA;
-        case CAN_INVERTERS_MESSAGE_INDEX_INVERTER2OUTBOUNDA:
-            return CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA;
-        case CAN_INVERTERS_MESSAGE_INDEX_GENERALOUTBOUND:
-            return CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND;
-        case CAN_INVERTERS_MESSAGE_INDEX_INVERTER1OUTBOUNDB:
-            return CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB;
-        case CAN_INVERTERS_MESSAGE_INDEX_INVERTER1OUTBOUNDA:
-            return CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA;
-        case CAN_INVERTERS_MESSAGE_INDEX_INVERTER4SETPOINTS:
-            return CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS;
-        case CAN_INVERTERS_MESSAGE_INDEX_INVERTER3SETPOINTS:
-            return CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS;
-        case CAN_INVERTERS_MESSAGE_INDEX_INVERTER2SETPOINTS:
-            return CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS;
-        case CAN_INVERTERS_MESSAGE_INDEX_INVERTER1SETPOINTS:
-            return CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS;
+        case CAN_INVERTERS_MESSAGE_INDEX_EPHORUSERROR:
+            return CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSERROR;
+        case CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER4TELEMETRYB:
+            return CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYB;
+        case CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER3TELEMETRYB:
+            return CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3TELEMETRYB;
+        case CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER2TELEMETRYB:
+            return CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2TELEMETRYB;
+        case CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER4TELEMETRYA:
+            return CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYA;
+        case CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER3TELEMETRYA:
+            return CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3TELEMETRYA;
+        case CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER2TELEMETRYA:
+            return CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2TELEMETRYA;
+        case CAN_INVERTERS_MESSAGE_INDEX_EPHORUSTELEMETRY:
+            return CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSTELEMETRY;
+        case CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER1TELEMETRYB:
+            return CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYB;
+        case CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER1TELEMETRYA:
+            return CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYA;
+        case CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER4SETPOINTS:
+            return CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4SETPOINTS;
+        case CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER3SETPOINTS:
+            return CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3SETPOINTS;
+        case CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER2SETPOINTS:
+            return CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2SETPOINTS;
+        case CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER1SETPOINTS:
+            return CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1SETPOINTS;
         default:
             return -1;
     }
@@ -136,519 +136,519 @@ int can_inverters_api_id_from_index(enum CanInvertersMessageIndex index) {
  */
 
 /*!
- * \brief Encode IdSetpoint signal from inverter4outboundB message
+ * \brief Encode idSetpoint signal from EphorusInverter4TelemetryB message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter4outboundb_idsetpoint_encode(float value) {
+prv_ephorusinverter4telemetryb_idsetpoint_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.9375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode IdActual signal from inverter4outboundB message
+ * \brief Encode idActual signal from EphorusInverter4TelemetryB message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter4outboundb_idactual_encode(float value) {
+prv_ephorusinverter4telemetryb_idactual_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.9375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode IqSetpoint signal from inverter4outboundB message
+ * \brief Encode iqSetpoint signal from EphorusInverter4TelemetryB message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter4outboundb_iqsetpoint_encode(float value) {
+prv_ephorusinverter4telemetryb_iqsetpoint_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.9375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode IqActual signal from inverter4outboundB message
+ * \brief Encode iqActual signal from EphorusInverter4TelemetryB message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter4outboundb_iqactual_encode(float value) {
+prv_ephorusinverter4telemetryb_iqactual_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.9375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode IdSetpoint signal from inverter3outboundB message
+ * \brief Encode idSetpoint signal from EphorusInverter3TelemetryB message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter3outboundb_idsetpoint_encode(float value) {
+prv_ephorusinverter3telemetryb_idsetpoint_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.9375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode IdActual signal from inverter3outboundB message
+ * \brief Encode idActual signal from EphorusInverter3TelemetryB message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter3outboundb_idactual_encode(float value) {
+prv_ephorusinverter3telemetryb_idactual_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.9375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode IqSetpoint signal from inverter3outboundB message
+ * \brief Encode iqSetpoint signal from EphorusInverter3TelemetryB message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter3outboundb_iqsetpoint_encode(float value) {
+prv_ephorusinverter3telemetryb_iqsetpoint_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.9375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode IqActual signal from inverter3outboundB message
+ * \brief Encode iqActual signal from EphorusInverter3TelemetryB message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter3outboundb_iqactual_encode(float value) {
+prv_ephorusinverter3telemetryb_iqactual_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.9375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode IdSetpoint signal from inverter2outboundB message
+ * \brief Encode idSetpoint signal from EphorusInverter2TelemetryB message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter2outboundb_idsetpoint_encode(float value) {
+prv_ephorusinverter2telemetryb_idsetpoint_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.9375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode IdActual signal from inverter2outboundB message
+ * \brief Encode idActual signal from EphorusInverter2TelemetryB message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter2outboundb_idactual_encode(float value) {
+prv_ephorusinverter2telemetryb_idactual_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.9375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode IqSetpoint signal from inverter2outboundB message
+ * \brief Encode iqSetpoint signal from EphorusInverter2TelemetryB message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter2outboundb_iqsetpoint_encode(float value) {
+prv_ephorusinverter2telemetryb_iqsetpoint_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.9375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode IqActual signal from inverter2outboundB message
+ * \brief Encode iqActual signal from EphorusInverter2TelemetryB message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter2outboundb_iqactual_encode(float value) {
+prv_ephorusinverter2telemetryb_iqactual_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.9375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode DeratingCurrent signal from inverter4outboundA message
+ * \brief Encode deratingCurrent signal from EphorusInverter4TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter4outbounda_deratingcurrent_encode(float value) {
+prv_ephorusinverter4telemetrya_deratingcurrent_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 127.96875f);
     return (uint16_t)roundf(clamped / 0.03125f);
 }
 /*!
- * \brief Encode TorqueActual signal from inverter4outboundA message
+ * \brief Encode torqueActual signal from EphorusInverter4TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter4outbounda_torqueactual_encode(float value) {
+prv_ephorusinverter4telemetrya_torqueactual_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -64.0f, 63.96875f);
     return (uint16_t)(int16_t)roundf(clamped / 0.03125f);
 }
 /*!
- * \brief Encode TorqueSetpoint signal from inverter4outboundA message
+ * \brief Encode torqueSetpoint signal from EphorusInverter4TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter4outbounda_torquesetpoint_encode(float value) {
+prv_ephorusinverter4telemetrya_torquesetpoint_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -64.0f, 63.96875f);
     return (uint16_t)(int16_t)roundf(clamped / 0.03125f);
 }
 /*!
- * \brief Encode TemperatureMotor signal from inverter4outboundA message
+ * \brief Encode temperatureMotor signal from EphorusInverter4TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter4outbounda_temperaturemotor_encode(float value) {
+prv_ephorusinverter4telemetrya_temperaturemotor_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -256.0f, 255.875f);
     return (uint16_t)(int16_t)roundf(clamped / 0.125f);
 }
 /*!
- * \brief Encode TemperaturePowerSwitches signal from inverter4outboundA message
+ * \brief Encode temperaturePowerSwitches signal from EphorusInverter4TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter4outbounda_temperaturepowerswitches_encode(float value) {
+prv_ephorusinverter4telemetrya_temperaturepowerswitches_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 255.9375f);
     return (uint16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode DeratingCurrent signal from inverter3outboundA message
+ * \brief Encode deratingCurrent signal from EphorusInverter3TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter3outbounda_deratingcurrent_encode(float value) {
+prv_ephorusinverter3telemetrya_deratingcurrent_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 127.96875f);
     return (uint16_t)roundf(clamped / 0.03125f);
 }
 /*!
- * \brief Encode TorqueActual signal from inverter3outboundA message
+ * \brief Encode torqueActual signal from EphorusInverter3TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter3outbounda_torqueactual_encode(float value) {
+prv_ephorusinverter3telemetrya_torqueactual_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -64.0f, 63.96875f);
     return (uint16_t)(int16_t)roundf(clamped / 0.03125f);
 }
 /*!
- * \brief Encode TorqueSetpoint signal from inverter3outboundA message
+ * \brief Encode torqueSetpoint signal from EphorusInverter3TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter3outbounda_torquesetpoint_encode(float value) {
+prv_ephorusinverter3telemetrya_torquesetpoint_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -64.0f, 63.96875f);
     return (uint16_t)(int16_t)roundf(clamped / 0.03125f);
 }
 /*!
- * \brief Encode TemperatureMotor signal from inverter3outboundA message
+ * \brief Encode temperatureMotor signal from EphorusInverter3TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter3outbounda_temperaturemotor_encode(float value) {
+prv_ephorusinverter3telemetrya_temperaturemotor_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -256.0f, 255.875f);
     return (uint16_t)(int16_t)roundf(clamped / 0.125f);
 }
 /*!
- * \brief Encode TemperaturePowerSwitches signal from inverter3outboundA message
+ * \brief Encode temperaturePowerSwitches signal from EphorusInverter3TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter3outbounda_temperaturepowerswitches_encode(float value) {
+prv_ephorusinverter3telemetrya_temperaturepowerswitches_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 255.9375f);
     return (uint16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode DeratingCurrent signal from inverter2outboundA message
+ * \brief Encode deratingCurrent signal from EphorusInverter2TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter2outbounda_deratingcurrent_encode(float value) {
+prv_ephorusinverter2telemetrya_deratingcurrent_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 127.96875f);
     return (uint16_t)roundf(clamped / 0.03125f);
 }
 /*!
- * \brief Encode TorqueActual signal from inverter2outboundA message
+ * \brief Encode torqueActual signal from EphorusInverter2TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter2outbounda_torqueactual_encode(float value) {
+prv_ephorusinverter2telemetrya_torqueactual_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -64.0f, 63.96875f);
     return (uint16_t)(int16_t)roundf(clamped / 0.03125f);
 }
 /*!
- * \brief Encode TorqueSetpoint signal from inverter2outboundA message
+ * \brief Encode torqueSetpoint signal from EphorusInverter2TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter2outbounda_torquesetpoint_encode(float value) {
+prv_ephorusinverter2telemetrya_torquesetpoint_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -64.0f, 63.96875f);
     return (uint16_t)(int16_t)roundf(clamped / 0.03125f);
 }
 /*!
- * \brief Encode TemperatureMotor signal from inverter2outboundA message
+ * \brief Encode temperatureMotor signal from EphorusInverter2TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter2outbounda_temperaturemotor_encode(float value) {
+prv_ephorusinverter2telemetrya_temperaturemotor_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -256.0f, 255.875f);
     return (uint16_t)(int16_t)roundf(clamped / 0.125f);
 }
 /*!
- * \brief Encode TemperaturePowerSwitches signal from inverter2outboundA message
+ * \brief Encode temperaturePowerSwitches signal from EphorusInverter2TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter2outbounda_temperaturepowerswitches_encode(float value) {
+prv_ephorusinverter2telemetrya_temperaturepowerswitches_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 255.9375f);
     return (uint16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode DClinkVoltage12Actual signal from GeneralOutbound message
+ * \brief Encode dcLinkVoltage12Actual signal from EphorusTelemetry message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_generaloutbound_dclinkvoltage12actual_encode(float value) {
+prv_ephorustelemetry_dclinkvoltage12actual_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1023.984375f);
     return (uint16_t)roundf(clamped / 0.015625f);
 }
 /*!
- * \brief Encode DClinkVoltage34Actual signal from GeneralOutbound message
+ * \brief Encode dcLinkVoltage34Actual signal from EphorusTelemetry message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_generaloutbound_dclinkvoltage34actual_encode(float value) {
+prv_ephorustelemetry_dclinkvoltage34actual_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1023.984375f);
     return (uint16_t)roundf(clamped / 0.015625f);
 }
 /*!
- * \brief Encode SwitchingFrequency signal from GeneralOutbound message
+ * \brief Encode switchingFrequency signal from EphorusTelemetry message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_generaloutbound_switchingfrequency_encode(float value) {
+prv_ephorustelemetry_switchingfrequency_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 127.998046875f);
     return (uint16_t)roundf(clamped / 0.001953125f);
 }
 /*!
- * \brief Encode IdSetpoint signal from inverter1outboundB message
+ * \brief Encode idSetpoint signal from EphorusInverter1TelemetryB message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter1outboundb_idsetpoint_encode(float value) {
+prv_ephorusinverter1telemetryb_idsetpoint_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.9375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode IdActual signal from inverter1outboundB message
+ * \brief Encode idActual signal from EphorusInverter1TelemetryB message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter1outboundb_idactual_encode(float value) {
+prv_ephorusinverter1telemetryb_idactual_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.9375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode IqSetpoint signal from inverter1outboundB message
+ * \brief Encode iqSetpoint signal from EphorusInverter1TelemetryB message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter1outboundb_iqsetpoint_encode(float value) {
+prv_ephorusinverter1telemetryb_iqsetpoint_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.9375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode IqActual signal from inverter1outboundB message
+ * \brief Encode iqActual signal from EphorusInverter1TelemetryB message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter1outboundb_iqactual_encode(float value) {
+prv_ephorusinverter1telemetryb_iqactual_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.9375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode DeratingCurrent signal from inverter1outboundA message
+ * \brief Encode deratingCurrent signal from EphorusInverter1TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter1outbounda_deratingcurrent_encode(float value) {
+prv_ephorusinverter1telemetrya_deratingcurrent_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 127.96875f);
     return (uint16_t)roundf(clamped / 0.03125f);
 }
 /*!
- * \brief Encode TorqueActual signal from inverter1outboundA message
+ * \brief Encode torqueActual signal from EphorusInverter1TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter1outbounda_torqueactual_encode(float value) {
+prv_ephorusinverter1telemetrya_torqueactual_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -64.0f, 63.96875f);
     return (uint16_t)(int16_t)roundf(clamped / 0.03125f);
 }
 /*!
- * \brief Encode TorqueSetpoint signal from inverter1outboundA message
+ * \brief Encode torqueSetpoint signal from EphorusInverter1TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter1outbounda_torquesetpoint_encode(float value) {
+prv_ephorusinverter1telemetrya_torquesetpoint_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -64.0f, 63.96875f);
     return (uint16_t)(int16_t)roundf(clamped / 0.03125f);
 }
 /*!
- * \brief Encode TemperatureMotor signal from inverter1outboundA message
+ * \brief Encode temperatureMotor signal from EphorusInverter1TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter1outbounda_temperaturemotor_encode(float value) {
+prv_ephorusinverter1telemetrya_temperaturemotor_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -256.0f, 255.875f);
     return (uint16_t)(int16_t)roundf(clamped / 0.125f);
 }
 /*!
- * \brief Encode TemperaturePowerSwitches signal from inverter1outboundA message
+ * \brief Encode temperaturePowerSwitches signal from EphorusInverter1TelemetryA message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter1outbounda_temperaturepowerswitches_encode(float value) {
+prv_ephorusinverter1telemetrya_temperaturepowerswitches_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 255.9375f);
     return (uint16_t)roundf(clamped / 0.0625f);
 }
 /*!
- * \brief Encode TorqueLimitPositive signal from inverter4setpoints message
+ * \brief Encode torqueLimitPositive signal from EphorusInverter4Setpoints message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter4setpoints_torquelimitpositive_encode(float value) {
+prv_ephorusinverter4setpoints_torquelimitpositive_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.99609375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.00390625f);
 }
 /*!
- * \brief Encode TorqueLimitNegative signal from inverter4setpoints message
+ * \brief Encode torqueLimitNegative signal from EphorusInverter4Setpoints message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter4setpoints_torquelimitnegative_encode(float value) {
+prv_ephorusinverter4setpoints_torquelimitnegative_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.99609375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.00390625f);
 }
 /*!
- * \brief Encode TorqueLimitPositive signal from inverter3setpoints message
+ * \brief Encode torqueLimitPositive signal from EphorusInverter3Setpoints message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter3setpoints_torquelimitpositive_encode(float value) {
+prv_ephorusinverter3setpoints_torquelimitpositive_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.99609375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.00390625f);
 }
 /*!
- * \brief Encode TorqueLimitNegative signal from inverter3setpoints message
+ * \brief Encode torqueLimitNegative signal from EphorusInverter3Setpoints message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter3setpoints_torquelimitnegative_encode(float value) {
+prv_ephorusinverter3setpoints_torquelimitnegative_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.99609375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.00390625f);
 }
 /*!
- * \brief Encode TorqueLimitPositive signal from inverter2setpoints message
+ * \brief Encode torqueLimitPositive signal from EphorusInverter2Setpoints message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter2setpoints_torquelimitpositive_encode(float value) {
+prv_ephorusinverter2setpoints_torquelimitpositive_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.99609375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.00390625f);
 }
 /*!
- * \brief Encode TorqueLimitNegative signal from inverter2setpoints message
+ * \brief Encode torqueLimitNegative signal from EphorusInverter2Setpoints message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter2setpoints_torquelimitnegative_encode(float value) {
+prv_ephorusinverter2setpoints_torquelimitnegative_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.99609375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.00390625f);
 }
 /*!
- * \brief Encode TorqueLimitPositive signal from inverter1setpoints message
+ * \brief Encode torqueLimitPositive signal from EphorusInverter1Setpoints message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter1setpoints_torquelimitpositive_encode(float value) {
+prv_ephorusinverter1setpoints_torquelimitpositive_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.99609375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.00390625f);
 }
 /*!
- * \brief Encode TorqueLimitNegative signal from inverter1setpoints message
+ * \brief Encode torqueLimitNegative signal from EphorusInverter1Setpoints message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_inverter1setpoints_torquelimitnegative_encode(float value) {
+prv_ephorusinverter1setpoints_torquelimitnegative_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -128.0f, 127.99609375f);
     return (uint16_t)(int16_t)roundf(clamped / 0.00390625f);
 }
@@ -660,554 +660,554 @@ prv_inverter1setpoints_torquelimitnegative_encode(float value) {
  */
 
 /*!
- * \brief Decode IdSetpoint signal from inverter4outboundB message
+ * \brief Decode idSetpoint signal from EphorusInverter4TelemetryB message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter4outboundb_idsetpoint_decode(uint16_t raw) {
+prv_ephorusinverter4telemetryb_idsetpoint_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.0625f;
 }
 
 /*!
- * \brief Decode IdActual signal from inverter4outboundB message
+ * \brief Decode idActual signal from EphorusInverter4TelemetryB message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter4outboundb_idactual_decode(uint16_t raw) {
+prv_ephorusinverter4telemetryb_idactual_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.0625f;
 }
 
 /*!
- * \brief Decode IqSetpoint signal from inverter4outboundB message
+ * \brief Decode iqSetpoint signal from EphorusInverter4TelemetryB message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter4outboundb_iqsetpoint_decode(uint16_t raw) {
+prv_ephorusinverter4telemetryb_iqsetpoint_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.0625f;
 }
 
 /*!
- * \brief Decode IqActual signal from inverter4outboundB message
+ * \brief Decode iqActual signal from EphorusInverter4TelemetryB message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter4outboundb_iqactual_decode(uint16_t raw) {
+prv_ephorusinverter4telemetryb_iqactual_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.0625f;
 }
 
 /*!
- * \brief Decode IdSetpoint signal from inverter3outboundB message
+ * \brief Decode idSetpoint signal from EphorusInverter3TelemetryB message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter3outboundb_idsetpoint_decode(uint16_t raw) {
+prv_ephorusinverter3telemetryb_idsetpoint_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.0625f;
 }
 
 /*!
- * \brief Decode IdActual signal from inverter3outboundB message
+ * \brief Decode idActual signal from EphorusInverter3TelemetryB message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter3outboundb_idactual_decode(uint16_t raw) {
+prv_ephorusinverter3telemetryb_idactual_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.0625f;
 }
 
 /*!
- * \brief Decode IqSetpoint signal from inverter3outboundB message
+ * \brief Decode iqSetpoint signal from EphorusInverter3TelemetryB message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter3outboundb_iqsetpoint_decode(uint16_t raw) {
+prv_ephorusinverter3telemetryb_iqsetpoint_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.0625f;
 }
 
 /*!
- * \brief Decode IqActual signal from inverter3outboundB message
+ * \brief Decode iqActual signal from EphorusInverter3TelemetryB message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter3outboundb_iqactual_decode(uint16_t raw) {
+prv_ephorusinverter3telemetryb_iqactual_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.0625f;
 }
 
 /*!
- * \brief Decode IdSetpoint signal from inverter2outboundB message
+ * \brief Decode idSetpoint signal from EphorusInverter2TelemetryB message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter2outboundb_idsetpoint_decode(uint16_t raw) {
+prv_ephorusinverter2telemetryb_idsetpoint_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.0625f;
 }
 
 /*!
- * \brief Decode IdActual signal from inverter2outboundB message
+ * \brief Decode idActual signal from EphorusInverter2TelemetryB message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter2outboundb_idactual_decode(uint16_t raw) {
+prv_ephorusinverter2telemetryb_idactual_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.0625f;
 }
 
 /*!
- * \brief Decode IqSetpoint signal from inverter2outboundB message
+ * \brief Decode iqSetpoint signal from EphorusInverter2TelemetryB message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter2outboundb_iqsetpoint_decode(uint16_t raw) {
+prv_ephorusinverter2telemetryb_iqsetpoint_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.0625f;
 }
 
 /*!
- * \brief Decode IqActual signal from inverter2outboundB message
+ * \brief Decode iqActual signal from EphorusInverter2TelemetryB message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter2outboundb_iqactual_decode(uint16_t raw) {
+prv_ephorusinverter2telemetryb_iqactual_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.0625f;
 }
 
 /*!
- * \brief Decode DeratingCurrent signal from inverter4outboundA message
+ * \brief Decode deratingCurrent signal from EphorusInverter4TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter4outbounda_deratingcurrent_decode(uint16_t raw) {
+prv_ephorusinverter4telemetrya_deratingcurrent_decode(uint16_t raw) {
     return (float)raw * 0.03125f;
 }
 
 /*!
- * \brief Decode TorqueActual signal from inverter4outboundA message
+ * \brief Decode torqueActual signal from EphorusInverter4TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter4outbounda_torqueactual_decode(uint16_t raw) {
+prv_ephorusinverter4telemetrya_torqueactual_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.03125f;
 }
 
 /*!
- * \brief Decode TorqueSetpoint signal from inverter4outboundA message
+ * \brief Decode torqueSetpoint signal from EphorusInverter4TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter4outbounda_torquesetpoint_decode(uint16_t raw) {
+prv_ephorusinverter4telemetrya_torquesetpoint_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.03125f;
 }
 
 /*!
- * \brief Decode TemperatureMotor signal from inverter4outboundA message
+ * \brief Decode temperatureMotor signal from EphorusInverter4TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter4outbounda_temperaturemotor_decode(uint16_t raw) {
+prv_ephorusinverter4telemetrya_temperaturemotor_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.125f;
 }
 
 /*!
- * \brief Decode TemperaturePowerSwitches signal from inverter4outboundA message
+ * \brief Decode temperaturePowerSwitches signal from EphorusInverter4TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter4outbounda_temperaturepowerswitches_decode(uint16_t raw) {
+prv_ephorusinverter4telemetrya_temperaturepowerswitches_decode(uint16_t raw) {
     return (float)raw * 0.0625f;
 }
 
 /*!
- * \brief Decode DeratingCurrent signal from inverter3outboundA message
+ * \brief Decode deratingCurrent signal from EphorusInverter3TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter3outbounda_deratingcurrent_decode(uint16_t raw) {
+prv_ephorusinverter3telemetrya_deratingcurrent_decode(uint16_t raw) {
     return (float)raw * 0.03125f;
 }
 
 /*!
- * \brief Decode TorqueActual signal from inverter3outboundA message
+ * \brief Decode torqueActual signal from EphorusInverter3TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter3outbounda_torqueactual_decode(uint16_t raw) {
+prv_ephorusinverter3telemetrya_torqueactual_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.03125f;
 }
 
 /*!
- * \brief Decode TorqueSetpoint signal from inverter3outboundA message
+ * \brief Decode torqueSetpoint signal from EphorusInverter3TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter3outbounda_torquesetpoint_decode(uint16_t raw) {
+prv_ephorusinverter3telemetrya_torquesetpoint_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.03125f;
 }
 
 /*!
- * \brief Decode TemperatureMotor signal from inverter3outboundA message
+ * \brief Decode temperatureMotor signal from EphorusInverter3TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter3outbounda_temperaturemotor_decode(uint16_t raw) {
+prv_ephorusinverter3telemetrya_temperaturemotor_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.125f;
 }
 
 /*!
- * \brief Decode TemperaturePowerSwitches signal from inverter3outboundA message
+ * \brief Decode temperaturePowerSwitches signal from EphorusInverter3TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter3outbounda_temperaturepowerswitches_decode(uint16_t raw) {
+prv_ephorusinverter3telemetrya_temperaturepowerswitches_decode(uint16_t raw) {
     return (float)raw * 0.0625f;
 }
 
 /*!
- * \brief Decode DeratingCurrent signal from inverter2outboundA message
+ * \brief Decode deratingCurrent signal from EphorusInverter2TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter2outbounda_deratingcurrent_decode(uint16_t raw) {
+prv_ephorusinverter2telemetrya_deratingcurrent_decode(uint16_t raw) {
     return (float)raw * 0.03125f;
 }
 
 /*!
- * \brief Decode TorqueActual signal from inverter2outboundA message
+ * \brief Decode torqueActual signal from EphorusInverter2TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter2outbounda_torqueactual_decode(uint16_t raw) {
+prv_ephorusinverter2telemetrya_torqueactual_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.03125f;
 }
 
 /*!
- * \brief Decode TorqueSetpoint signal from inverter2outboundA message
+ * \brief Decode torqueSetpoint signal from EphorusInverter2TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter2outbounda_torquesetpoint_decode(uint16_t raw) {
+prv_ephorusinverter2telemetrya_torquesetpoint_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.03125f;
 }
 
 /*!
- * \brief Decode TemperatureMotor signal from inverter2outboundA message
+ * \brief Decode temperatureMotor signal from EphorusInverter2TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter2outbounda_temperaturemotor_decode(uint16_t raw) {
+prv_ephorusinverter2telemetrya_temperaturemotor_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.125f;
 }
 
 /*!
- * \brief Decode TemperaturePowerSwitches signal from inverter2outboundA message
+ * \brief Decode temperaturePowerSwitches signal from EphorusInverter2TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter2outbounda_temperaturepowerswitches_decode(uint16_t raw) {
+prv_ephorusinverter2telemetrya_temperaturepowerswitches_decode(uint16_t raw) {
     return (float)raw * 0.0625f;
 }
 
 /*!
- * \brief Decode DClinkVoltage12Actual signal from GeneralOutbound message
+ * \brief Decode dcLinkVoltage12Actual signal from EphorusTelemetry message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_generaloutbound_dclinkvoltage12actual_decode(uint16_t raw) {
+prv_ephorustelemetry_dclinkvoltage12actual_decode(uint16_t raw) {
     return (float)raw * 0.015625f;
 }
 
 /*!
- * \brief Decode DClinkVoltage34Actual signal from GeneralOutbound message
+ * \brief Decode dcLinkVoltage34Actual signal from EphorusTelemetry message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_generaloutbound_dclinkvoltage34actual_decode(uint16_t raw) {
+prv_ephorustelemetry_dclinkvoltage34actual_decode(uint16_t raw) {
     return (float)raw * 0.015625f;
 }
 
 /*!
- * \brief Decode SwitchingFrequency signal from GeneralOutbound message
+ * \brief Decode switchingFrequency signal from EphorusTelemetry message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_generaloutbound_switchingfrequency_decode(uint16_t raw) {
+prv_ephorustelemetry_switchingfrequency_decode(uint16_t raw) {
     return (float)raw * 0.001953125f;
 }
 
 /*!
- * \brief Decode IdSetpoint signal from inverter1outboundB message
+ * \brief Decode idSetpoint signal from EphorusInverter1TelemetryB message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter1outboundb_idsetpoint_decode(uint16_t raw) {
+prv_ephorusinverter1telemetryb_idsetpoint_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.0625f;
 }
 
 /*!
- * \brief Decode IdActual signal from inverter1outboundB message
+ * \brief Decode idActual signal from EphorusInverter1TelemetryB message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter1outboundb_idactual_decode(uint16_t raw) {
+prv_ephorusinverter1telemetryb_idactual_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.0625f;
 }
 
 /*!
- * \brief Decode IqSetpoint signal from inverter1outboundB message
+ * \brief Decode iqSetpoint signal from EphorusInverter1TelemetryB message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter1outboundb_iqsetpoint_decode(uint16_t raw) {
+prv_ephorusinverter1telemetryb_iqsetpoint_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.0625f;
 }
 
 /*!
- * \brief Decode IqActual signal from inverter1outboundB message
+ * \brief Decode iqActual signal from EphorusInverter1TelemetryB message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter1outboundb_iqactual_decode(uint16_t raw) {
+prv_ephorusinverter1telemetryb_iqactual_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.0625f;
 }
 
 /*!
- * \brief Decode DeratingCurrent signal from inverter1outboundA message
+ * \brief Decode deratingCurrent signal from EphorusInverter1TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter1outbounda_deratingcurrent_decode(uint16_t raw) {
+prv_ephorusinverter1telemetrya_deratingcurrent_decode(uint16_t raw) {
     return (float)raw * 0.03125f;
 }
 
 /*!
- * \brief Decode TorqueActual signal from inverter1outboundA message
+ * \brief Decode torqueActual signal from EphorusInverter1TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter1outbounda_torqueactual_decode(uint16_t raw) {
+prv_ephorusinverter1telemetrya_torqueactual_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.03125f;
 }
 
 /*!
- * \brief Decode TorqueSetpoint signal from inverter1outboundA message
+ * \brief Decode torqueSetpoint signal from EphorusInverter1TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter1outbounda_torquesetpoint_decode(uint16_t raw) {
+prv_ephorusinverter1telemetrya_torquesetpoint_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.03125f;
 }
 
 /*!
- * \brief Decode TemperatureMotor signal from inverter1outboundA message
+ * \brief Decode temperatureMotor signal from EphorusInverter1TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter1outbounda_temperaturemotor_decode(uint16_t raw) {
+prv_ephorusinverter1telemetrya_temperaturemotor_decode(uint16_t raw) {
     int32_t raw_signed = ((int32_t)((uint32_t)raw << (32 - 12))) >> (32 - 12);
     return (float)raw_signed * 0.125f;
 }
 
 /*!
- * \brief Decode TemperaturePowerSwitches signal from inverter1outboundA message
+ * \brief Decode temperaturePowerSwitches signal from EphorusInverter1TelemetryA message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter1outbounda_temperaturepowerswitches_decode(uint16_t raw) {
+prv_ephorusinverter1telemetrya_temperaturepowerswitches_decode(uint16_t raw) {
     return (float)raw * 0.0625f;
 }
 
 /*!
- * \brief Decode TorqueLimitPositive signal from inverter4setpoints message
+ * \brief Decode torqueLimitPositive signal from EphorusInverter4Setpoints message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter4setpoints_torquelimitpositive_decode(uint16_t raw) {
+prv_ephorusinverter4setpoints_torquelimitpositive_decode(uint16_t raw) {
     int16_t raw_signed = (int16_t)raw;
     return (float)raw_signed * 0.00390625f;
 }
 
 /*!
- * \brief Decode TorqueLimitNegative signal from inverter4setpoints message
+ * \brief Decode torqueLimitNegative signal from EphorusInverter4Setpoints message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter4setpoints_torquelimitnegative_decode(uint16_t raw) {
+prv_ephorusinverter4setpoints_torquelimitnegative_decode(uint16_t raw) {
     int16_t raw_signed = (int16_t)raw;
     return (float)raw_signed * 0.00390625f;
 }
 
 /*!
- * \brief Decode TorqueLimitPositive signal from inverter3setpoints message
+ * \brief Decode torqueLimitPositive signal from EphorusInverter3Setpoints message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter3setpoints_torquelimitpositive_decode(uint16_t raw) {
+prv_ephorusinverter3setpoints_torquelimitpositive_decode(uint16_t raw) {
     int16_t raw_signed = (int16_t)raw;
     return (float)raw_signed * 0.00390625f;
 }
 
 /*!
- * \brief Decode TorqueLimitNegative signal from inverter3setpoints message
+ * \brief Decode torqueLimitNegative signal from EphorusInverter3Setpoints message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter3setpoints_torquelimitnegative_decode(uint16_t raw) {
+prv_ephorusinverter3setpoints_torquelimitnegative_decode(uint16_t raw) {
     int16_t raw_signed = (int16_t)raw;
     return (float)raw_signed * 0.00390625f;
 }
 
 /*!
- * \brief Decode TorqueLimitPositive signal from inverter2setpoints message
+ * \brief Decode torqueLimitPositive signal from EphorusInverter2Setpoints message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter2setpoints_torquelimitpositive_decode(uint16_t raw) {
+prv_ephorusinverter2setpoints_torquelimitpositive_decode(uint16_t raw) {
     int16_t raw_signed = (int16_t)raw;
     return (float)raw_signed * 0.00390625f;
 }
 
 /*!
- * \brief Decode TorqueLimitNegative signal from inverter2setpoints message
+ * \brief Decode torqueLimitNegative signal from EphorusInverter2Setpoints message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter2setpoints_torquelimitnegative_decode(uint16_t raw) {
+prv_ephorusinverter2setpoints_torquelimitnegative_decode(uint16_t raw) {
     int16_t raw_signed = (int16_t)raw;
     return (float)raw_signed * 0.00390625f;
 }
 
 /*!
- * \brief Decode TorqueLimitPositive signal from inverter1setpoints message
+ * \brief Decode torqueLimitPositive signal from EphorusInverter1Setpoints message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter1setpoints_torquelimitpositive_decode(uint16_t raw) {
+prv_ephorusinverter1setpoints_torquelimitpositive_decode(uint16_t raw) {
     int16_t raw_signed = (int16_t)raw;
     return (float)raw_signed * 0.00390625f;
 }
 
 /*!
- * \brief Decode TorqueLimitNegative signal from inverter1setpoints message
+ * \brief Decode torqueLimitNegative signal from EphorusInverter1Setpoints message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_inverter1setpoints_torquelimitnegative_decode(uint16_t raw) {
+prv_ephorusinverter1setpoints_torquelimitnegative_decode(uint16_t raw) {
     int16_t raw_signed = (int16_t)raw;
     return (float)raw_signed * 0.00390625f;
 }
@@ -1231,67 +1231,67 @@ int can_inverters_api_serialize_from_id(
     union CanInvertersMessages *data,
     uint8_t *dst_p) {
     switch (message_id) {
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS: {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSERROR: {
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_controldisabled, (uint8_t)(1)), 0u, 0x01U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_lv_supply, (uint8_t)(1)), 1u, 0x02U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter1_2_dc_undervoltage, (uint8_t)(1)), 2u, 0x04U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter3_4_dc_undervoltage, (uint8_t)(1)), 3u, 0x08U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter1_2_dc_overvoltage, (uint8_t)(1)), 4u, 0x10U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter3_4_dc_overvoltage, (uint8_t)(1)), 5u, 0x20U);
-            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter1_timeout_comm, (uint8_t)(1)), 4u, 0x10U);
-            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter2_timeout_comm, (uint8_t)(1)), 5u, 0x20U);
-            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter3_timeout_comm, (uint8_t)(1)), 6u, 0x40U);
-            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter4_timeout_comm, (uint8_t)(1)), 7u, 0x80U);
-            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter1_disable_under_load, (uint8_t)(1)), 0u, 0x01U);
-            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter2_disable_under_load, (uint8_t)(1)), 1u, 0x02U);
-            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter3_disable_under_load, (uint8_t)(1)), 2u, 0x04U);
-            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter4_disable_under_load, (uint8_t)(1)), 3u, 0x08U);
-            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter1_position_sensor, (uint8_t)(1)), 4u, 0x10U);
-            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter2_position_sensor, (uint8_t)(1)), 5u, 0x20U);
-            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter3_position_sensor, (uint8_t)(1)), 6u, 0x40U);
-            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter4_position_sensor, (uint8_t)(1)), 7u, 0x80U);
-            dst_p[4] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter1_motortemperature, (uint8_t)(1)), 0u, 0x01U);
-            dst_p[4] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter2_motortemperature, (uint8_t)(1)), 1u, 0x02U);
-            dst_p[4] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter3_motortemperature, (uint8_t)(1)), 2u, 0x04U);
-            dst_p[4] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter4_motortemperature, (uint8_t)(1)), 3u, 0x08U);
-            dst_p[4] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter1_overtemperature, (uint8_t)(1)), 4u, 0x10U);
-            dst_p[4] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter2_overtemperature, (uint8_t)(1)), 5u, 0x20U);
-            dst_p[4] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter3_overtemperature, (uint8_t)(1)), 6u, 0x40U);
-            dst_p[4] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter4_overtemperature, (uint8_t)(1)), 7u, 0x80U);
-            dst_p[5] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter1_overspeed, (uint8_t)(1)), 0u, 0x01U);
-            dst_p[5] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter2_overspeed, (uint8_t)(1)), 1u, 0x02U);
-            dst_p[5] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter3_overspeed, (uint8_t)(1)), 2u, 0x04U);
-            dst_p[5] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter4_overspeed, (uint8_t)(1)), 3u, 0x08U);
-            dst_p[5] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter1_controlerror, (uint8_t)(1)), 4u, 0x10U);
-            dst_p[5] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter2_controlerror, (uint8_t)(1)), 5u, 0x20U);
-            dst_p[5] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter3_controlerror, (uint8_t)(1)), 6u, 0x40U);
-            dst_p[5] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter4_controlerror, (uint8_t)(1)), 7u, 0x80U);
-            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter1_overcurrent, (uint8_t)(1)), 0u, 0x01U);
-            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter2_overcurrent, (uint8_t)(1)), 1u, 0x02U);
-            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter3_overcurrent, (uint8_t)(1)), 2u, 0x04U);
-            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter4_overcurrent, (uint8_t)(1)), 3u, 0x08U);
-            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter1_short_circuit, (uint8_t)(1)), 4u, 0x10U);
-            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter2_short_circuit, (uint8_t)(1)), 5u, 0x20U);
-            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter3_short_circuit, (uint8_t)(1)), 6u, 0x40U);
-            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter4_short_circuit, (uint8_t)(1)), 7u, 0x80U);
-            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter1_sum_phase_currents, (uint8_t)(1)), 0u, 0x01U);
-            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter2_sum_phase_currents, (uint8_t)(1)), 1u, 0x02U);
-            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter3_sum_phase_currents, (uint8_t)(1)), 2u, 0x04U);
-            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter4_sum_phase_currents, (uint8_t)(1)), 3u, 0x08U);
-            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter1_internal_fault, (uint8_t)(1)), 4u, 0x10U);
-            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter2_internal_fault, (uint8_t)(1)), 5u, 0x20U);
-            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter3_internal_fault, (uint8_t)(1)), 6u, 0x40U);
-            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generalerrorbits.err_inverter4_internal_fault, (uint8_t)(1)), 7u, 0x80U);
-            return can_inverters_byte_size_generalerrorbits;
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.controldisabled, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.lvsupply, (uint8_t)(1)), 1u, 0x02U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter12dcundervoltage, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter34dcundervoltage, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter12dcovervoltage, (uint8_t)(1)), 4u, 0x10U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter34dcovervoltage, (uint8_t)(1)), 5u, 0x20U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter1timeoutcomm, (uint8_t)(1)), 4u, 0x10U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter2timeoutcomm, (uint8_t)(1)), 5u, 0x20U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter3timeoutcomm, (uint8_t)(1)), 6u, 0x40U);
+            dst_p[2] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter4timeoutcomm, (uint8_t)(1)), 7u, 0x80U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter1disableunderload, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter2disableunderload, (uint8_t)(1)), 1u, 0x02U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter3disableunderload, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter4disableunderload, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter1positionsensor, (uint8_t)(1)), 4u, 0x10U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter2positionsensor, (uint8_t)(1)), 5u, 0x20U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter3positionsensor, (uint8_t)(1)), 6u, 0x40U);
+            dst_p[3] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter4positionsensor, (uint8_t)(1)), 7u, 0x80U);
+            dst_p[4] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter1motortemperature, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[4] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter2motortemperature, (uint8_t)(1)), 1u, 0x02U);
+            dst_p[4] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter3motortemperature, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[4] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter4motortemperature, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[4] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter1overtemperature, (uint8_t)(1)), 4u, 0x10U);
+            dst_p[4] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter2overtemperature, (uint8_t)(1)), 5u, 0x20U);
+            dst_p[4] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter3overtemperature, (uint8_t)(1)), 6u, 0x40U);
+            dst_p[4] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter4overtemperature, (uint8_t)(1)), 7u, 0x80U);
+            dst_p[5] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter1overspeed, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[5] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter2overspeed, (uint8_t)(1)), 1u, 0x02U);
+            dst_p[5] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter3overspeed, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[5] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter4overspeed, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[5] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter1controlerror, (uint8_t)(1)), 4u, 0x10U);
+            dst_p[5] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter2controlerror, (uint8_t)(1)), 5u, 0x20U);
+            dst_p[5] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter3controlerror, (uint8_t)(1)), 6u, 0x40U);
+            dst_p[5] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter4controlerror, (uint8_t)(1)), 7u, 0x80U);
+            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter1overcurrent, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter2overcurrent, (uint8_t)(1)), 1u, 0x02U);
+            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter3overcurrent, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter4overcurrent, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter1shortcircuit, (uint8_t)(1)), 4u, 0x10U);
+            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter2shortcircuit, (uint8_t)(1)), 5u, 0x20U);
+            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter3shortcircuit, (uint8_t)(1)), 6u, 0x40U);
+            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter4shortcircuit, (uint8_t)(1)), 7u, 0x80U);
+            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter1sumphasecurrents, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter2sumphasecurrents, (uint8_t)(1)), 1u, 0x02U);
+            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter3sumphasecurrents, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter4sumphasecurrents, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter1internalfault, (uint8_t)(1)), 4u, 0x10U);
+            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter2internalfault, (uint8_t)(1)), 5u, 0x20U);
+            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter3internalfault, (uint8_t)(1)), 6u, 0x40U);
+            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephoruserror.inverter4internalfault, (uint8_t)(1)), 7u, 0x80U);
+            return can_inverters_byte_size_ephoruserror;
         }
 
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB: {
-            uint16_t idsetpoint = prv_inverter4outboundb_idsetpoint_encode(data->inverter4outboundb.idsetpoint);
-            uint16_t idactual = prv_inverter4outboundb_idactual_encode(data->inverter4outboundb.idactual);
-            uint16_t iqsetpoint = prv_inverter4outboundb_iqsetpoint_encode(data->inverter4outboundb.iqsetpoint);
-            uint16_t iqactual = prv_inverter4outboundb_iqactual_encode(data->inverter4outboundb.iqactual);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYB: {
+            uint16_t idsetpoint = prv_ephorusinverter4telemetryb_idsetpoint_encode(data->ephorusinverter4telemetryb.idsetpoint);
+            uint16_t idactual = prv_ephorusinverter4telemetryb_idactual_encode(data->ephorusinverter4telemetryb.idactual);
+            uint16_t iqsetpoint = prv_ephorusinverter4telemetryb_iqsetpoint_encode(data->ephorusinverter4telemetryb.iqsetpoint);
+            uint16_t iqactual = prv_ephorusinverter4telemetryb_iqactual_encode(data->ephorusinverter4telemetryb.iqactual);
             uint16_t speedactual = {};
 
             memset(dst_p, 0, 8);
@@ -1303,17 +1303,17 @@ int can_inverters_api_serialize_from_id(
             dst_p[4] |= int_pack_right_shift_u16(iqsetpoint, 8U, 0x0fU);
             dst_p[4] |= int_pack_left_shift_u16(iqactual, 4U, 0xf0U);
             dst_p[5] |= int_pack_right_shift_u16(iqactual, 4U, 0xffU);
-            speedactual = (uint16_t)EAGLETRT_API_CLAMP(data->inverter4outboundb.speedactual, (int16_t)(-32768), (int16_t)(32767));
+            speedactual = (uint16_t)EAGLETRT_API_CLAMP(data->ephorusinverter4telemetryb.speedactual, (int16_t)(-32768), (int16_t)(32767));
             dst_p[6] |= int_pack_left_shift_u16(speedactual, 0U, 0xffU);
             dst_p[7] |= int_pack_right_shift_u16(speedactual, 8U, 0xffU);
-            return can_inverters_byte_size_inverter4outboundb;
+            return can_inverters_byte_size_ephorusinverter4telemetryb;
         }
 
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB: {
-            uint16_t idsetpoint = prv_inverter3outboundb_idsetpoint_encode(data->inverter3outboundb.idsetpoint);
-            uint16_t idactual = prv_inverter3outboundb_idactual_encode(data->inverter3outboundb.idactual);
-            uint16_t iqsetpoint = prv_inverter3outboundb_iqsetpoint_encode(data->inverter3outboundb.iqsetpoint);
-            uint16_t iqactual = prv_inverter3outboundb_iqactual_encode(data->inverter3outboundb.iqactual);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3TELEMETRYB: {
+            uint16_t idsetpoint = prv_ephorusinverter3telemetryb_idsetpoint_encode(data->ephorusinverter3telemetryb.idsetpoint);
+            uint16_t idactual = prv_ephorusinverter3telemetryb_idactual_encode(data->ephorusinverter3telemetryb.idactual);
+            uint16_t iqsetpoint = prv_ephorusinverter3telemetryb_iqsetpoint_encode(data->ephorusinverter3telemetryb.iqsetpoint);
+            uint16_t iqactual = prv_ephorusinverter3telemetryb_iqactual_encode(data->ephorusinverter3telemetryb.iqactual);
             uint16_t speedactual = {};
 
             memset(dst_p, 0, 8);
@@ -1325,17 +1325,17 @@ int can_inverters_api_serialize_from_id(
             dst_p[4] |= int_pack_right_shift_u16(iqsetpoint, 8U, 0x0fU);
             dst_p[4] |= int_pack_left_shift_u16(iqactual, 4U, 0xf0U);
             dst_p[5] |= int_pack_right_shift_u16(iqactual, 4U, 0xffU);
-            speedactual = (uint16_t)EAGLETRT_API_CLAMP(data->inverter3outboundb.speedactual, (int16_t)(-32768), (int16_t)(32767));
+            speedactual = (uint16_t)EAGLETRT_API_CLAMP(data->ephorusinverter3telemetryb.speedactual, (int16_t)(-32768), (int16_t)(32767));
             dst_p[6] |= int_pack_left_shift_u16(speedactual, 0U, 0xffU);
             dst_p[7] |= int_pack_right_shift_u16(speedactual, 8U, 0xffU);
-            return can_inverters_byte_size_inverter3outboundb;
+            return can_inverters_byte_size_ephorusinverter3telemetryb;
         }
 
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB: {
-            uint16_t idsetpoint = prv_inverter2outboundb_idsetpoint_encode(data->inverter2outboundb.idsetpoint);
-            uint16_t idactual = prv_inverter2outboundb_idactual_encode(data->inverter2outboundb.idactual);
-            uint16_t iqsetpoint = prv_inverter2outboundb_iqsetpoint_encode(data->inverter2outboundb.iqsetpoint);
-            uint16_t iqactual = prv_inverter2outboundb_iqactual_encode(data->inverter2outboundb.iqactual);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2TELEMETRYB: {
+            uint16_t idsetpoint = prv_ephorusinverter2telemetryb_idsetpoint_encode(data->ephorusinverter2telemetryb.idsetpoint);
+            uint16_t idactual = prv_ephorusinverter2telemetryb_idactual_encode(data->ephorusinverter2telemetryb.idactual);
+            uint16_t iqsetpoint = prv_ephorusinverter2telemetryb_iqsetpoint_encode(data->ephorusinverter2telemetryb.iqsetpoint);
+            uint16_t iqactual = prv_ephorusinverter2telemetryb_iqactual_encode(data->ephorusinverter2telemetryb.iqactual);
             uint16_t speedactual = {};
 
             memset(dst_p, 0, 8);
@@ -1347,23 +1347,23 @@ int can_inverters_api_serialize_from_id(
             dst_p[4] |= int_pack_right_shift_u16(iqsetpoint, 8U, 0x0fU);
             dst_p[4] |= int_pack_left_shift_u16(iqactual, 4U, 0xf0U);
             dst_p[5] |= int_pack_right_shift_u16(iqactual, 4U, 0xffU);
-            speedactual = (uint16_t)EAGLETRT_API_CLAMP(data->inverter2outboundb.speedactual, (int16_t)(-32768), (int16_t)(32767));
+            speedactual = (uint16_t)EAGLETRT_API_CLAMP(data->ephorusinverter2telemetryb.speedactual, (int16_t)(-32768), (int16_t)(32767));
             dst_p[6] |= int_pack_left_shift_u16(speedactual, 0U, 0xffU);
             dst_p[7] |= int_pack_right_shift_u16(speedactual, 8U, 0xffU);
-            return can_inverters_byte_size_inverter2outboundb;
+            return can_inverters_byte_size_ephorusinverter2telemetryb;
         }
 
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA: {
-            uint16_t deratingcurrent = prv_inverter4outbounda_deratingcurrent_encode(data->inverter4outbounda.deratingcurrent);
-            uint16_t torqueactual = prv_inverter4outbounda_torqueactual_encode(data->inverter4outbounda.torqueactual);
-            uint16_t torquesetpoint = prv_inverter4outbounda_torquesetpoint_encode(data->inverter4outbounda.torquesetpoint);
-            uint16_t temperaturemotor = prv_inverter4outbounda_temperaturemotor_encode(data->inverter4outbounda.temperaturemotor);
-            uint16_t temperaturepowerswitches = prv_inverter4outbounda_temperaturepowerswitches_encode(data->inverter4outbounda.temperaturepowerswitches);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYA: {
+            uint16_t deratingcurrent = prv_ephorusinverter4telemetrya_deratingcurrent_encode(data->ephorusinverter4telemetrya.deratingcurrent);
+            uint16_t torqueactual = prv_ephorusinverter4telemetrya_torqueactual_encode(data->ephorusinverter4telemetrya.torqueactual);
+            uint16_t torquesetpoint = prv_ephorusinverter4telemetrya_torquesetpoint_encode(data->ephorusinverter4telemetrya.torquesetpoint);
+            uint16_t temperaturemotor = prv_ephorusinverter4telemetrya_temperaturemotor_encode(data->ephorusinverter4telemetrya.temperaturemotor);
+            uint16_t temperaturepowerswitches = prv_ephorusinverter4telemetrya_temperaturepowerswitches_encode(data->ephorusinverter4telemetrya.temperaturepowerswitches);
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter4outbounda.inverterstate, (uint8_t)(3)), 0u, 0x03U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter4outbounda.inverterready, (uint8_t)(1)), 2u, 0x04U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter4outbounda.deratingindication, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter4telemetrya.inverterstate, (uint8_t)(3)), 0u, 0x03U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter4telemetrya.inverterready, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter4telemetrya.deratingindication, (uint8_t)(1)), 3u, 0x08U);
             dst_p[0] |= int_pack_left_shift_u16(deratingcurrent, 4U, 0xf0U);
             dst_p[1] |= int_pack_right_shift_u16(deratingcurrent, 4U, 0xffU);
             dst_p[2] |= int_pack_left_shift_u16(torqueactual, 0U, 0xffU);
@@ -1374,20 +1374,20 @@ int can_inverters_api_serialize_from_id(
             dst_p[6] |= int_pack_right_shift_u16(temperaturemotor, 8U, 0x0fU);
             dst_p[6] |= int_pack_left_shift_u16(temperaturepowerswitches, 4U, 0xf0U);
             dst_p[7] |= int_pack_right_shift_u16(temperaturepowerswitches, 4U, 0xffU);
-            return can_inverters_byte_size_inverter4outbounda;
+            return can_inverters_byte_size_ephorusinverter4telemetrya;
         }
 
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA: {
-            uint16_t deratingcurrent = prv_inverter3outbounda_deratingcurrent_encode(data->inverter3outbounda.deratingcurrent);
-            uint16_t torqueactual = prv_inverter3outbounda_torqueactual_encode(data->inverter3outbounda.torqueactual);
-            uint16_t torquesetpoint = prv_inverter3outbounda_torquesetpoint_encode(data->inverter3outbounda.torquesetpoint);
-            uint16_t temperaturemotor = prv_inverter3outbounda_temperaturemotor_encode(data->inverter3outbounda.temperaturemotor);
-            uint16_t temperaturepowerswitches = prv_inverter3outbounda_temperaturepowerswitches_encode(data->inverter3outbounda.temperaturepowerswitches);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3TELEMETRYA: {
+            uint16_t deratingcurrent = prv_ephorusinverter3telemetrya_deratingcurrent_encode(data->ephorusinverter3telemetrya.deratingcurrent);
+            uint16_t torqueactual = prv_ephorusinverter3telemetrya_torqueactual_encode(data->ephorusinverter3telemetrya.torqueactual);
+            uint16_t torquesetpoint = prv_ephorusinverter3telemetrya_torquesetpoint_encode(data->ephorusinverter3telemetrya.torquesetpoint);
+            uint16_t temperaturemotor = prv_ephorusinverter3telemetrya_temperaturemotor_encode(data->ephorusinverter3telemetrya.temperaturemotor);
+            uint16_t temperaturepowerswitches = prv_ephorusinverter3telemetrya_temperaturepowerswitches_encode(data->ephorusinverter3telemetrya.temperaturepowerswitches);
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter3outbounda.inverterstate, (uint8_t)(3)), 0u, 0x03U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter3outbounda.inverterready, (uint8_t)(1)), 2u, 0x04U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter3outbounda.deratingindication, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter3telemetrya.inverterstate, (uint8_t)(3)), 0u, 0x03U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter3telemetrya.inverterready, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter3telemetrya.deratingindication, (uint8_t)(1)), 3u, 0x08U);
             dst_p[0] |= int_pack_left_shift_u16(deratingcurrent, 4U, 0xf0U);
             dst_p[1] |= int_pack_right_shift_u16(deratingcurrent, 4U, 0xffU);
             dst_p[2] |= int_pack_left_shift_u16(torqueactual, 0U, 0xffU);
@@ -1398,20 +1398,20 @@ int can_inverters_api_serialize_from_id(
             dst_p[6] |= int_pack_right_shift_u16(temperaturemotor, 8U, 0x0fU);
             dst_p[6] |= int_pack_left_shift_u16(temperaturepowerswitches, 4U, 0xf0U);
             dst_p[7] |= int_pack_right_shift_u16(temperaturepowerswitches, 4U, 0xffU);
-            return can_inverters_byte_size_inverter3outbounda;
+            return can_inverters_byte_size_ephorusinverter3telemetrya;
         }
 
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA: {
-            uint16_t deratingcurrent = prv_inverter2outbounda_deratingcurrent_encode(data->inverter2outbounda.deratingcurrent);
-            uint16_t torqueactual = prv_inverter2outbounda_torqueactual_encode(data->inverter2outbounda.torqueactual);
-            uint16_t torquesetpoint = prv_inverter2outbounda_torquesetpoint_encode(data->inverter2outbounda.torquesetpoint);
-            uint16_t temperaturemotor = prv_inverter2outbounda_temperaturemotor_encode(data->inverter2outbounda.temperaturemotor);
-            uint16_t temperaturepowerswitches = prv_inverter2outbounda_temperaturepowerswitches_encode(data->inverter2outbounda.temperaturepowerswitches);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2TELEMETRYA: {
+            uint16_t deratingcurrent = prv_ephorusinverter2telemetrya_deratingcurrent_encode(data->ephorusinverter2telemetrya.deratingcurrent);
+            uint16_t torqueactual = prv_ephorusinverter2telemetrya_torqueactual_encode(data->ephorusinverter2telemetrya.torqueactual);
+            uint16_t torquesetpoint = prv_ephorusinverter2telemetrya_torquesetpoint_encode(data->ephorusinverter2telemetrya.torquesetpoint);
+            uint16_t temperaturemotor = prv_ephorusinverter2telemetrya_temperaturemotor_encode(data->ephorusinverter2telemetrya.temperaturemotor);
+            uint16_t temperaturepowerswitches = prv_ephorusinverter2telemetrya_temperaturepowerswitches_encode(data->ephorusinverter2telemetrya.temperaturepowerswitches);
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter2outbounda.inverterstate, (uint8_t)(3)), 0u, 0x03U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter2outbounda.inverterready, (uint8_t)(1)), 2u, 0x04U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter2outbounda.deratingindication, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter2telemetrya.inverterstate, (uint8_t)(3)), 0u, 0x03U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter2telemetrya.inverterready, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter2telemetrya.deratingindication, (uint8_t)(1)), 3u, 0x08U);
             dst_p[0] |= int_pack_left_shift_u16(deratingcurrent, 4U, 0xf0U);
             dst_p[1] |= int_pack_right_shift_u16(deratingcurrent, 4U, 0xffU);
             dst_p[2] |= int_pack_left_shift_u16(torqueactual, 0U, 0xffU);
@@ -1422,13 +1422,13 @@ int can_inverters_api_serialize_from_id(
             dst_p[6] |= int_pack_right_shift_u16(temperaturemotor, 8U, 0x0fU);
             dst_p[6] |= int_pack_left_shift_u16(temperaturepowerswitches, 4U, 0xf0U);
             dst_p[7] |= int_pack_right_shift_u16(temperaturepowerswitches, 4U, 0xffU);
-            return can_inverters_byte_size_inverter2outbounda;
+            return can_inverters_byte_size_ephorusinverter2telemetrya;
         }
 
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND: {
-            uint16_t dclinkvoltage12actual = prv_generaloutbound_dclinkvoltage12actual_encode(data->generaloutbound.dclinkvoltage12actual);
-            uint16_t dclinkvoltage34actual = prv_generaloutbound_dclinkvoltage34actual_encode(data->generaloutbound.dclinkvoltage34actual);
-            uint16_t switchingfrequency = prv_generaloutbound_switchingfrequency_encode(data->generaloutbound.switchingfrequency);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSTELEMETRY: {
+            uint16_t dclinkvoltage12actual = prv_ephorustelemetry_dclinkvoltage12actual_encode(data->ephorustelemetry.dclinkvoltage12actual);
+            uint16_t dclinkvoltage34actual = prv_ephorustelemetry_dclinkvoltage34actual_encode(data->ephorustelemetry.dclinkvoltage34actual);
+            uint16_t switchingfrequency = prv_ephorustelemetry_switchingfrequency_encode(data->ephorustelemetry.switchingfrequency);
 
             memset(dst_p, 0, 8);
             dst_p[0] |= int_pack_left_shift_u16(dclinkvoltage12actual, 0U, 0xffU);
@@ -1437,18 +1437,18 @@ int can_inverters_api_serialize_from_id(
             dst_p[3] |= int_pack_right_shift_u16(dclinkvoltage34actual, 8U, 0xffU);
             dst_p[4] |= int_pack_left_shift_u16(switchingfrequency, 0U, 0xffU);
             dst_p[5] |= int_pack_right_shift_u16(switchingfrequency, 8U, 0xffU);
-            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generaloutbound.dclinkgood12, (uint8_t)(1)), 0u, 0x01U);
-            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generaloutbound.dclinkgood34, (uint8_t)(1)), 1u, 0x02U);
-            dst_p[6] |= int_pack_left_shift_u8(data->generaloutbound.mirrorcontrolenable, 2u, 0x04U);
-            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->generaloutbound.mirrorcontroldisable, (uint8_t)(1)), 3u, 0x08U);
-            return can_inverters_byte_size_generaloutbound;
+            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorustelemetry.dclinkgood12, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorustelemetry.dclinkgood34, (uint8_t)(1)), 1u, 0x02U);
+            dst_p[6] |= int_pack_left_shift_u8(data->ephorustelemetry.mirrorcontrolenable, 2u, 0x04U);
+            dst_p[6] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorustelemetry.mirrorcontroldisable, (uint8_t)(1)), 3u, 0x08U);
+            return can_inverters_byte_size_ephorustelemetry;
         }
 
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB: {
-            uint16_t idsetpoint = prv_inverter1outboundb_idsetpoint_encode(data->inverter1outboundb.idsetpoint);
-            uint16_t idactual = prv_inverter1outboundb_idactual_encode(data->inverter1outboundb.idactual);
-            uint16_t iqsetpoint = prv_inverter1outboundb_iqsetpoint_encode(data->inverter1outboundb.iqsetpoint);
-            uint16_t iqactual = prv_inverter1outboundb_iqactual_encode(data->inverter1outboundb.iqactual);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYB: {
+            uint16_t idsetpoint = prv_ephorusinverter1telemetryb_idsetpoint_encode(data->ephorusinverter1telemetryb.idsetpoint);
+            uint16_t idactual = prv_ephorusinverter1telemetryb_idactual_encode(data->ephorusinverter1telemetryb.idactual);
+            uint16_t iqsetpoint = prv_ephorusinverter1telemetryb_iqsetpoint_encode(data->ephorusinverter1telemetryb.iqsetpoint);
+            uint16_t iqactual = prv_ephorusinverter1telemetryb_iqactual_encode(data->ephorusinverter1telemetryb.iqactual);
             uint16_t speedactual = {};
 
             memset(dst_p, 0, 8);
@@ -1460,23 +1460,23 @@ int can_inverters_api_serialize_from_id(
             dst_p[4] |= int_pack_right_shift_u16(iqsetpoint, 8U, 0x0fU);
             dst_p[4] |= int_pack_left_shift_u16(iqactual, 4U, 0xf0U);
             dst_p[5] |= int_pack_right_shift_u16(iqactual, 4U, 0xffU);
-            speedactual = (uint16_t)EAGLETRT_API_CLAMP(data->inverter1outboundb.speedactual, (int16_t)(-32768), (int16_t)(32767));
+            speedactual = (uint16_t)EAGLETRT_API_CLAMP(data->ephorusinverter1telemetryb.speedactual, (int16_t)(-32768), (int16_t)(32767));
             dst_p[6] |= int_pack_left_shift_u16(speedactual, 0U, 0xffU);
             dst_p[7] |= int_pack_right_shift_u16(speedactual, 8U, 0xffU);
-            return can_inverters_byte_size_inverter1outboundb;
+            return can_inverters_byte_size_ephorusinverter1telemetryb;
         }
 
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA: {
-            uint16_t deratingcurrent = prv_inverter1outbounda_deratingcurrent_encode(data->inverter1outbounda.deratingcurrent);
-            uint16_t torqueactual = prv_inverter1outbounda_torqueactual_encode(data->inverter1outbounda.torqueactual);
-            uint16_t torquesetpoint = prv_inverter1outbounda_torquesetpoint_encode(data->inverter1outbounda.torquesetpoint);
-            uint16_t temperaturemotor = prv_inverter1outbounda_temperaturemotor_encode(data->inverter1outbounda.temperaturemotor);
-            uint16_t temperaturepowerswitches = prv_inverter1outbounda_temperaturepowerswitches_encode(data->inverter1outbounda.temperaturepowerswitches);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYA: {
+            uint16_t deratingcurrent = prv_ephorusinverter1telemetrya_deratingcurrent_encode(data->ephorusinverter1telemetrya.deratingcurrent);
+            uint16_t torqueactual = prv_ephorusinverter1telemetrya_torqueactual_encode(data->ephorusinverter1telemetrya.torqueactual);
+            uint16_t torquesetpoint = prv_ephorusinverter1telemetrya_torquesetpoint_encode(data->ephorusinverter1telemetrya.torquesetpoint);
+            uint16_t temperaturemotor = prv_ephorusinverter1telemetrya_temperaturemotor_encode(data->ephorusinverter1telemetrya.temperaturemotor);
+            uint16_t temperaturepowerswitches = prv_ephorusinverter1telemetrya_temperaturepowerswitches_encode(data->ephorusinverter1telemetrya.temperaturepowerswitches);
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter1outbounda.inverterstate, (uint8_t)(3)), 0u, 0x03U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter1outbounda.inverterready, (uint8_t)(1)), 2u, 0x04U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter1outbounda.deratingindication, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter1telemetrya.inverterstate, (uint8_t)(3)), 0u, 0x03U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter1telemetrya.inverterready, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter1telemetrya.deratingindication, (uint8_t)(1)), 3u, 0x08U);
             dst_p[0] |= int_pack_left_shift_u16(deratingcurrent, 4U, 0xf0U);
             dst_p[1] |= int_pack_right_shift_u16(deratingcurrent, 4U, 0xffU);
             dst_p[2] |= int_pack_left_shift_u16(torqueactual, 0U, 0xffU);
@@ -1487,91 +1487,91 @@ int can_inverters_api_serialize_from_id(
             dst_p[6] |= int_pack_right_shift_u16(temperaturemotor, 8U, 0x0fU);
             dst_p[6] |= int_pack_left_shift_u16(temperaturepowerswitches, 4U, 0xf0U);
             dst_p[7] |= int_pack_right_shift_u16(temperaturepowerswitches, 4U, 0xffU);
-            return can_inverters_byte_size_inverter1outbounda;
+            return can_inverters_byte_size_ephorusinverter1telemetrya;
         }
 
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS: {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4SETPOINTS: {
             uint16_t speedsetpoint = {};
-            uint16_t torquelimitpositive = prv_inverter4setpoints_torquelimitpositive_encode(data->inverter4setpoints.torquelimitpositive);
-            uint16_t torquelimitnegative = prv_inverter4setpoints_torquelimitnegative_encode(data->inverter4setpoints.torquelimitnegative);
+            uint16_t torquelimitpositive = prv_ephorusinverter4setpoints_torquelimitpositive_encode(data->ephorusinverter4setpoints.torquelimitpositive);
+            uint16_t torquelimitnegative = prv_ephorusinverter4setpoints_torquelimitnegative_encode(data->ephorusinverter4setpoints.torquelimitnegative);
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter4setpoints.enableinverter, (uint8_t)(1)), 0u, 0x01U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter4setpoints.reseterror, (uint8_t)(1)), 1u, 0x02U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter4setpoints.ascallowed, (uint8_t)(1)), 2u, 0x04U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter4setpoints.currentcontrol, (uint8_t)(1)), 3u, 0x08U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter4setpoints.ackerr, (uint8_t)(1)), 4u, 0x10U);
-            speedsetpoint = (uint16_t)EAGLETRT_API_CLAMP(data->inverter4setpoints.speedsetpoint, (int16_t)(-32768), (int16_t)(32767));
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter4setpoints.enableinverter, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter4setpoints.reseterror, (uint8_t)(1)), 1u, 0x02U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter4setpoints.ascallowed, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter4setpoints.currentcontrol, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter4setpoints.ackerr, (uint8_t)(1)), 4u, 0x10U);
+            speedsetpoint = (uint16_t)EAGLETRT_API_CLAMP(data->ephorusinverter4setpoints.speedsetpoint, (int16_t)(-32768), (int16_t)(32767));
             dst_p[2] |= int_pack_left_shift_u16(speedsetpoint, 0U, 0xffU);
             dst_p[3] |= int_pack_right_shift_u16(speedsetpoint, 8U, 0xffU);
             dst_p[4] |= int_pack_left_shift_u16(torquelimitpositive, 0U, 0xffU);
             dst_p[5] |= int_pack_right_shift_u16(torquelimitpositive, 8U, 0xffU);
             dst_p[6] |= int_pack_left_shift_u16(torquelimitnegative, 0U, 0xffU);
             dst_p[7] |= int_pack_right_shift_u16(torquelimitnegative, 8U, 0xffU);
-            return can_inverters_byte_size_inverter4setpoints;
+            return can_inverters_byte_size_ephorusinverter4setpoints;
         }
 
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS: {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3SETPOINTS: {
             uint16_t speedsetpoint = {};
-            uint16_t torquelimitpositive = prv_inverter3setpoints_torquelimitpositive_encode(data->inverter3setpoints.torquelimitpositive);
-            uint16_t torquelimitnegative = prv_inverter3setpoints_torquelimitnegative_encode(data->inverter3setpoints.torquelimitnegative);
+            uint16_t torquelimitpositive = prv_ephorusinverter3setpoints_torquelimitpositive_encode(data->ephorusinverter3setpoints.torquelimitpositive);
+            uint16_t torquelimitnegative = prv_ephorusinverter3setpoints_torquelimitnegative_encode(data->ephorusinverter3setpoints.torquelimitnegative);
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter3setpoints.enableinverter, (uint8_t)(1)), 0u, 0x01U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter3setpoints.reseterror, (uint8_t)(1)), 1u, 0x02U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter3setpoints.ascallowed, (uint8_t)(1)), 2u, 0x04U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter3setpoints.currentcontrol, (uint8_t)(1)), 3u, 0x08U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter3setpoints.ackerr, (uint8_t)(1)), 4u, 0x10U);
-            speedsetpoint = (uint16_t)EAGLETRT_API_CLAMP(data->inverter3setpoints.speedsetpoint, (int16_t)(-32768), (int16_t)(32767));
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter3setpoints.enableinverter, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter3setpoints.reseterror, (uint8_t)(1)), 1u, 0x02U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter3setpoints.ascallowed, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter3setpoints.currentcontrol, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter3setpoints.ackerr, (uint8_t)(1)), 4u, 0x10U);
+            speedsetpoint = (uint16_t)EAGLETRT_API_CLAMP(data->ephorusinverter3setpoints.speedsetpoint, (int16_t)(-32768), (int16_t)(32767));
             dst_p[2] |= int_pack_left_shift_u16(speedsetpoint, 0U, 0xffU);
             dst_p[3] |= int_pack_right_shift_u16(speedsetpoint, 8U, 0xffU);
             dst_p[4] |= int_pack_left_shift_u16(torquelimitpositive, 0U, 0xffU);
             dst_p[5] |= int_pack_right_shift_u16(torquelimitpositive, 8U, 0xffU);
             dst_p[6] |= int_pack_left_shift_u16(torquelimitnegative, 0U, 0xffU);
             dst_p[7] |= int_pack_right_shift_u16(torquelimitnegative, 8U, 0xffU);
-            return can_inverters_byte_size_inverter3setpoints;
+            return can_inverters_byte_size_ephorusinverter3setpoints;
         }
 
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS: {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2SETPOINTS: {
             uint16_t speedsetpoint = {};
-            uint16_t torquelimitpositive = prv_inverter2setpoints_torquelimitpositive_encode(data->inverter2setpoints.torquelimitpositive);
-            uint16_t torquelimitnegative = prv_inverter2setpoints_torquelimitnegative_encode(data->inverter2setpoints.torquelimitnegative);
+            uint16_t torquelimitpositive = prv_ephorusinverter2setpoints_torquelimitpositive_encode(data->ephorusinverter2setpoints.torquelimitpositive);
+            uint16_t torquelimitnegative = prv_ephorusinverter2setpoints_torquelimitnegative_encode(data->ephorusinverter2setpoints.torquelimitnegative);
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter2setpoints.enableinverter, (uint8_t)(1)), 0u, 0x01U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter2setpoints.reseterror, (uint8_t)(1)), 1u, 0x02U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter2setpoints.ascallowed, (uint8_t)(1)), 2u, 0x04U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter2setpoints.currentcontrol, (uint8_t)(1)), 3u, 0x08U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter2setpoints.ackerr, (uint8_t)(1)), 4u, 0x10U);
-            speedsetpoint = (uint16_t)EAGLETRT_API_CLAMP(data->inverter2setpoints.speedsetpoint, (int16_t)(-32768), (int16_t)(32767));
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter2setpoints.enableinverter, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter2setpoints.reseterror, (uint8_t)(1)), 1u, 0x02U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter2setpoints.ascallowed, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter2setpoints.currentcontrol, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter2setpoints.ackerr, (uint8_t)(1)), 4u, 0x10U);
+            speedsetpoint = (uint16_t)EAGLETRT_API_CLAMP(data->ephorusinverter2setpoints.speedsetpoint, (int16_t)(-32768), (int16_t)(32767));
             dst_p[2] |= int_pack_left_shift_u16(speedsetpoint, 0U, 0xffU);
             dst_p[3] |= int_pack_right_shift_u16(speedsetpoint, 8U, 0xffU);
             dst_p[4] |= int_pack_left_shift_u16(torquelimitpositive, 0U, 0xffU);
             dst_p[5] |= int_pack_right_shift_u16(torquelimitpositive, 8U, 0xffU);
             dst_p[6] |= int_pack_left_shift_u16(torquelimitnegative, 0U, 0xffU);
             dst_p[7] |= int_pack_right_shift_u16(torquelimitnegative, 8U, 0xffU);
-            return can_inverters_byte_size_inverter2setpoints;
+            return can_inverters_byte_size_ephorusinverter2setpoints;
         }
 
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS: {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1SETPOINTS: {
             uint16_t speedsetpoint = {};
-            uint16_t torquelimitpositive = prv_inverter1setpoints_torquelimitpositive_encode(data->inverter1setpoints.torquelimitpositive);
-            uint16_t torquelimitnegative = prv_inverter1setpoints_torquelimitnegative_encode(data->inverter1setpoints.torquelimitnegative);
+            uint16_t torquelimitpositive = prv_ephorusinverter1setpoints_torquelimitpositive_encode(data->ephorusinverter1setpoints.torquelimitpositive);
+            uint16_t torquelimitnegative = prv_ephorusinverter1setpoints_torquelimitnegative_encode(data->ephorusinverter1setpoints.torquelimitnegative);
 
             memset(dst_p, 0, 8);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter1setpoints.enableinverter, (uint8_t)(1)), 0u, 0x01U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter1setpoints.reseterror, (uint8_t)(1)), 1u, 0x02U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter1setpoints.ascallowed, (uint8_t)(1)), 2u, 0x04U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter1setpoints.currentcontrol, (uint8_t)(1)), 3u, 0x08U);
-            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->inverter1setpoints.ackerr, (uint8_t)(1)), 4u, 0x10U);
-            speedsetpoint = (uint16_t)EAGLETRT_API_CLAMP(data->inverter1setpoints.speedsetpoint, (int16_t)(-32768), (int16_t)(32767));
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter1setpoints.enableinverter, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter1setpoints.reseterror, (uint8_t)(1)), 1u, 0x02U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter1setpoints.ascallowed, (uint8_t)(1)), 2u, 0x04U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter1setpoints.currentcontrol, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->ephorusinverter1setpoints.ackerr, (uint8_t)(1)), 4u, 0x10U);
+            speedsetpoint = (uint16_t)EAGLETRT_API_CLAMP(data->ephorusinverter1setpoints.speedsetpoint, (int16_t)(-32768), (int16_t)(32767));
             dst_p[2] |= int_pack_left_shift_u16(speedsetpoint, 0U, 0xffU);
             dst_p[3] |= int_pack_right_shift_u16(speedsetpoint, 8U, 0xffU);
             dst_p[4] |= int_pack_left_shift_u16(torquelimitpositive, 0U, 0xffU);
             dst_p[5] |= int_pack_right_shift_u16(torquelimitpositive, 8U, 0xffU);
             dst_p[6] |= int_pack_left_shift_u16(torquelimitnegative, 0U, 0xffU);
             dst_p[7] |= int_pack_right_shift_u16(torquelimitnegative, 8U, 0xffU);
-            return can_inverters_byte_size_inverter1setpoints;
+            return can_inverters_byte_size_ephorusinverter1setpoints;
         }
 
         default:
@@ -1597,63 +1597,63 @@ int can_inverters_api_deserialize_from_id(
 #endif // LIBCAN_TIMESTAMP
 ) {
     switch (message_id) {
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS: {
-            dst_p->generalerrorbits.err_controldisabled = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
-            dst_p->generalerrorbits.err_lv_supply = int_unpack_right_shift_u8(data[0], 1U, 0x02U);
-            dst_p->generalerrorbits.err_inverter1_2_dc_undervoltage = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
-            dst_p->generalerrorbits.err_inverter3_4_dc_undervoltage = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
-            dst_p->generalerrorbits.err_inverter1_2_dc_overvoltage = int_unpack_right_shift_u8(data[0], 4U, 0x10U);
-            dst_p->generalerrorbits.err_inverter3_4_dc_overvoltage = int_unpack_right_shift_u8(data[0], 5U, 0x20U);
-            dst_p->generalerrorbits.err_inverter1_timeout_comm = int_unpack_right_shift_u8(data[2], 4U, 0x10U);
-            dst_p->generalerrorbits.err_inverter2_timeout_comm = int_unpack_right_shift_u8(data[2], 5U, 0x20U);
-            dst_p->generalerrorbits.err_inverter3_timeout_comm = int_unpack_right_shift_u8(data[2], 6U, 0x40U);
-            dst_p->generalerrorbits.err_inverter4_timeout_comm = int_unpack_right_shift_u8(data[2], 7U, 0x80U);
-            dst_p->generalerrorbits.err_inverter1_disable_under_load = int_unpack_right_shift_u8(data[3], 0U, 0x01U);
-            dst_p->generalerrorbits.err_inverter2_disable_under_load = int_unpack_right_shift_u8(data[3], 1U, 0x02U);
-            dst_p->generalerrorbits.err_inverter3_disable_under_load = int_unpack_right_shift_u8(data[3], 2U, 0x04U);
-            dst_p->generalerrorbits.err_inverter4_disable_under_load = int_unpack_right_shift_u8(data[3], 3U, 0x08U);
-            dst_p->generalerrorbits.err_inverter1_position_sensor = int_unpack_right_shift_u8(data[3], 4U, 0x10U);
-            dst_p->generalerrorbits.err_inverter2_position_sensor = int_unpack_right_shift_u8(data[3], 5U, 0x20U);
-            dst_p->generalerrorbits.err_inverter3_position_sensor = int_unpack_right_shift_u8(data[3], 6U, 0x40U);
-            dst_p->generalerrorbits.err_inverter4_position_sensor = int_unpack_right_shift_u8(data[3], 7U, 0x80U);
-            dst_p->generalerrorbits.err_inverter1_motortemperature = int_unpack_right_shift_u8(data[4], 0U, 0x01U);
-            dst_p->generalerrorbits.err_inverter2_motortemperature = int_unpack_right_shift_u8(data[4], 1U, 0x02U);
-            dst_p->generalerrorbits.err_inverter3_motortemperature = int_unpack_right_shift_u8(data[4], 2U, 0x04U);
-            dst_p->generalerrorbits.err_inverter4_motortemperature = int_unpack_right_shift_u8(data[4], 3U, 0x08U);
-            dst_p->generalerrorbits.err_inverter1_overtemperature = int_unpack_right_shift_u8(data[4], 4U, 0x10U);
-            dst_p->generalerrorbits.err_inverter2_overtemperature = int_unpack_right_shift_u8(data[4], 5U, 0x20U);
-            dst_p->generalerrorbits.err_inverter3_overtemperature = int_unpack_right_shift_u8(data[4], 6U, 0x40U);
-            dst_p->generalerrorbits.err_inverter4_overtemperature = int_unpack_right_shift_u8(data[4], 7U, 0x80U);
-            dst_p->generalerrorbits.err_inverter1_overspeed = int_unpack_right_shift_u8(data[5], 0U, 0x01U);
-            dst_p->generalerrorbits.err_inverter2_overspeed = int_unpack_right_shift_u8(data[5], 1U, 0x02U);
-            dst_p->generalerrorbits.err_inverter3_overspeed = int_unpack_right_shift_u8(data[5], 2U, 0x04U);
-            dst_p->generalerrorbits.err_inverter4_overspeed = int_unpack_right_shift_u8(data[5], 3U, 0x08U);
-            dst_p->generalerrorbits.err_inverter1_controlerror = int_unpack_right_shift_u8(data[5], 4U, 0x10U);
-            dst_p->generalerrorbits.err_inverter2_controlerror = int_unpack_right_shift_u8(data[5], 5U, 0x20U);
-            dst_p->generalerrorbits.err_inverter3_controlerror = int_unpack_right_shift_u8(data[5], 6U, 0x40U);
-            dst_p->generalerrorbits.err_inverter4_controlerror = int_unpack_right_shift_u8(data[5], 7U, 0x80U);
-            dst_p->generalerrorbits.err_inverter1_overcurrent = int_unpack_right_shift_u8(data[6], 0U, 0x01U);
-            dst_p->generalerrorbits.err_inverter2_overcurrent = int_unpack_right_shift_u8(data[6], 1U, 0x02U);
-            dst_p->generalerrorbits.err_inverter3_overcurrent = int_unpack_right_shift_u8(data[6], 2U, 0x04U);
-            dst_p->generalerrorbits.err_inverter4_overcurrent = int_unpack_right_shift_u8(data[6], 3U, 0x08U);
-            dst_p->generalerrorbits.err_inverter1_short_circuit = int_unpack_right_shift_u8(data[6], 4U, 0x10U);
-            dst_p->generalerrorbits.err_inverter2_short_circuit = int_unpack_right_shift_u8(data[6], 5U, 0x20U);
-            dst_p->generalerrorbits.err_inverter3_short_circuit = int_unpack_right_shift_u8(data[6], 6U, 0x40U);
-            dst_p->generalerrorbits.err_inverter4_short_circuit = int_unpack_right_shift_u8(data[6], 7U, 0x80U);
-            dst_p->generalerrorbits.err_inverter1_sum_phase_currents = int_unpack_right_shift_u8(data[7], 0U, 0x01U);
-            dst_p->generalerrorbits.err_inverter2_sum_phase_currents = int_unpack_right_shift_u8(data[7], 1U, 0x02U);
-            dst_p->generalerrorbits.err_inverter3_sum_phase_currents = int_unpack_right_shift_u8(data[7], 2U, 0x04U);
-            dst_p->generalerrorbits.err_inverter4_sum_phase_currents = int_unpack_right_shift_u8(data[7], 3U, 0x08U);
-            dst_p->generalerrorbits.err_inverter1_internal_fault = int_unpack_right_shift_u8(data[7], 4U, 0x10U);
-            dst_p->generalerrorbits.err_inverter2_internal_fault = int_unpack_right_shift_u8(data[7], 5U, 0x20U);
-            dst_p->generalerrorbits.err_inverter3_internal_fault = int_unpack_right_shift_u8(data[7], 6U, 0x40U);
-            dst_p->generalerrorbits.err_inverter4_internal_fault = int_unpack_right_shift_u8(data[7], 7U, 0x80U);
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSERROR: {
+            dst_p->ephoruserror.controldisabled = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
+            dst_p->ephoruserror.lvsupply = int_unpack_right_shift_u8(data[0], 1U, 0x02U);
+            dst_p->ephoruserror.inverter12dcundervoltage = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
+            dst_p->ephoruserror.inverter34dcundervoltage = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
+            dst_p->ephoruserror.inverter12dcovervoltage = int_unpack_right_shift_u8(data[0], 4U, 0x10U);
+            dst_p->ephoruserror.inverter34dcovervoltage = int_unpack_right_shift_u8(data[0], 5U, 0x20U);
+            dst_p->ephoruserror.inverter1timeoutcomm = int_unpack_right_shift_u8(data[2], 4U, 0x10U);
+            dst_p->ephoruserror.inverter2timeoutcomm = int_unpack_right_shift_u8(data[2], 5U, 0x20U);
+            dst_p->ephoruserror.inverter3timeoutcomm = int_unpack_right_shift_u8(data[2], 6U, 0x40U);
+            dst_p->ephoruserror.inverter4timeoutcomm = int_unpack_right_shift_u8(data[2], 7U, 0x80U);
+            dst_p->ephoruserror.inverter1disableunderload = int_unpack_right_shift_u8(data[3], 0U, 0x01U);
+            dst_p->ephoruserror.inverter2disableunderload = int_unpack_right_shift_u8(data[3], 1U, 0x02U);
+            dst_p->ephoruserror.inverter3disableunderload = int_unpack_right_shift_u8(data[3], 2U, 0x04U);
+            dst_p->ephoruserror.inverter4disableunderload = int_unpack_right_shift_u8(data[3], 3U, 0x08U);
+            dst_p->ephoruserror.inverter1positionsensor = int_unpack_right_shift_u8(data[3], 4U, 0x10U);
+            dst_p->ephoruserror.inverter2positionsensor = int_unpack_right_shift_u8(data[3], 5U, 0x20U);
+            dst_p->ephoruserror.inverter3positionsensor = int_unpack_right_shift_u8(data[3], 6U, 0x40U);
+            dst_p->ephoruserror.inverter4positionsensor = int_unpack_right_shift_u8(data[3], 7U, 0x80U);
+            dst_p->ephoruserror.inverter1motortemperature = int_unpack_right_shift_u8(data[4], 0U, 0x01U);
+            dst_p->ephoruserror.inverter2motortemperature = int_unpack_right_shift_u8(data[4], 1U, 0x02U);
+            dst_p->ephoruserror.inverter3motortemperature = int_unpack_right_shift_u8(data[4], 2U, 0x04U);
+            dst_p->ephoruserror.inverter4motortemperature = int_unpack_right_shift_u8(data[4], 3U, 0x08U);
+            dst_p->ephoruserror.inverter1overtemperature = int_unpack_right_shift_u8(data[4], 4U, 0x10U);
+            dst_p->ephoruserror.inverter2overtemperature = int_unpack_right_shift_u8(data[4], 5U, 0x20U);
+            dst_p->ephoruserror.inverter3overtemperature = int_unpack_right_shift_u8(data[4], 6U, 0x40U);
+            dst_p->ephoruserror.inverter4overtemperature = int_unpack_right_shift_u8(data[4], 7U, 0x80U);
+            dst_p->ephoruserror.inverter1overspeed = int_unpack_right_shift_u8(data[5], 0U, 0x01U);
+            dst_p->ephoruserror.inverter2overspeed = int_unpack_right_shift_u8(data[5], 1U, 0x02U);
+            dst_p->ephoruserror.inverter3overspeed = int_unpack_right_shift_u8(data[5], 2U, 0x04U);
+            dst_p->ephoruserror.inverter4overspeed = int_unpack_right_shift_u8(data[5], 3U, 0x08U);
+            dst_p->ephoruserror.inverter1controlerror = int_unpack_right_shift_u8(data[5], 4U, 0x10U);
+            dst_p->ephoruserror.inverter2controlerror = int_unpack_right_shift_u8(data[5], 5U, 0x20U);
+            dst_p->ephoruserror.inverter3controlerror = int_unpack_right_shift_u8(data[5], 6U, 0x40U);
+            dst_p->ephoruserror.inverter4controlerror = int_unpack_right_shift_u8(data[5], 7U, 0x80U);
+            dst_p->ephoruserror.inverter1overcurrent = int_unpack_right_shift_u8(data[6], 0U, 0x01U);
+            dst_p->ephoruserror.inverter2overcurrent = int_unpack_right_shift_u8(data[6], 1U, 0x02U);
+            dst_p->ephoruserror.inverter3overcurrent = int_unpack_right_shift_u8(data[6], 2U, 0x04U);
+            dst_p->ephoruserror.inverter4overcurrent = int_unpack_right_shift_u8(data[6], 3U, 0x08U);
+            dst_p->ephoruserror.inverter1shortcircuit = int_unpack_right_shift_u8(data[6], 4U, 0x10U);
+            dst_p->ephoruserror.inverter2shortcircuit = int_unpack_right_shift_u8(data[6], 5U, 0x20U);
+            dst_p->ephoruserror.inverter3shortcircuit = int_unpack_right_shift_u8(data[6], 6U, 0x40U);
+            dst_p->ephoruserror.inverter4shortcircuit = int_unpack_right_shift_u8(data[6], 7U, 0x80U);
+            dst_p->ephoruserror.inverter1sumphasecurrents = int_unpack_right_shift_u8(data[7], 0U, 0x01U);
+            dst_p->ephoruserror.inverter2sumphasecurrents = int_unpack_right_shift_u8(data[7], 1U, 0x02U);
+            dst_p->ephoruserror.inverter3sumphasecurrents = int_unpack_right_shift_u8(data[7], 2U, 0x04U);
+            dst_p->ephoruserror.inverter4sumphasecurrents = int_unpack_right_shift_u8(data[7], 3U, 0x08U);
+            dst_p->ephoruserror.inverter1internalfault = int_unpack_right_shift_u8(data[7], 4U, 0x10U);
+            dst_p->ephoruserror.inverter2internalfault = int_unpack_right_shift_u8(data[7], 5U, 0x20U);
+            dst_p->ephoruserror.inverter3internalfault = int_unpack_right_shift_u8(data[7], 6U, 0x40U);
+            dst_p->ephoruserror.inverter4internalfault = int_unpack_right_shift_u8(data[7], 7U, 0x80U);
 #ifdef LIBCAN_TIMESTAMP
-            dst_p->generalerrorbits.timestamp = timestamp;
+            dst_p->ephoruserror.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB: {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYB: {
             uint16_t idsetpoint_raw = {};
             uint16_t idactual_raw = {};
             uint16_t iqsetpoint_raw = {};
@@ -1661,25 +1661,25 @@ int can_inverters_api_deserialize_from_id(
             uint16_t speedactual_raw = {};
             idsetpoint_raw |= int_unpack_right_shift_u16(data[0], 0U, 0xffU);
             idsetpoint_raw |= int_unpack_left_shift_u16(data[1], 8U, 0x0fU);
-            dst_p->inverter4outboundb.idsetpoint = prv_inverter4outboundb_idsetpoint_decode(idsetpoint_raw);
+            dst_p->ephorusinverter4telemetryb.idsetpoint = prv_ephorusinverter4telemetryb_idsetpoint_decode(idsetpoint_raw);
             idactual_raw |= int_unpack_right_shift_u16(data[1], 4U, 0xf0U);
             idactual_raw |= int_unpack_left_shift_u16(data[2], 4U, 0xffU);
-            dst_p->inverter4outboundb.idactual = prv_inverter4outboundb_idactual_decode(idactual_raw);
+            dst_p->ephorusinverter4telemetryb.idactual = prv_ephorusinverter4telemetryb_idactual_decode(idactual_raw);
             iqsetpoint_raw |= int_unpack_right_shift_u16(data[3], 0U, 0xffU);
             iqsetpoint_raw |= int_unpack_left_shift_u16(data[4], 8U, 0x0fU);
-            dst_p->inverter4outboundb.iqsetpoint = prv_inverter4outboundb_iqsetpoint_decode(iqsetpoint_raw);
+            dst_p->ephorusinverter4telemetryb.iqsetpoint = prv_ephorusinverter4telemetryb_iqsetpoint_decode(iqsetpoint_raw);
             iqactual_raw |= int_unpack_right_shift_u16(data[4], 4U, 0xf0U);
             iqactual_raw |= int_unpack_left_shift_u16(data[5], 4U, 0xffU);
-            dst_p->inverter4outboundb.iqactual = prv_inverter4outboundb_iqactual_decode(iqactual_raw);
+            dst_p->ephorusinverter4telemetryb.iqactual = prv_ephorusinverter4telemetryb_iqactual_decode(iqactual_raw);
             speedactual_raw |= int_unpack_right_shift_u16(data[6], 0U, 0xffU);
             speedactual_raw |= int_unpack_left_shift_u16(data[7], 8U, 0xffU);
-            dst_p->inverter4outboundb.speedactual = (int16_t)speedactual_raw;
+            dst_p->ephorusinverter4telemetryb.speedactual = (int16_t)speedactual_raw;
 #ifdef LIBCAN_TIMESTAMP
-            dst_p->inverter4outboundb.timestamp = timestamp;
+            dst_p->ephorusinverter4telemetryb.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB: {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3TELEMETRYB: {
             uint16_t idsetpoint_raw = {};
             uint16_t idactual_raw = {};
             uint16_t iqsetpoint_raw = {};
@@ -1687,25 +1687,25 @@ int can_inverters_api_deserialize_from_id(
             uint16_t speedactual_raw = {};
             idsetpoint_raw |= int_unpack_right_shift_u16(data[0], 0U, 0xffU);
             idsetpoint_raw |= int_unpack_left_shift_u16(data[1], 8U, 0x0fU);
-            dst_p->inverter3outboundb.idsetpoint = prv_inverter3outboundb_idsetpoint_decode(idsetpoint_raw);
+            dst_p->ephorusinverter3telemetryb.idsetpoint = prv_ephorusinverter3telemetryb_idsetpoint_decode(idsetpoint_raw);
             idactual_raw |= int_unpack_right_shift_u16(data[1], 4U, 0xf0U);
             idactual_raw |= int_unpack_left_shift_u16(data[2], 4U, 0xffU);
-            dst_p->inverter3outboundb.idactual = prv_inverter3outboundb_idactual_decode(idactual_raw);
+            dst_p->ephorusinverter3telemetryb.idactual = prv_ephorusinverter3telemetryb_idactual_decode(idactual_raw);
             iqsetpoint_raw |= int_unpack_right_shift_u16(data[3], 0U, 0xffU);
             iqsetpoint_raw |= int_unpack_left_shift_u16(data[4], 8U, 0x0fU);
-            dst_p->inverter3outboundb.iqsetpoint = prv_inverter3outboundb_iqsetpoint_decode(iqsetpoint_raw);
+            dst_p->ephorusinverter3telemetryb.iqsetpoint = prv_ephorusinverter3telemetryb_iqsetpoint_decode(iqsetpoint_raw);
             iqactual_raw |= int_unpack_right_shift_u16(data[4], 4U, 0xf0U);
             iqactual_raw |= int_unpack_left_shift_u16(data[5], 4U, 0xffU);
-            dst_p->inverter3outboundb.iqactual = prv_inverter3outboundb_iqactual_decode(iqactual_raw);
+            dst_p->ephorusinverter3telemetryb.iqactual = prv_ephorusinverter3telemetryb_iqactual_decode(iqactual_raw);
             speedactual_raw |= int_unpack_right_shift_u16(data[6], 0U, 0xffU);
             speedactual_raw |= int_unpack_left_shift_u16(data[7], 8U, 0xffU);
-            dst_p->inverter3outboundb.speedactual = (int16_t)speedactual_raw;
+            dst_p->ephorusinverter3telemetryb.speedactual = (int16_t)speedactual_raw;
 #ifdef LIBCAN_TIMESTAMP
-            dst_p->inverter3outboundb.timestamp = timestamp;
+            dst_p->ephorusinverter3telemetryb.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB: {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2TELEMETRYB: {
             uint16_t idsetpoint_raw = {};
             uint16_t idactual_raw = {};
             uint16_t iqsetpoint_raw = {};
@@ -1713,134 +1713,134 @@ int can_inverters_api_deserialize_from_id(
             uint16_t speedactual_raw = {};
             idsetpoint_raw |= int_unpack_right_shift_u16(data[0], 0U, 0xffU);
             idsetpoint_raw |= int_unpack_left_shift_u16(data[1], 8U, 0x0fU);
-            dst_p->inverter2outboundb.idsetpoint = prv_inverter2outboundb_idsetpoint_decode(idsetpoint_raw);
+            dst_p->ephorusinverter2telemetryb.idsetpoint = prv_ephorusinverter2telemetryb_idsetpoint_decode(idsetpoint_raw);
             idactual_raw |= int_unpack_right_shift_u16(data[1], 4U, 0xf0U);
             idactual_raw |= int_unpack_left_shift_u16(data[2], 4U, 0xffU);
-            dst_p->inverter2outboundb.idactual = prv_inverter2outboundb_idactual_decode(idactual_raw);
+            dst_p->ephorusinverter2telemetryb.idactual = prv_ephorusinverter2telemetryb_idactual_decode(idactual_raw);
             iqsetpoint_raw |= int_unpack_right_shift_u16(data[3], 0U, 0xffU);
             iqsetpoint_raw |= int_unpack_left_shift_u16(data[4], 8U, 0x0fU);
-            dst_p->inverter2outboundb.iqsetpoint = prv_inverter2outboundb_iqsetpoint_decode(iqsetpoint_raw);
+            dst_p->ephorusinverter2telemetryb.iqsetpoint = prv_ephorusinverter2telemetryb_iqsetpoint_decode(iqsetpoint_raw);
             iqactual_raw |= int_unpack_right_shift_u16(data[4], 4U, 0xf0U);
             iqactual_raw |= int_unpack_left_shift_u16(data[5], 4U, 0xffU);
-            dst_p->inverter2outboundb.iqactual = prv_inverter2outboundb_iqactual_decode(iqactual_raw);
+            dst_p->ephorusinverter2telemetryb.iqactual = prv_ephorusinverter2telemetryb_iqactual_decode(iqactual_raw);
             speedactual_raw |= int_unpack_right_shift_u16(data[6], 0U, 0xffU);
             speedactual_raw |= int_unpack_left_shift_u16(data[7], 8U, 0xffU);
-            dst_p->inverter2outboundb.speedactual = (int16_t)speedactual_raw;
+            dst_p->ephorusinverter2telemetryb.speedactual = (int16_t)speedactual_raw;
 #ifdef LIBCAN_TIMESTAMP
-            dst_p->inverter2outboundb.timestamp = timestamp;
+            dst_p->ephorusinverter2telemetryb.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA: {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYA: {
             uint16_t torqueactual_raw = {};
             uint16_t torquesetpoint_raw = {};
             uint16_t temperaturemotor_raw = {};
-            dst_p->inverter4outbounda.inverterstate = int_unpack_right_shift_u8(data[0], 0U, 0x03U);
-            dst_p->inverter4outbounda.inverterready = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
-            dst_p->inverter4outbounda.deratingindication = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
+            dst_p->ephorusinverter4telemetrya.inverterstate = int_unpack_right_shift_u8(data[0], 0U, 0x03U);
+            dst_p->ephorusinverter4telemetrya.inverterready = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
+            dst_p->ephorusinverter4telemetrya.deratingindication = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
             uint16_t deratingcurrent_raw = {};
             deratingcurrent_raw |= int_unpack_right_shift_u16(data[0], 4U, 0xf0U);
             deratingcurrent_raw |= int_unpack_left_shift_u16(data[1], 4U, 0xffU);
-            dst_p->inverter4outbounda.deratingcurrent = prv_inverter4outbounda_deratingcurrent_decode(deratingcurrent_raw);
+            dst_p->ephorusinverter4telemetrya.deratingcurrent = prv_ephorusinverter4telemetrya_deratingcurrent_decode(deratingcurrent_raw);
             torqueactual_raw |= int_unpack_right_shift_u16(data[2], 0U, 0xffU);
             torqueactual_raw |= int_unpack_left_shift_u16(data[3], 8U, 0x0fU);
-            dst_p->inverter4outbounda.torqueactual = prv_inverter4outbounda_torqueactual_decode(torqueactual_raw);
+            dst_p->ephorusinverter4telemetrya.torqueactual = prv_ephorusinverter4telemetrya_torqueactual_decode(torqueactual_raw);
             torquesetpoint_raw |= int_unpack_right_shift_u16(data[3], 4U, 0xf0U);
             torquesetpoint_raw |= int_unpack_left_shift_u16(data[4], 4U, 0xffU);
-            dst_p->inverter4outbounda.torquesetpoint = prv_inverter4outbounda_torquesetpoint_decode(torquesetpoint_raw);
+            dst_p->ephorusinverter4telemetrya.torquesetpoint = prv_ephorusinverter4telemetrya_torquesetpoint_decode(torquesetpoint_raw);
             temperaturemotor_raw |= int_unpack_right_shift_u16(data[5], 0U, 0xffU);
             temperaturemotor_raw |= int_unpack_left_shift_u16(data[6], 8U, 0x0fU);
-            dst_p->inverter4outbounda.temperaturemotor = prv_inverter4outbounda_temperaturemotor_decode(temperaturemotor_raw);
+            dst_p->ephorusinverter4telemetrya.temperaturemotor = prv_ephorusinverter4telemetrya_temperaturemotor_decode(temperaturemotor_raw);
             uint16_t temperaturepowerswitches_raw = {};
             temperaturepowerswitches_raw |= int_unpack_right_shift_u16(data[6], 4U, 0xf0U);
             temperaturepowerswitches_raw |= int_unpack_left_shift_u16(data[7], 4U, 0xffU);
-            dst_p->inverter4outbounda.temperaturepowerswitches = prv_inverter4outbounda_temperaturepowerswitches_decode(temperaturepowerswitches_raw);
+            dst_p->ephorusinverter4telemetrya.temperaturepowerswitches = prv_ephorusinverter4telemetrya_temperaturepowerswitches_decode(temperaturepowerswitches_raw);
 #ifdef LIBCAN_TIMESTAMP
-            dst_p->inverter4outbounda.timestamp = timestamp;
+            dst_p->ephorusinverter4telemetrya.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA: {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3TELEMETRYA: {
             uint16_t torqueactual_raw = {};
             uint16_t torquesetpoint_raw = {};
             uint16_t temperaturemotor_raw = {};
-            dst_p->inverter3outbounda.inverterstate = int_unpack_right_shift_u8(data[0], 0U, 0x03U);
-            dst_p->inverter3outbounda.inverterready = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
-            dst_p->inverter3outbounda.deratingindication = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
+            dst_p->ephorusinverter3telemetrya.inverterstate = int_unpack_right_shift_u8(data[0], 0U, 0x03U);
+            dst_p->ephorusinverter3telemetrya.inverterready = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
+            dst_p->ephorusinverter3telemetrya.deratingindication = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
             uint16_t deratingcurrent_raw = {};
             deratingcurrent_raw |= int_unpack_right_shift_u16(data[0], 4U, 0xf0U);
             deratingcurrent_raw |= int_unpack_left_shift_u16(data[1], 4U, 0xffU);
-            dst_p->inverter3outbounda.deratingcurrent = prv_inverter3outbounda_deratingcurrent_decode(deratingcurrent_raw);
+            dst_p->ephorusinverter3telemetrya.deratingcurrent = prv_ephorusinverter3telemetrya_deratingcurrent_decode(deratingcurrent_raw);
             torqueactual_raw |= int_unpack_right_shift_u16(data[2], 0U, 0xffU);
             torqueactual_raw |= int_unpack_left_shift_u16(data[3], 8U, 0x0fU);
-            dst_p->inverter3outbounda.torqueactual = prv_inverter3outbounda_torqueactual_decode(torqueactual_raw);
+            dst_p->ephorusinverter3telemetrya.torqueactual = prv_ephorusinverter3telemetrya_torqueactual_decode(torqueactual_raw);
             torquesetpoint_raw |= int_unpack_right_shift_u16(data[3], 4U, 0xf0U);
             torquesetpoint_raw |= int_unpack_left_shift_u16(data[4], 4U, 0xffU);
-            dst_p->inverter3outbounda.torquesetpoint = prv_inverter3outbounda_torquesetpoint_decode(torquesetpoint_raw);
+            dst_p->ephorusinverter3telemetrya.torquesetpoint = prv_ephorusinverter3telemetrya_torquesetpoint_decode(torquesetpoint_raw);
             temperaturemotor_raw |= int_unpack_right_shift_u16(data[5], 0U, 0xffU);
             temperaturemotor_raw |= int_unpack_left_shift_u16(data[6], 8U, 0x0fU);
-            dst_p->inverter3outbounda.temperaturemotor = prv_inverter3outbounda_temperaturemotor_decode(temperaturemotor_raw);
+            dst_p->ephorusinverter3telemetrya.temperaturemotor = prv_ephorusinverter3telemetrya_temperaturemotor_decode(temperaturemotor_raw);
             uint16_t temperaturepowerswitches_raw = {};
             temperaturepowerswitches_raw |= int_unpack_right_shift_u16(data[6], 4U, 0xf0U);
             temperaturepowerswitches_raw |= int_unpack_left_shift_u16(data[7], 4U, 0xffU);
-            dst_p->inverter3outbounda.temperaturepowerswitches = prv_inverter3outbounda_temperaturepowerswitches_decode(temperaturepowerswitches_raw);
+            dst_p->ephorusinverter3telemetrya.temperaturepowerswitches = prv_ephorusinverter3telemetrya_temperaturepowerswitches_decode(temperaturepowerswitches_raw);
 #ifdef LIBCAN_TIMESTAMP
-            dst_p->inverter3outbounda.timestamp = timestamp;
+            dst_p->ephorusinverter3telemetrya.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA: {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2TELEMETRYA: {
             uint16_t torqueactual_raw = {};
             uint16_t torquesetpoint_raw = {};
             uint16_t temperaturemotor_raw = {};
-            dst_p->inverter2outbounda.inverterstate = int_unpack_right_shift_u8(data[0], 0U, 0x03U);
-            dst_p->inverter2outbounda.inverterready = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
-            dst_p->inverter2outbounda.deratingindication = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
+            dst_p->ephorusinverter2telemetrya.inverterstate = int_unpack_right_shift_u8(data[0], 0U, 0x03U);
+            dst_p->ephorusinverter2telemetrya.inverterready = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
+            dst_p->ephorusinverter2telemetrya.deratingindication = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
             uint16_t deratingcurrent_raw = {};
             deratingcurrent_raw |= int_unpack_right_shift_u16(data[0], 4U, 0xf0U);
             deratingcurrent_raw |= int_unpack_left_shift_u16(data[1], 4U, 0xffU);
-            dst_p->inverter2outbounda.deratingcurrent = prv_inverter2outbounda_deratingcurrent_decode(deratingcurrent_raw);
+            dst_p->ephorusinverter2telemetrya.deratingcurrent = prv_ephorusinverter2telemetrya_deratingcurrent_decode(deratingcurrent_raw);
             torqueactual_raw |= int_unpack_right_shift_u16(data[2], 0U, 0xffU);
             torqueactual_raw |= int_unpack_left_shift_u16(data[3], 8U, 0x0fU);
-            dst_p->inverter2outbounda.torqueactual = prv_inverter2outbounda_torqueactual_decode(torqueactual_raw);
+            dst_p->ephorusinverter2telemetrya.torqueactual = prv_ephorusinverter2telemetrya_torqueactual_decode(torqueactual_raw);
             torquesetpoint_raw |= int_unpack_right_shift_u16(data[3], 4U, 0xf0U);
             torquesetpoint_raw |= int_unpack_left_shift_u16(data[4], 4U, 0xffU);
-            dst_p->inverter2outbounda.torquesetpoint = prv_inverter2outbounda_torquesetpoint_decode(torquesetpoint_raw);
+            dst_p->ephorusinverter2telemetrya.torquesetpoint = prv_ephorusinverter2telemetrya_torquesetpoint_decode(torquesetpoint_raw);
             temperaturemotor_raw |= int_unpack_right_shift_u16(data[5], 0U, 0xffU);
             temperaturemotor_raw |= int_unpack_left_shift_u16(data[6], 8U, 0x0fU);
-            dst_p->inverter2outbounda.temperaturemotor = prv_inverter2outbounda_temperaturemotor_decode(temperaturemotor_raw);
+            dst_p->ephorusinverter2telemetrya.temperaturemotor = prv_ephorusinverter2telemetrya_temperaturemotor_decode(temperaturemotor_raw);
             uint16_t temperaturepowerswitches_raw = {};
             temperaturepowerswitches_raw |= int_unpack_right_shift_u16(data[6], 4U, 0xf0U);
             temperaturepowerswitches_raw |= int_unpack_left_shift_u16(data[7], 4U, 0xffU);
-            dst_p->inverter2outbounda.temperaturepowerswitches = prv_inverter2outbounda_temperaturepowerswitches_decode(temperaturepowerswitches_raw);
+            dst_p->ephorusinverter2telemetrya.temperaturepowerswitches = prv_ephorusinverter2telemetrya_temperaturepowerswitches_decode(temperaturepowerswitches_raw);
 #ifdef LIBCAN_TIMESTAMP
-            dst_p->inverter2outbounda.timestamp = timestamp;
+            dst_p->ephorusinverter2telemetrya.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND: {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSTELEMETRY: {
             uint16_t dclinkvoltage12actual_raw = {};
             dclinkvoltage12actual_raw |= int_unpack_right_shift_u16(data[0], 0U, 0xffU);
             dclinkvoltage12actual_raw |= int_unpack_left_shift_u16(data[1], 8U, 0xffU);
-            dst_p->generaloutbound.dclinkvoltage12actual = prv_generaloutbound_dclinkvoltage12actual_decode(dclinkvoltage12actual_raw);
+            dst_p->ephorustelemetry.dclinkvoltage12actual = prv_ephorustelemetry_dclinkvoltage12actual_decode(dclinkvoltage12actual_raw);
             uint16_t dclinkvoltage34actual_raw = {};
             dclinkvoltage34actual_raw |= int_unpack_right_shift_u16(data[2], 0U, 0xffU);
             dclinkvoltage34actual_raw |= int_unpack_left_shift_u16(data[3], 8U, 0xffU);
-            dst_p->generaloutbound.dclinkvoltage34actual = prv_generaloutbound_dclinkvoltage34actual_decode(dclinkvoltage34actual_raw);
+            dst_p->ephorustelemetry.dclinkvoltage34actual = prv_ephorustelemetry_dclinkvoltage34actual_decode(dclinkvoltage34actual_raw);
             uint16_t switchingfrequency_raw = {};
             switchingfrequency_raw |= int_unpack_right_shift_u16(data[4], 0U, 0xffU);
             switchingfrequency_raw |= int_unpack_left_shift_u16(data[5], 8U, 0xffU);
-            dst_p->generaloutbound.switchingfrequency = prv_generaloutbound_switchingfrequency_decode(switchingfrequency_raw);
-            dst_p->generaloutbound.dclinkgood12 = int_unpack_right_shift_u8(data[6], 0U, 0x01U);
-            dst_p->generaloutbound.dclinkgood34 = int_unpack_right_shift_u8(data[6], 1U, 0x02U);
-            dst_p->generaloutbound.mirrorcontrolenable = int_unpack_right_shift_u8(data[6], 2U, 0x04U);
-            dst_p->generaloutbound.mirrorcontroldisable = int_unpack_right_shift_u8(data[6], 3U, 0x08U);
+            dst_p->ephorustelemetry.switchingfrequency = prv_ephorustelemetry_switchingfrequency_decode(switchingfrequency_raw);
+            dst_p->ephorustelemetry.dclinkgood12 = int_unpack_right_shift_u8(data[6], 0U, 0x01U);
+            dst_p->ephorustelemetry.dclinkgood34 = int_unpack_right_shift_u8(data[6], 1U, 0x02U);
+            dst_p->ephorustelemetry.mirrorcontrolenable = int_unpack_right_shift_u8(data[6], 2U, 0x04U);
+            dst_p->ephorustelemetry.mirrorcontroldisable = int_unpack_right_shift_u8(data[6], 3U, 0x08U);
 #ifdef LIBCAN_TIMESTAMP
-            dst_p->generaloutbound.timestamp = timestamp;
+            dst_p->ephorustelemetry.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB: {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYB: {
             uint16_t idsetpoint_raw = {};
             uint16_t idactual_raw = {};
             uint16_t iqsetpoint_raw = {};
@@ -1848,142 +1848,142 @@ int can_inverters_api_deserialize_from_id(
             uint16_t speedactual_raw = {};
             idsetpoint_raw |= int_unpack_right_shift_u16(data[0], 0U, 0xffU);
             idsetpoint_raw |= int_unpack_left_shift_u16(data[1], 8U, 0x0fU);
-            dst_p->inverter1outboundb.idsetpoint = prv_inverter1outboundb_idsetpoint_decode(idsetpoint_raw);
+            dst_p->ephorusinverter1telemetryb.idsetpoint = prv_ephorusinverter1telemetryb_idsetpoint_decode(idsetpoint_raw);
             idactual_raw |= int_unpack_right_shift_u16(data[1], 4U, 0xf0U);
             idactual_raw |= int_unpack_left_shift_u16(data[2], 4U, 0xffU);
-            dst_p->inverter1outboundb.idactual = prv_inverter1outboundb_idactual_decode(idactual_raw);
+            dst_p->ephorusinverter1telemetryb.idactual = prv_ephorusinverter1telemetryb_idactual_decode(idactual_raw);
             iqsetpoint_raw |= int_unpack_right_shift_u16(data[3], 0U, 0xffU);
             iqsetpoint_raw |= int_unpack_left_shift_u16(data[4], 8U, 0x0fU);
-            dst_p->inverter1outboundb.iqsetpoint = prv_inverter1outboundb_iqsetpoint_decode(iqsetpoint_raw);
+            dst_p->ephorusinverter1telemetryb.iqsetpoint = prv_ephorusinverter1telemetryb_iqsetpoint_decode(iqsetpoint_raw);
             iqactual_raw |= int_unpack_right_shift_u16(data[4], 4U, 0xf0U);
             iqactual_raw |= int_unpack_left_shift_u16(data[5], 4U, 0xffU);
-            dst_p->inverter1outboundb.iqactual = prv_inverter1outboundb_iqactual_decode(iqactual_raw);
+            dst_p->ephorusinverter1telemetryb.iqactual = prv_ephorusinverter1telemetryb_iqactual_decode(iqactual_raw);
             speedactual_raw |= int_unpack_right_shift_u16(data[6], 0U, 0xffU);
             speedactual_raw |= int_unpack_left_shift_u16(data[7], 8U, 0xffU);
-            dst_p->inverter1outboundb.speedactual = (int16_t)speedactual_raw;
+            dst_p->ephorusinverter1telemetryb.speedactual = (int16_t)speedactual_raw;
 #ifdef LIBCAN_TIMESTAMP
-            dst_p->inverter1outboundb.timestamp = timestamp;
+            dst_p->ephorusinverter1telemetryb.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA: {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYA: {
             uint16_t torqueactual_raw = {};
             uint16_t torquesetpoint_raw = {};
             uint16_t temperaturemotor_raw = {};
-            dst_p->inverter1outbounda.inverterstate = int_unpack_right_shift_u8(data[0], 0U, 0x03U);
-            dst_p->inverter1outbounda.inverterready = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
-            dst_p->inverter1outbounda.deratingindication = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
+            dst_p->ephorusinverter1telemetrya.inverterstate = int_unpack_right_shift_u8(data[0], 0U, 0x03U);
+            dst_p->ephorusinverter1telemetrya.inverterready = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
+            dst_p->ephorusinverter1telemetrya.deratingindication = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
             uint16_t deratingcurrent_raw = {};
             deratingcurrent_raw |= int_unpack_right_shift_u16(data[0], 4U, 0xf0U);
             deratingcurrent_raw |= int_unpack_left_shift_u16(data[1], 4U, 0xffU);
-            dst_p->inverter1outbounda.deratingcurrent = prv_inverter1outbounda_deratingcurrent_decode(deratingcurrent_raw);
+            dst_p->ephorusinverter1telemetrya.deratingcurrent = prv_ephorusinverter1telemetrya_deratingcurrent_decode(deratingcurrent_raw);
             torqueactual_raw |= int_unpack_right_shift_u16(data[2], 0U, 0xffU);
             torqueactual_raw |= int_unpack_left_shift_u16(data[3], 8U, 0x0fU);
-            dst_p->inverter1outbounda.torqueactual = prv_inverter1outbounda_torqueactual_decode(torqueactual_raw);
+            dst_p->ephorusinverter1telemetrya.torqueactual = prv_ephorusinverter1telemetrya_torqueactual_decode(torqueactual_raw);
             torquesetpoint_raw |= int_unpack_right_shift_u16(data[3], 4U, 0xf0U);
             torquesetpoint_raw |= int_unpack_left_shift_u16(data[4], 4U, 0xffU);
-            dst_p->inverter1outbounda.torquesetpoint = prv_inverter1outbounda_torquesetpoint_decode(torquesetpoint_raw);
+            dst_p->ephorusinverter1telemetrya.torquesetpoint = prv_ephorusinverter1telemetrya_torquesetpoint_decode(torquesetpoint_raw);
             temperaturemotor_raw |= int_unpack_right_shift_u16(data[5], 0U, 0xffU);
             temperaturemotor_raw |= int_unpack_left_shift_u16(data[6], 8U, 0x0fU);
-            dst_p->inverter1outbounda.temperaturemotor = prv_inverter1outbounda_temperaturemotor_decode(temperaturemotor_raw);
+            dst_p->ephorusinverter1telemetrya.temperaturemotor = prv_ephorusinverter1telemetrya_temperaturemotor_decode(temperaturemotor_raw);
             uint16_t temperaturepowerswitches_raw = {};
             temperaturepowerswitches_raw |= int_unpack_right_shift_u16(data[6], 4U, 0xf0U);
             temperaturepowerswitches_raw |= int_unpack_left_shift_u16(data[7], 4U, 0xffU);
-            dst_p->inverter1outbounda.temperaturepowerswitches = prv_inverter1outbounda_temperaturepowerswitches_decode(temperaturepowerswitches_raw);
+            dst_p->ephorusinverter1telemetrya.temperaturepowerswitches = prv_ephorusinverter1telemetrya_temperaturepowerswitches_decode(temperaturepowerswitches_raw);
 #ifdef LIBCAN_TIMESTAMP
-            dst_p->inverter1outbounda.timestamp = timestamp;
+            dst_p->ephorusinverter1telemetrya.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS: {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4SETPOINTS: {
             uint16_t speedsetpoint_raw = {};
             uint16_t torquelimitpositive_raw = {};
             uint16_t torquelimitnegative_raw = {};
-            dst_p->inverter4setpoints.enableinverter = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
-            dst_p->inverter4setpoints.reseterror = int_unpack_right_shift_u8(data[0], 1U, 0x02U);
-            dst_p->inverter4setpoints.ascallowed = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
-            dst_p->inverter4setpoints.currentcontrol = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
-            dst_p->inverter4setpoints.ackerr = int_unpack_right_shift_u8(data[0], 4U, 0x10U);
+            dst_p->ephorusinverter4setpoints.enableinverter = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
+            dst_p->ephorusinverter4setpoints.reseterror = int_unpack_right_shift_u8(data[0], 1U, 0x02U);
+            dst_p->ephorusinverter4setpoints.ascallowed = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
+            dst_p->ephorusinverter4setpoints.currentcontrol = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
+            dst_p->ephorusinverter4setpoints.ackerr = int_unpack_right_shift_u8(data[0], 4U, 0x10U);
             speedsetpoint_raw |= int_unpack_right_shift_u16(data[2], 0U, 0xffU);
             speedsetpoint_raw |= int_unpack_left_shift_u16(data[3], 8U, 0xffU);
-            dst_p->inverter4setpoints.speedsetpoint = (int16_t)speedsetpoint_raw;
+            dst_p->ephorusinverter4setpoints.speedsetpoint = (int16_t)speedsetpoint_raw;
             torquelimitpositive_raw |= int_unpack_right_shift_u16(data[4], 0U, 0xffU);
             torquelimitpositive_raw |= int_unpack_left_shift_u16(data[5], 8U, 0xffU);
-            dst_p->inverter4setpoints.torquelimitpositive = prv_inverter4setpoints_torquelimitpositive_decode(torquelimitpositive_raw);
+            dst_p->ephorusinverter4setpoints.torquelimitpositive = prv_ephorusinverter4setpoints_torquelimitpositive_decode(torquelimitpositive_raw);
             torquelimitnegative_raw |= int_unpack_right_shift_u16(data[6], 0U, 0xffU);
             torquelimitnegative_raw |= int_unpack_left_shift_u16(data[7], 8U, 0xffU);
-            dst_p->inverter4setpoints.torquelimitnegative = prv_inverter4setpoints_torquelimitnegative_decode(torquelimitnegative_raw);
+            dst_p->ephorusinverter4setpoints.torquelimitnegative = prv_ephorusinverter4setpoints_torquelimitnegative_decode(torquelimitnegative_raw);
 #ifdef LIBCAN_TIMESTAMP
-            dst_p->inverter4setpoints.timestamp = timestamp;
+            dst_p->ephorusinverter4setpoints.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS: {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3SETPOINTS: {
             uint16_t speedsetpoint_raw = {};
             uint16_t torquelimitpositive_raw = {};
             uint16_t torquelimitnegative_raw = {};
-            dst_p->inverter3setpoints.enableinverter = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
-            dst_p->inverter3setpoints.reseterror = int_unpack_right_shift_u8(data[0], 1U, 0x02U);
-            dst_p->inverter3setpoints.ascallowed = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
-            dst_p->inverter3setpoints.currentcontrol = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
-            dst_p->inverter3setpoints.ackerr = int_unpack_right_shift_u8(data[0], 4U, 0x10U);
+            dst_p->ephorusinverter3setpoints.enableinverter = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
+            dst_p->ephorusinverter3setpoints.reseterror = int_unpack_right_shift_u8(data[0], 1U, 0x02U);
+            dst_p->ephorusinverter3setpoints.ascallowed = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
+            dst_p->ephorusinverter3setpoints.currentcontrol = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
+            dst_p->ephorusinverter3setpoints.ackerr = int_unpack_right_shift_u8(data[0], 4U, 0x10U);
             speedsetpoint_raw |= int_unpack_right_shift_u16(data[2], 0U, 0xffU);
             speedsetpoint_raw |= int_unpack_left_shift_u16(data[3], 8U, 0xffU);
-            dst_p->inverter3setpoints.speedsetpoint = (int16_t)speedsetpoint_raw;
+            dst_p->ephorusinverter3setpoints.speedsetpoint = (int16_t)speedsetpoint_raw;
             torquelimitpositive_raw |= int_unpack_right_shift_u16(data[4], 0U, 0xffU);
             torquelimitpositive_raw |= int_unpack_left_shift_u16(data[5], 8U, 0xffU);
-            dst_p->inverter3setpoints.torquelimitpositive = prv_inverter3setpoints_torquelimitpositive_decode(torquelimitpositive_raw);
+            dst_p->ephorusinverter3setpoints.torquelimitpositive = prv_ephorusinverter3setpoints_torquelimitpositive_decode(torquelimitpositive_raw);
             torquelimitnegative_raw |= int_unpack_right_shift_u16(data[6], 0U, 0xffU);
             torquelimitnegative_raw |= int_unpack_left_shift_u16(data[7], 8U, 0xffU);
-            dst_p->inverter3setpoints.torquelimitnegative = prv_inverter3setpoints_torquelimitnegative_decode(torquelimitnegative_raw);
+            dst_p->ephorusinverter3setpoints.torquelimitnegative = prv_ephorusinverter3setpoints_torquelimitnegative_decode(torquelimitnegative_raw);
 #ifdef LIBCAN_TIMESTAMP
-            dst_p->inverter3setpoints.timestamp = timestamp;
+            dst_p->ephorusinverter3setpoints.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS: {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2SETPOINTS: {
             uint16_t speedsetpoint_raw = {};
             uint16_t torquelimitpositive_raw = {};
             uint16_t torquelimitnegative_raw = {};
-            dst_p->inverter2setpoints.enableinverter = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
-            dst_p->inverter2setpoints.reseterror = int_unpack_right_shift_u8(data[0], 1U, 0x02U);
-            dst_p->inverter2setpoints.ascallowed = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
-            dst_p->inverter2setpoints.currentcontrol = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
-            dst_p->inverter2setpoints.ackerr = int_unpack_right_shift_u8(data[0], 4U, 0x10U);
+            dst_p->ephorusinverter2setpoints.enableinverter = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
+            dst_p->ephorusinverter2setpoints.reseterror = int_unpack_right_shift_u8(data[0], 1U, 0x02U);
+            dst_p->ephorusinverter2setpoints.ascallowed = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
+            dst_p->ephorusinverter2setpoints.currentcontrol = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
+            dst_p->ephorusinverter2setpoints.ackerr = int_unpack_right_shift_u8(data[0], 4U, 0x10U);
             speedsetpoint_raw |= int_unpack_right_shift_u16(data[2], 0U, 0xffU);
             speedsetpoint_raw |= int_unpack_left_shift_u16(data[3], 8U, 0xffU);
-            dst_p->inverter2setpoints.speedsetpoint = (int16_t)speedsetpoint_raw;
+            dst_p->ephorusinverter2setpoints.speedsetpoint = (int16_t)speedsetpoint_raw;
             torquelimitpositive_raw |= int_unpack_right_shift_u16(data[4], 0U, 0xffU);
             torquelimitpositive_raw |= int_unpack_left_shift_u16(data[5], 8U, 0xffU);
-            dst_p->inverter2setpoints.torquelimitpositive = prv_inverter2setpoints_torquelimitpositive_decode(torquelimitpositive_raw);
+            dst_p->ephorusinverter2setpoints.torquelimitpositive = prv_ephorusinverter2setpoints_torquelimitpositive_decode(torquelimitpositive_raw);
             torquelimitnegative_raw |= int_unpack_right_shift_u16(data[6], 0U, 0xffU);
             torquelimitnegative_raw |= int_unpack_left_shift_u16(data[7], 8U, 0xffU);
-            dst_p->inverter2setpoints.torquelimitnegative = prv_inverter2setpoints_torquelimitnegative_decode(torquelimitnegative_raw);
+            dst_p->ephorusinverter2setpoints.torquelimitnegative = prv_ephorusinverter2setpoints_torquelimitnegative_decode(torquelimitnegative_raw);
 #ifdef LIBCAN_TIMESTAMP
-            dst_p->inverter2setpoints.timestamp = timestamp;
+            dst_p->ephorusinverter2setpoints.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
-        case CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS: {
+        case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1SETPOINTS: {
             uint16_t speedsetpoint_raw = {};
             uint16_t torquelimitpositive_raw = {};
             uint16_t torquelimitnegative_raw = {};
-            dst_p->inverter1setpoints.enableinverter = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
-            dst_p->inverter1setpoints.reseterror = int_unpack_right_shift_u8(data[0], 1U, 0x02U);
-            dst_p->inverter1setpoints.ascallowed = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
-            dst_p->inverter1setpoints.currentcontrol = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
-            dst_p->inverter1setpoints.ackerr = int_unpack_right_shift_u8(data[0], 4U, 0x10U);
+            dst_p->ephorusinverter1setpoints.enableinverter = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
+            dst_p->ephorusinverter1setpoints.reseterror = int_unpack_right_shift_u8(data[0], 1U, 0x02U);
+            dst_p->ephorusinverter1setpoints.ascallowed = int_unpack_right_shift_u8(data[0], 2U, 0x04U);
+            dst_p->ephorusinverter1setpoints.currentcontrol = int_unpack_right_shift_u8(data[0], 3U, 0x08U);
+            dst_p->ephorusinverter1setpoints.ackerr = int_unpack_right_shift_u8(data[0], 4U, 0x10U);
             speedsetpoint_raw |= int_unpack_right_shift_u16(data[2], 0U, 0xffU);
             speedsetpoint_raw |= int_unpack_left_shift_u16(data[3], 8U, 0xffU);
-            dst_p->inverter1setpoints.speedsetpoint = (int16_t)speedsetpoint_raw;
+            dst_p->ephorusinverter1setpoints.speedsetpoint = (int16_t)speedsetpoint_raw;
             torquelimitpositive_raw |= int_unpack_right_shift_u16(data[4], 0U, 0xffU);
             torquelimitpositive_raw |= int_unpack_left_shift_u16(data[5], 8U, 0xffU);
-            dst_p->inverter1setpoints.torquelimitpositive = prv_inverter1setpoints_torquelimitpositive_decode(torquelimitpositive_raw);
+            dst_p->ephorusinverter1setpoints.torquelimitpositive = prv_ephorusinverter1setpoints_torquelimitpositive_decode(torquelimitpositive_raw);
             torquelimitnegative_raw |= int_unpack_right_shift_u16(data[6], 0U, 0xffU);
             torquelimitnegative_raw |= int_unpack_left_shift_u16(data[7], 8U, 0xffU);
-            dst_p->inverter1setpoints.torquelimitnegative = prv_inverter1setpoints_torquelimitnegative_decode(torquelimitnegative_raw);
+            dst_p->ephorusinverter1setpoints.torquelimitnegative = prv_ephorusinverter1setpoints_torquelimitnegative_decode(torquelimitnegative_raw);
 #ifdef LIBCAN_TIMESTAMP
-            dst_p->inverter1setpoints.timestamp = timestamp;
+            dst_p->ephorusinverter1setpoints.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }

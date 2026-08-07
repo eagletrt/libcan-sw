@@ -1,0 +1,624 @@
+{
+  "version": 0.1,
+  "nodes": [
+    {
+      "name": "Raspberry",
+      "comment": "Reads and writes"
+    }
+  ],
+  "types": {
+    "TelemetryStatus": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "INIT"
+        },
+        {
+          "name": "IDLE"
+        },
+        {
+          "name": "SETUP_RUN"
+        },
+        {
+          "name": "RUN"
+        },
+        {
+          "name": "ERROR"
+        }
+      ]
+    }
+  },
+  "messages": [
+    {
+      "name": "TelemetryFsm",
+      "priority": "monitoring",
+      "sender": "Raspberry",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 500
+        }
+      ],
+      "signals": [
+        {
+          "name": "status",
+          "type": "TelemetryStatus",
+          "unit": "enum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Telemetry_Fsm_status_enum"
+            }
+          ],
+          "receivers": [
+            "SteeringWheel"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TelemetryVersion",
+      "priority": "debug",
+      "sender": "Raspberry",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "major",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Telemetry_Version_major_U"
+            }
+          ]
+        },
+        {
+          "name": "minor",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Telemetry_Version_minor_U"
+            }
+          ]
+        },
+        {
+          "name": "patch",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Telemetry_Version_patch_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TelemetryVersionInfo",
+      "priority": "debug",
+      "sender": "Raspberry",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "buildTime",
+          "length": 32,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Telemetry_Version_buildTime_s"
+            }
+          ]
+        },
+        {
+          "name": "commitHash",
+          "length": 28,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Telemetry_Version_commitHash_U"
+            }
+          ]
+        },
+        {
+          "name": "dirty",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Telemetry_Version_dirty_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TelemetryLibcanVersion",
+      "priority": "debug",
+      "sender": "Raspberry",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "major",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Telemetry_VersionLibcan_major_U"
+            }
+          ]
+        },
+        {
+          "name": "minor",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Telemetry_VersionLibcan_minor_U"
+            }
+          ]
+        },
+        {
+          "name": "patch",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Telemetry_VersionLibcan_patch_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TelemetryLibcanVersionInfo",
+      "priority": "debug",
+      "sender": "Raspberry",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "generationTime",
+          "length": 32,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Telemetry_VersionLibcan_generationTime_s"
+            }
+          ]
+        },
+        {
+          "name": "commitHash",
+          "length": 28,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Telemetry_VersionLibcan_commitHash_U"
+            }
+          ]
+        },
+        {
+          "name": "dirty",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Telemetry_VersionLibcan_dirty_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EstimatedVehiclePosition",
+      "priority": "monitoring",
+      "sender": "Raspberry",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 5
+        }
+      ],
+      "signals": [
+        {
+          "name": "x",
+          "min": -2000,
+          "max": 2000,
+          "scale": 0.001,
+          "length": 22,
+          "unit": "m",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_Estimated_x_m"
+            }
+          ]
+        },
+        {
+          "name": "y",
+          "min": -2000,
+          "max": 2000,
+          "scale": 0.001,
+          "length": 22,
+          "unit": "m",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_Estimated_y_m"
+            }
+          ]
+        },
+        {
+          "name": "psi",
+          "min": 0,
+          "max": 6.283185307179586,
+          "scale": 0.00001,
+          "length": 18,
+          "unit": "rad",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_Estimated_psi_rad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EstimatedVehicleVelocity",
+      "priority": "monitoring",
+      "sender": "Raspberry",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 5
+        }
+      ],
+      "signals": [
+        {
+          "name": "u",
+          "min": 0,
+          "max": 45,
+          "scale": 0.001,
+          "length": 16,
+          "unit": "mps",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_Estimated_u_mps"
+            }
+          ],
+          "receivers": [
+            "SteeringWheel"
+          ]
+        },
+        {
+          "name": "v",
+          "min": -20,
+          "max": 20,
+          "scale": 0.001,
+          "length": 16,
+          "unit": "mps",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_Estimated_v_mps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CurrentLap",
+      "priority": "monitoring",
+      "sender": "Raspberry",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 1000
+        }
+      ],
+      "signals": [
+        {
+          "name": "number",
+          "min": 0,
+          "max": 127,
+          "scale": 1,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_CurrentLap_number_U"
+            }
+          ],
+          "receivers": [
+            "SteeringWheel"
+          ]
+        },
+        {
+          "name": "deltaBestLap",
+          "min": -128,
+          "max": 127,
+          "scale": 0.001,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_CurrentLap_deltaBestLap_s"
+            }
+          ],
+          "receivers": [
+            "SteeringWheel"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BestLap",
+      "priority": "monitoring",
+      "sender": "Raspberry",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 1000
+        }
+      ],
+      "signals": [
+        {
+          "name": "number",
+          "min": 0,
+          "max": 127,
+          "scale": 1,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_BestLap_number_U"
+            }
+          ]
+        },
+        {
+          "name": "time",
+          "min": 0,
+          "max": 511,
+          "scale": 0.001,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_BestLap_time_s"
+            }
+          ],
+          "receivers": [
+            "SteeringWheel"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LastLap",
+      "priority": "monitoring",
+      "sender": "Raspberry",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 1000
+        }
+      ],
+      "signals": [
+        {
+          "name": "time",
+          "min": 0,
+          "max": 511,
+          "scale": 0.001,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_LastLap_time_s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Laps",
+      "priority": "monitoring",
+      "sender": "Raspberry",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "totalNumber",
+          "min": 0,
+          "max": 127,
+          "scale": 1,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_Laps_totalNumber_U"
+            }
+          ],
+          "receivers": [
+            "SteeringWheel"
+          ]
+        },
+        {
+          "name": "totalTime",
+          "min": 0,
+          "max": 8191,
+          "scale": 1,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_Laps_totalTime_s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CurvilinearCoordinates",
+      "priority": "monitoring",
+      "sender": "Raspberry",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 20
+        }
+      ],
+      "signals": [
+        {
+          "name": "s",
+          "min": 0,
+          "max": 2000,
+          "scale": 0.01,
+          "unit": "m",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_CurvilinearCoordinates_s_m"
+            }
+          ]
+        },
+        {
+          "name": "n",
+          "min": -25,
+          "max": 25,
+          "scale": 0.01,
+          "unit": "m",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_CurvilinearCoordinates_n_m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RaspberryBalancingSet",
+      "priority": "action",
+      "sender": "Raspberry",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 500
+        }
+      ],
+      "signals": [
+        {
+          "name": "start",
+          "type": "bool",
+          "length": 1,
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_RaspberryBalancingSet_tsacMainboardStart_bool"
+            }
+          ]
+        },
+        {
+          "name": "target",
+          "scale": 0.005,
+          "min": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_RaspberryBalancingSet_tsacMainboardTarget_V"
+            }
+          ]
+        },
+        {
+          "name": "threshold",
+          "scale": 0.005,
+          "min": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_RaspberryBalancingSet_tsacMainboardThreshold_V"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "version": 0.1,
+  "nodes": [
+    {
+      "name": "DasRear",
+      "comment": "Rear Das is a board that receives data from multiple sources and sends it resampled to the main network."
+    }
+  ],
+  "types": {
+    "DasRearStatus": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "INIT"
+        },
+        {
+          "name": "IDLE"
+        },
+        {
+          "name": "ERROR"
+        },
+        {
+          "name": "FLASH"
+        }
+      ]
+    }
+  },
+  "messages": [
+    {
+      "name": "DasRearFsm",
+      "priority": "monitoring",
+      "sender": "DasRear",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "status",
+          "type": "DasRearStatus",
+          "unit": "enum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_DasRearFsm_status_enum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DasRearVersion",
+      "priority": "debug",
+      "sender": "DasRear",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "major",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_DasRearVersion_major_U"
+            }
+          ]
+        },
+        {
+          "name": "minor",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_DasRearVersion_minor_U"
+            }
+          ]
+        },
+        {
+          "name": "patch",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_DasRearVersion_patch_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DasRearVersionInfo",
+      "priority": "debug",
+      "sender": "DasRear",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "buildTime",
+          "length": 32,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_DasRearVersion_buildTime_s"
+            }
+          ]
+        },
+        {
+          "name": "commitHash",
+          "length": 28,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_DasRearVersion_commitHash_U"
+            }
+          ]
+        },
+        {
+          "name": "dirty",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_DasRearVersion_dirty_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DasRearLibcanVersion",
+      "priority": "debug",
+      "sender": "DasRear",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "major",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_DasRearVersionLibcan_major_U"
+            }
+          ]
+        },
+        {
+          "name": "minor",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_DasRearVersionLibcan_minor_U"
+            }
+          ]
+        },
+        {
+          "name": "patch",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_DasRearVersionLibcan_patch_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DasRearLibcanVersionInfo",
+      "priority": "debug",
+      "sender": "DasRear",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "generationTime",
+          "length": 32,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_DasRearVersionLibcan_generationTime_s"
+            }
+          ]
+        },
+        {
+          "name": "commitHash",
+          "length": 28,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_DasRearVersionLibcan_commitHash_U"
+            }
+          ]
+        },
+        {
+          "name": "dirty",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_DasRearVersionLibcan_dirty_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TyreTemperatureRear",
+      "priority": "monitoring",
+      "sender": "DasRear",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 100
+        }
+      ],
+      "signals": [
+        {
+          "name": "rearRight",
+          "min": -20,
+          "max": 150,
+          "scale": 1,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_TyreRR_temperature_degC"
+            }
+          ]
+        },
+        {
+          "name": "rearLeft",
+          "min": -20,
+          "max": 150,
+          "scale": 1,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_TyreRL_temperature_degC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SuspensionRear",
+      "priority": "monitoring",
+      "sender": "DasRear",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 3
+        }
+      ],
+      "signals": [
+        {
+          "name": "heave",
+          "min": 0,
+          "max": 50,
+          "scale": 0.01,
+          "unit": "mm",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Suspensions_HeaveR_travel_mm"
+            }
+          ]
+        },
+        {
+          "name": "roll",
+          "min": -50,
+          "max": 50,
+          "scale": 0.01,
+          "unit": "mm",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Suspensions_RollR_travel_mm"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

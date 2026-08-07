@@ -3,618 +3,2396 @@
 syntax = "proto3";
 package primary;
 
-enum primary_telemetry_status_name {
-    PRIMARY_TELEMETRY_STATUS_NAME_INIT = 0;
-    PRIMARY_TELEMETRY_STATUS_NAME_IDLE = 1;
-    PRIMARY_TELEMETRY_STATUS_NAME_SETUP_RUN = 2;
-    PRIMARY_TELEMETRY_STATUS_NAME_RUN = 3;
-    PRIMARY_TELEMETRY_STATUS_NAME_ERROR = 4;
+enum primary_dasrearfsm_status {
+    PRIMARY_DASREARFSM_STATUS_INIT = 0;
+    PRIMARY_DASREARFSM_STATUS_IDLE = 1;
+    PRIMARY_DASREARFSM_STATUS_ERROR = 2;
+    PRIMARY_DASREARFSM_STATUS_FLASH = 3;
 }
 
-enum primary_ecu_status_name {
-    PRIMARY_ECU_STATUS_NAME_INIT = 0;
-    PRIMARY_ECU_STATUS_NAME_ENABLE_INV_UPDATES = 1;
-    PRIMARY_ECU_STATUS_NAME_CHECK_INV_SETTINGS = 2;
-    PRIMARY_ECU_STATUS_NAME_IDLE = 3;
-    PRIMARY_ECU_STATUS_NAME_FATAL_ERROR = 4;
-    PRIMARY_ECU_STATUS_NAME_START_TS_PRECHARGE = 5;
-    PRIMARY_ECU_STATUS_NAME_WAIT_TS_PRECHARGE = 6;
-    PRIMARY_ECU_STATUS_NAME_START_TS_DISCHARGE = 7;
-    PRIMARY_ECU_STATUS_NAME_WAIT_DRIVER = 8;
-    PRIMARY_ECU_STATUS_NAME_ENABLE_INV_DRIVE = 9;
-    PRIMARY_ECU_STATUS_NAME_DRIVE = 10;
-    PRIMARY_ECU_STATUS_NAME_DISABLE_INV_DRIVE = 11;
-    PRIMARY_ECU_STATUS_NAME_RE_ENABLE_INV_DRIVE = 12;
-    PRIMARY_ECU_STATUS_NAME_WAIT_TS_DISCHARGE = 13;
+enum primary_pipofsm_status {
+    PRIMARY_PIPOFSM_STATUS_INIT = 0;
+    PRIMARY_PIPOFSM_STATUS_IDLE = 1;
+    PRIMARY_PIPOFSM_STATUS_ERROR = 2;
+    PRIMARY_PIPOFSM_STATUS_FLASH = 3;
 }
 
-enum primary_pedals_status_name {
-    PRIMARY_PEDALS_STATUS_NAME_INIT = 0;
-    PRIMARY_PEDALS_STATUS_NAME_IDLE = 1;
-    PRIMARY_PEDALS_STATUS_NAME_ERROR = 2;
-    PRIMARY_PEDALS_STATUS_NAME_FLASH = 3;
+enum primary_lvacfsm_status {
+    PRIMARY_LVACFSM_STATUS_INIT = 0;
+    PRIMARY_LVACFSM_STATUS_IDLE = 1;
+    PRIMARY_LVACFSM_STATUS_ERROR = 2;
+    PRIMARY_LVACFSM_STATUS_FLASH = 3;
 }
 
-enum primary_pedals_throttle_status {
-    PRIMARY_PEDALS_THROTTLE_STATUS_OK = 0;
-    PRIMARY_PEDALS_THROTTLE_STATUS_IMPLAUSIBILITY_RECOVERABLE = 1;
-    PRIMARY_PEDALS_THROTTLE_STATUS_IMPLAUSIBILITY_ERROR = 2;
-    PRIMARY_PEDALS_THROTTLE_STATUS_CALLBACK_ERROR = 3;
+enum primary_steeringwheelfsm_status {
+    PRIMARY_STEERINGWHEELFSM_STATUS_INIT = 0;
+    PRIMARY_STEERINGWHEELFSM_STATUS_IDLE = 1;
+    PRIMARY_STEERINGWHEELFSM_STATUS_ERROR = 2;
+    PRIMARY_STEERINGWHEELFSM_STATUS_FLASH = 3;
+    PRIMARY_STEERINGWHEELFSM_STATUS_AUTONOMOUS = 4;
 }
 
-enum primary_hv_bms_status_name {
-    PRIMARY_HV_BMS_STATUS_NAME_INIT = 0;
-    PRIMARY_HV_BMS_STATUS_NAME_IDLE = 1;
-    PRIMARY_HV_BMS_STATUS_NAME_FATAL = 2;
-    PRIMARY_HV_BMS_STATUS_NAME_WAIT_AIRN_CLOSE = 3;
-    PRIMARY_HV_BMS_STATUS_NAME_WAIT_PRECHARGE = 4;
-    PRIMARY_HV_BMS_STATUS_NAME_WAIT_AIRP_CLOSE = 5;
-    PRIMARY_HV_BMS_STATUS_NAME_TS_ON = 6;
+enum primary_dasfrontfsm_status {
+    PRIMARY_DASFRONTFSM_STATUS_INIT = 0;
+    PRIMARY_DASFRONTFSM_STATUS_IDLE = 1;
+    PRIMARY_DASFRONTFSM_STATUS_ERROR = 2;
+    PRIMARY_DASFRONTFSM_STATUS_FLASH = 3;
 }
 
-enum primary_hv_bms_cellboard_version_id {
-    PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_0 = 0;
-    PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_1 = 1;
-    PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_2 = 2;
-    PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_3 = 3;
-    PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_4 = 4;
-    PRIMARY_HV_BMS_CELLBOARD_VERSION_ID_CELLBOARD_5 = 5;
+enum primary_ecufsm_vechiclestatus {
+    PRIMARY_ECUFSM_VECHICLESTATUS_INIT = 0;
+    PRIMARY_ECUFSM_VECHICLESTATUS_IDLE = 1;
+    PRIMARY_ECUFSM_VECHICLESTATUS_PRECHARGE = 2;
+    PRIMARY_ECUFSM_VECHICLESTATUS_TSON = 3;
+    PRIMARY_ECUFSM_VECHICLESTATUS_DISCHARGE = 4;
+    PRIMARY_ECUFSM_VECHICLESTATUS_ASOFF = 5;
+    PRIMARY_ECUFSM_VECHICLESTATUS_AS_READY = 6;
+    PRIMARY_ECUFSM_VECHICLESTATUS_AS_DRIVING = 7;
+    PRIMARY_ECUFSM_VECHICLESTATUS_ERROR = 8;
+    PRIMARY_ECUFSM_VECHICLESTATUS_R2D = 9;
+    PRIMARY_ECUFSM_VECHICLESTATUS_AS_R2D = 10;
+    PRIMARY_ECUFSM_VECHICLESTATUS_AS_FINISHED = 11;
+    PRIMARY_ECUFSM_VECHICLESTATUS_AS_EMERGENCY = 12;
 }
 
-enum primary_hv_bms_flash_cellboardid {
-    PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_0 = 0;
-    PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_1 = 1;
-    PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_2 = 2;
-    PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_3 = 3;
-    PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_4 = 4;
-    PRIMARY_HV_BMS_FLASH_CELLBOARDID_CELLBOARD_5 = 5;
+enum primary_ecufsm_krakenstatus {
+    PRIMARY_ECUFSM_KRAKENSTATUS_INIT = 0;
+    PRIMARY_ECUFSM_KRAKENSTATUS_FATAL = 1;
+    PRIMARY_ECUFSM_KRAKENSTATUS_FLASH = 2;
+    PRIMARY_ECUFSM_KRAKENSTATUS_PAUSE = 3;
+    PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_TS_PRECHARGE = 4;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_OFF = 5;
+    PRIMARY_ECUFSM_KRAKENSTATUS_WAIT_DRIVER = 6;
+    PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_TS_DISCHARGE = 7;
+    PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_INV_ENABLE = 8;
+    PRIMARY_ECUFSM_KRAKENSTATUS_DRIVING = 9;
+    PRIMARY_ECUFSM_KRAKENSTATUS_MANUAL_WAIT_INV_DISABLE = 10;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_OFF_WAIT_TS_PRECHARGE = 11;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_READY = 12;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_READY_WAIT_INV_ENABLE = 13;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_EMERGENCY = 14;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_R2D = 15;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_DRIVING = 16;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_FINISHED = 17;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_OFF_WAIT_TS_DISCHARGE = 18;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_READY_WAIT_INV_DISABLE = 19;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_FINISHED_WAIT_INV_DISABLE = 20;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_FINISHED_WAIT_TS_DISCHARGE = 21;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_EMERGENCY_WAIT_INV_DISABLE = 22;
+    PRIMARY_ECUFSM_KRAKENSTATUS_AS_EMERGENCY_WAIT_TS_DISCHARGE = 23;
 }
 
-enum primary_hv_bms_balancing_status_cellboardid {
-    PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_0 = 0;
-    PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_1 = 1;
-    PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_2 = 2;
-    PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_3 = 3;
-    PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_4 = 4;
-    PRIMARY_HV_BMS_BALANCING_STATUS_CELLBOARDID_CELLBOARD_5 = 5;
+enum primary_telemetryfsm_status {
+    PRIMARY_TELEMETRYFSM_STATUS_INIT = 0;
+    PRIMARY_TELEMETRYFSM_STATUS_IDLE = 1;
+    PRIMARY_TELEMETRYFSM_STATUS_SETUP_RUN = 2;
+    PRIMARY_TELEMETRYFSM_STATUS_RUN = 3;
+    PRIMARY_TELEMETRYFSM_STATUS_ERROR = 4;
 }
 
-enum primary_hv_bms_cellboard_voltages_cellboardid {
-    PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_0 = 0;
-    PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_1 = 1;
-    PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_2 = 2;
-    PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_3 = 3;
-    PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_4 = 4;
-    PRIMARY_HV_BMS_CELLBOARD_VOLTAGES_CELLBOARDID_CELLBOARD_5 = 5;
+enum primary_pedalsfsm_status {
+    PRIMARY_PEDALSFSM_STATUS_INIT = 0;
+    PRIMARY_PEDALSFSM_STATUS_IDLE = 1;
+    PRIMARY_PEDALSFSM_STATUS_ERROR = 2;
+    PRIMARY_PEDALSFSM_STATUS_FLASH = 3;
 }
 
-enum primary_hv_bms_cellboard_temperatures_cellboardid {
-    PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_0 = 0;
-    PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_1 = 1;
-    PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_2 = 2;
-    PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_3 = 3;
-    PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_4 = 4;
-    PRIMARY_HV_BMS_CELLBOARD_TEMPERATURES_CELLBOARDID_CELLBOARD_5 = 5;
+enum primary_pedalsthrottle_plausibility {
+    PRIMARY_PEDALSTHROTTLE_PLAUSIBILITY_OK = 0;
+    PRIMARY_PEDALSTHROTTLE_PLAUSIBILITY_IMPLAUSIBILITY_RECOVERABLE = 1;
+    PRIMARY_PEDALSTHROTTLE_PLAUSIBILITY_IMPLAUSIBILITY_ERROR = 2;
+    PRIMARY_PEDALSTHROTTLE_PLAUSIBILITY_CALLBACK_ERROR = 3;
 }
 
-enum primary_hv_bms_imd_status {
-    PRIMARY_HV_BMS_IMD_STATUS_SHORT_CIRCUIT = 0;
-    PRIMARY_HV_BMS_IMD_STATUS_NORMAL = 1;
-    PRIMARY_HV_BMS_IMD_STATUS_UNDER_VOLTAGE = 2;
-    PRIMARY_HV_BMS_IMD_STATUS_START_MEASURE = 3;
-    PRIMARY_HV_BMS_IMD_STATUS_DEVICE_ERROR = 4;
-    PRIMARY_HV_BMS_IMD_STATUS_EARTH_FAULT = 5;
+enum primary_tsacstatus_mainboardstatus {
+    PRIMARY_TSACSTATUS_MAINBOARDSTATUS_INIT = 0;
+    PRIMARY_TSACSTATUS_MAINBOARDSTATUS_IDLE = 1;
+    PRIMARY_TSACSTATUS_MAINBOARDSTATUS_ERROR = 2;
+    PRIMARY_TSACSTATUS_MAINBOARDSTATUS_FLASH = 3;
+    PRIMARY_TSACSTATUS_MAINBOARDSTATUS_BALANCING = 4;
+    PRIMARY_TSACSTATUS_MAINBOARDSTATUS_AIRN_CHECK = 5;
+    PRIMARY_TSACSTATUS_MAINBOARDSTATUS_PRECHARGE = 6;
+    PRIMARY_TSACSTATUS_MAINBOARDSTATUS_AIRP_CHECK = 7;
+    PRIMARY_TSACSTATUS_MAINBOARDSTATUS_TS_ON = 8;
 }
 
-enum primary_hv_bms_feedback_status_implausibility {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_IMPLAUSIBILITY_HIGH = 2;
+enum primary_tsacstatus_cellboard1status {
+    PRIMARY_TSACSTATUS_CELLBOARD1STATUS_INIT = 0;
+    PRIMARY_TSACSTATUS_CELLBOARD1STATUS_IDLE = 1;
+    PRIMARY_TSACSTATUS_CELLBOARD1STATUS_ERROR = 2;
+    PRIMARY_TSACSTATUS_CELLBOARD1STATUS_FLASH = 3;
+    PRIMARY_TSACSTATUS_CELLBOARD1STATUS_DISCHARGE = 4;
+    PRIMARY_TSACSTATUS_CELLBOARD1STATUS_COOLDOWN = 5;
 }
 
-enum primary_hv_bms_feedback_status_imdcockpit {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDCOCKPIT_HIGH = 2;
+enum primary_tsacstatus_cellboard2status {
+    PRIMARY_TSACSTATUS_CELLBOARD2STATUS_INIT = 0;
+    PRIMARY_TSACSTATUS_CELLBOARD2STATUS_IDLE = 1;
+    PRIMARY_TSACSTATUS_CELLBOARD2STATUS_ERROR = 2;
+    PRIMARY_TSACSTATUS_CELLBOARD2STATUS_FLASH = 3;
+    PRIMARY_TSACSTATUS_CELLBOARD2STATUS_DISCHARGE = 4;
+    PRIMARY_TSACSTATUS_CELLBOARD2STATUS_COOLDOWN = 5;
 }
 
-enum primary_hv_bms_feedback_status_tsalgreenfaultlatched {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREENFAULTLATCHED_HIGH = 2;
+enum primary_tsacstatus_cellboard3status {
+    PRIMARY_TSACSTATUS_CELLBOARD3STATUS_INIT = 0;
+    PRIMARY_TSACSTATUS_CELLBOARD3STATUS_IDLE = 1;
+    PRIMARY_TSACSTATUS_CELLBOARD3STATUS_ERROR = 2;
+    PRIMARY_TSACSTATUS_CELLBOARD3STATUS_FLASH = 3;
+    PRIMARY_TSACSTATUS_CELLBOARD3STATUS_DISCHARGE = 4;
+    PRIMARY_TSACSTATUS_CELLBOARD3STATUS_COOLDOWN = 5;
 }
 
-enum primary_hv_bms_feedback_status_bmscockpit {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_BMSCOCKPIT_HIGH = 2;
+enum primary_tsacstatus_cellboard4status {
+    PRIMARY_TSACSTATUS_CELLBOARD4STATUS_INIT = 0;
+    PRIMARY_TSACSTATUS_CELLBOARD4STATUS_IDLE = 1;
+    PRIMARY_TSACSTATUS_CELLBOARD4STATUS_ERROR = 2;
+    PRIMARY_TSACSTATUS_CELLBOARD4STATUS_FLASH = 3;
+    PRIMARY_TSACSTATUS_CELLBOARD4STATUS_DISCHARGE = 4;
+    PRIMARY_TSACSTATUS_CELLBOARD4STATUS_COOLDOWN = 5;
 }
 
-enum primary_hv_bms_feedback_status_extlatched {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_EXTLATCHED_HIGH = 2;
+enum primary_tsacstatus_cellboard5status {
+    PRIMARY_TSACSTATUS_CELLBOARD5STATUS_INIT = 0;
+    PRIMARY_TSACSTATUS_CELLBOARD5STATUS_IDLE = 1;
+    PRIMARY_TSACSTATUS_CELLBOARD5STATUS_ERROR = 2;
+    PRIMARY_TSACSTATUS_CELLBOARD5STATUS_FLASH = 3;
+    PRIMARY_TSACSTATUS_CELLBOARD5STATUS_DISCHARGE = 4;
+    PRIMARY_TSACSTATUS_CELLBOARD5STATUS_COOLDOWN = 5;
 }
 
-enum primary_hv_bms_feedback_status_tsalgreen {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSALGREEN_HIGH = 2;
+enum primary_tsacstatus_cellboard6status {
+    PRIMARY_TSACSTATUS_CELLBOARD6STATUS_INIT = 0;
+    PRIMARY_TSACSTATUS_CELLBOARD6STATUS_IDLE = 1;
+    PRIMARY_TSACSTATUS_CELLBOARD6STATUS_ERROR = 2;
+    PRIMARY_TSACSTATUS_CELLBOARD6STATUS_FLASH = 3;
+    PRIMARY_TSACSTATUS_CELLBOARD6STATUS_DISCHARGE = 4;
+    PRIMARY_TSACSTATUS_CELLBOARD6STATUS_COOLDOWN = 5;
 }
 
-enum primary_hv_bms_feedback_status_tsover60v {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSOVER60V_HIGH = 2;
+enum primary_tsacmainboardimd_status {
+    PRIMARY_TSACMAINBOARDIMD_STATUS_SHORT_CIRCUIT = 0;
+    PRIMARY_TSACMAINBOARDIMD_STATUS_NORMAL = 1;
+    PRIMARY_TSACMAINBOARDIMD_STATUS_UNDERVOLTAGE = 2;
+    PRIMARY_TSACMAINBOARDIMD_STATUS_START_MEASURE = 3;
+    PRIMARY_TSACMAINBOARDIMD_STATUS_DEVICE_ERROR = 4;
+    PRIMARY_TSACMAINBOARDIMD_STATUS_EARTH_FAULT = 5;
+    PRIMARY_TSACMAINBOARDIMD_STATUS_INVALID = 6;
 }
 
-enum primary_hv_bms_feedback_status_airnstatus {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNSTATUS_HIGH = 2;
+enum primary_tsacmainboardshutdown_imdstatus {
+    PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_SHORT_CIRCUIT = 0;
+    PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_NORMAL = 1;
+    PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_UNDERVOLTAGE = 2;
+    PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_START_MEASURE = 3;
+    PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_DEVICE_ERROR = 4;
+    PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_EARTH_FAULT = 5;
+    PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_INVALID = 6;
 }
 
-enum primary_hv_bms_feedback_status_airpstatus {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPSTATUS_HIGH = 2;
-}
-
-enum primary_hv_bms_feedback_status_airpgate {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRPGATE_HIGH = 2;
-}
-
-enum primary_hv_bms_feedback_status_airngate {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_AIRNGATE_HIGH = 2;
-}
-
-enum primary_hv_bms_feedback_status_prechargestatus {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_PRECHARGESTATUS_HIGH = 2;
-}
-
-enum primary_hv_bms_feedback_status_tspover60v {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_TSPOVER60V_HIGH = 2;
-}
-
-enum primary_hv_bms_feedback_status_imdfault {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_IMDFAULT_HIGH = 2;
-}
-
-enum primary_hv_bms_feedback_status_checkmux {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_CHECKMUX_HIGH = 2;
-}
-
-enum primary_hv_bms_feedback_status_sdend {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDEND_HIGH = 2;
-}
-
-enum primary_hv_bms_feedback_status_sdout {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDOUT_HIGH = 2;
-}
-
-enum primary_hv_bms_feedback_status_sdin {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIN_HIGH = 2;
-}
-
-enum primary_hv_bms_feedback_status_sdbms {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDBMS_HIGH = 2;
-}
-
-enum primary_hv_bms_feedback_status_sdimd {
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_LOW = 0;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_ERROR = 1;
-    PRIMARY_HV_BMS_FEEDBACK_STATUS_SDIMD_HIGH = 2;
-}
-
-enum primary_steering_wheel_set_ecu_status_targetstatus {
-    PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_IDLE = 0;
-    PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_READY = 1;
-    PRIMARY_STEERING_WHEEL_SET_ECU_STATUS_TARGETSTATUS_DRIVE = 2;
-}
-
-message primary_telemetry_version {
-    uint32 buildTime_s = 1;
-    uint32 canlibBuildTime_s = 2;
-    uint64 inner_timestamp = 3;
-}
-
-message primary_telemetry_status {
-    primary_telemetry_status_name name = 1;
+message primary_dasrearfsm {
+    primary_dasrearfsm_status status = 1;
     uint64 inner_timestamp = 2;
 }
 
-message primary_ecu_version {
-    uint32 buildTime_s = 1;
-    uint32 canlibBuildTime_s = 2;
-    uint64 inner_timestamp = 3;
-}
-
-message primary_ecu_status {
-    primary_ecu_status_name name = 1;
-    uint64 inner_timestamp = 2;
-}
-
-message primary_ecu_set_hv_bms_status {
-    bool targetStatus = 1;
-    uint64 inner_timestamp = 2;
-}
-
-message primary_pedals_version {
-    uint32 buildTime_s = 1;
-    uint32 canlibBuildTime_s = 2;
-    uint64 inner_timestamp = 3;
-}
-
-message primary_pedals_status {
-    primary_pedals_status_name name = 1;
-    uint64 inner_timestamp = 2;
-}
-
-message primary_pedals_apps {
-    float travelFirst_pct = 1;
-    float travelSecond_pct = 2;
-    float travelThird_pct = 3;
+message primary_dasrearversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
     uint64 inner_timestamp = 4;
 }
 
-message primary_pedals_throttle {
-    float travel_pct = 1;
-    primary_pedals_throttle_status status = 2;
-    uint64 inner_timestamp = 3;
-}
-
-message primary_pedals_brake {
-    float travel_pct = 1;
-    float pressureFront_bar = 2;
-    float pressureRear_bar = 3;
+message primary_dasrearversioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
     uint64 inner_timestamp = 4;
 }
 
-message primary_hv_bms_status {
-    primary_hv_bms_status_name name = 1;
+message primary_dasrearlibcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_dasrearlibcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tyretemperaturerear {
+    uint32 rearRight = 1;
+    uint32 rearLeft = 2;
+    uint64 inner_timestamp = 3;
+}
+
+message primary_suspensionrear {
+    float heave = 1;
+    float roll = 2;
+    uint64 inner_timestamp = 3;
+}
+
+message primary_pipofsm {
+    primary_pipofsm_status status = 1;
     uint64 inner_timestamp = 2;
 }
 
-message primary_hv_bms_version {
-    uint32 buildTime_s = 1;
-    uint32 canlibBuildTime_s = 2;
-    uint64 inner_timestamp = 3;
-}
-
-message primary_hv_bms_cellboard_version {
-    primary_hv_bms_cellboard_version_id id = 1;
-    uint32 buildTime_s = 2;
-    uint32 canlibBuildTime_s = 3;
+message primary_pipoversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
     uint64 inner_timestamp = 4;
 }
 
-message primary_hv_bms_flash {
-    bool forward_bool = 1;
-    primary_hv_bms_flash_cellboardid cellboardId = 2;
-    uint64 inner_timestamp = 3;
-}
-
-message primary_hv_bms_mainboard_tx {
-    uint64 inner_timestamp = 1;
-}
-
-message primary_hv_bms_mainboard_rx {
-    uint64 inner_timestamp = 1;
-}
-
-message primary_hv_bms_cellboard_openblt_tx_0 {
-    uint64 inner_timestamp = 1;
-}
-
-message primary_hv_bms_cellboard_openblt_rx_0 {
-    uint64 inner_timestamp = 1;
-}
-
-message primary_hv_bms_cellboard_openblt_tx_1 {
-    uint64 inner_timestamp = 1;
-}
-
-message primary_hv_bms_cellboard_openblt_rx_1 {
-    uint64 inner_timestamp = 1;
-}
-
-message primary_hv_bms_cellboard_openblt_tx_2 {
-    uint64 inner_timestamp = 1;
-}
-
-message primary_hv_bms_cellboard_openblt_rx_2 {
-    uint64 inner_timestamp = 1;
-}
-
-message primary_hv_bms_cellboard_openblt_tx_3 {
-    uint64 inner_timestamp = 1;
-}
-
-message primary_hv_bms_cellboard_openblt_rx_3 {
-    uint64 inner_timestamp = 1;
-}
-
-message primary_hv_bms_cellboard_openblt_tx_4 {
-    uint64 inner_timestamp = 1;
-}
-
-message primary_hv_bms_cellboard_openblt_rx_4 {
-    uint64 inner_timestamp = 1;
-}
-
-message primary_hv_bms_cellboard_openblt_tx_5 {
-    uint64 inner_timestamp = 1;
-}
-
-message primary_hv_bms_cellboard_openblt_rx_5 {
-    uint64 inner_timestamp = 1;
-}
-
-message primary_hv_bms_balancing_status {
-    primary_hv_bms_balancing_status_cellboardid cellboardId = 1;
-    bool balancing_bool = 2;
-    bool errorCanComm = 3;
-    bool errorLtcComm = 4;
-    bool errorOpenWire = 5;
-    bool errorTempComm0 = 6;
-    bool errorTempComm1 = 7;
-    bool errorTempComm2 = 8;
-    bool errorTempComm3 = 9;
-    bool errorTempComm4 = 10;
-    bool errorTempComm5 = 11;
-    bool balancingCell0 = 12;
-    bool balancingCell1 = 13;
-    bool balancingCell2 = 14;
-    bool balancingCell3 = 15;
-    bool balancingCell4 = 16;
-    bool balancingCell5 = 17;
-    bool balancingCell6 = 18;
-    bool balancingCell7 = 19;
-    bool balancingCell8 = 20;
-    bool balancingCell9 = 21;
-    bool balancingCell10 = 22;
-    bool balancingCell11 = 23;
-    bool balancingCell12 = 24;
-    bool balancingCell13 = 25;
-    bool balancingCell14 = 26;
-    bool balancingCell15 = 27;
-    bool balancingCell16 = 28;
-    bool balancingCell17 = 29;
-    uint64 inner_timestamp = 30;
-}
-
-message primary_hv_bms_ts_voltage {
-    float pack_V = 1;
-    float cellSum_V = 2;
-    float bus_V = 3;
+message primary_pipoversioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
     uint64 inner_timestamp = 4;
 }
 
-message primary_hv_bms_cellboard_voltages {
-    primary_hv_bms_cellboard_voltages_cellboardid cellboardId = 1;
-    uint32 startIndex = 2;
-    float first_V = 3;
-    float second_V = 4;
-    float third_V = 5;
-    uint64 inner_timestamp = 6;
+message primary_pipolibcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
 }
 
-message primary_hv_bms_cellboard_voltages_info {
-    float max_V = 1;
-    float min_V = 2;
-    float delta_V = 3;
-    float average_V = 4;
+message primary_pipolibcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_powersupply {
+    float voltage = 1;
+    float current = 2;
+    float power = 3;
+    float voltageOut = 4;
     uint64 inner_timestamp = 5;
 }
 
-message primary_hv_bms_cellboard_temperatures {
-    primary_hv_bms_cellboard_temperatures_cellboardid cellboardId = 1;
-    uint32 startIndex = 2;
-    float first_C = 3;
-    float second_C = 4;
-    float third_C = 5;
-    float fourth_C = 6;
-    uint64 inner_timestamp = 7;
-}
-
-message primary_hv_bms_cellboard_temperatures_info {
-    float max_C = 1;
-    float min_C = 2;
-    float average_C = 3;
-    uint64 inner_timestamp = 4;
-}
-
-message primary_hv_bms_current {
-    float current_A = 1;
-    uint64 inner_timestamp = 2;
-}
-
-message primary_hv_bms_power {
-    float power_kW = 1;
-    uint64 inner_timestamp = 2;
-}
-
-message primary_hv_bms_imd {
-    primary_hv_bms_imd_status status = 1;
-    float frequency_Hz = 2;
-    float dutyCycle_pct = 3;
-    uint32 details = 4;
-    bool fault_bool = 5;
-    uint32 period_ms = 6;
-    uint64 inner_timestamp = 7;
-}
-
-message primary_hv_bms_feedback_status {
-    primary_hv_bms_feedback_status_implausibility implausibility = 1;
-    primary_hv_bms_feedback_status_imdcockpit imdCockpit = 2;
-    primary_hv_bms_feedback_status_tsalgreenfaultlatched tsalGreenFaultLatched = 3;
-    primary_hv_bms_feedback_status_bmscockpit bmsCockpit = 4;
-    primary_hv_bms_feedback_status_extlatched extLatched = 5;
-    primary_hv_bms_feedback_status_tsalgreen tsalGreen = 6;
-    primary_hv_bms_feedback_status_tsover60v tsOver60V = 7;
-    primary_hv_bms_feedback_status_airnstatus airnStatus = 8;
-    primary_hv_bms_feedback_status_airpstatus airpStatus = 9;
-    primary_hv_bms_feedback_status_airpgate airpGate = 10;
-    primary_hv_bms_feedback_status_airngate airnGate = 11;
-    primary_hv_bms_feedback_status_prechargestatus prechargeStatus = 12;
-    primary_hv_bms_feedback_status_tspover60v tspOver60V = 13;
-    primary_hv_bms_feedback_status_imdfault imdFault = 14;
-    primary_hv_bms_feedback_status_checkmux checkMux = 15;
-    primary_hv_bms_feedback_status_sdend sdEnd = 16;
-    primary_hv_bms_feedback_status_sdout sdOut = 17;
-    primary_hv_bms_feedback_status_sdin sdIn = 18;
-    primary_hv_bms_feedback_status_sdbms sdBms = 19;
-    primary_hv_bms_feedback_status_sdimd sdImd = 20;
-    uint64 inner_timestamp = 21;
-}
-
-message primary_hv_bms_feedback_ts_voltage {
-    float airnStatus_V = 1;
-    float airnGate_V = 2;
-    float prechargeStatus_V = 3;
-    float airpStatus_V = 4;
-    float airpGate_V = 5;
-    float tsOver60V_V = 6;
-    float tspOver60V_V = 7;
+message primary_linecurrentlowpower {
+    float tlm = 1;
+    float powertrain = 2;
+    float lights = 3;
+    float driver = 4;
+    float shutdown = 5;
+    float spare1 = 6;
+    float spare2 = 7;
     uint64 inner_timestamp = 8;
 }
 
-message primary_hv_bms_feedback_sd_voltage {
-    float sdEnd_V = 1;
-    float sdOut_V = 2;
-    float sdIn_V = 3;
-    float sdBms_V = 4;
-    float sdImd_V = 5;
-    uint64 inner_timestamp = 6;
+message primary_linecurrenthighpower {
+    float coolingRight = 1;
+    float coolingLeft = 2;
+    float spare = 3;
+    uint64 inner_timestamp = 4;
 }
 
-message primary_hv_bms_feedback_misc_voltage {
-    float implausibility_V = 1;
-    float imdCockpit_V = 2;
-    float tsalGreenFaultLatched_V = 3;
-    float bmsCockpit_V = 4;
-    float extLatched_V = 5;
-    float tsalGreen_V = 6;
-    float imdFault_V = 7;
-    float checkMux_V = 8;
-    uint64 inner_timestamp = 9;
+message primary_linecurrenthighpoweras {
+    float vision = 1;
+    float pcAs = 2;
+    float steering = 3;
+    float ebs = 4;
+    uint64 inner_timestamp = 5;
 }
 
-message primary_hv_bms_errors {
-    bool cellUnderVoltage = 1;
-    bool cellOverVoltage = 2;
-    bool cellUnderTemperature = 3;
-    bool cellOverTemperature = 4;
-    bool overCurrent = 5;
-    bool canCommunication = 6;
-    bool tsVoltageMismatch = 7;
-    bool cellboardCommunication = 8;
-    bool cellboardInternal = 9;
-    bool connectorDisconnected = 10;
-    bool fansDisconnected = 11;
-    bool feedback = 12;
-    bool feedbackCircuitry = 13;
-    bool eepromCommunication = 14;
-    bool eepromWrite = 15;
-    uint64 inner_timestamp = 16;
+message primary_piposhutdown {
+    float lvms = 1;
+    float hvd = 2;
+    float bspd = 3;
+    float asms = 4;
+    float res = 5;
+    float tsms = 6;
+    uint64 inner_timestamp = 7;
 }
 
-message primary_steering_wheel_flash {
-    uint64 inner_timestamp = 1;
-}
-
-message primary_steering_wheel_openblt_tx {
-    uint64 inner_timestamp = 1;
-}
-
-message primary_steering_wheel_openblt_rx {
-    uint64 inner_timestamp = 1;
-}
-
-message primary_steering_wheel_version {
-    uint32 buildTime_s = 1;
-    uint32 canlibBuildTime_s = 2;
-    uint64 inner_timestamp = 3;
-}
-
-message primary_steering_wheel_set_ecu_status {
-    primary_steering_wheel_set_ecu_status_targetstatus targetStatus = 1;
+message primary_lvacfsm {
+    primary_lvacfsm_status status = 1;
     uint64 inner_timestamp = 2;
 }
 
-message primary_steering_wheel_set_hv_bms_balancing_status {
-    bool targetStatus = 1;
-    uint32 threshold = 2;
+message primary_lvacversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_lvacversioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_lvaclibcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_lvaclibcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_lvacvoltageinfo {
+    float total = 1;
+    float min = 2;
+    float max = 3;
+    float average = 4;
+    float current = 5;
+    uint64 inner_timestamp = 6;
+}
+
+message primary_lvaccellvoltage {
+    float voltage1 = 1;
+    float voltage2 = 2;
+    float voltage3 = 3;
+    float voltage4 = 4;
+    float voltage5 = 5;
+    float voltage6 = 6;
+    uint64 inner_timestamp = 7;
+}
+
+message primary_lvactemperatureinfo {
+    float min = 1;
+    float max = 2;
+    float average = 3;
+    uint64 inner_timestamp = 4;
+}
+message primary_lvactemperature_group_mux_0 {
+    float voltage1 = 1;
+    float voltage2 = 2;
+    float voltage3 = 3;
+    float voltage4 = 4;
+    float voltage5 = 5;
+    float voltage6 = 6;
+}
+
+message primary_lvactemperature_group_mux_1 {
+    float voltage7 = 1;
+    float voltage8 = 2;
+    float voltage9 = 3;
+    float voltage10 = 4;
+    float voltage11 = 5;
+    float voltage12 = 6;
+}
+
+message primary_lvactemperature {
+    uint32 group = 1;
+    oneof group_payload {
+        primary_lvactemperature_group_mux_0 group_mux0 = 2;
+        primary_lvactemperature_group_mux_1 group_mux1 = 3;
+    }
+    uint64 inner_timestamp = 4;
+}
+
+message primary_steeringwheelfsm {
+    primary_steeringwheelfsm_status status = 1;
+    uint64 inner_timestamp = 2;
+}
+
+message primary_steeringwheelversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_steeringwheelversioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_steeringwheellibcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_steeringwheellibcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_controlmapsset {
+    float power = 1;
+    float torqueVectoring = 2;
+    float regen = 3;
+    bool launchControl = 4;
+    uint64 inner_timestamp = 5;
+}
+
+message primary_driveraction {
+    bool log = 1;
+    bool marker = 2;
+    bool ok = 3;
+    bool repeat = 4;
+    uint64 inner_timestamp = 5;
+}
+
+message primary_steeringwheelbuttonstatus {
+    bool tson = 1;
+    bool ptt = 2;
     uint64 inner_timestamp = 3;
 }
 
+message primary_dasfrontfsm {
+    primary_dasfrontfsm_status status = 1;
+    uint64 inner_timestamp = 2;
+}
+
+message primary_dasfrontversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_dasfrontversioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_dasfrontlibcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_dasfrontlibcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tyretemperaturefront {
+    uint32 frontRight = 1;
+    uint32 frontLeft = 2;
+    uint64 inner_timestamp = 3;
+}
+
+message primary_suspensionfront {
+    float heave = 1;
+    float roll = 2;
+    uint64 inner_timestamp = 3;
+}
+
+message primary_dasshutdown {
+    float mushroomRight = 1;
+    float mushroomLeft = 2;
+    float mushroomCockpit = 3;
+    float inertia = 4;
+    uint64 inner_timestamp = 5;
+}
+
+message primary_ecufsm {
+    primary_ecufsm_vechiclestatus vechicleStatus = 1;
+    primary_ecufsm_krakenstatus krakenStatus = 2;
+    uint64 inner_timestamp = 3;
+}
+
+message primary_ecuversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_ecuversioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_eculibcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_eculibcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_bmsset {
+    bool status = 1;
+    uint64 inner_timestamp = 2;
+}
+
+message primary_shutdownstate {
+    float voltageIn = 1;
+    float voltageOut = 2;
+    uint64 inner_timestamp = 3;
+}
+
+message primary_ptt {
+    bool status = 1;
+    uint64 inner_timestamp = 2;
+}
+
+message primary_invertertemperature {
+    float temperatureFL = 1;
+    float temperatureFR = 2;
+    float temperatureRL = 3;
+    float temperatureRR = 4;
+    uint64 inner_timestamp = 5;
+}
+
+message primary_motortemperature {
+    float temperatureFL = 1;
+    float temperatureFR = 2;
+    float temperatureRL = 3;
+    float temperatureRR = 4;
+    uint64 inner_timestamp = 5;
+}
+
+message primary_motortorque {
+    float torqueFL = 1;
+    float torqueFR = 2;
+    float torqueRL = 3;
+    float torqueRR = 4;
+    uint64 inner_timestamp = 5;
+}
+
+message primary_telemetryfsm {
+    primary_telemetryfsm_status status = 1;
+    uint64 inner_timestamp = 2;
+}
+
+message primary_telemetryversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_telemetryversioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_telemetrylibcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_telemetrylibcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_estimatedvehicleposition {
+    float x = 1;
+    float y = 2;
+    float psi = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_estimatedvehiclevelocity {
+    float u = 1;
+    float v = 2;
+    uint64 inner_timestamp = 3;
+}
+
+message primary_currentlap {
+    uint32 number = 1;
+    float deltaBestLap = 2;
+    uint64 inner_timestamp = 3;
+}
+
+message primary_bestlap {
+    uint32 number = 1;
+    float time = 2;
+    uint64 inner_timestamp = 3;
+}
+
+message primary_lastlap {
+    float time = 1;
+    uint64 inner_timestamp = 2;
+}
+
+message primary_laps {
+    uint32 totalNumber = 1;
+    uint32 totalTime = 2;
+    uint64 inner_timestamp = 3;
+}
+
+message primary_curvilinearcoordinates {
+    float s = 1;
+    float n = 2;
+    uint64 inner_timestamp = 3;
+}
+
+message primary_raspberrybalancingset {
+    bool start = 1;
+    float target = 2;
+    float threshold = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_pedalsfsm {
+    primary_pedalsfsm_status status = 1;
+    uint64 inner_timestamp = 2;
+}
+
+message primary_pedalsversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_pedalsversioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_pedalslibcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_pedalslibcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_pedalsthrottle {
+    float apps1 = 1;
+    float apps2 = 2;
+    float apps3 = 3;
+    float travel = 4;
+    primary_pedalsthrottle_plausibility plausibility = 5;
+    uint64 inner_timestamp = 6;
+}
+
+message primary_pedalsbrake {
+    float pressureFL = 1;
+    float pressureFR = 2;
+    float pressureRL = 3;
+    float pressureRR = 4;
+    float travel = 5;
+    float botsVoltage = 6;
+    uint64 inner_timestamp = 7;
+}
+
+message primary_brakesebs {
+    float pressureTank1 = 1;
+    float pressureTank2 = 2;
+    float pressureLine1 = 3;
+    float pressureLine2 = 4;
+    uint32 loadLine1 = 5;
+    uint32 loadLine2 = 6;
+    float shutdownVoltage = 7;
+    uint64 inner_timestamp = 8;
+}
+
+message primary_tsacstatus {
+    primary_tsacstatus_mainboardstatus mainboardStatus = 1;
+    primary_tsacstatus_cellboard1status cellboard1Status = 2;
+    primary_tsacstatus_cellboard2status cellboard2Status = 3;
+    primary_tsacstatus_cellboard3status cellboard3Status = 4;
+    primary_tsacstatus_cellboard4status cellboard4Status = 5;
+    primary_tsacstatus_cellboard5status cellboard5Status = 6;
+    primary_tsacstatus_cellboard6status cellboard6Status = 7;
+    uint64 inner_timestamp = 8;
+}
+
+message primary_tsacmainboardversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsacmainboardversioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsacmainboardlibcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsacmainboardlibcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard1version {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard1versioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard1libcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard1libcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard2version {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard2versioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard2libcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard2libcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard3version {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard3versioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard3libcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard3libcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard4version {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard4versioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard4libcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard4libcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard5version {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard5versioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard5libcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard5libcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard6version {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard6versioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard6libcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard6libcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsacmainboardcurrentinfo {
+    float current = 1;
+    float power = 2;
+    uint64 inner_timestamp = 3;
+}
+
+message primary_tsacmainboardvoltageinfo {
+    float ts = 1;
+    float total = 2;
+    float cellSum = 3;
+    float average = 4;
+    float min = 5;
+    float max = 6;
+    uint64 inner_timestamp = 7;
+}
+message primary_tsaccellboard1voltage_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+    float cell6 = 6;
+}
+
+message primary_tsaccellboard1voltage_group_mux_1 {
+    float cell7 = 1;
+    float cell8 = 2;
+    float cell9 = 3;
+    float cell10 = 4;
+    float cell11 = 5;
+    float cell12 = 6;
+}
+
+message primary_tsaccellboard1voltage_group_mux_2 {
+    float cell13 = 1;
+    float cell14 = 2;
+    float cell15 = 3;
+    float cell16 = 4;
+    float cell17 = 5;
+    float cell18 = 6;
+}
+
+message primary_tsaccellboard1voltage_group_mux_3 {
+    float cell19 = 1;
+    float cell20 = 2;
+    float cell21 = 3;
+    float cell22 = 4;
+    float cell23 = 5;
+    float cell24 = 6;
+}
+
+message primary_tsaccellboard1voltage {
+    uint32 group = 1;
+    oneof group_payload {
+        primary_tsaccellboard1voltage_group_mux_0 group_mux0 = 2;
+        primary_tsaccellboard1voltage_group_mux_1 group_mux1 = 3;
+        primary_tsaccellboard1voltage_group_mux_2 group_mux2 = 4;
+        primary_tsaccellboard1voltage_group_mux_3 group_mux3 = 5;
+    }
+    uint64 inner_timestamp = 6;
+}
+message primary_tsaccellboard2voltage_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+    float cell6 = 6;
+}
+
+message primary_tsaccellboard2voltage_group_mux_1 {
+    float cell7 = 1;
+    float cell8 = 2;
+    float cell9 = 3;
+    float cell10 = 4;
+    float cell11 = 5;
+    float cell12 = 6;
+}
+
+message primary_tsaccellboard2voltage_group_mux_2 {
+    float cell13 = 1;
+    float cell14 = 2;
+    float cell15 = 3;
+    float cell16 = 4;
+    float cell17 = 5;
+    float cell18 = 6;
+}
+
+message primary_tsaccellboard2voltage_group_mux_3 {
+    float cell19 = 1;
+    float cell20 = 2;
+    float cell21 = 3;
+    float cell22 = 4;
+    float cell23 = 5;
+    float cell24 = 6;
+}
+
+message primary_tsaccellboard2voltage {
+    uint32 group = 1;
+    oneof group_payload {
+        primary_tsaccellboard2voltage_group_mux_0 group_mux0 = 2;
+        primary_tsaccellboard2voltage_group_mux_1 group_mux1 = 3;
+        primary_tsaccellboard2voltage_group_mux_2 group_mux2 = 4;
+        primary_tsaccellboard2voltage_group_mux_3 group_mux3 = 5;
+    }
+    uint64 inner_timestamp = 6;
+}
+message primary_tsaccellboard3voltage_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+    float cell6 = 6;
+}
+
+message primary_tsaccellboard3voltage_group_mux_1 {
+    float cell7 = 1;
+    float cell8 = 2;
+    float cell9 = 3;
+    float cell10 = 4;
+    float cell11 = 5;
+    float cell12 = 6;
+}
+
+message primary_tsaccellboard3voltage_group_mux_2 {
+    float cell13 = 1;
+    float cell14 = 2;
+    float cell15 = 3;
+    float cell16 = 4;
+    float cell17 = 5;
+    float cell18 = 6;
+}
+
+message primary_tsaccellboard3voltage_group_mux_3 {
+    float cell19 = 1;
+    float cell20 = 2;
+    float cell21 = 3;
+    float cell22 = 4;
+    float cell23 = 5;
+    float cell24 = 6;
+}
+
+message primary_tsaccellboard3voltage {
+    uint32 group = 1;
+    oneof group_payload {
+        primary_tsaccellboard3voltage_group_mux_0 group_mux0 = 2;
+        primary_tsaccellboard3voltage_group_mux_1 group_mux1 = 3;
+        primary_tsaccellboard3voltage_group_mux_2 group_mux2 = 4;
+        primary_tsaccellboard3voltage_group_mux_3 group_mux3 = 5;
+    }
+    uint64 inner_timestamp = 6;
+}
+message primary_tsaccellboard4voltage_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+    float cell6 = 6;
+}
+
+message primary_tsaccellboard4voltage_group_mux_1 {
+    float cell7 = 1;
+    float cell8 = 2;
+    float cell9 = 3;
+    float cell10 = 4;
+    float cell11 = 5;
+    float cell12 = 6;
+}
+
+message primary_tsaccellboard4voltage_group_mux_2 {
+    float cell13 = 1;
+    float cell14 = 2;
+    float cell15 = 3;
+    float cell16 = 4;
+    float cell17 = 5;
+    float cell18 = 6;
+}
+
+message primary_tsaccellboard4voltage_group_mux_3 {
+    float cell19 = 1;
+    float cell20 = 2;
+    float cell21 = 3;
+    float cell22 = 4;
+    float cell23 = 5;
+    float cell24 = 6;
+}
+
+message primary_tsaccellboard4voltage {
+    uint32 group = 1;
+    oneof group_payload {
+        primary_tsaccellboard4voltage_group_mux_0 group_mux0 = 2;
+        primary_tsaccellboard4voltage_group_mux_1 group_mux1 = 3;
+        primary_tsaccellboard4voltage_group_mux_2 group_mux2 = 4;
+        primary_tsaccellboard4voltage_group_mux_3 group_mux3 = 5;
+    }
+    uint64 inner_timestamp = 6;
+}
+message primary_tsaccellboard5voltage_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+    float cell6 = 6;
+}
+
+message primary_tsaccellboard5voltage_group_mux_1 {
+    float cell7 = 1;
+    float cell8 = 2;
+    float cell9 = 3;
+    float cell10 = 4;
+    float cell11 = 5;
+    float cell12 = 6;
+}
+
+message primary_tsaccellboard5voltage_group_mux_2 {
+    float cell13 = 1;
+    float cell14 = 2;
+    float cell15 = 3;
+    float cell16 = 4;
+    float cell17 = 5;
+    float cell18 = 6;
+}
+
+message primary_tsaccellboard5voltage_group_mux_3 {
+    float cell19 = 1;
+    float cell20 = 2;
+    float cell21 = 3;
+    float cell22 = 4;
+    float cell23 = 5;
+    float cell24 = 6;
+}
+
+message primary_tsaccellboard5voltage {
+    uint32 group = 1;
+    oneof group_payload {
+        primary_tsaccellboard5voltage_group_mux_0 group_mux0 = 2;
+        primary_tsaccellboard5voltage_group_mux_1 group_mux1 = 3;
+        primary_tsaccellboard5voltage_group_mux_2 group_mux2 = 4;
+        primary_tsaccellboard5voltage_group_mux_3 group_mux3 = 5;
+    }
+    uint64 inner_timestamp = 6;
+}
+message primary_tsaccellboard6voltage_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+    float cell6 = 6;
+}
+
+message primary_tsaccellboard6voltage_group_mux_1 {
+    float cell7 = 1;
+    float cell8 = 2;
+    float cell9 = 3;
+    float cell10 = 4;
+    float cell11 = 5;
+    float cell12 = 6;
+}
+
+message primary_tsaccellboard6voltage_group_mux_2 {
+    float cell13 = 1;
+    float cell14 = 2;
+    float cell15 = 3;
+    float cell16 = 4;
+    float cell17 = 5;
+    float cell18 = 6;
+}
+
+message primary_tsaccellboard6voltage_group_mux_3 {
+    float cell19 = 1;
+    float cell20 = 2;
+    float cell21 = 3;
+    float cell22 = 4;
+    float cell23 = 5;
+    float cell24 = 6;
+}
+
+message primary_tsaccellboard6voltage {
+    uint32 group = 1;
+    oneof group_payload {
+        primary_tsaccellboard6voltage_group_mux_0 group_mux0 = 2;
+        primary_tsaccellboard6voltage_group_mux_1 group_mux1 = 3;
+        primary_tsaccellboard6voltage_group_mux_2 group_mux2 = 4;
+        primary_tsaccellboard6voltage_group_mux_3 group_mux3 = 5;
+    }
+    uint64 inner_timestamp = 6;
+}
+
+message primary_tsacmainboardtemperatureinfo {
+    float min = 1;
+    float max = 2;
+    float average = 3;
+    float precharge = 4;
+    float linearRegulator = 5;
+    uint64 inner_timestamp = 6;
+}
+message primary_tsaccellboard1temperature_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+}
+
+message primary_tsaccellboard1temperature_group_mux_1 {
+    float cell6 = 1;
+    float cell7 = 2;
+    float cell8 = 3;
+    float cell9 = 4;
+    float cell10 = 5;
+}
+
+message primary_tsaccellboard1temperature_group_mux_2 {
+    float cell11 = 1;
+    float cell12 = 2;
+    float cell14 = 3;
+    float cell15 = 4;
+}
+
+message primary_tsaccellboard1temperature_group_mux_3 {
+    float cell16 = 1;
+    float cell17 = 2;
+    float cell18 = 3;
+    float cell19 = 4;
+    float cell20 = 5;
+}
+
+message primary_tsaccellboard1temperature_group_mux_4 {
+    float cell21 = 1;
+    float cell22 = 2;
+    float cell23 = 3;
+    float cell24 = 4;
+    float cell25 = 5;
+}
+
+message primary_tsaccellboard1temperature_group_mux_5 {
+    float cell26 = 1;
+    float cell27 = 2;
+    float cell28 = 3;
+    float cell29 = 4;
+    float cell30 = 5;
+}
+
+message primary_tsaccellboard1temperature_group_mux_6 {
+    float cell31 = 1;
+    float cell32 = 2;
+    float cell33 = 3;
+    float cell34 = 4;
+    float cell35 = 5;
+}
+
+message primary_tsaccellboard1temperature_group_mux_7 {
+    float cell36 = 1;
+    float cell37 = 2;
+    float cell38 = 3;
+    float cell39 = 4;
+    float cell40 = 5;
+}
+
+message primary_tsaccellboard1temperature_group_mux_8 {
+    float cell41 = 1;
+    float cell42 = 2;
+    float cell43 = 3;
+    float cell44 = 4;
+    float cell45 = 5;
+}
+
+message primary_tsaccellboard1temperature_group_mux_9 {
+    float cell46 = 1;
+    float cell47 = 2;
+    float cell48 = 3;
+}
+
+message primary_tsaccellboard1temperature {
+    uint32 group = 1;
+    oneof group_payload {
+        primary_tsaccellboard1temperature_group_mux_0 group_mux0 = 2;
+        primary_tsaccellboard1temperature_group_mux_1 group_mux1 = 3;
+        primary_tsaccellboard1temperature_group_mux_2 group_mux2 = 4;
+        primary_tsaccellboard1temperature_group_mux_3 group_mux3 = 5;
+        primary_tsaccellboard1temperature_group_mux_4 group_mux4 = 6;
+        primary_tsaccellboard1temperature_group_mux_5 group_mux5 = 7;
+        primary_tsaccellboard1temperature_group_mux_6 group_mux6 = 8;
+        primary_tsaccellboard1temperature_group_mux_7 group_mux7 = 9;
+        primary_tsaccellboard1temperature_group_mux_8 group_mux8 = 10;
+        primary_tsaccellboard1temperature_group_mux_9 group_mux9 = 11;
+    }
+    uint64 inner_timestamp = 12;
+}
+message primary_tsaccellboard2temperature_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+}
+
+message primary_tsaccellboard2temperature_group_mux_1 {
+    float cell6 = 1;
+    float cell7 = 2;
+    float cell8 = 3;
+    float cell9 = 4;
+    float cell10 = 5;
+}
+
+message primary_tsaccellboard2temperature_group_mux_2 {
+    float cell11 = 1;
+    float cell12 = 2;
+    float cell14 = 3;
+    float cell15 = 4;
+}
+
+message primary_tsaccellboard2temperature_group_mux_3 {
+    float cell16 = 1;
+    float cell17 = 2;
+    float cell18 = 3;
+    float cell19 = 4;
+    float cell20 = 5;
+}
+
+message primary_tsaccellboard2temperature_group_mux_4 {
+    float cell21 = 1;
+    float cell22 = 2;
+    float cell23 = 3;
+    float cell24 = 4;
+    float cell25 = 5;
+}
+
+message primary_tsaccellboard2temperature_group_mux_5 {
+    float cell26 = 1;
+    float cell27 = 2;
+    float cell28 = 3;
+    float cell29 = 4;
+    float cell30 = 5;
+}
+
+message primary_tsaccellboard2temperature_group_mux_6 {
+    float cell31 = 1;
+    float cell32 = 2;
+    float cell33 = 3;
+    float cell34 = 4;
+    float cell35 = 5;
+}
+
+message primary_tsaccellboard2temperature_group_mux_7 {
+    float cell36 = 1;
+    float cell37 = 2;
+    float cell38 = 3;
+    float cell39 = 4;
+    float cell40 = 5;
+}
+
+message primary_tsaccellboard2temperature_group_mux_8 {
+    float cell41 = 1;
+    float cell42 = 2;
+    float cell43 = 3;
+    float cell44 = 4;
+    float cell45 = 5;
+}
+
+message primary_tsaccellboard2temperature_group_mux_9 {
+    float cell46 = 1;
+    float cell47 = 2;
+    float cell48 = 3;
+}
+
+message primary_tsaccellboard2temperature {
+    uint32 group = 1;
+    oneof group_payload {
+        primary_tsaccellboard2temperature_group_mux_0 group_mux0 = 2;
+        primary_tsaccellboard2temperature_group_mux_1 group_mux1 = 3;
+        primary_tsaccellboard2temperature_group_mux_2 group_mux2 = 4;
+        primary_tsaccellboard2temperature_group_mux_3 group_mux3 = 5;
+        primary_tsaccellboard2temperature_group_mux_4 group_mux4 = 6;
+        primary_tsaccellboard2temperature_group_mux_5 group_mux5 = 7;
+        primary_tsaccellboard2temperature_group_mux_6 group_mux6 = 8;
+        primary_tsaccellboard2temperature_group_mux_7 group_mux7 = 9;
+        primary_tsaccellboard2temperature_group_mux_8 group_mux8 = 10;
+        primary_tsaccellboard2temperature_group_mux_9 group_mux9 = 11;
+    }
+    uint64 inner_timestamp = 12;
+}
+message primary_tsaccellboard3temperature_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+}
+
+message primary_tsaccellboard3temperature_group_mux_1 {
+    float cell6 = 1;
+    float cell7 = 2;
+    float cell8 = 3;
+    float cell9 = 4;
+    float cell10 = 5;
+}
+
+message primary_tsaccellboard3temperature_group_mux_2 {
+    float cell11 = 1;
+    float cell12 = 2;
+    float cell14 = 3;
+    float cell15 = 4;
+}
+
+message primary_tsaccellboard3temperature_group_mux_3 {
+    float cell16 = 1;
+    float cell17 = 2;
+    float cell18 = 3;
+    float cell19 = 4;
+    float cell20 = 5;
+}
+
+message primary_tsaccellboard3temperature_group_mux_4 {
+    float cell21 = 1;
+    float cell22 = 2;
+    float cell23 = 3;
+    float cell24 = 4;
+    float cell25 = 5;
+}
+
+message primary_tsaccellboard3temperature_group_mux_5 {
+    float cell26 = 1;
+    float cell27 = 2;
+    float cell28 = 3;
+    float cell29 = 4;
+    float cell30 = 5;
+}
+
+message primary_tsaccellboard3temperature_group_mux_6 {
+    float cell31 = 1;
+    float cell32 = 2;
+    float cell33 = 3;
+    float cell34 = 4;
+    float cell35 = 5;
+}
+
+message primary_tsaccellboard3temperature_group_mux_7 {
+    float cell36 = 1;
+    float cell37 = 2;
+    float cell38 = 3;
+    float cell39 = 4;
+    float cell40 = 5;
+}
+
+message primary_tsaccellboard3temperature_group_mux_8 {
+    float cell41 = 1;
+    float cell42 = 2;
+    float cell43 = 3;
+    float cell44 = 4;
+    float cell45 = 5;
+}
+
+message primary_tsaccellboard3temperature_group_mux_9 {
+    float cell46 = 1;
+    float cell47 = 2;
+    float cell48 = 3;
+}
+
+message primary_tsaccellboard3temperature {
+    uint32 group = 1;
+    oneof group_payload {
+        primary_tsaccellboard3temperature_group_mux_0 group_mux0 = 2;
+        primary_tsaccellboard3temperature_group_mux_1 group_mux1 = 3;
+        primary_tsaccellboard3temperature_group_mux_2 group_mux2 = 4;
+        primary_tsaccellboard3temperature_group_mux_3 group_mux3 = 5;
+        primary_tsaccellboard3temperature_group_mux_4 group_mux4 = 6;
+        primary_tsaccellboard3temperature_group_mux_5 group_mux5 = 7;
+        primary_tsaccellboard3temperature_group_mux_6 group_mux6 = 8;
+        primary_tsaccellboard3temperature_group_mux_7 group_mux7 = 9;
+        primary_tsaccellboard3temperature_group_mux_8 group_mux8 = 10;
+        primary_tsaccellboard3temperature_group_mux_9 group_mux9 = 11;
+    }
+    uint64 inner_timestamp = 12;
+}
+message primary_tsaccellboard4temperature_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+}
+
+message primary_tsaccellboard4temperature_group_mux_1 {
+    float cell6 = 1;
+    float cell7 = 2;
+    float cell8 = 3;
+    float cell9 = 4;
+    float cell10 = 5;
+}
+
+message primary_tsaccellboard4temperature_group_mux_2 {
+    float cell11 = 1;
+    float cell12 = 2;
+    float cell14 = 3;
+    float cell15 = 4;
+}
+
+message primary_tsaccellboard4temperature_group_mux_3 {
+    float cell16 = 1;
+    float cell17 = 2;
+    float cell18 = 3;
+    float cell19 = 4;
+    float cell20 = 5;
+}
+
+message primary_tsaccellboard4temperature_group_mux_4 {
+    float cell21 = 1;
+    float cell22 = 2;
+    float cell23 = 3;
+    float cell24 = 4;
+    float cell25 = 5;
+}
+
+message primary_tsaccellboard4temperature_group_mux_5 {
+    float cell26 = 1;
+    float cell27 = 2;
+    float cell28 = 3;
+    float cell29 = 4;
+    float cell30 = 5;
+}
+
+message primary_tsaccellboard4temperature_group_mux_6 {
+    float cell31 = 1;
+    float cell32 = 2;
+    float cell33 = 3;
+    float cell34 = 4;
+    float cell35 = 5;
+}
+
+message primary_tsaccellboard4temperature_group_mux_7 {
+    float cell36 = 1;
+    float cell37 = 2;
+    float cell38 = 3;
+    float cell39 = 4;
+    float cell40 = 5;
+}
+
+message primary_tsaccellboard4temperature_group_mux_8 {
+    float cell41 = 1;
+    float cell42 = 2;
+    float cell43 = 3;
+    float cell44 = 4;
+    float cell45 = 5;
+}
+
+message primary_tsaccellboard4temperature_group_mux_9 {
+    float cell46 = 1;
+    float cell47 = 2;
+    float cell48 = 3;
+}
+
+message primary_tsaccellboard4temperature {
+    uint32 group = 1;
+    oneof group_payload {
+        primary_tsaccellboard4temperature_group_mux_0 group_mux0 = 2;
+        primary_tsaccellboard4temperature_group_mux_1 group_mux1 = 3;
+        primary_tsaccellboard4temperature_group_mux_2 group_mux2 = 4;
+        primary_tsaccellboard4temperature_group_mux_3 group_mux3 = 5;
+        primary_tsaccellboard4temperature_group_mux_4 group_mux4 = 6;
+        primary_tsaccellboard4temperature_group_mux_5 group_mux5 = 7;
+        primary_tsaccellboard4temperature_group_mux_6 group_mux6 = 8;
+        primary_tsaccellboard4temperature_group_mux_7 group_mux7 = 9;
+        primary_tsaccellboard4temperature_group_mux_8 group_mux8 = 10;
+        primary_tsaccellboard4temperature_group_mux_9 group_mux9 = 11;
+    }
+    uint64 inner_timestamp = 12;
+}
+message primary_tsaccellboard5temperature_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+}
+
+message primary_tsaccellboard5temperature_group_mux_1 {
+    float cell6 = 1;
+    float cell7 = 2;
+    float cell8 = 3;
+    float cell9 = 4;
+    float cell10 = 5;
+}
+
+message primary_tsaccellboard5temperature_group_mux_2 {
+    float cell11 = 1;
+    float cell12 = 2;
+    float cell14 = 3;
+    float cell15 = 4;
+}
+
+message primary_tsaccellboard5temperature_group_mux_3 {
+    float cell16 = 1;
+    float cell17 = 2;
+    float cell18 = 3;
+    float cell19 = 4;
+    float cell20 = 5;
+}
+
+message primary_tsaccellboard5temperature_group_mux_4 {
+    float cell21 = 1;
+    float cell22 = 2;
+    float cell23 = 3;
+    float cell24 = 4;
+    float cell25 = 5;
+}
+
+message primary_tsaccellboard5temperature_group_mux_5 {
+    float cell26 = 1;
+    float cell27 = 2;
+    float cell28 = 3;
+    float cell29 = 4;
+    float cell30 = 5;
+}
+
+message primary_tsaccellboard5temperature_group_mux_6 {
+    float cell31 = 1;
+    float cell32 = 2;
+    float cell33 = 3;
+    float cell34 = 4;
+    float cell35 = 5;
+}
+
+message primary_tsaccellboard5temperature_group_mux_7 {
+    float cell36 = 1;
+    float cell37 = 2;
+    float cell38 = 3;
+    float cell39 = 4;
+    float cell40 = 5;
+}
+
+message primary_tsaccellboard5temperature_group_mux_8 {
+    float cell41 = 1;
+    float cell42 = 2;
+    float cell43 = 3;
+    float cell44 = 4;
+    float cell45 = 5;
+}
+
+message primary_tsaccellboard5temperature_group_mux_9 {
+    float cell46 = 1;
+    float cell47 = 2;
+    float cell48 = 3;
+}
+
+message primary_tsaccellboard5temperature {
+    uint32 group = 1;
+    oneof group_payload {
+        primary_tsaccellboard5temperature_group_mux_0 group_mux0 = 2;
+        primary_tsaccellboard5temperature_group_mux_1 group_mux1 = 3;
+        primary_tsaccellboard5temperature_group_mux_2 group_mux2 = 4;
+        primary_tsaccellboard5temperature_group_mux_3 group_mux3 = 5;
+        primary_tsaccellboard5temperature_group_mux_4 group_mux4 = 6;
+        primary_tsaccellboard5temperature_group_mux_5 group_mux5 = 7;
+        primary_tsaccellboard5temperature_group_mux_6 group_mux6 = 8;
+        primary_tsaccellboard5temperature_group_mux_7 group_mux7 = 9;
+        primary_tsaccellboard5temperature_group_mux_8 group_mux8 = 10;
+        primary_tsaccellboard5temperature_group_mux_9 group_mux9 = 11;
+    }
+    uint64 inner_timestamp = 12;
+}
+message primary_tsaccellboard6temperature_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+}
+
+message primary_tsaccellboard6temperature_group_mux_1 {
+    float cell6 = 1;
+    float cell7 = 2;
+    float cell8 = 3;
+    float cell9 = 4;
+    float cell10 = 5;
+}
+
+message primary_tsaccellboard6temperature_group_mux_2 {
+    float cell11 = 1;
+    float cell12 = 2;
+    float cell14 = 3;
+    float cell15 = 4;
+}
+
+message primary_tsaccellboard6temperature_group_mux_3 {
+    float cell16 = 1;
+    float cell17 = 2;
+    float cell18 = 3;
+    float cell19 = 4;
+    float cell20 = 5;
+}
+
+message primary_tsaccellboard6temperature_group_mux_4 {
+    float cell21 = 1;
+    float cell22 = 2;
+    float cell23 = 3;
+    float cell24 = 4;
+    float cell25 = 5;
+}
+
+message primary_tsaccellboard6temperature_group_mux_5 {
+    float cell26 = 1;
+    float cell27 = 2;
+    float cell28 = 3;
+    float cell29 = 4;
+    float cell30 = 5;
+}
+
+message primary_tsaccellboard6temperature_group_mux_6 {
+    float cell31 = 1;
+    float cell32 = 2;
+    float cell33 = 3;
+    float cell34 = 4;
+    float cell35 = 5;
+}
+
+message primary_tsaccellboard6temperature_group_mux_7 {
+    float cell36 = 1;
+    float cell37 = 2;
+    float cell38 = 3;
+    float cell39 = 4;
+    float cell40 = 5;
+}
+
+message primary_tsaccellboard6temperature_group_mux_8 {
+    float cell41 = 1;
+    float cell42 = 2;
+    float cell43 = 3;
+    float cell44 = 4;
+    float cell45 = 5;
+}
+
+message primary_tsaccellboard6temperature_group_mux_9 {
+    float cell46 = 1;
+    float cell47 = 2;
+    float cell48 = 3;
+}
+
+message primary_tsaccellboard6temperature {
+    uint32 group = 1;
+    oneof group_payload {
+        primary_tsaccellboard6temperature_group_mux_0 group_mux0 = 2;
+        primary_tsaccellboard6temperature_group_mux_1 group_mux1 = 3;
+        primary_tsaccellboard6temperature_group_mux_2 group_mux2 = 4;
+        primary_tsaccellboard6temperature_group_mux_3 group_mux3 = 5;
+        primary_tsaccellboard6temperature_group_mux_4 group_mux4 = 6;
+        primary_tsaccellboard6temperature_group_mux_5 group_mux5 = 7;
+        primary_tsaccellboard6temperature_group_mux_6 group_mux6 = 8;
+        primary_tsaccellboard6temperature_group_mux_7 group_mux7 = 9;
+        primary_tsaccellboard6temperature_group_mux_8 group_mux8 = 10;
+        primary_tsaccellboard6temperature_group_mux_9 group_mux9 = 11;
+    }
+    uint64 inner_timestamp = 12;
+}
+
+message primary_tsacmainboardcoolingtemperature1 {
+    float inlet = 1;
+    float outlet1 = 2;
+    float outlet2 = 3;
+    float outlet3 = 4;
+    uint64 inner_timestamp = 5;
+}
+
+message primary_tsacmainboardcoolingtemperature2 {
+    float outlet4 = 1;
+    float outlet5 = 2;
+    float outlet6 = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_tsaccellboard1balancingtemperature {
+    float dischargeResistor1 = 1;
+    float dischargeResistor2 = 2;
+    float dischargeResistor3 = 3;
+    float dischargeResistor4 = 4;
+    float dischargeResistor5 = 5;
+    uint64 inner_timestamp = 6;
+}
+
+message primary_tsaccellboard2balancingtemperature {
+    float dischargeResistor1 = 1;
+    float dischargeResistor2 = 2;
+    float dischargeResistor3 = 3;
+    float dischargeResistor4 = 4;
+    float dischargeResistor5 = 5;
+    uint64 inner_timestamp = 6;
+}
+
+message primary_tsaccellboard3balancingtemperature {
+    float dischargeResistor1 = 1;
+    float dischargeResistor2 = 2;
+    float dischargeResistor3 = 3;
+    float dischargeResistor4 = 4;
+    float dischargeResistor5 = 5;
+    uint64 inner_timestamp = 6;
+}
+
+message primary_tsaccellboard4balancingtemperature {
+    float dischargeResistor1 = 1;
+    float dischargeResistor2 = 2;
+    float dischargeResistor3 = 3;
+    float dischargeResistor4 = 4;
+    float dischargeResistor5 = 5;
+    uint64 inner_timestamp = 6;
+}
+
+message primary_tsaccellboard5balancingtemperature {
+    float dischargeResistor1 = 1;
+    float dischargeResistor2 = 2;
+    float dischargeResistor3 = 3;
+    float dischargeResistor4 = 4;
+    float dischargeResistor5 = 5;
+    uint64 inner_timestamp = 6;
+}
+
+message primary_tsaccellboard6balancingtemperature {
+    float dischargeResistor1 = 1;
+    float dischargeResistor2 = 2;
+    float dischargeResistor3 = 3;
+    float dischargeResistor4 = 4;
+    float dischargeResistor5 = 5;
+    uint64 inner_timestamp = 6;
+}
+
+message primary_tsaccellboard1balancing {
+    bool cell1 = 1;
+    bool cell2 = 2;
+    bool cell3 = 3;
+    bool cell4 = 4;
+    bool cell5 = 5;
+    bool cell6 = 6;
+    bool cell7 = 7;
+    bool cell8 = 8;
+    bool cell9 = 9;
+    bool cell10 = 10;
+    bool cell11 = 11;
+    bool cell12 = 12;
+    bool cell13 = 13;
+    bool cell14 = 14;
+    bool cell15 = 15;
+    bool cell16 = 16;
+    bool cell17 = 17;
+    bool cell18 = 18;
+    bool cell19 = 19;
+    bool cell20 = 20;
+    bool cell21 = 21;
+    bool cell22 = 22;
+    bool cell23 = 23;
+    bool cell24 = 24;
+    uint64 inner_timestamp = 25;
+}
+
+message primary_tsaccellboard2balancing {
+    bool cell1 = 1;
+    bool cell2 = 2;
+    bool cell3 = 3;
+    bool cell4 = 4;
+    bool cell5 = 5;
+    bool cell6 = 6;
+    bool cell7 = 7;
+    bool cell8 = 8;
+    bool cell9 = 9;
+    bool cell10 = 10;
+    bool cell11 = 11;
+    bool cell12 = 12;
+    bool cell13 = 13;
+    bool cell14 = 14;
+    bool cell15 = 15;
+    bool cell16 = 16;
+    bool cell17 = 17;
+    bool cell18 = 18;
+    bool cell19 = 19;
+    bool cell20 = 20;
+    bool cell21 = 21;
+    bool cell22 = 22;
+    bool cell23 = 23;
+    bool cell24 = 24;
+    uint64 inner_timestamp = 25;
+}
+
+message primary_tsaccellboard3balancing {
+    bool cell1 = 1;
+    bool cell2 = 2;
+    bool cell3 = 3;
+    bool cell4 = 4;
+    bool cell5 = 5;
+    bool cell6 = 6;
+    bool cell7 = 7;
+    bool cell8 = 8;
+    bool cell9 = 9;
+    bool cell10 = 10;
+    bool cell11 = 11;
+    bool cell12 = 12;
+    bool cell13 = 13;
+    bool cell14 = 14;
+    bool cell15 = 15;
+    bool cell16 = 16;
+    bool cell17 = 17;
+    bool cell18 = 18;
+    bool cell19 = 19;
+    bool cell20 = 20;
+    bool cell21 = 21;
+    bool cell22 = 22;
+    bool cell23 = 23;
+    bool cell24 = 24;
+    uint64 inner_timestamp = 25;
+}
+
+message primary_tsaccellboard4balancing {
+    bool cell1 = 1;
+    bool cell2 = 2;
+    bool cell3 = 3;
+    bool cell4 = 4;
+    bool cell5 = 5;
+    bool cell6 = 6;
+    bool cell7 = 7;
+    bool cell8 = 8;
+    bool cell9 = 9;
+    bool cell10 = 10;
+    bool cell11 = 11;
+    bool cell12 = 12;
+    bool cell13 = 13;
+    bool cell14 = 14;
+    bool cell15 = 15;
+    bool cell16 = 16;
+    bool cell17 = 17;
+    bool cell18 = 18;
+    bool cell19 = 19;
+    bool cell20 = 20;
+    bool cell21 = 21;
+    bool cell22 = 22;
+    bool cell23 = 23;
+    bool cell24 = 24;
+    uint64 inner_timestamp = 25;
+}
+
+message primary_tsaccellboard5balancing {
+    bool cell1 = 1;
+    bool cell2 = 2;
+    bool cell3 = 3;
+    bool cell4 = 4;
+    bool cell5 = 5;
+    bool cell6 = 6;
+    bool cell7 = 7;
+    bool cell8 = 8;
+    bool cell9 = 9;
+    bool cell10 = 10;
+    bool cell11 = 11;
+    bool cell12 = 12;
+    bool cell13 = 13;
+    bool cell14 = 14;
+    bool cell15 = 15;
+    bool cell16 = 16;
+    bool cell17 = 17;
+    bool cell18 = 18;
+    bool cell19 = 19;
+    bool cell20 = 20;
+    bool cell21 = 21;
+    bool cell22 = 22;
+    bool cell23 = 23;
+    bool cell24 = 24;
+    uint64 inner_timestamp = 25;
+}
+
+message primary_tsaccellboard6balancing {
+    bool cell1 = 1;
+    bool cell2 = 2;
+    bool cell3 = 3;
+    bool cell4 = 4;
+    bool cell5 = 5;
+    bool cell6 = 6;
+    bool cell7 = 7;
+    bool cell8 = 8;
+    bool cell9 = 9;
+    bool cell10 = 10;
+    bool cell11 = 11;
+    bool cell12 = 12;
+    bool cell13 = 13;
+    bool cell14 = 14;
+    bool cell15 = 15;
+    bool cell16 = 16;
+    bool cell17 = 17;
+    bool cell18 = 18;
+    bool cell19 = 19;
+    bool cell20 = 20;
+    bool cell21 = 21;
+    bool cell22 = 22;
+    bool cell23 = 23;
+    bool cell24 = 24;
+    uint64 inner_timestamp = 25;
+}
+
+message primary_tsacmainboardimd {
+    primary_tsacmainboardimd_status status = 1;
+    uint32 frequency = 2;
+    float dutyCycle = 3;
+    bool ok = 4;
+    uint64 inner_timestamp = 5;
+}
+
+message primary_tsacmainboardshutdown {
+    float interlockTsacVoltage = 1;
+    float amsVoltage = 2;
+    primary_tsacmainboardshutdown_imdstatus imdStatus = 3;
+    float imdVoltage = 4;
+    float airnVoltage = 5;
+    float airpVoltage = 6;
+    float prechargeVoltage = 7;
+    uint64 inner_timestamp = 8;
+}
+
+message primary_tsacmainboardfeedback {
+    bool airnOpenCom = 1;
+    bool prechargeOpenCom = 2;
+    bool airpOpenCom = 3;
+    float airnOpenMec = 4;
+    bool prechargeOpenMec = 5;
+    float airpOpenMec = 6;
+    bool tsLessThan60V = 7;
+    bool plausibleStateLatched = 8;
+    bool plausibleStatePersisted = 9;
+    bool plausibleState = 10;
+    float plausibleStateRc = 11;
+    bool bmsFaultCockpitLed = 12;
+    bool imdFaultCockpitLed = 13;
+    bool extFaultCockpitLed = 14;
+    float tsalGreen = 15;
+    uint64 inner_timestamp = 16;
+}
+
+message primary_tsacmainboardfeedbackshutdown {
+    float sdIn = 1;
+    float sdEnd = 2;
+    uint64 inner_timestamp = 3;
+}
+
+message primary_tsacmainboarderror {
+    bool post = 1;
+    bool overcurrent = 2;
+    bool overpower = 3;
+    bool undervoltage = 4;
+    bool overvoltage = 5;
+    bool undertemperature = 6;
+    bool overtemperature = 7;
+    bool canCommunication = 8;
+    bool currentSensorCommunication = 9;
+    bool coolingUndertemperature = 10;
+    bool coolingOvertemperature = 11;
+    bool cellboard = 12;
+    uint64 inner_timestamp = 13;
+}
+
+message primary_tsaccellboarderrora {
+    bool cellboard1Post = 1;
+    bool cellboard1CellUndervoltage = 2;
+    bool cellboard1CellOvervoltage = 3;
+    bool cellboard1CellUndertemperature = 4;
+    bool cellboard1CellOvertemperature = 5;
+    bool cellboard1DischargeResistorUndertemperature = 6;
+    bool cellboard1DischargeResistorOvertemperature = 7;
+    bool cellboard1CanCommunication = 8;
+    bool cellboard1Flash = 9;
+    bool cellboard1BmsMonitorCommunication = 10;
+    bool cellboard1OpenWire1 = 11;
+    bool cellboard1OpenWire2 = 12;
+    bool cellboard1OpenWire3 = 13;
+    bool cellboard1OpenWire4 = 14;
+    bool cellboard1OpenWire5 = 15;
+    bool cellboard1OpenWire6 = 16;
+    bool cellboard1OpenWire7 = 17;
+    bool cellboard1OpenWire8 = 18;
+    bool cellboard1OpenWire9 = 19;
+    bool cellboard1OpenWire10 = 20;
+    bool cellboard1OpenWire11 = 21;
+    bool cellboard1OpenWire12 = 22;
+    bool cellboard1OpenWire13 = 23;
+    bool cellboard2Post = 24;
+    bool cellboard2CellUndervoltage = 25;
+    bool cellboard2CellOvervoltage = 26;
+    bool cellboard2CellUndertemperature = 27;
+    bool cellboard2CellOvertemperature = 28;
+    bool cellboard2DischargeResistorUndertemperature = 29;
+    bool cellboard2DischargeResistorOvertemperature = 30;
+    bool cellboard2CanCommunication = 31;
+    bool cellboard2Flash = 32;
+    bool cellboard2BmsMonitorCommunication = 33;
+    bool cellboard2OpenWire1 = 34;
+    bool cellboard2OpenWire2 = 35;
+    bool cellboard2OpenWire3 = 36;
+    bool cellboard2OpenWire4 = 37;
+    bool cellboard2OpenWire5 = 38;
+    bool cellboard2OpenWire6 = 39;
+    bool cellboard2OpenWire7 = 40;
+    bool cellboard2OpenWire8 = 41;
+    bool cellboard2OpenWire9 = 42;
+    bool cellboard2OpenWire10 = 43;
+    bool cellboard2OpenWire11 = 44;
+    bool cellboard2OpenWire12 = 45;
+    bool cellboard2OpenWire13 = 46;
+    uint64 inner_timestamp = 47;
+}
+
+message primary_tsaccellboarderrorb {
+    bool cellboard3Post = 1;
+    bool cellboard3CellUndervoltage = 2;
+    bool cellboard3CellOvervoltage = 3;
+    bool cellboard3CellUndertemperature = 4;
+    bool cellboard3CellOvertemperature = 5;
+    bool cellboard3DischargeResistorUndertemperature = 6;
+    bool cellboard3DischargeResistorOvertemperature = 7;
+    bool cellboard3CanCommunication = 8;
+    bool cellboard3Flash = 9;
+    bool cellboard3BmsMonitorCommunication = 10;
+    bool cellboard3OpenWire1 = 11;
+    bool cellboard3OpenWire2 = 12;
+    bool cellboard3OpenWire3 = 13;
+    bool cellboard3OpenWire4 = 14;
+    bool cellboard3OpenWire5 = 15;
+    bool cellboard3OpenWire6 = 16;
+    bool cellboard3OpenWire7 = 17;
+    bool cellboard3OpenWire8 = 18;
+    bool cellboard3OpenWire9 = 19;
+    bool cellboard3OpenWire10 = 20;
+    bool cellboard3OpenWire11 = 21;
+    bool cellboard3OpenWire12 = 22;
+    bool cellboard3OpenWire13 = 23;
+    bool cellboard4Post = 24;
+    bool cellboard4CellUndervoltage = 25;
+    bool cellboard4CellOvervoltage = 26;
+    bool cellboard4CellUndertemperature = 27;
+    bool cellboard4CellOvertemperature = 28;
+    bool cellboard4DischargeResistorUndertemperature = 29;
+    bool cellboard4DischargeResistorOvertemperature = 30;
+    bool cellboard4CanCommunication = 31;
+    bool cellboard4Flash = 32;
+    bool cellboard4BmsMonitorCommunication = 33;
+    bool cellboard4OpenWire1 = 34;
+    bool cellboard4OpenWire2 = 35;
+    bool cellboard4OpenWire3 = 36;
+    bool cellboard4OpenWire4 = 37;
+    bool cellboard4OpenWire5 = 38;
+    bool cellboard4OpenWire6 = 39;
+    bool cellboard4OpenWire7 = 40;
+    bool cellboard4OpenWire8 = 41;
+    bool cellboard4OpenWire9 = 42;
+    bool cellboard4OpenWire10 = 43;
+    bool cellboard4OpenWire11 = 44;
+    bool cellboard4OpenWire12 = 45;
+    bool cellboard4OpenWire13 = 46;
+    uint64 inner_timestamp = 47;
+}
+
+message primary_tsaccellboarderrorc {
+    bool cellboard5Post = 1;
+    bool cellboard5CellUndervoltage = 2;
+    bool cellboard5CellOvervoltage = 3;
+    bool cellboard5CellUndertemperature = 4;
+    bool cellboard5CellOvertemperature = 5;
+    bool cellboard5DischargeResistorUndertemperature = 6;
+    bool cellboard5DischargeResistorOvertemperature = 7;
+    bool cellboard5CanCommunication = 8;
+    bool cellboard5Flash = 9;
+    bool cellboard5BmsMonitorCommunication = 10;
+    bool cellboard5OpenWire1 = 11;
+    bool cellboard5OpenWire2 = 12;
+    bool cellboard5OpenWire3 = 13;
+    bool cellboard5OpenWire4 = 14;
+    bool cellboard5OpenWire5 = 15;
+    bool cellboard5OpenWire6 = 16;
+    bool cellboard5OpenWire7 = 17;
+    bool cellboard5OpenWire8 = 18;
+    bool cellboard5OpenWire9 = 19;
+    bool cellboard5OpenWire10 = 20;
+    bool cellboard5OpenWire11 = 21;
+    bool cellboard5OpenWire12 = 22;
+    bool cellboard5OpenWire13 = 23;
+    bool cellboard6Post = 24;
+    bool cellboard6CellUndervoltage = 25;
+    bool cellboard6CellOvervoltage = 26;
+    bool cellboard6CellUndertemperature = 27;
+    bool cellboard6CellOvertemperature = 28;
+    bool cellboard6DischargeResistorUndertemperature = 29;
+    bool cellboard6DischargeResistorOvertemperature = 30;
+    bool cellboard6CanCommunication = 31;
+    bool cellboard6Flash = 32;
+    bool cellboard6BmsMonitorCommunication = 33;
+    bool cellboard6OpenWire1 = 34;
+    bool cellboard6OpenWire2 = 35;
+    bool cellboard6OpenWire3 = 36;
+    bool cellboard6OpenWire4 = 37;
+    bool cellboard6OpenWire5 = 38;
+    bool cellboard6OpenWire6 = 39;
+    bool cellboard6OpenWire7 = 40;
+    bool cellboard6OpenWire8 = 41;
+    bool cellboard6OpenWire9 = 42;
+    bool cellboard6OpenWire10 = 43;
+    bool cellboard6OpenWire11 = 44;
+    bool cellboard6OpenWire12 = 45;
+    bool cellboard6OpenWire13 = 46;
+    uint64 inner_timestamp = 47;
+}
+
+message primary_imuacceleration {
+    float x = 1;
+    float y = 2;
+    float z = 3;
+    float temperature = 4;
+    uint64 inner_timestamp = 5;
+}
+
+message primary_imuangularrate {
+    float x = 1;
+    float y = 2;
+    float z = 3;
+    uint64 inner_timestamp = 4;
+}
+
 message Pack {
-    repeated primary_telemetry_version telemetry_version = 1;
-    repeated primary_telemetry_status telemetry_status = 2;
-    repeated primary_ecu_version ecu_version = 3;
-    repeated primary_ecu_status ecu_status = 4;
-    repeated primary_ecu_set_hv_bms_status ecu_set_hv_bms_status = 5;
-    repeated primary_pedals_version pedals_version = 6;
-    repeated primary_pedals_status pedals_status = 7;
-    repeated primary_pedals_apps pedals_apps = 8;
-    repeated primary_pedals_throttle pedals_throttle = 9;
-    repeated primary_pedals_brake pedals_brake = 10;
-    repeated primary_hv_bms_status hv_bms_status = 11;
-    repeated primary_hv_bms_version hv_bms_version = 12;
-    repeated primary_hv_bms_cellboard_version hv_bms_cellboard_version = 13;
-    repeated primary_hv_bms_flash hv_bms_flash = 14;
-    repeated primary_hv_bms_mainboard_tx hv_bms_mainboard_tx = 15;
-    repeated primary_hv_bms_mainboard_rx hv_bms_mainboard_rx = 16;
-    repeated primary_hv_bms_cellboard_openblt_tx_0 hv_bms_cellboard_openblt_tx_0 = 17;
-    repeated primary_hv_bms_cellboard_openblt_rx_0 hv_bms_cellboard_openblt_rx_0 = 18;
-    repeated primary_hv_bms_cellboard_openblt_tx_1 hv_bms_cellboard_openblt_tx_1 = 19;
-    repeated primary_hv_bms_cellboard_openblt_rx_1 hv_bms_cellboard_openblt_rx_1 = 20;
-    repeated primary_hv_bms_cellboard_openblt_tx_2 hv_bms_cellboard_openblt_tx_2 = 21;
-    repeated primary_hv_bms_cellboard_openblt_rx_2 hv_bms_cellboard_openblt_rx_2 = 22;
-    repeated primary_hv_bms_cellboard_openblt_tx_3 hv_bms_cellboard_openblt_tx_3 = 23;
-    repeated primary_hv_bms_cellboard_openblt_rx_3 hv_bms_cellboard_openblt_rx_3 = 24;
-    repeated primary_hv_bms_cellboard_openblt_tx_4 hv_bms_cellboard_openblt_tx_4 = 25;
-    repeated primary_hv_bms_cellboard_openblt_rx_4 hv_bms_cellboard_openblt_rx_4 = 26;
-    repeated primary_hv_bms_cellboard_openblt_tx_5 hv_bms_cellboard_openblt_tx_5 = 27;
-    repeated primary_hv_bms_cellboard_openblt_rx_5 hv_bms_cellboard_openblt_rx_5 = 28;
-    repeated primary_hv_bms_balancing_status hv_bms_balancing_status = 29;
-    repeated primary_hv_bms_ts_voltage hv_bms_ts_voltage = 30;
-    repeated primary_hv_bms_cellboard_voltages hv_bms_cellboard_voltages = 31;
-    repeated primary_hv_bms_cellboard_voltages_info hv_bms_cellboard_voltages_info = 32;
-    repeated primary_hv_bms_cellboard_temperatures hv_bms_cellboard_temperatures = 33;
-    repeated primary_hv_bms_cellboard_temperatures_info hv_bms_cellboard_temperatures_info = 34;
-    repeated primary_hv_bms_current hv_bms_current = 35;
-    repeated primary_hv_bms_power hv_bms_power = 36;
-    repeated primary_hv_bms_imd hv_bms_imd = 37;
-    repeated primary_hv_bms_feedback_status hv_bms_feedback_status = 38;
-    repeated primary_hv_bms_feedback_ts_voltage hv_bms_feedback_ts_voltage = 39;
-    repeated primary_hv_bms_feedback_sd_voltage hv_bms_feedback_sd_voltage = 40;
-    repeated primary_hv_bms_feedback_misc_voltage hv_bms_feedback_misc_voltage = 41;
-    repeated primary_hv_bms_errors hv_bms_errors = 42;
-    repeated primary_steering_wheel_flash steering_wheel_flash = 43;
-    repeated primary_steering_wheel_openblt_tx steering_wheel_openblt_tx = 44;
-    repeated primary_steering_wheel_openblt_rx steering_wheel_openblt_rx = 45;
-    repeated primary_steering_wheel_version steering_wheel_version = 46;
-    repeated primary_steering_wheel_set_ecu_status steering_wheel_set_ecu_status = 47;
-    repeated primary_steering_wheel_set_hv_bms_balancing_status steering_wheel_set_hv_bms_balancing_status = 48;
+    repeated primary_dasrearfsm dasrearfsm = 1;
+    repeated primary_dasrearversion dasrearversion = 2;
+    repeated primary_dasrearversioninfo dasrearversioninfo = 3;
+    repeated primary_dasrearlibcanversion dasrearlibcanversion = 4;
+    repeated primary_dasrearlibcanversioninfo dasrearlibcanversioninfo = 5;
+    repeated primary_tyretemperaturerear tyretemperaturerear = 6;
+    repeated primary_suspensionrear suspensionrear = 7;
+    repeated primary_pipofsm pipofsm = 8;
+    repeated primary_pipoversion pipoversion = 9;
+    repeated primary_pipoversioninfo pipoversioninfo = 10;
+    repeated primary_pipolibcanversion pipolibcanversion = 11;
+    repeated primary_pipolibcanversioninfo pipolibcanversioninfo = 12;
+    repeated primary_powersupply powersupply = 13;
+    repeated primary_linecurrentlowpower linecurrentlowpower = 14;
+    repeated primary_linecurrenthighpower linecurrenthighpower = 15;
+    repeated primary_linecurrenthighpoweras linecurrenthighpoweras = 16;
+    repeated primary_piposhutdown piposhutdown = 17;
+    repeated primary_lvacfsm lvacfsm = 18;
+    repeated primary_lvacversion lvacversion = 19;
+    repeated primary_lvacversioninfo lvacversioninfo = 20;
+    repeated primary_lvaclibcanversion lvaclibcanversion = 21;
+    repeated primary_lvaclibcanversioninfo lvaclibcanversioninfo = 22;
+    repeated primary_lvacvoltageinfo lvacvoltageinfo = 23;
+    repeated primary_lvaccellvoltage lvaccellvoltage = 24;
+    repeated primary_lvactemperatureinfo lvactemperatureinfo = 25;
+    repeated primary_lvactemperature lvactemperature = 26;
+    repeated primary_steeringwheelfsm steeringwheelfsm = 27;
+    repeated primary_steeringwheelversion steeringwheelversion = 28;
+    repeated primary_steeringwheelversioninfo steeringwheelversioninfo = 29;
+    repeated primary_steeringwheellibcanversion steeringwheellibcanversion = 30;
+    repeated primary_steeringwheellibcanversioninfo steeringwheellibcanversioninfo = 31;
+    repeated primary_controlmapsset controlmapsset = 32;
+    repeated primary_driveraction driveraction = 33;
+    repeated primary_steeringwheelbuttonstatus steeringwheelbuttonstatus = 34;
+    repeated primary_dasfrontfsm dasfrontfsm = 35;
+    repeated primary_dasfrontversion dasfrontversion = 36;
+    repeated primary_dasfrontversioninfo dasfrontversioninfo = 37;
+    repeated primary_dasfrontlibcanversion dasfrontlibcanversion = 38;
+    repeated primary_dasfrontlibcanversioninfo dasfrontlibcanversioninfo = 39;
+    repeated primary_tyretemperaturefront tyretemperaturefront = 40;
+    repeated primary_suspensionfront suspensionfront = 41;
+    repeated primary_dasshutdown dasshutdown = 42;
+    repeated primary_ecufsm ecufsm = 43;
+    repeated primary_ecuversion ecuversion = 44;
+    repeated primary_ecuversioninfo ecuversioninfo = 45;
+    repeated primary_eculibcanversion eculibcanversion = 46;
+    repeated primary_eculibcanversioninfo eculibcanversioninfo = 47;
+    repeated primary_bmsset bmsset = 48;
+    repeated primary_shutdownstate shutdownstate = 49;
+    repeated primary_ptt ptt = 50;
+    repeated primary_invertertemperature invertertemperature = 51;
+    repeated primary_motortemperature motortemperature = 52;
+    repeated primary_motortorque motortorque = 53;
+    repeated primary_telemetryfsm telemetryfsm = 54;
+    repeated primary_telemetryversion telemetryversion = 55;
+    repeated primary_telemetryversioninfo telemetryversioninfo = 56;
+    repeated primary_telemetrylibcanversion telemetrylibcanversion = 57;
+    repeated primary_telemetrylibcanversioninfo telemetrylibcanversioninfo = 58;
+    repeated primary_estimatedvehicleposition estimatedvehicleposition = 59;
+    repeated primary_estimatedvehiclevelocity estimatedvehiclevelocity = 60;
+    repeated primary_currentlap currentlap = 61;
+    repeated primary_bestlap bestlap = 62;
+    repeated primary_lastlap lastlap = 63;
+    repeated primary_laps laps = 64;
+    repeated primary_curvilinearcoordinates curvilinearcoordinates = 65;
+    repeated primary_raspberrybalancingset raspberrybalancingset = 66;
+    repeated primary_pedalsfsm pedalsfsm = 67;
+    repeated primary_pedalsversion pedalsversion = 68;
+    repeated primary_pedalsversioninfo pedalsversioninfo = 69;
+    repeated primary_pedalslibcanversion pedalslibcanversion = 70;
+    repeated primary_pedalslibcanversioninfo pedalslibcanversioninfo = 71;
+    repeated primary_pedalsthrottle pedalsthrottle = 72;
+    repeated primary_pedalsbrake pedalsbrake = 73;
+    repeated primary_brakesebs brakesebs = 74;
+    repeated primary_tsacstatus tsacstatus = 75;
+    repeated primary_tsacmainboardversion tsacmainboardversion = 76;
+    repeated primary_tsacmainboardversioninfo tsacmainboardversioninfo = 77;
+    repeated primary_tsacmainboardlibcanversion tsacmainboardlibcanversion = 78;
+    repeated primary_tsacmainboardlibcanversioninfo tsacmainboardlibcanversioninfo = 79;
+    repeated primary_tsaccellboard1version tsaccellboard1version = 80;
+    repeated primary_tsaccellboard1versioninfo tsaccellboard1versioninfo = 81;
+    repeated primary_tsaccellboard1libcanversion tsaccellboard1libcanversion = 82;
+    repeated primary_tsaccellboard1libcanversioninfo tsaccellboard1libcanversioninfo = 83;
+    repeated primary_tsaccellboard2version tsaccellboard2version = 84;
+    repeated primary_tsaccellboard2versioninfo tsaccellboard2versioninfo = 85;
+    repeated primary_tsaccellboard2libcanversion tsaccellboard2libcanversion = 86;
+    repeated primary_tsaccellboard2libcanversioninfo tsaccellboard2libcanversioninfo = 87;
+    repeated primary_tsaccellboard3version tsaccellboard3version = 88;
+    repeated primary_tsaccellboard3versioninfo tsaccellboard3versioninfo = 89;
+    repeated primary_tsaccellboard3libcanversion tsaccellboard3libcanversion = 90;
+    repeated primary_tsaccellboard3libcanversioninfo tsaccellboard3libcanversioninfo = 91;
+    repeated primary_tsaccellboard4version tsaccellboard4version = 92;
+    repeated primary_tsaccellboard4versioninfo tsaccellboard4versioninfo = 93;
+    repeated primary_tsaccellboard4libcanversion tsaccellboard4libcanversion = 94;
+    repeated primary_tsaccellboard4libcanversioninfo tsaccellboard4libcanversioninfo = 95;
+    repeated primary_tsaccellboard5version tsaccellboard5version = 96;
+    repeated primary_tsaccellboard5versioninfo tsaccellboard5versioninfo = 97;
+    repeated primary_tsaccellboard5libcanversion tsaccellboard5libcanversion = 98;
+    repeated primary_tsaccellboard5libcanversioninfo tsaccellboard5libcanversioninfo = 99;
+    repeated primary_tsaccellboard6version tsaccellboard6version = 100;
+    repeated primary_tsaccellboard6versioninfo tsaccellboard6versioninfo = 101;
+    repeated primary_tsaccellboard6libcanversion tsaccellboard6libcanversion = 102;
+    repeated primary_tsaccellboard6libcanversioninfo tsaccellboard6libcanversioninfo = 103;
+    repeated primary_tsacmainboardcurrentinfo tsacmainboardcurrentinfo = 104;
+    repeated primary_tsacmainboardvoltageinfo tsacmainboardvoltageinfo = 105;
+    repeated primary_tsaccellboard1voltage tsaccellboard1voltage = 106;
+    repeated primary_tsaccellboard2voltage tsaccellboard2voltage = 107;
+    repeated primary_tsaccellboard3voltage tsaccellboard3voltage = 108;
+    repeated primary_tsaccellboard4voltage tsaccellboard4voltage = 109;
+    repeated primary_tsaccellboard5voltage tsaccellboard5voltage = 110;
+    repeated primary_tsaccellboard6voltage tsaccellboard6voltage = 111;
+    repeated primary_tsacmainboardtemperatureinfo tsacmainboardtemperatureinfo = 112;
+    repeated primary_tsaccellboard1temperature tsaccellboard1temperature = 113;
+    repeated primary_tsaccellboard2temperature tsaccellboard2temperature = 114;
+    repeated primary_tsaccellboard3temperature tsaccellboard3temperature = 115;
+    repeated primary_tsaccellboard4temperature tsaccellboard4temperature = 116;
+    repeated primary_tsaccellboard5temperature tsaccellboard5temperature = 117;
+    repeated primary_tsaccellboard6temperature tsaccellboard6temperature = 118;
+    repeated primary_tsacmainboardcoolingtemperature1 tsacmainboardcoolingtemperature1 = 119;
+    repeated primary_tsacmainboardcoolingtemperature2 tsacmainboardcoolingtemperature2 = 120;
+    repeated primary_tsaccellboard1balancingtemperature tsaccellboard1balancingtemperature = 121;
+    repeated primary_tsaccellboard2balancingtemperature tsaccellboard2balancingtemperature = 122;
+    repeated primary_tsaccellboard3balancingtemperature tsaccellboard3balancingtemperature = 123;
+    repeated primary_tsaccellboard4balancingtemperature tsaccellboard4balancingtemperature = 124;
+    repeated primary_tsaccellboard5balancingtemperature tsaccellboard5balancingtemperature = 125;
+    repeated primary_tsaccellboard6balancingtemperature tsaccellboard6balancingtemperature = 126;
+    repeated primary_tsaccellboard1balancing tsaccellboard1balancing = 127;
+    repeated primary_tsaccellboard2balancing tsaccellboard2balancing = 128;
+    repeated primary_tsaccellboard3balancing tsaccellboard3balancing = 129;
+    repeated primary_tsaccellboard4balancing tsaccellboard4balancing = 130;
+    repeated primary_tsaccellboard5balancing tsaccellboard5balancing = 131;
+    repeated primary_tsaccellboard6balancing tsaccellboard6balancing = 132;
+    repeated primary_tsacmainboardimd tsacmainboardimd = 133;
+    repeated primary_tsacmainboardshutdown tsacmainboardshutdown = 134;
+    repeated primary_tsacmainboardfeedback tsacmainboardfeedback = 135;
+    repeated primary_tsacmainboardfeedbackshutdown tsacmainboardfeedbackshutdown = 136;
+    repeated primary_tsacmainboarderror tsacmainboarderror = 137;
+    repeated primary_tsaccellboarderrora tsaccellboarderrora = 138;
+    repeated primary_tsaccellboarderrorb tsaccellboarderrorb = 139;
+    repeated primary_tsaccellboarderrorc tsaccellboarderrorc = 140;
+    repeated primary_imuacceleration imuacceleration = 141;
+    repeated primary_imuangularrate imuangularrate = 142;
 }

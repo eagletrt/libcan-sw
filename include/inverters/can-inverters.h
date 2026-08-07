@@ -19,20 +19,20 @@ extern "C" {
  *  \brief Indexes for CAN messages.
  *  @{ */
 enum CanInvertersMessageIndex : uint8_t {
-    CAN_INVERTERS_MESSAGE_INDEX_GENERALERRORBITS = 0,
-    CAN_INVERTERS_MESSAGE_INDEX_INVERTER4OUTBOUNDB = 1,
-    CAN_INVERTERS_MESSAGE_INDEX_INVERTER3OUTBOUNDB = 2,
-    CAN_INVERTERS_MESSAGE_INDEX_INVERTER2OUTBOUNDB = 3,
-    CAN_INVERTERS_MESSAGE_INDEX_INVERTER4OUTBOUNDA = 4,
-    CAN_INVERTERS_MESSAGE_INDEX_INVERTER3OUTBOUNDA = 5,
-    CAN_INVERTERS_MESSAGE_INDEX_INVERTER2OUTBOUNDA = 6,
-    CAN_INVERTERS_MESSAGE_INDEX_GENERALOUTBOUND = 7,
-    CAN_INVERTERS_MESSAGE_INDEX_INVERTER1OUTBOUNDB = 8,
-    CAN_INVERTERS_MESSAGE_INDEX_INVERTER1OUTBOUNDA = 9,
-    CAN_INVERTERS_MESSAGE_INDEX_INVERTER4SETPOINTS = 10,
-    CAN_INVERTERS_MESSAGE_INDEX_INVERTER3SETPOINTS = 11,
-    CAN_INVERTERS_MESSAGE_INDEX_INVERTER2SETPOINTS = 12,
-    CAN_INVERTERS_MESSAGE_INDEX_INVERTER1SETPOINTS = 13,
+    CAN_INVERTERS_MESSAGE_INDEX_EPHORUSERROR = 0,
+    CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER4TELEMETRYB = 1,
+    CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER3TELEMETRYB = 2,
+    CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER2TELEMETRYB = 3,
+    CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER4TELEMETRYA = 4,
+    CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER3TELEMETRYA = 5,
+    CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER2TELEMETRYA = 6,
+    CAN_INVERTERS_MESSAGE_INDEX_EPHORUSTELEMETRY = 7,
+    CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER1TELEMETRYB = 8,
+    CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER1TELEMETRYA = 9,
+    CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER4SETPOINTS = 10,
+    CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER3SETPOINTS = 11,
+    CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER2SETPOINTS = 12,
+    CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER1SETPOINTS = 13,
     CAN_INVERTERS_MESSAGE_COUNT = 14,
 };
 
@@ -42,20 +42,20 @@ enum CanInvertersMessageIndex : uint8_t {
  *  \brief CAN message frame identifiers.
  *  @{ */
 enum CanInvertersMessageFrameId : uint16_t {
-    CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALERRORBITS = 0x401U,
-    CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDB = 0x3B5U,
-    CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDB = 0x3A5U,
-    CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDB = 0x395U,
-    CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4OUTBOUNDA = 0x3B3U,
-    CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3OUTBOUNDA = 0x3A3U,
-    CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2OUTBOUNDA = 0x393U,
-    CAN_INVERTERS_MESSAGE_FRAME_ID_GENERALOUTBOUND = 0x400U,
-    CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDB = 0x385U,
-    CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1OUTBOUNDA = 0x383U,
-    CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER4SETPOINTS = 0x1B6U,
-    CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER3SETPOINTS = 0x1A6U,
-    CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER2SETPOINTS = 0x196U,
-    CAN_INVERTERS_MESSAGE_FRAME_ID_INVERTER1SETPOINTS = 0x186U,
+    CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSERROR = 0x401U,
+    CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYB = 0x3B5U,
+    CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3TELEMETRYB = 0x3A5U,
+    CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2TELEMETRYB = 0x395U,
+    CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYA = 0x3B3U,
+    CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3TELEMETRYA = 0x3A3U,
+    CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2TELEMETRYA = 0x393U,
+    CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSTELEMETRY = 0x400U,
+    CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYB = 0x385U,
+    CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYA = 0x383U,
+    CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4SETPOINTS = 0x1B6U,
+    CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3SETPOINTS = 0x1A6U,
+    CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2SETPOINTS = 0x196U,
+    CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1SETPOINTS = 0x186U,
 };
 
 /*! @} */
@@ -63,40 +63,40 @@ enum CanInvertersMessageFrameId : uint16_t {
 /*! \defgroup CAN_Byte_Sizes Byte Length Definitions
  *  \brief Message lengths in bytes.
  *  @{ */
-constexpr uint8_t can_inverters_byte_size_generalerrorbits = 8U;
-constexpr uint8_t can_inverters_byte_size_inverter4outboundb = 8U;
-constexpr uint8_t can_inverters_byte_size_inverter3outboundb = 8U;
-constexpr uint8_t can_inverters_byte_size_inverter2outboundb = 8U;
-constexpr uint8_t can_inverters_byte_size_inverter4outbounda = 8U;
-constexpr uint8_t can_inverters_byte_size_inverter3outbounda = 8U;
-constexpr uint8_t can_inverters_byte_size_inverter2outbounda = 8U;
-constexpr uint8_t can_inverters_byte_size_generaloutbound = 8U;
-constexpr uint8_t can_inverters_byte_size_inverter1outboundb = 8U;
-constexpr uint8_t can_inverters_byte_size_inverter1outbounda = 8U;
-constexpr uint8_t can_inverters_byte_size_inverter4setpoints = 8U;
-constexpr uint8_t can_inverters_byte_size_inverter3setpoints = 8U;
-constexpr uint8_t can_inverters_byte_size_inverter2setpoints = 8U;
-constexpr uint8_t can_inverters_byte_size_inverter1setpoints = 8U;
+constexpr uint8_t can_inverters_byte_size_ephoruserror = 8U;
+constexpr uint8_t can_inverters_byte_size_ephorusinverter4telemetryb = 8U;
+constexpr uint8_t can_inverters_byte_size_ephorusinverter3telemetryb = 8U;
+constexpr uint8_t can_inverters_byte_size_ephorusinverter2telemetryb = 8U;
+constexpr uint8_t can_inverters_byte_size_ephorusinverter4telemetrya = 8U;
+constexpr uint8_t can_inverters_byte_size_ephorusinverter3telemetrya = 8U;
+constexpr uint8_t can_inverters_byte_size_ephorusinverter2telemetrya = 8U;
+constexpr uint8_t can_inverters_byte_size_ephorustelemetry = 8U;
+constexpr uint8_t can_inverters_byte_size_ephorusinverter1telemetryb = 8U;
+constexpr uint8_t can_inverters_byte_size_ephorusinverter1telemetrya = 8U;
+constexpr uint8_t can_inverters_byte_size_ephorusinverter4setpoints = 8U;
+constexpr uint8_t can_inverters_byte_size_ephorusinverter3setpoints = 8U;
+constexpr uint8_t can_inverters_byte_size_ephorusinverter2setpoints = 8U;
+constexpr uint8_t can_inverters_byte_size_ephorusinverter1setpoints = 8U;
 
 /*! @} */
 
 /*! \defgroup CAN_Cycle_Times Message Cycle Times
  *  \brief Frame periodicity in milliseconds.
  *  @{ */
-constexpr int32_t can_inverters_cycle_time_generalerrorbits = can_oneshot;
-constexpr int32_t can_inverters_cycle_time_inverter4outboundb = can_oneshot;
-constexpr int32_t can_inverters_cycle_time_inverter3outboundb = can_oneshot;
-constexpr int32_t can_inverters_cycle_time_inverter2outboundb = can_oneshot;
-constexpr int32_t can_inverters_cycle_time_inverter4outbounda = can_oneshot;
-constexpr int32_t can_inverters_cycle_time_inverter3outbounda = can_oneshot;
-constexpr int32_t can_inverters_cycle_time_inverter2outbounda = can_oneshot;
-constexpr int32_t can_inverters_cycle_time_generaloutbound = can_oneshot;
-constexpr int32_t can_inverters_cycle_time_inverter1outboundb = can_oneshot;
-constexpr int32_t can_inverters_cycle_time_inverter1outbounda = can_oneshot;
-constexpr int32_t can_inverters_cycle_time_inverter4setpoints = can_oneshot;
-constexpr int32_t can_inverters_cycle_time_inverter3setpoints = can_oneshot;
-constexpr int32_t can_inverters_cycle_time_inverter2setpoints = can_oneshot;
-constexpr int32_t can_inverters_cycle_time_inverter1setpoints = can_oneshot;
+constexpr int32_t can_inverters_cycle_time_ephoruserror = can_oneshot;
+constexpr int32_t can_inverters_cycle_time_ephorusinverter4telemetryb = can_oneshot;
+constexpr int32_t can_inverters_cycle_time_ephorusinverter3telemetryb = can_oneshot;
+constexpr int32_t can_inverters_cycle_time_ephorusinverter2telemetryb = can_oneshot;
+constexpr int32_t can_inverters_cycle_time_ephorusinverter4telemetrya = can_oneshot;
+constexpr int32_t can_inverters_cycle_time_ephorusinverter3telemetrya = can_oneshot;
+constexpr int32_t can_inverters_cycle_time_ephorusinverter2telemetrya = can_oneshot;
+constexpr int32_t can_inverters_cycle_time_ephorustelemetry = can_oneshot;
+constexpr int32_t can_inverters_cycle_time_ephorusinverter1telemetryb = can_oneshot;
+constexpr int32_t can_inverters_cycle_time_ephorusinverter1telemetrya = can_oneshot;
+constexpr int32_t can_inverters_cycle_time_ephorusinverter4setpoints = 10U;
+constexpr int32_t can_inverters_cycle_time_ephorusinverter3setpoints = 10U;
+constexpr int32_t can_inverters_cycle_time_ephorusinverter2setpoints = 10U;
+constexpr int32_t can_inverters_cycle_time_ephorusinverter1setpoints = 10U;
 
 /*! @} */
 
@@ -104,949 +104,1031 @@ constexpr int32_t can_inverters_cycle_time_inverter1setpoints = can_oneshot;
  *  \brief Enum types for signal values.
  *  @{ */
 /*!
- * \brief Enum for signal 'Err_ControlDisabled' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'controlDisabled' in message 'EphorusError'
  *
  * \details Latched Error [1 = Control enable pin went low or control disable pin went high for more than 100 Âµs while an inverter was in drive state, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrControldisabled : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_ENABLE_LOW_OR_DISABLE_HIGH = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_CONTROLDISABLED_NO_ERROR = 0,
+enum CanInvertersEphoruserrorControldisabled : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_CONTROLDISABLED_ENABLE_LOW_OR_DISABLE_HIGH = 1,
+    CAN_INVERTERS_EPHORUSERROR_CONTROLDISABLED_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_LV_Supply' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'lvSupply' in message 'EphorusError'
  *
  * \details Latched Error [1 = atleast one of the internal voltage level had a voltage drop (either supply voltage dropped or internal failure), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrLvSupply : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_SUPPLY_INSUFFICIENT = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_LV_SUPPLY_NO_ERROR = 0,
+enum CanInvertersEphoruserrorLvsupply : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_LVSUPPLY_SUPPLY_INSUFFICIENT = 1,
+    CAN_INVERTERS_EPHORUSERROR_LVSUPPLY_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter1_2_DC_Undervoltage' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter12DCUndervoltage' in message 'EphorusError'
  *
  * \details Latched Error [1 = DC-Voltage dropped below defined treshold (in config) while inverter 1 or 2 was in drive state, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter12DcUndervoltage : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE_UNDERVOLTAGE_OCCURED = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_UNDERVOLTAGE_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter12dcundervoltage : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER12DCUNDERVOLTAGE_UNDERVOLTAGE_OCCURED = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER12DCUNDERVOLTAGE_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter3_4_DC_Undervoltage' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter34DCUndervoltage' in message 'EphorusError'
  *
  * \details Latched Error [1 = DC-Voltage dropped below defined treshold (in config) while inverter 3 or 4 was in drive state, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter34DcUndervoltage : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_UNDERVOLTAGE_UNDERVOLTAGE_OCCURED = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_UNDERVOLTAGE_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter34dcundervoltage : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER34DCUNDERVOLTAGE_UNDERVOLTAGE_OCCURED = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER34DCUNDERVOLTAGE_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter1_2_DC_Overvoltage' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter12DCOvervoltage' in message 'EphorusError'
  *
  * \details Latched Error [1 = A voltage exceeding 700V has occurred on the HV board of inverters 1&2, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter12DcOvervoltage : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_OVERVOLTAGE_OVERVOLTAGE_OCCURED_700V = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_2_DC_OVERVOLTAGE_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter12dcovervoltage : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER12DCOVERVOLTAGE_OVERVOLTAGE_OCCURED_700V = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER12DCOVERVOLTAGE_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter3_4_DC_Overvoltage' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter34DCOvervoltage' in message 'EphorusError'
  *
  * \details Latched Error [1 = A voltage exceeding 700V has occurred on the HV board of inverters 3&4, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter34DcOvervoltage : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_OVERVOLTAGE_OVERVOLTAGE_OCCURED_700V = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_4_DC_OVERVOLTAGE_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter34dcovervoltage : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER34DCOVERVOLTAGE_OVERVOLTAGE_OCCURED_700V = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER34DCOVERVOLTAGE_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter1_Timeout_Comm' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter1TimeoutComm' in message 'EphorusError'
  *
  * \details Latched Error [1 = No new setpoint message for inverter 1 was received for more than 50 ms, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter1TimeoutComm : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_TIMEOUT_COMM_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter1timeoutcomm : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1TIMEOUTCOMM_TIMEOUT_OF_COMMUNICATION = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1TIMEOUTCOMM_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter2_Timeout_Comm' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter2TimeoutComm' in message 'EphorusError'
  *
  * \details Latched Error [1 = No new setpoint message for inverter 2 was received for more than 50 ms, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter2TimeoutComm : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_TIMEOUT_COMM_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter2timeoutcomm : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2TIMEOUTCOMM_TIMEOUT_OF_COMMUNICATION = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2TIMEOUTCOMM_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter3_Timeout_Comm' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter3TimeoutComm' in message 'EphorusError'
  *
  * \details Latched Error [1 = No new setpoint message for inverter 3 was received for more than 50 ms, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter3TimeoutComm : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_TIMEOUT_COMM_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter3timeoutcomm : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3TIMEOUTCOMM_TIMEOUT_OF_COMMUNICATION = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3TIMEOUTCOMM_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter4_Timeout_Comm' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter4TimeoutComm' in message 'EphorusError'
  *
  * \details Latched Error [1 = No new setpoint message for inverter 4 was received for more than 50 ms, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter4TimeoutComm : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_TIMEOUT_COMM_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter4timeoutcomm : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4TIMEOUTCOMM_TIMEOUT_OF_COMMUNICATION = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4TIMEOUTCOMM_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter1_Disable_Under_Load' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter1DisableUnderLoad' in message 'EphorusError'
  *
  * \details Latched Error [1 = The received enable signal of inverter 1 became low while motor was under load, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter1DisableUnderLoad : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_DISABLE_UNDER_LOAD_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter1disableunderload : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1DISABLEUNDERLOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1DISABLEUNDERLOAD_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter2_Disable_Under_Load' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter2DisableUnderLoad' in message 'EphorusError'
  *
  * \details Latched Error [1 = The received enable signal of inverter 2 became low while motor was under load, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter2DisableUnderLoad : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_DISABLE_UNDER_LOAD_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter2disableunderload : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2DISABLEUNDERLOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2DISABLEUNDERLOAD_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter3_Disable_Under_Load' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter3DisableUnderLoad' in message 'EphorusError'
  *
  * \details Latched Error [1 = The received enable signal of inverter 3 became low while motor was under load, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter3DisableUnderLoad : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_DISABLE_UNDER_LOAD_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter3disableunderload : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3DISABLEUNDERLOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3DISABLEUNDERLOAD_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter4_Disable_Under_Load' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter4DisableUnderLoad' in message 'EphorusError'
  *
  * \details Latched Error [1 = The received enable signal of inverter 4 became low while motor was under load, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter4DisableUnderLoad : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_DISABLE_UNDER_LOAD_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter4disableunderload : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4DISABLEUNDERLOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4DISABLEUNDERLOAD_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter1_Position_Sensor' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter1PositionSensor' in message 'EphorusError'
  *
  * \details Latched Error [1 = No valid position data for inverter 1 was received for more than 350 Âµs (The communication may be disturbed by noise, or the sensor itself or the interface board may be defective), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter1PositionSensor : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_POSITION_SENSOR_ERROR_POSITION_SENSOR = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_POSITION_SENSOR_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter1positionsensor : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1POSITIONSENSOR_ERROR_POSITION_SENSOR = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1POSITIONSENSOR_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter2_Position_Sensor' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter2PositionSensor' in message 'EphorusError'
  *
  * \details Latched Error [1 = No valid position data for inverter 2 was received for more than 350 Âµs (The communication may be disturbed by noise, or the sensor itself or the interface board may be defective), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter2PositionSensor : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_POSITION_SENSOR_ERROR_POSITION_SENSOR = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_POSITION_SENSOR_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter2positionsensor : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2POSITIONSENSOR_ERROR_POSITION_SENSOR = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2POSITIONSENSOR_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter3_Position_Sensor' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter3PositionSensor' in message 'EphorusError'
  *
  * \details Latched Error [1 = No valid position data for inverter 3 was received for more than 350 Âµs (The communication may be disturbed by noise, or the sensor itself or the interface board may be defective), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter3PositionSensor : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_POSITION_SENSOR_ERROR_POSITION_SENSOR = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_POSITION_SENSOR_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter3positionsensor : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3POSITIONSENSOR_ERROR_POSITION_SENSOR = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3POSITIONSENSOR_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter4_Position_Sensor' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter4PositionSensor' in message 'EphorusError'
  *
  * \details Latched Error [1 = No valid position data for inverter 4 was received for more than 350 Âµs (The communication may be disturbed by noise, or the sensor itself or the interface board may be defective), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter4PositionSensor : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_POSITION_SENSOR_ERROR_POSITION_SENSOR = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_POSITION_SENSOR_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter4positionsensor : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4POSITIONSENSOR_ERROR_POSITION_SENSOR = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4POSITIONSENSOR_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter1_Motortemperature' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter1Motortemperature' in message 'EphorusError'
  *
  * \details Latched Error [1 = Motor temperature measurement of inverter 1 did not work for more than 500 ms, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter1Motortemperature : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_MOTORTEMPERATURE_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter1motortemperature : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1MOTORTEMPERATURE_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter2_Motortemperature' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter2Motortemperature' in message 'EphorusError'
  *
  * \details Latched Error [1 = Motor temperature measurement of inverter 2 did not work for more than 500 ms, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter2Motortemperature : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_MOTORTEMPERATURE_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter2motortemperature : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2MOTORTEMPERATURE_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter3_Motortemperature' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter3Motortemperature' in message 'EphorusError'
  *
  * \details Latched Error [1 = Motor temperature measurement of inverter 3 did not work for more than 500 ms, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter3Motortemperature : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_MOTORTEMPERATURE_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter3motortemperature : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3MOTORTEMPERATURE_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter4_Motortemperature' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter4Motortemperature' in message 'EphorusError'
  *
  * \details Latched Error [1 = Motor temperature measurement of inverter 4 did not work for more than 500 ms, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter4Motortemperature : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_MOTORTEMPERATURE_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter4motortemperature : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4MOTORTEMPERATURE_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter1_Overtemperature' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter1Overtemperature' in message 'EphorusError'
  *
  * \details Latched Error [1 = Inverter 1 was deactivated because either the motor or the power switches got overheated, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter1Overtemperature : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERTEMPERATURE_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter1overtemperature : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1OVERTEMPERATURE_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter2_Overtemperature' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter2Overtemperature' in message 'EphorusError'
  *
  * \details Latched Error [1 = Inverter 2 was deactivated because either the motor or the power switches got overheated, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter2Overtemperature : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERTEMPERATURE_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter2overtemperature : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2OVERTEMPERATURE_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter3_Overtemperature' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter3Overtemperature' in message 'EphorusError'
  *
  * \details Latched Error [1 = Inverter 3 was deactivated because either the motor or the power switches got overheated, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter3Overtemperature : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERTEMPERATURE_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter3overtemperature : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3OVERTEMPERATURE_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter4_Overtemperature' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter4Overtemperature' in message 'EphorusError'
  *
  * \details Latched Error [1 = Inverter 4 was deactivated because either the motor or the power switches got overheated, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter4Overtemperature : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERTEMPERATURE_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter4overtemperature : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4OVERTEMPERATURE_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter1_Overspeed' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter1Overspeed' in message 'EphorusError'
  *
  * \details Latched Error [1 = The configured speed limit (in the config) has been exceeded by motor 1, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter1Overspeed : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERSPEED_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter1overspeed : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1OVERSPEED_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter2_Overspeed' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter2Overspeed' in message 'EphorusError'
  *
  * \details Latched Error [1 = The configured speed limit (in the config) has been exceeded by motor 2, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter2Overspeed : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERSPEED_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter2overspeed : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2OVERSPEED_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter3_Overspeed' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter3Overspeed' in message 'EphorusError'
  *
  * \details Latched Error [1 = The configured speed limit (in the config) has been exceeded by motor 3, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter3Overspeed : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERSPEED_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter3overspeed : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3OVERSPEED_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter4_Overspeed' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter4Overspeed' in message 'EphorusError'
  *
  * \details Latched Error [1 = The configured speed limit (in the config) has been exceeded by motor 4, 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter4Overspeed : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERSPEED_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter4overspeed : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4OVERSPEED_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter1_ControlError' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter1ControlError' in message 'EphorusError'
  *
  * \details Latched Error [1 = The current controllers of inverter 1 were unable to achieve the setpoint currents (the reference point calibration is probably incorrect or the set voltage reserve may be too low), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter1Controlerror : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_CONTROLERROR_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter1controlerror : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1CONTROLERROR_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter2_ControlError' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter2ControlError' in message 'EphorusError'
  *
  * \details Latched Error [1 = The current controllers of inverter 2 were unable to achieve the setpoint currents (the reference point calibration is probably incorrect or the set voltage reserve may be too low), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter2Controlerror : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_CONTROLERROR_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter2controlerror : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2CONTROLERROR_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter3_ControlError' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter3ControlError' in message 'EphorusError'
  *
  * \details Latched Error [1 = The current controllers of inverter 3 were unable to achieve the setpoint currents (the reference point calibration is probably incorrect or the set voltage reserve may be too low), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter3Controlerror : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_CONTROLERROR_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter3controlerror : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3CONTROLERROR_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter4_ControlError' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter4ControlError' in message 'EphorusError'
  *
  * \details Latched Error [1 = The current controllers of inverter 4 were unable to achieve the setpoint currents (the reference point calibration is probably incorrect or the set voltage reserve may be too low), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter4Controlerror : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_CONTROLERROR_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter4controlerror : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4CONTROLERROR_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter1_Overcurrent' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter1Overcurrent' in message 'EphorusError'
  *
  * \details Latched Error [1 = An overcurrent in atleast one phase of inverter 1 was detected (more than 120A (175A for HV-Board_P1)), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter1Overcurrent : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_OVERCURRENT_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter1overcurrent : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1OVERCURRENT_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter2_Overcurrent' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter2Overcurrent' in message 'EphorusError'
  *
  * \details Latched Error [1 = An overcurrent in atleast one phase of inverter 2 was detected (more than 120A (175A for HV-Board_P1)), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter2Overcurrent : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_OVERCURRENT_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter2overcurrent : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2OVERCURRENT_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter3_Overcurrent' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter3Overcurrent' in message 'EphorusError'
  *
  * \details Latched Error [1 = An overcurrent in atleast one phase of inverter 3 was detected (more than 120A (175A for HV-Board_P1)), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter3Overcurrent : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_OVERCURRENT_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter3overcurrent : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3OVERCURRENT_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter4_Overcurrent' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter4Overcurrent' in message 'EphorusError'
  *
  * \details Latched Error [1 = An overcurrent in atleast one phase of inverter 4 was detected (more than 120A (175A for HV-Board_P1)), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter4Overcurrent : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_OVERCURRENT_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter4overcurrent : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4OVERCURRENT_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter1_Short_Circuit' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter1ShortCircuit' in message 'EphorusError'
  *
  * \details Latched Error [1 =The desat (hardware overcurrent) protection of atleast one power switch of inverter 1 triggered (this could be due to a short circuit between two phases.), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter1ShortCircuit : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SHORT_CIRCUIT_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter1shortcircuit : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1SHORTCIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1SHORTCIRCUIT_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter2_Short_Circuit' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter2ShortCircuit' in message 'EphorusError'
  *
  * \details Latched Error [1 =The desat (hardware overcurrent) protection of atleast one power switch of inverter 2 triggered (this could be due to a short circuit between two phases.), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter2ShortCircuit : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SHORT_CIRCUIT_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter2shortcircuit : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2SHORTCIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2SHORTCIRCUIT_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter3_Short_Circuit' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter3ShortCircuit' in message 'EphorusError'
  *
  * \details Latched Error [1 =The desat (hardware overcurrent) protection of atleast one power switch of inverter 3 triggered (this could be due to a short circuit between two phases.), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter3ShortCircuit : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SHORT_CIRCUIT_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter3shortcircuit : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3SHORTCIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3SHORTCIRCUIT_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter4_Short_Circuit' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter4ShortCircuit' in message 'EphorusError'
  *
  * \details Latched Error [1 =The desat (hardware overcurrent) protection of atleast one power switch of inverter 4 triggered (this could be due to a short circuit between two phases.), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter4ShortCircuit : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SHORT_CIRCUIT_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter4shortcircuit : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4SHORTCIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4SHORTCIRCUIT_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter1_Sum_Phase_Currents' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter1SumPhaseCurrents' in message 'EphorusError'
  *
  * \details Latched Error [1 = The sum of the phase currents of inverter 1 was greater than 20A (there may be an insulation fault in the motor, a measurement error due to very strong EMI, or a wiring problem for parallel inverter operation), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter1SumPhaseCurrents : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_SUM_PHASE_CURRENTS_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter1sumphasecurrents : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1SUMPHASECURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1SUMPHASECURRENTS_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter2_Sum_Phase_Currents' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter2SumPhaseCurrents' in message 'EphorusError'
  *
  * \details Latched Error [1 = The sum of the phase currents of inverter 2 was greater than 20A (there may be an insulation fault in the motor, a measurement error due to very strong EMI, or a wiring problem for parallel inverter operation), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter2SumPhaseCurrents : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_SUM_PHASE_CURRENTS_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter2sumphasecurrents : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2SUMPHASECURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2SUMPHASECURRENTS_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter3_Sum_Phase_Currents' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter3SumPhaseCurrents' in message 'EphorusError'
  *
  * \details Latched Error [1 = The sum of the phase currents of inverter 3 was greater than 20A (there may be an insulation fault in the motor, a measurement error due to very strong EMI, or a wiring problem for parallel inverter operation), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter3SumPhaseCurrents : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_SUM_PHASE_CURRENTS_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter3sumphasecurrents : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3SUMPHASECURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3SUMPHASECURRENTS_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter4_Sum_Phase_Currents' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter4SumPhaseCurrents' in message 'EphorusError'
  *
  * \details Latched Error [1 = The sum of the phase currents of inverter 4 was greater than 20A (there may be an insulation fault in the motor, a measurement error due to very strong EMI, or a wiring problem for parallel inverter operation), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter4SumPhaseCurrents : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_SUM_PHASE_CURRENTS_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter4sumphasecurrents : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4SUMPHASECURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4SUMPHASECURRENTS_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter1_Internal_Fault' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter1InternalFault' in message 'EphorusError'
  *
  * \details Latched Error [1 = Internal fault inverter 1, see Error.txt for more information (possible causes: measurement of phase currents, DC voltage, power switches temperature or gate driver supply (could also be triggered by insufficient supply)), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter1InternalFault : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER1_INTERNAL_FAULT_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter1internalfault : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1INTERNALFAULT_INTERNAL_INVERTER_FAULT = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER1INTERNALFAULT_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter2_Internal_Fault' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter2InternalFault' in message 'EphorusError'
  *
  * \details Latched Error [1 = Internal fault inverter 2, see Error.txt for more information (possible causes: measurement of phase currents, DC voltage, power switches temperature or gate driver supply (could also be triggered by insufficient supply)), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter2InternalFault : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER2_INTERNAL_FAULT_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter2internalfault : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2INTERNALFAULT_INTERNAL_INVERTER_FAULT = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER2INTERNALFAULT_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter3_Internal_Fault' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter3InternalFault' in message 'EphorusError'
  *
  * \details Latched Error [1 = Internal fault inverter 3, see Error.txt for more information (possible causes: measurement of phase currents, DC voltage, power switches temperature or gate driver supply (could also be triggered by insufficient supply)), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter3InternalFault : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER3_INTERNAL_FAULT_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter3internalfault : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3INTERNALFAULT_INTERNAL_INVERTER_FAULT = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER3INTERNALFAULT_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'Err_Inverter4_Internal_Fault' in message 'GeneralErrorbits'
+ * \brief Enum for signal 'inverter4InternalFault' in message 'EphorusError'
  *
  * \details Latched Error [1 = Internal fault inverter 4, see Error.txt for more information (possible causes: measurement of phase currents, DC voltage, power switches temperature or gate driver supply (could also be triggered by insufficient supply)), 0 = no error]
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneralerrorbitsErrInverter4InternalFault : uint8_t {
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT = 1,
-    CAN_INVERTERS_GENERALERRORBITS_ERR_INVERTER4_INTERNAL_FAULT_NO_ERROR = 0,
+enum CanInvertersEphoruserrorInverter4internalfault : uint8_t {
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4INTERNALFAULT_INTERNAL_INVERTER_FAULT = 1,
+    CAN_INVERTERS_EPHORUSERROR_INVERTER4INTERNALFAULT_NO_ERROR = 0,
 };
 
 /*!
- * \brief Enum for signal 'InverterState' in message 'inverter4outboundA'
+ * \brief Enum for signal 'inverterState' in message 'EphorusInverter4TelemetryA'
  *
  * \details State of inverter [0 = Idle, 1 = Drive, 2 = Error, 3 = config values missing]
+  *  Unit: enum
  *
  */
-enum CanInvertersInverter4outboundaInverterstate : uint8_t {
-    CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING = 3,
-    CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_ERROR = 2,
-    CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_DRIVE = 1,
-    CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERSTATE_IDLE = 0,
+enum CanInvertersEphorusinverter4telemetryaInverterstate : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_INVERTERSTATE_CONFIG_VALUES_MISSING = 3,
+    CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_INVERTERSTATE_ERROR = 2,
+    CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_INVERTERSTATE_DRIVE = 1,
+    CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_INVERTERSTATE_IDLE = 0,
 };
 
 /*!
- * \brief Enum for signal 'InverterReady' in message 'inverter4outboundA'
+ * \brief Enum for signal 'inverterReady' in message 'EphorusInverter4TelemetryA'
  *
  * \details 1 = Inverter is ready to enter drive state, 0 = Not all conditions are met for the inverter to enter drive state
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter4outboundaInverterready : uint8_t {
-    CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_READY = 1,
-    CAN_INVERTERS_INVERTER4OUTBOUNDA_INVERTERREADY_NOTREADY = 0,
+enum CanInvertersEphorusinverter4telemetryaInverterready : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_INVERTERREADY_READY = 1,
+    CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_INVERTERREADY_NOTREADY = 0,
 };
 
 /*!
- * \brief Enum for signal 'DeratingIndication' in message 'inverter4outboundA'
+ * \brief Enum for signal 'deratingIndication' in message 'EphorusInverter4TelemetryA'
  *
  * \details 1 = Due to derating, the currently permitted inverter/motor output current is lower than the specified value Â’Is-MaxÂ’ in the config (this does not necessarily mean that the inverter is being derated at this moment)
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter4outboundaDeratingindication : uint8_t {
-    CAN_INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED = 1,
-    CAN_INVERTERS_INVERTER4OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED = 0,
+enum CanInvertersEphorusinverter4telemetryaDeratingindication : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_DERATINGINDICATION_ISMAX_IS_LIMITTED = 1,
+    CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED = 0,
 };
 
 /*!
- * \brief Enum for signal 'InverterState' in message 'inverter3outboundA'
+ * \brief Enum for signal 'inverterState' in message 'EphorusInverter3TelemetryA'
  *
  * \details State of inverter [0 = Idle, 1 = Drive, 2 = Error, 3 = config values missing]
+  *  Unit: enum
  *
  */
-enum CanInvertersInverter3outboundaInverterstate : uint8_t {
-    CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING = 3,
-    CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_ERROR = 2,
-    CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_DRIVE = 1,
-    CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERSTATE_IDLE = 0,
+enum CanInvertersEphorusinverter3telemetryaInverterstate : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_INVERTERSTATE_CONFIG_VALUES_MISSING = 3,
+    CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_INVERTERSTATE_ERROR = 2,
+    CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_INVERTERSTATE_DRIVE = 1,
+    CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_INVERTERSTATE_IDLE = 0,
 };
 
 /*!
- * \brief Enum for signal 'InverterReady' in message 'inverter3outboundA'
+ * \brief Enum for signal 'inverterReady' in message 'EphorusInverter3TelemetryA'
  *
  * \details 1 = Inverter is ready to enter drive state, 0 = Not all conditions are met for the inverter to enter drive state
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter3outboundaInverterready : uint8_t {
-    CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_READY = 1,
-    CAN_INVERTERS_INVERTER3OUTBOUNDA_INVERTERREADY_NOTREADY = 0,
+enum CanInvertersEphorusinverter3telemetryaInverterready : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_INVERTERREADY_READY = 1,
+    CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_INVERTERREADY_NOTREADY = 0,
 };
 
 /*!
- * \brief Enum for signal 'DeratingIndication' in message 'inverter3outboundA'
+ * \brief Enum for signal 'deratingIndication' in message 'EphorusInverter3TelemetryA'
  *
  * \details 1 = Due to derating, the currently permitted inverter/motor output current is lower than the specified value Â’Is-MaxÂ’ in the config (this does not necessarily mean that the inverter is being derated at this moment)
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter3outboundaDeratingindication : uint8_t {
-    CAN_INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED = 1,
-    CAN_INVERTERS_INVERTER3OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED = 0,
+enum CanInvertersEphorusinverter3telemetryaDeratingindication : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_DERATINGINDICATION_ISMAX_IS_LIMITTED = 1,
+    CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED = 0,
 };
 
 /*!
- * \brief Enum for signal 'InverterState' in message 'inverter2outboundA'
+ * \brief Enum for signal 'inverterState' in message 'EphorusInverter2TelemetryA'
  *
  * \details State of inverter [0 = Idle, 1 = Drive, 2 = Error, 3 = config values missing]
+  *  Unit: enum
  *
  */
-enum CanInvertersInverter2outboundaInverterstate : uint8_t {
-    CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING = 3,
-    CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_ERROR = 2,
-    CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_DRIVE = 1,
-    CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERSTATE_IDLE = 0,
+enum CanInvertersEphorusinverter2telemetryaInverterstate : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_INVERTERSTATE_CONFIG_VALUES_MISSING = 3,
+    CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_INVERTERSTATE_ERROR = 2,
+    CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_INVERTERSTATE_DRIVE = 1,
+    CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_INVERTERSTATE_IDLE = 0,
 };
 
 /*!
- * \brief Enum for signal 'InverterReady' in message 'inverter2outboundA'
+ * \brief Enum for signal 'inverterReady' in message 'EphorusInverter2TelemetryA'
  *
  * \details 1 = Inverter is ready to enter drive state, 0 = Not all conditions are met for the inverter to enter drive state
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter2outboundaInverterready : uint8_t {
-    CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_READY = 1,
-    CAN_INVERTERS_INVERTER2OUTBOUNDA_INVERTERREADY_NOTREADY = 0,
+enum CanInvertersEphorusinverter2telemetryaInverterready : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_INVERTERREADY_READY = 1,
+    CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_INVERTERREADY_NOTREADY = 0,
 };
 
 /*!
- * \brief Enum for signal 'DeratingIndication' in message 'inverter2outboundA'
+ * \brief Enum for signal 'deratingIndication' in message 'EphorusInverter2TelemetryA'
  *
  * \details 1 = Due to derating, the currently permitted inverter/motor output current is lower than the specified value Â’Is-MaxÂ’ in the config (this does not necessarily mean that the inverter is being derated at this moment)
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter2outboundaDeratingindication : uint8_t {
-    CAN_INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED = 1,
-    CAN_INVERTERS_INVERTER2OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED = 0,
+enum CanInvertersEphorusinverter2telemetryaDeratingindication : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_DERATINGINDICATION_ISMAX_IS_LIMITTED = 1,
+    CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED = 0,
 };
 
 /*!
- * \brief Enum for signal 'DClinkGood12' in message 'GeneralOutbound'
+ * \brief Enum for signal 'dcLinkGood12' in message 'EphorusTelemetry'
  *
  * \details Indicates if DC-Link voltage for inverters 1 and 2 is above the minimum value defined in the config
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneraloutboundDclinkgood12 : uint8_t {
-    CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD12_DCLINK_VOLTAGE_GOOD_FOR_INV1_2 = 1,
-    CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD12_DCLINK_VOLTAGE_LOW_FOR_INV1_2 = 0,
+enum CanInvertersEphorustelemetryDclinkgood12 : uint8_t {
+    CAN_INVERTERS_EPHORUSTELEMETRY_DCLINKGOOD12_DCLINK_VOLTAGE_GOOD_FOR_INV1_2 = 1,
+    CAN_INVERTERS_EPHORUSTELEMETRY_DCLINKGOOD12_DCLINK_VOLTAGE_LOW_FOR_INV1_2 = 0,
 };
 
 /*!
- * \brief Enum for signal 'DClinkGood34' in message 'GeneralOutbound'
+ * \brief Enum for signal 'dcLinkGood34' in message 'EphorusTelemetry'
  *
  * \details Indicates if DC-Link voltage for inverters 3 and 4 is above the minimum value defined in the config
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneraloutboundDclinkgood34 : uint8_t {
-    CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD34_DCLINK_VOLTAGE_GOOD_FOR_INV3_4 = 1,
-    CAN_INVERTERS_GENERALOUTBOUND_DCLINKGOOD34_DCLINK_VOLTAGE_LOW_FOR_INV3_4 = 0,
+enum CanInvertersEphorustelemetryDclinkgood34 : uint8_t {
+    CAN_INVERTERS_EPHORUSTELEMETRY_DCLINKGOOD34_DCLINK_VOLTAGE_GOOD_FOR_INV3_4 = 1,
+    CAN_INVERTERS_EPHORUSTELEMETRY_DCLINKGOOD34_DCLINK_VOLTAGE_LOW_FOR_INV3_4 = 0,
 };
 
 /*!
- * \brief Enum for signal 'MirrorControlEnable' in message 'GeneralOutbound'
+ * \brief Enum for signal 'mirrorControlEnable' in message 'EphorusTelemetry'
  *
  * \details Mirror of Â’Control EnableÂ’ input
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneraloutboundMirrorcontrolenable : uint8_t {
-    CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLENABLE_CONDITION_FULFILLED = 1,
-    CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLENABLE_CONTROL_DISABLED = 0,
+enum CanInvertersEphorustelemetryMirrorcontrolenable : uint8_t {
+    CAN_INVERTERS_EPHORUSTELEMETRY_MIRRORCONTROLENABLE_CONDITION_FULFILLED = 1,
+    CAN_INVERTERS_EPHORUSTELEMETRY_MIRRORCONTROLENABLE_CONTROL_DISABLED = 0,
 };
 
 /*!
- * \brief Enum for signal 'MirrorControlDisable' in message 'GeneralOutbound'
+ * \brief Enum for signal 'mirrorControlDisable' in message 'EphorusTelemetry'
  *
  * \details Mirror of Â’Control DisableÂ’ input
+  *  Unit: bool
  *
  */
-enum CanInvertersGeneraloutboundMirrorcontroldisable : uint8_t {
-    CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLDISABLE_CONTROL_DISABLED = 1,
-    CAN_INVERTERS_GENERALOUTBOUND_MIRRORCONTROLDISABLE_CONDITION_FULFILLED = 0,
+enum CanInvertersEphorustelemetryMirrorcontroldisable : uint8_t {
+    CAN_INVERTERS_EPHORUSTELEMETRY_MIRRORCONTROLDISABLE_CONTROL_DISABLED = 1,
+    CAN_INVERTERS_EPHORUSTELEMETRY_MIRRORCONTROLDISABLE_CONDITION_FULFILLED = 0,
 };
 
 /*!
- * \brief Enum for signal 'InverterState' in message 'inverter1outboundA'
+ * \brief Enum for signal 'inverterState' in message 'EphorusInverter1TelemetryA'
  *
  * \details State of inverter [0 = Idle, 1 = Drive, 2 = Error, 3 = config values missing]
+  *  Unit: enum
  *
  */
-enum CanInvertersInverter1outboundaInverterstate : uint8_t {
-    CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_CONFIG_VALUES_MISSING = 3,
-    CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_ERROR = 2,
-    CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_DRIVE = 1,
-    CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERSTATE_IDLE = 0,
+enum CanInvertersEphorusinverter1telemetryaInverterstate : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_INVERTERSTATE_CONFIG_VALUES_MISSING = 3,
+    CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_INVERTERSTATE_ERROR = 2,
+    CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_INVERTERSTATE_DRIVE = 1,
+    CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_INVERTERSTATE_IDLE = 0,
 };
 
 /*!
- * \brief Enum for signal 'InverterReady' in message 'inverter1outboundA'
+ * \brief Enum for signal 'inverterReady' in message 'EphorusInverter1TelemetryA'
  *
  * \details 1 = Inverter is ready to enter drive state, 0 = Not all conditions are met for the inverter to enter drive state
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter1outboundaInverterready : uint8_t {
-    CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_READY = 1,
-    CAN_INVERTERS_INVERTER1OUTBOUNDA_INVERTERREADY_NOTREADY = 0,
+enum CanInvertersEphorusinverter1telemetryaInverterready : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_INVERTERREADY_READY = 1,
+    CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_INVERTERREADY_NOTREADY = 0,
 };
 
 /*!
- * \brief Enum for signal 'DeratingIndication' in message 'inverter1outboundA'
+ * \brief Enum for signal 'deratingIndication' in message 'EphorusInverter1TelemetryA'
  *
  * \details 1 = Due to derating, the currently permitted inverter/motor output current is lower than the specified value Â’Is-MaxÂ’ in the config (this does not necessarily mean that the inverter is being derated at this moment)
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter1outboundaDeratingindication : uint8_t {
-    CAN_INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_LIMITTED = 1,
-    CAN_INVERTERS_INVERTER1OUTBOUNDA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED = 0,
+enum CanInvertersEphorusinverter1telemetryaDeratingindication : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_DERATINGINDICATION_ISMAX_IS_LIMITTED = 1,
+    CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED = 0,
 };
 
 /*!
- * \brief Enum for signal 'EnableInverter' in message 'inverter4setpoints'
+ * \brief Enum for signal 'enableInverter' in message 'EphorusInverter4Setpoints'
  *
  */
-enum CanInvertersInverter4setpointsEnableinverter : uint8_t {
-    CAN_INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL = 1,
-    CAN_INVERTERS_INVERTER4SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL = 0,
+enum CanInvertersEphorusinverter4setpointsEnableinverter : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL = 1,
+    CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL = 0,
 };
 
 /*!
- * \brief Enum for signal 'ResetError' in message 'inverter4setpoints'
+ * \brief Enum for signal 'resetError' in message 'EphorusInverter4Setpoints'
  *
  * \details Reset Error [1 = reset error]
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter4setpointsReseterror : uint8_t {
-    CAN_INVERTERS_INVERTER4SETPOINTS_RESETERROR_RESET_ERROR = 1,
-    CAN_INVERTERS_INVERTER4SETPOINTS_RESETERROR_ = 0,
+enum CanInvertersEphorusinverter4setpointsReseterror : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_RESETERROR_RESET_ERROR = 1,
+    CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_RESETERROR_ = 0,
 };
 
 /*!
- * \brief Enum for signal 'ASCallowed' in message 'inverter4setpoints'
+ * \brief Enum for signal 'ascAllowed' in message 'EphorusInverter4Setpoints'
  *
  * \details ASC allowed [1 = inverter enters ASC mode if necessary conditions are met, 0 = inverter stays in / switches to freewheeling mode during faults]
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter4setpointsAscallowed : uint8_t {
-    CAN_INVERTERS_INVERTER4SETPOINTS_ASCALLOWED_ALLOWED = 1,
-    CAN_INVERTERS_INVERTER4SETPOINTS_ASCALLOWED_NOT_ALLOWED = 0,
+enum CanInvertersEphorusinverter4setpointsAscallowed : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_ASCALLOWED_ALLOWED = 1,
+    CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_ASCALLOWED_NOT_ALLOWED = 0,
 };
 
 /*!
- * \brief Enum for signal 'CurrentControl' in message 'inverter4setpoints'
+ * \brief Enum for signal 'currentControl' in message 'EphorusInverter4Setpoints'
  *
  * \details Current control mode for test bench operation [1 = current control, 0 = Speed/Torque control] (do not use current mode in car!)
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter4setpointsCurrentcontrol : uint8_t {
-    CAN_INVERTERS_INVERTER4SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL = 1,
-    CAN_INVERTERS_INVERTER4SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL = 0,
+enum CanInvertersEphorusinverter4setpointsCurrentcontrol : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL = 1,
+    CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL = 0,
 };
 
 /*!
- * \brief Enum for signal 'AckErr' in message 'inverter4setpoints'
+ * \brief Enum for signal 'ackErr' in message 'EphorusInverter4Setpoints'
  *
  * \details Acknowledge Error [1 =Latched Errorbits will be reset to zero if signal changes 0-->1 and error is no longer present, 0 = Errorbits remain latched]
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter4setpointsAckerr : uint8_t {
-    CAN_INVERTERS_INVERTER4SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE = 1,
-    CAN_INVERTERS_INVERTER4SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED = 0,
+enum CanInvertersEphorusinverter4setpointsAckerr : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE = 1,
+    CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED = 0,
 };
 
 /*!
- * \brief Enum for signal 'EnableInverter' in message 'inverter3setpoints'
+ * \brief Enum for signal 'enableInverter' in message 'EphorusInverter3Setpoints'
  *
  */
-enum CanInvertersInverter3setpointsEnableinverter : uint8_t {
-    CAN_INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL = 1,
-    CAN_INVERTERS_INVERTER3SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL = 0,
+enum CanInvertersEphorusinverter3setpointsEnableinverter : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL = 1,
+    CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL = 0,
 };
 
 /*!
- * \brief Enum for signal 'ResetError' in message 'inverter3setpoints'
+ * \brief Enum for signal 'resetError' in message 'EphorusInverter3Setpoints'
  *
  * \details Reset Error [1 = reset error]
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter3setpointsReseterror : uint8_t {
-    CAN_INVERTERS_INVERTER3SETPOINTS_RESETERROR_RESET_ERROR = 1,
-    CAN_INVERTERS_INVERTER3SETPOINTS_RESETERROR_ = 0,
+enum CanInvertersEphorusinverter3setpointsReseterror : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_RESETERROR_RESET_ERROR = 1,
+    CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_RESETERROR_ = 0,
 };
 
 /*!
- * \brief Enum for signal 'ASCallowed' in message 'inverter3setpoints'
+ * \brief Enum for signal 'ascAllowed' in message 'EphorusInverter3Setpoints'
  *
  * \details ASC allowed [1 = inverter enters ASC mode if necessary conditions are met, 0 = inverter stays in / switches to freewheeling mode during faults]
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter3setpointsAscallowed : uint8_t {
-    CAN_INVERTERS_INVERTER3SETPOINTS_ASCALLOWED_ALLOWED = 1,
-    CAN_INVERTERS_INVERTER3SETPOINTS_ASCALLOWED_NOT_ALLOWED = 0,
+enum CanInvertersEphorusinverter3setpointsAscallowed : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_ASCALLOWED_ALLOWED = 1,
+    CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_ASCALLOWED_NOT_ALLOWED = 0,
 };
 
 /*!
- * \brief Enum for signal 'CurrentControl' in message 'inverter3setpoints'
+ * \brief Enum for signal 'currentControl' in message 'EphorusInverter3Setpoints'
  *
  * \details Current control mode for test bench operation [1 = current control, 0 = Speed/Torque control] (do not use current mode in car!)
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter3setpointsCurrentcontrol : uint8_t {
-    CAN_INVERTERS_INVERTER3SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL = 1,
-    CAN_INVERTERS_INVERTER3SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL = 0,
+enum CanInvertersEphorusinverter3setpointsCurrentcontrol : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL = 1,
+    CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL = 0,
 };
 
 /*!
- * \brief Enum for signal 'AckErr' in message 'inverter3setpoints'
+ * \brief Enum for signal 'ackErr' in message 'EphorusInverter3Setpoints'
  *
  * \details Acknowledge Error [1 =Latched Errorbits will be reset to zero if signal changes 0-->1 and error is no longer present, 0 = Errorbits remain latched]
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter3setpointsAckerr : uint8_t {
-    CAN_INVERTERS_INVERTER3SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE = 1,
-    CAN_INVERTERS_INVERTER3SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED = 0,
+enum CanInvertersEphorusinverter3setpointsAckerr : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE = 1,
+    CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED = 0,
 };
 
 /*!
- * \brief Enum for signal 'EnableInverter' in message 'inverter2setpoints'
+ * \brief Enum for signal 'enableInverter' in message 'EphorusInverter2Setpoints'
  *
  */
-enum CanInvertersInverter2setpointsEnableinverter : uint8_t {
-    CAN_INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL = 1,
-    CAN_INVERTERS_INVERTER2SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL = 0,
+enum CanInvertersEphorusinverter2setpointsEnableinverter : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL = 1,
+    CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL = 0,
 };
 
 /*!
- * \brief Enum for signal 'ResetError' in message 'inverter2setpoints'
+ * \brief Enum for signal 'resetError' in message 'EphorusInverter2Setpoints'
  *
  * \details Reset Error [1 = reset error]
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter2setpointsReseterror : uint8_t {
-    CAN_INVERTERS_INVERTER2SETPOINTS_RESETERROR_RESET_ERROR = 1,
-    CAN_INVERTERS_INVERTER2SETPOINTS_RESETERROR_ = 0,
+enum CanInvertersEphorusinverter2setpointsReseterror : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_RESETERROR_RESET_ERROR = 1,
+    CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_RESETERROR_ = 0,
 };
 
 /*!
- * \brief Enum for signal 'ASCallowed' in message 'inverter2setpoints'
+ * \brief Enum for signal 'ascAllowed' in message 'EphorusInverter2Setpoints'
  *
  * \details ASC allowed [1 = inverter enters ASC mode if necessary conditions are met, 0 = inverter stays in / switches to freewheeling mode during faults]
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter2setpointsAscallowed : uint8_t {
-    CAN_INVERTERS_INVERTER2SETPOINTS_ASCALLOWED_ALLOWED = 1,
-    CAN_INVERTERS_INVERTER2SETPOINTS_ASCALLOWED_NOT_ALLOWED = 0,
+enum CanInvertersEphorusinverter2setpointsAscallowed : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_ASCALLOWED_ALLOWED = 1,
+    CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_ASCALLOWED_NOT_ALLOWED = 0,
 };
 
 /*!
- * \brief Enum for signal 'CurrentControl' in message 'inverter2setpoints'
+ * \brief Enum for signal 'currentControl' in message 'EphorusInverter2Setpoints'
  *
  * \details Current control mode for test bench operation [1 = current control, 0 = Speed/Torque control] (do not use current mode in car!)
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter2setpointsCurrentcontrol : uint8_t {
-    CAN_INVERTERS_INVERTER2SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL = 1,
-    CAN_INVERTERS_INVERTER2SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL = 0,
+enum CanInvertersEphorusinverter2setpointsCurrentcontrol : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL = 1,
+    CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL = 0,
 };
 
 /*!
- * \brief Enum for signal 'AckErr' in message 'inverter2setpoints'
+ * \brief Enum for signal 'ackErr' in message 'EphorusInverter2Setpoints'
  *
  * \details Acknowledge Error [1 =Latched Errorbits will be reset to zero if signal changes 0-->1 and error is no longer present, 0 = Errorbits remain latched]
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter2setpointsAckerr : uint8_t {
-    CAN_INVERTERS_INVERTER2SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE = 1,
-    CAN_INVERTERS_INVERTER2SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED = 0,
+enum CanInvertersEphorusinverter2setpointsAckerr : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE = 1,
+    CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED = 0,
 };
 
 /*!
- * \brief Enum for signal 'EnableInverter' in message 'inverter1setpoints'
+ * \brief Enum for signal 'enableInverter' in message 'EphorusInverter1Setpoints'
  *
  */
-enum CanInvertersInverter1setpointsEnableinverter : uint8_t {
-    CAN_INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL = 1,
-    CAN_INVERTERS_INVERTER1SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL = 0,
+enum CanInvertersEphorusinverter1setpointsEnableinverter : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL = 1,
+    CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL = 0,
 };
 
 /*!
- * \brief Enum for signal 'ResetError' in message 'inverter1setpoints'
+ * \brief Enum for signal 'resetError' in message 'EphorusInverter1Setpoints'
  *
  * \details Reset Error [1 = reset error]
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter1setpointsReseterror : uint8_t {
-    CAN_INVERTERS_INVERTER1SETPOINTS_RESETERROR_RESET_ERROR = 1,
-    CAN_INVERTERS_INVERTER1SETPOINTS_RESETERROR_ = 0,
+enum CanInvertersEphorusinverter1setpointsReseterror : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_RESETERROR_RESET_ERROR = 1,
+    CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_RESETERROR_ = 0,
 };
 
 /*!
- * \brief Enum for signal 'ASCallowed' in message 'inverter1setpoints'
+ * \brief Enum for signal 'ascAllowed' in message 'EphorusInverter1Setpoints'
  *
  * \details ASC allowed [1 = inverter enters ASC mode if necessary conditions are met, 0 = inverter stays in / switches to freewheeling mode during faults]
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter1setpointsAscallowed : uint8_t {
-    CAN_INVERTERS_INVERTER1SETPOINTS_ASCALLOWED_ALLOWED = 1,
-    CAN_INVERTERS_INVERTER1SETPOINTS_ASCALLOWED_NOT_ALLOWED = 0,
+enum CanInvertersEphorusinverter1setpointsAscallowed : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_ASCALLOWED_ALLOWED = 1,
+    CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_ASCALLOWED_NOT_ALLOWED = 0,
 };
 
 /*!
- * \brief Enum for signal 'CurrentControl' in message 'inverter1setpoints'
+ * \brief Enum for signal 'currentControl' in message 'EphorusInverter1Setpoints'
  *
  * \details Current control mode for test bench operation [1 = current control, 0 = Speed/Torque control] (do not use current mode in car!)
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter1setpointsCurrentcontrol : uint8_t {
-    CAN_INVERTERS_INVERTER1SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL = 1,
-    CAN_INVERTERS_INVERTER1SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL = 0,
+enum CanInvertersEphorusinverter1setpointsCurrentcontrol : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL = 1,
+    CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL = 0,
 };
 
 /*!
- * \brief Enum for signal 'AckErr' in message 'inverter1setpoints'
+ * \brief Enum for signal 'ackErr' in message 'EphorusInverter1Setpoints'
  *
  * \details Acknowledge Error [1 =Latched Errorbits will be reset to zero if signal changes 0-->1 and error is no longer present, 0 = Errorbits remain latched]
+  *  Unit: bool
  *
  */
-enum CanInvertersInverter1setpointsAckerr : uint8_t {
-    CAN_INVERTERS_INVERTER1SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE = 1,
-    CAN_INVERTERS_INVERTER1SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED = 0,
+enum CanInvertersEphorusinverter1setpointsAckerr : uint8_t {
+    CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE = 1,
+    CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED = 0,
 };
 
 /*! @} */
@@ -1056,7 +1138,7 @@ enum CanInvertersInverter1setpointsAckerr : uint8_t {
  *  @{ */
 
 /*!
- * \brief Signals in CAN message: GeneralErrorbits
+ * \brief Signals in CAN message: EphorusError
  *
  * \details Message for errorbits of all 4 inverters
 After an error, the errorbits are latched until the respective AckErr-signal is sent (reset on rising edge).
@@ -1064,473 +1146,473 @@ All errorbits of the respective inverter (including general errors for all 4 or 
  *
  * All signal values are as on the CAN bus.
  */
-struct CAN_PACKING CanInvertersGeneralerrorbits {
+struct CAN_PACKING CanInvertersEphoruserror {
 
     /*!
- * \brief Err_ControlDisabled
+ * \brief controlDisabled
  *
- * \details Latched Error [1 = Control enable pin went low or control disable pin went high for more than 100 Âµs while an inverter was in drive state, 0 = no error]
+ * \details Latched Error [1 = Control enable pin went low or control disable pin went high for more than 100 Âµs while an inverter was in drive state, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_controldisabled;
+    uint8_t controldisabled;
 
     /*!
- * \brief Err_LV_Supply
+ * \brief lvSupply
  *
- * \details Latched Error [1 = atleast one of the internal voltage level had a voltage drop (either supply voltage dropped or internal failure), 0 = no error]
+ * \details Latched Error [1 = atleast one of the internal voltage level had a voltage drop (either supply voltage dropped or internal failure), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_lv_supply;
+    uint8_t lvsupply;
 
     /*!
- * \brief Err_Inverter1_2_DC_Undervoltage
+ * \brief inverter12DCUndervoltage
  *
- * \details Latched Error [1 = DC-Voltage dropped below defined treshold (in config) while inverter 1 or 2 was in drive state, 0 = no error]
+ * \details Latched Error [1 = DC-Voltage dropped below defined treshold (in config) while inverter 1 or 2 was in drive state, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter1_2_dc_undervoltage;
+    uint8_t inverter12dcundervoltage;
 
     /*!
- * \brief Err_Inverter3_4_DC_Undervoltage
+ * \brief inverter34DCUndervoltage
  *
- * \details Latched Error [1 = DC-Voltage dropped below defined treshold (in config) while inverter 3 or 4 was in drive state, 0 = no error]
+ * \details Latched Error [1 = DC-Voltage dropped below defined treshold (in config) while inverter 3 or 4 was in drive state, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter3_4_dc_undervoltage;
+    uint8_t inverter34dcundervoltage;
 
     /*!
- * \brief Err_Inverter1_2_DC_Overvoltage
+ * \brief inverter12DCOvervoltage
  *
- * \details Latched Error [1 = A voltage exceeding 700V has occurred on the HV board of inverters 1&2, 0 = no error]
+ * \details Latched Error [1 = A voltage exceeding 700V has occurred on the HV board of inverters 1&2, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter1_2_dc_overvoltage;
+    uint8_t inverter12dcovervoltage;
 
     /*!
- * \brief Err_Inverter3_4_DC_Overvoltage
+ * \brief inverter34DCOvervoltage
  *
- * \details Latched Error [1 = A voltage exceeding 700V has occurred on the HV board of inverters 3&4, 0 = no error]
+ * \details Latched Error [1 = A voltage exceeding 700V has occurred on the HV board of inverters 3&4, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter3_4_dc_overvoltage;
+    uint8_t inverter34dcovervoltage;
 
     /*!
- * \brief Err_Inverter1_Timeout_Comm
+ * \brief inverter1TimeoutComm
  *
- * \details Latched Error [1 = No new setpoint message for inverter 1 was received for more than 50 ms, 0 = no error]
+ * \details Latched Error [1 = No new setpoint message for inverter 1 was received for more than 50 ms, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter1_timeout_comm;
+    uint8_t inverter1timeoutcomm;
 
     /*!
- * \brief Err_Inverter2_Timeout_Comm
+ * \brief inverter2TimeoutComm
  *
- * \details Latched Error [1 = No new setpoint message for inverter 2 was received for more than 50 ms, 0 = no error]
+ * \details Latched Error [1 = No new setpoint message for inverter 2 was received for more than 50 ms, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter2_timeout_comm;
+    uint8_t inverter2timeoutcomm;
 
     /*!
- * \brief Err_Inverter3_Timeout_Comm
+ * \brief inverter3TimeoutComm
  *
- * \details Latched Error [1 = No new setpoint message for inverter 3 was received for more than 50 ms, 0 = no error]
+ * \details Latched Error [1 = No new setpoint message for inverter 3 was received for more than 50 ms, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter3_timeout_comm;
+    uint8_t inverter3timeoutcomm;
 
     /*!
- * \brief Err_Inverter4_Timeout_Comm
+ * \brief inverter4TimeoutComm
  *
- * \details Latched Error [1 = No new setpoint message for inverter 4 was received for more than 50 ms, 0 = no error]
+ * \details Latched Error [1 = No new setpoint message for inverter 4 was received for more than 50 ms, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter4_timeout_comm;
+    uint8_t inverter4timeoutcomm;
 
     /*!
- * \brief Err_Inverter1_Disable_Under_Load
+ * \brief inverter1DisableUnderLoad
  *
- * \details Latched Error [1 = The received enable signal of inverter 1 became low while motor was under load, 0 = no error]
+ * \details Latched Error [1 = The received enable signal of inverter 1 became low while motor was under load, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter1_disable_under_load;
+    uint8_t inverter1disableunderload;
 
     /*!
- * \brief Err_Inverter2_Disable_Under_Load
+ * \brief inverter2DisableUnderLoad
  *
- * \details Latched Error [1 = The received enable signal of inverter 2 became low while motor was under load, 0 = no error]
+ * \details Latched Error [1 = The received enable signal of inverter 2 became low while motor was under load, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter2_disable_under_load;
+    uint8_t inverter2disableunderload;
 
     /*!
- * \brief Err_Inverter3_Disable_Under_Load
+ * \brief inverter3DisableUnderLoad
  *
- * \details Latched Error [1 = The received enable signal of inverter 3 became low while motor was under load, 0 = no error]
+ * \details Latched Error [1 = The received enable signal of inverter 3 became low while motor was under load, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter3_disable_under_load;
+    uint8_t inverter3disableunderload;
 
     /*!
- * \brief Err_Inverter4_Disable_Under_Load
+ * \brief inverter4DisableUnderLoad
  *
- * \details Latched Error [1 = The received enable signal of inverter 4 became low while motor was under load, 0 = no error]
+ * \details Latched Error [1 = The received enable signal of inverter 4 became low while motor was under load, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter4_disable_under_load;
+    uint8_t inverter4disableunderload;
 
     /*!
- * \brief Err_Inverter1_Position_Sensor
+ * \brief inverter1PositionSensor
  *
- * \details Latched Error [1 = No valid position data for inverter 1 was received for more than 350 Âµs (The communication may be disturbed by noise, or the sensor itself or the interface board may be defective), 0 = no error]
+ * \details Latched Error [1 = No valid position data for inverter 1 was received for more than 350 Âµs (The communication may be disturbed by noise, or the sensor itself or the interface board may be defective), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter1_position_sensor;
+    uint8_t inverter1positionsensor;
 
     /*!
- * \brief Err_Inverter2_Position_Sensor
+ * \brief inverter2PositionSensor
  *
- * \details Latched Error [1 = No valid position data for inverter 2 was received for more than 350 Âµs (The communication may be disturbed by noise, or the sensor itself or the interface board may be defective), 0 = no error]
+ * \details Latched Error [1 = No valid position data for inverter 2 was received for more than 350 Âµs (The communication may be disturbed by noise, or the sensor itself or the interface board may be defective), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter2_position_sensor;
+    uint8_t inverter2positionsensor;
 
     /*!
- * \brief Err_Inverter3_Position_Sensor
+ * \brief inverter3PositionSensor
  *
- * \details Latched Error [1 = No valid position data for inverter 3 was received for more than 350 Âµs (The communication may be disturbed by noise, or the sensor itself or the interface board may be defective), 0 = no error]
+ * \details Latched Error [1 = No valid position data for inverter 3 was received for more than 350 Âµs (The communication may be disturbed by noise, or the sensor itself or the interface board may be defective), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter3_position_sensor;
+    uint8_t inverter3positionsensor;
 
     /*!
- * \brief Err_Inverter4_Position_Sensor
+ * \brief inverter4PositionSensor
  *
- * \details Latched Error [1 = No valid position data for inverter 4 was received for more than 350 Âµs (The communication may be disturbed by noise, or the sensor itself or the interface board may be defective), 0 = no error]
+ * \details Latched Error [1 = No valid position data for inverter 4 was received for more than 350 Âµs (The communication may be disturbed by noise, or the sensor itself or the interface board may be defective), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter4_position_sensor;
+    uint8_t inverter4positionsensor;
 
     /*!
- * \brief Err_Inverter1_Motortemperature
+ * \brief inverter1Motortemperature
  *
- * \details Latched Error [1 = Motor temperature measurement of inverter 1 did not work for more than 500 ms, 0 = no error]
+ * \details Latched Error [1 = Motor temperature measurement of inverter 1 did not work for more than 500 ms, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter1_motortemperature;
+    uint8_t inverter1motortemperature;
 
     /*!
- * \brief Err_Inverter2_Motortemperature
+ * \brief inverter2Motortemperature
  *
- * \details Latched Error [1 = Motor temperature measurement of inverter 2 did not work for more than 500 ms, 0 = no error]
+ * \details Latched Error [1 = Motor temperature measurement of inverter 2 did not work for more than 500 ms, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter2_motortemperature;
+    uint8_t inverter2motortemperature;
 
     /*!
- * \brief Err_Inverter3_Motortemperature
+ * \brief inverter3Motortemperature
  *
- * \details Latched Error [1 = Motor temperature measurement of inverter 3 did not work for more than 500 ms, 0 = no error]
+ * \details Latched Error [1 = Motor temperature measurement of inverter 3 did not work for more than 500 ms, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter3_motortemperature;
+    uint8_t inverter3motortemperature;
 
     /*!
- * \brief Err_Inverter4_Motortemperature
+ * \brief inverter4Motortemperature
  *
- * \details Latched Error [1 = Motor temperature measurement of inverter 4 did not work for more than 500 ms, 0 = no error]
+ * \details Latched Error [1 = Motor temperature measurement of inverter 4 did not work for more than 500 ms, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter4_motortemperature;
+    uint8_t inverter4motortemperature;
 
     /*!
- * \brief Err_Inverter1_Overtemperature
+ * \brief inverter1Overtemperature
  *
- * \details Latched Error [1 = Inverter 1 was deactivated because either the motor or the power switches got overheated, 0 = no error]
+ * \details Latched Error [1 = Inverter 1 was deactivated because either the motor or the power switches got overheated, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter1_overtemperature;
+    uint8_t inverter1overtemperature;
 
     /*!
- * \brief Err_Inverter2_Overtemperature
+ * \brief inverter2Overtemperature
  *
- * \details Latched Error [1 = Inverter 2 was deactivated because either the motor or the power switches got overheated, 0 = no error]
+ * \details Latched Error [1 = Inverter 2 was deactivated because either the motor or the power switches got overheated, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter2_overtemperature;
+    uint8_t inverter2overtemperature;
 
     /*!
- * \brief Err_Inverter3_Overtemperature
+ * \brief inverter3Overtemperature
  *
- * \details Latched Error [1 = Inverter 3 was deactivated because either the motor or the power switches got overheated, 0 = no error]
+ * \details Latched Error [1 = Inverter 3 was deactivated because either the motor or the power switches got overheated, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter3_overtemperature;
+    uint8_t inverter3overtemperature;
 
     /*!
- * \brief Err_Inverter4_Overtemperature
+ * \brief inverter4Overtemperature
  *
- * \details Latched Error [1 = Inverter 4 was deactivated because either the motor or the power switches got overheated, 0 = no error]
+ * \details Latched Error [1 = Inverter 4 was deactivated because either the motor or the power switches got overheated, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter4_overtemperature;
+    uint8_t inverter4overtemperature;
 
     /*!
- * \brief Err_Inverter1_Overspeed
+ * \brief inverter1Overspeed
  *
- * \details Latched Error [1 = The configured speed limit (in the config) has been exceeded by motor 1, 0 = no error]
+ * \details Latched Error [1 = The configured speed limit (in the config) has been exceeded by motor 1, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter1_overspeed;
+    uint8_t inverter1overspeed;
 
     /*!
- * \brief Err_Inverter2_Overspeed
+ * \brief inverter2Overspeed
  *
- * \details Latched Error [1 = The configured speed limit (in the config) has been exceeded by motor 2, 0 = no error]
+ * \details Latched Error [1 = The configured speed limit (in the config) has been exceeded by motor 2, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter2_overspeed;
+    uint8_t inverter2overspeed;
 
     /*!
- * \brief Err_Inverter3_Overspeed
+ * \brief inverter3Overspeed
  *
- * \details Latched Error [1 = The configured speed limit (in the config) has been exceeded by motor 3, 0 = no error]
+ * \details Latched Error [1 = The configured speed limit (in the config) has been exceeded by motor 3, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter3_overspeed;
+    uint8_t inverter3overspeed;
 
     /*!
- * \brief Err_Inverter4_Overspeed
+ * \brief inverter4Overspeed
  *
- * \details Latched Error [1 = The configured speed limit (in the config) has been exceeded by motor 4, 0 = no error]
+ * \details Latched Error [1 = The configured speed limit (in the config) has been exceeded by motor 4, 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter4_overspeed;
+    uint8_t inverter4overspeed;
 
     /*!
- * \brief Err_Inverter1_ControlError
+ * \brief inverter1ControlError
  *
- * \details Latched Error [1 = The current controllers of inverter 1 were unable to achieve the setpoint currents (the reference point calibration is probably incorrect or the set voltage reserve may be too low), 0 = no error]
+ * \details Latched Error [1 = The current controllers of inverter 1 were unable to achieve the setpoint currents (the reference point calibration is probably incorrect or the set voltage reserve may be too low), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter1_controlerror;
+    uint8_t inverter1controlerror;
 
     /*!
- * \brief Err_Inverter2_ControlError
+ * \brief inverter2ControlError
  *
- * \details Latched Error [1 = The current controllers of inverter 2 were unable to achieve the setpoint currents (the reference point calibration is probably incorrect or the set voltage reserve may be too low), 0 = no error]
+ * \details Latched Error [1 = The current controllers of inverter 2 were unable to achieve the setpoint currents (the reference point calibration is probably incorrect or the set voltage reserve may be too low), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter2_controlerror;
+    uint8_t inverter2controlerror;
 
     /*!
- * \brief Err_Inverter3_ControlError
+ * \brief inverter3ControlError
  *
- * \details Latched Error [1 = The current controllers of inverter 3 were unable to achieve the setpoint currents (the reference point calibration is probably incorrect or the set voltage reserve may be too low), 0 = no error]
+ * \details Latched Error [1 = The current controllers of inverter 3 were unable to achieve the setpoint currents (the reference point calibration is probably incorrect or the set voltage reserve may be too low), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter3_controlerror;
+    uint8_t inverter3controlerror;
 
     /*!
- * \brief Err_Inverter4_ControlError
+ * \brief inverter4ControlError
  *
- * \details Latched Error [1 = The current controllers of inverter 4 were unable to achieve the setpoint currents (the reference point calibration is probably incorrect or the set voltage reserve may be too low), 0 = no error]
+ * \details Latched Error [1 = The current controllers of inverter 4 were unable to achieve the setpoint currents (the reference point calibration is probably incorrect or the set voltage reserve may be too low), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter4_controlerror;
+    uint8_t inverter4controlerror;
 
     /*!
- * \brief Err_Inverter1_Overcurrent
+ * \brief inverter1Overcurrent
  *
- * \details Latched Error [1 = An overcurrent in atleast one phase of inverter 1 was detected (more than 120A (175A for HV-Board_P1)), 0 = no error]
+ * \details Latched Error [1 = An overcurrent in atleast one phase of inverter 1 was detected (more than 120A (175A for HV-Board_P1)), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter1_overcurrent;
+    uint8_t inverter1overcurrent;
 
     /*!
- * \brief Err_Inverter2_Overcurrent
+ * \brief inverter2Overcurrent
  *
- * \details Latched Error [1 = An overcurrent in atleast one phase of inverter 2 was detected (more than 120A (175A for HV-Board_P1)), 0 = no error]
+ * \details Latched Error [1 = An overcurrent in atleast one phase of inverter 2 was detected (more than 120A (175A for HV-Board_P1)), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter2_overcurrent;
+    uint8_t inverter2overcurrent;
 
     /*!
- * \brief Err_Inverter3_Overcurrent
+ * \brief inverter3Overcurrent
  *
- * \details Latched Error [1 = An overcurrent in atleast one phase of inverter 3 was detected (more than 120A (175A for HV-Board_P1)), 0 = no error]
+ * \details Latched Error [1 = An overcurrent in atleast one phase of inverter 3 was detected (more than 120A (175A for HV-Board_P1)), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter3_overcurrent;
+    uint8_t inverter3overcurrent;
 
     /*!
- * \brief Err_Inverter4_Overcurrent
+ * \brief inverter4Overcurrent
  *
- * \details Latched Error [1 = An overcurrent in atleast one phase of inverter 4 was detected (more than 120A (175A for HV-Board_P1)), 0 = no error]
+ * \details Latched Error [1 = An overcurrent in atleast one phase of inverter 4 was detected (more than 120A (175A for HV-Board_P1)), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter4_overcurrent;
+    uint8_t inverter4overcurrent;
 
     /*!
- * \brief Err_Inverter1_Short_Circuit
+ * \brief inverter1ShortCircuit
  *
- * \details Latched Error [1 =The desat (hardware overcurrent) protection of atleast one power switch of inverter 1 triggered (this could be due to a short circuit between two phases.), 0 = no error]
+ * \details Latched Error [1 =The desat (hardware overcurrent) protection of atleast one power switch of inverter 1 triggered (this could be due to a short circuit between two phases.), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter1_short_circuit;
+    uint8_t inverter1shortcircuit;
 
     /*!
- * \brief Err_Inverter2_Short_Circuit
+ * \brief inverter2ShortCircuit
  *
- * \details Latched Error [1 =The desat (hardware overcurrent) protection of atleast one power switch of inverter 2 triggered (this could be due to a short circuit between two phases.), 0 = no error]
+ * \details Latched Error [1 =The desat (hardware overcurrent) protection of atleast one power switch of inverter 2 triggered (this could be due to a short circuit between two phases.), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter2_short_circuit;
+    uint8_t inverter2shortcircuit;
 
     /*!
- * \brief Err_Inverter3_Short_Circuit
+ * \brief inverter3ShortCircuit
  *
- * \details Latched Error [1 =The desat (hardware overcurrent) protection of atleast one power switch of inverter 3 triggered (this could be due to a short circuit between two phases.), 0 = no error]
+ * \details Latched Error [1 =The desat (hardware overcurrent) protection of atleast one power switch of inverter 3 triggered (this could be due to a short circuit between two phases.), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter3_short_circuit;
+    uint8_t inverter3shortcircuit;
 
     /*!
- * \brief Err_Inverter4_Short_Circuit
+ * \brief inverter4ShortCircuit
  *
- * \details Latched Error [1 =The desat (hardware overcurrent) protection of atleast one power switch of inverter 4 triggered (this could be due to a short circuit between two phases.), 0 = no error]
+ * \details Latched Error [1 =The desat (hardware overcurrent) protection of atleast one power switch of inverter 4 triggered (this could be due to a short circuit between two phases.), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter4_short_circuit;
+    uint8_t inverter4shortcircuit;
 
     /*!
- * \brief Err_Inverter1_Sum_Phase_Currents
+ * \brief inverter1SumPhaseCurrents
  *
- * \details Latched Error [1 = The sum of the phase currents of inverter 1 was greater than 20A (there may be an insulation fault in the motor, a measurement error due to very strong EMI, or a wiring problem for parallel inverter operation), 0 = no error]
+ * \details Latched Error [1 = The sum of the phase currents of inverter 1 was greater than 20A (there may be an insulation fault in the motor, a measurement error due to very strong EMI, or a wiring problem for parallel inverter operation), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter1_sum_phase_currents;
+    uint8_t inverter1sumphasecurrents;
 
     /*!
- * \brief Err_Inverter2_Sum_Phase_Currents
+ * \brief inverter2SumPhaseCurrents
  *
- * \details Latched Error [1 = The sum of the phase currents of inverter 2 was greater than 20A (there may be an insulation fault in the motor, a measurement error due to very strong EMI, or a wiring problem for parallel inverter operation), 0 = no error]
+ * \details Latched Error [1 = The sum of the phase currents of inverter 2 was greater than 20A (there may be an insulation fault in the motor, a measurement error due to very strong EMI, or a wiring problem for parallel inverter operation), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter2_sum_phase_currents;
+    uint8_t inverter2sumphasecurrents;
 
     /*!
- * \brief Err_Inverter3_Sum_Phase_Currents
+ * \brief inverter3SumPhaseCurrents
  *
- * \details Latched Error [1 = The sum of the phase currents of inverter 3 was greater than 20A (there may be an insulation fault in the motor, a measurement error due to very strong EMI, or a wiring problem for parallel inverter operation), 0 = no error]
+ * \details Latched Error [1 = The sum of the phase currents of inverter 3 was greater than 20A (there may be an insulation fault in the motor, a measurement error due to very strong EMI, or a wiring problem for parallel inverter operation), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter3_sum_phase_currents;
+    uint8_t inverter3sumphasecurrents;
 
     /*!
- * \brief Err_Inverter4_Sum_Phase_Currents
+ * \brief inverter4SumPhaseCurrents
  *
- * \details Latched Error [1 = The sum of the phase currents of inverter 4 was greater than 20A (there may be an insulation fault in the motor, a measurement error due to very strong EMI, or a wiring problem for parallel inverter operation), 0 = no error]
+ * \details Latched Error [1 = The sum of the phase currents of inverter 4 was greater than 20A (there may be an insulation fault in the motor, a measurement error due to very strong EMI, or a wiring problem for parallel inverter operation), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter4_sum_phase_currents;
+    uint8_t inverter4sumphasecurrents;
 
     /*!
- * \brief Err_Inverter1_Internal_Fault
+ * \brief inverter1InternalFault
  *
- * \details Latched Error [1 = Internal fault inverter 1, see Error.txt for more information (possible causes: measurement of phase currents, DC voltage, power switches temperature or gate driver supply (could also be triggered by insufficient supply)), 0 = no error]
+ * \details Latched Error [1 = Internal fault inverter 1, see Error.txt for more information (possible causes: measurement of phase currents, DC voltage, power switches temperature or gate driver supply (could also be triggered by insufficient supply)), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter1_internal_fault;
+    uint8_t inverter1internalfault;
 
     /*!
- * \brief Err_Inverter2_Internal_Fault
+ * \brief inverter2InternalFault
  *
- * \details Latched Error [1 = Internal fault inverter 2, see Error.txt for more information (possible causes: measurement of phase currents, DC voltage, power switches temperature or gate driver supply (could also be triggered by insufficient supply)), 0 = no error]
+ * \details Latched Error [1 = Internal fault inverter 2, see Error.txt for more information (possible causes: measurement of phase currents, DC voltage, power switches temperature or gate driver supply (could also be triggered by insufficient supply)), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter2_internal_fault;
+    uint8_t inverter2internalfault;
 
     /*!
- * \brief Err_Inverter3_Internal_Fault
+ * \brief inverter3InternalFault
  *
- * \details Latched Error [1 = Internal fault inverter 3, see Error.txt for more information (possible causes: measurement of phase currents, DC voltage, power switches temperature or gate driver supply (could also be triggered by insufficient supply)), 0 = no error]
+ * \details Latched Error [1 = Internal fault inverter 3, see Error.txt for more information (possible causes: measurement of phase currents, DC voltage, power switches temperature or gate driver supply (could also be triggered by insufficient supply)), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter3_internal_fault;
+    uint8_t inverter3internalfault;
 
     /*!
- * \brief Err_Inverter4_Internal_Fault
+ * \brief inverter4InternalFault
  *
- * \details Latched Error [1 = Internal fault inverter 4, see Error.txt for more information (possible causes: measurement of phase currents, DC voltage, power switches temperature or gate driver supply (could also be triggered by insufficient supply)), 0 = no error]
+ * \details Latched Error [1 = Internal fault inverter 4, see Error.txt for more information (possible causes: measurement of phase currents, DC voltage, power switches temperature or gate driver supply (could also be triggered by insufficient supply)), 0 = no error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t err_inverter4_internal_fault;
+    uint8_t inverter4internalfault;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
 };
 
 /*!
- * \brief Signals in CAN message: inverter4outboundB
+ * \brief Signals in CAN message: EphorusInverter4TelemetryB
  *
  * \details Second status message (outbound message) of inverter 4
  *
  * All signal values are as on the CAN bus.
  */
-struct CAN_PACKING CanInvertersInverter4outboundb {
+struct CAN_PACKING CanInvertersEphorusinverter4telemetryb {
 
     /*!
- * \brief IdSetpoint
+ * \brief idSetpoint
  *
  * \details Setpoint for Id current [Arms]
  *
@@ -1539,7 +1621,7 @@ struct CAN_PACKING CanInvertersInverter4outboundb {
     float idsetpoint;
 
     /*!
- * \brief IdActual
+ * \brief idActual
  *
  * \details Actual Id current [Arms]
  *
@@ -1548,7 +1630,7 @@ struct CAN_PACKING CanInvertersInverter4outboundb {
     float idactual;
 
     /*!
- * \brief IqSetpoint
+ * \brief iqSetpoint
  *
  * \details Setpoint for Iq current [Arms]
  *
@@ -1557,7 +1639,7 @@ struct CAN_PACKING CanInvertersInverter4outboundb {
     float iqsetpoint;
 
     /*!
- * \brief IqActual
+ * \brief iqActual
  *
  * \details Actual Iq current [Arms]
  *
@@ -1566,7 +1648,7 @@ struct CAN_PACKING CanInvertersInverter4outboundb {
     float iqactual;
 
     /*!
- * \brief SpeedActual
+ * \brief speedActual
  *
  * \details Actual speed of motor [RPM]
  *
@@ -1579,16 +1661,16 @@ struct CAN_PACKING CanInvertersInverter4outboundb {
 };
 
 /*!
- * \brief Signals in CAN message: inverter3outboundB
+ * \brief Signals in CAN message: EphorusInverter3TelemetryB
  *
  * \details Second status message (outbound message) of inverter 3
  *
  * All signal values are as on the CAN bus.
  */
-struct CAN_PACKING CanInvertersInverter3outboundb {
+struct CAN_PACKING CanInvertersEphorusinverter3telemetryb {
 
     /*!
- * \brief IdSetpoint
+ * \brief idSetpoint
  *
  * \details Setpoint for Id current [Arms]
  *
@@ -1597,7 +1679,7 @@ struct CAN_PACKING CanInvertersInverter3outboundb {
     float idsetpoint;
 
     /*!
- * \brief IdActual
+ * \brief idActual
  *
  * \details Actual Id current [Arms]
  *
@@ -1606,7 +1688,7 @@ struct CAN_PACKING CanInvertersInverter3outboundb {
     float idactual;
 
     /*!
- * \brief IqSetpoint
+ * \brief iqSetpoint
  *
  * \details Setpoint for Iq current [Arms]
  *
@@ -1615,7 +1697,7 @@ struct CAN_PACKING CanInvertersInverter3outboundb {
     float iqsetpoint;
 
     /*!
- * \brief IqActual
+ * \brief iqActual
  *
  * \details Actual Iq current [Arms]
  *
@@ -1624,7 +1706,7 @@ struct CAN_PACKING CanInvertersInverter3outboundb {
     float iqactual;
 
     /*!
- * \brief SpeedActual
+ * \brief speedActual
  *
  * \details Actual speed of motor [RPM]
  *
@@ -1637,16 +1719,16 @@ struct CAN_PACKING CanInvertersInverter3outboundb {
 };
 
 /*!
- * \brief Signals in CAN message: inverter2outboundB
+ * \brief Signals in CAN message: EphorusInverter2TelemetryB
  *
  * \details Second status message (outbound message) of inverter 2
  *
  * All signal values are as on the CAN bus.
  */
-struct CAN_PACKING CanInvertersInverter2outboundb {
+struct CAN_PACKING CanInvertersEphorusinverter2telemetryb {
 
     /*!
- * \brief IdSetpoint
+ * \brief idSetpoint
  *
  * \details Setpoint for Id current [Arms]
  *
@@ -1655,7 +1737,7 @@ struct CAN_PACKING CanInvertersInverter2outboundb {
     float idsetpoint;
 
     /*!
- * \brief IdActual
+ * \brief idActual
  *
  * \details Actual Id current [Arms]
  *
@@ -1664,7 +1746,7 @@ struct CAN_PACKING CanInvertersInverter2outboundb {
     float idactual;
 
     /*!
- * \brief IqSetpoint
+ * \brief iqSetpoint
  *
  * \details Setpoint for Iq current [Arms]
  *
@@ -1673,7 +1755,7 @@ struct CAN_PACKING CanInvertersInverter2outboundb {
     float iqsetpoint;
 
     /*!
- * \brief IqActual
+ * \brief iqActual
  *
  * \details Actual Iq current [Arms]
  *
@@ -1682,7 +1764,7 @@ struct CAN_PACKING CanInvertersInverter2outboundb {
     float iqactual;
 
     /*!
- * \brief SpeedActual
+ * \brief speedActual
  *
  * \details Actual speed of motor [RPM]
  *
@@ -1695,43 +1777,43 @@ struct CAN_PACKING CanInvertersInverter2outboundb {
 };
 
 /*!
- * \brief Signals in CAN message: inverter4outboundA
+ * \brief Signals in CAN message: EphorusInverter4TelemetryA
  *
  * \details First status message (outbound message) of inverter 4
  *
  * All signal values are as on the CAN bus.
  */
-struct CAN_PACKING CanInvertersInverter4outbounda {
+struct CAN_PACKING CanInvertersEphorusinverter4telemetrya {
 
     /*!
- * \brief InverterState
+ * \brief inverterState
  *
- * \details State of inverter [0 = Idle, 1 = Drive, 2 = Error, 3 = config values missing]
+ * \details State of inverter [0 = Idle, 1 = Drive, 2 = Error, 3 = config values missing] [enum]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t inverterstate;
 
     /*!
- * \brief InverterReady
+ * \brief inverterReady
  *
- * \details 1 = Inverter is ready to enter drive state, 0 = Not all conditions are met for the inverter to enter drive state
+ * \details 1 = Inverter is ready to enter drive state, 0 = Not all conditions are met for the inverter to enter drive state [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t inverterready;
 
     /*!
- * \brief DeratingIndication
+ * \brief deratingIndication
  *
- * \details 1 = Due to derating, the currently permitted inverter/motor output current is lower than the specified value Â’Is-MaxÂ’ in the config (this does not necessarily mean that the inverter is being derated at this moment)
+ * \details 1 = Due to derating, the currently permitted inverter/motor output current is lower than the specified value Â’Is-MaxÂ’ in the config (this does not necessarily mean that the inverter is being derated at this moment) [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t deratingindication;
 
     /*!
- * \brief DeratingCurrent
+ * \brief deratingCurrent
  *
  * \details Maximum allowed current due to derating [Arms]
  *
@@ -1740,7 +1822,7 @@ struct CAN_PACKING CanInvertersInverter4outbounda {
     float deratingcurrent;
 
     /*!
- * \brief TorqueActual
+ * \brief torqueActual
  *
  * \details Actual torque of motor [Nm]
  *
@@ -1749,7 +1831,7 @@ struct CAN_PACKING CanInvertersInverter4outbounda {
     float torqueactual;
 
     /*!
- * \brief TorqueSetpoint
+ * \brief torqueSetpoint
  *
  * \details Motor torque setpoint [Nm]
  *
@@ -1758,7 +1840,7 @@ struct CAN_PACKING CanInvertersInverter4outbounda {
     float torquesetpoint;
 
     /*!
- * \brief TemperatureMotor
+ * \brief temperatureMotor
  *
  * \details Values are cut into range between -100 and +155 Â°C if outside these boundaries. [Â°C]
  *
@@ -1767,7 +1849,7 @@ struct CAN_PACKING CanInvertersInverter4outbounda {
     float temperaturemotor;
 
     /*!
- * \brief TemperaturePowerSwitches
+ * \brief temperaturePowerSwitches
  *
  * \details Lowest measured temperature is approx. 27Â°C [Â°C]
  *
@@ -1780,43 +1862,43 @@ struct CAN_PACKING CanInvertersInverter4outbounda {
 };
 
 /*!
- * \brief Signals in CAN message: inverter3outboundA
+ * \brief Signals in CAN message: EphorusInverter3TelemetryA
  *
  * \details First status message (outbound message) of inverter 3
  *
  * All signal values are as on the CAN bus.
  */
-struct CAN_PACKING CanInvertersInverter3outbounda {
+struct CAN_PACKING CanInvertersEphorusinverter3telemetrya {
 
     /*!
- * \brief InverterState
+ * \brief inverterState
  *
- * \details State of inverter [0 = Idle, 1 = Drive, 2 = Error, 3 = config values missing]
+ * \details State of inverter [0 = Idle, 1 = Drive, 2 = Error, 3 = config values missing] [enum]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t inverterstate;
 
     /*!
- * \brief InverterReady
+ * \brief inverterReady
  *
- * \details 1 = Inverter is ready to enter drive state, 0 = Not all conditions are met for the inverter to enter drive state
+ * \details 1 = Inverter is ready to enter drive state, 0 = Not all conditions are met for the inverter to enter drive state [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t inverterready;
 
     /*!
- * \brief DeratingIndication
+ * \brief deratingIndication
  *
- * \details 1 = Due to derating, the currently permitted inverter/motor output current is lower than the specified value Â’Is-MaxÂ’ in the config (this does not necessarily mean that the inverter is being derated at this moment)
+ * \details 1 = Due to derating, the currently permitted inverter/motor output current is lower than the specified value Â’Is-MaxÂ’ in the config (this does not necessarily mean that the inverter is being derated at this moment) [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t deratingindication;
 
     /*!
- * \brief DeratingCurrent
+ * \brief deratingCurrent
  *
  * \details Maximum allowed current due to derating [Arms]
  *
@@ -1825,7 +1907,7 @@ struct CAN_PACKING CanInvertersInverter3outbounda {
     float deratingcurrent;
 
     /*!
- * \brief TorqueActual
+ * \brief torqueActual
  *
  * \details Actual torque of motor [Nm]
  *
@@ -1834,7 +1916,7 @@ struct CAN_PACKING CanInvertersInverter3outbounda {
     float torqueactual;
 
     /*!
- * \brief TorqueSetpoint
+ * \brief torqueSetpoint
  *
  * \details Motor torque setpoint [Nm]
  *
@@ -1843,7 +1925,7 @@ struct CAN_PACKING CanInvertersInverter3outbounda {
     float torquesetpoint;
 
     /*!
- * \brief TemperatureMotor
+ * \brief temperatureMotor
  *
  * \details Values are cut into range between -100 and +155 Â°C if outside these boundaries. [Â°C]
  *
@@ -1852,7 +1934,7 @@ struct CAN_PACKING CanInvertersInverter3outbounda {
     float temperaturemotor;
 
     /*!
- * \brief TemperaturePowerSwitches
+ * \brief temperaturePowerSwitches
  *
  * \details Lowest measured temperature is approx. 27Â°C [Â°C]
  *
@@ -1865,43 +1947,43 @@ struct CAN_PACKING CanInvertersInverter3outbounda {
 };
 
 /*!
- * \brief Signals in CAN message: inverter2outboundA
+ * \brief Signals in CAN message: EphorusInverter2TelemetryA
  *
  * \details First status message (outbound message) of inverter 2
  *
  * All signal values are as on the CAN bus.
  */
-struct CAN_PACKING CanInvertersInverter2outbounda {
+struct CAN_PACKING CanInvertersEphorusinverter2telemetrya {
 
     /*!
- * \brief InverterState
+ * \brief inverterState
  *
- * \details State of inverter [0 = Idle, 1 = Drive, 2 = Error, 3 = config values missing]
+ * \details State of inverter [0 = Idle, 1 = Drive, 2 = Error, 3 = config values missing] [enum]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t inverterstate;
 
     /*!
- * \brief InverterReady
+ * \brief inverterReady
  *
- * \details 1 = Inverter is ready to enter drive state, 0 = Not all conditions are met for the inverter to enter drive state
+ * \details 1 = Inverter is ready to enter drive state, 0 = Not all conditions are met for the inverter to enter drive state [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t inverterready;
 
     /*!
- * \brief DeratingIndication
+ * \brief deratingIndication
  *
- * \details 1 = Due to derating, the currently permitted inverter/motor output current is lower than the specified value Â’Is-MaxÂ’ in the config (this does not necessarily mean that the inverter is being derated at this moment)
+ * \details 1 = Due to derating, the currently permitted inverter/motor output current is lower than the specified value Â’Is-MaxÂ’ in the config (this does not necessarily mean that the inverter is being derated at this moment) [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t deratingindication;
 
     /*!
- * \brief DeratingCurrent
+ * \brief deratingCurrent
  *
  * \details Maximum allowed current due to derating [Arms]
  *
@@ -1910,7 +1992,7 @@ struct CAN_PACKING CanInvertersInverter2outbounda {
     float deratingcurrent;
 
     /*!
- * \brief TorqueActual
+ * \brief torqueActual
  *
  * \details Actual torque of motor [Nm]
  *
@@ -1919,7 +2001,7 @@ struct CAN_PACKING CanInvertersInverter2outbounda {
     float torqueactual;
 
     /*!
- * \brief TorqueSetpoint
+ * \brief torqueSetpoint
  *
  * \details Motor torque setpoint [Nm]
  *
@@ -1928,7 +2010,7 @@ struct CAN_PACKING CanInvertersInverter2outbounda {
     float torquesetpoint;
 
     /*!
- * \brief TemperatureMotor
+ * \brief temperatureMotor
  *
  * \details Values are cut into range between -100 and +155 Â°C if outside these boundaries. [Â°C]
  *
@@ -1937,7 +2019,7 @@ struct CAN_PACKING CanInvertersInverter2outbounda {
     float temperaturemotor;
 
     /*!
- * \brief TemperaturePowerSwitches
+ * \brief temperaturePowerSwitches
  *
  * \details Lowest measured temperature is approx. 27Â°C [Â°C]
  *
@@ -1950,16 +2032,16 @@ struct CAN_PACKING CanInvertersInverter2outbounda {
 };
 
 /*!
- * \brief Signals in CAN message: GeneralOutbound
+ * \brief Signals in CAN message: EphorusTelemetry
  *
  * \details General status message (outbound message) for all 4 inverters
  *
  * All signal values are as on the CAN bus.
  */
-struct CAN_PACKING CanInvertersGeneraloutbound {
+struct CAN_PACKING CanInvertersEphorustelemetry {
 
     /*!
- * \brief DClinkVoltage12Actual
+ * \brief dcLinkVoltage12Actual
  *
  * \details Current DC link voltage of inverters 1 and 2 [V]
  *
@@ -1968,7 +2050,7 @@ struct CAN_PACKING CanInvertersGeneraloutbound {
     float dclinkvoltage12actual;
 
     /*!
- * \brief DClinkVoltage34Actual
+ * \brief dcLinkVoltage34Actual
  *
  * \details Current DC link voltage of inverters 3 and 4 [V]
  *
@@ -1977,7 +2059,7 @@ struct CAN_PACKING CanInvertersGeneraloutbound {
     float dclinkvoltage34actual;
 
     /*!
- * \brief SwitchingFrequency
+ * \brief switchingFrequency
  *
  * \details Current switching frequency ranging from 0 to 100kHz. [kHz]
  *
@@ -1986,36 +2068,36 @@ struct CAN_PACKING CanInvertersGeneraloutbound {
     float switchingfrequency;
 
     /*!
- * \brief DClinkGood12
+ * \brief dcLinkGood12
  *
- * \details Indicates if DC-Link voltage for inverters 1 and 2 is above the minimum value defined in the config
+ * \details Indicates if DC-Link voltage for inverters 1 and 2 is above the minimum value defined in the config [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t dclinkgood12;
 
     /*!
- * \brief DClinkGood34
+ * \brief dcLinkGood34
  *
- * \details Indicates if DC-Link voltage for inverters 3 and 4 is above the minimum value defined in the config
+ * \details Indicates if DC-Link voltage for inverters 3 and 4 is above the minimum value defined in the config [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t dclinkgood34;
 
     /*!
- * \brief MirrorControlEnable
+ * \brief mirrorControlEnable
  *
- * \details Mirror of Â’Control EnableÂ’ input
+ * \details Mirror of Â’Control EnableÂ’ input [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t mirrorcontrolenable;
 
     /*!
- * \brief MirrorControlDisable
+ * \brief mirrorControlDisable
  *
- * \details Mirror of Â’Control DisableÂ’ input
+ * \details Mirror of Â’Control DisableÂ’ input [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
@@ -2026,16 +2108,16 @@ struct CAN_PACKING CanInvertersGeneraloutbound {
 };
 
 /*!
- * \brief Signals in CAN message: inverter1outboundB
+ * \brief Signals in CAN message: EphorusInverter1TelemetryB
  *
  * \details Second status message (outbound message) of inverter 1
  *
  * All signal values are as on the CAN bus.
  */
-struct CAN_PACKING CanInvertersInverter1outboundb {
+struct CAN_PACKING CanInvertersEphorusinverter1telemetryb {
 
     /*!
- * \brief IdSetpoint
+ * \brief idSetpoint
  *
  * \details Setpoint for Id current [Arms]
  *
@@ -2044,7 +2126,7 @@ struct CAN_PACKING CanInvertersInverter1outboundb {
     float idsetpoint;
 
     /*!
- * \brief IdActual
+ * \brief idActual
  *
  * \details Actual Id current [Arms]
  *
@@ -2053,7 +2135,7 @@ struct CAN_PACKING CanInvertersInverter1outboundb {
     float idactual;
 
     /*!
- * \brief IqSetpoint
+ * \brief iqSetpoint
  *
  * \details Setpoint for Iq current [Arms]
  *
@@ -2062,7 +2144,7 @@ struct CAN_PACKING CanInvertersInverter1outboundb {
     float iqsetpoint;
 
     /*!
- * \brief IqActual
+ * \brief iqActual
  *
  * \details Actual Iq current [Arms]
  *
@@ -2071,7 +2153,7 @@ struct CAN_PACKING CanInvertersInverter1outboundb {
     float iqactual;
 
     /*!
- * \brief SpeedActual
+ * \brief speedActual
  *
  * \details Actual speed of motor [RPM]
  *
@@ -2084,43 +2166,43 @@ struct CAN_PACKING CanInvertersInverter1outboundb {
 };
 
 /*!
- * \brief Signals in CAN message: inverter1outboundA
+ * \brief Signals in CAN message: EphorusInverter1TelemetryA
  *
  * \details First status message (outbound message) of inverter 1
  *
  * All signal values are as on the CAN bus.
  */
-struct CAN_PACKING CanInvertersInverter1outbounda {
+struct CAN_PACKING CanInvertersEphorusinverter1telemetrya {
 
     /*!
- * \brief InverterState
+ * \brief inverterState
  *
- * \details State of inverter [0 = Idle, 1 = Drive, 2 = Error, 3 = config values missing]
+ * \details State of inverter [0 = Idle, 1 = Drive, 2 = Error, 3 = config values missing] [enum]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t inverterstate;
 
     /*!
- * \brief InverterReady
+ * \brief inverterReady
  *
- * \details 1 = Inverter is ready to enter drive state, 0 = Not all conditions are met for the inverter to enter drive state
+ * \details 1 = Inverter is ready to enter drive state, 0 = Not all conditions are met for the inverter to enter drive state [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t inverterready;
 
     /*!
- * \brief DeratingIndication
+ * \brief deratingIndication
  *
- * \details 1 = Due to derating, the currently permitted inverter/motor output current is lower than the specified value Â’Is-MaxÂ’ in the config (this does not necessarily mean that the inverter is being derated at this moment)
+ * \details 1 = Due to derating, the currently permitted inverter/motor output current is lower than the specified value Â’Is-MaxÂ’ in the config (this does not necessarily mean that the inverter is being derated at this moment) [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t deratingindication;
 
     /*!
- * \brief DeratingCurrent
+ * \brief deratingCurrent
  *
  * \details Maximum allowed current due to derating [Arms]
  *
@@ -2129,7 +2211,7 @@ struct CAN_PACKING CanInvertersInverter1outbounda {
     float deratingcurrent;
 
     /*!
- * \brief TorqueActual
+ * \brief torqueActual
  *
  * \details Actual torque of motor [Nm]
  *
@@ -2138,7 +2220,7 @@ struct CAN_PACKING CanInvertersInverter1outbounda {
     float torqueactual;
 
     /*!
- * \brief TorqueSetpoint
+ * \brief torqueSetpoint
  *
  * \details Motor torque setpoint [Nm]
  *
@@ -2147,7 +2229,7 @@ struct CAN_PACKING CanInvertersInverter1outbounda {
     float torquesetpoint;
 
     /*!
- * \brief TemperatureMotor
+ * \brief temperatureMotor
  *
  * \details Values are cut into range between -100 and +155 Â°C if outside these boundaries. [Â°C]
  *
@@ -2156,7 +2238,7 @@ struct CAN_PACKING CanInvertersInverter1outbounda {
     float temperaturemotor;
 
     /*!
- * \brief TemperaturePowerSwitches
+ * \brief temperaturePowerSwitches
  *
  * \details Lowest measured temperature is approx. 27Â°C [Â°C]
  *
@@ -2169,59 +2251,61 @@ struct CAN_PACKING CanInvertersInverter1outbounda {
 };
 
 /*!
- * \brief Signals in CAN message: inverter4setpoints
+ * \brief Signals in CAN message: EphorusInverter4Setpoints
  *
  * \details Control message (inbound message) for inverter 4.
  *
  * All signal values are as on the CAN bus.
  */
-struct CAN_PACKING CanInvertersInverter4setpoints {
+struct CAN_PACKING CanInvertersEphorusinverter4setpoints {
 
     /*!
- * \brief EnableInverter
+ * \brief enableInverter
+ *
+ * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t enableinverter;
 
     /*!
- * \brief ResetError
+ * \brief resetError
  *
- * \details Reset Error [1 = reset error]
+ * \details Reset Error [1 = reset error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t reseterror;
 
     /*!
- * \brief ASCallowed
+ * \brief ascAllowed
  *
- * \details ASC allowed [1 = inverter enters ASC mode if necessary conditions are met, 0 = inverter stays in / switches to freewheeling mode during faults]
+ * \details ASC allowed [1 = inverter enters ASC mode if necessary conditions are met, 0 = inverter stays in / switches to freewheeling mode during faults] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t ascallowed;
 
     /*!
- * \brief CurrentControl
+ * \brief currentControl
  *
- * \details Current control mode for test bench operation [1 = current control, 0 = Speed/Torque control] (do not use current mode in car!)
+ * \details Current control mode for test bench operation [1 = current control, 0 = Speed/Torque control] (do not use current mode in car!) [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t currentcontrol;
 
     /*!
- * \brief AckErr
+ * \brief ackErr
  *
- * \details Acknowledge Error [1 =Latched Errorbits will be reset to zero if signal changes 0-->1 and error is no longer present, 0 = Errorbits remain latched]
+ * \details Acknowledge Error [1 =Latched Errorbits will be reset to zero if signal changes 0-->1 and error is no longer present, 0 = Errorbits remain latched] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t ackerr;
 
     /*!
- * \brief SpeedSetpoint
+ * \brief speedSetpoint
  *
  * \details Will be limited to positive values by inverter. [RPM]
  *
@@ -2230,7 +2314,7 @@ struct CAN_PACKING CanInvertersInverter4setpoints {
     int16_t speedsetpoint;
 
     /*!
- * \brief TorqueLimitPositive
+ * \brief torqueLimitPositive
  *
  * \details Value will be cut to -64Nm and 63.998046875Nm if outside these boundaries. [Nm]
  *
@@ -2239,7 +2323,7 @@ struct CAN_PACKING CanInvertersInverter4setpoints {
     float torquelimitpositive;
 
     /*!
- * \brief TorqueLimitNegative
+ * \brief torqueLimitNegative
  *
  * \details Value will be cut to -64Nm and 63.998046875Nm if outside these boundaries. [Nm]
  *
@@ -2252,59 +2336,61 @@ struct CAN_PACKING CanInvertersInverter4setpoints {
 };
 
 /*!
- * \brief Signals in CAN message: inverter3setpoints
+ * \brief Signals in CAN message: EphorusInverter3Setpoints
  *
  * \details Control message (inbound message) for inverter 3.
  *
  * All signal values are as on the CAN bus.
  */
-struct CAN_PACKING CanInvertersInverter3setpoints {
+struct CAN_PACKING CanInvertersEphorusinverter3setpoints {
 
     /*!
- * \brief EnableInverter
+ * \brief enableInverter
+ *
+ * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t enableinverter;
 
     /*!
- * \brief ResetError
+ * \brief resetError
  *
- * \details Reset Error [1 = reset error]
+ * \details Reset Error [1 = reset error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t reseterror;
 
     /*!
- * \brief ASCallowed
+ * \brief ascAllowed
  *
- * \details ASC allowed [1 = inverter enters ASC mode if necessary conditions are met, 0 = inverter stays in / switches to freewheeling mode during faults]
+ * \details ASC allowed [1 = inverter enters ASC mode if necessary conditions are met, 0 = inverter stays in / switches to freewheeling mode during faults] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t ascallowed;
 
     /*!
- * \brief CurrentControl
+ * \brief currentControl
  *
- * \details Current control mode for test bench operation [1 = current control, 0 = Speed/Torque control] (do not use current mode in car!)
+ * \details Current control mode for test bench operation [1 = current control, 0 = Speed/Torque control] (do not use current mode in car!) [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t currentcontrol;
 
     /*!
- * \brief AckErr
+ * \brief ackErr
  *
- * \details Acknowledge Error [1 =Latched Errorbits will be reset to zero if signal changes 0-->1 and error is no longer present, 0 = Errorbits remain latched]
+ * \details Acknowledge Error [1 =Latched Errorbits will be reset to zero if signal changes 0-->1 and error is no longer present, 0 = Errorbits remain latched] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t ackerr;
 
     /*!
- * \brief SpeedSetpoint
+ * \brief speedSetpoint
  *
  * \details Will be limited to positive values by inverter. [RPM]
  *
@@ -2313,7 +2399,7 @@ struct CAN_PACKING CanInvertersInverter3setpoints {
     int16_t speedsetpoint;
 
     /*!
- * \brief TorqueLimitPositive
+ * \brief torqueLimitPositive
  *
  * \details Value will be cut to -64Nm and 63.998046875Nm if outside these boundaries. [Nm]
  *
@@ -2322,7 +2408,7 @@ struct CAN_PACKING CanInvertersInverter3setpoints {
     float torquelimitpositive;
 
     /*!
- * \brief TorqueLimitNegative
+ * \brief torqueLimitNegative
  *
  * \details Value will be cut to -64Nm and 63.998046875Nm if outside these boundaries. [Nm]
  *
@@ -2335,59 +2421,61 @@ struct CAN_PACKING CanInvertersInverter3setpoints {
 };
 
 /*!
- * \brief Signals in CAN message: inverter2setpoints
+ * \brief Signals in CAN message: EphorusInverter2Setpoints
  *
  * \details Control message (inbound message) for inverter 2.
  *
  * All signal values are as on the CAN bus.
  */
-struct CAN_PACKING CanInvertersInverter2setpoints {
+struct CAN_PACKING CanInvertersEphorusinverter2setpoints {
 
     /*!
- * \brief EnableInverter
+ * \brief enableInverter
+ *
+ * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t enableinverter;
 
     /*!
- * \brief ResetError
+ * \brief resetError
  *
- * \details Reset Error [1 = reset error]
+ * \details Reset Error [1 = reset error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t reseterror;
 
     /*!
- * \brief ASCallowed
+ * \brief ascAllowed
  *
- * \details ASC allowed [1 = inverter enters ASC mode if necessary conditions are met, 0 = inverter stays in / switches to freewheeling mode during faults]
+ * \details ASC allowed [1 = inverter enters ASC mode if necessary conditions are met, 0 = inverter stays in / switches to freewheeling mode during faults] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t ascallowed;
 
     /*!
- * \brief CurrentControl
+ * \brief currentControl
  *
- * \details Current control mode for test bench operation [1 = current control, 0 = Speed/Torque control] (do not use current mode in car!)
+ * \details Current control mode for test bench operation [1 = current control, 0 = Speed/Torque control] (do not use current mode in car!) [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t currentcontrol;
 
     /*!
- * \brief AckErr
+ * \brief ackErr
  *
- * \details Acknowledge Error [1 =Latched Errorbits will be reset to zero if signal changes 0-->1 and error is no longer present, 0 = Errorbits remain latched]
+ * \details Acknowledge Error [1 =Latched Errorbits will be reset to zero if signal changes 0-->1 and error is no longer present, 0 = Errorbits remain latched] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t ackerr;
 
     /*!
- * \brief SpeedSetpoint
+ * \brief speedSetpoint
  *
  * \details Will be limited to positive values by inverter. [RPM]
  *
@@ -2396,7 +2484,7 @@ struct CAN_PACKING CanInvertersInverter2setpoints {
     int16_t speedsetpoint;
 
     /*!
- * \brief TorqueLimitPositive
+ * \brief torqueLimitPositive
  *
  * \details Value will be cut to -64Nm and 63.998046875Nm if outside these boundaries. [Nm]
  *
@@ -2405,7 +2493,7 @@ struct CAN_PACKING CanInvertersInverter2setpoints {
     float torquelimitpositive;
 
     /*!
- * \brief TorqueLimitNegative
+ * \brief torqueLimitNegative
  *
  * \details Value will be cut to -64Nm and 63.998046875Nm if outside these boundaries. [Nm]
  *
@@ -2418,59 +2506,61 @@ struct CAN_PACKING CanInvertersInverter2setpoints {
 };
 
 /*!
- * \brief Signals in CAN message: inverter1setpoints
+ * \brief Signals in CAN message: EphorusInverter1Setpoints
  *
  * \details Control message (inbound message) for inverter 1.
  *
  * All signal values are as on the CAN bus.
  */
-struct CAN_PACKING CanInvertersInverter1setpoints {
+struct CAN_PACKING CanInvertersEphorusinverter1setpoints {
 
     /*!
- * \brief EnableInverter
+ * \brief enableInverter
+ *
+ * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t enableinverter;
 
     /*!
- * \brief ResetError
+ * \brief resetError
  *
- * \details Reset Error [1 = reset error]
+ * \details Reset Error [1 = reset error] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t reseterror;
 
     /*!
- * \brief ASCallowed
+ * \brief ascAllowed
  *
- * \details ASC allowed [1 = inverter enters ASC mode if necessary conditions are met, 0 = inverter stays in / switches to freewheeling mode during faults]
+ * \details ASC allowed [1 = inverter enters ASC mode if necessary conditions are met, 0 = inverter stays in / switches to freewheeling mode during faults] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t ascallowed;
 
     /*!
- * \brief CurrentControl
+ * \brief currentControl
  *
- * \details Current control mode for test bench operation [1 = current control, 0 = Speed/Torque control] (do not use current mode in car!)
+ * \details Current control mode for test bench operation [1 = current control, 0 = Speed/Torque control] (do not use current mode in car!) [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t currentcontrol;
 
     /*!
- * \brief AckErr
+ * \brief ackErr
  *
- * \details Acknowledge Error [1 =Latched Errorbits will be reset to zero if signal changes 0-->1 and error is no longer present, 0 = Errorbits remain latched]
+ * \details Acknowledge Error [1 =Latched Errorbits will be reset to zero if signal changes 0-->1 and error is no longer present, 0 = Errorbits remain latched] [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
     uint8_t ackerr;
 
     /*!
- * \brief SpeedSetpoint
+ * \brief speedSetpoint
  *
  * \details Will be limited to positive values by inverter. [RPM]
  *
@@ -2479,7 +2569,7 @@ struct CAN_PACKING CanInvertersInverter1setpoints {
     int16_t speedsetpoint;
 
     /*!
- * \brief TorqueLimitPositive
+ * \brief torqueLimitPositive
  *
  * \details Value will be cut to -64Nm and 63.998046875Nm if outside these boundaries. [Nm]
  *
@@ -2488,7 +2578,7 @@ struct CAN_PACKING CanInvertersInverter1setpoints {
     float torquelimitpositive;
 
     /*!
- * \brief TorqueLimitNegative
+ * \brief torqueLimitNegative
  *
  * \details Value will be cut to -64Nm and 63.998046875Nm if outside these boundaries. [Nm]
  *
@@ -2504,20 +2594,20 @@ struct CAN_PACKING CanInvertersInverter1setpoints {
 /*! @} */ // end of CAN_Defines
 
 union CAN_PACKING CanInvertersMessages {
-    struct CanInvertersGeneralerrorbits generalerrorbits;
-    struct CanInvertersInverter4outboundb inverter4outboundb;
-    struct CanInvertersInverter3outboundb inverter3outboundb;
-    struct CanInvertersInverter2outboundb inverter2outboundb;
-    struct CanInvertersInverter4outbounda inverter4outbounda;
-    struct CanInvertersInverter3outbounda inverter3outbounda;
-    struct CanInvertersInverter2outbounda inverter2outbounda;
-    struct CanInvertersGeneraloutbound generaloutbound;
-    struct CanInvertersInverter1outboundb inverter1outboundb;
-    struct CanInvertersInverter1outbounda inverter1outbounda;
-    struct CanInvertersInverter4setpoints inverter4setpoints;
-    struct CanInvertersInverter3setpoints inverter3setpoints;
-    struct CanInvertersInverter2setpoints inverter2setpoints;
-    struct CanInvertersInverter1setpoints inverter1setpoints;
+    struct CanInvertersEphoruserror ephoruserror;
+    struct CanInvertersEphorusinverter4telemetryb ephorusinverter4telemetryb;
+    struct CanInvertersEphorusinverter3telemetryb ephorusinverter3telemetryb;
+    struct CanInvertersEphorusinverter2telemetryb ephorusinverter2telemetryb;
+    struct CanInvertersEphorusinverter4telemetrya ephorusinverter4telemetrya;
+    struct CanInvertersEphorusinverter3telemetrya ephorusinverter3telemetrya;
+    struct CanInvertersEphorusinverter2telemetrya ephorusinverter2telemetrya;
+    struct CanInvertersEphorustelemetry ephorustelemetry;
+    struct CanInvertersEphorusinverter1telemetryb ephorusinverter1telemetryb;
+    struct CanInvertersEphorusinverter1telemetrya ephorusinverter1telemetrya;
+    struct CanInvertersEphorusinverter4setpoints ephorusinverter4setpoints;
+    struct CanInvertersEphorusinverter3setpoints ephorusinverter3setpoints;
+    struct CanInvertersEphorusinverter2setpoints ephorusinverter2setpoints;
+    struct CanInvertersEphorusinverter1setpoints ephorusinverter1setpoints;
 };
 
 constexpr size_t can_inverters_max_size = sizeof(union CanInvertersMessages);

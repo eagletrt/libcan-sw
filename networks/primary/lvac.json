@@ -1,0 +1,685 @@
+{
+  "version": 0.1,
+  "nodes": [
+    {
+      "name": "Lvac",
+      "comment": "Low Voltage Battery Management System (LVBMS) is a device that monitors and manages the low voltage battery system. It provides information about the battery status, voltage, current, and other parameters."
+    }
+  ],
+  "types": {
+    "LvacStatus": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "INIT"
+        },
+        {
+          "name": "IDLE"
+        },
+        {
+          "name": "ERROR"
+        },
+        {
+          "name": "FLASH"
+        }
+      ]
+    }
+  },
+  "messages": [
+    {
+      "name": "LvacFsm",
+      "priority": "monitoring",
+      "sender": "Lvac",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "status",
+          "type": "LvacStatus",
+          "unit": "enum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacFsm_status_enum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LvacVersion",
+      "priority": "debug",
+      "sender": "Lvac",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "major",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacVersion_major_U"
+            }
+          ]
+        },
+        {
+          "name": "minor",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacVersion_minor_U"
+            }
+          ]
+        },
+        {
+          "name": "patch",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacVersion_patch_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LvacVersionInfo",
+      "priority": "debug",
+      "sender": "Lvac",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "buildTime",
+          "length": 32,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacVersion_buildTime_s"
+            }
+          ]
+        },
+        {
+          "name": "commitHash",
+          "length": 28,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacVersion_commitHash_U"
+            }
+          ]
+        },
+        {
+          "name": "dirty",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacVersion_dirty_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LvacLibcanVersion",
+      "priority": "debug",
+      "sender": "Lvac",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "major",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacVersionLibcan_major_U"
+            }
+          ]
+        },
+        {
+          "name": "minor",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacVersionLibcan_minor_U"
+            }
+          ]
+        },
+        {
+          "name": "patch",
+          "length": 16,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacVersionLibcan_patch_U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LvacLibcanVersionInfo",
+      "priority": "debug",
+      "sender": "Lvac",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 10000
+        }
+      ],
+      "signals": [
+        {
+          "name": "generationTime",
+          "length": 32,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacVersionLibcan_generationTime_s"
+            }
+          ]
+        },
+        {
+          "name": "commitHash",
+          "length": 28,
+          "signed": false,
+          "scale": 1,
+          "offset": 0,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacVersionLibcan_commitHash_U"
+            }
+          ]
+        },
+        {
+          "name": "dirty",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacVersionLibcan_dirty_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LvacVoltageInfo",
+      "priority": "monitoring",
+      "sender": "Lvac",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 50
+        }
+      ],
+      "signals": [
+        {
+          "name": "total",
+          "min": 0,
+          "max": 27,
+          "scale": 0.01,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "LowVoltage_AccumulatorVoltage_total_V"
+            }
+          ]
+        },
+        {
+          "name": "min",
+          "min": 2,
+          "max": 4.5,
+          "scale": 0.005,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LowVoltageAccumulatorVoltage_min_V"
+            }
+          ]
+        },
+        {
+          "name": "max",
+          "min": 2,
+          "max": 4.5,
+          "scale": 0.005,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LowVoltageAccumulatorVoltage_max_V"
+            }
+          ]
+        },
+        {
+          "name": "average",
+          "min": 2,
+          "max": 4.5,
+          "scale": 0.005,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LowVoltageAccumulatorVoltage_average_V"
+            }
+          ]
+        },
+        {
+          "name": "current",
+          "min": 0,
+          "max": 30,
+          "scale": 0.05,
+          "unit": "A",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LowVoltageAccumulatorCurrent_current_A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LvacCellVoltage",
+      "priority": "monitoring",
+      "sender": "Lvac",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "voltage1",
+          "min": 2,
+          "max": 4.5,
+          "scale": 0.005,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LowVoltageAccumulatorCellVoltage_voltage1_V"
+            }
+          ]
+        },
+        {
+          "name": "voltage2",
+          "min": 2,
+          "max": 4.5,
+          "scale": 0.005,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LowVoltageAccumulatorCellVoltage_voltage2_V"
+            }
+          ]
+        },
+        {
+          "name": "voltage3",
+          "min": 2,
+          "max": 4.5,
+          "scale": 0.005,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LowVoltageAccumulatorCellVoltage_voltage3_V"
+            }
+          ]
+        },
+        {
+          "name": "voltage4",
+          "min": 2,
+          "max": 4.5,
+          "scale": 0.005,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LowVoltageAccumulatorCellVoltage_voltage4_V"
+            }
+          ]
+        },
+        {
+          "name": "voltage5",
+          "min": 2,
+          "max": 4.5,
+          "scale": 0.005,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LowVoltageAccumulatorCellVoltage_voltage5_V"
+            }
+          ]
+        },
+        {
+          "name": "voltage6",
+          "min": 2,
+          "max": 4.5,
+          "scale": 0.005,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LowVoltageAccumulatorCellVoltage_voltage6_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LvacTemperatureInfo",
+      "priority": "monitoring",
+      "sender": "Lvac",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "min",
+          "min": -50,
+          "max": 125,
+          "scale": 0.005,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "LowVoltage_AccumulatorTemperature_min_degC"
+            }
+          ]
+        },
+        {
+          "name": "max",
+          "min": -50,
+          "max": 125,
+          "scale": 0.005,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "LowVoltage_AccumulatorTemperature_max_degC"
+            }
+          ]
+        },
+        {
+          "name": "average",
+          "min": -50,
+          "max": 125,
+          "scale": 0.005,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "LowVoltage_AccumulatorTemperature_average_degC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LvacTemperature",
+      "priority": "monitoring",
+      "sender": "Lvac",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "group",
+          "min": 0,
+          "max": 2,
+          "scale": 1,
+          "unit": "U",
+          "multiplexed": [
+            {
+              "name": "voltage1",
+              "min": 2,
+              "max": 4.5,
+              "scale": 0.005,
+              "unit": "V",
+              "mux_id": 0,
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage1_degC"
+                }
+              ]
+            },
+            {
+              "name": "voltage2",
+              "min": 2,
+              "max": 4.5,
+              "scale": 0.005,
+              "unit": "V",
+              "mux_id": 0,
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage2_degC"
+                }
+              ]
+            },
+            {
+              "name": "voltage3",
+              "min": 2,
+              "max": 4.5,
+              "scale": 0.005,
+              "unit": "V",
+              "mux_id": 0,
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage3_degC"
+                }
+              ]
+            },
+            {
+              "name": "voltage4",
+              "min": 2,
+              "max": 4.5,
+              "scale": 0.005,
+              "unit": "V",
+              "mux_id": 0,
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage4_degC"
+                }
+              ]
+            },
+            {
+              "name": "voltage5",
+              "min": 2,
+              "max": 4.5,
+              "scale": 0.005,
+              "unit": "V",
+              "mux_id": 0,
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage5_degC"
+                }
+              ]
+            },
+            {
+              "name": "voltage6",
+              "min": 2,
+              "max": 4.5,
+              "scale": 0.005,
+              "unit": "V",
+              "mux_id": 0,
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage6_degC"
+                }
+              ]
+            },
+            {
+              "name": "voltage7",
+              "min": 2,
+              "max": 4.5,
+              "scale": 0.005,
+              "unit": "V",
+              "mux_id": 1,
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage7_degC"
+                }
+              ]
+            },
+            {
+              "name": "voltage8",
+              "min": 2,
+              "max": 4.5,
+              "scale": 0.005,
+              "unit": "V",
+              "mux_id": 1,
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage8_degC"
+                }
+              ]
+            },
+            {
+              "name": "voltage9",
+              "min": 2,
+              "max": 4.5,
+              "scale": 0.005,
+              "unit": "V",
+              "mux_id": 1,
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage9_degC"
+                }
+              ]
+            },
+            {
+              "name": "voltage10",
+              "min": 2,
+              "max": 4.5,
+              "scale": 0.005,
+              "unit": "V",
+              "mux_id": 1,
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage10_degC"
+                }
+              ]
+            },
+            {
+              "name": "voltage11",
+              "min": 2,
+              "max": 4.5,
+              "scale": 0.005,
+              "unit": "V",
+              "mux_id": 1,
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage11_degC"
+                }
+              ]
+            },
+            {
+              "name": "voltage12",
+              "min": 2,
+              "max": 4.5,
+              "scale": 0.005,
+              "unit": "V",
+              "mux_id": 1,
+              "attributes": [
+                {
+                  "name": "StandardName",
+                  "value": "Kraken_LowVoltageAccumulatorTemperature_voltage12_degC"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
