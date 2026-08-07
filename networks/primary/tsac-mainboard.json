@@ -11491,6 +11491,7 @@
         },
         {
           "name": "ok",
+          "type": "bool",
           "scale": 1,
           "min": 0,
           "max": 1,
