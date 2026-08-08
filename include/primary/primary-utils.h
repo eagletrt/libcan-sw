@@ -624,6 +624,38 @@ extern "C" {
 /* END */
 
 /* START */
+#define CONTROLSVERSION "CONTROLSVERSION"
+
+#define CONTROLSVERSION_MAJOR "major"
+#define CONTROLSVERSION_MINOR "minor"
+#define CONTROLSVERSION_PATCH "patch"
+/* END */
+
+/* START */
+#define CONTROLSVERSIONINFO "CONTROLSVERSIONINFO"
+
+#define CONTROLSVERSIONINFO_BUILDTIME "buildtime"
+#define CONTROLSVERSIONINFO_COMMITHASH "commithash"
+#define CONTROLSVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
+#define CONTROLSLIBCANVERSION "CONTROLSLIBCANVERSION"
+
+#define CONTROLSLIBCANVERSION_MAJOR "major"
+#define CONTROLSLIBCANVERSION_MINOR "minor"
+#define CONTROLSLIBCANVERSION_PATCH "patch"
+/* END */
+
+/* START */
+#define CONTROLSLIBCANVERSIONINFO "CONTROLSLIBCANVERSIONINFO"
+
+#define CONTROLSLIBCANVERSIONINFO_GENERATIONTIME "generationtime"
+#define CONTROLSLIBCANVERSIONINFO_COMMITHASH "commithash"
+#define CONTROLSLIBCANVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
 #define PEDALSFSM "PEDALSFSM"
 
 #define PEDALSFSM_STATUS "status"
@@ -1816,6 +1848,8 @@ extern "C" {
 #define TSACMAINBOARDERROR_COOLINGUNDERTEMPERATURE "coolingundertemperature"
 #define TSACMAINBOARDERROR_COOLINGOVERTEMPERATURE "coolingovertemperature"
 #define TSACMAINBOARDERROR_CELLBOARD "cellboard"
+#define TSACMAINBOARDERROR_CONNECTORDISCONNECTED "connectordisconnected"
+#define TSACMAINBOARDERROR_IMD "imd"
 /* END */
 
 /* START */
@@ -4770,6 +4804,134 @@ int primary_raspberrybalancingset_fields(char *buffer);
  * \return the written number of bytes, negative value on error
  */
 int primary_raspberrybalancingset_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlsversion_to_string(struct CanPrimaryControlsversion message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlsversion_to_string_file(struct CanPrimaryControlsversion message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlsversion_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlsversion_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlsversioninfo_to_string(struct CanPrimaryControlsversioninfo message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlsversioninfo_to_string_file(struct CanPrimaryControlsversioninfo message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlsversioninfo_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlsversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlslibcanversion_to_string(struct CanPrimaryControlslibcanversion message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlslibcanversion_to_string_file(struct CanPrimaryControlslibcanversion message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlslibcanversion_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlslibcanversion_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlslibcanversioninfo_to_string(struct CanPrimaryControlslibcanversioninfo message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlslibcanversioninfo_to_string_file(struct CanPrimaryControlslibcanversioninfo message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlslibcanversioninfo_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlslibcanversioninfo_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 

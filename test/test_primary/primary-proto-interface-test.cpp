@@ -247,6 +247,18 @@
 #define PRIMARY_RASPBERRYBALANCINGSET_START_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_RASPBERRYBALANCINGSET_TARGET_MIN (2.0f)
 #define PRIMARY_RASPBERRYBALANCINGSET_THRESHOLD_MIN (2.0f)
+#define PRIMARY_CONTROLSVERSION_MAJOR_MIN (PRIMARY_UINT16_ZERO)
+#define PRIMARY_CONTROLSVERSION_MINOR_MIN (PRIMARY_UINT16_ZERO)
+#define PRIMARY_CONTROLSVERSION_PATCH_MIN (PRIMARY_UINT16_ZERO)
+#define PRIMARY_CONTROLSVERSIONINFO_BUILDTIME_MIN (PRIMARY_UINT32_ZERO)
+#define PRIMARY_CONTROLSVERSIONINFO_COMMITHASH_MIN (PRIMARY_UINT32_ZERO)
+#define PRIMARY_CONTROLSVERSIONINFO_DIRTY_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_CONTROLSLIBCANVERSION_MAJOR_MIN (PRIMARY_UINT16_ZERO)
+#define PRIMARY_CONTROLSLIBCANVERSION_MINOR_MIN (PRIMARY_UINT16_ZERO)
+#define PRIMARY_CONTROLSLIBCANVERSION_PATCH_MIN (PRIMARY_UINT16_ZERO)
+#define PRIMARY_CONTROLSLIBCANVERSIONINFO_GENERATIONTIME_MIN (PRIMARY_UINT32_ZERO)
+#define PRIMARY_CONTROLSLIBCANVERSIONINFO_COMMITHASH_MIN (PRIMARY_UINT32_ZERO)
+#define PRIMARY_CONTROLSLIBCANVERSIONINFO_DIRTY_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_PEDALSFSM_STATUS_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_PEDALSVERSION_MAJOR_MIN (PRIMARY_UINT16_ZERO)
 #define PRIMARY_PEDALSVERSION_MINOR_MIN (PRIMARY_UINT16_ZERO)
@@ -1041,6 +1053,8 @@
 #define PRIMARY_TSACMAINBOARDERROR_COOLINGUNDERTEMPERATURE_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_TSACMAINBOARDERROR_COOLINGOVERTEMPERATURE_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_TSACMAINBOARDERROR_CELLBOARD_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_TSACMAINBOARDERROR_CONNECTORDISCONNECTED_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_TSACMAINBOARDERROR_IMD_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_TSACCELLBOARDERRORA_CELLBOARD1POST_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_TSACCELLBOARDERRORA_CELLBOARD1CELLUNDERVOLTAGE_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_TSACCELLBOARDERRORA_CELLBOARD1CELLOVERVOLTAGE_MIN (PRIMARY_UINT8_ZERO)
@@ -9696,6 +9710,302 @@ TEST(TestCanPrimaryRaspberrybalancingset, CheckTimestampDownsampled) {
     EXPECT_TRUE(msg_signals[RASPBERRYBALANCINGSET_START].empty());
     EXPECT_TRUE(msg_signals[RASPBERRYBALANCINGSET_TARGET].empty());
     EXPECT_TRUE(msg_signals[RASPBERRYBALANCINGSET_THRESHOLD].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryControlsversion, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[CONTROLSVERSION];
+    message_signals &msg_signals = net_signals[CONTROLSVERSION];
+    message_strings &msg_strings = net_strings[CONTROLSVERSION];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->controlsversion.major = PRIMARY_CONTROLSVERSION_MAJOR_MIN;
+    messages->controlsversion.minor = PRIMARY_CONTROLSVERSION_MINOR_MIN;
+    messages->controlsversion.patch = PRIMARY_CONTROLSVERSION_PATCH_MIN;
+    messages->controlsversion.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint16_t major = msg_signals[CONTROLSVERSION_MAJOR].back();
+    EXPECT_EQ(messages->controlsversion.major, major);
+    uint16_t minor = msg_signals[CONTROLSVERSION_MINOR].back();
+    EXPECT_EQ(messages->controlsversion.minor, minor);
+    uint16_t patch = msg_signals[CONTROLSVERSION_PATCH].back();
+    EXPECT_EQ(messages->controlsversion.patch, patch);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->controlsversion.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryControlsversion, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[CONTROLSVERSION];
+    message_signals &msg_signals = net_signals[CONTROLSVERSION];
+    message_strings &msg_strings = net_strings[CONTROLSVERSION];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->controlsversion.major = PRIMARY_CONTROLSVERSION_MAJOR_MIN;
+    messages->controlsversion.minor = PRIMARY_CONTROLSVERSION_MINOR_MIN;
+    messages->controlsversion.patch = PRIMARY_CONTROLSVERSION_PATCH_MIN;
+    messages->controlsversion.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[CONTROLSVERSION_MAJOR].empty());
+    EXPECT_TRUE(msg_signals[CONTROLSVERSION_MINOR].empty());
+    EXPECT_TRUE(msg_signals[CONTROLSVERSION_PATCH].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryControlsversioninfo, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[CONTROLSVERSIONINFO];
+    message_signals &msg_signals = net_signals[CONTROLSVERSIONINFO];
+    message_strings &msg_strings = net_strings[CONTROLSVERSIONINFO];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->controlsversioninfo.buildtime = PRIMARY_CONTROLSVERSIONINFO_BUILDTIME_MIN;
+    messages->controlsversioninfo.commithash = PRIMARY_CONTROLSVERSIONINFO_COMMITHASH_MIN;
+    messages->controlsversioninfo.dirty = PRIMARY_CONTROLSVERSIONINFO_DIRTY_MIN;
+    messages->controlsversioninfo.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint32_t buildtime = msg_signals[CONTROLSVERSIONINFO_BUILDTIME].back();
+    EXPECT_EQ(messages->controlsversioninfo.buildtime, buildtime);
+    uint32_t commithash = msg_signals[CONTROLSVERSIONINFO_COMMITHASH].back();
+    EXPECT_EQ(messages->controlsversioninfo.commithash, commithash);
+    uint8_t dirty = msg_signals[CONTROLSVERSIONINFO_DIRTY].back();
+    EXPECT_EQ(messages->controlsversioninfo.dirty, dirty);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->controlsversioninfo.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryControlsversioninfo, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[CONTROLSVERSIONINFO];
+    message_signals &msg_signals = net_signals[CONTROLSVERSIONINFO];
+    message_strings &msg_strings = net_strings[CONTROLSVERSIONINFO];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->controlsversioninfo.buildtime = PRIMARY_CONTROLSVERSIONINFO_BUILDTIME_MIN;
+    messages->controlsversioninfo.commithash = PRIMARY_CONTROLSVERSIONINFO_COMMITHASH_MIN;
+    messages->controlsversioninfo.dirty = PRIMARY_CONTROLSVERSIONINFO_DIRTY_MIN;
+    messages->controlsversioninfo.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[CONTROLSVERSIONINFO_BUILDTIME].empty());
+    EXPECT_TRUE(msg_signals[CONTROLSVERSIONINFO_COMMITHASH].empty());
+    EXPECT_TRUE(msg_signals[CONTROLSVERSIONINFO_DIRTY].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryControlslibcanversion, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[CONTROLSLIBCANVERSION];
+    message_signals &msg_signals = net_signals[CONTROLSLIBCANVERSION];
+    message_strings &msg_strings = net_strings[CONTROLSLIBCANVERSION];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->controlslibcanversion.major = PRIMARY_CONTROLSLIBCANVERSION_MAJOR_MIN;
+    messages->controlslibcanversion.minor = PRIMARY_CONTROLSLIBCANVERSION_MINOR_MIN;
+    messages->controlslibcanversion.patch = PRIMARY_CONTROLSLIBCANVERSION_PATCH_MIN;
+    messages->controlslibcanversion.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint16_t major = msg_signals[CONTROLSLIBCANVERSION_MAJOR].back();
+    EXPECT_EQ(messages->controlslibcanversion.major, major);
+    uint16_t minor = msg_signals[CONTROLSLIBCANVERSION_MINOR].back();
+    EXPECT_EQ(messages->controlslibcanversion.minor, minor);
+    uint16_t patch = msg_signals[CONTROLSLIBCANVERSION_PATCH].back();
+    EXPECT_EQ(messages->controlslibcanversion.patch, patch);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->controlslibcanversion.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryControlslibcanversion, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[CONTROLSLIBCANVERSION];
+    message_signals &msg_signals = net_signals[CONTROLSLIBCANVERSION];
+    message_strings &msg_strings = net_strings[CONTROLSLIBCANVERSION];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->controlslibcanversion.major = PRIMARY_CONTROLSLIBCANVERSION_MAJOR_MIN;
+    messages->controlslibcanversion.minor = PRIMARY_CONTROLSLIBCANVERSION_MINOR_MIN;
+    messages->controlslibcanversion.patch = PRIMARY_CONTROLSLIBCANVERSION_PATCH_MIN;
+    messages->controlslibcanversion.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[CONTROLSLIBCANVERSION_MAJOR].empty());
+    EXPECT_TRUE(msg_signals[CONTROLSLIBCANVERSION_MINOR].empty());
+    EXPECT_TRUE(msg_signals[CONTROLSLIBCANVERSION_PATCH].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryControlslibcanversioninfo, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[CONTROLSLIBCANVERSIONINFO];
+    message_signals &msg_signals = net_signals[CONTROLSLIBCANVERSIONINFO];
+    message_strings &msg_strings = net_strings[CONTROLSLIBCANVERSIONINFO];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->controlslibcanversioninfo.generationtime = PRIMARY_CONTROLSLIBCANVERSIONINFO_GENERATIONTIME_MIN;
+    messages->controlslibcanversioninfo.commithash = PRIMARY_CONTROLSLIBCANVERSIONINFO_COMMITHASH_MIN;
+    messages->controlslibcanversioninfo.dirty = PRIMARY_CONTROLSLIBCANVERSIONINFO_DIRTY_MIN;
+    messages->controlslibcanversioninfo.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint32_t generationtime = msg_signals[CONTROLSLIBCANVERSIONINFO_GENERATIONTIME].back();
+    EXPECT_EQ(messages->controlslibcanversioninfo.generationtime, generationtime);
+    uint32_t commithash = msg_signals[CONTROLSLIBCANVERSIONINFO_COMMITHASH].back();
+    EXPECT_EQ(messages->controlslibcanversioninfo.commithash, commithash);
+    uint8_t dirty = msg_signals[CONTROLSLIBCANVERSIONINFO_DIRTY].back();
+    EXPECT_EQ(messages->controlslibcanversioninfo.dirty, dirty);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->controlslibcanversioninfo.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryControlslibcanversioninfo, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[CONTROLSLIBCANVERSIONINFO];
+    message_signals &msg_signals = net_signals[CONTROLSLIBCANVERSIONINFO];
+    message_strings &msg_strings = net_strings[CONTROLSLIBCANVERSIONINFO];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->controlslibcanversioninfo.generationtime = PRIMARY_CONTROLSLIBCANVERSIONINFO_GENERATIONTIME_MIN;
+    messages->controlslibcanversioninfo.commithash = PRIMARY_CONTROLSLIBCANVERSIONINFO_COMMITHASH_MIN;
+    messages->controlslibcanversioninfo.dirty = PRIMARY_CONTROLSLIBCANVERSIONINFO_DIRTY_MIN;
+    messages->controlslibcanversioninfo.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[CONTROLSLIBCANVERSIONINFO_GENERATIONTIME].empty());
+    EXPECT_TRUE(msg_signals[CONTROLSLIBCANVERSIONINFO_COMMITHASH].empty());
+    EXPECT_TRUE(msg_signals[CONTROLSLIBCANVERSIONINFO_DIRTY].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
 
     delete messages;
@@ -29322,6 +29632,8 @@ TEST(TestCanPrimaryTsacmainboarderror, CheckSerializeDeserialize) {
     messages->tsacmainboarderror.coolingundertemperature = PRIMARY_TSACMAINBOARDERROR_COOLINGUNDERTEMPERATURE_MIN;
     messages->tsacmainboarderror.coolingovertemperature = PRIMARY_TSACMAINBOARDERROR_COOLINGOVERTEMPERATURE_MIN;
     messages->tsacmainboarderror.cellboard = PRIMARY_TSACMAINBOARDERROR_CELLBOARD_MIN;
+    messages->tsacmainboarderror.connectordisconnected = PRIMARY_TSACMAINBOARDERROR_CONNECTORDISCONNECTED_MIN;
+    messages->tsacmainboarderror.imd = PRIMARY_TSACMAINBOARDERROR_IMD_MIN;
     messages->tsacmainboarderror.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDERROR, &primary_pack, messages);
@@ -29350,6 +29662,10 @@ TEST(TestCanPrimaryTsacmainboarderror, CheckSerializeDeserialize) {
     EXPECT_EQ(messages->tsacmainboarderror.coolingovertemperature, coolingovertemperature);
     uint8_t cellboard = msg_signals[TSACMAINBOARDERROR_CELLBOARD].back();
     EXPECT_EQ(messages->tsacmainboarderror.cellboard, cellboard);
+    uint8_t connectordisconnected = msg_signals[TSACMAINBOARDERROR_CONNECTORDISCONNECTED].back();
+    EXPECT_EQ(messages->tsacmainboarderror.connectordisconnected, connectordisconnected);
+    uint8_t imd = msg_signals[TSACMAINBOARDERROR_IMD].back();
+    EXPECT_EQ(messages->tsacmainboarderror.imd, imd);
 
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
     EXPECT_EQ(messages->tsacmainboarderror.timestamp, timestamp);
@@ -29388,6 +29704,8 @@ TEST(TestCanPrimaryTsacmainboarderror, CheckTimestampDownsampled) {
     messages->tsacmainboarderror.coolingundertemperature = PRIMARY_TSACMAINBOARDERROR_COOLINGUNDERTEMPERATURE_MIN;
     messages->tsacmainboarderror.coolingovertemperature = PRIMARY_TSACMAINBOARDERROR_COOLINGOVERTEMPERATURE_MIN;
     messages->tsacmainboarderror.cellboard = PRIMARY_TSACMAINBOARDERROR_CELLBOARD_MIN;
+    messages->tsacmainboarderror.connectordisconnected = PRIMARY_TSACMAINBOARDERROR_CONNECTORDISCONNECTED_MIN;
+    messages->tsacmainboarderror.imd = PRIMARY_TSACMAINBOARDERROR_IMD_MIN;
     messages->tsacmainboarderror.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDERROR, &primary_pack, messages);
@@ -29405,6 +29723,8 @@ TEST(TestCanPrimaryTsacmainboarderror, CheckTimestampDownsampled) {
     EXPECT_TRUE(msg_signals[TSACMAINBOARDERROR_COOLINGUNDERTEMPERATURE].empty());
     EXPECT_TRUE(msg_signals[TSACMAINBOARDERROR_COOLINGOVERTEMPERATURE].empty());
     EXPECT_TRUE(msg_signals[TSACMAINBOARDERROR_CELLBOARD].empty());
+    EXPECT_TRUE(msg_signals[TSACMAINBOARDERROR_CONNECTORDISCONNECTED].empty());
+    EXPECT_TRUE(msg_signals[TSACMAINBOARDERROR_IMD].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
 
     delete messages;

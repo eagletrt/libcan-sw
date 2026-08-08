@@ -1635,6 +1635,90 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
         }
     }
+    if (pack->controlsversion_size() != 0) {
+
+        for (int i = 0; i < pack->controlsversion_size(); i++) {
+            const primary::primary_controlsversion &currentMessage = pack->controlsversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(CONTROLSVERSION, CONTROLSVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(CONTROLSVERSION, CONTROLSVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(CONTROLSVERSION, CONTROLSVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(CONTROLSVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->controlsversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->controlsversioninfo_size(); i++) {
+            const primary::primary_controlsversioninfo &currentMessage = pack->controlsversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(CONTROLSVERSIONINFO, CONTROLSVERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
+            parseFunc(CONTROLSVERSIONINFO, CONTROLSVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(CONTROLSVERSIONINFO, CONTROLSVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(CONTROLSVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->controlslibcanversion_size() != 0) {
+
+        for (int i = 0; i < pack->controlslibcanversion_size(); i++) {
+            const primary::primary_controlslibcanversion &currentMessage = pack->controlslibcanversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(CONTROLSLIBCANVERSION, CONTROLSLIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(CONTROLSLIBCANVERSION, CONTROLSLIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(CONTROLSLIBCANVERSION, CONTROLSLIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(CONTROLSLIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->controlslibcanversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->controlslibcanversioninfo_size(); i++) {
+            const primary::primary_controlslibcanversioninfo &currentMessage = pack->controlslibcanversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(CONTROLSLIBCANVERSIONINFO, CONTROLSLIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
+            parseFunc(CONTROLSLIBCANVERSIONINFO, CONTROLSLIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(CONTROLSLIBCANVERSIONINFO, CONTROLSLIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(CONTROLSLIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
     if (pack->pedalsfsm_size() != 0) {
 
         for (int i = 0; i < pack->pedalsfsm_size(); i++) {
@@ -4143,6 +4227,8 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
             parseFunc(TSACMAINBOARDERROR, TSACMAINBOARDERROR_COOLINGUNDERTEMPERATURE, static_cast<double>(currentMessage.coolingundertemperature()));
             parseFunc(TSACMAINBOARDERROR, TSACMAINBOARDERROR_COOLINGOVERTEMPERATURE, static_cast<double>(currentMessage.coolingovertemperature()));
             parseFunc(TSACMAINBOARDERROR, TSACMAINBOARDERROR_CELLBOARD, static_cast<double>(currentMessage.cellboard()));
+            parseFunc(TSACMAINBOARDERROR, TSACMAINBOARDERROR_CONNECTORDISCONNECTED, static_cast<double>(currentMessage.connectordisconnected()));
+            parseFunc(TSACMAINBOARDERROR, TSACMAINBOARDERROR_IMD, static_cast<double>(currentMessage.imd()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(TSACMAINBOARDERROR, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));

@@ -11781,6 +11781,36 @@
               "value": "Kraken_TsacMainboardError_cellboard_bool"
             }
           ]
+        },
+        {
+          "name": "connectorDisconnected",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardError_connectorDisconnected_bool"
+            }
+          ]
+        },
+        {
+          "name": "imd",
+          "type": "bool",
+          "scale": 1,
+          "min": 0,
+          "max": 1,
+          "unit": "bool",
+          "bitfield": true,
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardError_imd_bool"
+            }
+          ]
         }
       ]
     },

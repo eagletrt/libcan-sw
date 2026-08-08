@@ -97,6 +97,10 @@ bool can_primary_api_id_is_valid(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
@@ -349,6 +353,14 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_CURVILINEARCOORDINATES;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET:
             return CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
+            return CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
+            return CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
+            return CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
+            return CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
             return CAN_PRIMARY_MESSAGE_INDEX_PEDALSFSM;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
@@ -669,6 +681,14 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES;
         case CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET;
+        case CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION;
+        case CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO;
+        case CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION;
+        case CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO;
         case CAN_PRIMARY_MESSAGE_INDEX_PEDALSFSM:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM;
         case CAN_PRIMARY_MESSAGE_INDEX_PEDALSVERSION:
@@ -15738,6 +15758,60 @@ int can_primary_api_serialize_from_id(
             return can_primary_byte_size_raspberrybalancingset;
         }
 
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION: {
+
+            memset(dst_p, 0, 6);
+            dst_p[0] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->controlsversion.major, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->controlsversion.major, (uint16_t)(65535)), 8u, 0xffU);
+            dst_p[2] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->controlsversion.minor, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->controlsversion.minor, (uint16_t)(65535)), 8u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->controlsversion.patch, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->controlsversion.patch, (uint16_t)(65535)), 8u, 0xffU);
+            return can_primary_byte_size_controlsversion;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO: {
+
+            memset(dst_p, 0, 8);
+            dst_p[0] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->controlsversioninfo.buildtime, (uint32_t)(4294967295)), 0u, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->controlsversioninfo.buildtime, (uint32_t)(4294967295)), 8u, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->controlsversioninfo.buildtime, (uint32_t)(4294967295)), 16u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->controlsversioninfo.buildtime, (uint32_t)(4294967295)), 24u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->controlsversioninfo.commithash, (uint32_t)(268435455)), 0u, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->controlsversioninfo.commithash, (uint32_t)(268435455)), 8u, 0xffU);
+            dst_p[6] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->controlsversioninfo.commithash, (uint32_t)(268435455)), 16u, 0xffU);
+            dst_p[7] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->controlsversioninfo.commithash, (uint32_t)(268435455)), 24u, 0x0fU);
+            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->controlsversioninfo.dirty, (uint8_t)(1)), 4u, 0x10U);
+            return can_primary_byte_size_controlsversioninfo;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION: {
+
+            memset(dst_p, 0, 6);
+            dst_p[0] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->controlslibcanversion.major, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->controlslibcanversion.major, (uint16_t)(65535)), 8u, 0xffU);
+            dst_p[2] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->controlslibcanversion.minor, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->controlslibcanversion.minor, (uint16_t)(65535)), 8u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->controlslibcanversion.patch, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->controlslibcanversion.patch, (uint16_t)(65535)), 8u, 0xffU);
+            return can_primary_byte_size_controlslibcanversion;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO: {
+
+            memset(dst_p, 0, 8);
+            dst_p[0] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->controlslibcanversioninfo.generationtime, (uint32_t)(4294967295)), 0u, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->controlslibcanversioninfo.generationtime, (uint32_t)(4294967295)), 8u, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->controlslibcanversioninfo.generationtime, (uint32_t)(4294967295)), 16u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->controlslibcanversioninfo.generationtime, (uint32_t)(4294967295)), 24u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->controlslibcanversioninfo.commithash, (uint32_t)(268435455)), 0u, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->controlslibcanversioninfo.commithash, (uint32_t)(268435455)), 8u, 0xffU);
+            dst_p[6] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->controlslibcanversioninfo.commithash, (uint32_t)(268435455)), 16u, 0xffU);
+            dst_p[7] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->controlslibcanversioninfo.commithash, (uint32_t)(268435455)), 24u, 0x0fU);
+            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->controlslibcanversioninfo.dirty, (uint8_t)(1)), 4u, 0x10U);
+            return can_primary_byte_size_controlslibcanversioninfo;
+        }
+
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM: {
 
             memset(dst_p, 0, 1);
@@ -18595,6 +18669,8 @@ int can_primary_api_serialize_from_id(
             dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->tsacmainboarderror.coolingundertemperature, (uint8_t)(1)), 1u, 0x02U);
             dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->tsacmainboarderror.coolingovertemperature, (uint8_t)(1)), 2u, 0x04U);
             dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->tsacmainboarderror.cellboard, (uint8_t)(1)), 3u, 0x08U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->tsacmainboarderror.connectordisconnected, (uint8_t)(1)), 4u, 0x10U);
+            dst_p[1] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->tsacmainboarderror.imd, (uint8_t)(1)), 5u, 0x20U);
             return can_primary_byte_size_tsacmainboarderror;
         }
 
@@ -19977,6 +20053,60 @@ int can_primary_api_deserialize_from_id(
             dst_p->raspberrybalancingset.threshold = prv_raspberrybalancingset_threshold_decode(threshold_raw);
 #ifdef LIBCAN_TIMESTAMP
             dst_p->raspberrybalancingset.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION: {
+            dst_p->controlsversion.major = int_unpack_right_shift_u16(data[0], 0U, 0xffU);
+            dst_p->controlsversion.major |= int_unpack_left_shift_u16(data[1], 8U, 0xffU);
+            dst_p->controlsversion.minor = int_unpack_right_shift_u16(data[2], 0U, 0xffU);
+            dst_p->controlsversion.minor |= int_unpack_left_shift_u16(data[3], 8U, 0xffU);
+            dst_p->controlsversion.patch = int_unpack_right_shift_u16(data[4], 0U, 0xffU);
+            dst_p->controlsversion.patch |= int_unpack_left_shift_u16(data[5], 8U, 0xffU);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->controlsversion.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO: {
+            dst_p->controlsversioninfo.buildtime = int_unpack_right_shift_u32(data[0], 0U, 0xffU);
+            dst_p->controlsversioninfo.buildtime |= int_unpack_left_shift_u32(data[1], 8U, 0xffU);
+            dst_p->controlsversioninfo.buildtime |= int_unpack_left_shift_u32(data[2], 16U, 0xffU);
+            dst_p->controlsversioninfo.buildtime |= int_unpack_left_shift_u32(data[3], 24U, 0xffU);
+            dst_p->controlsversioninfo.commithash = int_unpack_right_shift_u32(data[4], 0U, 0xffU);
+            dst_p->controlsversioninfo.commithash |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
+            dst_p->controlsversioninfo.commithash |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
+            dst_p->controlsversioninfo.commithash |= int_unpack_left_shift_u32(data[7], 24U, 0x0fU);
+            dst_p->controlsversioninfo.dirty = int_unpack_right_shift_u8(data[7], 4U, 0x10U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->controlsversioninfo.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION: {
+            dst_p->controlslibcanversion.major = int_unpack_right_shift_u16(data[0], 0U, 0xffU);
+            dst_p->controlslibcanversion.major |= int_unpack_left_shift_u16(data[1], 8U, 0xffU);
+            dst_p->controlslibcanversion.minor = int_unpack_right_shift_u16(data[2], 0U, 0xffU);
+            dst_p->controlslibcanversion.minor |= int_unpack_left_shift_u16(data[3], 8U, 0xffU);
+            dst_p->controlslibcanversion.patch = int_unpack_right_shift_u16(data[4], 0U, 0xffU);
+            dst_p->controlslibcanversion.patch |= int_unpack_left_shift_u16(data[5], 8U, 0xffU);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->controlslibcanversion.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO: {
+            dst_p->controlslibcanversioninfo.generationtime = int_unpack_right_shift_u32(data[0], 0U, 0xffU);
+            dst_p->controlslibcanversioninfo.generationtime |= int_unpack_left_shift_u32(data[1], 8U, 0xffU);
+            dst_p->controlslibcanversioninfo.generationtime |= int_unpack_left_shift_u32(data[2], 16U, 0xffU);
+            dst_p->controlslibcanversioninfo.generationtime |= int_unpack_left_shift_u32(data[3], 24U, 0xffU);
+            dst_p->controlslibcanversioninfo.commithash = int_unpack_right_shift_u32(data[4], 0U, 0xffU);
+            dst_p->controlslibcanversioninfo.commithash |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
+            dst_p->controlslibcanversioninfo.commithash |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
+            dst_p->controlslibcanversioninfo.commithash |= int_unpack_left_shift_u32(data[7], 24U, 0x0fU);
+            dst_p->controlslibcanversioninfo.dirty = int_unpack_right_shift_u8(data[7], 4U, 0x10U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->controlslibcanversioninfo.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
@@ -23400,6 +23530,8 @@ int can_primary_api_deserialize_from_id(
             dst_p->tsacmainboarderror.coolingundertemperature = int_unpack_right_shift_u8(data[1], 1U, 0x02U);
             dst_p->tsacmainboarderror.coolingovertemperature = int_unpack_right_shift_u8(data[1], 2U, 0x04U);
             dst_p->tsacmainboarderror.cellboard = int_unpack_right_shift_u8(data[1], 3U, 0x08U);
+            dst_p->tsacmainboarderror.connectordisconnected = int_unpack_right_shift_u8(data[1], 4U, 0x10U);
+            dst_p->tsacmainboarderror.imd = int_unpack_right_shift_u8(data[1], 5U, 0x20U);
 #ifdef LIBCAN_TIMESTAMP
             dst_p->tsacmainboarderror.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP

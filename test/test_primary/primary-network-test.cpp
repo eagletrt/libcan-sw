@@ -244,6 +244,18 @@
 #define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_START_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MIN (2.0f)
 #define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MIN (2.0f)
+#define PRIMARY_NETWORK_TEST_CONTROLSVERSION_MAJOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
+#define PRIMARY_NETWORK_TEST_CONTROLSVERSION_MINOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
+#define PRIMARY_NETWORK_TEST_CONTROLSVERSION_PATCH_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
+#define PRIMARY_NETWORK_TEST_CONTROLSVERSIONINFO_BUILDTIME_MIN (PRIMARY_NETWORK_TEST_UINT32_ZERO)
+#define PRIMARY_NETWORK_TEST_CONTROLSVERSIONINFO_COMMITHASH_MIN (PRIMARY_NETWORK_TEST_UINT32_ZERO)
+#define PRIMARY_NETWORK_TEST_CONTROLSVERSIONINFO_DIRTY_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSION_MAJOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
+#define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSION_MINOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
+#define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSION_PATCH_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
+#define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_GENERATIONTIME_MIN (PRIMARY_NETWORK_TEST_UINT32_ZERO)
+#define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_COMMITHASH_MIN (PRIMARY_NETWORK_TEST_UINT32_ZERO)
+#define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_DIRTY_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_PEDALSFSM_STATUS_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_PEDALSVERSION_MAJOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
 #define PRIMARY_NETWORK_TEST_PEDALSVERSION_MINOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
@@ -1038,6 +1050,8 @@
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDERROR_COOLINGUNDERTEMPERATURE_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDERROR_COOLINGOVERTEMPERATURE_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDERROR_CELLBOARD_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDERROR_CONNECTORDISCONNECTED_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDERROR_IMD_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARDERRORA_CELLBOARD1POST_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARDERRORA_CELLBOARD1CELLUNDERVOLTAGE_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARDERRORA_CELLBOARD1CELLOVERVOLTAGE_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
@@ -1411,6 +1425,18 @@
 #define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_START_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MAX (4.5f)
 #define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MAX (4.5f)
+#define PRIMARY_NETWORK_TEST_CONTROLSVERSION_MAJOR_MAX (static_cast<uint16_t>(65535))
+#define PRIMARY_NETWORK_TEST_CONTROLSVERSION_MINOR_MAX (static_cast<uint16_t>(65535))
+#define PRIMARY_NETWORK_TEST_CONTROLSVERSION_PATCH_MAX (static_cast<uint16_t>(65535))
+#define PRIMARY_NETWORK_TEST_CONTROLSVERSIONINFO_BUILDTIME_MAX (static_cast<uint32_t>(4294967295))
+#define PRIMARY_NETWORK_TEST_CONTROLSVERSIONINFO_COMMITHASH_MAX (static_cast<uint32_t>(268435455))
+#define PRIMARY_NETWORK_TEST_CONTROLSVERSIONINFO_DIRTY_MAX (static_cast<uint8_t>(1))
+#define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSION_MAJOR_MAX (static_cast<uint16_t>(65535))
+#define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSION_MINOR_MAX (static_cast<uint16_t>(65535))
+#define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSION_PATCH_MAX (static_cast<uint16_t>(65535))
+#define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_GENERATIONTIME_MAX (static_cast<uint32_t>(4294967295))
+#define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_COMMITHASH_MAX (static_cast<uint32_t>(268435455))
+#define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_DIRTY_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_PEDALSFSM_STATUS_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_PEDALSVERSION_MAJOR_MAX (static_cast<uint16_t>(65535))
 #define PRIMARY_NETWORK_TEST_PEDALSVERSION_MINOR_MAX (static_cast<uint16_t>(65535))
@@ -2205,6 +2231,8 @@
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDERROR_COOLINGUNDERTEMPERATURE_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDERROR_COOLINGOVERTEMPERATURE_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDERROR_CELLBOARD_MAX (static_cast<uint8_t>(1))
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDERROR_CONNECTORDISCONNECTED_MAX (static_cast<uint8_t>(1))
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDERROR_IMD_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARDERRORA_CELLBOARD1POST_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARDERRORA_CELLBOARD1CELLUNDERVOLTAGE_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARDERRORA_CELLBOARD1CELLOVERVOLTAGE_MAX (static_cast<uint8_t>(1))
@@ -3285,6 +3313,22 @@ TEST(PrimaryNetworkTestIdIsValidTest,
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET)));
 }
 TEST(PrimaryNetworkTestIdIsValidTest,
+     ControlsversionIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     ControlsversioninfoIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     ControlslibcanversionIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     ControlslibcanversioninfoIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
      PedalsfsmIdTest) {
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM)));
 }
@@ -3904,6 +3948,22 @@ TEST(PrimaryNetworkTestIndexIsValidTest,
 TEST(PrimaryNetworkTestIndexIsValidTest,
      RaspberrybalancingsetIndexTest) {
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     ControlsversionIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     ControlsversioninfoIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     ControlslibcanversionIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     ControlslibcanversioninfoIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO));
 }
 TEST(PrimaryNetworkTestIndexIsValidTest,
      PedalsfsmIndexTest) {
@@ -4605,6 +4665,26 @@ TEST(PrimaryNetworkTestIndexFromIdTest,
      RaspberrybalancingsetIdTest) {
     EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET)),
               CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     ControlsversionIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION)),
+              CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     ControlsversioninfoIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO)),
+              CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     ControlslibcanversionIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION)),
+              CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     ControlslibcanversioninfoIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO)),
+              CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO);
 }
 TEST(PrimaryNetworkTestIndexFromIdTest,
      PedalsfsmIdTest) {
@@ -5381,6 +5461,26 @@ TEST(PrimaryNetworkTestIdFromIndexTest,
      RaspberrybalancingsetIndexTest) {
     EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET),
               CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     ControlsversionIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     ControlsversioninfoIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     ControlslibcanversionIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     ControlslibcanversioninfoIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO);
 }
 TEST(PrimaryNetworkTestIdFromIndexTest,
      PedalsfsmIndexTest) {
@@ -31563,6 +31663,382 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     delete u1;
 }
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlsversionMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->controlsversion.major =
+        PRIMARY_NETWORK_TEST_CONTROLSVERSION_MAJOR_MIN;
+    u1->controlsversion.minor =
+        PRIMARY_NETWORK_TEST_CONTROLSVERSION_MINOR_MIN;
+    u1->controlsversion.patch =
+        PRIMARY_NETWORK_TEST_CONTROLSVERSION_PATCH_MIN;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION, dst_p, u2);
+    EXPECT_EQ(u1->controlsversion.major,
+              u2->controlsversion.major);
+    EXPECT_EQ(u1->controlsversion.minor,
+              u2->controlsversion.minor);
+    EXPECT_EQ(u1->controlsversion.patch,
+              u2->controlsversion.patch);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlsversionMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->controlsversion.major =
+        PRIMARY_NETWORK_TEST_CONTROLSVERSION_MAJOR_MAX;
+    u1->controlsversion.minor =
+        PRIMARY_NETWORK_TEST_CONTROLSVERSION_MINOR_MAX;
+    u1->controlsversion.patch =
+        PRIMARY_NETWORK_TEST_CONTROLSVERSION_PATCH_MAX;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION, dst_p, u2);
+    EXPECT_EQ(u1->controlsversion.major,
+              u2->controlsversion.major);
+    EXPECT_EQ(u1->controlsversion.minor,
+              u2->controlsversion.minor);
+    EXPECT_EQ(u1->controlsversion.patch,
+              u2->controlsversion.patch);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlsversionUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlsversionOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlsversionMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlsversioninfoMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->controlsversioninfo.buildtime =
+        PRIMARY_NETWORK_TEST_CONTROLSVERSIONINFO_BUILDTIME_MIN;
+    u1->controlsversioninfo.commithash =
+        PRIMARY_NETWORK_TEST_CONTROLSVERSIONINFO_COMMITHASH_MIN;
+    u1->controlsversioninfo.dirty =
+        PRIMARY_NETWORK_TEST_CONTROLSVERSIONINFO_DIRTY_MIN;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO, dst_p, u2);
+    EXPECT_EQ(u1->controlsversioninfo.buildtime,
+              u2->controlsversioninfo.buildtime);
+    EXPECT_EQ(u1->controlsversioninfo.commithash,
+              u2->controlsversioninfo.commithash);
+    EXPECT_EQ(u1->controlsversioninfo.dirty,
+              u2->controlsversioninfo.dirty);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlsversioninfoMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->controlsversioninfo.buildtime =
+        PRIMARY_NETWORK_TEST_CONTROLSVERSIONINFO_BUILDTIME_MAX;
+    u1->controlsversioninfo.commithash =
+        PRIMARY_NETWORK_TEST_CONTROLSVERSIONINFO_COMMITHASH_MAX;
+    u1->controlsversioninfo.dirty =
+        PRIMARY_NETWORK_TEST_CONTROLSVERSIONINFO_DIRTY_MAX;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO, dst_p, u2);
+    EXPECT_EQ(u1->controlsversioninfo.buildtime,
+              u2->controlsversioninfo.buildtime);
+    EXPECT_EQ(u1->controlsversioninfo.commithash,
+              u2->controlsversioninfo.commithash);
+    EXPECT_EQ(u1->controlsversioninfo.dirty,
+              u2->controlsversioninfo.dirty);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlsversioninfoUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlsversioninfoOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlsversioninfoMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlslibcanversionMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->controlslibcanversion.major =
+        PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSION_MAJOR_MIN;
+    u1->controlslibcanversion.minor =
+        PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSION_MINOR_MIN;
+    u1->controlslibcanversion.patch =
+        PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSION_PATCH_MIN;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION, dst_p, u2);
+    EXPECT_EQ(u1->controlslibcanversion.major,
+              u2->controlslibcanversion.major);
+    EXPECT_EQ(u1->controlslibcanversion.minor,
+              u2->controlslibcanversion.minor);
+    EXPECT_EQ(u1->controlslibcanversion.patch,
+              u2->controlslibcanversion.patch);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlslibcanversionMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->controlslibcanversion.major =
+        PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSION_MAJOR_MAX;
+    u1->controlslibcanversion.minor =
+        PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSION_MINOR_MAX;
+    u1->controlslibcanversion.patch =
+        PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSION_PATCH_MAX;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION, dst_p, u2);
+    EXPECT_EQ(u1->controlslibcanversion.major,
+              u2->controlslibcanversion.major);
+    EXPECT_EQ(u1->controlslibcanversion.minor,
+              u2->controlslibcanversion.minor);
+    EXPECT_EQ(u1->controlslibcanversion.patch,
+              u2->controlslibcanversion.patch);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlslibcanversionUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlslibcanversionOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlslibcanversionMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlslibcanversioninfoMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->controlslibcanversioninfo.generationtime =
+        PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_GENERATIONTIME_MIN;
+    u1->controlslibcanversioninfo.commithash =
+        PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_COMMITHASH_MIN;
+    u1->controlslibcanversioninfo.dirty =
+        PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_DIRTY_MIN;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO, dst_p, u2);
+    EXPECT_EQ(u1->controlslibcanversioninfo.generationtime,
+              u2->controlslibcanversioninfo.generationtime);
+    EXPECT_EQ(u1->controlslibcanversioninfo.commithash,
+              u2->controlslibcanversioninfo.commithash);
+    EXPECT_EQ(u1->controlslibcanversioninfo.dirty,
+              u2->controlslibcanversioninfo.dirty);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlslibcanversioninfoMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->controlslibcanversioninfo.generationtime =
+        PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_GENERATIONTIME_MAX;
+    u1->controlslibcanversioninfo.commithash =
+        PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_COMMITHASH_MAX;
+    u1->controlslibcanversioninfo.dirty =
+        PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_DIRTY_MAX;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO, dst_p, u2);
+    EXPECT_EQ(u1->controlslibcanversioninfo.generationtime,
+              u2->controlslibcanversioninfo.generationtime);
+    EXPECT_EQ(u1->controlslibcanversioninfo.commithash,
+              u2->controlslibcanversioninfo.commithash);
+    EXPECT_EQ(u1->controlslibcanversioninfo.dirty,
+              u2->controlslibcanversioninfo.dirty);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlslibcanversioninfoUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlslibcanversioninfoOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ControlslibcanversioninfoMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
      PedalsfsmMinimum) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->pedalsfsm.status =
@@ -39615,6 +40091,10 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
         PRIMARY_NETWORK_TEST_TSACMAINBOARDERROR_COOLINGOVERTEMPERATURE_MIN;
     u1->tsacmainboarderror.cellboard =
         PRIMARY_NETWORK_TEST_TSACMAINBOARDERROR_CELLBOARD_MIN;
+    u1->tsacmainboarderror.connectordisconnected =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDERROR_CONNECTORDISCONNECTED_MIN;
+    u1->tsacmainboarderror.imd =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDERROR_IMD_MIN;
 
     uint8_t *dst_p = new uint8_t[2];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDERROR, u1, dst_p);
@@ -39645,6 +40125,10 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
               u2->tsacmainboarderror.coolingovertemperature);
     EXPECT_EQ(u1->tsacmainboarderror.cellboard,
               u2->tsacmainboarderror.cellboard);
+    EXPECT_EQ(u1->tsacmainboarderror.connectordisconnected,
+              u2->tsacmainboarderror.connectordisconnected);
+    EXPECT_EQ(u1->tsacmainboarderror.imd,
+              u2->tsacmainboarderror.imd);
 
     delete u2;
     delete[] dst_p;
@@ -39677,6 +40161,10 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
         PRIMARY_NETWORK_TEST_TSACMAINBOARDERROR_COOLINGOVERTEMPERATURE_MAX;
     u1->tsacmainboarderror.cellboard =
         PRIMARY_NETWORK_TEST_TSACMAINBOARDERROR_CELLBOARD_MAX;
+    u1->tsacmainboarderror.connectordisconnected =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDERROR_CONNECTORDISCONNECTED_MAX;
+    u1->tsacmainboarderror.imd =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDERROR_IMD_MAX;
 
     uint8_t *dst_p = new uint8_t[2];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDERROR, u1, dst_p);
@@ -39707,6 +40195,10 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
               u2->tsacmainboarderror.coolingovertemperature);
     EXPECT_EQ(u1->tsacmainboarderror.cellboard,
               u2->tsacmainboarderror.cellboard);
+    EXPECT_EQ(u1->tsacmainboarderror.connectordisconnected,
+              u2->tsacmainboarderror.connectordisconnected);
+    EXPECT_EQ(u1->tsacmainboarderror.imd,
+              u2->tsacmainboarderror.imd);
 
     delete u2;
     delete[] dst_p;

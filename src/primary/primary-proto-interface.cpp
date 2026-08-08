@@ -852,6 +852,50 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
 #endif // LIBCAN_TIMESTAMP
             break;
         }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION: {
+            primary::primary_controlsversion *proto_msg = pack->add_controlsversion();
+            proto_msg->set_major(messages->controlsversion.major);
+            proto_msg->set_minor(messages->controlsversion.minor);
+            proto_msg->set_patch(messages->controlsversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->controlsversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO: {
+            primary::primary_controlsversioninfo *proto_msg = pack->add_controlsversioninfo();
+            proto_msg->set_buildtime(messages->controlsversioninfo.buildtime);
+            proto_msg->set_commithash(messages->controlsversioninfo.commithash);
+            proto_msg->set_dirty(messages->controlsversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->controlsversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION: {
+            primary::primary_controlslibcanversion *proto_msg = pack->add_controlslibcanversion();
+            proto_msg->set_major(messages->controlslibcanversion.major);
+            proto_msg->set_minor(messages->controlslibcanversion.minor);
+            proto_msg->set_patch(messages->controlslibcanversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->controlslibcanversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO: {
+            primary::primary_controlslibcanversioninfo *proto_msg = pack->add_controlslibcanversioninfo();
+            proto_msg->set_generationtime(messages->controlslibcanversioninfo.generationtime);
+            proto_msg->set_commithash(messages->controlslibcanversioninfo.commithash);
+            proto_msg->set_dirty(messages->controlslibcanversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->controlslibcanversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM: {
             primary::primary_pedalsfsm *proto_msg = pack->add_pedalsfsm();
             proto_msg->set_status((primary::primary_pedalsfsm_status)messages->pedalsfsm.status);
@@ -2644,6 +2688,8 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
             proto_msg->set_coolingundertemperature(messages->tsacmainboarderror.coolingundertemperature);
             proto_msg->set_coolingovertemperature(messages->tsacmainboarderror.coolingovertemperature);
             proto_msg->set_cellboard(messages->tsacmainboarderror.cellboard);
+            proto_msg->set_connectordisconnected(messages->tsacmainboarderror.connectordisconnected);
+            proto_msg->set_imd(messages->tsacmainboarderror.imd);
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->tsacmainboarderror.timestamp);

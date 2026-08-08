@@ -739,6 +739,34 @@ message primary_raspberrybalancingset {
     uint64 inner_timestamp = 4;
 }
 
+message primary_controlsversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_controlsversioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_controlslibcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message primary_controlslibcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
 message primary_pedalsfsm {
     primary_pedalsfsm_status status = 1;
     uint64 inner_timestamp = 2;
@@ -2182,7 +2210,9 @@ message primary_tsacmainboarderror {
     bool coolingUndertemperature = 10;
     bool coolingOvertemperature = 11;
     bool cellboard = 12;
-    uint64 inner_timestamp = 13;
+    bool connectorDisconnected = 13;
+    bool imd = 14;
+    uint64 inner_timestamp = 15;
 }
 
 message primary_tsaccellboarderrora {
@@ -2427,82 +2457,86 @@ message Pack {
     repeated primary_laps laps = 74;
     repeated primary_curvilinearcoordinates curvilinearcoordinates = 75;
     repeated primary_raspberrybalancingset raspberrybalancingset = 76;
-    repeated primary_pedalsfsm pedalsfsm = 77;
-    repeated primary_pedalsversion pedalsversion = 78;
-    repeated primary_pedalsversioninfo pedalsversioninfo = 79;
-    repeated primary_pedalslibcanversion pedalslibcanversion = 80;
-    repeated primary_pedalslibcanversioninfo pedalslibcanversioninfo = 81;
-    repeated primary_pedalsthrottle pedalsthrottle = 82;
-    repeated primary_pedalsbrake pedalsbrake = 83;
-    repeated primary_brakesebs brakesebs = 84;
-    repeated primary_tsacstatus tsacstatus = 85;
-    repeated primary_tsacmainboardversion tsacmainboardversion = 86;
-    repeated primary_tsacmainboardversioninfo tsacmainboardversioninfo = 87;
-    repeated primary_tsacmainboardlibcanversion tsacmainboardlibcanversion = 88;
-    repeated primary_tsacmainboardlibcanversioninfo tsacmainboardlibcanversioninfo = 89;
-    repeated primary_tsaccellboard1version tsaccellboard1version = 90;
-    repeated primary_tsaccellboard1versioninfo tsaccellboard1versioninfo = 91;
-    repeated primary_tsaccellboard1libcanversion tsaccellboard1libcanversion = 92;
-    repeated primary_tsaccellboard1libcanversioninfo tsaccellboard1libcanversioninfo = 93;
-    repeated primary_tsaccellboard2version tsaccellboard2version = 94;
-    repeated primary_tsaccellboard2versioninfo tsaccellboard2versioninfo = 95;
-    repeated primary_tsaccellboard2libcanversion tsaccellboard2libcanversion = 96;
-    repeated primary_tsaccellboard2libcanversioninfo tsaccellboard2libcanversioninfo = 97;
-    repeated primary_tsaccellboard3version tsaccellboard3version = 98;
-    repeated primary_tsaccellboard3versioninfo tsaccellboard3versioninfo = 99;
-    repeated primary_tsaccellboard3libcanversion tsaccellboard3libcanversion = 100;
-    repeated primary_tsaccellboard3libcanversioninfo tsaccellboard3libcanversioninfo = 101;
-    repeated primary_tsaccellboard4version tsaccellboard4version = 102;
-    repeated primary_tsaccellboard4versioninfo tsaccellboard4versioninfo = 103;
-    repeated primary_tsaccellboard4libcanversion tsaccellboard4libcanversion = 104;
-    repeated primary_tsaccellboard4libcanversioninfo tsaccellboard4libcanversioninfo = 105;
-    repeated primary_tsaccellboard5version tsaccellboard5version = 106;
-    repeated primary_tsaccellboard5versioninfo tsaccellboard5versioninfo = 107;
-    repeated primary_tsaccellboard5libcanversion tsaccellboard5libcanversion = 108;
-    repeated primary_tsaccellboard5libcanversioninfo tsaccellboard5libcanversioninfo = 109;
-    repeated primary_tsaccellboard6version tsaccellboard6version = 110;
-    repeated primary_tsaccellboard6versioninfo tsaccellboard6versioninfo = 111;
-    repeated primary_tsaccellboard6libcanversion tsaccellboard6libcanversion = 112;
-    repeated primary_tsaccellboard6libcanversioninfo tsaccellboard6libcanversioninfo = 113;
-    repeated primary_tsacmainboardestimatedsoc tsacmainboardestimatedsoc = 114;
-    repeated primary_tsacmainboardestimatedcovariance tsacmainboardestimatedcovariance = 115;
-    repeated primary_tsacmainboardcurrentinfo tsacmainboardcurrentinfo = 116;
-    repeated primary_tsacmainboardvoltageinfo tsacmainboardvoltageinfo = 117;
-    repeated primary_tsaccellboard1voltage tsaccellboard1voltage = 118;
-    repeated primary_tsaccellboard2voltage tsaccellboard2voltage = 119;
-    repeated primary_tsaccellboard3voltage tsaccellboard3voltage = 120;
-    repeated primary_tsaccellboard4voltage tsaccellboard4voltage = 121;
-    repeated primary_tsaccellboard5voltage tsaccellboard5voltage = 122;
-    repeated primary_tsaccellboard6voltage tsaccellboard6voltage = 123;
-    repeated primary_tsacmainboardtemperatureinfo tsacmainboardtemperatureinfo = 124;
-    repeated primary_tsaccellboard1temperature tsaccellboard1temperature = 125;
-    repeated primary_tsaccellboard2temperature tsaccellboard2temperature = 126;
-    repeated primary_tsaccellboard3temperature tsaccellboard3temperature = 127;
-    repeated primary_tsaccellboard4temperature tsaccellboard4temperature = 128;
-    repeated primary_tsaccellboard5temperature tsaccellboard5temperature = 129;
-    repeated primary_tsaccellboard6temperature tsaccellboard6temperature = 130;
-    repeated primary_tsacmainboardcoolingtemperature1 tsacmainboardcoolingtemperature1 = 131;
-    repeated primary_tsacmainboardcoolingtemperature2 tsacmainboardcoolingtemperature2 = 132;
-    repeated primary_tsaccellboard1balancingtemperature tsaccellboard1balancingtemperature = 133;
-    repeated primary_tsaccellboard2balancingtemperature tsaccellboard2balancingtemperature = 134;
-    repeated primary_tsaccellboard3balancingtemperature tsaccellboard3balancingtemperature = 135;
-    repeated primary_tsaccellboard4balancingtemperature tsaccellboard4balancingtemperature = 136;
-    repeated primary_tsaccellboard5balancingtemperature tsaccellboard5balancingtemperature = 137;
-    repeated primary_tsaccellboard6balancingtemperature tsaccellboard6balancingtemperature = 138;
-    repeated primary_tsaccellboard1balancing tsaccellboard1balancing = 139;
-    repeated primary_tsaccellboard2balancing tsaccellboard2balancing = 140;
-    repeated primary_tsaccellboard3balancing tsaccellboard3balancing = 141;
-    repeated primary_tsaccellboard4balancing tsaccellboard4balancing = 142;
-    repeated primary_tsaccellboard5balancing tsaccellboard5balancing = 143;
-    repeated primary_tsaccellboard6balancing tsaccellboard6balancing = 144;
-    repeated primary_tsacmainboardimd tsacmainboardimd = 145;
-    repeated primary_tsacmainboardshutdown tsacmainboardshutdown = 146;
-    repeated primary_tsacmainboardfeedback tsacmainboardfeedback = 147;
-    repeated primary_tsacmainboardfeedbackshutdown tsacmainboardfeedbackshutdown = 148;
-    repeated primary_tsacmainboarderror tsacmainboarderror = 149;
-    repeated primary_tsaccellboarderrora tsaccellboarderrora = 150;
-    repeated primary_tsaccellboarderrorb tsaccellboarderrorb = 151;
-    repeated primary_tsaccellboarderrorc tsaccellboarderrorc = 152;
-    repeated primary_imuacceleration imuacceleration = 153;
-    repeated primary_imuangularrate imuangularrate = 154;
+    repeated primary_controlsversion controlsversion = 77;
+    repeated primary_controlsversioninfo controlsversioninfo = 78;
+    repeated primary_controlslibcanversion controlslibcanversion = 79;
+    repeated primary_controlslibcanversioninfo controlslibcanversioninfo = 80;
+    repeated primary_pedalsfsm pedalsfsm = 81;
+    repeated primary_pedalsversion pedalsversion = 82;
+    repeated primary_pedalsversioninfo pedalsversioninfo = 83;
+    repeated primary_pedalslibcanversion pedalslibcanversion = 84;
+    repeated primary_pedalslibcanversioninfo pedalslibcanversioninfo = 85;
+    repeated primary_pedalsthrottle pedalsthrottle = 86;
+    repeated primary_pedalsbrake pedalsbrake = 87;
+    repeated primary_brakesebs brakesebs = 88;
+    repeated primary_tsacstatus tsacstatus = 89;
+    repeated primary_tsacmainboardversion tsacmainboardversion = 90;
+    repeated primary_tsacmainboardversioninfo tsacmainboardversioninfo = 91;
+    repeated primary_tsacmainboardlibcanversion tsacmainboardlibcanversion = 92;
+    repeated primary_tsacmainboardlibcanversioninfo tsacmainboardlibcanversioninfo = 93;
+    repeated primary_tsaccellboard1version tsaccellboard1version = 94;
+    repeated primary_tsaccellboard1versioninfo tsaccellboard1versioninfo = 95;
+    repeated primary_tsaccellboard1libcanversion tsaccellboard1libcanversion = 96;
+    repeated primary_tsaccellboard1libcanversioninfo tsaccellboard1libcanversioninfo = 97;
+    repeated primary_tsaccellboard2version tsaccellboard2version = 98;
+    repeated primary_tsaccellboard2versioninfo tsaccellboard2versioninfo = 99;
+    repeated primary_tsaccellboard2libcanversion tsaccellboard2libcanversion = 100;
+    repeated primary_tsaccellboard2libcanversioninfo tsaccellboard2libcanversioninfo = 101;
+    repeated primary_tsaccellboard3version tsaccellboard3version = 102;
+    repeated primary_tsaccellboard3versioninfo tsaccellboard3versioninfo = 103;
+    repeated primary_tsaccellboard3libcanversion tsaccellboard3libcanversion = 104;
+    repeated primary_tsaccellboard3libcanversioninfo tsaccellboard3libcanversioninfo = 105;
+    repeated primary_tsaccellboard4version tsaccellboard4version = 106;
+    repeated primary_tsaccellboard4versioninfo tsaccellboard4versioninfo = 107;
+    repeated primary_tsaccellboard4libcanversion tsaccellboard4libcanversion = 108;
+    repeated primary_tsaccellboard4libcanversioninfo tsaccellboard4libcanversioninfo = 109;
+    repeated primary_tsaccellboard5version tsaccellboard5version = 110;
+    repeated primary_tsaccellboard5versioninfo tsaccellboard5versioninfo = 111;
+    repeated primary_tsaccellboard5libcanversion tsaccellboard5libcanversion = 112;
+    repeated primary_tsaccellboard5libcanversioninfo tsaccellboard5libcanversioninfo = 113;
+    repeated primary_tsaccellboard6version tsaccellboard6version = 114;
+    repeated primary_tsaccellboard6versioninfo tsaccellboard6versioninfo = 115;
+    repeated primary_tsaccellboard6libcanversion tsaccellboard6libcanversion = 116;
+    repeated primary_tsaccellboard6libcanversioninfo tsaccellboard6libcanversioninfo = 117;
+    repeated primary_tsacmainboardestimatedsoc tsacmainboardestimatedsoc = 118;
+    repeated primary_tsacmainboardestimatedcovariance tsacmainboardestimatedcovariance = 119;
+    repeated primary_tsacmainboardcurrentinfo tsacmainboardcurrentinfo = 120;
+    repeated primary_tsacmainboardvoltageinfo tsacmainboardvoltageinfo = 121;
+    repeated primary_tsaccellboard1voltage tsaccellboard1voltage = 122;
+    repeated primary_tsaccellboard2voltage tsaccellboard2voltage = 123;
+    repeated primary_tsaccellboard3voltage tsaccellboard3voltage = 124;
+    repeated primary_tsaccellboard4voltage tsaccellboard4voltage = 125;
+    repeated primary_tsaccellboard5voltage tsaccellboard5voltage = 126;
+    repeated primary_tsaccellboard6voltage tsaccellboard6voltage = 127;
+    repeated primary_tsacmainboardtemperatureinfo tsacmainboardtemperatureinfo = 128;
+    repeated primary_tsaccellboard1temperature tsaccellboard1temperature = 129;
+    repeated primary_tsaccellboard2temperature tsaccellboard2temperature = 130;
+    repeated primary_tsaccellboard3temperature tsaccellboard3temperature = 131;
+    repeated primary_tsaccellboard4temperature tsaccellboard4temperature = 132;
+    repeated primary_tsaccellboard5temperature tsaccellboard5temperature = 133;
+    repeated primary_tsaccellboard6temperature tsaccellboard6temperature = 134;
+    repeated primary_tsacmainboardcoolingtemperature1 tsacmainboardcoolingtemperature1 = 135;
+    repeated primary_tsacmainboardcoolingtemperature2 tsacmainboardcoolingtemperature2 = 136;
+    repeated primary_tsaccellboard1balancingtemperature tsaccellboard1balancingtemperature = 137;
+    repeated primary_tsaccellboard2balancingtemperature tsaccellboard2balancingtemperature = 138;
+    repeated primary_tsaccellboard3balancingtemperature tsaccellboard3balancingtemperature = 139;
+    repeated primary_tsaccellboard4balancingtemperature tsaccellboard4balancingtemperature = 140;
+    repeated primary_tsaccellboard5balancingtemperature tsaccellboard5balancingtemperature = 141;
+    repeated primary_tsaccellboard6balancingtemperature tsaccellboard6balancingtemperature = 142;
+    repeated primary_tsaccellboard1balancing tsaccellboard1balancing = 143;
+    repeated primary_tsaccellboard2balancing tsaccellboard2balancing = 144;
+    repeated primary_tsaccellboard3balancing tsaccellboard3balancing = 145;
+    repeated primary_tsaccellboard4balancing tsaccellboard4balancing = 146;
+    repeated primary_tsaccellboard5balancing tsaccellboard5balancing = 147;
+    repeated primary_tsaccellboard6balancing tsaccellboard6balancing = 148;
+    repeated primary_tsacmainboardimd tsacmainboardimd = 149;
+    repeated primary_tsacmainboardshutdown tsacmainboardshutdown = 150;
+    repeated primary_tsacmainboardfeedback tsacmainboardfeedback = 151;
+    repeated primary_tsacmainboardfeedbackshutdown tsacmainboardfeedbackshutdown = 152;
+    repeated primary_tsacmainboarderror tsacmainboarderror = 153;
+    repeated primary_tsaccellboarderrora tsaccellboarderrora = 154;
+    repeated primary_tsaccellboarderrorb tsaccellboarderrorb = 155;
+    repeated primary_tsaccellboarderrorc tsaccellboarderrorc = 156;
+    repeated primary_imuacceleration imuacceleration = 157;
+    repeated primary_imuangularrate imuangularrate = 158;
 }

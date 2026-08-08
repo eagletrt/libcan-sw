@@ -416,25 +416,45 @@ BO_ 820 RaspberryBalancingSet: 3 Raspberry
  SG_ target : 1|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
  SG_ threshold : 10|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
 
-BO_ 1260 PedalsFsm: 1 Pedals
- SG_ status : 0|2@1+ (1,0) [0|0] "enum"  Vector__XXX
-
-BO_ 1669 PedalsVersion: 6 Pedals
+BO_ 1669 ControlsVersion: 6 Raspberry
  SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 1670 PedalsVersionInfo: 8 Pedals
+BO_ 1670 ControlsVersionInfo: 8 Raspberry
  SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
  SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1671 PedalsLibcanVersion: 6 Pedals
+BO_ 1671 ControlsLibcanVersion: 6 Raspberry
  SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 1672 PedalsLibcanVersionInfo: 8 Pedals
+BO_ 1672 ControlsLibcanVersionInfo: 8 Raspberry
+ SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1260 PedalsFsm: 1 Pedals
+ SG_ status : 0|2@1+ (1,0) [0|0] "enum"  Vector__XXX
+
+BO_ 1673 PedalsVersion: 6 Pedals
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1674 PedalsVersionInfo: 8 Pedals
+ SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
+ SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
+ SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+
+BO_ 1675 PedalsLibcanVersion: 6 Pedals
+ SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+ SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
+
+BO_ 1676 PedalsLibcanVersionInfo: 8 Pedals
  SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
  SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
@@ -472,142 +492,142 @@ BO_ 1262 TsacStatus: 3 TsacMainboard
  SG_ cellboard5Status : 16|3@1+ (1,0) [0|0] "enum"  Vector__XXX
  SG_ cellboard6Status : 19|3@1+ (1,0) [0|0] "enum"  Vector__XXX
 
-BO_ 1673 TsacMainboardVersion: 6 TsacMainboard
+BO_ 1677 TsacMainboardVersion: 6 TsacMainboard
  SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 1674 TsacMainboardVersionInfo: 8 TsacMainboard
+BO_ 1678 TsacMainboardVersionInfo: 8 TsacMainboard
  SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
  SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1675 TsacMainboardLibcanVersion: 6 TsacMainboard
+BO_ 1679 TsacMainboardLibcanVersion: 6 TsacMainboard
  SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 1676 TsacMainboardLibcanVersionInfo: 8 TsacMainboard
+BO_ 1680 TsacMainboardLibcanVersionInfo: 8 TsacMainboard
  SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
  SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1677 TsacCellboard1Version: 6 TsacMainboard
+BO_ 1681 TsacCellboard1Version: 6 TsacMainboard
  SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 1678 TsacCellboard1VersionInfo: 8 TsacMainboard
+BO_ 1682 TsacCellboard1VersionInfo: 8 TsacMainboard
  SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
  SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1679 TsacCellboard1LibcanVersion: 6 TsacMainboard
+BO_ 1683 TsacCellboard1LibcanVersion: 6 TsacMainboard
  SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 1680 TsacCellboard1LibcanVersionInfo: 8 TsacMainboard
+BO_ 1684 TsacCellboard1LibcanVersionInfo: 8 TsacMainboard
  SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
  SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1681 TsacCellboard2Version: 6 TsacMainboard
+BO_ 1685 TsacCellboard2Version: 6 TsacMainboard
  SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 1682 TsacCellboard2VersionInfo: 8 TsacMainboard
+BO_ 1686 TsacCellboard2VersionInfo: 8 TsacMainboard
  SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
  SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1683 TsacCellboard2LibcanVersion: 6 TsacMainboard
+BO_ 1687 TsacCellboard2LibcanVersion: 6 TsacMainboard
  SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 1684 TsacCellboard2LibcanVersionInfo: 8 TsacMainboard
+BO_ 1688 TsacCellboard2LibcanVersionInfo: 8 TsacMainboard
  SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
  SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1685 TsacCellboard3Version: 6 TsacMainboard
+BO_ 1689 TsacCellboard3Version: 6 TsacMainboard
  SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 1686 TsacCellboard3VersionInfo: 8 TsacMainboard
+BO_ 1690 TsacCellboard3VersionInfo: 8 TsacMainboard
  SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
  SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1687 TsacCellboard3LibcanVersion: 6 TsacMainboard
+BO_ 1691 TsacCellboard3LibcanVersion: 6 TsacMainboard
  SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 1688 TsacCellboard3LibcanVersionInfo: 8 TsacMainboard
+BO_ 1692 TsacCellboard3LibcanVersionInfo: 8 TsacMainboard
  SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
  SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1689 TsacCellboard4Version: 6 TsacMainboard
+BO_ 1693 TsacCellboard4Version: 6 TsacMainboard
  SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 1690 TsacCellboard4VersionInfo: 8 TsacMainboard
+BO_ 1694 TsacCellboard4VersionInfo: 8 TsacMainboard
  SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
  SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1691 TsacCellboard4LibcanVersion: 6 TsacMainboard
+BO_ 1695 TsacCellboard4LibcanVersion: 6 TsacMainboard
  SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 1692 TsacCellboard4LibcanVersionInfo: 8 TsacMainboard
+BO_ 1696 TsacCellboard4LibcanVersionInfo: 8 TsacMainboard
  SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
  SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1693 TsacCellboard5Version: 6 TsacMainboard
+BO_ 1697 TsacCellboard5Version: 6 TsacMainboard
  SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 1694 TsacCellboard5VersionInfo: 8 TsacMainboard
+BO_ 1698 TsacCellboard5VersionInfo: 8 TsacMainboard
  SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
  SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1695 TsacCellboard5LibcanVersion: 6 TsacMainboard
+BO_ 1699 TsacCellboard5LibcanVersion: 6 TsacMainboard
  SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 1696 TsacCellboard5LibcanVersionInfo: 8 TsacMainboard
+BO_ 1700 TsacCellboard5LibcanVersionInfo: 8 TsacMainboard
  SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
  SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1697 TsacCellboard6Version: 6 TsacMainboard
+BO_ 1701 TsacCellboard6Version: 6 TsacMainboard
  SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 1698 TsacCellboard6VersionInfo: 8 TsacMainboard
+BO_ 1702 TsacCellboard6VersionInfo: 8 TsacMainboard
  SG_ buildTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
  SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
-BO_ 1699 TsacCellboard6LibcanVersion: 6 TsacMainboard
+BO_ 1703 TsacCellboard6LibcanVersion: 6 TsacMainboard
  SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ minor : 16|16@1+ (1,0) [0|65535] "U"  Vector__XXX
  SG_ patch : 32|16@1+ (1,0) [0|65535] "U"  Vector__XXX
 
-BO_ 1700 TsacCellboard6LibcanVersionInfo: 8 TsacMainboard
+BO_ 1704 TsacCellboard6LibcanVersionInfo: 8 TsacMainboard
  SG_ generationTime : 0|32@1+ (1,0) [0|4294967295] "s"  Vector__XXX
  SG_ commitHash : 32|28@1+ (1,0) [0|268435455] "U"  Vector__XXX
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
@@ -617,7 +637,7 @@ BO_ 6 TsacMainboardEstimatedSoc: 5 TsacMainboard
  SG_ vrc1 : 14|10@1+ (0.005,0) [0|4.5] "V"  Vector__XXX
  SG_ vrc2 : 24|10@1+ (0.005,0) [0|4.5] "V"  Vector__XXX
 
-BO_ 1701 TsacMainboardEstimatedCovariance: 7 TsacMainboard
+BO_ 1705 TsacMainboardEstimatedCovariance: 7 TsacMainboard
  SG_ soc : 0|17@1+ (0.0001,0) [0|10] "U"  Vector__XXX
  SG_ vrc1 : 17|17@1+ (0.001,0) [0|100] "V"  Vector__XXX
  SG_ vrc2 : 34|17@1+ (0.001,0) [0|100] "V"  Vector__XXX
@@ -1367,6 +1387,8 @@ BO_ 417 TsacMainboardError: 2 TsacMainboard
  SG_ coolingUndertemperature : 9|1@1+ (1,0) [0|1] "bool"  Vector__XXX
  SG_ coolingOvertemperature : 10|1@1+ (1,0) [0|1] "bool"  Vector__XXX
  SG_ cellboard : 11|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ connectorDisconnected : 12|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ imd : 13|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
 BO_ 418 TsacCellboardErrorA: 6 TsacMainboard
  SG_ cellboard1Post : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
@@ -1619,12 +1641,16 @@ BA_ "SignalTypeName" SG_ 1668 dirty "bool";
 BA_ "SignalType" SG_ 1668 dirty "bool";
 BA_ "SignalTypeName" SG_ 820 start "bool";
 BA_ "SignalType" SG_ 820 start "bool";
-BA_ "SignalTypeName" SG_ 1260 status "PedalsStatus";
-BA_ "SignalType" SG_ 1260 status "enum";
 BA_ "SignalTypeName" SG_ 1670 dirty "bool";
 BA_ "SignalType" SG_ 1670 dirty "bool";
 BA_ "SignalTypeName" SG_ 1672 dirty "bool";
 BA_ "SignalType" SG_ 1672 dirty "bool";
+BA_ "SignalTypeName" SG_ 1260 status "PedalsStatus";
+BA_ "SignalType" SG_ 1260 status "enum";
+BA_ "SignalTypeName" SG_ 1674 dirty "bool";
+BA_ "SignalType" SG_ 1674 dirty "bool";
+BA_ "SignalTypeName" SG_ 1676 dirty "bool";
+BA_ "SignalType" SG_ 1676 dirty "bool";
 BA_ "SignalTypeName" SG_ 4 plausibility "ThrottlePlausibility";
 BA_ "SignalType" SG_ 4 plausibility "enum";
 BA_ "SignalTypeName" SG_ 1262 cellboard6Status "TsacCellboardStatus";
@@ -1641,10 +1667,6 @@ BA_ "SignalTypeName" SG_ 1262 cellboard1Status "TsacCellboardStatus";
 BA_ "SignalType" SG_ 1262 cellboard1Status "enum";
 BA_ "SignalTypeName" SG_ 1262 mainboardStatus "TsacMainboardStatus";
 BA_ "SignalType" SG_ 1262 mainboardStatus "enum";
-BA_ "SignalTypeName" SG_ 1674 dirty "bool";
-BA_ "SignalType" SG_ 1674 dirty "bool";
-BA_ "SignalTypeName" SG_ 1676 dirty "bool";
-BA_ "SignalType" SG_ 1676 dirty "bool";
 BA_ "SignalTypeName" SG_ 1678 dirty "bool";
 BA_ "SignalType" SG_ 1678 dirty "bool";
 BA_ "SignalTypeName" SG_ 1680 dirty "bool";
@@ -1669,6 +1691,10 @@ BA_ "SignalTypeName" SG_ 1698 dirty "bool";
 BA_ "SignalType" SG_ 1698 dirty "bool";
 BA_ "SignalTypeName" SG_ 1700 dirty "bool";
 BA_ "SignalType" SG_ 1700 dirty "bool";
+BA_ "SignalTypeName" SG_ 1702 dirty "bool";
+BA_ "SignalType" SG_ 1702 dirty "bool";
+BA_ "SignalTypeName" SG_ 1704 dirty "bool";
+BA_ "SignalType" SG_ 1704 dirty "bool";
 BA_ "SystemMessageLongSymbol" BO_ 1278 "TsacCellboard1BalancingTemperature";
 BA_ "GenMsgCycleTime" BO_ 1278 500;
 BA_ "SystemMessageLongSymbol" BO_ 1279 "TsacCellboard2BalancingTemperature";
@@ -2130,6 +2156,12 @@ BA_ "Bitfield" SG_ 1290 prechargeOpenMec "true";
 BA_ "Bitfield" SG_ 1290 airpOpenCom "true";
 BA_ "Bitfield" SG_ 1290 prechargeOpenCom "true";
 BA_ "Bitfield" SG_ 1290 airnOpenCom "true";
+BA_ "SignalTypeName" SG_ 417 imd "bool";
+BA_ "SignalType" SG_ 417 imd "bool";
+BA_ "Bitfield" SG_ 417 imd "true";
+BA_ "SignalTypeName" SG_ 417 connectorDisconnected "bool";
+BA_ "SignalType" SG_ 417 connectorDisconnected "bool";
+BA_ "Bitfield" SG_ 417 connectorDisconnected "true";
 BA_ "SignalTypeName" SG_ 417 cellboard "bool";
 BA_ "SignalType" SG_ 417 cellboard "bool";
 BA_ "Bitfield" SG_ 417 cellboard "true";

@@ -610,6 +610,38 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[1], string_size, RASPBERRYBALANCINGSET_TARGET);
             snprintf(v[2], string_size, RASPBERRYBALANCINGSET_THRESHOLD);
             return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, CONTROLSVERSION_MAJOR);
+            snprintf(v[1], string_size, CONTROLSVERSION_MINOR);
+            snprintf(v[2], string_size, CONTROLSVERSION_PATCH);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, CONTROLSVERSIONINFO_BUILDTIME);
+            snprintf(v[1], string_size, CONTROLSVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, CONTROLSVERSIONINFO_DIRTY);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, CONTROLSLIBCANVERSION_MAJOR);
+            snprintf(v[1], string_size, CONTROLSLIBCANVERSION_MINOR);
+            snprintf(v[2], string_size, CONTROLSLIBCANVERSION_PATCH);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, CONTROLSLIBCANVERSIONINFO_GENERATIONTIME);
+            snprintf(v[1], string_size, CONTROLSLIBCANVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, CONTROLSLIBCANVERSIONINFO_DIRTY);
+            return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
             if (fields_size < 1)
                 return 1;
@@ -1753,7 +1785,7 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[1], string_size, TSACMAINBOARDFEEDBACKSHUTDOWN_SDEND);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDERROR:
-            if (fields_size < 12)
+            if (fields_size < 14)
                 return 1;
 
             snprintf(v[0], string_size, TSACMAINBOARDERROR_POST);
@@ -1768,6 +1800,8 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[9], string_size, TSACMAINBOARDERROR_COOLINGUNDERTEMPERATURE);
             snprintf(v[10], string_size, TSACMAINBOARDERROR_COOLINGOVERTEMPERATURE);
             snprintf(v[11], string_size, TSACMAINBOARDERROR_CELLBOARD);
+            snprintf(v[12], string_size, TSACMAINBOARDERROR_CONNECTORDISCONNECTED);
+            snprintf(v[13], string_size, TSACMAINBOARDERROR_IMD);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORA:
             if (fields_size < 46)
@@ -3929,6 +3963,98 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                 (float)r_threshold;
             *size = (size_t)can_primary_byte_size_raspberrybalancingset;
             return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION: {
+            union CanPrimaryMessages tmp;
+            uint16_t r_major;
+            uint16_t r_minor;
+            uint16_t r_patch;
+
+            sscanf(s,
+                   "%" SCNu16 ","
+                   "%" SCNu16 ","
+                   "%" SCNu16 ",",
+                   &r_major,
+                   &r_minor,
+                   &r_patch);
+
+            tmp.controlsversion.major =
+                (uint16_t)r_major;
+            tmp.controlsversion.minor =
+                (uint16_t)r_minor;
+            tmp.controlsversion.patch =
+                (uint16_t)r_patch;
+            *size = (size_t)can_primary_byte_size_controlsversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO: {
+            union CanPrimaryMessages tmp;
+            uint32_t r_buildtime;
+            uint32_t r_commithash;
+            uint8_t r_dirty;
+
+            sscanf(s,
+                   "%" SCNu32 ","
+                   "%" SCNu32 ","
+                   "%" SCNu8 ",",
+                   &r_buildtime,
+                   &r_commithash,
+                   &r_dirty);
+
+            tmp.controlsversioninfo.buildtime =
+                (uint32_t)r_buildtime;
+            tmp.controlsversioninfo.commithash =
+                (uint32_t)r_commithash;
+            tmp.controlsversioninfo.dirty =
+                (uint8_t)r_dirty;
+            *size = (size_t)can_primary_byte_size_controlsversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION: {
+            union CanPrimaryMessages tmp;
+            uint16_t r_major;
+            uint16_t r_minor;
+            uint16_t r_patch;
+
+            sscanf(s,
+                   "%" SCNu16 ","
+                   "%" SCNu16 ","
+                   "%" SCNu16 ",",
+                   &r_major,
+                   &r_minor,
+                   &r_patch);
+
+            tmp.controlslibcanversion.major =
+                (uint16_t)r_major;
+            tmp.controlslibcanversion.minor =
+                (uint16_t)r_minor;
+            tmp.controlslibcanversion.patch =
+                (uint16_t)r_patch;
+            *size = (size_t)can_primary_byte_size_controlslibcanversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO: {
+            union CanPrimaryMessages tmp;
+            uint32_t r_generationtime;
+            uint32_t r_commithash;
+            uint8_t r_dirty;
+
+            sscanf(s,
+                   "%" SCNu32 ","
+                   "%" SCNu32 ","
+                   "%" SCNu8 ",",
+                   &r_generationtime,
+                   &r_commithash,
+                   &r_dirty);
+
+            tmp.controlslibcanversioninfo.generationtime =
+                (uint32_t)r_generationtime;
+            tmp.controlslibcanversioninfo.commithash =
+                (uint32_t)r_commithash;
+            tmp.controlslibcanversioninfo.dirty =
+                (uint8_t)r_dirty;
+            *size = (size_t)can_primary_byte_size_controlslibcanversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO, &tmp, data);
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM: {
             union CanPrimaryMessages tmp;
@@ -8574,8 +8700,12 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
             uint8_t r_coolingundertemperature;
             uint8_t r_coolingovertemperature;
             uint8_t r_cellboard;
+            uint8_t r_connectordisconnected;
+            uint8_t r_imd;
 
             sscanf(s,
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
                    "%" SCNu8 ","
                    "%" SCNu8 ","
                    "%" SCNu8 ","
@@ -8599,7 +8729,9 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    &r_currentsensorcommunication,
                    &r_coolingundertemperature,
                    &r_coolingovertemperature,
-                   &r_cellboard);
+                   &r_cellboard,
+                   &r_connectordisconnected,
+                   &r_imd);
 
             tmp.tsacmainboarderror.post =
                 (uint8_t)r_post;
@@ -8625,6 +8757,10 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                 (uint8_t)r_coolingovertemperature;
             tmp.tsacmainboarderror.cellboard =
                 (uint8_t)r_cellboard;
+            tmp.tsacmainboarderror.connectordisconnected =
+                (uint8_t)r_connectordisconnected;
+            tmp.tsacmainboarderror.imd =
+                (uint8_t)r_imd;
             *size = (size_t)can_primary_byte_size_tsacmainboarderror;
             return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDERROR, &tmp, data);
         }
@@ -9554,6 +9690,14 @@ int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id) {
             return 2;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET:
             return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
+            return 3;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
             return 1;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
@@ -9699,7 +9843,7 @@ int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFEEDBACKSHUTDOWN:
             return 2;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDERROR:
-            return 12;
+            return 14;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORA:
             return 46;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORB:
@@ -10249,6 +10393,34 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[0] = e_primary_uint8_t;
             fields_types[1] = e_primary_float;
             fields_types[2] = e_primary_float;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint16_t;
+            fields_types[1] = e_primary_uint16_t;
+            fields_types[2] = e_primary_uint16_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint32_t;
+            fields_types[1] = e_primary_uint32_t;
+            fields_types[2] = e_primary_uint8_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint16_t;
+            fields_types[1] = e_primary_uint16_t;
+            fields_types[2] = e_primary_uint16_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint32_t;
+            fields_types[1] = e_primary_uint32_t;
+            fields_types[2] = e_primary_uint8_t;
             return 3;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
             if (fields_types_size < 1)
@@ -11333,7 +11505,7 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[1] = e_primary_float;
             return 2;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDERROR:
-            if (fields_types_size < 12)
+            if (fields_types_size < 14)
                 return 0;
             fields_types[0] = e_primary_uint8_t;
             fields_types[1] = e_primary_uint8_t;
@@ -11347,7 +11519,9 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[9] = e_primary_uint8_t;
             fields_types[10] = e_primary_uint8_t;
             fields_types[11] = e_primary_uint8_t;
-            return 12;
+            fields_types[12] = e_primary_uint8_t;
+            fields_types[13] = e_primary_uint8_t;
+            return 14;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORA:
             if (fields_types_size < 46)
                 return 0;
@@ -18963,6 +19137,350 @@ int primary_raspberrybalancingset_fields_file(FILE *buffer) {
         "target"
         ","
         "threshold"
+
+    );
+}
+
+int primary_controlsversion_to_string(struct CanPrimaryControlsversion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_controlsversion_to_string_file(struct CanPrimaryControlsversion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_controlsversion_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_controlsversion_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_controlsversioninfo_to_string(struct CanPrimaryControlsversioninfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_controlsversioninfo_to_string_file(struct CanPrimaryControlsversioninfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_controlsversioninfo_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_controlsversioninfo_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_controlslibcanversion_to_string(struct CanPrimaryControlslibcanversion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_controlslibcanversion_to_string_file(struct CanPrimaryControlslibcanversion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_controlslibcanversion_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_controlslibcanversion_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_controlslibcanversioninfo_to_string(struct CanPrimaryControlslibcanversioninfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.generationtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_controlslibcanversioninfo_to_string_file(struct CanPrimaryControlslibcanversioninfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.generationtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_controlslibcanversioninfo_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "generationtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_controlslibcanversioninfo_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "generationtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
 
     );
 }
@@ -31067,6 +31585,10 @@ int primary_tsacmainboarderror_to_string(struct CanPrimaryTsacmainboarderror mes
         ","
         "%" PRIu8 ""
         ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
         "%" PRIu8 "",
 
 #ifdef LIBCAN_TIMESTAMP
@@ -31084,7 +31606,9 @@ int primary_tsacmainboarderror_to_string(struct CanPrimaryTsacmainboarderror mes
         message.currentsensorcommunication,
         message.coolingundertemperature,
         message.coolingovertemperature,
-        message.cellboard
+        message.cellboard,
+        message.connectordisconnected,
+        message.imd
 
     );
 }
@@ -31119,6 +31643,10 @@ int primary_tsacmainboarderror_to_string_file(struct CanPrimaryTsacmainboarderro
         ","
         "%" PRIu8 ""
         ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
         "%" PRIu8 "",
 
 #ifdef LIBCAN_TIMESTAMP
@@ -31136,7 +31664,9 @@ int primary_tsacmainboarderror_to_string_file(struct CanPrimaryTsacmainboarderro
         message.currentsensorcommunication,
         message.coolingundertemperature,
         message.coolingovertemperature,
-        message.cellboard
+        message.cellboard,
+        message.connectordisconnected,
+        message.imd
 
     );
 }
@@ -31173,6 +31703,10 @@ int primary_tsacmainboarderror_fields(char *buffer) {
         "coolingovertemperature"
         ","
         "cellboard"
+        ","
+        "connectordisconnected"
+        ","
+        "imd"
 
     );
 }
@@ -31209,6 +31743,10 @@ int primary_tsacmainboarderror_fields_file(FILE *buffer) {
         "coolingovertemperature"
         ","
         "cellboard"
+        ","
+        "connectordisconnected"
+        ","
+        "imd"
 
     );
 }
@@ -33111,6 +33649,14 @@ int primary_to_string_from_id(enum CanPrimaryMessageFrameId message_id, union Ca
             return primary_curvilinearcoordinates_to_string(messages->curvilinearcoordinates, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET:
             return primary_raspberrybalancingset_to_string(messages->raspberrybalancingset, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
+            return primary_controlsversion_to_string(messages->controlsversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
+            return primary_controlsversioninfo_to_string(messages->controlsversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
+            return primary_controlslibcanversion_to_string(messages->controlslibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
+            return primary_controlslibcanversioninfo_to_string(messages->controlslibcanversioninfo, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
             return primary_pedalsfsm_to_string(messages->pedalsfsm, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
@@ -33427,6 +33973,14 @@ int primary_to_string_file_from_id(enum CanPrimaryMessageFrameId message_id, uni
             return primary_curvilinearcoordinates_to_string_file(messages->curvilinearcoordinates, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET:
             return primary_raspberrybalancingset_to_string_file(messages->raspberrybalancingset, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
+            return primary_controlsversion_to_string_file(messages->controlsversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
+            return primary_controlsversioninfo_to_string_file(messages->controlsversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
+            return primary_controlslibcanversion_to_string_file(messages->controlslibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
+            return primary_controlslibcanversioninfo_to_string_file(messages->controlslibcanversioninfo, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
             return primary_pedalsfsm_to_string_file(messages->pedalsfsm, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
@@ -33743,6 +34297,14 @@ int primary_fields_file_from_id(enum CanPrimaryMessageFrameId message_id, FILE *
             return primary_curvilinearcoordinates_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET:
             return primary_raspberrybalancingset_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
+            return primary_controlsversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
+            return primary_controlsversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
+            return primary_controlslibcanversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
+            return primary_controlslibcanversioninfo_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
             return primary_pedalsfsm_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
@@ -34059,6 +34621,14 @@ int primary_fields_from_id(enum CanPrimaryMessageFrameId message_id, char *buffe
             return primary_curvilinearcoordinates_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET:
             return primary_raspberrybalancingset_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
+            return primary_controlsversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
+            return primary_controlsversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
+            return primary_controlslibcanversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
+            return primary_controlslibcanversioninfo_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
             return primary_pedalsfsm_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
@@ -34375,6 +34945,14 @@ int primary_message_name_from_id(enum CanPrimaryMessageFrameId message_id, char 
             return sprintf(buffer, "%s", "curvilinearcoordinates");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET:
             return sprintf(buffer, "%s", "raspberrybalancingset");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
+            return sprintf(buffer, "%s", "controlsversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
+            return sprintf(buffer, "%s", "controlsversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
+            return sprintf(buffer, "%s", "controlslibcanversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
+            return sprintf(buffer, "%s", "controlslibcanversioninfo");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
             return sprintf(buffer, "%s", "pedalsfsm");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
