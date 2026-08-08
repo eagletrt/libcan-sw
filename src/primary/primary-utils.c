@@ -369,6 +369,50 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[1], string_size, COOLINGPOWERTEMPERATURE_TSACOUT);
             snprintf(v[2], string_size, COOLINGPOWERTEMPERATURE_INVERTERSOUT);
             return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+            if (fields_size < 1)
+                return 1;
+
+            snprintf(v[0], string_size, STEERINGFSM_STATUS);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, STEERINGVERSION_MAJOR);
+            snprintf(v[1], string_size, STEERINGVERSION_MINOR);
+            snprintf(v[2], string_size, STEERINGVERSION_PATCH);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, STEERINGVERSIONINFO_BUILDTIME);
+            snprintf(v[1], string_size, STEERINGVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, STEERINGVERSIONINFO_DIRTY);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, STEERINGLIBCANVERSION_MAJOR);
+            snprintf(v[1], string_size, STEERINGLIBCANVERSION_MINOR);
+            snprintf(v[2], string_size, STEERINGLIBCANVERSION_PATCH);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, STEERINGLIBCANVERSIONINFO_GENERATIONTIME);
+            snprintf(v[1], string_size, STEERINGLIBCANVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, STEERINGLIBCANVERSIONINFO_DIRTY);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
+            if (fields_size < 1)
+                return 1;
+
+            snprintf(v[0], string_size, STEERINGENCODER_ANGLE);
+            return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             if (fields_size < 1)
                 return 1;
@@ -2025,12 +2069,20 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
         case 5:
             if (4 > fields_size)
                 return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_STEERINGFSM_STATUS_INIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_STEERINGFSM_STATUS_IDLE");
+            snprintf(v[2], string_size, "CAN_PRIMARY_STEERINGFSM_STATUS_ERROR");
+            snprintf(v[3], string_size, "CAN_PRIMARY_STEERINGFSM_STATUS_FLASH");
+            return 0;
+        case 6:
+            if (4 > fields_size)
+                return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_DASFRONTFSM_STATUS_INIT");
             snprintf(v[1], string_size, "CAN_PRIMARY_DASFRONTFSM_STATUS_IDLE");
             snprintf(v[2], string_size, "CAN_PRIMARY_DASFRONTFSM_STATUS_ERROR");
             snprintf(v[3], string_size, "CAN_PRIMARY_DASFRONTFSM_STATUS_FLASH");
             return 0;
-        case 6:
+        case 7:
             if (13 > fields_size)
                 return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_ECUFSM_VEHICLESTATUS_INIT");
@@ -2047,7 +2099,7 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[11], string_size, "CAN_PRIMARY_ECUFSM_VEHICLESTATUS_AS_FINISHED");
             snprintf(v[12], string_size, "CAN_PRIMARY_ECUFSM_VEHICLESTATUS_AS_EMERGENCY");
             return 0;
-        case 7:
+        case 8:
             if (25 > fields_size)
                 return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_ECUFSM_KRAKENSTATUS_INIT");
@@ -2076,7 +2128,7 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[23], string_size, "CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_EMERGENCY_WAIT_INV_DISABLE");
             snprintf(v[24], string_size, "CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_EMERGENCY_WAIT_TS_DISCHARGE");
             return 0;
-        case 8:
+        case 9:
             if (5 > fields_size)
                 return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_TELEMETRYFSM_STATUS_INIT");
@@ -2085,7 +2137,7 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[3], string_size, "CAN_PRIMARY_TELEMETRYFSM_STATUS_RUN");
             snprintf(v[4], string_size, "CAN_PRIMARY_TELEMETRYFSM_STATUS_ERROR");
             return 0;
-        case 9:
+        case 10:
             if (4 > fields_size)
                 return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_PEDALSFSM_STATUS_INIT");
@@ -2093,7 +2145,7 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[2], string_size, "CAN_PRIMARY_PEDALSFSM_STATUS_ERROR");
             snprintf(v[3], string_size, "CAN_PRIMARY_PEDALSFSM_STATUS_FLASH");
             return 0;
-        case 10:
+        case 11:
             if (4 > fields_size)
                 return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_PEDALSTHROTTLE_PLAUSIBILITY_OK");
@@ -2101,7 +2153,7 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[2], string_size, "CAN_PRIMARY_PEDALSTHROTTLE_PLAUSIBILITY_IMPLAUSIBILITY_ERROR");
             snprintf(v[3], string_size, "CAN_PRIMARY_PEDALSTHROTTLE_PLAUSIBILITY_CALLBACK_ERROR");
             return 0;
-        case 11:
+        case 12:
             if (9 > fields_size)
                 return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_INIT");
@@ -2114,7 +2166,7 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[7], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_AIRP_CHECK");
             snprintf(v[8], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_TS_ON");
             return 0;
-        case 12:
+        case 13:
             if (6 > fields_size)
                 return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD1STATUS_INIT");
@@ -2124,7 +2176,7 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[4], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD1STATUS_DISCHARGE");
             snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD1STATUS_COOLDOWN");
             return 0;
-        case 13:
+        case 14:
             if (6 > fields_size)
                 return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD2STATUS_INIT");
@@ -2134,7 +2186,7 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[4], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD2STATUS_DISCHARGE");
             snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD2STATUS_COOLDOWN");
             return 0;
-        case 14:
+        case 15:
             if (6 > fields_size)
                 return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD3STATUS_INIT");
@@ -2144,7 +2196,7 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[4], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD3STATUS_DISCHARGE");
             snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD3STATUS_COOLDOWN");
             return 0;
-        case 15:
+        case 16:
             if (6 > fields_size)
                 return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD4STATUS_INIT");
@@ -2154,7 +2206,7 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[4], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD4STATUS_DISCHARGE");
             snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD4STATUS_COOLDOWN");
             return 0;
-        case 16:
+        case 17:
             if (6 > fields_size)
                 return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD5STATUS_INIT");
@@ -2164,7 +2216,7 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[4], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD5STATUS_DISCHARGE");
             snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD5STATUS_COOLDOWN");
             return 0;
-        case 17:
+        case 18:
             if (6 > fields_size)
                 return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD6STATUS_INIT");
@@ -2175,7 +2227,7 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD6STATUS_COOLDOWN");
             return 0;
 
-        case 18:
+        case 19:
             if (7 > fields_size)
                 return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_TSACMAINBOARDIMD_STATUS_SHORT_CIRCUIT");
@@ -2186,7 +2238,7 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[5], string_size, "CAN_PRIMARY_TSACMAINBOARDIMD_STATUS_EARTH_FAULT");
             snprintf(v[6], string_size, "CAN_PRIMARY_TSACMAINBOARDIMD_STATUS_INVALID");
             return 0;
-        case 19:
+        case 20:
             if (7 > fields_size)
                 return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_SHORT_CIRCUIT");
@@ -3302,6 +3354,124 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                 (float)r_invertersout;
             *size = (size_t)can_primary_byte_size_coolingpowertemperature;
             return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGPOWERTEMPERATURE, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM: {
+            union CanPrimaryMessages tmp;
+            uint8_t r_status;
+
+            sscanf(s,
+                   "%" SCNu8 ",",
+                   &r_status);
+
+            tmp.steeringfsm.status =
+                (uint8_t)r_status;
+            *size = (size_t)can_primary_byte_size_steeringfsm;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION: {
+            union CanPrimaryMessages tmp;
+            uint16_t r_major;
+            uint16_t r_minor;
+            uint16_t r_patch;
+
+            sscanf(s,
+                   "%" SCNu16 ","
+                   "%" SCNu16 ","
+                   "%" SCNu16 ",",
+                   &r_major,
+                   &r_minor,
+                   &r_patch);
+
+            tmp.steeringversion.major =
+                (uint16_t)r_major;
+            tmp.steeringversion.minor =
+                (uint16_t)r_minor;
+            tmp.steeringversion.patch =
+                (uint16_t)r_patch;
+            *size = (size_t)can_primary_byte_size_steeringversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSION, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO: {
+            union CanPrimaryMessages tmp;
+            uint32_t r_buildtime;
+            uint32_t r_commithash;
+            uint8_t r_dirty;
+
+            sscanf(s,
+                   "%" SCNu32 ","
+                   "%" SCNu32 ","
+                   "%" SCNu8 ",",
+                   &r_buildtime,
+                   &r_commithash,
+                   &r_dirty);
+
+            tmp.steeringversioninfo.buildtime =
+                (uint32_t)r_buildtime;
+            tmp.steeringversioninfo.commithash =
+                (uint32_t)r_commithash;
+            tmp.steeringversioninfo.dirty =
+                (uint8_t)r_dirty;
+            *size = (size_t)can_primary_byte_size_steeringversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSIONINFO, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION: {
+            union CanPrimaryMessages tmp;
+            uint16_t r_major;
+            uint16_t r_minor;
+            uint16_t r_patch;
+
+            sscanf(s,
+                   "%" SCNu16 ","
+                   "%" SCNu16 ","
+                   "%" SCNu16 ",",
+                   &r_major,
+                   &r_minor,
+                   &r_patch);
+
+            tmp.steeringlibcanversion.major =
+                (uint16_t)r_major;
+            tmp.steeringlibcanversion.minor =
+                (uint16_t)r_minor;
+            tmp.steeringlibcanversion.patch =
+                (uint16_t)r_patch;
+            *size = (size_t)can_primary_byte_size_steeringlibcanversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSION, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO: {
+            union CanPrimaryMessages tmp;
+            uint32_t r_generationtime;
+            uint32_t r_commithash;
+            uint8_t r_dirty;
+
+            sscanf(s,
+                   "%" SCNu32 ","
+                   "%" SCNu32 ","
+                   "%" SCNu8 ",",
+                   &r_generationtime,
+                   &r_commithash,
+                   &r_dirty);
+
+            tmp.steeringlibcanversioninfo.generationtime =
+                (uint32_t)r_generationtime;
+            tmp.steeringlibcanversioninfo.commithash =
+                (uint32_t)r_commithash;
+            tmp.steeringlibcanversioninfo.dirty =
+                (uint8_t)r_dirty;
+            *size = (size_t)can_primary_byte_size_steeringlibcanversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER: {
+            union CanPrimaryMessages tmp;
+            float r_angle;
+
+            sscanf(s,
+                   "%f,",
+                   &r_angle);
+
+            tmp.steeringencoder.angle =
+                (float)r_angle;
+            *size = (size_t)can_primary_byte_size_steeringencoder;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER, &tmp, data);
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM: {
             union CanPrimaryMessages tmp;
@@ -9626,6 +9796,18 @@ int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id) {
             return 4;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
             return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+            return 1;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
+            return 1;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             return 1;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
@@ -10185,6 +10367,44 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[1] = e_primary_float;
             fields_types[2] = e_primary_float;
             return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+            if (fields_types_size < 1)
+                return 0;
+            fields_types[0] = e_primary_steeringfsm_status;
+            return 1;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint16_t;
+            fields_types[1] = e_primary_uint16_t;
+            fields_types[2] = e_primary_uint16_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint32_t;
+            fields_types[1] = e_primary_uint32_t;
+            fields_types[2] = e_primary_uint8_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint16_t;
+            fields_types[1] = e_primary_uint16_t;
+            fields_types[2] = e_primary_uint16_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint32_t;
+            fields_types[1] = e_primary_uint32_t;
+            fields_types[2] = e_primary_uint8_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
+            if (fields_types_size < 1)
+                return 0;
+            fields_types[0] = e_primary_float;
+            return 1;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             if (fields_types_size < 1)
                 return 0;
@@ -11738,6 +11958,12 @@ bool primary_id_is_message(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSIONINFO:
@@ -15857,6 +16083,478 @@ int primary_coolingpowertemperature_fields_file(FILE *buffer) {
         "tsacout"
         ","
         "invertersout"
+
+    );
+}
+
+int primary_steeringfsm_to_string(struct CanPrimarySteeringfsm message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.status
+
+    );
+}
+
+int primary_steeringfsm_to_string_file(struct CanPrimarySteeringfsm message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.status
+
+    );
+}
+
+int primary_steeringfsm_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "status"
+
+    );
+}
+
+int primary_steeringfsm_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "status"
+
+    );
+}
+
+int primary_steeringversion_to_string(struct CanPrimarySteeringversion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_steeringversion_to_string_file(struct CanPrimarySteeringversion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_steeringversion_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_steeringversion_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_steeringversioninfo_to_string(struct CanPrimarySteeringversioninfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_steeringversioninfo_to_string_file(struct CanPrimarySteeringversioninfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_steeringversioninfo_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_steeringversioninfo_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_steeringlibcanversion_to_string(struct CanPrimarySteeringlibcanversion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_steeringlibcanversion_to_string_file(struct CanPrimarySteeringlibcanversion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_steeringlibcanversion_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_steeringlibcanversion_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_steeringlibcanversioninfo_to_string(struct CanPrimarySteeringlibcanversioninfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.generationtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_steeringlibcanversioninfo_to_string_file(struct CanPrimarySteeringlibcanversioninfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.generationtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_steeringlibcanversioninfo_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "generationtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_steeringlibcanversioninfo_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "generationtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_steeringencoder_to_string(struct CanPrimarySteeringencoder message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.angle
+
+    );
+}
+
+int primary_steeringencoder_to_string_file(struct CanPrimarySteeringencoder message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.angle
+
+    );
+}
+
+int primary_steeringencoder_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "angle"
+
+    );
+}
+
+int primary_steeringencoder_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "angle"
 
     );
 }
@@ -32845,6 +33543,18 @@ int primary_to_string_from_id(enum CanPrimaryMessageFrameId message_id, union Ca
             return primary_coolingcircuittemperature_to_string(messages->coolingcircuittemperature, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
             return primary_coolingpowertemperature_to_string(messages->coolingpowertemperature, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+            return primary_steeringfsm_to_string(messages->steeringfsm, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+            return primary_steeringversion_to_string(messages->steeringversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+            return primary_steeringversioninfo_to_string(messages->steeringversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+            return primary_steeringlibcanversion_to_string(messages->steeringlibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+            return primary_steeringlibcanversioninfo_to_string(messages->steeringlibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
+            return primary_steeringencoder_to_string(messages->steeringencoder, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             return primary_dasfrontfsm_to_string(messages->dasfrontfsm, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
@@ -33169,6 +33879,18 @@ int primary_to_string_file_from_id(enum CanPrimaryMessageFrameId message_id, uni
             return primary_coolingcircuittemperature_to_string_file(messages->coolingcircuittemperature, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
             return primary_coolingpowertemperature_to_string_file(messages->coolingpowertemperature, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+            return primary_steeringfsm_to_string_file(messages->steeringfsm, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+            return primary_steeringversion_to_string_file(messages->steeringversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+            return primary_steeringversioninfo_to_string_file(messages->steeringversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+            return primary_steeringlibcanversion_to_string_file(messages->steeringlibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+            return primary_steeringlibcanversioninfo_to_string_file(messages->steeringlibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
+            return primary_steeringencoder_to_string_file(messages->steeringencoder, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             return primary_dasfrontfsm_to_string_file(messages->dasfrontfsm, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
@@ -33493,6 +34215,18 @@ int primary_fields_file_from_id(enum CanPrimaryMessageFrameId message_id, FILE *
             return primary_coolingcircuittemperature_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
             return primary_coolingpowertemperature_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+            return primary_steeringfsm_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+            return primary_steeringversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+            return primary_steeringversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+            return primary_steeringlibcanversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+            return primary_steeringlibcanversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
+            return primary_steeringencoder_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             return primary_dasfrontfsm_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
@@ -33817,6 +34551,18 @@ int primary_fields_from_id(enum CanPrimaryMessageFrameId message_id, char *buffe
             return primary_coolingcircuittemperature_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
             return primary_coolingpowertemperature_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+            return primary_steeringfsm_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+            return primary_steeringversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+            return primary_steeringversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+            return primary_steeringlibcanversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+            return primary_steeringlibcanversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
+            return primary_steeringencoder_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             return primary_dasfrontfsm_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
@@ -34141,6 +34887,18 @@ int primary_message_name_from_id(enum CanPrimaryMessageFrameId message_id, char 
             return sprintf(buffer, "%s", "coolingcircuittemperature");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
             return sprintf(buffer, "%s", "coolingpowertemperature");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+            return sprintf(buffer, "%s", "steeringfsm");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+            return sprintf(buffer, "%s", "steeringversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+            return sprintf(buffer, "%s", "steeringversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+            return sprintf(buffer, "%s", "steeringlibcanversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+            return sprintf(buffer, "%s", "steeringlibcanversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
+            return sprintf(buffer, "%s", "steeringencoder");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             return sprintf(buffer, "%s", "dasfrontfsm");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:

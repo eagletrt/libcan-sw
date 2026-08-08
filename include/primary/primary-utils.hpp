@@ -379,6 +379,50 @@
 /* END */
 
 /* START */
+#define STEERINGFSM "STEERINGFSM"
+
+#define STEERINGFSM_STATUS "status"
+/* END */
+
+/* START */
+#define STEERINGVERSION "STEERINGVERSION"
+
+#define STEERINGVERSION_MAJOR "major"
+#define STEERINGVERSION_MINOR "minor"
+#define STEERINGVERSION_PATCH "patch"
+/* END */
+
+/* START */
+#define STEERINGVERSIONINFO "STEERINGVERSIONINFO"
+
+#define STEERINGVERSIONINFO_BUILDTIME "buildtime"
+#define STEERINGVERSIONINFO_COMMITHASH "commithash"
+#define STEERINGVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
+#define STEERINGLIBCANVERSION "STEERINGLIBCANVERSION"
+
+#define STEERINGLIBCANVERSION_MAJOR "major"
+#define STEERINGLIBCANVERSION_MINOR "minor"
+#define STEERINGLIBCANVERSION_PATCH "patch"
+/* END */
+
+/* START */
+#define STEERINGLIBCANVERSIONINFO "STEERINGLIBCANVERSIONINFO"
+
+#define STEERINGLIBCANVERSIONINFO_GENERATIONTIME "generationtime"
+#define STEERINGLIBCANVERSIONINFO_COMMITHASH "commithash"
+#define STEERINGLIBCANVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
+#define STEERINGENCODER "STEERINGENCODER"
+
+#define STEERINGENCODER_ANGLE "angle"
+/* END */
+
+/* START */
 #define DASFRONTFSM "DASFRONTFSM"
 
 #define DASFRONTFSM_STATUS "status"
@@ -2126,6 +2170,7 @@ enum primary_types_id {
     e_primary_lvacfsm_status,
     e_primary_steeringwheelfsm_status,
     e_primary_coolingfsm_status,
+    e_primary_steeringfsm_status,
     e_primary_dasfrontfsm_status,
     e_primary_ecufsm_vehiclestatus,
     e_primary_ecufsm_krakenstatus,
@@ -2248,6 +2293,14 @@ int primary_steeringwheelfsm_status_enum_to_string(enum CanPrimarySteeringwheelf
  * \return the written number of bytes, negative value on error
  */
 int primary_coolingfsm_status_enum_to_string(enum CanPrimaryCoolingfsmStatus value, char *buffer);
+
+/*!
+ * \brief parse enum fiels to a string
+ * \param[in] enum value to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringfsm_status_enum_to_string(enum CanPrimarySteeringfsmStatus value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -3776,6 +3829,198 @@ int primary_coolingpowertemperature_fields(char *buffer);
  * \return the written number of bytes, negative value on error
  */
 int primary_coolingpowertemperature_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringfsm_to_string(struct CanPrimarySteeringfsm *message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringfsm_to_string_file(struct CanPrimarySteeringfsm *message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringfsm_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringfsm_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringversion_to_string(struct CanPrimarySteeringversion *message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringversion_to_string_file(struct CanPrimarySteeringversion *message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringversion_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringversion_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringversioninfo_to_string(struct CanPrimarySteeringversioninfo *message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringversioninfo_to_string_file(struct CanPrimarySteeringversioninfo *message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringversioninfo_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringlibcanversion_to_string(struct CanPrimarySteeringlibcanversion *message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringlibcanversion_to_string_file(struct CanPrimarySteeringlibcanversion *message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringlibcanversion_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringlibcanversion_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringlibcanversioninfo_to_string(struct CanPrimarySteeringlibcanversioninfo *message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringlibcanversioninfo_to_string_file(struct CanPrimarySteeringlibcanversioninfo *message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringlibcanversioninfo_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringlibcanversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringencoder_to_string(struct CanPrimarySteeringencoder *message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringencoder_to_string_file(struct CanPrimarySteeringencoder *message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringencoder_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringencoder_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 

@@ -166,6 +166,20 @@
 #define PRIMARY_COOLINGPOWERTEMPERATURE_TSACIN_MIN (-50.0f)
 #define PRIMARY_COOLINGPOWERTEMPERATURE_TSACOUT_MIN (-50.0f)
 #define PRIMARY_COOLINGPOWERTEMPERATURE_INVERTERSOUT_MIN (-50.0f)
+#define PRIMARY_STEERINGFSM_STATUS_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_STEERINGVERSION_MAJOR_MIN (PRIMARY_UINT16_ZERO)
+#define PRIMARY_STEERINGVERSION_MINOR_MIN (PRIMARY_UINT16_ZERO)
+#define PRIMARY_STEERINGVERSION_PATCH_MIN (PRIMARY_UINT16_ZERO)
+#define PRIMARY_STEERINGVERSIONINFO_BUILDTIME_MIN (PRIMARY_UINT32_ZERO)
+#define PRIMARY_STEERINGVERSIONINFO_COMMITHASH_MIN (PRIMARY_UINT32_ZERO)
+#define PRIMARY_STEERINGVERSIONINFO_DIRTY_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_STEERINGLIBCANVERSION_MAJOR_MIN (PRIMARY_UINT16_ZERO)
+#define PRIMARY_STEERINGLIBCANVERSION_MINOR_MIN (PRIMARY_UINT16_ZERO)
+#define PRIMARY_STEERINGLIBCANVERSION_PATCH_MIN (PRIMARY_UINT16_ZERO)
+#define PRIMARY_STEERINGLIBCANVERSIONINFO_GENERATIONTIME_MIN (PRIMARY_UINT32_ZERO)
+#define PRIMARY_STEERINGLIBCANVERSIONINFO_COMMITHASH_MIN (PRIMARY_UINT32_ZERO)
+#define PRIMARY_STEERINGLIBCANVERSIONINFO_DIRTY_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_STEERINGENCODER_ANGLE_MIN (-2.1f)
 #define PRIMARY_DASFRONTFSM_STATUS_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_DASFRONTVERSION_MAJOR_MIN (PRIMARY_UINT16_ZERO)
 #define PRIMARY_DASFRONTVERSION_MINOR_MIN (PRIMARY_UINT16_ZERO)
@@ -5530,6 +5544,588 @@ TEST(TestCanPrimaryCoolingpowertemperature, CheckTimestampDownsampled) {
     EXPECT_TRUE(msg_signals[COOLINGPOWERTEMPERATURE_TSACIN].empty());
     EXPECT_TRUE(msg_signals[COOLINGPOWERTEMPERATURE_TSACOUT].empty());
     EXPECT_TRUE(msg_signals[COOLINGPOWERTEMPERATURE_INVERTERSOUT].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringfsm, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGFSM];
+    message_signals &msg_signals = net_signals[STEERINGFSM];
+    message_strings &msg_strings = net_strings[STEERINGFSM];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringfsm.status = PRIMARY_STEERINGFSM_STATUS_MIN;
+    messages->steeringfsm.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    std::string str_status = msg_strings[STEERINGFSM_STATUS].back();
+    uint8_t status = msg_enums[STEERINGFSM_STATUS].back();
+
+    primary_steeringfsm_status_enum_to_string((CanPrimarySteeringfsmStatus)(messages->steeringfsm.status), buffer);
+    EXPECT_STREQ(str_status.c_str(), buffer);
+    EXPECT_EQ(messages->steeringfsm.status, status);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->steeringfsm.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringfsm, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGFSM];
+    message_signals &msg_signals = net_signals[STEERINGFSM];
+    message_strings &msg_strings = net_strings[STEERINGFSM];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringfsm.status = PRIMARY_STEERINGFSM_STATUS_MIN;
+    messages->steeringfsm.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_enums[STEERINGFSM_STATUS].empty());
+    EXPECT_TRUE(msg_strings[STEERINGFSM_STATUS].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringfsm, TestCanPrimarySteeringfsmStatusVal0) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGFSM];
+    message_signals &msg_signals = net_signals[STEERINGFSM];
+    message_strings &msg_strings = net_strings[STEERINGFSM];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+
+    messages->steeringfsm.status = CAN_PRIMARY_STEERINGFSM_STATUS_INIT;
+    messages->steeringfsm.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+
+    std::string str_status = msg_strings[STEERINGFSM_STATUS].back();
+
+    uint8_t status = msg_enums[STEERINGFSM_STATUS].back();
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+
+    primary_steeringfsm_status_enum_to_string((CanPrimarySteeringfsmStatus)(messages->steeringfsm.status), buffer);
+    EXPECT_STREQ(str_status.c_str(), buffer);
+    EXPECT_EQ(messages->steeringfsm.status, status);
+    EXPECT_EQ(messages->steeringfsm.timestamp, timestamp);
+
+    delete messages;
+}
+TEST(TestCanPrimarySteeringfsm, TestCanPrimarySteeringfsmStatusVal1) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGFSM];
+    message_signals &msg_signals = net_signals[STEERINGFSM];
+    message_strings &msg_strings = net_strings[STEERINGFSM];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+
+    messages->steeringfsm.status = CAN_PRIMARY_STEERINGFSM_STATUS_IDLE;
+    messages->steeringfsm.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+
+    std::string str_status = msg_strings[STEERINGFSM_STATUS].back();
+
+    uint8_t status = msg_enums[STEERINGFSM_STATUS].back();
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+
+    primary_steeringfsm_status_enum_to_string((CanPrimarySteeringfsmStatus)(messages->steeringfsm.status), buffer);
+    EXPECT_STREQ(str_status.c_str(), buffer);
+    EXPECT_EQ(messages->steeringfsm.status, status);
+    EXPECT_EQ(messages->steeringfsm.timestamp, timestamp);
+
+    delete messages;
+}
+TEST(TestCanPrimarySteeringfsm, TestCanPrimarySteeringfsmStatusVal2) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGFSM];
+    message_signals &msg_signals = net_signals[STEERINGFSM];
+    message_strings &msg_strings = net_strings[STEERINGFSM];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+
+    messages->steeringfsm.status = CAN_PRIMARY_STEERINGFSM_STATUS_ERROR;
+    messages->steeringfsm.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+
+    std::string str_status = msg_strings[STEERINGFSM_STATUS].back();
+
+    uint8_t status = msg_enums[STEERINGFSM_STATUS].back();
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+
+    primary_steeringfsm_status_enum_to_string((CanPrimarySteeringfsmStatus)(messages->steeringfsm.status), buffer);
+    EXPECT_STREQ(str_status.c_str(), buffer);
+    EXPECT_EQ(messages->steeringfsm.status, status);
+    EXPECT_EQ(messages->steeringfsm.timestamp, timestamp);
+
+    delete messages;
+}
+TEST(TestCanPrimarySteeringfsm, TestCanPrimarySteeringfsmStatusVal3) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGFSM];
+    message_signals &msg_signals = net_signals[STEERINGFSM];
+    message_strings &msg_strings = net_strings[STEERINGFSM];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+
+    messages->steeringfsm.status = CAN_PRIMARY_STEERINGFSM_STATUS_FLASH;
+    messages->steeringfsm.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+
+    std::string str_status = msg_strings[STEERINGFSM_STATUS].back();
+
+    uint8_t status = msg_enums[STEERINGFSM_STATUS].back();
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+
+    primary_steeringfsm_status_enum_to_string((CanPrimarySteeringfsmStatus)(messages->steeringfsm.status), buffer);
+    EXPECT_STREQ(str_status.c_str(), buffer);
+    EXPECT_EQ(messages->steeringfsm.status, status);
+    EXPECT_EQ(messages->steeringfsm.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringversion, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGVERSION];
+    message_signals &msg_signals = net_signals[STEERINGVERSION];
+    message_strings &msg_strings = net_strings[STEERINGVERSION];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringversion.major = PRIMARY_STEERINGVERSION_MAJOR_MIN;
+    messages->steeringversion.minor = PRIMARY_STEERINGVERSION_MINOR_MIN;
+    messages->steeringversion.patch = PRIMARY_STEERINGVERSION_PATCH_MIN;
+    messages->steeringversion.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint16_t major = msg_signals[STEERINGVERSION_MAJOR].back();
+    EXPECT_EQ(messages->steeringversion.major, major);
+    uint16_t minor = msg_signals[STEERINGVERSION_MINOR].back();
+    EXPECT_EQ(messages->steeringversion.minor, minor);
+    uint16_t patch = msg_signals[STEERINGVERSION_PATCH].back();
+    EXPECT_EQ(messages->steeringversion.patch, patch);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->steeringversion.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringversion, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGVERSION];
+    message_signals &msg_signals = net_signals[STEERINGVERSION];
+    message_strings &msg_strings = net_strings[STEERINGVERSION];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringversion.major = PRIMARY_STEERINGVERSION_MAJOR_MIN;
+    messages->steeringversion.minor = PRIMARY_STEERINGVERSION_MINOR_MIN;
+    messages->steeringversion.patch = PRIMARY_STEERINGVERSION_PATCH_MIN;
+    messages->steeringversion.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[STEERINGVERSION_MAJOR].empty());
+    EXPECT_TRUE(msg_signals[STEERINGVERSION_MINOR].empty());
+    EXPECT_TRUE(msg_signals[STEERINGVERSION_PATCH].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringversioninfo, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGVERSIONINFO];
+    message_signals &msg_signals = net_signals[STEERINGVERSIONINFO];
+    message_strings &msg_strings = net_strings[STEERINGVERSIONINFO];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringversioninfo.buildtime = PRIMARY_STEERINGVERSIONINFO_BUILDTIME_MIN;
+    messages->steeringversioninfo.commithash = PRIMARY_STEERINGVERSIONINFO_COMMITHASH_MIN;
+    messages->steeringversioninfo.dirty = PRIMARY_STEERINGVERSIONINFO_DIRTY_MIN;
+    messages->steeringversioninfo.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint32_t buildtime = msg_signals[STEERINGVERSIONINFO_BUILDTIME].back();
+    EXPECT_EQ(messages->steeringversioninfo.buildtime, buildtime);
+    uint32_t commithash = msg_signals[STEERINGVERSIONINFO_COMMITHASH].back();
+    EXPECT_EQ(messages->steeringversioninfo.commithash, commithash);
+    uint8_t dirty = msg_signals[STEERINGVERSIONINFO_DIRTY].back();
+    EXPECT_EQ(messages->steeringversioninfo.dirty, dirty);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->steeringversioninfo.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringversioninfo, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGVERSIONINFO];
+    message_signals &msg_signals = net_signals[STEERINGVERSIONINFO];
+    message_strings &msg_strings = net_strings[STEERINGVERSIONINFO];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringversioninfo.buildtime = PRIMARY_STEERINGVERSIONINFO_BUILDTIME_MIN;
+    messages->steeringversioninfo.commithash = PRIMARY_STEERINGVERSIONINFO_COMMITHASH_MIN;
+    messages->steeringversioninfo.dirty = PRIMARY_STEERINGVERSIONINFO_DIRTY_MIN;
+    messages->steeringversioninfo.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[STEERINGVERSIONINFO_BUILDTIME].empty());
+    EXPECT_TRUE(msg_signals[STEERINGVERSIONINFO_COMMITHASH].empty());
+    EXPECT_TRUE(msg_signals[STEERINGVERSIONINFO_DIRTY].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringlibcanversion, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGLIBCANVERSION];
+    message_signals &msg_signals = net_signals[STEERINGLIBCANVERSION];
+    message_strings &msg_strings = net_strings[STEERINGLIBCANVERSION];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringlibcanversion.major = PRIMARY_STEERINGLIBCANVERSION_MAJOR_MIN;
+    messages->steeringlibcanversion.minor = PRIMARY_STEERINGLIBCANVERSION_MINOR_MIN;
+    messages->steeringlibcanversion.patch = PRIMARY_STEERINGLIBCANVERSION_PATCH_MIN;
+    messages->steeringlibcanversion.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint16_t major = msg_signals[STEERINGLIBCANVERSION_MAJOR].back();
+    EXPECT_EQ(messages->steeringlibcanversion.major, major);
+    uint16_t minor = msg_signals[STEERINGLIBCANVERSION_MINOR].back();
+    EXPECT_EQ(messages->steeringlibcanversion.minor, minor);
+    uint16_t patch = msg_signals[STEERINGLIBCANVERSION_PATCH].back();
+    EXPECT_EQ(messages->steeringlibcanversion.patch, patch);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->steeringlibcanversion.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringlibcanversion, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGLIBCANVERSION];
+    message_signals &msg_signals = net_signals[STEERINGLIBCANVERSION];
+    message_strings &msg_strings = net_strings[STEERINGLIBCANVERSION];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringlibcanversion.major = PRIMARY_STEERINGLIBCANVERSION_MAJOR_MIN;
+    messages->steeringlibcanversion.minor = PRIMARY_STEERINGLIBCANVERSION_MINOR_MIN;
+    messages->steeringlibcanversion.patch = PRIMARY_STEERINGLIBCANVERSION_PATCH_MIN;
+    messages->steeringlibcanversion.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[STEERINGLIBCANVERSION_MAJOR].empty());
+    EXPECT_TRUE(msg_signals[STEERINGLIBCANVERSION_MINOR].empty());
+    EXPECT_TRUE(msg_signals[STEERINGLIBCANVERSION_PATCH].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringlibcanversioninfo, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGLIBCANVERSIONINFO];
+    message_signals &msg_signals = net_signals[STEERINGLIBCANVERSIONINFO];
+    message_strings &msg_strings = net_strings[STEERINGLIBCANVERSIONINFO];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringlibcanversioninfo.generationtime = PRIMARY_STEERINGLIBCANVERSIONINFO_GENERATIONTIME_MIN;
+    messages->steeringlibcanversioninfo.commithash = PRIMARY_STEERINGLIBCANVERSIONINFO_COMMITHASH_MIN;
+    messages->steeringlibcanversioninfo.dirty = PRIMARY_STEERINGLIBCANVERSIONINFO_DIRTY_MIN;
+    messages->steeringlibcanversioninfo.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint32_t generationtime = msg_signals[STEERINGLIBCANVERSIONINFO_GENERATIONTIME].back();
+    EXPECT_EQ(messages->steeringlibcanversioninfo.generationtime, generationtime);
+    uint32_t commithash = msg_signals[STEERINGLIBCANVERSIONINFO_COMMITHASH].back();
+    EXPECT_EQ(messages->steeringlibcanversioninfo.commithash, commithash);
+    uint8_t dirty = msg_signals[STEERINGLIBCANVERSIONINFO_DIRTY].back();
+    EXPECT_EQ(messages->steeringlibcanversioninfo.dirty, dirty);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->steeringlibcanversioninfo.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringlibcanversioninfo, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGLIBCANVERSIONINFO];
+    message_signals &msg_signals = net_signals[STEERINGLIBCANVERSIONINFO];
+    message_strings &msg_strings = net_strings[STEERINGLIBCANVERSIONINFO];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringlibcanversioninfo.generationtime = PRIMARY_STEERINGLIBCANVERSIONINFO_GENERATIONTIME_MIN;
+    messages->steeringlibcanversioninfo.commithash = PRIMARY_STEERINGLIBCANVERSIONINFO_COMMITHASH_MIN;
+    messages->steeringlibcanversioninfo.dirty = PRIMARY_STEERINGLIBCANVERSIONINFO_DIRTY_MIN;
+    messages->steeringlibcanversioninfo.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[STEERINGLIBCANVERSIONINFO_GENERATIONTIME].empty());
+    EXPECT_TRUE(msg_signals[STEERINGLIBCANVERSIONINFO_COMMITHASH].empty());
+    EXPECT_TRUE(msg_signals[STEERINGLIBCANVERSIONINFO_DIRTY].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringencoder, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGENCODER];
+    message_signals &msg_signals = net_signals[STEERINGENCODER];
+    message_strings &msg_strings = net_strings[STEERINGENCODER];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringencoder.angle = PRIMARY_STEERINGENCODER_ANGLE_MIN;
+    messages->steeringencoder.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    float angle = msg_signals[STEERINGENCODER_ANGLE].back();
+    EXPECT_EQ(messages->steeringencoder.angle, angle);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->steeringencoder.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringencoder, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGENCODER];
+    message_signals &msg_signals = net_signals[STEERINGENCODER];
+    message_strings &msg_strings = net_strings[STEERINGENCODER];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringencoder.angle = PRIMARY_STEERINGENCODER_ANGLE_MIN;
+    messages->steeringencoder.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[STEERINGENCODER_ANGLE].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
 
     delete messages;

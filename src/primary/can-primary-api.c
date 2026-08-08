@@ -65,6 +65,12 @@ bool can_primary_api_id_is_valid(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSIONINFO:
@@ -289,6 +295,18 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_COOLINGCIRCUITTEMPERATURE;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
             return CAN_PRIMARY_MESSAGE_INDEX_COOLINGPOWERTEMPERATURE;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+            return CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+            return CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSION;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+            return CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSIONINFO;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+            return CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSION;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+            return CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
+            return CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             return CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFSM;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
@@ -617,6 +635,18 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE;
         case CAN_PRIMARY_MESSAGE_INDEX_COOLINGPOWERTEMPERATURE:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE;
+        case CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM;
+        case CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSION:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION;
+        case CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSIONINFO:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO;
+        case CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSION:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION;
+        case CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO;
+        case CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER;
         case CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFSM:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM;
         case CAN_PRIMARY_MESSAGE_INDEX_DASFRONTVERSION:
@@ -1646,6 +1676,17 @@ EAGLETRT_STATIC_INLINE uint16_t
 prv_coolingpowertemperature_invertersout_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
     return (uint16_t)roundf(clamped / 0.1f);
+}
+/*!
+ * \brief Encode angle signal from SteeringEncoder message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_steeringencoder_angle_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, -2.1f, 2.1f);
+    return (uint16_t)roundf(clamped / 0.001f);
 }
 /*!
  * \brief Encode heave signal from SuspensionFront message
@@ -8563,6 +8604,17 @@ prv_coolingpowertemperature_invertersout_decode(uint16_t raw) {
 }
 
 /*!
+ * \brief Decode angle signal from SteeringEncoder message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_steeringencoder_angle_decode(uint16_t raw) {
+    return (float)raw * 0.001f;
+}
+
+/*!
  * \brief Decode heave signal from SuspensionFront message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
@@ -15353,6 +15405,76 @@ int can_primary_api_serialize_from_id(
             return can_primary_byte_size_coolingpowertemperature;
         }
 
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM: {
+
+            memset(dst_p, 0, 1);
+            dst_p[0] |= int_pack_left_shift_u8(data->steeringfsm.status, 0u, 0x03U);
+            return can_primary_byte_size_steeringfsm;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION: {
+
+            memset(dst_p, 0, 6);
+            dst_p[0] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->steeringversion.major, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->steeringversion.major, (uint16_t)(65535)), 8u, 0xffU);
+            dst_p[2] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->steeringversion.minor, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->steeringversion.minor, (uint16_t)(65535)), 8u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->steeringversion.patch, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->steeringversion.patch, (uint16_t)(65535)), 8u, 0xffU);
+            return can_primary_byte_size_steeringversion;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO: {
+
+            memset(dst_p, 0, 8);
+            dst_p[0] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->steeringversioninfo.buildtime, (uint32_t)(4294967295)), 0u, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->steeringversioninfo.buildtime, (uint32_t)(4294967295)), 8u, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->steeringversioninfo.buildtime, (uint32_t)(4294967295)), 16u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->steeringversioninfo.buildtime, (uint32_t)(4294967295)), 24u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->steeringversioninfo.commithash, (uint32_t)(268435455)), 0u, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->steeringversioninfo.commithash, (uint32_t)(268435455)), 8u, 0xffU);
+            dst_p[6] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->steeringversioninfo.commithash, (uint32_t)(268435455)), 16u, 0xffU);
+            dst_p[7] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->steeringversioninfo.commithash, (uint32_t)(268435455)), 24u, 0x0fU);
+            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->steeringversioninfo.dirty, (uint8_t)(1)), 4u, 0x10U);
+            return can_primary_byte_size_steeringversioninfo;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION: {
+
+            memset(dst_p, 0, 6);
+            dst_p[0] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->steeringlibcanversion.major, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->steeringlibcanversion.major, (uint16_t)(65535)), 8u, 0xffU);
+            dst_p[2] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->steeringlibcanversion.minor, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->steeringlibcanversion.minor, (uint16_t)(65535)), 8u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u16(EAGLETRT_API_MIN(data->steeringlibcanversion.patch, (uint16_t)(65535)), 0u, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u16(EAGLETRT_API_MIN(data->steeringlibcanversion.patch, (uint16_t)(65535)), 8u, 0xffU);
+            return can_primary_byte_size_steeringlibcanversion;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO: {
+
+            memset(dst_p, 0, 8);
+            dst_p[0] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->steeringlibcanversioninfo.generationtime, (uint32_t)(4294967295)), 0u, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->steeringlibcanversioninfo.generationtime, (uint32_t)(4294967295)), 8u, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->steeringlibcanversioninfo.generationtime, (uint32_t)(4294967295)), 16u, 0xffU);
+            dst_p[3] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->steeringlibcanversioninfo.generationtime, (uint32_t)(4294967295)), 24u, 0xffU);
+            dst_p[4] |= int_pack_left_shift_u32(EAGLETRT_API_MIN(data->steeringlibcanversioninfo.commithash, (uint32_t)(268435455)), 0u, 0xffU);
+            dst_p[5] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->steeringlibcanversioninfo.commithash, (uint32_t)(268435455)), 8u, 0xffU);
+            dst_p[6] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->steeringlibcanversioninfo.commithash, (uint32_t)(268435455)), 16u, 0xffU);
+            dst_p[7] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->steeringlibcanversioninfo.commithash, (uint32_t)(268435455)), 24u, 0x0fU);
+            dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->steeringlibcanversioninfo.dirty, (uint8_t)(1)), 4u, 0x10U);
+            return can_primary_byte_size_steeringlibcanversioninfo;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER: {
+            uint16_t angle = prv_steeringencoder_angle_encode(data->steeringencoder.angle);
+
+            memset(dst_p, 0, 2);
+            dst_p[0] |= int_pack_left_shift_u16(angle, 0U, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u16(angle, 8U, 0x1fU);
+            return can_primary_byte_size_steeringencoder;
+        }
+
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM: {
 
             memset(dst_p, 0, 1);
@@ -19616,6 +19738,77 @@ int can_primary_api_deserialize_from_id(
             dst_p->coolingpowertemperature.invertersout = prv_coolingpowertemperature_invertersout_decode(invertersout_raw);
 #ifdef LIBCAN_TIMESTAMP
             dst_p->coolingpowertemperature.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM: {
+            dst_p->steeringfsm.status = int_unpack_right_shift_u8(data[0], 0U, 0x03U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->steeringfsm.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION: {
+            dst_p->steeringversion.major = int_unpack_right_shift_u16(data[0], 0U, 0xffU);
+            dst_p->steeringversion.major |= int_unpack_left_shift_u16(data[1], 8U, 0xffU);
+            dst_p->steeringversion.minor = int_unpack_right_shift_u16(data[2], 0U, 0xffU);
+            dst_p->steeringversion.minor |= int_unpack_left_shift_u16(data[3], 8U, 0xffU);
+            dst_p->steeringversion.patch = int_unpack_right_shift_u16(data[4], 0U, 0xffU);
+            dst_p->steeringversion.patch |= int_unpack_left_shift_u16(data[5], 8U, 0xffU);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->steeringversion.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO: {
+            dst_p->steeringversioninfo.buildtime = int_unpack_right_shift_u32(data[0], 0U, 0xffU);
+            dst_p->steeringversioninfo.buildtime |= int_unpack_left_shift_u32(data[1], 8U, 0xffU);
+            dst_p->steeringversioninfo.buildtime |= int_unpack_left_shift_u32(data[2], 16U, 0xffU);
+            dst_p->steeringversioninfo.buildtime |= int_unpack_left_shift_u32(data[3], 24U, 0xffU);
+            dst_p->steeringversioninfo.commithash = int_unpack_right_shift_u32(data[4], 0U, 0xffU);
+            dst_p->steeringversioninfo.commithash |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
+            dst_p->steeringversioninfo.commithash |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
+            dst_p->steeringversioninfo.commithash |= int_unpack_left_shift_u32(data[7], 24U, 0x0fU);
+            dst_p->steeringversioninfo.dirty = int_unpack_right_shift_u8(data[7], 4U, 0x10U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->steeringversioninfo.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION: {
+            dst_p->steeringlibcanversion.major = int_unpack_right_shift_u16(data[0], 0U, 0xffU);
+            dst_p->steeringlibcanversion.major |= int_unpack_left_shift_u16(data[1], 8U, 0xffU);
+            dst_p->steeringlibcanversion.minor = int_unpack_right_shift_u16(data[2], 0U, 0xffU);
+            dst_p->steeringlibcanversion.minor |= int_unpack_left_shift_u16(data[3], 8U, 0xffU);
+            dst_p->steeringlibcanversion.patch = int_unpack_right_shift_u16(data[4], 0U, 0xffU);
+            dst_p->steeringlibcanversion.patch |= int_unpack_left_shift_u16(data[5], 8U, 0xffU);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->steeringlibcanversion.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO: {
+            dst_p->steeringlibcanversioninfo.generationtime = int_unpack_right_shift_u32(data[0], 0U, 0xffU);
+            dst_p->steeringlibcanversioninfo.generationtime |= int_unpack_left_shift_u32(data[1], 8U, 0xffU);
+            dst_p->steeringlibcanversioninfo.generationtime |= int_unpack_left_shift_u32(data[2], 16U, 0xffU);
+            dst_p->steeringlibcanversioninfo.generationtime |= int_unpack_left_shift_u32(data[3], 24U, 0xffU);
+            dst_p->steeringlibcanversioninfo.commithash = int_unpack_right_shift_u32(data[4], 0U, 0xffU);
+            dst_p->steeringlibcanversioninfo.commithash |= int_unpack_left_shift_u32(data[5], 8U, 0xffU);
+            dst_p->steeringlibcanversioninfo.commithash |= int_unpack_left_shift_u32(data[6], 16U, 0xffU);
+            dst_p->steeringlibcanversioninfo.commithash |= int_unpack_left_shift_u32(data[7], 24U, 0x0fU);
+            dst_p->steeringlibcanversioninfo.dirty = int_unpack_right_shift_u8(data[7], 4U, 0x10U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->steeringlibcanversioninfo.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER: {
+            uint16_t angle_raw = {};
+            angle_raw |= int_unpack_right_shift_u16(data[0], 0U, 0xffU);
+            angle_raw |= int_unpack_left_shift_u16(data[1], 8U, 0x1fU);
+            dst_p->steeringencoder.angle = prv_steeringencoder_angle_decode(angle_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->steeringencoder.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }

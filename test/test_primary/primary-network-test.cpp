@@ -163,6 +163,20 @@
 #define PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_TSACIN_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_TSACOUT_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_INVERTERSOUT_MIN (-50.0f)
+#define PRIMARY_NETWORK_TEST_STEERINGFSM_STATUS_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_STEERINGVERSION_MAJOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
+#define PRIMARY_NETWORK_TEST_STEERINGVERSION_MINOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
+#define PRIMARY_NETWORK_TEST_STEERINGVERSION_PATCH_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
+#define PRIMARY_NETWORK_TEST_STEERINGVERSIONINFO_BUILDTIME_MIN (PRIMARY_NETWORK_TEST_UINT32_ZERO)
+#define PRIMARY_NETWORK_TEST_STEERINGVERSIONINFO_COMMITHASH_MIN (PRIMARY_NETWORK_TEST_UINT32_ZERO)
+#define PRIMARY_NETWORK_TEST_STEERINGVERSIONINFO_DIRTY_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSION_MAJOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
+#define PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSION_MINOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
+#define PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSION_PATCH_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
+#define PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSIONINFO_GENERATIONTIME_MIN (PRIMARY_NETWORK_TEST_UINT32_ZERO)
+#define PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSIONINFO_COMMITHASH_MIN (PRIMARY_NETWORK_TEST_UINT32_ZERO)
+#define PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSIONINFO_DIRTY_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_MIN (-2.1f)
 #define PRIMARY_NETWORK_TEST_DASFRONTFSM_STATUS_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_DASFRONTVERSION_MAJOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
 #define PRIMARY_NETWORK_TEST_DASFRONTVERSION_MINOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
@@ -1344,6 +1358,20 @@
 #define PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_TSACIN_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_TSACOUT_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_INVERTERSOUT_MAX (125.0f)
+#define PRIMARY_NETWORK_TEST_STEERINGFSM_STATUS_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_STEERINGVERSION_MAJOR_MAX (static_cast<uint16_t>(65535))
+#define PRIMARY_NETWORK_TEST_STEERINGVERSION_MINOR_MAX (static_cast<uint16_t>(65535))
+#define PRIMARY_NETWORK_TEST_STEERINGVERSION_PATCH_MAX (static_cast<uint16_t>(65535))
+#define PRIMARY_NETWORK_TEST_STEERINGVERSIONINFO_BUILDTIME_MAX (static_cast<uint32_t>(4294967295))
+#define PRIMARY_NETWORK_TEST_STEERINGVERSIONINFO_COMMITHASH_MAX (static_cast<uint32_t>(268435455))
+#define PRIMARY_NETWORK_TEST_STEERINGVERSIONINFO_DIRTY_MAX (static_cast<uint8_t>(1))
+#define PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSION_MAJOR_MAX (static_cast<uint16_t>(65535))
+#define PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSION_MINOR_MAX (static_cast<uint16_t>(65535))
+#define PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSION_PATCH_MAX (static_cast<uint16_t>(65535))
+#define PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSIONINFO_GENERATIONTIME_MAX (static_cast<uint32_t>(4294967295))
+#define PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSIONINFO_COMMITHASH_MAX (static_cast<uint32_t>(268435455))
+#define PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSIONINFO_DIRTY_MAX (static_cast<uint8_t>(1))
+#define PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_MAX (2.1f)
 #define PRIMARY_NETWORK_TEST_DASFRONTFSM_STATUS_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_DASFRONTVERSION_MAJOR_MAX (static_cast<uint16_t>(65535))
 #define PRIMARY_NETWORK_TEST_DASFRONTVERSION_MINOR_MAX (static_cast<uint16_t>(65535))
@@ -2451,6 +2479,7 @@
 #define PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_TSACIN_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_TSACOUT_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_INVERTERSOUT_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_TOLERANCE (0.00101f)
 #define PRIMARY_NETWORK_TEST_SUSPENSIONFRONT_HEAVE_TOLERANCE (0.0101f)
 #define PRIMARY_NETWORK_TEST_SUSPENSIONFRONT_ROLL_TOLERANCE (0.0101f)
 #define PRIMARY_NETWORK_TEST_DASSHUTDOWN_MUSHROOMRIGHT_TOLERANCE (0.0303f)
@@ -3185,6 +3214,30 @@ TEST(PrimaryNetworkTestIdIsValidTest,
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE)));
 }
 TEST(PrimaryNetworkTestIdIsValidTest,
+     SteeringfsmIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     SteeringversionIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     SteeringversioninfoIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     SteeringlibcanversionIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     SteeringlibcanversioninfoIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     SteeringencoderIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
      DasfrontfsmIdTest) {
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM)));
 }
@@ -3820,6 +3873,30 @@ TEST(PrimaryNetworkTestIndexIsValidTest,
 TEST(PrimaryNetworkTestIndexIsValidTest,
      CoolingpowertemperatureIndexTest) {
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_COOLINGPOWERTEMPERATURE));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     SteeringfsmIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     SteeringversionIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSION));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     SteeringversioninfoIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSIONINFO));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     SteeringlibcanversionIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSION));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     SteeringlibcanversioninfoIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     SteeringencoderIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER));
 }
 TEST(PrimaryNetworkTestIndexIsValidTest,
      DasfrontfsmIndexTest) {
@@ -4505,6 +4582,36 @@ TEST(PrimaryNetworkTestIndexFromIdTest,
      CoolingpowertemperatureIdTest) {
     EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE)),
               CAN_PRIMARY_MESSAGE_INDEX_COOLINGPOWERTEMPERATURE);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     SteeringfsmIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM)),
+              CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     SteeringversionIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION)),
+              CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSION);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     SteeringversioninfoIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO)),
+              CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSIONINFO);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     SteeringlibcanversionIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION)),
+              CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSION);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     SteeringlibcanversioninfoIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO)),
+              CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     SteeringencoderIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER)),
+              CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER);
 }
 TEST(PrimaryNetworkTestIndexFromIdTest,
      DasfrontfsmIdTest) {
@@ -5301,6 +5408,36 @@ TEST(PrimaryNetworkTestIdFromIndexTest,
      CoolingpowertemperatureIndexTest) {
     EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGPOWERTEMPERATURE),
               CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     SteeringfsmIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     SteeringversionIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSION),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     SteeringversioninfoIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSIONINFO),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     SteeringlibcanversionIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSION),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     SteeringlibcanversioninfoIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     SteeringencoderIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER);
 }
 TEST(PrimaryNetworkTestIdFromIndexTest,
      DasfrontfsmIndexTest) {
@@ -7610,6 +7747,36 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
     EXPECT_NEAR(prv_coolingpowertemperature_invertersout_decode(prv_coolingpowertemperature_invertersout_encode(37.5f)),
                 37.5f,
                 PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_INVERTERSOUT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     SteeringencoderAngleEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_steeringencoder_angle_decode(prv_steeringencoder_angle_encode(PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_MIN)),
+                PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_MIN,
+                PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     SteeringencoderAngleEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_steeringencoder_angle_decode(prv_steeringencoder_angle_encode(PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_MAX)),
+                PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_MAX,
+                PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     SteeringencoderAngleEncodeDecodeUnderflowTest) {
+    EXPECT_NEAR(prv_steeringencoder_angle_decode(prv_steeringencoder_angle_encode(PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_MIN - 0.001f)),
+                PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_MIN,
+                PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     SteeringencoderAngleEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_steeringencoder_angle_decode(prv_steeringencoder_angle_encode(PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_MAX + 0.001f)),
+                PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_MAX,
+                PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     SteeringencoderAngleEncodeDecodeMiddleValueTest) {
+    EXPECT_NEAR(prv_steeringencoder_angle_decode(prv_steeringencoder_angle_encode(0.0f)),
+                0.0f,
+                PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      SuspensionfrontHeaveEncodeDecodeMinimumTest) {
@@ -28379,6 +28546,554 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     EXPECT_NEAR(u1->coolingpowertemperature.invertersout,
                 u2->coolingpowertemperature.invertersout,
                 PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_INVERTERSOUT_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringfsmMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steeringfsm.status =
+        PRIMARY_NETWORK_TEST_STEERINGFSM_STATUS_MIN;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM, dst_p, u2);
+    EXPECT_EQ(u1->steeringfsm.status,
+              u2->steeringfsm.status);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringfsmMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steeringfsm.status =
+        PRIMARY_NETWORK_TEST_STEERINGFSM_STATUS_MAX;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM, dst_p, u2);
+    EXPECT_EQ(u1->steeringfsm.status,
+              u2->steeringfsm.status);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringfsmUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringfsmOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringfsmMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringversionMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steeringversion.major =
+        PRIMARY_NETWORK_TEST_STEERINGVERSION_MAJOR_MIN;
+    u1->steeringversion.minor =
+        PRIMARY_NETWORK_TEST_STEERINGVERSION_MINOR_MIN;
+    u1->steeringversion.patch =
+        PRIMARY_NETWORK_TEST_STEERINGVERSION_PATCH_MIN;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSION, dst_p, u2);
+    EXPECT_EQ(u1->steeringversion.major,
+              u2->steeringversion.major);
+    EXPECT_EQ(u1->steeringversion.minor,
+              u2->steeringversion.minor);
+    EXPECT_EQ(u1->steeringversion.patch,
+              u2->steeringversion.patch);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringversionMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steeringversion.major =
+        PRIMARY_NETWORK_TEST_STEERINGVERSION_MAJOR_MAX;
+    u1->steeringversion.minor =
+        PRIMARY_NETWORK_TEST_STEERINGVERSION_MINOR_MAX;
+    u1->steeringversion.patch =
+        PRIMARY_NETWORK_TEST_STEERINGVERSION_PATCH_MAX;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSION, dst_p, u2);
+    EXPECT_EQ(u1->steeringversion.major,
+              u2->steeringversion.major);
+    EXPECT_EQ(u1->steeringversion.minor,
+              u2->steeringversion.minor);
+    EXPECT_EQ(u1->steeringversion.patch,
+              u2->steeringversion.patch);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringversionUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSION, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringversionOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSION, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringversionMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSION, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringversioninfoMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steeringversioninfo.buildtime =
+        PRIMARY_NETWORK_TEST_STEERINGVERSIONINFO_BUILDTIME_MIN;
+    u1->steeringversioninfo.commithash =
+        PRIMARY_NETWORK_TEST_STEERINGVERSIONINFO_COMMITHASH_MIN;
+    u1->steeringversioninfo.dirty =
+        PRIMARY_NETWORK_TEST_STEERINGVERSIONINFO_DIRTY_MIN;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSIONINFO, dst_p, u2);
+    EXPECT_EQ(u1->steeringversioninfo.buildtime,
+              u2->steeringversioninfo.buildtime);
+    EXPECT_EQ(u1->steeringversioninfo.commithash,
+              u2->steeringversioninfo.commithash);
+    EXPECT_EQ(u1->steeringversioninfo.dirty,
+              u2->steeringversioninfo.dirty);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringversioninfoMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steeringversioninfo.buildtime =
+        PRIMARY_NETWORK_TEST_STEERINGVERSIONINFO_BUILDTIME_MAX;
+    u1->steeringversioninfo.commithash =
+        PRIMARY_NETWORK_TEST_STEERINGVERSIONINFO_COMMITHASH_MAX;
+    u1->steeringversioninfo.dirty =
+        PRIMARY_NETWORK_TEST_STEERINGVERSIONINFO_DIRTY_MAX;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSIONINFO, dst_p, u2);
+    EXPECT_EQ(u1->steeringversioninfo.buildtime,
+              u2->steeringversioninfo.buildtime);
+    EXPECT_EQ(u1->steeringversioninfo.commithash,
+              u2->steeringversioninfo.commithash);
+    EXPECT_EQ(u1->steeringversioninfo.dirty,
+              u2->steeringversioninfo.dirty);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringversioninfoUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSIONINFO, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringversioninfoOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSIONINFO, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringversioninfoMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSIONINFO, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringlibcanversionMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steeringlibcanversion.major =
+        PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSION_MAJOR_MIN;
+    u1->steeringlibcanversion.minor =
+        PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSION_MINOR_MIN;
+    u1->steeringlibcanversion.patch =
+        PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSION_PATCH_MIN;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSION, dst_p, u2);
+    EXPECT_EQ(u1->steeringlibcanversion.major,
+              u2->steeringlibcanversion.major);
+    EXPECT_EQ(u1->steeringlibcanversion.minor,
+              u2->steeringlibcanversion.minor);
+    EXPECT_EQ(u1->steeringlibcanversion.patch,
+              u2->steeringlibcanversion.patch);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringlibcanversionMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steeringlibcanversion.major =
+        PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSION_MAJOR_MAX;
+    u1->steeringlibcanversion.minor =
+        PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSION_MINOR_MAX;
+    u1->steeringlibcanversion.patch =
+        PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSION_PATCH_MAX;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSION, dst_p, u2);
+    EXPECT_EQ(u1->steeringlibcanversion.major,
+              u2->steeringlibcanversion.major);
+    EXPECT_EQ(u1->steeringlibcanversion.minor,
+              u2->steeringlibcanversion.minor);
+    EXPECT_EQ(u1->steeringlibcanversion.patch,
+              u2->steeringlibcanversion.patch);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringlibcanversionUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSION, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringlibcanversionOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSION, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringlibcanversionMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSION, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringlibcanversioninfoMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steeringlibcanversioninfo.generationtime =
+        PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSIONINFO_GENERATIONTIME_MIN;
+    u1->steeringlibcanversioninfo.commithash =
+        PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSIONINFO_COMMITHASH_MIN;
+    u1->steeringlibcanversioninfo.dirty =
+        PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSIONINFO_DIRTY_MIN;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO, dst_p, u2);
+    EXPECT_EQ(u1->steeringlibcanversioninfo.generationtime,
+              u2->steeringlibcanversioninfo.generationtime);
+    EXPECT_EQ(u1->steeringlibcanversioninfo.commithash,
+              u2->steeringlibcanversioninfo.commithash);
+    EXPECT_EQ(u1->steeringlibcanversioninfo.dirty,
+              u2->steeringlibcanversioninfo.dirty);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringlibcanversioninfoMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steeringlibcanversioninfo.generationtime =
+        PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSIONINFO_GENERATIONTIME_MAX;
+    u1->steeringlibcanversioninfo.commithash =
+        PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSIONINFO_COMMITHASH_MAX;
+    u1->steeringlibcanversioninfo.dirty =
+        PRIMARY_NETWORK_TEST_STEERINGLIBCANVERSIONINFO_DIRTY_MAX;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO, dst_p, u2);
+    EXPECT_EQ(u1->steeringlibcanversioninfo.generationtime,
+              u2->steeringlibcanversioninfo.generationtime);
+    EXPECT_EQ(u1->steeringlibcanversioninfo.commithash,
+              u2->steeringlibcanversioninfo.commithash);
+    EXPECT_EQ(u1->steeringlibcanversioninfo.dirty,
+              u2->steeringlibcanversioninfo.dirty);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringlibcanversioninfoUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringlibcanversioninfoOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringlibcanversioninfoMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringencoderMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steeringencoder.angle =
+        PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_MIN;
+
+    uint8_t *dst_p = new uint8_t[2];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER, dst_p, u2);
+    EXPECT_NEAR(u1->steeringencoder.angle,
+                u2->steeringencoder.angle,
+                PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringencoderMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steeringencoder.angle =
+        PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_MAX;
+
+    uint8_t *dst_p = new uint8_t[2];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER, dst_p, u2);
+    EXPECT_NEAR(u1->steeringencoder.angle,
+                u2->steeringencoder.angle,
+                PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringencoderUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steeringencoder.angle =
+        PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_MIN - 0.001f;
+
+    uint8_t *dst_p = new uint8_t[2];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER, dst_p, u2);
+    EXPECT_NEAR(u2->steeringencoder.angle,
+                PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_MIN,
+                PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringencoderOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steeringencoder.angle =
+        PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_MAX + 0.001f;
+
+    uint8_t *dst_p = new uint8_t[2];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER, dst_p, u2);
+    EXPECT_NEAR(u2->steeringencoder.angle,
+                PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_MAX,
+                PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringencoderMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->steeringencoder.angle = 0.0f;
+
+    uint8_t *dst_p = new uint8_t[2];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER, dst_p, u2);
+    EXPECT_NEAR(u1->steeringencoder.angle,
+                u2->steeringencoder.angle,
+                PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_TOLERANCE);
 
     delete u2;
     delete[] dst_p;

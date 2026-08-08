@@ -515,6 +515,68 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
 #endif // LIBCAN_TIMESTAMP
             break;
         }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM: {
+            primary::primary_steeringfsm *proto_msg = pack->add_steeringfsm();
+            proto_msg->set_status((primary::primary_steeringfsm_status)messages->steeringfsm.status);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringfsm.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION: {
+            primary::primary_steeringversion *proto_msg = pack->add_steeringversion();
+            proto_msg->set_major(messages->steeringversion.major);
+            proto_msg->set_minor(messages->steeringversion.minor);
+            proto_msg->set_patch(messages->steeringversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO: {
+            primary::primary_steeringversioninfo *proto_msg = pack->add_steeringversioninfo();
+            proto_msg->set_buildtime(messages->steeringversioninfo.buildtime);
+            proto_msg->set_commithash(messages->steeringversioninfo.commithash);
+            proto_msg->set_dirty(messages->steeringversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION: {
+            primary::primary_steeringlibcanversion *proto_msg = pack->add_steeringlibcanversion();
+            proto_msg->set_major(messages->steeringlibcanversion.major);
+            proto_msg->set_minor(messages->steeringlibcanversion.minor);
+            proto_msg->set_patch(messages->steeringlibcanversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringlibcanversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO: {
+            primary::primary_steeringlibcanversioninfo *proto_msg = pack->add_steeringlibcanversioninfo();
+            proto_msg->set_generationtime(messages->steeringlibcanversioninfo.generationtime);
+            proto_msg->set_commithash(messages->steeringlibcanversioninfo.commithash);
+            proto_msg->set_dirty(messages->steeringlibcanversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringlibcanversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER: {
+            primary::primary_steeringencoder *proto_msg = pack->add_steeringencoder();
+            proto_msg->set_angle(messages->steeringencoder.angle);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringencoder.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM: {
             primary::primary_dasfrontfsm *proto_msg = pack->add_dasfrontfsm();
             proto_msg->set_status((primary::primary_dasfrontfsm_status)messages->dasfrontfsm.status);

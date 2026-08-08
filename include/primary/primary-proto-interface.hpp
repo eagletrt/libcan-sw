@@ -970,6 +970,130 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
         }
     }
+    if (pack->steeringfsm_size() != 0) {
+
+        for (int i = 0; i < pack->steeringfsm_size(); i++) {
+            const primary::primary_steeringfsm &currentMessage = pack->steeringfsm(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(STEERINGFSM, STEERINGFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
+            primary_steeringfsm_status_enum_to_string((CanPrimarySteeringfsmStatus)currentMessage.status(), buffer);
+            parseFunc(STEERINGFSM, STEERINGFSM_STATUS, static_cast<std::string>(buffer));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGFSM, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringversion_size() != 0) {
+
+        for (int i = 0; i < pack->steeringversion_size(); i++) {
+            const primary::primary_steeringversion &currentMessage = pack->steeringversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(STEERINGVERSION, STEERINGVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(STEERINGVERSION, STEERINGVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(STEERINGVERSION, STEERINGVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->steeringversioninfo_size(); i++) {
+            const primary::primary_steeringversioninfo &currentMessage = pack->steeringversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(STEERINGVERSIONINFO, STEERINGVERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
+            parseFunc(STEERINGVERSIONINFO, STEERINGVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(STEERINGVERSIONINFO, STEERINGVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringlibcanversion_size() != 0) {
+
+        for (int i = 0; i < pack->steeringlibcanversion_size(); i++) {
+            const primary::primary_steeringlibcanversion &currentMessage = pack->steeringlibcanversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(STEERINGLIBCANVERSION, STEERINGLIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(STEERINGLIBCANVERSION, STEERINGLIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(STEERINGLIBCANVERSION, STEERINGLIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGLIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringlibcanversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->steeringlibcanversioninfo_size(); i++) {
+            const primary::primary_steeringlibcanversioninfo &currentMessage = pack->steeringlibcanversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(STEERINGLIBCANVERSIONINFO, STEERINGLIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
+            parseFunc(STEERINGLIBCANVERSIONINFO, STEERINGLIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(STEERINGLIBCANVERSIONINFO, STEERINGLIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGLIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringencoder_size() != 0) {
+
+        for (int i = 0; i < pack->steeringencoder_size(); i++) {
+            const primary::primary_steeringencoder &currentMessage = pack->steeringencoder(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(STEERINGENCODER, STEERINGENCODER_ANGLE, static_cast<double>(currentMessage.angle()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGENCODER, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
     if (pack->dasfrontfsm_size() != 0) {
 
         for (int i = 0; i < pack->dasfrontfsm_size(); i++) {
