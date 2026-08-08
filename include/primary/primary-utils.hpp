@@ -187,6 +187,22 @@
 /* END */
 
 /* START */
+#define LVACESTIMATEDSOC "LVACESTIMATEDSOC"
+
+#define LVACESTIMATEDSOC_SOC "soc"
+#define LVACESTIMATEDSOC_VRC1 "vrc1"
+#define LVACESTIMATEDSOC_VRC2 "vrc2"
+/* END */
+
+/* START */
+#define LVACESTIMATEDCOVARIANCE "LVACESTIMATEDCOVARIANCE"
+
+#define LVACESTIMATEDCOVARIANCE_SOC "soc"
+#define LVACESTIMATEDCOVARIANCE_VRC1 "vrc1"
+#define LVACESTIMATEDCOVARIANCE_VRC2 "vrc2"
+/* END */
+
+/* START */
 #define LVACVOLTAGEINFO "LVACVOLTAGEINFO"
 
 #define LVACVOLTAGEINFO_TOTAL "total"
@@ -908,6 +924,22 @@
 #define TSACCELLBOARD6LIBCANVERSIONINFO_GENERATIONTIME "generationtime"
 #define TSACCELLBOARD6LIBCANVERSIONINFO_COMMITHASH "commithash"
 #define TSACCELLBOARD6LIBCANVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
+#define TSACMAINBOARDESTIMATEDSOC "TSACMAINBOARDESTIMATEDSOC"
+
+#define TSACMAINBOARDESTIMATEDSOC_SOC "soc"
+#define TSACMAINBOARDESTIMATEDSOC_VRC1 "vrc1"
+#define TSACMAINBOARDESTIMATEDSOC_VRC2 "vrc2"
+/* END */
+
+/* START */
+#define TSACMAINBOARDESTIMATEDCOVARIANCE "TSACMAINBOARDESTIMATEDCOVARIANCE"
+
+#define TSACMAINBOARDESTIMATEDCOVARIANCE_SOC "soc"
+#define TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1 "vrc1"
+#define TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2 "vrc2"
 /* END */
 
 /* START */
@@ -3006,6 +3038,70 @@ int primary_lvaclibcanversioninfo_fields(char *buffer);
  * \return the written number of bytes, negative value on error
  */
 int primary_lvaclibcanversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lvacestimatedsoc_to_string(struct CanPrimaryLvacestimatedsoc *message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lvacestimatedsoc_to_string_file(struct CanPrimaryLvacestimatedsoc *message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lvacestimatedsoc_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lvacestimatedsoc_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lvacestimatedcovariance_to_string(struct CanPrimaryLvacestimatedcovariance *message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lvacestimatedcovariance_to_string_file(struct CanPrimaryLvacestimatedcovariance *message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lvacestimatedcovariance_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lvacestimatedcovariance_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -5854,6 +5950,70 @@ int primary_tsaccellboard6libcanversioninfo_fields(char *buffer);
  * \return the written number of bytes, negative value on error
  */
 int primary_tsaccellboard6libcanversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsacmainboardestimatedsoc_to_string(struct CanPrimaryTsacmainboardestimatedsoc *message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsacmainboardestimatedsoc_to_string_file(struct CanPrimaryTsacmainboardestimatedsoc *message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsacmainboardestimatedsoc_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsacmainboardestimatedsoc_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsacmainboardestimatedcovariance_to_string(struct CanPrimaryTsacmainboardestimatedcovariance *message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsacmainboardestimatedcovariance_to_string_file(struct CanPrimaryTsacmainboardestimatedcovariance *message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsacmainboardestimatedcovariance_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsacmainboardestimatedcovariance_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 

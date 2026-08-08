@@ -479,6 +479,48 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
         }
     }
+    if (pack->lvacestimatedsoc_size() != 0) {
+
+        for (int i = 0; i < pack->lvacestimatedsoc_size(); i++) {
+            const primary::primary_lvacestimatedsoc &currentMessage = pack->lvacestimatedsoc(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(LVACESTIMATEDSOC, LVACESTIMATEDSOC_SOC, static_cast<double>(currentMessage.soc()));
+            parseFunc(LVACESTIMATEDSOC, LVACESTIMATEDSOC_VRC1, static_cast<double>(currentMessage.vrc1()));
+            parseFunc(LVACESTIMATEDSOC, LVACESTIMATEDSOC_VRC2, static_cast<double>(currentMessage.vrc2()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(LVACESTIMATEDSOC, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->lvacestimatedcovariance_size() != 0) {
+
+        for (int i = 0; i < pack->lvacestimatedcovariance_size(); i++) {
+            const primary::primary_lvacestimatedcovariance &currentMessage = pack->lvacestimatedcovariance(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(LVACESTIMATEDCOVARIANCE, LVACESTIMATEDCOVARIANCE_SOC, static_cast<double>(currentMessage.soc()));
+            parseFunc(LVACESTIMATEDCOVARIANCE, LVACESTIMATEDCOVARIANCE_VRC1, static_cast<double>(currentMessage.vrc1()));
+            parseFunc(LVACESTIMATEDCOVARIANCE, LVACESTIMATEDCOVARIANCE_VRC2, static_cast<double>(currentMessage.vrc2()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(LVACESTIMATEDCOVARIANCE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
     if (pack->lvacvoltageinfo_size() != 0) {
 
         for (int i = 0; i < pack->lvacvoltageinfo_size(); i++) {
@@ -2396,6 +2438,48 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(TSACCELLBOARD6LIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsacmainboardestimatedsoc_size() != 0) {
+
+        for (int i = 0; i < pack->tsacmainboardestimatedsoc_size(); i++) {
+            const primary::primary_tsacmainboardestimatedsoc &currentMessage = pack->tsacmainboardestimatedsoc(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(TSACMAINBOARDESTIMATEDSOC, TSACMAINBOARDESTIMATEDSOC_SOC, static_cast<double>(currentMessage.soc()));
+            parseFunc(TSACMAINBOARDESTIMATEDSOC, TSACMAINBOARDESTIMATEDSOC_VRC1, static_cast<double>(currentMessage.vrc1()));
+            parseFunc(TSACMAINBOARDESTIMATEDSOC, TSACMAINBOARDESTIMATEDSOC_VRC2, static_cast<double>(currentMessage.vrc2()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACMAINBOARDESTIMATEDSOC, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsacmainboardestimatedcovariance_size() != 0) {
+
+        for (int i = 0; i < pack->tsacmainboardestimatedcovariance_size(); i++) {
+            const primary::primary_tsacmainboardestimatedcovariance &currentMessage = pack->tsacmainboardestimatedcovariance(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(TSACMAINBOARDESTIMATEDCOVARIANCE, TSACMAINBOARDESTIMATEDCOVARIANCE_SOC, static_cast<double>(currentMessage.soc()));
+            parseFunc(TSACMAINBOARDESTIMATEDCOVARIANCE, TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1, static_cast<double>(currentMessage.vrc1()));
+            parseFunc(TSACMAINBOARDESTIMATEDCOVARIANCE, TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2, static_cast<double>(currentMessage.vrc2()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACMAINBOARDESTIMATEDCOVARIANCE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }

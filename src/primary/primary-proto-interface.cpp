@@ -245,6 +245,28 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
 #endif // LIBCAN_TIMESTAMP
             break;
         }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC: {
+            primary::primary_lvacestimatedsoc *proto_msg = pack->add_lvacestimatedsoc();
+            proto_msg->set_soc(messages->lvacestimatedsoc.soc);
+            proto_msg->set_vrc1(messages->lvacestimatedsoc.vrc1);
+            proto_msg->set_vrc2(messages->lvacestimatedsoc.vrc2);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->lvacestimatedsoc.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE: {
+            primary::primary_lvacestimatedcovariance *proto_msg = pack->add_lvacestimatedcovariance();
+            proto_msg->set_soc(messages->lvacestimatedcovariance.soc);
+            proto_msg->set_vrc1(messages->lvacestimatedcovariance.vrc1);
+            proto_msg->set_vrc2(messages->lvacestimatedcovariance.vrc2);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->lvacestimatedcovariance.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACVOLTAGEINFO: {
             primary::primary_lvacvoltageinfo *proto_msg = pack->add_lvacvoltageinfo();
             proto_msg->set_total(messages->lvacvoltageinfo.total);
@@ -1245,6 +1267,28 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->tsaccellboard6libcanversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC: {
+            primary::primary_tsacmainboardestimatedsoc *proto_msg = pack->add_tsacmainboardestimatedsoc();
+            proto_msg->set_soc(messages->tsacmainboardestimatedsoc.soc);
+            proto_msg->set_vrc1(messages->tsacmainboardestimatedsoc.vrc1);
+            proto_msg->set_vrc2(messages->tsacmainboardestimatedsoc.vrc2);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsacmainboardestimatedsoc.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE: {
+            primary::primary_tsacmainboardestimatedcovariance *proto_msg = pack->add_tsacmainboardestimatedcovariance();
+            proto_msg->set_soc(messages->tsacmainboardestimatedcovariance.soc);
+            proto_msg->set_vrc1(messages->tsacmainboardestimatedcovariance.vrc1);
+            proto_msg->set_vrc2(messages->tsacmainboardestimatedcovariance.vrc2);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsacmainboardestimatedcovariance.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }

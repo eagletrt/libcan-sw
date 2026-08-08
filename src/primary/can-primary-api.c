@@ -43,6 +43,8 @@ bool can_primary_api_id_is_valid(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACVERSIONINFO:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACLIBCANVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACLIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACVOLTAGEINFO:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACCELLVOLTAGE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATUREINFO:
@@ -132,6 +134,8 @@ bool can_primary_api_id_is_valid(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6VERSIONINFO:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCURRENTINFO:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDVOLTAGEINFO:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1VOLTAGE:
@@ -237,6 +241,10 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_LVACLIBCANVERSION;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACLIBCANVERSIONINFO:
             return CAN_PRIMARY_MESSAGE_INDEX_LVACLIBCANVERSIONINFO;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC:
+            return CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDSOC;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE:
+            return CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDCOVARIANCE;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACVOLTAGEINFO:
             return CAN_PRIMARY_MESSAGE_INDEX_LVACVOLTAGEINFO;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACCELLVOLTAGE:
@@ -415,6 +423,10 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6LIBCANVERSION;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSIONINFO:
             return CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6LIBCANVERSIONINFO;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC:
+            return CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDSOC;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE:
+            return CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDCOVARIANCE;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCURRENTINFO:
             return CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDCURRENTINFO;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDVOLTAGEINFO:
@@ -549,6 +561,10 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_LVACLIBCANVERSION;
         case CAN_PRIMARY_MESSAGE_INDEX_LVACLIBCANVERSIONINFO:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_LVACLIBCANVERSIONINFO;
+        case CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDSOC:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC;
+        case CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDCOVARIANCE:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE;
         case CAN_PRIMARY_MESSAGE_INDEX_LVACVOLTAGEINFO:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_LVACVOLTAGEINFO;
         case CAN_PRIMARY_MESSAGE_INDEX_LVACCELLVOLTAGE:
@@ -727,6 +743,10 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSION;
         case CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6LIBCANVERSIONINFO:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSIONINFO;
+        case CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDSOC:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC;
+        case CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDCOVARIANCE:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE;
         case CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDCURRENTINFO:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCURRENTINFO;
         case CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDVOLTAGEINFO:
@@ -1100,6 +1120,72 @@ EAGLETRT_STATIC_INLINE uint16_t
 prv_piposhutdown_tsms_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 27.0f);
     return (uint16_t)roundf(clamped / 0.03f);
+}
+/*!
+ * \brief Encode soc signal from LvacEstimatedSoc message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lvacestimatedsoc_soc_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
+    return (uint16_t)roundf(clamped / 0.0001f);
+}
+/*!
+ * \brief Encode vrc1 signal from LvacEstimatedSoc message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lvacestimatedsoc_vrc1_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 4.5f);
+    return (uint16_t)roundf(clamped / 0.005f);
+}
+/*!
+ * \brief Encode vrc2 signal from LvacEstimatedSoc message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_lvacestimatedsoc_vrc2_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 4.5f);
+    return (uint16_t)roundf(clamped / 0.005f);
+}
+/*!
+ * \brief Encode soc signal from LvacEstimatedCovariance message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint32_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint32_t
+prv_lvacestimatedcovariance_soc_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 10.0f);
+    return (uint32_t)roundf(clamped / 0.0001f);
+}
+/*!
+ * \brief Encode vrc1 signal from LvacEstimatedCovariance message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint32_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint32_t
+prv_lvacestimatedcovariance_vrc1_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 100.0f);
+    return (uint32_t)roundf(clamped / 0.001f);
+}
+/*!
+ * \brief Encode vrc2 signal from LvacEstimatedCovariance message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint32_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint32_t
+prv_lvacestimatedcovariance_vrc2_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 100.0f);
+    return (uint32_t)roundf(clamped / 0.001f);
 }
 /*!
  * \brief Encode total signal from LvacVoltageInfo message
@@ -2057,6 +2143,72 @@ EAGLETRT_STATIC_INLINE uint16_t
 prv_brakesebs_shutdownvoltage_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 27.0f);
     return (uint16_t)roundf(clamped / 0.03f);
+}
+/*!
+ * \brief Encode soc signal from TsacMainboardEstimatedSoc message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_tsacmainboardestimatedsoc_soc_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
+    return (uint16_t)roundf(clamped / 0.0001f);
+}
+/*!
+ * \brief Encode vrc1 signal from TsacMainboardEstimatedSoc message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_tsacmainboardestimatedsoc_vrc1_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 4.5f);
+    return (uint16_t)roundf(clamped / 0.005f);
+}
+/*!
+ * \brief Encode vrc2 signal from TsacMainboardEstimatedSoc message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_tsacmainboardestimatedsoc_vrc2_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 4.5f);
+    return (uint16_t)roundf(clamped / 0.005f);
+}
+/*!
+ * \brief Encode soc signal from TsacMainboardEstimatedCovariance message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint32_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint32_t
+prv_tsacmainboardestimatedcovariance_soc_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 10.0f);
+    return (uint32_t)roundf(clamped / 0.0001f);
+}
+/*!
+ * \brief Encode vrc1 signal from TsacMainboardEstimatedCovariance message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint32_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint32_t
+prv_tsacmainboardestimatedcovariance_vrc1_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 100.0f);
+    return (uint32_t)roundf(clamped / 0.001f);
+}
+/*!
+ * \brief Encode vrc2 signal from TsacMainboardEstimatedCovariance message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint32_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint32_t
+prv_tsacmainboardestimatedcovariance_vrc2_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 100.0f);
+    return (uint32_t)roundf(clamped / 0.001f);
 }
 /*!
  * \brief Encode current signal from TsacMainboardCurrentInfo message
@@ -7885,6 +8037,72 @@ prv_piposhutdown_tsms_decode(uint16_t raw) {
 }
 
 /*!
+ * \brief Decode soc signal from LvacEstimatedSoc message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_lvacestimatedsoc_soc_decode(uint16_t raw) {
+    return (float)raw * 0.0001f;
+}
+
+/*!
+ * \brief Decode vrc1 signal from LvacEstimatedSoc message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_lvacestimatedsoc_vrc1_decode(uint16_t raw) {
+    return (float)raw * 0.005f;
+}
+
+/*!
+ * \brief Decode vrc2 signal from LvacEstimatedSoc message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_lvacestimatedsoc_vrc2_decode(uint16_t raw) {
+    return (float)raw * 0.005f;
+}
+
+/*!
+ * \brief Decode soc signal from LvacEstimatedCovariance message
+ * \param[in] value Encoded value as uint32_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_lvacestimatedcovariance_soc_decode(uint32_t raw) {
+    return (float)raw * 0.0001f;
+}
+
+/*!
+ * \brief Decode vrc1 signal from LvacEstimatedCovariance message
+ * \param[in] value Encoded value as uint32_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_lvacestimatedcovariance_vrc1_decode(uint32_t raw) {
+    return (float)raw * 0.001f;
+}
+
+/*!
+ * \brief Decode vrc2 signal from LvacEstimatedCovariance message
+ * \param[in] value Encoded value as uint32_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_lvacestimatedcovariance_vrc2_decode(uint32_t raw) {
+    return (float)raw * 0.001f;
+}
+
+/*!
  * \brief Decode total signal from LvacVoltageInfo message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
@@ -8839,6 +9057,72 @@ prv_brakesebs_pressureline2_decode(uint8_t raw) {
 EAGLETRT_STATIC_INLINE float
 prv_brakesebs_shutdownvoltage_decode(uint16_t raw) {
     return (float)raw * 0.03f;
+}
+
+/*!
+ * \brief Decode soc signal from TsacMainboardEstimatedSoc message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_tsacmainboardestimatedsoc_soc_decode(uint16_t raw) {
+    return (float)raw * 0.0001f;
+}
+
+/*!
+ * \brief Decode vrc1 signal from TsacMainboardEstimatedSoc message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_tsacmainboardestimatedsoc_vrc1_decode(uint16_t raw) {
+    return (float)raw * 0.005f;
+}
+
+/*!
+ * \brief Decode vrc2 signal from TsacMainboardEstimatedSoc message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_tsacmainboardestimatedsoc_vrc2_decode(uint16_t raw) {
+    return (float)raw * 0.005f;
+}
+
+/*!
+ * \brief Decode soc signal from TsacMainboardEstimatedCovariance message
+ * \param[in] value Encoded value as uint32_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_tsacmainboardestimatedcovariance_soc_decode(uint32_t raw) {
+    return (float)raw * 0.0001f;
+}
+
+/*!
+ * \brief Decode vrc1 signal from TsacMainboardEstimatedCovariance message
+ * \param[in] value Encoded value as uint32_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_tsacmainboardestimatedcovariance_vrc1_decode(uint32_t raw) {
+    return (float)raw * 0.001f;
+}
+
+/*!
+ * \brief Decode vrc2 signal from TsacMainboardEstimatedCovariance message
+ * \param[in] value Encoded value as uint32_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_tsacmainboardestimatedcovariance_vrc2_decode(uint32_t raw) {
+    return (float)raw * 0.001f;
 }
 
 /*!
@@ -14694,6 +14978,39 @@ int can_primary_api_serialize_from_id(
             return can_primary_byte_size_lvaclibcanversioninfo;
         }
 
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC: {
+            uint16_t soc = prv_lvacestimatedsoc_soc_encode(data->lvacestimatedsoc.soc);
+            uint16_t vrc1 = prv_lvacestimatedsoc_vrc1_encode(data->lvacestimatedsoc.vrc1);
+            uint16_t vrc2 = prv_lvacestimatedsoc_vrc2_encode(data->lvacestimatedsoc.vrc2);
+
+            memset(dst_p, 0, 5);
+            dst_p[0] |= int_pack_left_shift_u16(soc, 0U, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u16(soc, 8U, 0x3fU);
+            dst_p[1] |= int_pack_left_shift_u16(vrc1, 6U, 0xc0U);
+            dst_p[2] |= int_pack_right_shift_u16(vrc1, 2U, 0xffU);
+            dst_p[3] |= int_pack_left_shift_u16(vrc2, 0U, 0xffU);
+            dst_p[4] |= int_pack_right_shift_u16(vrc2, 8U, 0x03U);
+            return can_primary_byte_size_lvacestimatedsoc;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE: {
+            uint32_t soc = prv_lvacestimatedcovariance_soc_encode(data->lvacestimatedcovariance.soc);
+            uint32_t vrc1 = prv_lvacestimatedcovariance_vrc1_encode(data->lvacestimatedcovariance.vrc1);
+            uint32_t vrc2 = prv_lvacestimatedcovariance_vrc2_encode(data->lvacestimatedcovariance.vrc2);
+
+            memset(dst_p, 0, 7);
+            dst_p[0] |= int_pack_left_shift_u32(soc, 0U, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u32(soc, 8U, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u32(soc, 16U, 0x01U);
+            dst_p[2] |= int_pack_left_shift_u32(vrc1, 1U, 0xfeU);
+            dst_p[3] |= int_pack_right_shift_u32(vrc1, 7U, 0xffU);
+            dst_p[4] |= int_pack_right_shift_u32(vrc1, 15U, 0x03U);
+            dst_p[4] |= int_pack_left_shift_u32(vrc2, 2U, 0xfcU);
+            dst_p[5] |= int_pack_right_shift_u32(vrc2, 6U, 0xffU);
+            dst_p[6] |= int_pack_right_shift_u32(vrc2, 14U, 0x07U);
+            return can_primary_byte_size_lvacestimatedcovariance;
+        }
+
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACVOLTAGEINFO: {
             uint16_t total = prv_lvacvoltageinfo_total_encode(data->lvacvoltageinfo.total);
             uint16_t min = prv_lvacvoltageinfo_min_encode(data->lvacvoltageinfo.min);
@@ -15935,6 +16252,39 @@ int can_primary_api_serialize_from_id(
             dst_p[7] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->tsaccellboard6libcanversioninfo.commithash, (uint32_t)(268435455)), 24u, 0x0fU);
             dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->tsaccellboard6libcanversioninfo.dirty, (uint8_t)(1)), 4u, 0x10U);
             return can_primary_byte_size_tsaccellboard6libcanversioninfo;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC: {
+            uint16_t soc = prv_tsacmainboardestimatedsoc_soc_encode(data->tsacmainboardestimatedsoc.soc);
+            uint16_t vrc1 = prv_tsacmainboardestimatedsoc_vrc1_encode(data->tsacmainboardestimatedsoc.vrc1);
+            uint16_t vrc2 = prv_tsacmainboardestimatedsoc_vrc2_encode(data->tsacmainboardestimatedsoc.vrc2);
+
+            memset(dst_p, 0, 5);
+            dst_p[0] |= int_pack_left_shift_u16(soc, 0U, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u16(soc, 8U, 0x3fU);
+            dst_p[1] |= int_pack_left_shift_u16(vrc1, 6U, 0xc0U);
+            dst_p[2] |= int_pack_right_shift_u16(vrc1, 2U, 0xffU);
+            dst_p[3] |= int_pack_left_shift_u16(vrc2, 0U, 0xffU);
+            dst_p[4] |= int_pack_right_shift_u16(vrc2, 8U, 0x03U);
+            return can_primary_byte_size_tsacmainboardestimatedsoc;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE: {
+            uint32_t soc = prv_tsacmainboardestimatedcovariance_soc_encode(data->tsacmainboardestimatedcovariance.soc);
+            uint32_t vrc1 = prv_tsacmainboardestimatedcovariance_vrc1_encode(data->tsacmainboardestimatedcovariance.vrc1);
+            uint32_t vrc2 = prv_tsacmainboardestimatedcovariance_vrc2_encode(data->tsacmainboardestimatedcovariance.vrc2);
+
+            memset(dst_p, 0, 7);
+            dst_p[0] |= int_pack_left_shift_u32(soc, 0U, 0xffU);
+            dst_p[1] |= int_pack_right_shift_u32(soc, 8U, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u32(soc, 16U, 0x01U);
+            dst_p[2] |= int_pack_left_shift_u32(vrc1, 1U, 0xfeU);
+            dst_p[3] |= int_pack_right_shift_u32(vrc1, 7U, 0xffU);
+            dst_p[4] |= int_pack_right_shift_u32(vrc1, 15U, 0x03U);
+            dst_p[4] |= int_pack_left_shift_u32(vrc2, 2U, 0xfcU);
+            dst_p[5] |= int_pack_right_shift_u32(vrc2, 6U, 0xffU);
+            dst_p[6] |= int_pack_right_shift_u32(vrc2, 14U, 0x07U);
+            return can_primary_byte_size_tsacmainboardestimatedcovariance;
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCURRENTINFO: {
@@ -18788,6 +19138,45 @@ int can_primary_api_deserialize_from_id(
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC: {
+            uint16_t soc_raw = {};
+            soc_raw |= int_unpack_right_shift_u16(data[0], 0U, 0xffU);
+            soc_raw |= int_unpack_left_shift_u16(data[1], 8U, 0x3fU);
+            dst_p->lvacestimatedsoc.soc = prv_lvacestimatedsoc_soc_decode(soc_raw);
+            uint16_t vrc1_raw = {};
+            vrc1_raw |= int_unpack_right_shift_u16(data[1], 6U, 0xc0U);
+            vrc1_raw |= int_unpack_left_shift_u16(data[2], 2U, 0xffU);
+            dst_p->lvacestimatedsoc.vrc1 = prv_lvacestimatedsoc_vrc1_decode(vrc1_raw);
+            uint16_t vrc2_raw = {};
+            vrc2_raw |= int_unpack_right_shift_u16(data[3], 0U, 0xffU);
+            vrc2_raw |= int_unpack_left_shift_u16(data[4], 8U, 0x03U);
+            dst_p->lvacestimatedsoc.vrc2 = prv_lvacestimatedsoc_vrc2_decode(vrc2_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->lvacestimatedsoc.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE: {
+            uint32_t soc_raw = {};
+            soc_raw |= int_unpack_right_shift_u32(data[0], 0U, 0xffU);
+            soc_raw |= int_unpack_left_shift_u32(data[1], 8U, 0xffU);
+            soc_raw |= int_unpack_left_shift_u32(data[2], 16U, 0x01U);
+            dst_p->lvacestimatedcovariance.soc = prv_lvacestimatedcovariance_soc_decode(soc_raw);
+            uint32_t vrc1_raw = {};
+            vrc1_raw |= int_unpack_right_shift_u32(data[2], 1U, 0xfeU);
+            vrc1_raw |= int_unpack_left_shift_u32(data[3], 7U, 0xffU);
+            vrc1_raw |= int_unpack_left_shift_u32(data[4], 15U, 0x03U);
+            dst_p->lvacestimatedcovariance.vrc1 = prv_lvacestimatedcovariance_vrc1_decode(vrc1_raw);
+            uint32_t vrc2_raw = {};
+            vrc2_raw |= int_unpack_right_shift_u32(data[4], 2U, 0xfcU);
+            vrc2_raw |= int_unpack_left_shift_u32(data[5], 6U, 0xffU);
+            vrc2_raw |= int_unpack_left_shift_u32(data[6], 14U, 0x07U);
+            dst_p->lvacestimatedcovariance.vrc2 = prv_lvacestimatedcovariance_vrc2_decode(vrc2_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->lvacestimatedcovariance.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACVOLTAGEINFO: {
             uint16_t total_raw = {};
             total_raw |= int_unpack_right_shift_u16(data[0], 0U, 0xffU);
@@ -20119,6 +20508,45 @@ int can_primary_api_deserialize_from_id(
             dst_p->tsaccellboard6libcanversioninfo.dirty = int_unpack_right_shift_u8(data[7], 4U, 0x10U);
 #ifdef LIBCAN_TIMESTAMP
             dst_p->tsaccellboard6libcanversioninfo.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC: {
+            uint16_t soc_raw = {};
+            soc_raw |= int_unpack_right_shift_u16(data[0], 0U, 0xffU);
+            soc_raw |= int_unpack_left_shift_u16(data[1], 8U, 0x3fU);
+            dst_p->tsacmainboardestimatedsoc.soc = prv_tsacmainboardestimatedsoc_soc_decode(soc_raw);
+            uint16_t vrc1_raw = {};
+            vrc1_raw |= int_unpack_right_shift_u16(data[1], 6U, 0xc0U);
+            vrc1_raw |= int_unpack_left_shift_u16(data[2], 2U, 0xffU);
+            dst_p->tsacmainboardestimatedsoc.vrc1 = prv_tsacmainboardestimatedsoc_vrc1_decode(vrc1_raw);
+            uint16_t vrc2_raw = {};
+            vrc2_raw |= int_unpack_right_shift_u16(data[3], 0U, 0xffU);
+            vrc2_raw |= int_unpack_left_shift_u16(data[4], 8U, 0x03U);
+            dst_p->tsacmainboardestimatedsoc.vrc2 = prv_tsacmainboardestimatedsoc_vrc2_decode(vrc2_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->tsacmainboardestimatedsoc.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE: {
+            uint32_t soc_raw = {};
+            soc_raw |= int_unpack_right_shift_u32(data[0], 0U, 0xffU);
+            soc_raw |= int_unpack_left_shift_u32(data[1], 8U, 0xffU);
+            soc_raw |= int_unpack_left_shift_u32(data[2], 16U, 0x01U);
+            dst_p->tsacmainboardestimatedcovariance.soc = prv_tsacmainboardestimatedcovariance_soc_decode(soc_raw);
+            uint32_t vrc1_raw = {};
+            vrc1_raw |= int_unpack_right_shift_u32(data[2], 1U, 0xfeU);
+            vrc1_raw |= int_unpack_left_shift_u32(data[3], 7U, 0xffU);
+            vrc1_raw |= int_unpack_left_shift_u32(data[4], 15U, 0x03U);
+            dst_p->tsacmainboardestimatedcovariance.vrc1 = prv_tsacmainboardestimatedcovariance_vrc1_decode(vrc1_raw);
+            uint32_t vrc2_raw = {};
+            vrc2_raw |= int_unpack_right_shift_u32(data[4], 2U, 0xfcU);
+            vrc2_raw |= int_unpack_left_shift_u32(data[5], 6U, 0xffU);
+            vrc2_raw |= int_unpack_left_shift_u32(data[6], 14U, 0x07U);
+            dst_p->tsacmainboardestimatedcovariance.vrc2 = prv_tsacmainboardestimatedcovariance_vrc2_decode(vrc2_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->tsacmainboardestimatedcovariance.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }

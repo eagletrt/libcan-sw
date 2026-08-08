@@ -84,6 +84,12 @@
 #define PRIMARY_NETWORK_TEST_LVACLIBCANVERSIONINFO_GENERATIONTIME_MIN (PRIMARY_NETWORK_TEST_UINT32_ZERO)
 #define PRIMARY_NETWORK_TEST_LVACLIBCANVERSIONINFO_COMMITHASH_MIN (PRIMARY_NETWORK_TEST_UINT32_ZERO)
 #define PRIMARY_NETWORK_TEST_LVACLIBCANVERSIONINFO_DIRTY_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_SOC_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC1_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC2_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_SOC_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC1_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC2_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
 #define PRIMARY_NETWORK_TEST_LVACVOLTAGEINFO_TOTAL_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
 #define PRIMARY_NETWORK_TEST_LVACVOLTAGEINFO_MIN_MIN (2.0f)
 #define PRIMARY_NETWORK_TEST_LVACVOLTAGEINFO_MAX_MIN (2.0f)
@@ -360,6 +366,12 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6LIBCANVERSIONINFO_GENERATIONTIME_MIN (PRIMARY_NETWORK_TEST_UINT32_ZERO)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6LIBCANVERSIONINFO_COMMITHASH_MIN (PRIMARY_NETWORK_TEST_UINT32_ZERO)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6LIBCANVERSIONINFO_DIRTY_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_SOC_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC1_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC2_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDCURRENTINFO_CURRENT_MIN (-150.0f)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDCURRENTINFO_POWER_MIN (-100.0f)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDVOLTAGEINFO_TS_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
@@ -1239,6 +1251,12 @@
 #define PRIMARY_NETWORK_TEST_LVACLIBCANVERSIONINFO_GENERATIONTIME_MAX (static_cast<uint32_t>(4294967295))
 #define PRIMARY_NETWORK_TEST_LVACLIBCANVERSIONINFO_COMMITHASH_MAX (static_cast<uint32_t>(268435455))
 #define PRIMARY_NETWORK_TEST_LVACLIBCANVERSIONINFO_DIRTY_MAX (static_cast<uint8_t>(1))
+#define PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_SOC_MAX (1.0f)
+#define PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC1_MAX (4.5f)
+#define PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC2_MAX (4.5f)
+#define PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_SOC_MAX (10.0f)
+#define PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC1_MAX (100.0f)
+#define PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC2_MAX (100.0f)
 #define PRIMARY_NETWORK_TEST_LVACVOLTAGEINFO_TOTAL_MAX (27.0f)
 #define PRIMARY_NETWORK_TEST_LVACVOLTAGEINFO_MIN_MAX (4.5f)
 #define PRIMARY_NETWORK_TEST_LVACVOLTAGEINFO_MAX_MAX (4.5f)
@@ -1515,6 +1533,12 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6LIBCANVERSIONINFO_GENERATIONTIME_MAX (static_cast<uint32_t>(4294967295))
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6LIBCANVERSIONINFO_COMMITHASH_MAX (static_cast<uint32_t>(268435455))
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARD6LIBCANVERSIONINFO_DIRTY_MAX (static_cast<uint8_t>(1))
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_SOC_MAX (1.0f)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC1_MAX (4.5f)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC2_MAX (4.5f)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_MAX (10.0f)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_MAX (100.0f)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_MAX (100.0f)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDCURRENTINFO_CURRENT_MAX (250.0f)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDCURRENTINFO_POWER_MAX (100.0f)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDVOLTAGEINFO_TS_MAX (650.0f)
@@ -2353,6 +2377,12 @@
 #define PRIMARY_NETWORK_TEST_PIPOSHUTDOWN_ASMS_TOLERANCE (0.0303f)
 #define PRIMARY_NETWORK_TEST_PIPOSHUTDOWN_RES_TOLERANCE (0.0303f)
 #define PRIMARY_NETWORK_TEST_PIPOSHUTDOWN_TSMS_TOLERANCE (0.0303f)
+#define PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_SOC_TOLERANCE (0.000101f)
+#define PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC1_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC2_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_SOC_TOLERANCE (0.000101f)
+#define PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC1_TOLERANCE (0.00101f)
+#define PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC2_TOLERANCE (0.00101f)
 #define PRIMARY_NETWORK_TEST_LVACVOLTAGEINFO_TOTAL_TOLERANCE (0.0101f)
 #define PRIMARY_NETWORK_TEST_LVACVOLTAGEINFO_MIN_TOLERANCE (0.00505f)
 #define PRIMARY_NETWORK_TEST_LVACVOLTAGEINFO_MAX_TOLERANCE (0.00505f)
@@ -2440,6 +2470,12 @@
 #define PRIMARY_NETWORK_TEST_BRAKESEBS_PRESSURELINE1_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_BRAKESEBS_PRESSURELINE2_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_BRAKESEBS_SHUTDOWNVOLTAGE_TOLERANCE (0.0303f)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_SOC_TOLERANCE (0.000101f)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC1_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC2_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_TOLERANCE (0.000101f)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_TOLERANCE (0.00101f)
+#define PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_TOLERANCE (0.00101f)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDCURRENTINFO_CURRENT_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDCURRENTINFO_POWER_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDVOLTAGEINFO_TS_TOLERANCE (0.505f)
@@ -3033,6 +3069,14 @@ TEST(PrimaryNetworkTestIdIsValidTest,
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACLIBCANVERSIONINFO)));
 }
 TEST(PrimaryNetworkTestIdIsValidTest,
+     LvacestimatedsocIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     LvacestimatedcovarianceIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
      LvacvoltageinfoIdTest) {
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACVOLTAGEINFO)));
 }
@@ -3389,6 +3433,14 @@ TEST(PrimaryNetworkTestIdIsValidTest,
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSIONINFO)));
 }
 TEST(PrimaryNetworkTestIdIsValidTest,
+     TsacmainboardestimatedsocIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     TsacmainboardestimatedcovarianceIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
      TsacmainboardcurrentinfoIdTest) {
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCURRENTINFO)));
 }
@@ -3636,6 +3688,14 @@ TEST(PrimaryNetworkTestIndexIsValidTest,
 TEST(PrimaryNetworkTestIndexIsValidTest,
      LvaclibcanversioninfoIndexTest) {
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_LVACLIBCANVERSIONINFO));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     LvacestimatedsocIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDSOC));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     LvacestimatedcovarianceIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDCOVARIANCE));
 }
 TEST(PrimaryNetworkTestIndexIsValidTest,
      LvacvoltageinfoIndexTest) {
@@ -3994,6 +4054,14 @@ TEST(PrimaryNetworkTestIndexIsValidTest,
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6LIBCANVERSIONINFO));
 }
 TEST(PrimaryNetworkTestIndexIsValidTest,
+     TsacmainboardestimatedsocIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDSOC));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     TsacmainboardestimatedcovarianceIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDCOVARIANCE));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
      TsacmainboardcurrentinfoIndexTest) {
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDCURRENTINFO));
 }
@@ -4267,6 +4335,16 @@ TEST(PrimaryNetworkTestIndexFromIdTest,
      LvaclibcanversioninfoIdTest) {
     EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACLIBCANVERSIONINFO)),
               CAN_PRIMARY_MESSAGE_INDEX_LVACLIBCANVERSIONINFO);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     LvacestimatedsocIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC)),
+              CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDSOC);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     LvacestimatedcovarianceIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE)),
+              CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDCOVARIANCE);
 }
 TEST(PrimaryNetworkTestIndexFromIdTest,
      LvacvoltageinfoIdTest) {
@@ -4714,6 +4792,16 @@ TEST(PrimaryNetworkTestIndexFromIdTest,
               CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6LIBCANVERSIONINFO);
 }
 TEST(PrimaryNetworkTestIndexFromIdTest,
+     TsacmainboardestimatedsocIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC)),
+              CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDSOC);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     TsacmainboardestimatedcovarianceIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE)),
+              CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDCOVARIANCE);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
      TsacmainboardcurrentinfoIdTest) {
     EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCURRENTINFO)),
               CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDCURRENTINFO);
@@ -5023,6 +5111,16 @@ TEST(PrimaryNetworkTestIdFromIndexTest,
      LvaclibcanversioninfoIndexTest) {
     EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACLIBCANVERSIONINFO),
               CAN_PRIMARY_MESSAGE_FRAME_ID_LVACLIBCANVERSIONINFO);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     LvacestimatedsocIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDSOC),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     LvacestimatedcovarianceIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDCOVARIANCE),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE);
 }
 TEST(PrimaryNetworkTestIdFromIndexTest,
      LvacvoltageinfoIndexTest) {
@@ -5468,6 +5566,16 @@ TEST(PrimaryNetworkTestIdFromIndexTest,
      Tsaccellboard6libcanversioninfoIndexTest) {
     EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6LIBCANVERSIONINFO),
               CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSIONINFO);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     TsacmainboardestimatedsocIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDSOC),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     TsacmainboardestimatedcovarianceIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDCOVARIANCE),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE);
 }
 TEST(PrimaryNetworkTestIdFromIndexTest,
      TsacmainboardcurrentinfoIndexTest) {
@@ -6154,6 +6262,114 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
     EXPECT_NEAR(prv_piposhutdown_tsms_decode(prv_piposhutdown_tsms_encode(PRIMARY_NETWORK_TEST_PIPOSHUTDOWN_TSMS_MAX + 0.03f)),
                 PRIMARY_NETWORK_TEST_PIPOSHUTDOWN_TSMS_MAX,
                 PRIMARY_NETWORK_TEST_PIPOSHUTDOWN_TSMS_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     LvacestimatedsocSocEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_lvacestimatedsoc_soc_decode(prv_lvacestimatedsoc_soc_encode(PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_SOC_MIN)),
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_SOC_MIN,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_SOC_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     LvacestimatedsocSocEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_lvacestimatedsoc_soc_decode(prv_lvacestimatedsoc_soc_encode(PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_SOC_MAX)),
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_SOC_MAX,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_SOC_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     LvacestimatedsocSocEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_lvacestimatedsoc_soc_decode(prv_lvacestimatedsoc_soc_encode(PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_SOC_MAX + 0.0001f)),
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_SOC_MAX,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_SOC_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     LvacestimatedsocVrc1EncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_lvacestimatedsoc_vrc1_decode(prv_lvacestimatedsoc_vrc1_encode(PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC1_MIN)),
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC1_MIN,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC1_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     LvacestimatedsocVrc1EncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_lvacestimatedsoc_vrc1_decode(prv_lvacestimatedsoc_vrc1_encode(PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC1_MAX)),
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC1_MAX,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC1_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     LvacestimatedsocVrc1EncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_lvacestimatedsoc_vrc1_decode(prv_lvacestimatedsoc_vrc1_encode(PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC1_MAX + 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC1_MAX,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC1_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     LvacestimatedsocVrc2EncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_lvacestimatedsoc_vrc2_decode(prv_lvacestimatedsoc_vrc2_encode(PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC2_MIN)),
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC2_MIN,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC2_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     LvacestimatedsocVrc2EncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_lvacestimatedsoc_vrc2_decode(prv_lvacestimatedsoc_vrc2_encode(PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC2_MAX)),
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC2_MAX,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC2_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     LvacestimatedsocVrc2EncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_lvacestimatedsoc_vrc2_decode(prv_lvacestimatedsoc_vrc2_encode(PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC2_MAX + 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC2_MAX,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC2_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     LvacestimatedcovarianceSocEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_lvacestimatedcovariance_soc_decode(prv_lvacestimatedcovariance_soc_encode(PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_SOC_MIN)),
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_SOC_MIN,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_SOC_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     LvacestimatedcovarianceSocEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_lvacestimatedcovariance_soc_decode(prv_lvacestimatedcovariance_soc_encode(PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_SOC_MAX)),
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_SOC_MAX,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_SOC_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     LvacestimatedcovarianceSocEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_lvacestimatedcovariance_soc_decode(prv_lvacestimatedcovariance_soc_encode(PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_SOC_MAX + 0.0001f)),
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_SOC_MAX,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_SOC_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     LvacestimatedcovarianceVrc1EncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_lvacestimatedcovariance_vrc1_decode(prv_lvacestimatedcovariance_vrc1_encode(PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC1_MIN)),
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC1_MIN,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC1_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     LvacestimatedcovarianceVrc1EncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_lvacestimatedcovariance_vrc1_decode(prv_lvacestimatedcovariance_vrc1_encode(PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC1_MAX)),
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC1_MAX,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC1_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     LvacestimatedcovarianceVrc1EncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_lvacestimatedcovariance_vrc1_decode(prv_lvacestimatedcovariance_vrc1_encode(PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC1_MAX + 0.001f)),
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC1_MAX,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC1_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     LvacestimatedcovarianceVrc2EncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_lvacestimatedcovariance_vrc2_decode(prv_lvacestimatedcovariance_vrc2_encode(PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC2_MIN)),
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC2_MIN,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC2_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     LvacestimatedcovarianceVrc2EncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_lvacestimatedcovariance_vrc2_decode(prv_lvacestimatedcovariance_vrc2_encode(PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC2_MAX)),
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC2_MAX,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC2_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     LvacestimatedcovarianceVrc2EncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_lvacestimatedcovariance_vrc2_decode(prv_lvacestimatedcovariance_vrc2_encode(PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC2_MAX + 0.001f)),
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC2_MAX,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC2_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvacvoltageinfoTotalEncodeDecodeMinimumTest) {
@@ -8332,6 +8548,114 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
     EXPECT_NEAR(prv_brakesebs_shutdownvoltage_decode(prv_brakesebs_shutdownvoltage_encode(PRIMARY_NETWORK_TEST_BRAKESEBS_SHUTDOWNVOLTAGE_MAX + 0.03f)),
                 PRIMARY_NETWORK_TEST_BRAKESEBS_SHUTDOWNVOLTAGE_MAX,
                 PRIMARY_NETWORK_TEST_BRAKESEBS_SHUTDOWNVOLTAGE_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardestimatedsocSocEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_tsacmainboardestimatedsoc_soc_decode(prv_tsacmainboardestimatedsoc_soc_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_SOC_MIN)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_SOC_MIN,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_SOC_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardestimatedsocSocEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_tsacmainboardestimatedsoc_soc_decode(prv_tsacmainboardestimatedsoc_soc_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_SOC_MAX)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_SOC_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_SOC_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardestimatedsocSocEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_tsacmainboardestimatedsoc_soc_decode(prv_tsacmainboardestimatedsoc_soc_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_SOC_MAX + 0.0001f)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_SOC_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_SOC_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardestimatedsocVrc1EncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_tsacmainboardestimatedsoc_vrc1_decode(prv_tsacmainboardestimatedsoc_vrc1_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC1_MIN)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC1_MIN,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC1_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardestimatedsocVrc1EncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_tsacmainboardestimatedsoc_vrc1_decode(prv_tsacmainboardestimatedsoc_vrc1_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC1_MAX)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC1_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC1_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardestimatedsocVrc1EncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_tsacmainboardestimatedsoc_vrc1_decode(prv_tsacmainboardestimatedsoc_vrc1_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC1_MAX + 0.005f)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC1_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC1_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardestimatedsocVrc2EncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_tsacmainboardestimatedsoc_vrc2_decode(prv_tsacmainboardestimatedsoc_vrc2_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC2_MIN)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC2_MIN,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC2_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardestimatedsocVrc2EncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_tsacmainboardestimatedsoc_vrc2_decode(prv_tsacmainboardestimatedsoc_vrc2_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC2_MAX)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC2_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC2_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardestimatedsocVrc2EncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_tsacmainboardestimatedsoc_vrc2_decode(prv_tsacmainboardestimatedsoc_vrc2_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC2_MAX + 0.005f)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC2_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC2_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardestimatedcovarianceSocEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_tsacmainboardestimatedcovariance_soc_decode(prv_tsacmainboardestimatedcovariance_soc_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_MIN)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_MIN,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardestimatedcovarianceSocEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_tsacmainboardestimatedcovariance_soc_decode(prv_tsacmainboardestimatedcovariance_soc_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_MAX)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardestimatedcovarianceSocEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_tsacmainboardestimatedcovariance_soc_decode(prv_tsacmainboardestimatedcovariance_soc_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_MAX + 0.0001f)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardestimatedcovarianceVrc1EncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_tsacmainboardestimatedcovariance_vrc1_decode(prv_tsacmainboardestimatedcovariance_vrc1_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_MIN)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_MIN,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardestimatedcovarianceVrc1EncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_tsacmainboardestimatedcovariance_vrc1_decode(prv_tsacmainboardestimatedcovariance_vrc1_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_MAX)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardestimatedcovarianceVrc1EncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_tsacmainboardestimatedcovariance_vrc1_decode(prv_tsacmainboardestimatedcovariance_vrc1_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_MAX + 0.001f)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardestimatedcovarianceVrc2EncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_tsacmainboardestimatedcovariance_vrc2_decode(prv_tsacmainboardestimatedcovariance_vrc2_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_MIN)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_MIN,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardestimatedcovarianceVrc2EncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_tsacmainboardestimatedcovariance_vrc2_decode(prv_tsacmainboardestimatedcovariance_vrc2_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_MAX)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     TsacmainboardestimatedcovarianceVrc2EncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_tsacmainboardestimatedcovariance_vrc2_decode(prv_tsacmainboardestimatedcovariance_vrc2_encode(PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_MAX + 0.001f)),
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      TsacmainboardcurrentinfoCurrentEncodeDecodeMinimumTest) {
@@ -25510,6 +25834,236 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     delete u1;
 }
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacestimatedsocMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->lvacestimatedsoc.soc =
+        PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_SOC_MIN;
+    u1->lvacestimatedsoc.vrc1 =
+        PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC1_MIN;
+    u1->lvacestimatedsoc.vrc2 =
+        PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC2_MIN;
+
+    uint8_t *dst_p = new uint8_t[5];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDSOC, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDSOC, dst_p, u2);
+    EXPECT_NEAR(u1->lvacestimatedsoc.soc,
+                u2->lvacestimatedsoc.soc,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_SOC_TOLERANCE);
+    EXPECT_NEAR(u1->lvacestimatedsoc.vrc1,
+                u2->lvacestimatedsoc.vrc1,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC1_TOLERANCE);
+    EXPECT_NEAR(u1->lvacestimatedsoc.vrc2,
+                u2->lvacestimatedsoc.vrc2,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC2_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacestimatedsocMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->lvacestimatedsoc.soc =
+        PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_SOC_MAX;
+    u1->lvacestimatedsoc.vrc1 =
+        PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC1_MAX;
+    u1->lvacestimatedsoc.vrc2 =
+        PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC2_MAX;
+
+    uint8_t *dst_p = new uint8_t[5];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDSOC, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDSOC, dst_p, u2);
+    EXPECT_NEAR(u1->lvacestimatedsoc.soc,
+                u2->lvacestimatedsoc.soc,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_SOC_TOLERANCE);
+    EXPECT_NEAR(u1->lvacestimatedsoc.vrc1,
+                u2->lvacestimatedsoc.vrc1,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC1_TOLERANCE);
+    EXPECT_NEAR(u1->lvacestimatedsoc.vrc2,
+                u2->lvacestimatedsoc.vrc2,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC2_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacestimatedsocUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[5];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDSOC, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDSOC, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacestimatedsocOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->lvacestimatedsoc.soc =
+        PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_SOC_MAX + 0.0001f;
+    u1->lvacestimatedsoc.vrc1 =
+        PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC1_MAX + 0.005f;
+    u1->lvacestimatedsoc.vrc2 =
+        PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC2_MAX + 0.005f;
+
+    uint8_t *dst_p = new uint8_t[5];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDSOC, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDSOC, dst_p, u2);
+    EXPECT_NEAR(u2->lvacestimatedsoc.soc,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_SOC_MAX,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_SOC_TOLERANCE);
+    EXPECT_NEAR(u2->lvacestimatedsoc.vrc1,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC1_MAX,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC1_TOLERANCE);
+    EXPECT_NEAR(u2->lvacestimatedsoc.vrc2,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC2_MAX,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDSOC_VRC2_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacestimatedsocMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[5];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDSOC, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDSOC, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacestimatedcovarianceMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->lvacestimatedcovariance.soc =
+        PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_SOC_MIN;
+    u1->lvacestimatedcovariance.vrc1 =
+        PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC1_MIN;
+    u1->lvacestimatedcovariance.vrc2 =
+        PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC2_MIN;
+
+    uint8_t *dst_p = new uint8_t[7];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDCOVARIANCE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDCOVARIANCE, dst_p, u2);
+    EXPECT_NEAR(u1->lvacestimatedcovariance.soc,
+                u2->lvacestimatedcovariance.soc,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_SOC_TOLERANCE);
+    EXPECT_NEAR(u1->lvacestimatedcovariance.vrc1,
+                u2->lvacestimatedcovariance.vrc1,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC1_TOLERANCE);
+    EXPECT_NEAR(u1->lvacestimatedcovariance.vrc2,
+                u2->lvacestimatedcovariance.vrc2,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC2_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacestimatedcovarianceMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->lvacestimatedcovariance.soc =
+        PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_SOC_MAX;
+    u1->lvacestimatedcovariance.vrc1 =
+        PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC1_MAX;
+    u1->lvacestimatedcovariance.vrc2 =
+        PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC2_MAX;
+
+    uint8_t *dst_p = new uint8_t[7];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDCOVARIANCE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDCOVARIANCE, dst_p, u2);
+    EXPECT_NEAR(u1->lvacestimatedcovariance.soc,
+                u2->lvacestimatedcovariance.soc,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_SOC_TOLERANCE);
+    EXPECT_NEAR(u1->lvacestimatedcovariance.vrc1,
+                u2->lvacestimatedcovariance.vrc1,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC1_TOLERANCE);
+    EXPECT_NEAR(u1->lvacestimatedcovariance.vrc2,
+                u2->lvacestimatedcovariance.vrc2,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC2_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacestimatedcovarianceUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[7];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDCOVARIANCE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDCOVARIANCE, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacestimatedcovarianceOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->lvacestimatedcovariance.soc =
+        PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_SOC_MAX + 0.0001f;
+    u1->lvacestimatedcovariance.vrc1 =
+        PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC1_MAX + 0.001f;
+    u1->lvacestimatedcovariance.vrc2 =
+        PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC2_MAX + 0.001f;
+
+    uint8_t *dst_p = new uint8_t[7];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDCOVARIANCE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDCOVARIANCE, dst_p, u2);
+    EXPECT_NEAR(u2->lvacestimatedcovariance.soc,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_SOC_MAX,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_SOC_TOLERANCE);
+    EXPECT_NEAR(u2->lvacestimatedcovariance.vrc1,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC1_MAX,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC1_TOLERANCE);
+    EXPECT_NEAR(u2->lvacestimatedcovariance.vrc2,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC2_MAX,
+                PRIMARY_NETWORK_TEST_LVACESTIMATEDCOVARIANCE_VRC2_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacestimatedcovarianceMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[7];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDCOVARIANCE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDCOVARIANCE, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
      LvacvoltageinfoMinimum) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->lvacvoltageinfo.total =
@@ -34682,6 +35236,236 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
     (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6LIBCANVERSIONINFO, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardestimatedsocMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->tsacmainboardestimatedsoc.soc =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_SOC_MIN;
+    u1->tsacmainboardestimatedsoc.vrc1 =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC1_MIN;
+    u1->tsacmainboardestimatedsoc.vrc2 =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC2_MIN;
+
+    uint8_t *dst_p = new uint8_t[5];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDSOC, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDSOC, dst_p, u2);
+    EXPECT_NEAR(u1->tsacmainboardestimatedsoc.soc,
+                u2->tsacmainboardestimatedsoc.soc,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_SOC_TOLERANCE);
+    EXPECT_NEAR(u1->tsacmainboardestimatedsoc.vrc1,
+                u2->tsacmainboardestimatedsoc.vrc1,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC1_TOLERANCE);
+    EXPECT_NEAR(u1->tsacmainboardestimatedsoc.vrc2,
+                u2->tsacmainboardestimatedsoc.vrc2,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC2_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardestimatedsocMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->tsacmainboardestimatedsoc.soc =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_SOC_MAX;
+    u1->tsacmainboardestimatedsoc.vrc1 =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC1_MAX;
+    u1->tsacmainboardestimatedsoc.vrc2 =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC2_MAX;
+
+    uint8_t *dst_p = new uint8_t[5];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDSOC, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDSOC, dst_p, u2);
+    EXPECT_NEAR(u1->tsacmainboardestimatedsoc.soc,
+                u2->tsacmainboardestimatedsoc.soc,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_SOC_TOLERANCE);
+    EXPECT_NEAR(u1->tsacmainboardestimatedsoc.vrc1,
+                u2->tsacmainboardestimatedsoc.vrc1,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC1_TOLERANCE);
+    EXPECT_NEAR(u1->tsacmainboardestimatedsoc.vrc2,
+                u2->tsacmainboardestimatedsoc.vrc2,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC2_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardestimatedsocUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[5];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDSOC, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDSOC, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardestimatedsocOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->tsacmainboardestimatedsoc.soc =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_SOC_MAX + 0.0001f;
+    u1->tsacmainboardestimatedsoc.vrc1 =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC1_MAX + 0.005f;
+    u1->tsacmainboardestimatedsoc.vrc2 =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC2_MAX + 0.005f;
+
+    uint8_t *dst_p = new uint8_t[5];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDSOC, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDSOC, dst_p, u2);
+    EXPECT_NEAR(u2->tsacmainboardestimatedsoc.soc,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_SOC_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_SOC_TOLERANCE);
+    EXPECT_NEAR(u2->tsacmainboardestimatedsoc.vrc1,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC1_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC1_TOLERANCE);
+    EXPECT_NEAR(u2->tsacmainboardestimatedsoc.vrc2,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC2_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDSOC_VRC2_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardestimatedsocMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[5];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDSOC, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDSOC, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardestimatedcovarianceMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->tsacmainboardestimatedcovariance.soc =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_MIN;
+    u1->tsacmainboardestimatedcovariance.vrc1 =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_MIN;
+    u1->tsacmainboardestimatedcovariance.vrc2 =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_MIN;
+
+    uint8_t *dst_p = new uint8_t[7];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDCOVARIANCE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDCOVARIANCE, dst_p, u2);
+    EXPECT_NEAR(u1->tsacmainboardestimatedcovariance.soc,
+                u2->tsacmainboardestimatedcovariance.soc,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_TOLERANCE);
+    EXPECT_NEAR(u1->tsacmainboardestimatedcovariance.vrc1,
+                u2->tsacmainboardestimatedcovariance.vrc1,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_TOLERANCE);
+    EXPECT_NEAR(u1->tsacmainboardestimatedcovariance.vrc2,
+                u2->tsacmainboardestimatedcovariance.vrc2,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardestimatedcovarianceMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->tsacmainboardestimatedcovariance.soc =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_MAX;
+    u1->tsacmainboardestimatedcovariance.vrc1 =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_MAX;
+    u1->tsacmainboardestimatedcovariance.vrc2 =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_MAX;
+
+    uint8_t *dst_p = new uint8_t[7];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDCOVARIANCE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDCOVARIANCE, dst_p, u2);
+    EXPECT_NEAR(u1->tsacmainboardestimatedcovariance.soc,
+                u2->tsacmainboardestimatedcovariance.soc,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_TOLERANCE);
+    EXPECT_NEAR(u1->tsacmainboardestimatedcovariance.vrc1,
+                u2->tsacmainboardestimatedcovariance.vrc1,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_TOLERANCE);
+    EXPECT_NEAR(u1->tsacmainboardestimatedcovariance.vrc2,
+                u2->tsacmainboardestimatedcovariance.vrc2,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardestimatedcovarianceUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[7];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDCOVARIANCE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDCOVARIANCE, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardestimatedcovarianceOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->tsacmainboardestimatedcovariance.soc =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_MAX + 0.0001f;
+    u1->tsacmainboardestimatedcovariance.vrc1 =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_MAX + 0.001f;
+    u1->tsacmainboardestimatedcovariance.vrc2 =
+        PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_MAX + 0.001f;
+
+    uint8_t *dst_p = new uint8_t[7];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDCOVARIANCE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDCOVARIANCE, dst_p, u2);
+    EXPECT_NEAR(u2->tsacmainboardestimatedcovariance.soc,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_TOLERANCE);
+    EXPECT_NEAR(u2->tsacmainboardestimatedcovariance.vrc1,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_TOLERANCE);
+    EXPECT_NEAR(u2->tsacmainboardestimatedcovariance.vrc2,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_MAX,
+                PRIMARY_NETWORK_TEST_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardestimatedcovarianceMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[7];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDCOVARIANCE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDCOVARIANCE, dst_p, u2);
 
     delete u2;
     delete[] dst_p;

@@ -1721,6 +1721,110 @@
       ]
     },
     {
+      "name": "TsacMainboardEstimatedSoc",
+      "priority": "safety_critical",
+      "sender": "TsacMainboard",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 100
+        }
+      ],
+      "signals": [
+        {
+          "name": "soc",
+          "min": 0,
+          "max": 1,
+          "scale": 0.0001,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_TsacEstimated_soc_U"
+            }
+          ]
+        },
+        {
+          "name": "vrc1",
+          "min": 0,
+          "max": 4.5,
+          "scale": 0.005,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_TsacEstimated_vrc1_V"
+            }
+          ]
+        },
+        {
+          "name": "vrc2",
+          "min": 0,
+          "max": 4.5,
+          "scale": 0.005,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_TsacEstimated_vrc2_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacMainboardEstimatedCovariance",
+      "priority": "debug",
+      "sender": "TsacMainboard",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 100
+        }
+      ],
+      "signals": [
+        {
+          "name": "soc",
+          "min": 0,
+          "max": 10,
+          "scale": 0.0001,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_TsacEstimatedCovariance_soc_U"
+            }
+          ]
+        },
+        {
+          "name": "vrc1",
+          "min": 0,
+          "max": 100,
+          "scale": 0.001,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_TsacEstimatedCovariance_vrc1_V"
+            }
+          ]
+        },
+        {
+          "name": "vrc2",
+          "min": 0,
+          "max": 100,
+          "scale": 0.001,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_TsacEstimatedCovariance_vrc2_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "TsacMainboardCurrentInfo",
       "priority": "safety_monitoring",
       "sender": "TsacMainboard",

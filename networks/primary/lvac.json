@@ -271,6 +271,110 @@
       ]
     },
     {
+      "name": "LvacEstimatedSoc",
+      "priority": "safety_critical",
+      "sender": "Lvac",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 100
+        }
+      ],
+      "signals": [
+        {
+          "name": "soc",
+          "min": 0,
+          "max": 1,
+          "scale": 0.0001,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "LowVoltage_AccumulatorEstimated_soc_U"
+            }
+          ]
+        },
+        {
+          "name": "vrc1",
+          "min": 0,
+          "max": 4.5,
+          "scale": 0.005,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "LowVoltage_AccumulatorEstimated_vrc1_V"
+            }
+          ]
+        },
+        {
+          "name": "vrc2",
+          "min": 0,
+          "max": 4.5,
+          "scale": 0.005,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "LowVoltage_AccumulatorEstimated_vrc2_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LvacEstimatedCovariance",
+      "priority": "debug",
+      "sender": "Lvac",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 100
+        }
+      ],
+      "signals": [
+        {
+          "name": "soc",
+          "min": 0,
+          "max": 10,
+          "scale": 0.0001,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "LowVoltage_AccumulatorEstimatedCovariance_soc_U"
+            }
+          ]
+        },
+        {
+          "name": "vrc1",
+          "min": 0,
+          "max": 100,
+          "scale": 0.001,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "LowVoltage_AccumulatorEstimatedCovariance_vrc1_V"
+            }
+          ]
+        },
+        {
+          "name": "vrc2",
+          "min": 0,
+          "max": 100,
+          "scale": 0.001,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "LowVoltage_AccumulatorEstimatedCovariance_vrc2_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "LvacVoltageInfo",
       "priority": "monitoring",
       "sender": "Lvac",

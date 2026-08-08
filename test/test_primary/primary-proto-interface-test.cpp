@@ -87,6 +87,12 @@
 #define PRIMARY_LVACLIBCANVERSIONINFO_GENERATIONTIME_MIN (PRIMARY_UINT32_ZERO)
 #define PRIMARY_LVACLIBCANVERSIONINFO_COMMITHASH_MIN (PRIMARY_UINT32_ZERO)
 #define PRIMARY_LVACLIBCANVERSIONINFO_DIRTY_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_LVACESTIMATEDSOC_SOC_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_LVACESTIMATEDSOC_VRC1_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_LVACESTIMATEDSOC_VRC2_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_LVACESTIMATEDCOVARIANCE_SOC_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_LVACESTIMATEDCOVARIANCE_VRC1_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_LVACESTIMATEDCOVARIANCE_VRC2_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_LVACVOLTAGEINFO_TOTAL_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_LVACVOLTAGEINFO_MIN_MIN (2.0f)
 #define PRIMARY_LVACVOLTAGEINFO_MAX_MIN (2.0f)
@@ -363,6 +369,12 @@
 #define PRIMARY_TSACCELLBOARD6LIBCANVERSIONINFO_GENERATIONTIME_MIN (PRIMARY_UINT32_ZERO)
 #define PRIMARY_TSACCELLBOARD6LIBCANVERSIONINFO_COMMITHASH_MIN (PRIMARY_UINT32_ZERO)
 #define PRIMARY_TSACCELLBOARD6LIBCANVERSIONINFO_DIRTY_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_TSACMAINBOARDESTIMATEDSOC_SOC_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_TSACMAINBOARDESTIMATEDSOC_VRC1_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_TSACMAINBOARDESTIMATEDSOC_VRC2_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_TSACMAINBOARDCURRENTINFO_CURRENT_MIN (-150.0f)
 #define PRIMARY_TSACMAINBOARDCURRENTINFO_POWER_MIN (-100.0f)
 #define PRIMARY_TSACMAINBOARDVOLTAGEINFO_TS_MIN (PRIMARY_FLOAT_ZERO)
@@ -3306,6 +3318,154 @@ TEST(TestCanPrimaryLvaclibcanversioninfo, CheckTimestampDownsampled) {
     EXPECT_TRUE(msg_signals[LVACLIBCANVERSIONINFO_GENERATIONTIME].empty());
     EXPECT_TRUE(msg_signals[LVACLIBCANVERSIONINFO_COMMITHASH].empty());
     EXPECT_TRUE(msg_signals[LVACLIBCANVERSIONINFO_DIRTY].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryLvacestimatedsoc, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[LVACESTIMATEDSOC];
+    message_signals &msg_signals = net_signals[LVACESTIMATEDSOC];
+    message_strings &msg_strings = net_strings[LVACESTIMATEDSOC];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->lvacestimatedsoc.soc = PRIMARY_LVACESTIMATEDSOC_SOC_MIN;
+    messages->lvacestimatedsoc.vrc1 = PRIMARY_LVACESTIMATEDSOC_VRC1_MIN;
+    messages->lvacestimatedsoc.vrc2 = PRIMARY_LVACESTIMATEDSOC_VRC2_MIN;
+    messages->lvacestimatedsoc.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    float soc = msg_signals[LVACESTIMATEDSOC_SOC].back();
+    EXPECT_EQ(messages->lvacestimatedsoc.soc, soc);
+    float vrc1 = msg_signals[LVACESTIMATEDSOC_VRC1].back();
+    EXPECT_EQ(messages->lvacestimatedsoc.vrc1, vrc1);
+    float vrc2 = msg_signals[LVACESTIMATEDSOC_VRC2].back();
+    EXPECT_EQ(messages->lvacestimatedsoc.vrc2, vrc2);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->lvacestimatedsoc.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryLvacestimatedsoc, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[LVACESTIMATEDSOC];
+    message_signals &msg_signals = net_signals[LVACESTIMATEDSOC];
+    message_strings &msg_strings = net_strings[LVACESTIMATEDSOC];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->lvacestimatedsoc.soc = PRIMARY_LVACESTIMATEDSOC_SOC_MIN;
+    messages->lvacestimatedsoc.vrc1 = PRIMARY_LVACESTIMATEDSOC_VRC1_MIN;
+    messages->lvacestimatedsoc.vrc2 = PRIMARY_LVACESTIMATEDSOC_VRC2_MIN;
+    messages->lvacestimatedsoc.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[LVACESTIMATEDSOC_SOC].empty());
+    EXPECT_TRUE(msg_signals[LVACESTIMATEDSOC_VRC1].empty());
+    EXPECT_TRUE(msg_signals[LVACESTIMATEDSOC_VRC2].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryLvacestimatedcovariance, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[LVACESTIMATEDCOVARIANCE];
+    message_signals &msg_signals = net_signals[LVACESTIMATEDCOVARIANCE];
+    message_strings &msg_strings = net_strings[LVACESTIMATEDCOVARIANCE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->lvacestimatedcovariance.soc = PRIMARY_LVACESTIMATEDCOVARIANCE_SOC_MIN;
+    messages->lvacestimatedcovariance.vrc1 = PRIMARY_LVACESTIMATEDCOVARIANCE_VRC1_MIN;
+    messages->lvacestimatedcovariance.vrc2 = PRIMARY_LVACESTIMATEDCOVARIANCE_VRC2_MIN;
+    messages->lvacestimatedcovariance.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    float soc = msg_signals[LVACESTIMATEDCOVARIANCE_SOC].back();
+    EXPECT_EQ(messages->lvacestimatedcovariance.soc, soc);
+    float vrc1 = msg_signals[LVACESTIMATEDCOVARIANCE_VRC1].back();
+    EXPECT_EQ(messages->lvacestimatedcovariance.vrc1, vrc1);
+    float vrc2 = msg_signals[LVACESTIMATEDCOVARIANCE_VRC2].back();
+    EXPECT_EQ(messages->lvacestimatedcovariance.vrc2, vrc2);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->lvacestimatedcovariance.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryLvacestimatedcovariance, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[LVACESTIMATEDCOVARIANCE];
+    message_signals &msg_signals = net_signals[LVACESTIMATEDCOVARIANCE];
+    message_strings &msg_strings = net_strings[LVACESTIMATEDCOVARIANCE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->lvacestimatedcovariance.soc = PRIMARY_LVACESTIMATEDCOVARIANCE_SOC_MIN;
+    messages->lvacestimatedcovariance.vrc1 = PRIMARY_LVACESTIMATEDCOVARIANCE_VRC1_MIN;
+    messages->lvacestimatedcovariance.vrc2 = PRIMARY_LVACESTIMATEDCOVARIANCE_VRC2_MIN;
+    messages->lvacestimatedcovariance.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[LVACESTIMATEDCOVARIANCE_SOC].empty());
+    EXPECT_TRUE(msg_signals[LVACESTIMATEDCOVARIANCE_VRC1].empty());
+    EXPECT_TRUE(msg_signals[LVACESTIMATEDCOVARIANCE_VRC2].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
 
     delete messages;
@@ -14976,6 +15136,154 @@ TEST(TestCanPrimaryTsaccellboard6libcanversioninfo, CheckTimestampDownsampled) {
     EXPECT_TRUE(msg_signals[TSACCELLBOARD6LIBCANVERSIONINFO_GENERATIONTIME].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD6LIBCANVERSIONINFO_COMMITHASH].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARD6LIBCANVERSIONINFO_DIRTY].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsacmainboardestimatedsoc, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACMAINBOARDESTIMATEDSOC];
+    message_signals &msg_signals = net_signals[TSACMAINBOARDESTIMATEDSOC];
+    message_strings &msg_strings = net_strings[TSACMAINBOARDESTIMATEDSOC];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsacmainboardestimatedsoc.soc = PRIMARY_TSACMAINBOARDESTIMATEDSOC_SOC_MIN;
+    messages->tsacmainboardestimatedsoc.vrc1 = PRIMARY_TSACMAINBOARDESTIMATEDSOC_VRC1_MIN;
+    messages->tsacmainboardestimatedsoc.vrc2 = PRIMARY_TSACMAINBOARDESTIMATEDSOC_VRC2_MIN;
+    messages->tsacmainboardestimatedsoc.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    float soc = msg_signals[TSACMAINBOARDESTIMATEDSOC_SOC].back();
+    EXPECT_EQ(messages->tsacmainboardestimatedsoc.soc, soc);
+    float vrc1 = msg_signals[TSACMAINBOARDESTIMATEDSOC_VRC1].back();
+    EXPECT_EQ(messages->tsacmainboardestimatedsoc.vrc1, vrc1);
+    float vrc2 = msg_signals[TSACMAINBOARDESTIMATEDSOC_VRC2].back();
+    EXPECT_EQ(messages->tsacmainboardestimatedsoc.vrc2, vrc2);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->tsacmainboardestimatedsoc.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsacmainboardestimatedsoc, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACMAINBOARDESTIMATEDSOC];
+    message_signals &msg_signals = net_signals[TSACMAINBOARDESTIMATEDSOC];
+    message_strings &msg_strings = net_strings[TSACMAINBOARDESTIMATEDSOC];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsacmainboardestimatedsoc.soc = PRIMARY_TSACMAINBOARDESTIMATEDSOC_SOC_MIN;
+    messages->tsacmainboardestimatedsoc.vrc1 = PRIMARY_TSACMAINBOARDESTIMATEDSOC_VRC1_MIN;
+    messages->tsacmainboardestimatedsoc.vrc2 = PRIMARY_TSACMAINBOARDESTIMATEDSOC_VRC2_MIN;
+    messages->tsacmainboardestimatedsoc.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TSACMAINBOARDESTIMATEDSOC_SOC].empty());
+    EXPECT_TRUE(msg_signals[TSACMAINBOARDESTIMATEDSOC_VRC1].empty());
+    EXPECT_TRUE(msg_signals[TSACMAINBOARDESTIMATEDSOC_VRC2].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsacmainboardestimatedcovariance, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACMAINBOARDESTIMATEDCOVARIANCE];
+    message_signals &msg_signals = net_signals[TSACMAINBOARDESTIMATEDCOVARIANCE];
+    message_strings &msg_strings = net_strings[TSACMAINBOARDESTIMATEDCOVARIANCE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsacmainboardestimatedcovariance.soc = PRIMARY_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_MIN;
+    messages->tsacmainboardestimatedcovariance.vrc1 = PRIMARY_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_MIN;
+    messages->tsacmainboardestimatedcovariance.vrc2 = PRIMARY_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_MIN;
+    messages->tsacmainboardestimatedcovariance.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    float soc = msg_signals[TSACMAINBOARDESTIMATEDCOVARIANCE_SOC].back();
+    EXPECT_EQ(messages->tsacmainboardestimatedcovariance.soc, soc);
+    float vrc1 = msg_signals[TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1].back();
+    EXPECT_EQ(messages->tsacmainboardestimatedcovariance.vrc1, vrc1);
+    float vrc2 = msg_signals[TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2].back();
+    EXPECT_EQ(messages->tsacmainboardestimatedcovariance.vrc2, vrc2);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->tsacmainboardestimatedcovariance.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsacmainboardestimatedcovariance, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACMAINBOARDESTIMATEDCOVARIANCE];
+    message_signals &msg_signals = net_signals[TSACMAINBOARDESTIMATEDCOVARIANCE];
+    message_strings &msg_strings = net_strings[TSACMAINBOARDESTIMATEDCOVARIANCE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsacmainboardestimatedcovariance.soc = PRIMARY_TSACMAINBOARDESTIMATEDCOVARIANCE_SOC_MIN;
+    messages->tsacmainboardestimatedcovariance.vrc1 = PRIMARY_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1_MIN;
+    messages->tsacmainboardestimatedcovariance.vrc2 = PRIMARY_TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2_MIN;
+    messages->tsacmainboardestimatedcovariance.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TSACMAINBOARDESTIMATEDCOVARIANCE_SOC].empty());
+    EXPECT_TRUE(msg_signals[TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1].empty());
+    EXPECT_TRUE(msg_signals[TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
 
     delete messages;

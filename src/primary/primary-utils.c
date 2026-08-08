@@ -180,6 +180,22 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[1], string_size, LVACLIBCANVERSIONINFO_COMMITHASH);
             snprintf(v[2], string_size, LVACLIBCANVERSIONINFO_DIRTY);
             return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, LVACESTIMATEDSOC_SOC);
+            snprintf(v[1], string_size, LVACESTIMATEDSOC_VRC1);
+            snprintf(v[2], string_size, LVACESTIMATEDSOC_VRC2);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, LVACESTIMATEDCOVARIANCE_SOC);
+            snprintf(v[1], string_size, LVACESTIMATEDCOVARIANCE_VRC1);
+            snprintf(v[2], string_size, LVACESTIMATEDCOVARIANCE_VRC2);
+            return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACVOLTAGEINFO:
             if (fields_size < 5)
                 return 1;
@@ -900,6 +916,22 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[0], string_size, TSACCELLBOARD6LIBCANVERSIONINFO_GENERATIONTIME);
             snprintf(v[1], string_size, TSACCELLBOARD6LIBCANVERSIONINFO_COMMITHASH);
             snprintf(v[2], string_size, TSACCELLBOARD6LIBCANVERSIONINFO_DIRTY);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, TSACMAINBOARDESTIMATEDSOC_SOC);
+            snprintf(v[1], string_size, TSACMAINBOARDESTIMATEDSOC_VRC1);
+            snprintf(v[2], string_size, TSACMAINBOARDESTIMATEDSOC_VRC2);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, TSACMAINBOARDESTIMATEDCOVARIANCE_SOC);
+            snprintf(v[1], string_size, TSACMAINBOARDESTIMATEDCOVARIANCE_VRC1);
+            snprintf(v[2], string_size, TSACMAINBOARDESTIMATEDCOVARIANCE_VRC2);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCURRENTINFO:
             if (fields_size < 2)
@@ -2649,6 +2681,52 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                 (uint8_t)r_dirty;
             *size = (size_t)can_primary_byte_size_lvaclibcanversioninfo;
             return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACLIBCANVERSIONINFO, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC: {
+            union CanPrimaryMessages tmp;
+            float r_soc;
+            float r_vrc1;
+            float r_vrc2;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_soc,
+                   &r_vrc1,
+                   &r_vrc2);
+
+            tmp.lvacestimatedsoc.soc =
+                (float)r_soc;
+            tmp.lvacestimatedsoc.vrc1 =
+                (float)r_vrc1;
+            tmp.lvacestimatedsoc.vrc2 =
+                (float)r_vrc2;
+            *size = (size_t)can_primary_byte_size_lvacestimatedsoc;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDSOC, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE: {
+            union CanPrimaryMessages tmp;
+            float r_soc;
+            float r_vrc1;
+            float r_vrc2;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_soc,
+                   &r_vrc1,
+                   &r_vrc2);
+
+            tmp.lvacestimatedcovariance.soc =
+                (float)r_soc;
+            tmp.lvacestimatedcovariance.vrc1 =
+                (float)r_vrc1;
+            tmp.lvacestimatedcovariance.vrc2 =
+                (float)r_vrc2;
+            *size = (size_t)can_primary_byte_size_lvacestimatedcovariance;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACESTIMATEDCOVARIANCE, &tmp, data);
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACVOLTAGEINFO: {
             union CanPrimaryMessages tmp;
@@ -4757,6 +4835,52 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                 (uint8_t)r_dirty;
             *size = (size_t)can_primary_byte_size_tsaccellboard6libcanversioninfo;
             return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6LIBCANVERSIONINFO, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC: {
+            union CanPrimaryMessages tmp;
+            float r_soc;
+            float r_vrc1;
+            float r_vrc2;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_soc,
+                   &r_vrc1,
+                   &r_vrc2);
+
+            tmp.tsacmainboardestimatedsoc.soc =
+                (float)r_soc;
+            tmp.tsacmainboardestimatedsoc.vrc1 =
+                (float)r_vrc1;
+            tmp.tsacmainboardestimatedsoc.vrc2 =
+                (float)r_vrc2;
+            *size = (size_t)can_primary_byte_size_tsacmainboardestimatedsoc;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDSOC, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE: {
+            union CanPrimaryMessages tmp;
+            float r_soc;
+            float r_vrc1;
+            float r_vrc2;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_soc,
+                   &r_vrc1,
+                   &r_vrc2);
+
+            tmp.tsacmainboardestimatedcovariance.soc =
+                (float)r_soc;
+            tmp.tsacmainboardestimatedcovariance.vrc1 =
+                (float)r_vrc1;
+            tmp.tsacmainboardestimatedcovariance.vrc2 =
+                (float)r_vrc2;
+            *size = (size_t)can_primary_byte_size_tsacmainboardestimatedcovariance;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDCOVARIANCE, &tmp, data);
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCURRENTINFO: {
             union CanPrimaryMessages tmp;
@@ -9322,6 +9446,10 @@ int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id) {
             return 3;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACLIBCANVERSIONINFO:
             return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE:
+            return 3;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACVOLTAGEINFO:
             return 5;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACCELLVOLTAGE:
@@ -9499,6 +9627,10 @@ int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSION:
             return 3;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSIONINFO:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE:
             return 3;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCURRENTINFO:
             return 2;
@@ -9740,6 +9872,20 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[0] = e_primary_uint32_t;
             fields_types[1] = e_primary_uint32_t;
             fields_types[2] = e_primary_uint8_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
             return 3;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACVOLTAGEINFO:
             if (fields_types_size < 5)
@@ -10373,6 +10519,20 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[0] = e_primary_uint32_t;
             fields_types[1] = e_primary_uint32_t;
             fields_types[2] = e_primary_uint8_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
             return 3;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCURRENTINFO:
             if (fields_types_size < 2)
@@ -11382,6 +11542,8 @@ bool primary_id_is_message(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACVERSIONINFO:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACLIBCANVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACLIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACVOLTAGEINFO:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACCELLVOLTAGE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATUREINFO:
@@ -11471,6 +11633,8 @@ bool primary_id_is_message(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6VERSIONINFO:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCURRENTINFO:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDVOLTAGEINFO:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1VOLTAGE:
@@ -13444,6 +13608,188 @@ int primary_lvaclibcanversioninfo_fields_file(FILE *buffer) {
         "commithash"
         ","
         "dirty"
+
+    );
+}
+
+int primary_lvacestimatedsoc_to_string(struct CanPrimaryLvacestimatedsoc message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.soc,
+        message.vrc1,
+        message.vrc2
+
+    );
+}
+
+int primary_lvacestimatedsoc_to_string_file(struct CanPrimaryLvacestimatedsoc message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.soc,
+        message.vrc1,
+        message.vrc2
+
+    );
+}
+
+int primary_lvacestimatedsoc_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "soc"
+        ","
+        "vrc1"
+        ","
+        "vrc2"
+
+    );
+}
+
+int primary_lvacestimatedsoc_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "soc"
+        ","
+        "vrc1"
+        ","
+        "vrc2"
+
+    );
+}
+
+int primary_lvacestimatedcovariance_to_string(struct CanPrimaryLvacestimatedcovariance message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.soc,
+        message.vrc1,
+        message.vrc2
+
+    );
+}
+
+int primary_lvacestimatedcovariance_to_string_file(struct CanPrimaryLvacestimatedcovariance message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.soc,
+        message.vrc1,
+        message.vrc2
+
+    );
+}
+
+int primary_lvacestimatedcovariance_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "soc"
+        ","
+        "vrc1"
+        ","
+        "vrc2"
+
+    );
+}
+
+int primary_lvacestimatedcovariance_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "soc"
+        ","
+        "vrc1"
+        ","
+        "vrc2"
 
     );
 }
@@ -21252,6 +21598,188 @@ int primary_tsaccellboard6libcanversioninfo_fields_file(FILE *buffer) {
         "commithash"
         ","
         "dirty"
+
+    );
+}
+
+int primary_tsacmainboardestimatedsoc_to_string(struct CanPrimaryTsacmainboardestimatedsoc message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.soc,
+        message.vrc1,
+        message.vrc2
+
+    );
+}
+
+int primary_tsacmainboardestimatedsoc_to_string_file(struct CanPrimaryTsacmainboardestimatedsoc message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.soc,
+        message.vrc1,
+        message.vrc2
+
+    );
+}
+
+int primary_tsacmainboardestimatedsoc_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "soc"
+        ","
+        "vrc1"
+        ","
+        "vrc2"
+
+    );
+}
+
+int primary_tsacmainboardestimatedsoc_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "soc"
+        ","
+        "vrc1"
+        ","
+        "vrc2"
+
+    );
+}
+
+int primary_tsacmainboardestimatedcovariance_to_string(struct CanPrimaryTsacmainboardestimatedcovariance message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.soc,
+        message.vrc1,
+        message.vrc2
+
+    );
+}
+
+int primary_tsacmainboardestimatedcovariance_to_string_file(struct CanPrimaryTsacmainboardestimatedcovariance message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.soc,
+        message.vrc1,
+        message.vrc2
+
+    );
+}
+
+int primary_tsacmainboardestimatedcovariance_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "soc"
+        ","
+        "vrc1"
+        ","
+        "vrc2"
+
+    );
+}
+
+int primary_tsacmainboardestimatedcovariance_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "soc"
+        ","
+        "vrc1"
+        ","
+        "vrc2"
 
     );
 }
@@ -31735,6 +32263,10 @@ int primary_to_string_from_id(enum CanPrimaryMessageFrameId message_id, union Ca
             return primary_lvaclibcanversion_to_string(messages->lvaclibcanversion, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACLIBCANVERSIONINFO:
             return primary_lvaclibcanversioninfo_to_string(messages->lvaclibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC:
+            return primary_lvacestimatedsoc_to_string(messages->lvacestimatedsoc, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE:
+            return primary_lvacestimatedcovariance_to_string(messages->lvacestimatedcovariance, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACVOLTAGEINFO:
             return primary_lvacvoltageinfo_to_string(messages->lvacvoltageinfo, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACCELLVOLTAGE:
@@ -31913,6 +32445,10 @@ int primary_to_string_from_id(enum CanPrimaryMessageFrameId message_id, union Ca
             return primary_tsaccellboard6libcanversion_to_string(messages->tsaccellboard6libcanversion, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSIONINFO:
             return primary_tsaccellboard6libcanversioninfo_to_string(messages->tsaccellboard6libcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC:
+            return primary_tsacmainboardestimatedsoc_to_string(messages->tsacmainboardestimatedsoc, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE:
+            return primary_tsacmainboardestimatedcovariance_to_string(messages->tsacmainboardestimatedcovariance, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCURRENTINFO:
             return primary_tsacmainboardcurrentinfo_to_string(messages->tsacmainboardcurrentinfo, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDVOLTAGEINFO:
@@ -32043,6 +32579,10 @@ int primary_to_string_file_from_id(enum CanPrimaryMessageFrameId message_id, uni
             return primary_lvaclibcanversion_to_string_file(messages->lvaclibcanversion, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACLIBCANVERSIONINFO:
             return primary_lvaclibcanversioninfo_to_string_file(messages->lvaclibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC:
+            return primary_lvacestimatedsoc_to_string_file(messages->lvacestimatedsoc, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE:
+            return primary_lvacestimatedcovariance_to_string_file(messages->lvacestimatedcovariance, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACVOLTAGEINFO:
             return primary_lvacvoltageinfo_to_string_file(messages->lvacvoltageinfo, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACCELLVOLTAGE:
@@ -32221,6 +32761,10 @@ int primary_to_string_file_from_id(enum CanPrimaryMessageFrameId message_id, uni
             return primary_tsaccellboard6libcanversion_to_string_file(messages->tsaccellboard6libcanversion, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSIONINFO:
             return primary_tsaccellboard6libcanversioninfo_to_string_file(messages->tsaccellboard6libcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC:
+            return primary_tsacmainboardestimatedsoc_to_string_file(messages->tsacmainboardestimatedsoc, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE:
+            return primary_tsacmainboardestimatedcovariance_to_string_file(messages->tsacmainboardestimatedcovariance, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCURRENTINFO:
             return primary_tsacmainboardcurrentinfo_to_string_file(messages->tsacmainboardcurrentinfo, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDVOLTAGEINFO:
@@ -32351,6 +32895,10 @@ int primary_fields_file_from_id(enum CanPrimaryMessageFrameId message_id, FILE *
             return primary_lvaclibcanversion_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACLIBCANVERSIONINFO:
             return primary_lvaclibcanversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC:
+            return primary_lvacestimatedsoc_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE:
+            return primary_lvacestimatedcovariance_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACVOLTAGEINFO:
             return primary_lvacvoltageinfo_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACCELLVOLTAGE:
@@ -32529,6 +33077,10 @@ int primary_fields_file_from_id(enum CanPrimaryMessageFrameId message_id, FILE *
             return primary_tsaccellboard6libcanversion_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSIONINFO:
             return primary_tsaccellboard6libcanversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC:
+            return primary_tsacmainboardestimatedsoc_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE:
+            return primary_tsacmainboardestimatedcovariance_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCURRENTINFO:
             return primary_tsacmainboardcurrentinfo_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDVOLTAGEINFO:
@@ -32659,6 +33211,10 @@ int primary_fields_from_id(enum CanPrimaryMessageFrameId message_id, char *buffe
             return primary_lvaclibcanversion_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACLIBCANVERSIONINFO:
             return primary_lvaclibcanversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC:
+            return primary_lvacestimatedsoc_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE:
+            return primary_lvacestimatedcovariance_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACVOLTAGEINFO:
             return primary_lvacvoltageinfo_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACCELLVOLTAGE:
@@ -32837,6 +33393,10 @@ int primary_fields_from_id(enum CanPrimaryMessageFrameId message_id, char *buffe
             return primary_tsaccellboard6libcanversion_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSIONINFO:
             return primary_tsaccellboard6libcanversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC:
+            return primary_tsacmainboardestimatedsoc_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE:
+            return primary_tsacmainboardestimatedcovariance_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCURRENTINFO:
             return primary_tsacmainboardcurrentinfo_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDVOLTAGEINFO:
@@ -32967,6 +33527,10 @@ int primary_message_name_from_id(enum CanPrimaryMessageFrameId message_id, char 
             return sprintf(buffer, "%s", "lvaclibcanversion");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACLIBCANVERSIONINFO:
             return sprintf(buffer, "%s", "lvaclibcanversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDSOC:
+            return sprintf(buffer, "%s", "lvacestimatedsoc");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACESTIMATEDCOVARIANCE:
+            return sprintf(buffer, "%s", "lvacestimatedcovariance");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACVOLTAGEINFO:
             return sprintf(buffer, "%s", "lvacvoltageinfo");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACCELLVOLTAGE:
@@ -33145,6 +33709,10 @@ int primary_message_name_from_id(enum CanPrimaryMessageFrameId message_id, char 
             return sprintf(buffer, "%s", "tsaccellboard6libcanversion");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSIONINFO:
             return sprintf(buffer, "%s", "tsaccellboard6libcanversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDSOC:
+            return sprintf(buffer, "%s", "tsacmainboardestimatedsoc");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDESTIMATEDCOVARIANCE:
+            return sprintf(buffer, "%s", "tsacmainboardestimatedcovariance");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDCURRENTINFO:
             return sprintf(buffer, "%s", "tsacmainboardcurrentinfo");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDVOLTAGEINFO:
