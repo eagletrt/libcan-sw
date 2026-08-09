@@ -284,6 +284,7 @@
         {
           "name": "frontRight",
           "min": -20,
+          "offset": -20,
           "max": 150,
           "scale": 1,
           "unit": "degC",
@@ -297,6 +298,7 @@
         {
           "name": "frontLeft",
           "min": -20,
+          "offset": -20,
           "max": 150,
           "scale": 1,
           "unit": "degC",
@@ -337,6 +339,7 @@
 
           "name": "roll",
           "min": -50,
+          "offset": -50,
           "max": 50,
           "scale": 0.01,
           "unit": "mm",

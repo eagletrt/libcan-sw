@@ -401,6 +401,7 @@
         {
           "name": "min",
           "min": 2,
+          "offset": 2,
           "max": 4.5,
           "scale": 0.005,
           "unit": "V",
@@ -414,6 +415,7 @@
         {
           "name": "max",
           "min": 2,
+          "offset": 2,
           "max": 4.5,
           "scale": 0.005,
           "unit": "V",
@@ -427,6 +429,7 @@
         {
           "name": "average",
           "min": 2,
+          "offset": 2,
           "max": 4.5,
           "scale": 0.005,
           "unit": "V",
@@ -466,6 +469,7 @@
         {
           "name": "voltage1",
           "min": 2,
+          "offset": 2,
           "max": 4.5,
           "scale": 0.005,
           "unit": "V",
@@ -479,6 +483,7 @@
         {
           "name": "voltage2",
           "min": 2,
+          "offset": 2,
           "max": 4.5,
           "scale": 0.005,
           "unit": "V",
@@ -492,6 +497,7 @@
         {
           "name": "voltage3",
           "min": 2,
+          "offset": 2,
           "max": 4.5,
           "scale": 0.005,
           "unit": "V",
@@ -505,6 +511,7 @@
         {
           "name": "voltage4",
           "min": 2,
+          "offset": 2,
           "max": 4.5,
           "scale": 0.005,
           "unit": "V",
@@ -518,6 +525,7 @@
         {
           "name": "voltage5",
           "min": 2,
+          "offset": 2,
           "max": 4.5,
           "scale": 0.005,
           "unit": "V",
@@ -531,6 +539,7 @@
         {
           "name": "voltage6",
           "min": 2,
+          "offset": 2,
           "max": 4.5,
           "scale": 0.005,
           "unit": "V",
@@ -557,6 +566,7 @@
         {
           "name": "min",
           "min": -50,
+          "offset": -50,
           "max": 125,
           "scale": 0.005,
           "unit": "degC",
@@ -570,6 +580,7 @@
         {
           "name": "max",
           "min": -50,
+          "offset": -50,
           "max": 125,
           "scale": 0.005,
           "unit": "degC",
@@ -583,6 +594,7 @@
         {
           "name": "average",
           "min": -50,
+          "offset": -50,
           "max": 125,
           "scale": 0.005,
           "unit": "degC",
@@ -616,6 +628,7 @@
             {
               "name": "voltage1",
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "scale": 0.005,
               "unit": "V",
@@ -630,6 +643,7 @@
             {
               "name": "voltage2",
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "scale": 0.005,
               "unit": "V",
@@ -644,6 +658,7 @@
             {
               "name": "voltage3",
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "scale": 0.005,
               "unit": "V",
@@ -658,6 +673,7 @@
             {
               "name": "voltage4",
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "scale": 0.005,
               "unit": "V",
@@ -672,6 +688,7 @@
             {
               "name": "voltage5",
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "scale": 0.005,
               "unit": "V",
@@ -686,6 +703,7 @@
             {
               "name": "voltage6",
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "scale": 0.005,
               "unit": "V",
@@ -700,6 +718,7 @@
             {
               "name": "voltage7",
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "scale": 0.005,
               "unit": "V",
@@ -714,6 +733,7 @@
             {
               "name": "voltage8",
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "scale": 0.005,
               "unit": "V",
@@ -728,6 +748,7 @@
             {
               "name": "voltage9",
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "scale": 0.005,
               "unit": "V",
@@ -742,6 +763,7 @@
             {
               "name": "voltage10",
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "scale": 0.005,
               "unit": "V",
@@ -756,6 +778,7 @@
             {
               "name": "voltage11",
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "scale": 0.005,
               "unit": "V",
@@ -770,6 +793,7 @@
             {
               "name": "voltage12",
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "scale": 0.005,
               "unit": "V",

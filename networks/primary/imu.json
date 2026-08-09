@@ -21,6 +21,7 @@
         {
           "name": "x",
           "min": -4,
+          "offset": -4,
           "max": 4,
           "scale": 0.01,
           "length": 10,
@@ -35,6 +36,7 @@
         {
           "name": "y",
           "min": -4,
+          "offset": -4,
           "max": 4,
           "scale": 0.01,
           "length": 10,
@@ -49,6 +51,7 @@
         {
           "name": "z",
           "min": -4,
+          "offset": -4,
           "max": 4,
           "scale": 0.01,
           "length": 10,
@@ -63,6 +66,7 @@
         {
           "name": "temperature",
           "min": -20,
+          "offset": -20,
           "max": 125,
           "scale": 0.1,
           "length": 7,
@@ -90,6 +94,7 @@
         {
           "name": "x",
           "min": -250,
+          "offset": -250,
           "max": 250,
           "scale": 0.1,
           "length": 13,
@@ -104,6 +109,7 @@
         {
           "name": "y",
           "min": -250,
+          "offset": -250,
           "max": 250,
           "scale": 0.1,
           "length": 13,
@@ -118,6 +124,7 @@
         {
           "name": "z",
           "min": -250,
+          "offset": -250,
           "max": 250,
           "scale": 0.1,
           "length": 13,

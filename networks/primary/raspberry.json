@@ -290,6 +290,7 @@
         {
           "name": "x",
           "min": -2000,
+          "offset": -2000,
           "max": 2000,
           "scale": 0.001,
           "length": 22,
@@ -304,6 +305,7 @@
         {
           "name": "y",
           "min": -2000,
+          "offset": -2000,
           "max": 2000,
           "scale": 0.001,
           "length": 22,
@@ -362,6 +364,7 @@
         {
           "name": "v",
           "min": -20,
+          "offset": -20,
           "max": 20,
           "scale": 0.001,
           "length": 16,
@@ -405,6 +408,7 @@
         {
           "name": "deltaBestLap",
           "min": -128,
+          "offset": -128,
           "max": 127,
           "scale": 0.001,
           "unit": "s",
@@ -557,6 +561,7 @@
         {
           "name": "n",
           "min": -25,
+          "offset": -25,
           "max": 25,
           "scale": 0.01,
           "unit": "m",
@@ -596,6 +601,7 @@
           "name": "target",
           "scale": 0.005,
           "min": 2,
+          "offset": 2,
           "max": 4.5,
           "unit": "V",
           "attributes": [
@@ -609,6 +615,7 @@
           "name": "threshold",
           "scale": 0.005,
           "min": 2,
+          "offset": 2,
           "max": 4.5,
           "unit": "V",
           "attributes": [

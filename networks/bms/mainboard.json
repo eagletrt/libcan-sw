@@ -167,6 +167,7 @@
           "name": "target",
           "scale": 0.005,
           "min": 2,
+          "offset": 2,
           "max": 4.5,
           "unit": "V",
           "attributes": [
@@ -180,6 +181,7 @@
           "name": "threshold",
           "scale": 0.005,
           "min": 2,
+          "offset": 2,
           "max": 4.5,
           "unit": "V",
           "attributes": [
