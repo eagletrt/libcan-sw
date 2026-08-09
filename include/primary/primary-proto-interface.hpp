@@ -970,6 +970,28 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
         }
     }
+    if (pack->coolingout_size() != 0) {
+
+        for (int i = 0; i < pack->coolingout_size(); i++) {
+            const primary::primary_coolingout &currentMessage = pack->coolingout(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGOUT, COOLINGOUT_PUMPLEFT, static_cast<double>(currentMessage.pumpleft()));
+            parseFunc(COOLINGOUT, COOLINGOUT_PUMPRIGHT, static_cast<double>(currentMessage.pumpright()));
+            parseFunc(COOLINGOUT, COOLINGOUT_FANLEFT, static_cast<double>(currentMessage.fanleft()));
+            parseFunc(COOLINGOUT, COOLINGOUT_FANRIGHT, static_cast<double>(currentMessage.fanright()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGOUT, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
     if (pack->steeringfsm_size() != 0) {
 
         for (int i = 0; i < pack->steeringfsm_size(); i++) {

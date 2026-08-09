@@ -515,6 +515,18 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
 #endif // LIBCAN_TIMESTAMP
             break;
         }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT: {
+            primary::primary_coolingout *proto_msg = pack->add_coolingout();
+            proto_msg->set_pumpleft(messages->coolingout.pumpleft);
+            proto_msg->set_pumpright(messages->coolingout.pumpright);
+            proto_msg->set_fanleft(messages->coolingout.fanleft);
+            proto_msg->set_fanright(messages->coolingout.fanright);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingout.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM: {
             primary::primary_steeringfsm *proto_msg = pack->add_steeringfsm();
             proto_msg->set_status((primary::primary_steeringfsm_status)messages->steeringfsm.status);

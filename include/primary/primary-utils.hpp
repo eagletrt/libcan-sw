@@ -379,6 +379,15 @@
 /* END */
 
 /* START */
+#define COOLINGOUT "COOLINGOUT"
+
+#define COOLINGOUT_PUMPLEFT "pumpleft"
+#define COOLINGOUT_PUMPRIGHT "pumpright"
+#define COOLINGOUT_FANLEFT "fanleft"
+#define COOLINGOUT_FANRIGHT "fanright"
+/* END */
+
+/* START */
 #define STEERINGFSM "STEERINGFSM"
 
 #define STEERINGFSM_STATUS "status"
@@ -3829,6 +3838,38 @@ int primary_coolingpowertemperature_fields(char *buffer);
  * \return the written number of bytes, negative value on error
  */
 int primary_coolingpowertemperature_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingout_to_string(struct CanPrimaryCoolingout *message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingout_to_string_file(struct CanPrimaryCoolingout *message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingout_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingout_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 

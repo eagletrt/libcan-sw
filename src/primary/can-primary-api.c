@@ -65,6 +65,7 @@ bool can_primary_api_id_is_valid(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
@@ -295,6 +296,8 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_COOLINGCIRCUITTEMPERATURE;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
             return CAN_PRIMARY_MESSAGE_INDEX_COOLINGPOWERTEMPERATURE;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
+            return CAN_PRIMARY_MESSAGE_INDEX_COOLINGOUT;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
             return CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
@@ -635,6 +638,8 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE;
         case CAN_PRIMARY_MESSAGE_INDEX_COOLINGPOWERTEMPERATURE:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE;
+        case CAN_PRIMARY_MESSAGE_INDEX_COOLINGOUT:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT;
         case CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM;
         case CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSION:
@@ -1676,6 +1681,50 @@ EAGLETRT_STATIC_INLINE uint16_t
 prv_coolingpowertemperature_invertersout_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
     return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
+}
+/*!
+ * \brief Encode pumpLeft signal from CoolingOut message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_coolingout_pumpleft_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
+    return (uint8_t)roundf(clamped / 0.01f);
+}
+/*!
+ * \brief Encode pumpRight signal from CoolingOut message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_coolingout_pumpright_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
+    return (uint8_t)roundf(clamped / 0.01f);
+}
+/*!
+ * \brief Encode fanLeft signal from CoolingOut message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_coolingout_fanleft_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
+    return (uint8_t)roundf(clamped / 0.01f);
+}
+/*!
+ * \brief Encode fanRight signal from CoolingOut message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_coolingout_fanright_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
+    return (uint8_t)roundf(clamped / 0.01f);
 }
 /*!
  * \brief Encode angle signal from SteeringEncoder message
@@ -8604,6 +8653,50 @@ prv_coolingpowertemperature_invertersout_decode(uint16_t raw) {
 }
 
 /*!
+ * \brief Decode pumpLeft signal from CoolingOut message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingout_pumpleft_decode(uint8_t raw) {
+    return (float)raw * 0.01f;
+}
+
+/*!
+ * \brief Decode pumpRight signal from CoolingOut message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingout_pumpright_decode(uint8_t raw) {
+    return (float)raw * 0.01f;
+}
+
+/*!
+ * \brief Decode fanLeft signal from CoolingOut message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingout_fanleft_decode(uint8_t raw) {
+    return (float)raw * 0.01f;
+}
+
+/*!
+ * \brief Decode fanRight signal from CoolingOut message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingout_fanright_decode(uint8_t raw) {
+    return (float)raw * 0.01f;
+}
+
+/*!
  * \brief Decode angle signal from SteeringEncoder message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
@@ -15405,6 +15498,23 @@ int can_primary_api_serialize_from_id(
             return can_primary_byte_size_coolingpowertemperature;
         }
 
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT: {
+            uint8_t pumpleft = prv_coolingout_pumpleft_encode(data->coolingout.pumpleft);
+            uint8_t pumpright = prv_coolingout_pumpright_encode(data->coolingout.pumpright);
+            uint8_t fanleft = prv_coolingout_fanleft_encode(data->coolingout.fanleft);
+            uint8_t fanright = prv_coolingout_fanright_encode(data->coolingout.fanright);
+
+            memset(dst_p, 0, 4);
+            dst_p[0] |= int_pack_left_shift_u8(pumpleft, 0U, 0x7fU);
+            dst_p[0] |= int_pack_left_shift_u8(pumpright, 7U, 0x80U);
+            dst_p[1] |= int_pack_right_shift_u8(pumpright, 1U, 0x3fU);
+            dst_p[1] |= int_pack_left_shift_u8(fanleft, 6U, 0xc0U);
+            dst_p[2] |= int_pack_right_shift_u8(fanleft, 2U, 0x1fU);
+            dst_p[2] |= int_pack_left_shift_u8(fanright, 5U, 0xe0U);
+            dst_p[3] |= int_pack_right_shift_u8(fanright, 3U, 0x0fU);
+            return can_primary_byte_size_coolingout;
+        }
+
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM: {
 
             memset(dst_p, 0, 1);
@@ -19737,6 +19847,27 @@ int can_primary_api_deserialize_from_id(
             dst_p->coolingpowertemperature.invertersout = prv_coolingpowertemperature_invertersout_decode(invertersout_raw);
 #ifdef LIBCAN_TIMESTAMP
             dst_p->coolingpowertemperature.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT: {
+            uint8_t pumpleft_raw = {};
+            pumpleft_raw |= int_unpack_right_shift_u8(data[0], 0U, 0x7fU);
+            dst_p->coolingout.pumpleft = prv_coolingout_pumpleft_decode(pumpleft_raw);
+            uint8_t pumpright_raw = {};
+            pumpright_raw |= int_unpack_right_shift_u8(data[0], 7U, 0x80U);
+            pumpright_raw |= int_unpack_left_shift_u8(data[1], 1U, 0x3fU);
+            dst_p->coolingout.pumpright = prv_coolingout_pumpright_decode(pumpright_raw);
+            uint8_t fanleft_raw = {};
+            fanleft_raw |= int_unpack_right_shift_u8(data[1], 6U, 0xc0U);
+            fanleft_raw |= int_unpack_left_shift_u8(data[2], 2U, 0x1fU);
+            dst_p->coolingout.fanleft = prv_coolingout_fanleft_decode(fanleft_raw);
+            uint8_t fanright_raw = {};
+            fanright_raw |= int_unpack_right_shift_u8(data[2], 5U, 0xe0U);
+            fanright_raw |= int_unpack_left_shift_u8(data[3], 3U, 0x0fU);
+            dst_p->coolingout.fanright = prv_coolingout_fanright_decode(fanright_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->coolingout.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }

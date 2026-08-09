@@ -163,6 +163,10 @@
 #define PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_TSACIN_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_TSACOUT_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_INVERTERSOUT_MIN (-50.0f)
+#define PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPLEFT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPRIGHT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_COOLINGOUT_FANLEFT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_COOLINGOUT_FANRIGHT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
 #define PRIMARY_NETWORK_TEST_STEERINGFSM_STATUS_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_STEERINGVERSION_MAJOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
 #define PRIMARY_NETWORK_TEST_STEERINGVERSION_MINOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
@@ -1358,6 +1362,10 @@
 #define PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_TSACIN_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_TSACOUT_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_INVERTERSOUT_MAX (125.0f)
+#define PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPLEFT_MAX (1.0f)
+#define PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPRIGHT_MAX (1.0f)
+#define PRIMARY_NETWORK_TEST_COOLINGOUT_FANLEFT_MAX (1.0f)
+#define PRIMARY_NETWORK_TEST_COOLINGOUT_FANRIGHT_MAX (1.0f)
 #define PRIMARY_NETWORK_TEST_STEERINGFSM_STATUS_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_STEERINGVERSION_MAJOR_MAX (static_cast<uint16_t>(65535))
 #define PRIMARY_NETWORK_TEST_STEERINGVERSION_MINOR_MAX (static_cast<uint16_t>(65535))
@@ -2479,6 +2487,10 @@
 #define PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_TSACIN_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_TSACOUT_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_INVERTERSOUT_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPLEFT_TOLERANCE (0.0101f)
+#define PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPRIGHT_TOLERANCE (0.0101f)
+#define PRIMARY_NETWORK_TEST_COOLINGOUT_FANLEFT_TOLERANCE (0.0101f)
+#define PRIMARY_NETWORK_TEST_COOLINGOUT_FANRIGHT_TOLERANCE (0.0101f)
 #define PRIMARY_NETWORK_TEST_STEERINGENCODER_ANGLE_TOLERANCE (0.00101f)
 #define PRIMARY_NETWORK_TEST_SUSPENSIONFRONT_HEAVE_TOLERANCE (0.0101f)
 #define PRIMARY_NETWORK_TEST_SUSPENSIONFRONT_ROLL_TOLERANCE (0.0101f)
@@ -3214,6 +3226,10 @@ TEST(PrimaryNetworkTestIdIsValidTest,
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE)));
 }
 TEST(PrimaryNetworkTestIdIsValidTest,
+     CoolingoutIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
      SteeringfsmIdTest) {
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM)));
 }
@@ -3873,6 +3889,10 @@ TEST(PrimaryNetworkTestIndexIsValidTest,
 TEST(PrimaryNetworkTestIndexIsValidTest,
      CoolingpowertemperatureIndexTest) {
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_COOLINGPOWERTEMPERATURE));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     CoolingoutIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_COOLINGOUT));
 }
 TEST(PrimaryNetworkTestIndexIsValidTest,
      SteeringfsmIndexTest) {
@@ -4582,6 +4602,11 @@ TEST(PrimaryNetworkTestIndexFromIdTest,
      CoolingpowertemperatureIdTest) {
     EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE)),
               CAN_PRIMARY_MESSAGE_INDEX_COOLINGPOWERTEMPERATURE);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     CoolingoutIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT)),
+              CAN_PRIMARY_MESSAGE_INDEX_COOLINGOUT);
 }
 TEST(PrimaryNetworkTestIndexFromIdTest,
      SteeringfsmIdTest) {
@@ -5408,6 +5433,11 @@ TEST(PrimaryNetworkTestIdFromIndexTest,
      CoolingpowertemperatureIndexTest) {
     EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGPOWERTEMPERATURE),
               CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     CoolingoutIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGOUT),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT);
 }
 TEST(PrimaryNetworkTestIdFromIndexTest,
      SteeringfsmIndexTest) {
@@ -7747,6 +7777,78 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
     EXPECT_NEAR(prv_coolingpowertemperature_invertersout_decode(prv_coolingpowertemperature_invertersout_encode(37.5f)),
                 37.5f,
                 PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_INVERTERSOUT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingoutPumpleftEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_coolingout_pumpleft_decode(prv_coolingout_pumpleft_encode(PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPLEFT_MIN)),
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPLEFT_MIN,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingoutPumpleftEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_coolingout_pumpleft_decode(prv_coolingout_pumpleft_encode(PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPLEFT_MAX)),
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingoutPumpleftEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_coolingout_pumpleft_decode(prv_coolingout_pumpleft_encode(PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPLEFT_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingoutPumprightEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_coolingout_pumpright_decode(prv_coolingout_pumpright_encode(PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPRIGHT_MIN)),
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPRIGHT_MIN,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingoutPumprightEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_coolingout_pumpright_decode(prv_coolingout_pumpright_encode(PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPRIGHT_MAX)),
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingoutPumprightEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_coolingout_pumpright_decode(prv_coolingout_pumpright_encode(PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPRIGHT_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingoutFanleftEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_coolingout_fanleft_decode(prv_coolingout_fanleft_encode(PRIMARY_NETWORK_TEST_COOLINGOUT_FANLEFT_MIN)),
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANLEFT_MIN,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingoutFanleftEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_coolingout_fanleft_decode(prv_coolingout_fanleft_encode(PRIMARY_NETWORK_TEST_COOLINGOUT_FANLEFT_MAX)),
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingoutFanleftEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_coolingout_fanleft_decode(prv_coolingout_fanleft_encode(PRIMARY_NETWORK_TEST_COOLINGOUT_FANLEFT_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingoutFanrightEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_coolingout_fanright_decode(prv_coolingout_fanright_encode(PRIMARY_NETWORK_TEST_COOLINGOUT_FANRIGHT_MIN)),
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANRIGHT_MIN,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingoutFanrightEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_coolingout_fanright_decode(prv_coolingout_fanright_encode(PRIMARY_NETWORK_TEST_COOLINGOUT_FANRIGHT_MAX)),
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingoutFanrightEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_coolingout_fanright_decode(prv_coolingout_fanright_encode(PRIMARY_NETWORK_TEST_COOLINGOUT_FANRIGHT_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANRIGHT_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      SteeringencoderAngleEncodeDecodeMinimumTest) {
@@ -28534,6 +28636,136 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     EXPECT_NEAR(u1->coolingpowertemperature.invertersout,
                 u2->coolingpowertemperature.invertersout,
                 PRIMARY_NETWORK_TEST_COOLINGPOWERTEMPERATURE_INVERTERSOUT_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingoutMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->coolingout.pumpleft =
+        PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPLEFT_MIN;
+    u1->coolingout.pumpright =
+        PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPRIGHT_MIN;
+    u1->coolingout.fanleft =
+        PRIMARY_NETWORK_TEST_COOLINGOUT_FANLEFT_MIN;
+    u1->coolingout.fanright =
+        PRIMARY_NETWORK_TEST_COOLINGOUT_FANRIGHT_MIN;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGOUT, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGOUT, dst_p, u2);
+    EXPECT_NEAR(u1->coolingout.pumpleft,
+                u2->coolingout.pumpleft,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPLEFT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingout.pumpright,
+                u2->coolingout.pumpright,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPRIGHT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingout.fanleft,
+                u2->coolingout.fanleft,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANLEFT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingout.fanright,
+                u2->coolingout.fanright,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANRIGHT_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingoutMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->coolingout.pumpleft =
+        PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPLEFT_MAX;
+    u1->coolingout.pumpright =
+        PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPRIGHT_MAX;
+    u1->coolingout.fanleft =
+        PRIMARY_NETWORK_TEST_COOLINGOUT_FANLEFT_MAX;
+    u1->coolingout.fanright =
+        PRIMARY_NETWORK_TEST_COOLINGOUT_FANRIGHT_MAX;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGOUT, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGOUT, dst_p, u2);
+    EXPECT_NEAR(u1->coolingout.pumpleft,
+                u2->coolingout.pumpleft,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPLEFT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingout.pumpright,
+                u2->coolingout.pumpright,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPRIGHT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingout.fanleft,
+                u2->coolingout.fanleft,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANLEFT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingout.fanright,
+                u2->coolingout.fanright,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANRIGHT_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingoutUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGOUT, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGOUT, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingoutOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->coolingout.pumpleft =
+        PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPLEFT_MAX + 0.01f;
+    u1->coolingout.pumpright =
+        PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPRIGHT_MAX + 0.01f;
+    u1->coolingout.fanleft =
+        PRIMARY_NETWORK_TEST_COOLINGOUT_FANLEFT_MAX + 0.01f;
+    u1->coolingout.fanright =
+        PRIMARY_NETWORK_TEST_COOLINGOUT_FANRIGHT_MAX + 0.01f;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGOUT, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGOUT, dst_p, u2);
+    EXPECT_NEAR(u2->coolingout.pumpleft,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPLEFT_TOLERANCE);
+    EXPECT_NEAR(u2->coolingout.pumpright,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_PUMPRIGHT_TOLERANCE);
+    EXPECT_NEAR(u2->coolingout.fanleft,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANLEFT_TOLERANCE);
+    EXPECT_NEAR(u2->coolingout.fanright,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGOUT_FANRIGHT_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingoutMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGOUT, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGOUT, dst_p, u2);
 
     delete u2;
     delete[] dst_p;

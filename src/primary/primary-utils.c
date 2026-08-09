@@ -369,6 +369,15 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[1], string_size, COOLINGPOWERTEMPERATURE_TSACOUT);
             snprintf(v[2], string_size, COOLINGPOWERTEMPERATURE_INVERTERSOUT);
             return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
+            if (fields_size < 4)
+                return 1;
+
+            snprintf(v[0], string_size, COOLINGOUT_PUMPLEFT);
+            snprintf(v[1], string_size, COOLINGOUT_PUMPRIGHT);
+            snprintf(v[2], string_size, COOLINGOUT_FANLEFT);
+            snprintf(v[3], string_size, COOLINGOUT_FANRIGHT);
+            return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
             if (fields_size < 1)
                 return 1;
@@ -3354,6 +3363,34 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                 (float)r_invertersout;
             *size = (size_t)can_primary_byte_size_coolingpowertemperature;
             return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGPOWERTEMPERATURE, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT: {
+            union CanPrimaryMessages tmp;
+            float r_pumpleft;
+            float r_pumpright;
+            float r_fanleft;
+            float r_fanright;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_pumpleft,
+                   &r_pumpright,
+                   &r_fanleft,
+                   &r_fanright);
+
+            tmp.coolingout.pumpleft =
+                (float)r_pumpleft;
+            tmp.coolingout.pumpright =
+                (float)r_pumpright;
+            tmp.coolingout.fanleft =
+                (float)r_fanleft;
+            tmp.coolingout.fanright =
+                (float)r_fanright;
+            *size = (size_t)can_primary_byte_size_coolingout;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGOUT, &tmp, data);
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM: {
             union CanPrimaryMessages tmp;
@@ -9796,6 +9833,8 @@ int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id) {
             return 4;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
             return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
+            return 4;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
             return 1;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
@@ -10367,6 +10406,14 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[1] = e_primary_float;
             fields_types[2] = e_primary_float;
             return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
+            if (fields_types_size < 4)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            fields_types[3] = e_primary_float;
+            return 4;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
             if (fields_types_size < 1)
                 return 0;
@@ -11958,6 +12005,7 @@ bool primary_id_is_message(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
@@ -16083,6 +16131,109 @@ int primary_coolingpowertemperature_fields_file(FILE *buffer) {
         "tsacout"
         ","
         "invertersout"
+
+    );
+}
+
+int primary_coolingout_to_string(struct CanPrimaryCoolingout message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.pumpleft,
+        message.pumpright,
+        message.fanleft,
+        message.fanright
+
+    );
+}
+
+int primary_coolingout_to_string_file(struct CanPrimaryCoolingout message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.pumpleft,
+        message.pumpright,
+        message.fanleft,
+        message.fanright
+
+    );
+}
+
+int primary_coolingout_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "pumpleft"
+        ","
+        "pumpright"
+        ","
+        "fanleft"
+        ","
+        "fanright"
+
+    );
+}
+
+int primary_coolingout_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "pumpleft"
+        ","
+        "pumpright"
+        ","
+        "fanleft"
+        ","
+        "fanright"
 
     );
 }
@@ -33543,6 +33694,8 @@ int primary_to_string_from_id(enum CanPrimaryMessageFrameId message_id, union Ca
             return primary_coolingcircuittemperature_to_string(messages->coolingcircuittemperature, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
             return primary_coolingpowertemperature_to_string(messages->coolingpowertemperature, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
+            return primary_coolingout_to_string(messages->coolingout, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
             return primary_steeringfsm_to_string(messages->steeringfsm, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
@@ -33879,6 +34032,8 @@ int primary_to_string_file_from_id(enum CanPrimaryMessageFrameId message_id, uni
             return primary_coolingcircuittemperature_to_string_file(messages->coolingcircuittemperature, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
             return primary_coolingpowertemperature_to_string_file(messages->coolingpowertemperature, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
+            return primary_coolingout_to_string_file(messages->coolingout, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
             return primary_steeringfsm_to_string_file(messages->steeringfsm, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
@@ -34215,6 +34370,8 @@ int primary_fields_file_from_id(enum CanPrimaryMessageFrameId message_id, FILE *
             return primary_coolingcircuittemperature_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
             return primary_coolingpowertemperature_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
+            return primary_coolingout_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
             return primary_steeringfsm_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
@@ -34551,6 +34708,8 @@ int primary_fields_from_id(enum CanPrimaryMessageFrameId message_id, char *buffe
             return primary_coolingcircuittemperature_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
             return primary_coolingpowertemperature_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
+            return primary_coolingout_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
             return primary_steeringfsm_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
@@ -34887,6 +35046,8 @@ int primary_message_name_from_id(enum CanPrimaryMessageFrameId message_id, char 
             return sprintf(buffer, "%s", "coolingcircuittemperature");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
             return sprintf(buffer, "%s", "coolingpowertemperature");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
+            return sprintf(buffer, "%s", "coolingout");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
             return sprintf(buffer, "%s", "steeringfsm");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:

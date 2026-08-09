@@ -166,6 +166,10 @@
 #define PRIMARY_COOLINGPOWERTEMPERATURE_TSACIN_MIN (-50.0f)
 #define PRIMARY_COOLINGPOWERTEMPERATURE_TSACOUT_MIN (-50.0f)
 #define PRIMARY_COOLINGPOWERTEMPERATURE_INVERTERSOUT_MIN (-50.0f)
+#define PRIMARY_COOLINGOUT_PUMPLEFT_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_COOLINGOUT_PUMPRIGHT_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_COOLINGOUT_FANLEFT_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_COOLINGOUT_FANRIGHT_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_STEERINGFSM_STATUS_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_STEERINGVERSION_MAJOR_MIN (PRIMARY_UINT16_ZERO)
 #define PRIMARY_STEERINGVERSION_MINOR_MIN (PRIMARY_UINT16_ZERO)
@@ -5544,6 +5548,85 @@ TEST(TestCanPrimaryCoolingpowertemperature, CheckTimestampDownsampled) {
     EXPECT_TRUE(msg_signals[COOLINGPOWERTEMPERATURE_TSACIN].empty());
     EXPECT_TRUE(msg_signals[COOLINGPOWERTEMPERATURE_TSACOUT].empty());
     EXPECT_TRUE(msg_signals[COOLINGPOWERTEMPERATURE_INVERTERSOUT].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingout, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGOUT];
+    message_signals &msg_signals = net_signals[COOLINGOUT];
+    message_strings &msg_strings = net_strings[COOLINGOUT];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingout.pumpleft = PRIMARY_COOLINGOUT_PUMPLEFT_MIN;
+    messages->coolingout.pumpright = PRIMARY_COOLINGOUT_PUMPRIGHT_MIN;
+    messages->coolingout.fanleft = PRIMARY_COOLINGOUT_FANLEFT_MIN;
+    messages->coolingout.fanright = PRIMARY_COOLINGOUT_FANRIGHT_MIN;
+    messages->coolingout.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    float pumpleft = msg_signals[COOLINGOUT_PUMPLEFT].back();
+    EXPECT_EQ(messages->coolingout.pumpleft, pumpleft);
+    float pumpright = msg_signals[COOLINGOUT_PUMPRIGHT].back();
+    EXPECT_EQ(messages->coolingout.pumpright, pumpright);
+    float fanleft = msg_signals[COOLINGOUT_FANLEFT].back();
+    EXPECT_EQ(messages->coolingout.fanleft, fanleft);
+    float fanright = msg_signals[COOLINGOUT_FANRIGHT].back();
+    EXPECT_EQ(messages->coolingout.fanright, fanright);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->coolingout.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingout, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGOUT];
+    message_signals &msg_signals = net_signals[COOLINGOUT];
+    message_strings &msg_strings = net_strings[COOLINGOUT];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingout.pumpleft = PRIMARY_COOLINGOUT_PUMPLEFT_MIN;
+    messages->coolingout.pumpright = PRIMARY_COOLINGOUT_PUMPRIGHT_MIN;
+    messages->coolingout.fanleft = PRIMARY_COOLINGOUT_FANLEFT_MIN;
+    messages->coolingout.fanright = PRIMARY_COOLINGOUT_FANRIGHT_MIN;
+    messages->coolingout.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[COOLINGOUT_PUMPLEFT].empty());
+    EXPECT_TRUE(msg_signals[COOLINGOUT_PUMPRIGHT].empty());
+    EXPECT_TRUE(msg_signals[COOLINGOUT_FANLEFT].empty());
+    EXPECT_TRUE(msg_signals[COOLINGOUT_FANRIGHT].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
 
     delete messages;

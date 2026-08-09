@@ -13,11 +13,11 @@
  */
 
 /*! Library version */
-constexpr uint32_t can_version_major = 17U;
+constexpr uint32_t can_version_major = 18U;
 constexpr uint32_t can_version_minor = 0U;
 constexpr uint32_t can_version_patch = 0U;
 
 /*! Library generation timestamp */
-constexpr uint64_t can_generation_time = 1786243405ULL;
+constexpr uint64_t can_generation_time = 1786289920ULL;
 
 #endif // CAN_VERSION_H
