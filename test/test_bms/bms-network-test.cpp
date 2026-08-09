@@ -1140,7 +1140,7 @@
 #define BMS_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL4_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL5_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL6_MAX (125.0f)
-#define BMS_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL7_MAX (126.0f)
+#define BMS_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL7_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL8_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL9_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL10_MAX (125.0f)
@@ -1285,7 +1285,7 @@
 #define BMS_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL4_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL5_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL6_MAX (125.0f)
-#define BMS_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL7_MAX (126.0f)
+#define BMS_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL7_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL8_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL9_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL10_MAX (125.0f)
@@ -1430,7 +1430,7 @@
 #define BMS_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL4_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL5_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL6_MAX (125.0f)
-#define BMS_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL7_MAX (126.0f)
+#define BMS_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL7_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL8_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL9_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL10_MAX (125.0f)
@@ -1575,7 +1575,7 @@
 #define BMS_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL4_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL5_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL6_MAX (125.0f)
-#define BMS_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL7_MAX (126.0f)
+#define BMS_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL7_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL8_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL9_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL10_MAX (125.0f)
@@ -1863,7 +1863,7 @@
 #define BMS_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL4_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL5_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL6_MAX (125.0f)
-#define BMS_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL7_MAX (126.0f)
+#define BMS_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL7_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL8_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL9_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL10_MAX (125.0f)
@@ -2018,7 +2018,7 @@
 #define BMS_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL4_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL5_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL6_MAX (125.0f)
-#define BMS_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL7_MAX (126.0f)
+#define BMS_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL7_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL8_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL9_MAX (125.0f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL10_MAX (125.0f)
@@ -5601,8 +5601,8 @@ TEST(BmsNetworkTestEncodeDecodeTest,
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      Tsaccellboard1temperatureCell7EncodeDecodeMiddleValueTestGroupMux1) {
-    EXPECT_NEAR(prv_tsaccellboard1temperature_cell7_decode(prv_tsaccellboard1temperature_cell7_encode(38.0f)),
-                38.0f,
+    EXPECT_NEAR(prv_tsaccellboard1temperature_cell7_decode(prv_tsaccellboard1temperature_cell7_encode(37.5f)),
+                37.5f,
                 BMS_NETWORK_TEST_TSACCELLBOARD1TEMPERATURE_CELL7_TOLERANCE);
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
@@ -8121,8 +8121,8 @@ TEST(BmsNetworkTestEncodeDecodeTest,
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      Tsaccellboard6temperatureCell7EncodeDecodeMiddleValueTestGroupMux1) {
-    EXPECT_NEAR(prv_tsaccellboard6temperature_cell7_decode(prv_tsaccellboard6temperature_cell7_encode(38.0f)),
-                38.0f,
+    EXPECT_NEAR(prv_tsaccellboard6temperature_cell7_decode(prv_tsaccellboard6temperature_cell7_encode(37.5f)),
+                37.5f,
                 BMS_NETWORK_TEST_TSACCELLBOARD6TEMPERATURE_CELL7_TOLERANCE);
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
@@ -10641,8 +10641,8 @@ TEST(BmsNetworkTestEncodeDecodeTest,
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      Tsaccellboard2temperatureCell7EncodeDecodeMiddleValueTestGroupMux1) {
-    EXPECT_NEAR(prv_tsaccellboard2temperature_cell7_decode(prv_tsaccellboard2temperature_cell7_encode(38.0f)),
-                38.0f,
+    EXPECT_NEAR(prv_tsaccellboard2temperature_cell7_decode(prv_tsaccellboard2temperature_cell7_encode(37.5f)),
+                37.5f,
                 BMS_NETWORK_TEST_TSACCELLBOARD2TEMPERATURE_CELL7_TOLERANCE);
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
@@ -13161,8 +13161,8 @@ TEST(BmsNetworkTestEncodeDecodeTest,
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      Tsaccellboard3temperatureCell7EncodeDecodeMiddleValueTestGroupMux1) {
-    EXPECT_NEAR(prv_tsaccellboard3temperature_cell7_decode(prv_tsaccellboard3temperature_cell7_encode(38.0f)),
-                38.0f,
+    EXPECT_NEAR(prv_tsaccellboard3temperature_cell7_decode(prv_tsaccellboard3temperature_cell7_encode(37.5f)),
+                37.5f,
                 BMS_NETWORK_TEST_TSACCELLBOARD3TEMPERATURE_CELL7_TOLERANCE);
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
@@ -15681,8 +15681,8 @@ TEST(BmsNetworkTestEncodeDecodeTest,
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      Tsaccellboard4temperatureCell7EncodeDecodeMiddleValueTestGroupMux1) {
-    EXPECT_NEAR(prv_tsaccellboard4temperature_cell7_decode(prv_tsaccellboard4temperature_cell7_encode(38.0f)),
-                38.0f,
+    EXPECT_NEAR(prv_tsaccellboard4temperature_cell7_decode(prv_tsaccellboard4temperature_cell7_encode(37.5f)),
+                37.5f,
                 BMS_NETWORK_TEST_TSACCELLBOARD4TEMPERATURE_CELL7_TOLERANCE);
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
@@ -18261,8 +18261,8 @@ TEST(BmsNetworkTestEncodeDecodeTest,
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
      Tsaccellboard5temperatureCell7EncodeDecodeMiddleValueTestGroupMux1) {
-    EXPECT_NEAR(prv_tsaccellboard5temperature_cell7_decode(prv_tsaccellboard5temperature_cell7_encode(38.0f)),
-                38.0f,
+    EXPECT_NEAR(prv_tsaccellboard5temperature_cell7_decode(prv_tsaccellboard5temperature_cell7_encode(37.5f)),
+                37.5f,
                 BMS_NETWORK_TEST_TSACCELLBOARD5TEMPERATURE_CELL7_TOLERANCE);
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
@@ -31997,7 +31997,7 @@ TEST(BmsNetworkTestSerializeDeserializeTest,
     CanBmsMessages *u1 = new CanBmsMessages;
     u1->tsaccellboard1temperature.group = 1;
     u1->tsaccellboard1temperature.group_payload.mux_1.cell6 = 37.5f;
-    u1->tsaccellboard1temperature.group_payload.mux_1.cell7 = 38.0f;
+    u1->tsaccellboard1temperature.group_payload.mux_1.cell7 = 37.5f;
     u1->tsaccellboard1temperature.group_payload.mux_1.cell8 = 37.5f;
     u1->tsaccellboard1temperature.group_payload.mux_1.cell9 = 37.5f;
     u1->tsaccellboard1temperature.group_payload.mux_1.cell10 = 37.5f;
@@ -34985,7 +34985,7 @@ TEST(BmsNetworkTestSerializeDeserializeTest,
     CanBmsMessages *u1 = new CanBmsMessages;
     u1->tsaccellboard6temperature.group = 1;
     u1->tsaccellboard6temperature.group_payload.mux_1.cell6 = 37.5f;
-    u1->tsaccellboard6temperature.group_payload.mux_1.cell7 = 38.0f;
+    u1->tsaccellboard6temperature.group_payload.mux_1.cell7 = 37.5f;
     u1->tsaccellboard6temperature.group_payload.mux_1.cell8 = 37.5f;
     u1->tsaccellboard6temperature.group_payload.mux_1.cell9 = 37.5f;
     u1->tsaccellboard6temperature.group_payload.mux_1.cell10 = 37.5f;
@@ -37973,7 +37973,7 @@ TEST(BmsNetworkTestSerializeDeserializeTest,
     CanBmsMessages *u1 = new CanBmsMessages;
     u1->tsaccellboard2temperature.group = 1;
     u1->tsaccellboard2temperature.group_payload.mux_1.cell6 = 37.5f;
-    u1->tsaccellboard2temperature.group_payload.mux_1.cell7 = 38.0f;
+    u1->tsaccellboard2temperature.group_payload.mux_1.cell7 = 37.5f;
     u1->tsaccellboard2temperature.group_payload.mux_1.cell8 = 37.5f;
     u1->tsaccellboard2temperature.group_payload.mux_1.cell9 = 37.5f;
     u1->tsaccellboard2temperature.group_payload.mux_1.cell10 = 37.5f;
@@ -40961,7 +40961,7 @@ TEST(BmsNetworkTestSerializeDeserializeTest,
     CanBmsMessages *u1 = new CanBmsMessages;
     u1->tsaccellboard3temperature.group = 1;
     u1->tsaccellboard3temperature.group_payload.mux_1.cell6 = 37.5f;
-    u1->tsaccellboard3temperature.group_payload.mux_1.cell7 = 38.0f;
+    u1->tsaccellboard3temperature.group_payload.mux_1.cell7 = 37.5f;
     u1->tsaccellboard3temperature.group_payload.mux_1.cell8 = 37.5f;
     u1->tsaccellboard3temperature.group_payload.mux_1.cell9 = 37.5f;
     u1->tsaccellboard3temperature.group_payload.mux_1.cell10 = 37.5f;
@@ -47439,7 +47439,7 @@ TEST(BmsNetworkTestSerializeDeserializeTest,
     CanBmsMessages *u1 = new CanBmsMessages;
     u1->tsaccellboard4temperature.group = 1;
     u1->tsaccellboard4temperature.group_payload.mux_1.cell6 = 37.5f;
-    u1->tsaccellboard4temperature.group_payload.mux_1.cell7 = 38.0f;
+    u1->tsaccellboard4temperature.group_payload.mux_1.cell7 = 37.5f;
     u1->tsaccellboard4temperature.group_payload.mux_1.cell8 = 37.5f;
     u1->tsaccellboard4temperature.group_payload.mux_1.cell9 = 37.5f;
     u1->tsaccellboard4temperature.group_payload.mux_1.cell10 = 37.5f;
@@ -50427,7 +50427,7 @@ TEST(BmsNetworkTestSerializeDeserializeTest,
     CanBmsMessages *u1 = new CanBmsMessages;
     u1->tsaccellboard5temperature.group = 1;
     u1->tsaccellboard5temperature.group_payload.mux_1.cell6 = 37.5f;
-    u1->tsaccellboard5temperature.group_payload.mux_1.cell7 = 38.0f;
+    u1->tsaccellboard5temperature.group_payload.mux_1.cell7 = 37.5f;
     u1->tsaccellboard5temperature.group_payload.mux_1.cell8 = 37.5f;
     u1->tsaccellboard5temperature.group_payload.mux_1.cell9 = 37.5f;
     u1->tsaccellboard5temperature.group_payload.mux_1.cell10 = 37.5f;

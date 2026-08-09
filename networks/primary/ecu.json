@@ -561,6 +561,7 @@
         {
           "name": "temperatureFL",
           "min": -256,
+          "offset": -256,
           "max": 255.875,
           "scale": 0.125,
           "unit": "degC",
@@ -574,6 +575,7 @@
         {
           "name": "temperatureFR",
           "min": -256,
+          "offset": -256,
           "max": 255.875,
           "scale": 0.125,
           "unit": "degC",
@@ -587,6 +589,7 @@
         {
           "name": "temperatureRL",
           "min": -256,
+          "offset": -256,
           "max": 255.875,
           "scale": 0.125,
           "unit": "degC",
@@ -600,6 +603,7 @@
         {
           "name": "temperatureRR",
           "min": -256,
+          "offset": -256,
           "max": 255.875,
           "scale": 0.125,
           "unit": "degC",
@@ -626,6 +630,7 @@
         {
           "name": "torqueFL",
           "min": -128,
+          "offset": -128,
           "max": 127.99609375,
           "scale": 0.00390625,
           "unit": "Nm",
@@ -639,6 +644,7 @@
         {
           "name": "torqueFR",
           "min": -128,
+          "offset": -128,
           "max": 127.99609375,
           "scale": 0.00390625,
           "unit": "Nm",
@@ -652,6 +658,7 @@
         {
           "name": "torqueRL",
           "min": -128,
+          "offset": -128,
           "max": 127.99609375,
           "scale": 0.00390625,
           "unit": "Nm",
@@ -665,6 +672,7 @@
         {
           "name": "torqueRR",
           "min": -128,
+          "offset": -128,
           "max": 127.99609375,
           "scale": 0.00390625,
           "unit": "Nm",

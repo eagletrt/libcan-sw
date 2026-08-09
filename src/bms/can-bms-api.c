@@ -559,7 +559,7 @@ int can_bms_api_id_from_index(enum CanBmsMessageIndex index) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1balancingtemperature_dischargeresistor1_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor2 signal from TsacCellboard1BalancingTemperature message
@@ -570,7 +570,7 @@ prv_tsaccellboard1balancingtemperature_dischargeresistor1_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1balancingtemperature_dischargeresistor2_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor3 signal from TsacCellboard1BalancingTemperature message
@@ -581,7 +581,7 @@ prv_tsaccellboard1balancingtemperature_dischargeresistor2_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1balancingtemperature_dischargeresistor3_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor4 signal from TsacCellboard1BalancingTemperature message
@@ -592,7 +592,7 @@ prv_tsaccellboard1balancingtemperature_dischargeresistor3_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1balancingtemperature_dischargeresistor4_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor5 signal from TsacCellboard1BalancingTemperature message
@@ -603,7 +603,7 @@ prv_tsaccellboard1balancingtemperature_dischargeresistor4_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1balancingtemperature_dischargeresistor5_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell1 signal from TsacCellboard1Voltage message (multiplexed)
@@ -614,7 +614,7 @@ prv_tsaccellboard1balancingtemperature_dischargeresistor5_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell1_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell2 signal from TsacCellboard1Voltage message (multiplexed)
@@ -625,7 +625,7 @@ prv_tsaccellboard1voltage_cell1_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell2_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell3 signal from TsacCellboard1Voltage message (multiplexed)
@@ -636,7 +636,7 @@ prv_tsaccellboard1voltage_cell2_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell3_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell4 signal from TsacCellboard1Voltage message (multiplexed)
@@ -647,7 +647,7 @@ prv_tsaccellboard1voltage_cell3_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell4_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell5 signal from TsacCellboard1Voltage message (multiplexed)
@@ -658,7 +658,7 @@ prv_tsaccellboard1voltage_cell4_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell5_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell6 signal from TsacCellboard1Voltage message (multiplexed)
@@ -669,7 +669,7 @@ prv_tsaccellboard1voltage_cell5_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell6_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell7 signal from TsacCellboard1Voltage message (multiplexed)
@@ -680,7 +680,7 @@ prv_tsaccellboard1voltage_cell6_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell7_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell8 signal from TsacCellboard1Voltage message (multiplexed)
@@ -691,7 +691,7 @@ prv_tsaccellboard1voltage_cell7_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell8_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell9 signal from TsacCellboard1Voltage message (multiplexed)
@@ -702,7 +702,7 @@ prv_tsaccellboard1voltage_cell8_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell9_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell10 signal from TsacCellboard1Voltage message (multiplexed)
@@ -713,7 +713,7 @@ prv_tsaccellboard1voltage_cell9_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell10_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell11 signal from TsacCellboard1Voltage message (multiplexed)
@@ -724,7 +724,7 @@ prv_tsaccellboard1voltage_cell10_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell11_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell12 signal from TsacCellboard1Voltage message (multiplexed)
@@ -735,7 +735,7 @@ prv_tsaccellboard1voltage_cell11_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell12_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell13 signal from TsacCellboard1Voltage message (multiplexed)
@@ -746,7 +746,7 @@ prv_tsaccellboard1voltage_cell12_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell13_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell14 signal from TsacCellboard1Voltage message (multiplexed)
@@ -757,7 +757,7 @@ prv_tsaccellboard1voltage_cell13_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell14_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell15 signal from TsacCellboard1Voltage message (multiplexed)
@@ -768,7 +768,7 @@ prv_tsaccellboard1voltage_cell14_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell15_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell16 signal from TsacCellboard1Voltage message (multiplexed)
@@ -779,7 +779,7 @@ prv_tsaccellboard1voltage_cell15_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell16_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell17 signal from TsacCellboard1Voltage message (multiplexed)
@@ -790,7 +790,7 @@ prv_tsaccellboard1voltage_cell16_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell17_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell18 signal from TsacCellboard1Voltage message (multiplexed)
@@ -801,7 +801,7 @@ prv_tsaccellboard1voltage_cell17_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell18_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell19 signal from TsacCellboard1Voltage message (multiplexed)
@@ -812,7 +812,7 @@ prv_tsaccellboard1voltage_cell18_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell19_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell20 signal from TsacCellboard1Voltage message (multiplexed)
@@ -823,7 +823,7 @@ prv_tsaccellboard1voltage_cell19_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell20_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell21 signal from TsacCellboard1Voltage message (multiplexed)
@@ -834,7 +834,7 @@ prv_tsaccellboard1voltage_cell20_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell21_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell22 signal from TsacCellboard1Voltage message (multiplexed)
@@ -845,7 +845,7 @@ prv_tsaccellboard1voltage_cell21_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell22_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell23 signal from TsacCellboard1Voltage message (multiplexed)
@@ -856,7 +856,7 @@ prv_tsaccellboard1voltage_cell22_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell23_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell24 signal from TsacCellboard1Voltage message (multiplexed)
@@ -867,7 +867,7 @@ prv_tsaccellboard1voltage_cell23_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltage_cell24_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode min signal from TsacCellboard1TemperatureInfo message
@@ -878,7 +878,7 @@ prv_tsaccellboard1voltage_cell24_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperatureinfo_min_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode max signal from TsacCellboard1TemperatureInfo message
@@ -889,7 +889,7 @@ prv_tsaccellboard1temperatureinfo_min_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperatureinfo_max_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode average signal from TsacCellboard1TemperatureInfo message
@@ -900,7 +900,7 @@ prv_tsaccellboard1temperatureinfo_max_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperatureinfo_average_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell1 signal from TsacCellboard1Temperature message (multiplexed)
@@ -911,7 +911,7 @@ prv_tsaccellboard1temperatureinfo_average_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell1_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell2 signal from TsacCellboard1Temperature message (multiplexed)
@@ -922,7 +922,7 @@ prv_tsaccellboard1temperature_cell1_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell2_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell3 signal from TsacCellboard1Temperature message (multiplexed)
@@ -933,7 +933,7 @@ prv_tsaccellboard1temperature_cell2_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell3_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell4 signal from TsacCellboard1Temperature message (multiplexed)
@@ -944,7 +944,7 @@ prv_tsaccellboard1temperature_cell3_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell4_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell5 signal from TsacCellboard1Temperature message (multiplexed)
@@ -955,7 +955,7 @@ prv_tsaccellboard1temperature_cell4_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell5_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell6 signal from TsacCellboard1Temperature message (multiplexed)
@@ -966,7 +966,7 @@ prv_tsaccellboard1temperature_cell5_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell6_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell7 signal from TsacCellboard1Temperature message (multiplexed)
@@ -976,8 +976,8 @@ prv_tsaccellboard1temperature_cell6_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell7_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 126.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell8 signal from TsacCellboard1Temperature message (multiplexed)
@@ -988,7 +988,7 @@ prv_tsaccellboard1temperature_cell7_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell8_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell9 signal from TsacCellboard1Temperature message (multiplexed)
@@ -999,7 +999,7 @@ prv_tsaccellboard1temperature_cell8_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell9_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell10 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1010,7 +1010,7 @@ prv_tsaccellboard1temperature_cell9_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell10_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell11 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1021,7 +1021,7 @@ prv_tsaccellboard1temperature_cell10_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell11_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell12 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1032,7 +1032,7 @@ prv_tsaccellboard1temperature_cell11_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell12_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell13 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1043,7 +1043,7 @@ prv_tsaccellboard1temperature_cell12_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell13_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell14 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1054,7 +1054,7 @@ prv_tsaccellboard1temperature_cell13_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell14_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell15 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1065,7 +1065,7 @@ prv_tsaccellboard1temperature_cell14_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell15_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell16 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1076,7 +1076,7 @@ prv_tsaccellboard1temperature_cell15_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell16_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell17 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1087,7 +1087,7 @@ prv_tsaccellboard1temperature_cell16_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell17_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell18 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1098,7 +1098,7 @@ prv_tsaccellboard1temperature_cell17_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell18_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell19 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1109,7 +1109,7 @@ prv_tsaccellboard1temperature_cell18_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell19_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell20 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1120,7 +1120,7 @@ prv_tsaccellboard1temperature_cell19_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell20_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell21 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1131,7 +1131,7 @@ prv_tsaccellboard1temperature_cell20_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell21_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell22 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1142,7 +1142,7 @@ prv_tsaccellboard1temperature_cell21_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell22_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell23 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1153,7 +1153,7 @@ prv_tsaccellboard1temperature_cell22_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell23_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell24 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1164,7 +1164,7 @@ prv_tsaccellboard1temperature_cell23_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell24_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell25 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1175,7 +1175,7 @@ prv_tsaccellboard1temperature_cell24_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell25_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell26 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1186,7 +1186,7 @@ prv_tsaccellboard1temperature_cell25_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell26_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell27 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1197,7 +1197,7 @@ prv_tsaccellboard1temperature_cell26_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell27_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell28 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1208,7 +1208,7 @@ prv_tsaccellboard1temperature_cell27_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell28_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell29 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1219,7 +1219,7 @@ prv_tsaccellboard1temperature_cell28_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell29_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell30 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1230,7 +1230,7 @@ prv_tsaccellboard1temperature_cell29_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell30_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell31 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1241,7 +1241,7 @@ prv_tsaccellboard1temperature_cell30_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell31_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell32 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1252,7 +1252,7 @@ prv_tsaccellboard1temperature_cell31_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell32_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell33 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1263,7 +1263,7 @@ prv_tsaccellboard1temperature_cell32_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell33_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell34 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1274,7 +1274,7 @@ prv_tsaccellboard1temperature_cell33_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell34_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell35 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1285,7 +1285,7 @@ prv_tsaccellboard1temperature_cell34_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell35_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell36 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1296,7 +1296,7 @@ prv_tsaccellboard1temperature_cell35_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell36_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell37 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1307,7 +1307,7 @@ prv_tsaccellboard1temperature_cell36_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell37_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell38 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1318,7 +1318,7 @@ prv_tsaccellboard1temperature_cell37_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell38_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell39 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1329,7 +1329,7 @@ prv_tsaccellboard1temperature_cell38_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell39_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell40 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1340,7 +1340,7 @@ prv_tsaccellboard1temperature_cell39_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell40_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell41 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1351,7 +1351,7 @@ prv_tsaccellboard1temperature_cell40_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell41_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell42 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1362,7 +1362,7 @@ prv_tsaccellboard1temperature_cell41_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell42_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell43 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1373,7 +1373,7 @@ prv_tsaccellboard1temperature_cell42_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell43_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell44 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1384,7 +1384,7 @@ prv_tsaccellboard1temperature_cell43_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell44_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell45 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1395,7 +1395,7 @@ prv_tsaccellboard1temperature_cell44_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell45_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell46 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1406,7 +1406,7 @@ prv_tsaccellboard1temperature_cell45_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell46_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell47 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1417,7 +1417,7 @@ prv_tsaccellboard1temperature_cell46_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell47_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell48 signal from TsacCellboard1Temperature message (multiplexed)
@@ -1428,7 +1428,7 @@ prv_tsaccellboard1temperature_cell47_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1temperature_cell48_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode total signal from TsacCellboard1VoltageInfo message
@@ -1439,7 +1439,7 @@ prv_tsaccellboard1temperature_cell48_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltageinfo_total_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 48.0f, 108.0f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (48.0f)) / 0.005f);
 }
 /*!
  * \brief Encode average signal from TsacCellboard1VoltageInfo message
@@ -1450,7 +1450,7 @@ prv_tsaccellboard1voltageinfo_total_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltageinfo_average_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode min signal from TsacCellboard1VoltageInfo message
@@ -1461,7 +1461,7 @@ prv_tsaccellboard1voltageinfo_average_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltageinfo_min_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode max signal from TsacCellboard1VoltageInfo message
@@ -1472,7 +1472,7 @@ prv_tsaccellboard1voltageinfo_min_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard1voltageinfo_max_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode dischargeResistor1 signal from TsacCellboard6BalancingTemperature message
@@ -1483,7 +1483,7 @@ prv_tsaccellboard1voltageinfo_max_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6balancingtemperature_dischargeresistor1_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor2 signal from TsacCellboard6BalancingTemperature message
@@ -1494,7 +1494,7 @@ prv_tsaccellboard6balancingtemperature_dischargeresistor1_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6balancingtemperature_dischargeresistor2_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor3 signal from TsacCellboard6BalancingTemperature message
@@ -1505,7 +1505,7 @@ prv_tsaccellboard6balancingtemperature_dischargeresistor2_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6balancingtemperature_dischargeresistor3_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor4 signal from TsacCellboard6BalancingTemperature message
@@ -1516,7 +1516,7 @@ prv_tsaccellboard6balancingtemperature_dischargeresistor3_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6balancingtemperature_dischargeresistor4_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor5 signal from TsacCellboard6BalancingTemperature message
@@ -1527,7 +1527,7 @@ prv_tsaccellboard6balancingtemperature_dischargeresistor4_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6balancingtemperature_dischargeresistor5_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell1 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1538,7 +1538,7 @@ prv_tsaccellboard6balancingtemperature_dischargeresistor5_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell1_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell2 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1549,7 +1549,7 @@ prv_tsaccellboard6voltage_cell1_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell2_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell3 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1560,7 +1560,7 @@ prv_tsaccellboard6voltage_cell2_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell3_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell4 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1571,7 +1571,7 @@ prv_tsaccellboard6voltage_cell3_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell4_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell5 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1582,7 +1582,7 @@ prv_tsaccellboard6voltage_cell4_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell5_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell6 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1593,7 +1593,7 @@ prv_tsaccellboard6voltage_cell5_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell6_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell7 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1604,7 +1604,7 @@ prv_tsaccellboard6voltage_cell6_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell7_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell8 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1615,7 +1615,7 @@ prv_tsaccellboard6voltage_cell7_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell8_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell9 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1626,7 +1626,7 @@ prv_tsaccellboard6voltage_cell8_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell9_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell10 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1637,7 +1637,7 @@ prv_tsaccellboard6voltage_cell9_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell10_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell11 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1648,7 +1648,7 @@ prv_tsaccellboard6voltage_cell10_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell11_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell12 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1659,7 +1659,7 @@ prv_tsaccellboard6voltage_cell11_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell12_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell13 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1670,7 +1670,7 @@ prv_tsaccellboard6voltage_cell12_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell13_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell14 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1681,7 +1681,7 @@ prv_tsaccellboard6voltage_cell13_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell14_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell15 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1692,7 +1692,7 @@ prv_tsaccellboard6voltage_cell14_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell15_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell16 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1703,7 +1703,7 @@ prv_tsaccellboard6voltage_cell15_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell16_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell17 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1714,7 +1714,7 @@ prv_tsaccellboard6voltage_cell16_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell17_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell18 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1725,7 +1725,7 @@ prv_tsaccellboard6voltage_cell17_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell18_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell19 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1736,7 +1736,7 @@ prv_tsaccellboard6voltage_cell18_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell19_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell20 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1747,7 +1747,7 @@ prv_tsaccellboard6voltage_cell19_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell20_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell21 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1758,7 +1758,7 @@ prv_tsaccellboard6voltage_cell20_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell21_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell22 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1769,7 +1769,7 @@ prv_tsaccellboard6voltage_cell21_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell22_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell23 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1780,7 +1780,7 @@ prv_tsaccellboard6voltage_cell22_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell23_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell24 signal from TsacCellboard6Voltage message (multiplexed)
@@ -1791,7 +1791,7 @@ prv_tsaccellboard6voltage_cell23_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltage_cell24_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode min signal from TsacCellboard6TemperatureInfo message
@@ -1802,7 +1802,7 @@ prv_tsaccellboard6voltage_cell24_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperatureinfo_min_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode max signal from TsacCellboard6TemperatureInfo message
@@ -1813,7 +1813,7 @@ prv_tsaccellboard6temperatureinfo_min_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperatureinfo_max_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode average signal from TsacCellboard6TemperatureInfo message
@@ -1824,7 +1824,7 @@ prv_tsaccellboard6temperatureinfo_max_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperatureinfo_average_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell1 signal from TsacCellboard6Temperature message (multiplexed)
@@ -1835,7 +1835,7 @@ prv_tsaccellboard6temperatureinfo_average_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell1_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell2 signal from TsacCellboard6Temperature message (multiplexed)
@@ -1846,7 +1846,7 @@ prv_tsaccellboard6temperature_cell1_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell2_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell3 signal from TsacCellboard6Temperature message (multiplexed)
@@ -1857,7 +1857,7 @@ prv_tsaccellboard6temperature_cell2_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell3_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell4 signal from TsacCellboard6Temperature message (multiplexed)
@@ -1868,7 +1868,7 @@ prv_tsaccellboard6temperature_cell3_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell4_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell5 signal from TsacCellboard6Temperature message (multiplexed)
@@ -1879,7 +1879,7 @@ prv_tsaccellboard6temperature_cell4_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell5_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell6 signal from TsacCellboard6Temperature message (multiplexed)
@@ -1890,7 +1890,7 @@ prv_tsaccellboard6temperature_cell5_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell6_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell7 signal from TsacCellboard6Temperature message (multiplexed)
@@ -1900,8 +1900,8 @@ prv_tsaccellboard6temperature_cell6_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell7_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 126.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell8 signal from TsacCellboard6Temperature message (multiplexed)
@@ -1912,7 +1912,7 @@ prv_tsaccellboard6temperature_cell7_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell8_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell9 signal from TsacCellboard6Temperature message (multiplexed)
@@ -1923,7 +1923,7 @@ prv_tsaccellboard6temperature_cell8_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell9_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell10 signal from TsacCellboard6Temperature message (multiplexed)
@@ -1934,7 +1934,7 @@ prv_tsaccellboard6temperature_cell9_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell10_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell11 signal from TsacCellboard6Temperature message (multiplexed)
@@ -1945,7 +1945,7 @@ prv_tsaccellboard6temperature_cell10_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell11_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell12 signal from TsacCellboard6Temperature message (multiplexed)
@@ -1956,7 +1956,7 @@ prv_tsaccellboard6temperature_cell11_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell12_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell13 signal from TsacCellboard6Temperature message (multiplexed)
@@ -1967,7 +1967,7 @@ prv_tsaccellboard6temperature_cell12_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell13_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell14 signal from TsacCellboard6Temperature message (multiplexed)
@@ -1978,7 +1978,7 @@ prv_tsaccellboard6temperature_cell13_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell14_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell15 signal from TsacCellboard6Temperature message (multiplexed)
@@ -1989,7 +1989,7 @@ prv_tsaccellboard6temperature_cell14_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell15_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell16 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2000,7 +2000,7 @@ prv_tsaccellboard6temperature_cell15_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell16_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell17 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2011,7 +2011,7 @@ prv_tsaccellboard6temperature_cell16_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell17_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell18 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2022,7 +2022,7 @@ prv_tsaccellboard6temperature_cell17_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell18_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell19 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2033,7 +2033,7 @@ prv_tsaccellboard6temperature_cell18_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell19_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell20 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2044,7 +2044,7 @@ prv_tsaccellboard6temperature_cell19_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell20_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell21 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2055,7 +2055,7 @@ prv_tsaccellboard6temperature_cell20_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell21_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell22 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2066,7 +2066,7 @@ prv_tsaccellboard6temperature_cell21_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell22_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell23 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2077,7 +2077,7 @@ prv_tsaccellboard6temperature_cell22_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell23_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell24 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2088,7 +2088,7 @@ prv_tsaccellboard6temperature_cell23_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell24_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell25 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2099,7 +2099,7 @@ prv_tsaccellboard6temperature_cell24_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell25_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell26 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2110,7 +2110,7 @@ prv_tsaccellboard6temperature_cell25_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell26_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell27 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2121,7 +2121,7 @@ prv_tsaccellboard6temperature_cell26_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell27_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell28 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2132,7 +2132,7 @@ prv_tsaccellboard6temperature_cell27_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell28_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell29 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2143,7 +2143,7 @@ prv_tsaccellboard6temperature_cell28_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell29_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell30 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2154,7 +2154,7 @@ prv_tsaccellboard6temperature_cell29_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell30_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell31 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2165,7 +2165,7 @@ prv_tsaccellboard6temperature_cell30_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell31_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell32 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2176,7 +2176,7 @@ prv_tsaccellboard6temperature_cell31_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell32_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell33 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2187,7 +2187,7 @@ prv_tsaccellboard6temperature_cell32_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell33_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell34 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2198,7 +2198,7 @@ prv_tsaccellboard6temperature_cell33_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell34_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell35 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2209,7 +2209,7 @@ prv_tsaccellboard6temperature_cell34_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell35_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell36 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2220,7 +2220,7 @@ prv_tsaccellboard6temperature_cell35_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell36_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell37 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2231,7 +2231,7 @@ prv_tsaccellboard6temperature_cell36_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell37_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell38 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2242,7 +2242,7 @@ prv_tsaccellboard6temperature_cell37_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell38_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell39 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2253,7 +2253,7 @@ prv_tsaccellboard6temperature_cell38_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell39_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell40 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2264,7 +2264,7 @@ prv_tsaccellboard6temperature_cell39_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell40_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell41 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2275,7 +2275,7 @@ prv_tsaccellboard6temperature_cell40_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell41_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell42 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2286,7 +2286,7 @@ prv_tsaccellboard6temperature_cell41_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell42_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell43 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2297,7 +2297,7 @@ prv_tsaccellboard6temperature_cell42_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell43_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell44 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2308,7 +2308,7 @@ prv_tsaccellboard6temperature_cell43_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell44_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell45 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2319,7 +2319,7 @@ prv_tsaccellboard6temperature_cell44_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell45_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell46 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2330,7 +2330,7 @@ prv_tsaccellboard6temperature_cell45_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell46_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell47 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2341,7 +2341,7 @@ prv_tsaccellboard6temperature_cell46_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell47_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell48 signal from TsacCellboard6Temperature message (multiplexed)
@@ -2352,7 +2352,7 @@ prv_tsaccellboard6temperature_cell47_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6temperature_cell48_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode total signal from TsacCellboard6VoltageInfo message
@@ -2363,7 +2363,7 @@ prv_tsaccellboard6temperature_cell48_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltageinfo_total_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 48.0f, 108.0f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (48.0f)) / 0.005f);
 }
 /*!
  * \brief Encode average signal from TsacCellboard6VoltageInfo message
@@ -2374,7 +2374,7 @@ prv_tsaccellboard6voltageinfo_total_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltageinfo_average_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode min signal from TsacCellboard6VoltageInfo message
@@ -2385,7 +2385,7 @@ prv_tsaccellboard6voltageinfo_average_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltageinfo_min_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode max signal from TsacCellboard6VoltageInfo message
@@ -2396,7 +2396,7 @@ prv_tsaccellboard6voltageinfo_min_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard6voltageinfo_max_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode dischargeResistor1 signal from TsacCellboard2BalancingTemperature message
@@ -2407,7 +2407,7 @@ prv_tsaccellboard6voltageinfo_max_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2balancingtemperature_dischargeresistor1_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor2 signal from TsacCellboard2BalancingTemperature message
@@ -2418,7 +2418,7 @@ prv_tsaccellboard2balancingtemperature_dischargeresistor1_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2balancingtemperature_dischargeresistor2_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor3 signal from TsacCellboard2BalancingTemperature message
@@ -2429,7 +2429,7 @@ prv_tsaccellboard2balancingtemperature_dischargeresistor2_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2balancingtemperature_dischargeresistor3_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor4 signal from TsacCellboard2BalancingTemperature message
@@ -2440,7 +2440,7 @@ prv_tsaccellboard2balancingtemperature_dischargeresistor3_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2balancingtemperature_dischargeresistor4_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor5 signal from TsacCellboard2BalancingTemperature message
@@ -2451,7 +2451,7 @@ prv_tsaccellboard2balancingtemperature_dischargeresistor4_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2balancingtemperature_dischargeresistor5_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell1 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2462,7 +2462,7 @@ prv_tsaccellboard2balancingtemperature_dischargeresistor5_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell1_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell2 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2473,7 +2473,7 @@ prv_tsaccellboard2voltage_cell1_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell2_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell3 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2484,7 +2484,7 @@ prv_tsaccellboard2voltage_cell2_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell3_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell4 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2495,7 +2495,7 @@ prv_tsaccellboard2voltage_cell3_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell4_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell5 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2506,7 +2506,7 @@ prv_tsaccellboard2voltage_cell4_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell5_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell6 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2517,7 +2517,7 @@ prv_tsaccellboard2voltage_cell5_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell6_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell7 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2528,7 +2528,7 @@ prv_tsaccellboard2voltage_cell6_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell7_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell8 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2539,7 +2539,7 @@ prv_tsaccellboard2voltage_cell7_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell8_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell9 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2550,7 +2550,7 @@ prv_tsaccellboard2voltage_cell8_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell9_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell10 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2561,7 +2561,7 @@ prv_tsaccellboard2voltage_cell9_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell10_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell11 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2572,7 +2572,7 @@ prv_tsaccellboard2voltage_cell10_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell11_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell12 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2583,7 +2583,7 @@ prv_tsaccellboard2voltage_cell11_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell12_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell13 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2594,7 +2594,7 @@ prv_tsaccellboard2voltage_cell12_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell13_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell14 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2605,7 +2605,7 @@ prv_tsaccellboard2voltage_cell13_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell14_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell15 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2616,7 +2616,7 @@ prv_tsaccellboard2voltage_cell14_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell15_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell16 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2627,7 +2627,7 @@ prv_tsaccellboard2voltage_cell15_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell16_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell17 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2638,7 +2638,7 @@ prv_tsaccellboard2voltage_cell16_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell17_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell18 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2649,7 +2649,7 @@ prv_tsaccellboard2voltage_cell17_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell18_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell19 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2660,7 +2660,7 @@ prv_tsaccellboard2voltage_cell18_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell19_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell20 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2671,7 +2671,7 @@ prv_tsaccellboard2voltage_cell19_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell20_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell21 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2682,7 +2682,7 @@ prv_tsaccellboard2voltage_cell20_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell21_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell22 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2693,7 +2693,7 @@ prv_tsaccellboard2voltage_cell21_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell22_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell23 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2704,7 +2704,7 @@ prv_tsaccellboard2voltage_cell22_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell23_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell24 signal from TsacCellboard2Voltage message (multiplexed)
@@ -2715,7 +2715,7 @@ prv_tsaccellboard2voltage_cell23_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltage_cell24_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode min signal from TsacCellboard2TemperatureInfo message
@@ -2726,7 +2726,7 @@ prv_tsaccellboard2voltage_cell24_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperatureinfo_min_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode max signal from TsacCellboard2TemperatureInfo message
@@ -2737,7 +2737,7 @@ prv_tsaccellboard2temperatureinfo_min_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperatureinfo_max_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode average signal from TsacCellboard2TemperatureInfo message
@@ -2748,7 +2748,7 @@ prv_tsaccellboard2temperatureinfo_max_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperatureinfo_average_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell1 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2759,7 +2759,7 @@ prv_tsaccellboard2temperatureinfo_average_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell1_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell2 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2770,7 +2770,7 @@ prv_tsaccellboard2temperature_cell1_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell2_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell3 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2781,7 +2781,7 @@ prv_tsaccellboard2temperature_cell2_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell3_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell4 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2792,7 +2792,7 @@ prv_tsaccellboard2temperature_cell3_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell4_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell5 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2803,7 +2803,7 @@ prv_tsaccellboard2temperature_cell4_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell5_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell6 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2814,7 +2814,7 @@ prv_tsaccellboard2temperature_cell5_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell6_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell7 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2824,8 +2824,8 @@ prv_tsaccellboard2temperature_cell6_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell7_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 126.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell8 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2836,7 +2836,7 @@ prv_tsaccellboard2temperature_cell7_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell8_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell9 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2847,7 +2847,7 @@ prv_tsaccellboard2temperature_cell8_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell9_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell10 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2858,7 +2858,7 @@ prv_tsaccellboard2temperature_cell9_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell10_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell11 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2869,7 +2869,7 @@ prv_tsaccellboard2temperature_cell10_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell11_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell12 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2880,7 +2880,7 @@ prv_tsaccellboard2temperature_cell11_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell12_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell13 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2891,7 +2891,7 @@ prv_tsaccellboard2temperature_cell12_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell13_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell14 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2902,7 +2902,7 @@ prv_tsaccellboard2temperature_cell13_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell14_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell15 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2913,7 +2913,7 @@ prv_tsaccellboard2temperature_cell14_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell15_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell16 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2924,7 +2924,7 @@ prv_tsaccellboard2temperature_cell15_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell16_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell17 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2935,7 +2935,7 @@ prv_tsaccellboard2temperature_cell16_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell17_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell18 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2946,7 +2946,7 @@ prv_tsaccellboard2temperature_cell17_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell18_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell19 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2957,7 +2957,7 @@ prv_tsaccellboard2temperature_cell18_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell19_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell20 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2968,7 +2968,7 @@ prv_tsaccellboard2temperature_cell19_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell20_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell21 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2979,7 +2979,7 @@ prv_tsaccellboard2temperature_cell20_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell21_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell22 signal from TsacCellboard2Temperature message (multiplexed)
@@ -2990,7 +2990,7 @@ prv_tsaccellboard2temperature_cell21_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell22_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell23 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3001,7 +3001,7 @@ prv_tsaccellboard2temperature_cell22_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell23_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell24 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3012,7 +3012,7 @@ prv_tsaccellboard2temperature_cell23_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell24_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell25 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3023,7 +3023,7 @@ prv_tsaccellboard2temperature_cell24_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell25_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell26 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3034,7 +3034,7 @@ prv_tsaccellboard2temperature_cell25_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell26_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell27 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3045,7 +3045,7 @@ prv_tsaccellboard2temperature_cell26_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell27_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell28 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3056,7 +3056,7 @@ prv_tsaccellboard2temperature_cell27_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell28_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell29 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3067,7 +3067,7 @@ prv_tsaccellboard2temperature_cell28_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell29_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell30 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3078,7 +3078,7 @@ prv_tsaccellboard2temperature_cell29_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell30_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell31 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3089,7 +3089,7 @@ prv_tsaccellboard2temperature_cell30_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell31_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell32 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3100,7 +3100,7 @@ prv_tsaccellboard2temperature_cell31_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell32_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell33 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3111,7 +3111,7 @@ prv_tsaccellboard2temperature_cell32_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell33_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell34 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3122,7 +3122,7 @@ prv_tsaccellboard2temperature_cell33_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell34_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell35 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3133,7 +3133,7 @@ prv_tsaccellboard2temperature_cell34_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell35_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell36 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3144,7 +3144,7 @@ prv_tsaccellboard2temperature_cell35_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell36_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell37 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3155,7 +3155,7 @@ prv_tsaccellboard2temperature_cell36_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell37_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell38 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3166,7 +3166,7 @@ prv_tsaccellboard2temperature_cell37_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell38_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell39 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3177,7 +3177,7 @@ prv_tsaccellboard2temperature_cell38_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell39_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell40 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3188,7 +3188,7 @@ prv_tsaccellboard2temperature_cell39_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell40_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell41 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3199,7 +3199,7 @@ prv_tsaccellboard2temperature_cell40_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell41_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell42 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3210,7 +3210,7 @@ prv_tsaccellboard2temperature_cell41_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell42_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell43 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3221,7 +3221,7 @@ prv_tsaccellboard2temperature_cell42_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell43_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell44 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3232,7 +3232,7 @@ prv_tsaccellboard2temperature_cell43_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell44_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell45 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3243,7 +3243,7 @@ prv_tsaccellboard2temperature_cell44_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell45_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell46 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3254,7 +3254,7 @@ prv_tsaccellboard2temperature_cell45_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell46_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell47 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3265,7 +3265,7 @@ prv_tsaccellboard2temperature_cell46_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell47_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell48 signal from TsacCellboard2Temperature message (multiplexed)
@@ -3276,7 +3276,7 @@ prv_tsaccellboard2temperature_cell47_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2temperature_cell48_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode total signal from TsacCellboard2VoltageInfo message
@@ -3287,7 +3287,7 @@ prv_tsaccellboard2temperature_cell48_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltageinfo_total_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 48.0f, 108.0f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (48.0f)) / 0.005f);
 }
 /*!
  * \brief Encode average signal from TsacCellboard2VoltageInfo message
@@ -3298,7 +3298,7 @@ prv_tsaccellboard2voltageinfo_total_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltageinfo_average_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode min signal from TsacCellboard2VoltageInfo message
@@ -3309,7 +3309,7 @@ prv_tsaccellboard2voltageinfo_average_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltageinfo_min_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode max signal from TsacCellboard2VoltageInfo message
@@ -3320,7 +3320,7 @@ prv_tsaccellboard2voltageinfo_min_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard2voltageinfo_max_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode dischargeResistor1 signal from TsacCellboard3BalancingTemperature message
@@ -3331,7 +3331,7 @@ prv_tsaccellboard2voltageinfo_max_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3balancingtemperature_dischargeresistor1_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor2 signal from TsacCellboard3BalancingTemperature message
@@ -3342,7 +3342,7 @@ prv_tsaccellboard3balancingtemperature_dischargeresistor1_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3balancingtemperature_dischargeresistor2_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor3 signal from TsacCellboard3BalancingTemperature message
@@ -3353,7 +3353,7 @@ prv_tsaccellboard3balancingtemperature_dischargeresistor2_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3balancingtemperature_dischargeresistor3_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor4 signal from TsacCellboard3BalancingTemperature message
@@ -3364,7 +3364,7 @@ prv_tsaccellboard3balancingtemperature_dischargeresistor3_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3balancingtemperature_dischargeresistor4_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor5 signal from TsacCellboard3BalancingTemperature message
@@ -3375,7 +3375,7 @@ prv_tsaccellboard3balancingtemperature_dischargeresistor4_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3balancingtemperature_dischargeresistor5_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell1 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3386,7 +3386,7 @@ prv_tsaccellboard3balancingtemperature_dischargeresistor5_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell1_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell2 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3397,7 +3397,7 @@ prv_tsaccellboard3voltage_cell1_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell2_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell3 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3408,7 +3408,7 @@ prv_tsaccellboard3voltage_cell2_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell3_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell4 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3419,7 +3419,7 @@ prv_tsaccellboard3voltage_cell3_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell4_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell5 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3430,7 +3430,7 @@ prv_tsaccellboard3voltage_cell4_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell5_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell6 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3441,7 +3441,7 @@ prv_tsaccellboard3voltage_cell5_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell6_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell7 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3452,7 +3452,7 @@ prv_tsaccellboard3voltage_cell6_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell7_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell8 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3463,7 +3463,7 @@ prv_tsaccellboard3voltage_cell7_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell8_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell9 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3474,7 +3474,7 @@ prv_tsaccellboard3voltage_cell8_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell9_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell10 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3485,7 +3485,7 @@ prv_tsaccellboard3voltage_cell9_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell10_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell11 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3496,7 +3496,7 @@ prv_tsaccellboard3voltage_cell10_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell11_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell12 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3507,7 +3507,7 @@ prv_tsaccellboard3voltage_cell11_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell12_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell13 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3518,7 +3518,7 @@ prv_tsaccellboard3voltage_cell12_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell13_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell14 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3529,7 +3529,7 @@ prv_tsaccellboard3voltage_cell13_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell14_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell15 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3540,7 +3540,7 @@ prv_tsaccellboard3voltage_cell14_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell15_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell16 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3551,7 +3551,7 @@ prv_tsaccellboard3voltage_cell15_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell16_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell17 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3562,7 +3562,7 @@ prv_tsaccellboard3voltage_cell16_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell17_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell18 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3573,7 +3573,7 @@ prv_tsaccellboard3voltage_cell17_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell18_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell19 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3584,7 +3584,7 @@ prv_tsaccellboard3voltage_cell18_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell19_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell20 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3595,7 +3595,7 @@ prv_tsaccellboard3voltage_cell19_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell20_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell21 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3606,7 +3606,7 @@ prv_tsaccellboard3voltage_cell20_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell21_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell22 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3617,7 +3617,7 @@ prv_tsaccellboard3voltage_cell21_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell22_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell23 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3628,7 +3628,7 @@ prv_tsaccellboard3voltage_cell22_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell23_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell24 signal from TsacCellboard3Voltage message (multiplexed)
@@ -3639,7 +3639,7 @@ prv_tsaccellboard3voltage_cell23_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltage_cell24_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode min signal from TsacCellboard3TemperatureInfo message
@@ -3650,7 +3650,7 @@ prv_tsaccellboard3voltage_cell24_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperatureinfo_min_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode max signal from TsacCellboard3TemperatureInfo message
@@ -3661,7 +3661,7 @@ prv_tsaccellboard3temperatureinfo_min_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperatureinfo_max_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode average signal from TsacCellboard3TemperatureInfo message
@@ -3672,7 +3672,7 @@ prv_tsaccellboard3temperatureinfo_max_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperatureinfo_average_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell1 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3683,7 +3683,7 @@ prv_tsaccellboard3temperatureinfo_average_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell1_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell2 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3694,7 +3694,7 @@ prv_tsaccellboard3temperature_cell1_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell2_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell3 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3705,7 +3705,7 @@ prv_tsaccellboard3temperature_cell2_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell3_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell4 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3716,7 +3716,7 @@ prv_tsaccellboard3temperature_cell3_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell4_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell5 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3727,7 +3727,7 @@ prv_tsaccellboard3temperature_cell4_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell5_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell6 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3738,7 +3738,7 @@ prv_tsaccellboard3temperature_cell5_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell6_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell7 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3748,8 +3748,8 @@ prv_tsaccellboard3temperature_cell6_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell7_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 126.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell8 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3760,7 +3760,7 @@ prv_tsaccellboard3temperature_cell7_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell8_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell9 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3771,7 +3771,7 @@ prv_tsaccellboard3temperature_cell8_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell9_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell10 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3782,7 +3782,7 @@ prv_tsaccellboard3temperature_cell9_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell10_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell11 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3793,7 +3793,7 @@ prv_tsaccellboard3temperature_cell10_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell11_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell12 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3804,7 +3804,7 @@ prv_tsaccellboard3temperature_cell11_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell12_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell13 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3815,7 +3815,7 @@ prv_tsaccellboard3temperature_cell12_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell13_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell14 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3826,7 +3826,7 @@ prv_tsaccellboard3temperature_cell13_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell14_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell15 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3837,7 +3837,7 @@ prv_tsaccellboard3temperature_cell14_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell15_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell16 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3848,7 +3848,7 @@ prv_tsaccellboard3temperature_cell15_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell16_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell17 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3859,7 +3859,7 @@ prv_tsaccellboard3temperature_cell16_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell17_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell18 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3870,7 +3870,7 @@ prv_tsaccellboard3temperature_cell17_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell18_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell19 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3881,7 +3881,7 @@ prv_tsaccellboard3temperature_cell18_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell19_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell20 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3892,7 +3892,7 @@ prv_tsaccellboard3temperature_cell19_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell20_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell21 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3903,7 +3903,7 @@ prv_tsaccellboard3temperature_cell20_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell21_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell22 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3914,7 +3914,7 @@ prv_tsaccellboard3temperature_cell21_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell22_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell23 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3925,7 +3925,7 @@ prv_tsaccellboard3temperature_cell22_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell23_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell24 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3936,7 +3936,7 @@ prv_tsaccellboard3temperature_cell23_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell24_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell25 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3947,7 +3947,7 @@ prv_tsaccellboard3temperature_cell24_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell25_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell26 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3958,7 +3958,7 @@ prv_tsaccellboard3temperature_cell25_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell26_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell27 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3969,7 +3969,7 @@ prv_tsaccellboard3temperature_cell26_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell27_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell28 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3980,7 +3980,7 @@ prv_tsaccellboard3temperature_cell27_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell28_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell29 signal from TsacCellboard3Temperature message (multiplexed)
@@ -3991,7 +3991,7 @@ prv_tsaccellboard3temperature_cell28_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell29_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell30 signal from TsacCellboard3Temperature message (multiplexed)
@@ -4002,7 +4002,7 @@ prv_tsaccellboard3temperature_cell29_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell30_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell31 signal from TsacCellboard3Temperature message (multiplexed)
@@ -4013,7 +4013,7 @@ prv_tsaccellboard3temperature_cell30_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell31_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell32 signal from TsacCellboard3Temperature message (multiplexed)
@@ -4024,7 +4024,7 @@ prv_tsaccellboard3temperature_cell31_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell32_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell33 signal from TsacCellboard3Temperature message (multiplexed)
@@ -4035,7 +4035,7 @@ prv_tsaccellboard3temperature_cell32_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell33_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell34 signal from TsacCellboard3Temperature message (multiplexed)
@@ -4046,7 +4046,7 @@ prv_tsaccellboard3temperature_cell33_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell34_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell35 signal from TsacCellboard3Temperature message (multiplexed)
@@ -4057,7 +4057,7 @@ prv_tsaccellboard3temperature_cell34_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell35_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell36 signal from TsacCellboard3Temperature message (multiplexed)
@@ -4068,7 +4068,7 @@ prv_tsaccellboard3temperature_cell35_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell36_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell37 signal from TsacCellboard3Temperature message (multiplexed)
@@ -4079,7 +4079,7 @@ prv_tsaccellboard3temperature_cell36_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell37_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell38 signal from TsacCellboard3Temperature message (multiplexed)
@@ -4090,7 +4090,7 @@ prv_tsaccellboard3temperature_cell37_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell38_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell39 signal from TsacCellboard3Temperature message (multiplexed)
@@ -4101,7 +4101,7 @@ prv_tsaccellboard3temperature_cell38_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell39_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell40 signal from TsacCellboard3Temperature message (multiplexed)
@@ -4112,7 +4112,7 @@ prv_tsaccellboard3temperature_cell39_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell40_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell41 signal from TsacCellboard3Temperature message (multiplexed)
@@ -4123,7 +4123,7 @@ prv_tsaccellboard3temperature_cell40_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell41_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell42 signal from TsacCellboard3Temperature message (multiplexed)
@@ -4134,7 +4134,7 @@ prv_tsaccellboard3temperature_cell41_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell42_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell43 signal from TsacCellboard3Temperature message (multiplexed)
@@ -4145,7 +4145,7 @@ prv_tsaccellboard3temperature_cell42_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell43_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell44 signal from TsacCellboard3Temperature message (multiplexed)
@@ -4156,7 +4156,7 @@ prv_tsaccellboard3temperature_cell43_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell44_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell45 signal from TsacCellboard3Temperature message (multiplexed)
@@ -4167,7 +4167,7 @@ prv_tsaccellboard3temperature_cell44_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell45_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell46 signal from TsacCellboard3Temperature message (multiplexed)
@@ -4178,7 +4178,7 @@ prv_tsaccellboard3temperature_cell45_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell46_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell47 signal from TsacCellboard3Temperature message (multiplexed)
@@ -4189,7 +4189,7 @@ prv_tsaccellboard3temperature_cell46_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell47_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell48 signal from TsacCellboard3Temperature message (multiplexed)
@@ -4200,7 +4200,7 @@ prv_tsaccellboard3temperature_cell47_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3temperature_cell48_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode total signal from TsacCellboard3VoltageInfo message
@@ -4211,7 +4211,7 @@ prv_tsaccellboard3temperature_cell48_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltageinfo_total_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 48.0f, 108.0f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (48.0f)) / 0.005f);
 }
 /*!
  * \brief Encode average signal from TsacCellboard3VoltageInfo message
@@ -4222,7 +4222,7 @@ prv_tsaccellboard3voltageinfo_total_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltageinfo_average_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode min signal from TsacCellboard3VoltageInfo message
@@ -4233,7 +4233,7 @@ prv_tsaccellboard3voltageinfo_average_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltageinfo_min_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode max signal from TsacCellboard3VoltageInfo message
@@ -4244,7 +4244,7 @@ prv_tsaccellboard3voltageinfo_min_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard3voltageinfo_max_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode dischargeResistor1 signal from TsacCellboard4BalancingTemperature message
@@ -4255,7 +4255,7 @@ prv_tsaccellboard3voltageinfo_max_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4balancingtemperature_dischargeresistor1_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor2 signal from TsacCellboard4BalancingTemperature message
@@ -4266,7 +4266,7 @@ prv_tsaccellboard4balancingtemperature_dischargeresistor1_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4balancingtemperature_dischargeresistor2_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor3 signal from TsacCellboard4BalancingTemperature message
@@ -4277,7 +4277,7 @@ prv_tsaccellboard4balancingtemperature_dischargeresistor2_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4balancingtemperature_dischargeresistor3_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor4 signal from TsacCellboard4BalancingTemperature message
@@ -4288,7 +4288,7 @@ prv_tsaccellboard4balancingtemperature_dischargeresistor3_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4balancingtemperature_dischargeresistor4_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor5 signal from TsacCellboard4BalancingTemperature message
@@ -4299,7 +4299,7 @@ prv_tsaccellboard4balancingtemperature_dischargeresistor4_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4balancingtemperature_dischargeresistor5_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell1 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4310,7 +4310,7 @@ prv_tsaccellboard4balancingtemperature_dischargeresistor5_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell1_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell2 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4321,7 +4321,7 @@ prv_tsaccellboard4voltage_cell1_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell2_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell3 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4332,7 +4332,7 @@ prv_tsaccellboard4voltage_cell2_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell3_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell4 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4343,7 +4343,7 @@ prv_tsaccellboard4voltage_cell3_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell4_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell5 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4354,7 +4354,7 @@ prv_tsaccellboard4voltage_cell4_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell5_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell6 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4365,7 +4365,7 @@ prv_tsaccellboard4voltage_cell5_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell6_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell7 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4376,7 +4376,7 @@ prv_tsaccellboard4voltage_cell6_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell7_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell8 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4387,7 +4387,7 @@ prv_tsaccellboard4voltage_cell7_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell8_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell9 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4398,7 +4398,7 @@ prv_tsaccellboard4voltage_cell8_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell9_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell10 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4409,7 +4409,7 @@ prv_tsaccellboard4voltage_cell9_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell10_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell11 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4420,7 +4420,7 @@ prv_tsaccellboard4voltage_cell10_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell11_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell12 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4431,7 +4431,7 @@ prv_tsaccellboard4voltage_cell11_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell12_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell13 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4442,7 +4442,7 @@ prv_tsaccellboard4voltage_cell12_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell13_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell14 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4453,7 +4453,7 @@ prv_tsaccellboard4voltage_cell13_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell14_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell15 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4464,7 +4464,7 @@ prv_tsaccellboard4voltage_cell14_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell15_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell16 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4475,7 +4475,7 @@ prv_tsaccellboard4voltage_cell15_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell16_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell17 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4486,7 +4486,7 @@ prv_tsaccellboard4voltage_cell16_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell17_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell18 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4497,7 +4497,7 @@ prv_tsaccellboard4voltage_cell17_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell18_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell19 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4508,7 +4508,7 @@ prv_tsaccellboard4voltage_cell18_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell19_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell20 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4519,7 +4519,7 @@ prv_tsaccellboard4voltage_cell19_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell20_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell21 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4530,7 +4530,7 @@ prv_tsaccellboard4voltage_cell20_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell21_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell22 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4541,7 +4541,7 @@ prv_tsaccellboard4voltage_cell21_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell22_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell23 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4552,7 +4552,7 @@ prv_tsaccellboard4voltage_cell22_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell23_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell24 signal from TsacCellboard4Voltage message (multiplexed)
@@ -4563,7 +4563,7 @@ prv_tsaccellboard4voltage_cell23_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltage_cell24_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode min signal from TsacCellboard4TemperatureInfo message
@@ -4574,7 +4574,7 @@ prv_tsaccellboard4voltage_cell24_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperatureinfo_min_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode max signal from TsacCellboard4TemperatureInfo message
@@ -4585,7 +4585,7 @@ prv_tsaccellboard4temperatureinfo_min_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperatureinfo_max_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode average signal from TsacCellboard4TemperatureInfo message
@@ -4596,7 +4596,7 @@ prv_tsaccellboard4temperatureinfo_max_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperatureinfo_average_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell1 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4607,7 +4607,7 @@ prv_tsaccellboard4temperatureinfo_average_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell1_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell2 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4618,7 +4618,7 @@ prv_tsaccellboard4temperature_cell1_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell2_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell3 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4629,7 +4629,7 @@ prv_tsaccellboard4temperature_cell2_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell3_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell4 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4640,7 +4640,7 @@ prv_tsaccellboard4temperature_cell3_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell4_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell5 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4651,7 +4651,7 @@ prv_tsaccellboard4temperature_cell4_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell5_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell6 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4662,7 +4662,7 @@ prv_tsaccellboard4temperature_cell5_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell6_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell7 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4672,8 +4672,8 @@ prv_tsaccellboard4temperature_cell6_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell7_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 126.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell8 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4684,7 +4684,7 @@ prv_tsaccellboard4temperature_cell7_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell8_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell9 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4695,7 +4695,7 @@ prv_tsaccellboard4temperature_cell8_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell9_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell10 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4706,7 +4706,7 @@ prv_tsaccellboard4temperature_cell9_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell10_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell11 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4717,7 +4717,7 @@ prv_tsaccellboard4temperature_cell10_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell11_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell12 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4728,7 +4728,7 @@ prv_tsaccellboard4temperature_cell11_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell12_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell13 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4739,7 +4739,7 @@ prv_tsaccellboard4temperature_cell12_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell13_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell14 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4750,7 +4750,7 @@ prv_tsaccellboard4temperature_cell13_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell14_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell15 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4761,7 +4761,7 @@ prv_tsaccellboard4temperature_cell14_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell15_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell16 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4772,7 +4772,7 @@ prv_tsaccellboard4temperature_cell15_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell16_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell17 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4783,7 +4783,7 @@ prv_tsaccellboard4temperature_cell16_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell17_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell18 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4794,7 +4794,7 @@ prv_tsaccellboard4temperature_cell17_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell18_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell19 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4805,7 +4805,7 @@ prv_tsaccellboard4temperature_cell18_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell19_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell20 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4816,7 +4816,7 @@ prv_tsaccellboard4temperature_cell19_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell20_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell21 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4827,7 +4827,7 @@ prv_tsaccellboard4temperature_cell20_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell21_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell22 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4838,7 +4838,7 @@ prv_tsaccellboard4temperature_cell21_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell22_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell23 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4849,7 +4849,7 @@ prv_tsaccellboard4temperature_cell22_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell23_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell24 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4860,7 +4860,7 @@ prv_tsaccellboard4temperature_cell23_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell24_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell25 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4871,7 +4871,7 @@ prv_tsaccellboard4temperature_cell24_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell25_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell26 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4882,7 +4882,7 @@ prv_tsaccellboard4temperature_cell25_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell26_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell27 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4893,7 +4893,7 @@ prv_tsaccellboard4temperature_cell26_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell27_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell28 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4904,7 +4904,7 @@ prv_tsaccellboard4temperature_cell27_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell28_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell29 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4915,7 +4915,7 @@ prv_tsaccellboard4temperature_cell28_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell29_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell30 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4926,7 +4926,7 @@ prv_tsaccellboard4temperature_cell29_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell30_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell31 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4937,7 +4937,7 @@ prv_tsaccellboard4temperature_cell30_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell31_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell32 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4948,7 +4948,7 @@ prv_tsaccellboard4temperature_cell31_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell32_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell33 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4959,7 +4959,7 @@ prv_tsaccellboard4temperature_cell32_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell33_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell34 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4970,7 +4970,7 @@ prv_tsaccellboard4temperature_cell33_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell34_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell35 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4981,7 +4981,7 @@ prv_tsaccellboard4temperature_cell34_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell35_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell36 signal from TsacCellboard4Temperature message (multiplexed)
@@ -4992,7 +4992,7 @@ prv_tsaccellboard4temperature_cell35_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell36_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell37 signal from TsacCellboard4Temperature message (multiplexed)
@@ -5003,7 +5003,7 @@ prv_tsaccellboard4temperature_cell36_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell37_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell38 signal from TsacCellboard4Temperature message (multiplexed)
@@ -5014,7 +5014,7 @@ prv_tsaccellboard4temperature_cell37_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell38_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell39 signal from TsacCellboard4Temperature message (multiplexed)
@@ -5025,7 +5025,7 @@ prv_tsaccellboard4temperature_cell38_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell39_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell40 signal from TsacCellboard4Temperature message (multiplexed)
@@ -5036,7 +5036,7 @@ prv_tsaccellboard4temperature_cell39_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell40_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell41 signal from TsacCellboard4Temperature message (multiplexed)
@@ -5047,7 +5047,7 @@ prv_tsaccellboard4temperature_cell40_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell41_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell42 signal from TsacCellboard4Temperature message (multiplexed)
@@ -5058,7 +5058,7 @@ prv_tsaccellboard4temperature_cell41_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell42_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell43 signal from TsacCellboard4Temperature message (multiplexed)
@@ -5069,7 +5069,7 @@ prv_tsaccellboard4temperature_cell42_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell43_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell44 signal from TsacCellboard4Temperature message (multiplexed)
@@ -5080,7 +5080,7 @@ prv_tsaccellboard4temperature_cell43_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell44_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell45 signal from TsacCellboard4Temperature message (multiplexed)
@@ -5091,7 +5091,7 @@ prv_tsaccellboard4temperature_cell44_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell45_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell46 signal from TsacCellboard4Temperature message (multiplexed)
@@ -5102,7 +5102,7 @@ prv_tsaccellboard4temperature_cell45_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell46_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell47 signal from TsacCellboard4Temperature message (multiplexed)
@@ -5113,7 +5113,7 @@ prv_tsaccellboard4temperature_cell46_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell47_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell48 signal from TsacCellboard4Temperature message (multiplexed)
@@ -5124,7 +5124,7 @@ prv_tsaccellboard4temperature_cell47_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4temperature_cell48_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode total signal from TsacCellboard4VoltageInfo message
@@ -5135,7 +5135,7 @@ prv_tsaccellboard4temperature_cell48_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltageinfo_total_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 48.0f, 108.0f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (48.0f)) / 0.005f);
 }
 /*!
  * \brief Encode average signal from TsacCellboard4VoltageInfo message
@@ -5146,7 +5146,7 @@ prv_tsaccellboard4voltageinfo_total_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltageinfo_average_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode min signal from TsacCellboard4VoltageInfo message
@@ -5157,7 +5157,7 @@ prv_tsaccellboard4voltageinfo_average_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltageinfo_min_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode max signal from TsacCellboard4VoltageInfo message
@@ -5168,7 +5168,7 @@ prv_tsaccellboard4voltageinfo_min_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard4voltageinfo_max_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode target signal from TsacMainboardBalancingSet message
@@ -5179,7 +5179,7 @@ prv_tsaccellboard4voltageinfo_max_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsacmainboardbalancingset_target_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode threshold signal from TsacMainboardBalancingSet message
@@ -5190,7 +5190,7 @@ prv_tsacmainboardbalancingset_target_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsacmainboardbalancingset_threshold_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode dischargeResistor1 signal from TsacCellboard5BalancingTemperature message
@@ -5201,7 +5201,7 @@ prv_tsacmainboardbalancingset_threshold_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5balancingtemperature_dischargeresistor1_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor2 signal from TsacCellboard5BalancingTemperature message
@@ -5212,7 +5212,7 @@ prv_tsaccellboard5balancingtemperature_dischargeresistor1_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5balancingtemperature_dischargeresistor2_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor3 signal from TsacCellboard5BalancingTemperature message
@@ -5223,7 +5223,7 @@ prv_tsaccellboard5balancingtemperature_dischargeresistor2_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5balancingtemperature_dischargeresistor3_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor4 signal from TsacCellboard5BalancingTemperature message
@@ -5234,7 +5234,7 @@ prv_tsaccellboard5balancingtemperature_dischargeresistor3_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5balancingtemperature_dischargeresistor4_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode dischargeResistor5 signal from TsacCellboard5BalancingTemperature message
@@ -5245,7 +5245,7 @@ prv_tsaccellboard5balancingtemperature_dischargeresistor4_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5balancingtemperature_dischargeresistor5_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell1 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5256,7 +5256,7 @@ prv_tsaccellboard5balancingtemperature_dischargeresistor5_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell1_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell2 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5267,7 +5267,7 @@ prv_tsaccellboard5voltage_cell1_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell2_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell3 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5278,7 +5278,7 @@ prv_tsaccellboard5voltage_cell2_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell3_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell4 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5289,7 +5289,7 @@ prv_tsaccellboard5voltage_cell3_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell4_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell5 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5300,7 +5300,7 @@ prv_tsaccellboard5voltage_cell4_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell5_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell6 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5311,7 +5311,7 @@ prv_tsaccellboard5voltage_cell5_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell6_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell7 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5322,7 +5322,7 @@ prv_tsaccellboard5voltage_cell6_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell7_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell8 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5333,7 +5333,7 @@ prv_tsaccellboard5voltage_cell7_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell8_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell9 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5344,7 +5344,7 @@ prv_tsaccellboard5voltage_cell8_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell9_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell10 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5355,7 +5355,7 @@ prv_tsaccellboard5voltage_cell9_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell10_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell11 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5366,7 +5366,7 @@ prv_tsaccellboard5voltage_cell10_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell11_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell12 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5377,7 +5377,7 @@ prv_tsaccellboard5voltage_cell11_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell12_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell13 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5388,7 +5388,7 @@ prv_tsaccellboard5voltage_cell12_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell13_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell14 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5399,7 +5399,7 @@ prv_tsaccellboard5voltage_cell13_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell14_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell15 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5410,7 +5410,7 @@ prv_tsaccellboard5voltage_cell14_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell15_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell16 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5421,7 +5421,7 @@ prv_tsaccellboard5voltage_cell15_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell16_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell17 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5432,7 +5432,7 @@ prv_tsaccellboard5voltage_cell16_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell17_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell18 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5443,7 +5443,7 @@ prv_tsaccellboard5voltage_cell17_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell18_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell19 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5454,7 +5454,7 @@ prv_tsaccellboard5voltage_cell18_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell19_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell20 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5465,7 +5465,7 @@ prv_tsaccellboard5voltage_cell19_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell20_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell21 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5476,7 +5476,7 @@ prv_tsaccellboard5voltage_cell20_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell21_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell22 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5487,7 +5487,7 @@ prv_tsaccellboard5voltage_cell21_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell22_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell23 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5498,7 +5498,7 @@ prv_tsaccellboard5voltage_cell22_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell23_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode cell24 signal from TsacCellboard5Voltage message (multiplexed)
@@ -5509,7 +5509,7 @@ prv_tsaccellboard5voltage_cell23_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltage_cell24_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode min signal from TsacCellboard5TemperatureInfo message
@@ -5520,7 +5520,7 @@ prv_tsaccellboard5voltage_cell24_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperatureinfo_min_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode max signal from TsacCellboard5TemperatureInfo message
@@ -5531,7 +5531,7 @@ prv_tsaccellboard5temperatureinfo_min_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperatureinfo_max_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode average signal from TsacCellboard5TemperatureInfo message
@@ -5542,7 +5542,7 @@ prv_tsaccellboard5temperatureinfo_max_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperatureinfo_average_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell1 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5553,7 +5553,7 @@ prv_tsaccellboard5temperatureinfo_average_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell1_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell2 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5564,7 +5564,7 @@ prv_tsaccellboard5temperature_cell1_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell2_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell3 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5575,7 +5575,7 @@ prv_tsaccellboard5temperature_cell2_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell3_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell4 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5586,7 +5586,7 @@ prv_tsaccellboard5temperature_cell3_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell4_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell5 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5597,7 +5597,7 @@ prv_tsaccellboard5temperature_cell4_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell5_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell6 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5608,7 +5608,7 @@ prv_tsaccellboard5temperature_cell5_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell6_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell7 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5618,8 +5618,8 @@ prv_tsaccellboard5temperature_cell6_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell7_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 126.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell8 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5630,7 +5630,7 @@ prv_tsaccellboard5temperature_cell7_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell8_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell9 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5641,7 +5641,7 @@ prv_tsaccellboard5temperature_cell8_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell9_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell10 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5652,7 +5652,7 @@ prv_tsaccellboard5temperature_cell9_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell10_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell11 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5663,7 +5663,7 @@ prv_tsaccellboard5temperature_cell10_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell11_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell12 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5674,7 +5674,7 @@ prv_tsaccellboard5temperature_cell11_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell12_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell13 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5685,7 +5685,7 @@ prv_tsaccellboard5temperature_cell12_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell13_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell14 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5696,7 +5696,7 @@ prv_tsaccellboard5temperature_cell13_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell14_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell15 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5707,7 +5707,7 @@ prv_tsaccellboard5temperature_cell14_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell15_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell16 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5718,7 +5718,7 @@ prv_tsaccellboard5temperature_cell15_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell16_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell17 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5729,7 +5729,7 @@ prv_tsaccellboard5temperature_cell16_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell17_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell18 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5740,7 +5740,7 @@ prv_tsaccellboard5temperature_cell17_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell18_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell19 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5751,7 +5751,7 @@ prv_tsaccellboard5temperature_cell18_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell19_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell20 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5762,7 +5762,7 @@ prv_tsaccellboard5temperature_cell19_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell20_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell21 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5773,7 +5773,7 @@ prv_tsaccellboard5temperature_cell20_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell21_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell22 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5784,7 +5784,7 @@ prv_tsaccellboard5temperature_cell21_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell22_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell23 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5795,7 +5795,7 @@ prv_tsaccellboard5temperature_cell22_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell23_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell24 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5806,7 +5806,7 @@ prv_tsaccellboard5temperature_cell23_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell24_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell25 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5817,7 +5817,7 @@ prv_tsaccellboard5temperature_cell24_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell25_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell26 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5828,7 +5828,7 @@ prv_tsaccellboard5temperature_cell25_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell26_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell27 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5839,7 +5839,7 @@ prv_tsaccellboard5temperature_cell26_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell27_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell28 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5850,7 +5850,7 @@ prv_tsaccellboard5temperature_cell27_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell28_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell29 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5861,7 +5861,7 @@ prv_tsaccellboard5temperature_cell28_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell29_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell30 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5872,7 +5872,7 @@ prv_tsaccellboard5temperature_cell29_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell30_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell31 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5883,7 +5883,7 @@ prv_tsaccellboard5temperature_cell30_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell31_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell32 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5894,7 +5894,7 @@ prv_tsaccellboard5temperature_cell31_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell32_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell33 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5905,7 +5905,7 @@ prv_tsaccellboard5temperature_cell32_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell33_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell34 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5916,7 +5916,7 @@ prv_tsaccellboard5temperature_cell33_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell34_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell35 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5927,7 +5927,7 @@ prv_tsaccellboard5temperature_cell34_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell35_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell36 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5938,7 +5938,7 @@ prv_tsaccellboard5temperature_cell35_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell36_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell37 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5949,7 +5949,7 @@ prv_tsaccellboard5temperature_cell36_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell37_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell38 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5960,7 +5960,7 @@ prv_tsaccellboard5temperature_cell37_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell38_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell39 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5971,7 +5971,7 @@ prv_tsaccellboard5temperature_cell38_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell39_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell40 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5982,7 +5982,7 @@ prv_tsaccellboard5temperature_cell39_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell40_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell41 signal from TsacCellboard5Temperature message (multiplexed)
@@ -5993,7 +5993,7 @@ prv_tsaccellboard5temperature_cell40_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell41_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell42 signal from TsacCellboard5Temperature message (multiplexed)
@@ -6004,7 +6004,7 @@ prv_tsaccellboard5temperature_cell41_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell42_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell43 signal from TsacCellboard5Temperature message (multiplexed)
@@ -6015,7 +6015,7 @@ prv_tsaccellboard5temperature_cell42_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell43_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell44 signal from TsacCellboard5Temperature message (multiplexed)
@@ -6026,7 +6026,7 @@ prv_tsaccellboard5temperature_cell43_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell44_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell45 signal from TsacCellboard5Temperature message (multiplexed)
@@ -6037,7 +6037,7 @@ prv_tsaccellboard5temperature_cell44_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell45_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell46 signal from TsacCellboard5Temperature message (multiplexed)
@@ -6048,7 +6048,7 @@ prv_tsaccellboard5temperature_cell45_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell46_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell47 signal from TsacCellboard5Temperature message (multiplexed)
@@ -6059,7 +6059,7 @@ prv_tsaccellboard5temperature_cell46_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell47_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode cell48 signal from TsacCellboard5Temperature message (multiplexed)
@@ -6070,7 +6070,7 @@ prv_tsaccellboard5temperature_cell47_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5temperature_cell48_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
-    return (uint16_t)roundf(clamped / 0.1f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode total signal from TsacCellboard5VoltageInfo message
@@ -6081,7 +6081,7 @@ prv_tsaccellboard5temperature_cell48_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltageinfo_total_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 48.0f, 108.0f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (48.0f)) / 0.005f);
 }
 /*!
  * \brief Encode average signal from TsacCellboard5VoltageInfo message
@@ -6092,7 +6092,7 @@ prv_tsaccellboard5voltageinfo_total_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltageinfo_average_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode min signal from TsacCellboard5VoltageInfo message
@@ -6103,7 +6103,7 @@ prv_tsaccellboard5voltageinfo_average_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltageinfo_min_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
  * \brief Encode max signal from TsacCellboard5VoltageInfo message
@@ -6114,7 +6114,7 @@ prv_tsaccellboard5voltageinfo_min_encode(float value) {
 EAGLETRT_STATIC_INLINE uint16_t
 prv_tsaccellboard5voltageinfo_max_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf(clamped / 0.005f);
+    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*! @} */
 
@@ -6131,7 +6131,7 @@ prv_tsaccellboard5voltageinfo_max_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1balancingtemperature_dischargeresistor1_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6142,7 +6142,7 @@ prv_tsaccellboard1balancingtemperature_dischargeresistor1_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1balancingtemperature_dischargeresistor2_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6153,7 +6153,7 @@ prv_tsaccellboard1balancingtemperature_dischargeresistor2_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1balancingtemperature_dischargeresistor3_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6164,7 +6164,7 @@ prv_tsaccellboard1balancingtemperature_dischargeresistor3_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1balancingtemperature_dischargeresistor4_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6175,7 +6175,7 @@ prv_tsaccellboard1balancingtemperature_dischargeresistor4_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1balancingtemperature_dischargeresistor5_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6186,7 +6186,7 @@ prv_tsaccellboard1balancingtemperature_dischargeresistor5_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell1_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6197,7 +6197,7 @@ prv_tsaccellboard1voltage_cell1_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell2_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6208,7 +6208,7 @@ prv_tsaccellboard1voltage_cell2_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell3_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6219,7 +6219,7 @@ prv_tsaccellboard1voltage_cell3_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell4_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6230,7 +6230,7 @@ prv_tsaccellboard1voltage_cell4_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell5_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6241,7 +6241,7 @@ prv_tsaccellboard1voltage_cell5_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell6_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6252,7 +6252,7 @@ prv_tsaccellboard1voltage_cell6_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell7_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6263,7 +6263,7 @@ prv_tsaccellboard1voltage_cell7_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell8_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6274,7 +6274,7 @@ prv_tsaccellboard1voltage_cell8_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell9_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6285,7 +6285,7 @@ prv_tsaccellboard1voltage_cell9_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell10_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6296,7 +6296,7 @@ prv_tsaccellboard1voltage_cell10_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell11_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6307,7 +6307,7 @@ prv_tsaccellboard1voltage_cell11_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell12_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6318,7 +6318,7 @@ prv_tsaccellboard1voltage_cell12_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell13_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6329,7 +6329,7 @@ prv_tsaccellboard1voltage_cell13_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell14_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6340,7 +6340,7 @@ prv_tsaccellboard1voltage_cell14_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell15_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6351,7 +6351,7 @@ prv_tsaccellboard1voltage_cell15_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell16_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6362,7 +6362,7 @@ prv_tsaccellboard1voltage_cell16_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell17_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6373,7 +6373,7 @@ prv_tsaccellboard1voltage_cell17_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell18_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6384,7 +6384,7 @@ prv_tsaccellboard1voltage_cell18_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell19_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6395,7 +6395,7 @@ prv_tsaccellboard1voltage_cell19_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell20_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6406,7 +6406,7 @@ prv_tsaccellboard1voltage_cell20_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell21_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6417,7 +6417,7 @@ prv_tsaccellboard1voltage_cell21_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell22_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6428,7 +6428,7 @@ prv_tsaccellboard1voltage_cell22_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell23_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6439,7 +6439,7 @@ prv_tsaccellboard1voltage_cell23_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltage_cell24_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -6450,7 +6450,7 @@ prv_tsaccellboard1voltage_cell24_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperatureinfo_min_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6461,7 +6461,7 @@ prv_tsaccellboard1temperatureinfo_min_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperatureinfo_max_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6472,7 +6472,7 @@ prv_tsaccellboard1temperatureinfo_max_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperatureinfo_average_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6483,7 +6483,7 @@ prv_tsaccellboard1temperatureinfo_average_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell1_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6494,7 +6494,7 @@ prv_tsaccellboard1temperature_cell1_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell2_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6505,7 +6505,7 @@ prv_tsaccellboard1temperature_cell2_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell3_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6516,7 +6516,7 @@ prv_tsaccellboard1temperature_cell3_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell4_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6527,7 +6527,7 @@ prv_tsaccellboard1temperature_cell4_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell5_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6538,7 +6538,7 @@ prv_tsaccellboard1temperature_cell5_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell6_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6549,7 +6549,7 @@ prv_tsaccellboard1temperature_cell6_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell7_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6560,7 +6560,7 @@ prv_tsaccellboard1temperature_cell7_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell8_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6571,7 +6571,7 @@ prv_tsaccellboard1temperature_cell8_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell9_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6582,7 +6582,7 @@ prv_tsaccellboard1temperature_cell9_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell10_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6593,7 +6593,7 @@ prv_tsaccellboard1temperature_cell10_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell11_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6604,7 +6604,7 @@ prv_tsaccellboard1temperature_cell11_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell12_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6615,7 +6615,7 @@ prv_tsaccellboard1temperature_cell12_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell13_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6626,7 +6626,7 @@ prv_tsaccellboard1temperature_cell13_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell14_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6637,7 +6637,7 @@ prv_tsaccellboard1temperature_cell14_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell15_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6648,7 +6648,7 @@ prv_tsaccellboard1temperature_cell15_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell16_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6659,7 +6659,7 @@ prv_tsaccellboard1temperature_cell16_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell17_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6670,7 +6670,7 @@ prv_tsaccellboard1temperature_cell17_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell18_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6681,7 +6681,7 @@ prv_tsaccellboard1temperature_cell18_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell19_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6692,7 +6692,7 @@ prv_tsaccellboard1temperature_cell19_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell20_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6703,7 +6703,7 @@ prv_tsaccellboard1temperature_cell20_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell21_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6714,7 +6714,7 @@ prv_tsaccellboard1temperature_cell21_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell22_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6725,7 +6725,7 @@ prv_tsaccellboard1temperature_cell22_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell23_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6736,7 +6736,7 @@ prv_tsaccellboard1temperature_cell23_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell24_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6747,7 +6747,7 @@ prv_tsaccellboard1temperature_cell24_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell25_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6758,7 +6758,7 @@ prv_tsaccellboard1temperature_cell25_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell26_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6769,7 +6769,7 @@ prv_tsaccellboard1temperature_cell26_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell27_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6780,7 +6780,7 @@ prv_tsaccellboard1temperature_cell27_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell28_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6791,7 +6791,7 @@ prv_tsaccellboard1temperature_cell28_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell29_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6802,7 +6802,7 @@ prv_tsaccellboard1temperature_cell29_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell30_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6813,7 +6813,7 @@ prv_tsaccellboard1temperature_cell30_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell31_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6824,7 +6824,7 @@ prv_tsaccellboard1temperature_cell31_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell32_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6835,7 +6835,7 @@ prv_tsaccellboard1temperature_cell32_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell33_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6846,7 +6846,7 @@ prv_tsaccellboard1temperature_cell33_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell34_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6857,7 +6857,7 @@ prv_tsaccellboard1temperature_cell34_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell35_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6868,7 +6868,7 @@ prv_tsaccellboard1temperature_cell35_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell36_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6879,7 +6879,7 @@ prv_tsaccellboard1temperature_cell36_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell37_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6890,7 +6890,7 @@ prv_tsaccellboard1temperature_cell37_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell38_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6901,7 +6901,7 @@ prv_tsaccellboard1temperature_cell38_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell39_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6912,7 +6912,7 @@ prv_tsaccellboard1temperature_cell39_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell40_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6923,7 +6923,7 @@ prv_tsaccellboard1temperature_cell40_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell41_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6934,7 +6934,7 @@ prv_tsaccellboard1temperature_cell41_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell42_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6945,7 +6945,7 @@ prv_tsaccellboard1temperature_cell42_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell43_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6956,7 +6956,7 @@ prv_tsaccellboard1temperature_cell43_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell44_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6967,7 +6967,7 @@ prv_tsaccellboard1temperature_cell44_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell45_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6978,7 +6978,7 @@ prv_tsaccellboard1temperature_cell45_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell46_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -6989,7 +6989,7 @@ prv_tsaccellboard1temperature_cell46_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell47_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7000,7 +7000,7 @@ prv_tsaccellboard1temperature_cell47_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1temperature_cell48_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7011,7 +7011,7 @@ prv_tsaccellboard1temperature_cell48_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltageinfo_total_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (48.0f);
 }
 
 /*!
@@ -7022,7 +7022,7 @@ prv_tsaccellboard1voltageinfo_total_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltageinfo_average_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7033,7 +7033,7 @@ prv_tsaccellboard1voltageinfo_average_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltageinfo_min_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7044,7 +7044,7 @@ prv_tsaccellboard1voltageinfo_min_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard1voltageinfo_max_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7055,7 +7055,7 @@ prv_tsaccellboard1voltageinfo_max_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6balancingtemperature_dischargeresistor1_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7066,7 +7066,7 @@ prv_tsaccellboard6balancingtemperature_dischargeresistor1_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6balancingtemperature_dischargeresistor2_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7077,7 +7077,7 @@ prv_tsaccellboard6balancingtemperature_dischargeresistor2_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6balancingtemperature_dischargeresistor3_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7088,7 +7088,7 @@ prv_tsaccellboard6balancingtemperature_dischargeresistor3_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6balancingtemperature_dischargeresistor4_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7099,7 +7099,7 @@ prv_tsaccellboard6balancingtemperature_dischargeresistor4_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6balancingtemperature_dischargeresistor5_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7110,7 +7110,7 @@ prv_tsaccellboard6balancingtemperature_dischargeresistor5_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell1_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7121,7 +7121,7 @@ prv_tsaccellboard6voltage_cell1_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell2_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7132,7 +7132,7 @@ prv_tsaccellboard6voltage_cell2_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell3_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7143,7 +7143,7 @@ prv_tsaccellboard6voltage_cell3_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell4_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7154,7 +7154,7 @@ prv_tsaccellboard6voltage_cell4_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell5_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7165,7 +7165,7 @@ prv_tsaccellboard6voltage_cell5_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell6_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7176,7 +7176,7 @@ prv_tsaccellboard6voltage_cell6_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell7_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7187,7 +7187,7 @@ prv_tsaccellboard6voltage_cell7_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell8_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7198,7 +7198,7 @@ prv_tsaccellboard6voltage_cell8_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell9_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7209,7 +7209,7 @@ prv_tsaccellboard6voltage_cell9_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell10_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7220,7 +7220,7 @@ prv_tsaccellboard6voltage_cell10_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell11_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7231,7 +7231,7 @@ prv_tsaccellboard6voltage_cell11_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell12_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7242,7 +7242,7 @@ prv_tsaccellboard6voltage_cell12_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell13_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7253,7 +7253,7 @@ prv_tsaccellboard6voltage_cell13_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell14_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7264,7 +7264,7 @@ prv_tsaccellboard6voltage_cell14_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell15_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7275,7 +7275,7 @@ prv_tsaccellboard6voltage_cell15_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell16_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7286,7 +7286,7 @@ prv_tsaccellboard6voltage_cell16_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell17_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7297,7 +7297,7 @@ prv_tsaccellboard6voltage_cell17_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell18_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7308,7 +7308,7 @@ prv_tsaccellboard6voltage_cell18_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell19_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7319,7 +7319,7 @@ prv_tsaccellboard6voltage_cell19_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell20_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7330,7 +7330,7 @@ prv_tsaccellboard6voltage_cell20_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell21_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7341,7 +7341,7 @@ prv_tsaccellboard6voltage_cell21_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell22_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7352,7 +7352,7 @@ prv_tsaccellboard6voltage_cell22_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell23_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7363,7 +7363,7 @@ prv_tsaccellboard6voltage_cell23_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltage_cell24_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7374,7 +7374,7 @@ prv_tsaccellboard6voltage_cell24_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperatureinfo_min_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7385,7 +7385,7 @@ prv_tsaccellboard6temperatureinfo_min_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperatureinfo_max_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7396,7 +7396,7 @@ prv_tsaccellboard6temperatureinfo_max_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperatureinfo_average_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7407,7 +7407,7 @@ prv_tsaccellboard6temperatureinfo_average_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell1_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7418,7 +7418,7 @@ prv_tsaccellboard6temperature_cell1_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell2_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7429,7 +7429,7 @@ prv_tsaccellboard6temperature_cell2_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell3_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7440,7 +7440,7 @@ prv_tsaccellboard6temperature_cell3_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell4_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7451,7 +7451,7 @@ prv_tsaccellboard6temperature_cell4_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell5_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7462,7 +7462,7 @@ prv_tsaccellboard6temperature_cell5_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell6_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7473,7 +7473,7 @@ prv_tsaccellboard6temperature_cell6_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell7_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7484,7 +7484,7 @@ prv_tsaccellboard6temperature_cell7_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell8_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7495,7 +7495,7 @@ prv_tsaccellboard6temperature_cell8_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell9_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7506,7 +7506,7 @@ prv_tsaccellboard6temperature_cell9_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell10_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7517,7 +7517,7 @@ prv_tsaccellboard6temperature_cell10_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell11_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7528,7 +7528,7 @@ prv_tsaccellboard6temperature_cell11_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell12_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7539,7 +7539,7 @@ prv_tsaccellboard6temperature_cell12_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell13_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7550,7 +7550,7 @@ prv_tsaccellboard6temperature_cell13_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell14_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7561,7 +7561,7 @@ prv_tsaccellboard6temperature_cell14_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell15_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7572,7 +7572,7 @@ prv_tsaccellboard6temperature_cell15_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell16_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7583,7 +7583,7 @@ prv_tsaccellboard6temperature_cell16_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell17_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7594,7 +7594,7 @@ prv_tsaccellboard6temperature_cell17_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell18_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7605,7 +7605,7 @@ prv_tsaccellboard6temperature_cell18_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell19_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7616,7 +7616,7 @@ prv_tsaccellboard6temperature_cell19_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell20_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7627,7 +7627,7 @@ prv_tsaccellboard6temperature_cell20_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell21_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7638,7 +7638,7 @@ prv_tsaccellboard6temperature_cell21_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell22_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7649,7 +7649,7 @@ prv_tsaccellboard6temperature_cell22_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell23_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7660,7 +7660,7 @@ prv_tsaccellboard6temperature_cell23_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell24_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7671,7 +7671,7 @@ prv_tsaccellboard6temperature_cell24_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell25_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7682,7 +7682,7 @@ prv_tsaccellboard6temperature_cell25_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell26_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7693,7 +7693,7 @@ prv_tsaccellboard6temperature_cell26_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell27_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7704,7 +7704,7 @@ prv_tsaccellboard6temperature_cell27_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell28_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7715,7 +7715,7 @@ prv_tsaccellboard6temperature_cell28_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell29_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7726,7 +7726,7 @@ prv_tsaccellboard6temperature_cell29_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell30_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7737,7 +7737,7 @@ prv_tsaccellboard6temperature_cell30_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell31_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7748,7 +7748,7 @@ prv_tsaccellboard6temperature_cell31_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell32_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7759,7 +7759,7 @@ prv_tsaccellboard6temperature_cell32_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell33_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7770,7 +7770,7 @@ prv_tsaccellboard6temperature_cell33_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell34_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7781,7 +7781,7 @@ prv_tsaccellboard6temperature_cell34_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell35_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7792,7 +7792,7 @@ prv_tsaccellboard6temperature_cell35_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell36_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7803,7 +7803,7 @@ prv_tsaccellboard6temperature_cell36_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell37_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7814,7 +7814,7 @@ prv_tsaccellboard6temperature_cell37_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell38_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7825,7 +7825,7 @@ prv_tsaccellboard6temperature_cell38_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell39_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7836,7 +7836,7 @@ prv_tsaccellboard6temperature_cell39_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell40_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7847,7 +7847,7 @@ prv_tsaccellboard6temperature_cell40_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell41_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7858,7 +7858,7 @@ prv_tsaccellboard6temperature_cell41_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell42_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7869,7 +7869,7 @@ prv_tsaccellboard6temperature_cell42_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell43_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7880,7 +7880,7 @@ prv_tsaccellboard6temperature_cell43_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell44_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7891,7 +7891,7 @@ prv_tsaccellboard6temperature_cell44_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell45_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7902,7 +7902,7 @@ prv_tsaccellboard6temperature_cell45_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell46_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7913,7 +7913,7 @@ prv_tsaccellboard6temperature_cell46_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell47_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7924,7 +7924,7 @@ prv_tsaccellboard6temperature_cell47_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6temperature_cell48_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7935,7 +7935,7 @@ prv_tsaccellboard6temperature_cell48_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltageinfo_total_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (48.0f);
 }
 
 /*!
@@ -7946,7 +7946,7 @@ prv_tsaccellboard6voltageinfo_total_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltageinfo_average_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7957,7 +7957,7 @@ prv_tsaccellboard6voltageinfo_average_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltageinfo_min_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7968,7 +7968,7 @@ prv_tsaccellboard6voltageinfo_min_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard6voltageinfo_max_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -7979,7 +7979,7 @@ prv_tsaccellboard6voltageinfo_max_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2balancingtemperature_dischargeresistor1_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -7990,7 +7990,7 @@ prv_tsaccellboard2balancingtemperature_dischargeresistor1_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2balancingtemperature_dischargeresistor2_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8001,7 +8001,7 @@ prv_tsaccellboard2balancingtemperature_dischargeresistor2_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2balancingtemperature_dischargeresistor3_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8012,7 +8012,7 @@ prv_tsaccellboard2balancingtemperature_dischargeresistor3_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2balancingtemperature_dischargeresistor4_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8023,7 +8023,7 @@ prv_tsaccellboard2balancingtemperature_dischargeresistor4_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2balancingtemperature_dischargeresistor5_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8034,7 +8034,7 @@ prv_tsaccellboard2balancingtemperature_dischargeresistor5_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell1_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8045,7 +8045,7 @@ prv_tsaccellboard2voltage_cell1_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell2_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8056,7 +8056,7 @@ prv_tsaccellboard2voltage_cell2_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell3_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8067,7 +8067,7 @@ prv_tsaccellboard2voltage_cell3_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell4_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8078,7 +8078,7 @@ prv_tsaccellboard2voltage_cell4_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell5_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8089,7 +8089,7 @@ prv_tsaccellboard2voltage_cell5_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell6_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8100,7 +8100,7 @@ prv_tsaccellboard2voltage_cell6_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell7_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8111,7 +8111,7 @@ prv_tsaccellboard2voltage_cell7_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell8_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8122,7 +8122,7 @@ prv_tsaccellboard2voltage_cell8_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell9_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8133,7 +8133,7 @@ prv_tsaccellboard2voltage_cell9_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell10_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8144,7 +8144,7 @@ prv_tsaccellboard2voltage_cell10_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell11_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8155,7 +8155,7 @@ prv_tsaccellboard2voltage_cell11_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell12_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8166,7 +8166,7 @@ prv_tsaccellboard2voltage_cell12_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell13_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8177,7 +8177,7 @@ prv_tsaccellboard2voltage_cell13_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell14_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8188,7 +8188,7 @@ prv_tsaccellboard2voltage_cell14_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell15_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8199,7 +8199,7 @@ prv_tsaccellboard2voltage_cell15_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell16_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8210,7 +8210,7 @@ prv_tsaccellboard2voltage_cell16_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell17_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8221,7 +8221,7 @@ prv_tsaccellboard2voltage_cell17_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell18_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8232,7 +8232,7 @@ prv_tsaccellboard2voltage_cell18_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell19_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8243,7 +8243,7 @@ prv_tsaccellboard2voltage_cell19_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell20_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8254,7 +8254,7 @@ prv_tsaccellboard2voltage_cell20_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell21_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8265,7 +8265,7 @@ prv_tsaccellboard2voltage_cell21_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell22_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8276,7 +8276,7 @@ prv_tsaccellboard2voltage_cell22_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell23_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8287,7 +8287,7 @@ prv_tsaccellboard2voltage_cell23_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltage_cell24_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8298,7 +8298,7 @@ prv_tsaccellboard2voltage_cell24_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperatureinfo_min_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8309,7 +8309,7 @@ prv_tsaccellboard2temperatureinfo_min_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperatureinfo_max_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8320,7 +8320,7 @@ prv_tsaccellboard2temperatureinfo_max_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperatureinfo_average_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8331,7 +8331,7 @@ prv_tsaccellboard2temperatureinfo_average_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell1_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8342,7 +8342,7 @@ prv_tsaccellboard2temperature_cell1_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell2_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8353,7 +8353,7 @@ prv_tsaccellboard2temperature_cell2_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell3_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8364,7 +8364,7 @@ prv_tsaccellboard2temperature_cell3_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell4_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8375,7 +8375,7 @@ prv_tsaccellboard2temperature_cell4_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell5_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8386,7 +8386,7 @@ prv_tsaccellboard2temperature_cell5_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell6_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8397,7 +8397,7 @@ prv_tsaccellboard2temperature_cell6_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell7_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8408,7 +8408,7 @@ prv_tsaccellboard2temperature_cell7_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell8_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8419,7 +8419,7 @@ prv_tsaccellboard2temperature_cell8_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell9_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8430,7 +8430,7 @@ prv_tsaccellboard2temperature_cell9_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell10_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8441,7 +8441,7 @@ prv_tsaccellboard2temperature_cell10_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell11_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8452,7 +8452,7 @@ prv_tsaccellboard2temperature_cell11_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell12_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8463,7 +8463,7 @@ prv_tsaccellboard2temperature_cell12_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell13_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8474,7 +8474,7 @@ prv_tsaccellboard2temperature_cell13_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell14_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8485,7 +8485,7 @@ prv_tsaccellboard2temperature_cell14_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell15_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8496,7 +8496,7 @@ prv_tsaccellboard2temperature_cell15_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell16_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8507,7 +8507,7 @@ prv_tsaccellboard2temperature_cell16_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell17_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8518,7 +8518,7 @@ prv_tsaccellboard2temperature_cell17_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell18_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8529,7 +8529,7 @@ prv_tsaccellboard2temperature_cell18_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell19_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8540,7 +8540,7 @@ prv_tsaccellboard2temperature_cell19_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell20_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8551,7 +8551,7 @@ prv_tsaccellboard2temperature_cell20_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell21_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8562,7 +8562,7 @@ prv_tsaccellboard2temperature_cell21_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell22_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8573,7 +8573,7 @@ prv_tsaccellboard2temperature_cell22_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell23_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8584,7 +8584,7 @@ prv_tsaccellboard2temperature_cell23_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell24_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8595,7 +8595,7 @@ prv_tsaccellboard2temperature_cell24_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell25_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8606,7 +8606,7 @@ prv_tsaccellboard2temperature_cell25_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell26_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8617,7 +8617,7 @@ prv_tsaccellboard2temperature_cell26_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell27_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8628,7 +8628,7 @@ prv_tsaccellboard2temperature_cell27_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell28_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8639,7 +8639,7 @@ prv_tsaccellboard2temperature_cell28_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell29_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8650,7 +8650,7 @@ prv_tsaccellboard2temperature_cell29_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell30_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8661,7 +8661,7 @@ prv_tsaccellboard2temperature_cell30_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell31_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8672,7 +8672,7 @@ prv_tsaccellboard2temperature_cell31_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell32_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8683,7 +8683,7 @@ prv_tsaccellboard2temperature_cell32_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell33_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8694,7 +8694,7 @@ prv_tsaccellboard2temperature_cell33_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell34_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8705,7 +8705,7 @@ prv_tsaccellboard2temperature_cell34_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell35_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8716,7 +8716,7 @@ prv_tsaccellboard2temperature_cell35_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell36_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8727,7 +8727,7 @@ prv_tsaccellboard2temperature_cell36_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell37_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8738,7 +8738,7 @@ prv_tsaccellboard2temperature_cell37_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell38_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8749,7 +8749,7 @@ prv_tsaccellboard2temperature_cell38_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell39_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8760,7 +8760,7 @@ prv_tsaccellboard2temperature_cell39_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell40_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8771,7 +8771,7 @@ prv_tsaccellboard2temperature_cell40_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell41_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8782,7 +8782,7 @@ prv_tsaccellboard2temperature_cell41_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell42_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8793,7 +8793,7 @@ prv_tsaccellboard2temperature_cell42_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell43_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8804,7 +8804,7 @@ prv_tsaccellboard2temperature_cell43_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell44_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8815,7 +8815,7 @@ prv_tsaccellboard2temperature_cell44_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell45_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8826,7 +8826,7 @@ prv_tsaccellboard2temperature_cell45_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell46_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8837,7 +8837,7 @@ prv_tsaccellboard2temperature_cell46_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell47_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8848,7 +8848,7 @@ prv_tsaccellboard2temperature_cell47_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2temperature_cell48_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8859,7 +8859,7 @@ prv_tsaccellboard2temperature_cell48_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltageinfo_total_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (48.0f);
 }
 
 /*!
@@ -8870,7 +8870,7 @@ prv_tsaccellboard2voltageinfo_total_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltageinfo_average_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8881,7 +8881,7 @@ prv_tsaccellboard2voltageinfo_average_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltageinfo_min_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8892,7 +8892,7 @@ prv_tsaccellboard2voltageinfo_min_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard2voltageinfo_max_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8903,7 +8903,7 @@ prv_tsaccellboard2voltageinfo_max_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3balancingtemperature_dischargeresistor1_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8914,7 +8914,7 @@ prv_tsaccellboard3balancingtemperature_dischargeresistor1_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3balancingtemperature_dischargeresistor2_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8925,7 +8925,7 @@ prv_tsaccellboard3balancingtemperature_dischargeresistor2_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3balancingtemperature_dischargeresistor3_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8936,7 +8936,7 @@ prv_tsaccellboard3balancingtemperature_dischargeresistor3_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3balancingtemperature_dischargeresistor4_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8947,7 +8947,7 @@ prv_tsaccellboard3balancingtemperature_dischargeresistor4_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3balancingtemperature_dischargeresistor5_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8958,7 +8958,7 @@ prv_tsaccellboard3balancingtemperature_dischargeresistor5_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell1_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8969,7 +8969,7 @@ prv_tsaccellboard3voltage_cell1_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell2_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8980,7 +8980,7 @@ prv_tsaccellboard3voltage_cell2_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell3_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -8991,7 +8991,7 @@ prv_tsaccellboard3voltage_cell3_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell4_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9002,7 +9002,7 @@ prv_tsaccellboard3voltage_cell4_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell5_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9013,7 +9013,7 @@ prv_tsaccellboard3voltage_cell5_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell6_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9024,7 +9024,7 @@ prv_tsaccellboard3voltage_cell6_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell7_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9035,7 +9035,7 @@ prv_tsaccellboard3voltage_cell7_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell8_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9046,7 +9046,7 @@ prv_tsaccellboard3voltage_cell8_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell9_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9057,7 +9057,7 @@ prv_tsaccellboard3voltage_cell9_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell10_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9068,7 +9068,7 @@ prv_tsaccellboard3voltage_cell10_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell11_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9079,7 +9079,7 @@ prv_tsaccellboard3voltage_cell11_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell12_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9090,7 +9090,7 @@ prv_tsaccellboard3voltage_cell12_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell13_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9101,7 +9101,7 @@ prv_tsaccellboard3voltage_cell13_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell14_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9112,7 +9112,7 @@ prv_tsaccellboard3voltage_cell14_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell15_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9123,7 +9123,7 @@ prv_tsaccellboard3voltage_cell15_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell16_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9134,7 +9134,7 @@ prv_tsaccellboard3voltage_cell16_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell17_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9145,7 +9145,7 @@ prv_tsaccellboard3voltage_cell17_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell18_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9156,7 +9156,7 @@ prv_tsaccellboard3voltage_cell18_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell19_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9167,7 +9167,7 @@ prv_tsaccellboard3voltage_cell19_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell20_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9178,7 +9178,7 @@ prv_tsaccellboard3voltage_cell20_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell21_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9189,7 +9189,7 @@ prv_tsaccellboard3voltage_cell21_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell22_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9200,7 +9200,7 @@ prv_tsaccellboard3voltage_cell22_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell23_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9211,7 +9211,7 @@ prv_tsaccellboard3voltage_cell23_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltage_cell24_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9222,7 +9222,7 @@ prv_tsaccellboard3voltage_cell24_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperatureinfo_min_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9233,7 +9233,7 @@ prv_tsaccellboard3temperatureinfo_min_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperatureinfo_max_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9244,7 +9244,7 @@ prv_tsaccellboard3temperatureinfo_max_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperatureinfo_average_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9255,7 +9255,7 @@ prv_tsaccellboard3temperatureinfo_average_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell1_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9266,7 +9266,7 @@ prv_tsaccellboard3temperature_cell1_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell2_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9277,7 +9277,7 @@ prv_tsaccellboard3temperature_cell2_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell3_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9288,7 +9288,7 @@ prv_tsaccellboard3temperature_cell3_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell4_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9299,7 +9299,7 @@ prv_tsaccellboard3temperature_cell4_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell5_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9310,7 +9310,7 @@ prv_tsaccellboard3temperature_cell5_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell6_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9321,7 +9321,7 @@ prv_tsaccellboard3temperature_cell6_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell7_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9332,7 +9332,7 @@ prv_tsaccellboard3temperature_cell7_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell8_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9343,7 +9343,7 @@ prv_tsaccellboard3temperature_cell8_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell9_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9354,7 +9354,7 @@ prv_tsaccellboard3temperature_cell9_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell10_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9365,7 +9365,7 @@ prv_tsaccellboard3temperature_cell10_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell11_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9376,7 +9376,7 @@ prv_tsaccellboard3temperature_cell11_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell12_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9387,7 +9387,7 @@ prv_tsaccellboard3temperature_cell12_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell13_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9398,7 +9398,7 @@ prv_tsaccellboard3temperature_cell13_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell14_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9409,7 +9409,7 @@ prv_tsaccellboard3temperature_cell14_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell15_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9420,7 +9420,7 @@ prv_tsaccellboard3temperature_cell15_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell16_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9431,7 +9431,7 @@ prv_tsaccellboard3temperature_cell16_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell17_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9442,7 +9442,7 @@ prv_tsaccellboard3temperature_cell17_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell18_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9453,7 +9453,7 @@ prv_tsaccellboard3temperature_cell18_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell19_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9464,7 +9464,7 @@ prv_tsaccellboard3temperature_cell19_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell20_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9475,7 +9475,7 @@ prv_tsaccellboard3temperature_cell20_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell21_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9486,7 +9486,7 @@ prv_tsaccellboard3temperature_cell21_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell22_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9497,7 +9497,7 @@ prv_tsaccellboard3temperature_cell22_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell23_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9508,7 +9508,7 @@ prv_tsaccellboard3temperature_cell23_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell24_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9519,7 +9519,7 @@ prv_tsaccellboard3temperature_cell24_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell25_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9530,7 +9530,7 @@ prv_tsaccellboard3temperature_cell25_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell26_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9541,7 +9541,7 @@ prv_tsaccellboard3temperature_cell26_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell27_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9552,7 +9552,7 @@ prv_tsaccellboard3temperature_cell27_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell28_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9563,7 +9563,7 @@ prv_tsaccellboard3temperature_cell28_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell29_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9574,7 +9574,7 @@ prv_tsaccellboard3temperature_cell29_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell30_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9585,7 +9585,7 @@ prv_tsaccellboard3temperature_cell30_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell31_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9596,7 +9596,7 @@ prv_tsaccellboard3temperature_cell31_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell32_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9607,7 +9607,7 @@ prv_tsaccellboard3temperature_cell32_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell33_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9618,7 +9618,7 @@ prv_tsaccellboard3temperature_cell33_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell34_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9629,7 +9629,7 @@ prv_tsaccellboard3temperature_cell34_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell35_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9640,7 +9640,7 @@ prv_tsaccellboard3temperature_cell35_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell36_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9651,7 +9651,7 @@ prv_tsaccellboard3temperature_cell36_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell37_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9662,7 +9662,7 @@ prv_tsaccellboard3temperature_cell37_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell38_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9673,7 +9673,7 @@ prv_tsaccellboard3temperature_cell38_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell39_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9684,7 +9684,7 @@ prv_tsaccellboard3temperature_cell39_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell40_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9695,7 +9695,7 @@ prv_tsaccellboard3temperature_cell40_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell41_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9706,7 +9706,7 @@ prv_tsaccellboard3temperature_cell41_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell42_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9717,7 +9717,7 @@ prv_tsaccellboard3temperature_cell42_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell43_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9728,7 +9728,7 @@ prv_tsaccellboard3temperature_cell43_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell44_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9739,7 +9739,7 @@ prv_tsaccellboard3temperature_cell44_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell45_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9750,7 +9750,7 @@ prv_tsaccellboard3temperature_cell45_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell46_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9761,7 +9761,7 @@ prv_tsaccellboard3temperature_cell46_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell47_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9772,7 +9772,7 @@ prv_tsaccellboard3temperature_cell47_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3temperature_cell48_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9783,7 +9783,7 @@ prv_tsaccellboard3temperature_cell48_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltageinfo_total_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (48.0f);
 }
 
 /*!
@@ -9794,7 +9794,7 @@ prv_tsaccellboard3voltageinfo_total_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltageinfo_average_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9805,7 +9805,7 @@ prv_tsaccellboard3voltageinfo_average_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltageinfo_min_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9816,7 +9816,7 @@ prv_tsaccellboard3voltageinfo_min_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard3voltageinfo_max_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9827,7 +9827,7 @@ prv_tsaccellboard3voltageinfo_max_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4balancingtemperature_dischargeresistor1_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9838,7 +9838,7 @@ prv_tsaccellboard4balancingtemperature_dischargeresistor1_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4balancingtemperature_dischargeresistor2_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9849,7 +9849,7 @@ prv_tsaccellboard4balancingtemperature_dischargeresistor2_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4balancingtemperature_dischargeresistor3_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9860,7 +9860,7 @@ prv_tsaccellboard4balancingtemperature_dischargeresistor3_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4balancingtemperature_dischargeresistor4_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9871,7 +9871,7 @@ prv_tsaccellboard4balancingtemperature_dischargeresistor4_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4balancingtemperature_dischargeresistor5_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -9882,7 +9882,7 @@ prv_tsaccellboard4balancingtemperature_dischargeresistor5_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell1_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9893,7 +9893,7 @@ prv_tsaccellboard4voltage_cell1_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell2_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9904,7 +9904,7 @@ prv_tsaccellboard4voltage_cell2_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell3_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9915,7 +9915,7 @@ prv_tsaccellboard4voltage_cell3_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell4_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9926,7 +9926,7 @@ prv_tsaccellboard4voltage_cell4_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell5_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9937,7 +9937,7 @@ prv_tsaccellboard4voltage_cell5_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell6_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9948,7 +9948,7 @@ prv_tsaccellboard4voltage_cell6_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell7_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9959,7 +9959,7 @@ prv_tsaccellboard4voltage_cell7_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell8_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9970,7 +9970,7 @@ prv_tsaccellboard4voltage_cell8_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell9_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9981,7 +9981,7 @@ prv_tsaccellboard4voltage_cell9_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell10_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -9992,7 +9992,7 @@ prv_tsaccellboard4voltage_cell10_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell11_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10003,7 +10003,7 @@ prv_tsaccellboard4voltage_cell11_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell12_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10014,7 +10014,7 @@ prv_tsaccellboard4voltage_cell12_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell13_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10025,7 +10025,7 @@ prv_tsaccellboard4voltage_cell13_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell14_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10036,7 +10036,7 @@ prv_tsaccellboard4voltage_cell14_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell15_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10047,7 +10047,7 @@ prv_tsaccellboard4voltage_cell15_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell16_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10058,7 +10058,7 @@ prv_tsaccellboard4voltage_cell16_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell17_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10069,7 +10069,7 @@ prv_tsaccellboard4voltage_cell17_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell18_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10080,7 +10080,7 @@ prv_tsaccellboard4voltage_cell18_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell19_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10091,7 +10091,7 @@ prv_tsaccellboard4voltage_cell19_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell20_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10102,7 +10102,7 @@ prv_tsaccellboard4voltage_cell20_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell21_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10113,7 +10113,7 @@ prv_tsaccellboard4voltage_cell21_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell22_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10124,7 +10124,7 @@ prv_tsaccellboard4voltage_cell22_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell23_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10135,7 +10135,7 @@ prv_tsaccellboard4voltage_cell23_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltage_cell24_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10146,7 +10146,7 @@ prv_tsaccellboard4voltage_cell24_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperatureinfo_min_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10157,7 +10157,7 @@ prv_tsaccellboard4temperatureinfo_min_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperatureinfo_max_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10168,7 +10168,7 @@ prv_tsaccellboard4temperatureinfo_max_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperatureinfo_average_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10179,7 +10179,7 @@ prv_tsaccellboard4temperatureinfo_average_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell1_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10190,7 +10190,7 @@ prv_tsaccellboard4temperature_cell1_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell2_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10201,7 +10201,7 @@ prv_tsaccellboard4temperature_cell2_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell3_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10212,7 +10212,7 @@ prv_tsaccellboard4temperature_cell3_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell4_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10223,7 +10223,7 @@ prv_tsaccellboard4temperature_cell4_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell5_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10234,7 +10234,7 @@ prv_tsaccellboard4temperature_cell5_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell6_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10245,7 +10245,7 @@ prv_tsaccellboard4temperature_cell6_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell7_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10256,7 +10256,7 @@ prv_tsaccellboard4temperature_cell7_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell8_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10267,7 +10267,7 @@ prv_tsaccellboard4temperature_cell8_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell9_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10278,7 +10278,7 @@ prv_tsaccellboard4temperature_cell9_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell10_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10289,7 +10289,7 @@ prv_tsaccellboard4temperature_cell10_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell11_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10300,7 +10300,7 @@ prv_tsaccellboard4temperature_cell11_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell12_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10311,7 +10311,7 @@ prv_tsaccellboard4temperature_cell12_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell13_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10322,7 +10322,7 @@ prv_tsaccellboard4temperature_cell13_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell14_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10333,7 +10333,7 @@ prv_tsaccellboard4temperature_cell14_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell15_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10344,7 +10344,7 @@ prv_tsaccellboard4temperature_cell15_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell16_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10355,7 +10355,7 @@ prv_tsaccellboard4temperature_cell16_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell17_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10366,7 +10366,7 @@ prv_tsaccellboard4temperature_cell17_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell18_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10377,7 +10377,7 @@ prv_tsaccellboard4temperature_cell18_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell19_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10388,7 +10388,7 @@ prv_tsaccellboard4temperature_cell19_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell20_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10399,7 +10399,7 @@ prv_tsaccellboard4temperature_cell20_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell21_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10410,7 +10410,7 @@ prv_tsaccellboard4temperature_cell21_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell22_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10421,7 +10421,7 @@ prv_tsaccellboard4temperature_cell22_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell23_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10432,7 +10432,7 @@ prv_tsaccellboard4temperature_cell23_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell24_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10443,7 +10443,7 @@ prv_tsaccellboard4temperature_cell24_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell25_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10454,7 +10454,7 @@ prv_tsaccellboard4temperature_cell25_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell26_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10465,7 +10465,7 @@ prv_tsaccellboard4temperature_cell26_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell27_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10476,7 +10476,7 @@ prv_tsaccellboard4temperature_cell27_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell28_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10487,7 +10487,7 @@ prv_tsaccellboard4temperature_cell28_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell29_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10498,7 +10498,7 @@ prv_tsaccellboard4temperature_cell29_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell30_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10509,7 +10509,7 @@ prv_tsaccellboard4temperature_cell30_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell31_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10520,7 +10520,7 @@ prv_tsaccellboard4temperature_cell31_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell32_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10531,7 +10531,7 @@ prv_tsaccellboard4temperature_cell32_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell33_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10542,7 +10542,7 @@ prv_tsaccellboard4temperature_cell33_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell34_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10553,7 +10553,7 @@ prv_tsaccellboard4temperature_cell34_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell35_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10564,7 +10564,7 @@ prv_tsaccellboard4temperature_cell35_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell36_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10575,7 +10575,7 @@ prv_tsaccellboard4temperature_cell36_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell37_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10586,7 +10586,7 @@ prv_tsaccellboard4temperature_cell37_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell38_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10597,7 +10597,7 @@ prv_tsaccellboard4temperature_cell38_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell39_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10608,7 +10608,7 @@ prv_tsaccellboard4temperature_cell39_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell40_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10619,7 +10619,7 @@ prv_tsaccellboard4temperature_cell40_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell41_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10630,7 +10630,7 @@ prv_tsaccellboard4temperature_cell41_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell42_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10641,7 +10641,7 @@ prv_tsaccellboard4temperature_cell42_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell43_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10652,7 +10652,7 @@ prv_tsaccellboard4temperature_cell43_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell44_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10663,7 +10663,7 @@ prv_tsaccellboard4temperature_cell44_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell45_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10674,7 +10674,7 @@ prv_tsaccellboard4temperature_cell45_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell46_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10685,7 +10685,7 @@ prv_tsaccellboard4temperature_cell46_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell47_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10696,7 +10696,7 @@ prv_tsaccellboard4temperature_cell47_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4temperature_cell48_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10707,7 +10707,7 @@ prv_tsaccellboard4temperature_cell48_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltageinfo_total_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (48.0f);
 }
 
 /*!
@@ -10718,7 +10718,7 @@ prv_tsaccellboard4voltageinfo_total_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltageinfo_average_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10729,7 +10729,7 @@ prv_tsaccellboard4voltageinfo_average_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltageinfo_min_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10740,7 +10740,7 @@ prv_tsaccellboard4voltageinfo_min_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard4voltageinfo_max_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10751,7 +10751,7 @@ prv_tsaccellboard4voltageinfo_max_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsacmainboardbalancingset_target_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10762,7 +10762,7 @@ prv_tsacmainboardbalancingset_target_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsacmainboardbalancingset_threshold_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10773,7 +10773,7 @@ prv_tsacmainboardbalancingset_threshold_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5balancingtemperature_dischargeresistor1_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10784,7 +10784,7 @@ prv_tsaccellboard5balancingtemperature_dischargeresistor1_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5balancingtemperature_dischargeresistor2_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10795,7 +10795,7 @@ prv_tsaccellboard5balancingtemperature_dischargeresistor2_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5balancingtemperature_dischargeresistor3_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10806,7 +10806,7 @@ prv_tsaccellboard5balancingtemperature_dischargeresistor3_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5balancingtemperature_dischargeresistor4_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10817,7 +10817,7 @@ prv_tsaccellboard5balancingtemperature_dischargeresistor4_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5balancingtemperature_dischargeresistor5_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -10828,7 +10828,7 @@ prv_tsaccellboard5balancingtemperature_dischargeresistor5_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell1_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10839,7 +10839,7 @@ prv_tsaccellboard5voltage_cell1_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell2_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10850,7 +10850,7 @@ prv_tsaccellboard5voltage_cell2_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell3_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10861,7 +10861,7 @@ prv_tsaccellboard5voltage_cell3_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell4_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10872,7 +10872,7 @@ prv_tsaccellboard5voltage_cell4_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell5_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10883,7 +10883,7 @@ prv_tsaccellboard5voltage_cell5_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell6_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10894,7 +10894,7 @@ prv_tsaccellboard5voltage_cell6_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell7_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10905,7 +10905,7 @@ prv_tsaccellboard5voltage_cell7_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell8_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10916,7 +10916,7 @@ prv_tsaccellboard5voltage_cell8_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell9_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10927,7 +10927,7 @@ prv_tsaccellboard5voltage_cell9_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell10_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10938,7 +10938,7 @@ prv_tsaccellboard5voltage_cell10_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell11_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10949,7 +10949,7 @@ prv_tsaccellboard5voltage_cell11_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell12_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10960,7 +10960,7 @@ prv_tsaccellboard5voltage_cell12_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell13_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10971,7 +10971,7 @@ prv_tsaccellboard5voltage_cell13_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell14_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10982,7 +10982,7 @@ prv_tsaccellboard5voltage_cell14_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell15_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -10993,7 +10993,7 @@ prv_tsaccellboard5voltage_cell15_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell16_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -11004,7 +11004,7 @@ prv_tsaccellboard5voltage_cell16_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell17_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -11015,7 +11015,7 @@ prv_tsaccellboard5voltage_cell17_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell18_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -11026,7 +11026,7 @@ prv_tsaccellboard5voltage_cell18_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell19_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -11037,7 +11037,7 @@ prv_tsaccellboard5voltage_cell19_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell20_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -11048,7 +11048,7 @@ prv_tsaccellboard5voltage_cell20_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell21_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -11059,7 +11059,7 @@ prv_tsaccellboard5voltage_cell21_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell22_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -11070,7 +11070,7 @@ prv_tsaccellboard5voltage_cell22_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell23_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -11081,7 +11081,7 @@ prv_tsaccellboard5voltage_cell23_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltage_cell24_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -11092,7 +11092,7 @@ prv_tsaccellboard5voltage_cell24_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperatureinfo_min_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11103,7 +11103,7 @@ prv_tsaccellboard5temperatureinfo_min_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperatureinfo_max_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11114,7 +11114,7 @@ prv_tsaccellboard5temperatureinfo_max_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperatureinfo_average_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11125,7 +11125,7 @@ prv_tsaccellboard5temperatureinfo_average_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell1_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11136,7 +11136,7 @@ prv_tsaccellboard5temperature_cell1_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell2_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11147,7 +11147,7 @@ prv_tsaccellboard5temperature_cell2_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell3_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11158,7 +11158,7 @@ prv_tsaccellboard5temperature_cell3_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell4_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11169,7 +11169,7 @@ prv_tsaccellboard5temperature_cell4_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell5_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11180,7 +11180,7 @@ prv_tsaccellboard5temperature_cell5_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell6_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11191,7 +11191,7 @@ prv_tsaccellboard5temperature_cell6_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell7_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11202,7 +11202,7 @@ prv_tsaccellboard5temperature_cell7_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell8_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11213,7 +11213,7 @@ prv_tsaccellboard5temperature_cell8_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell9_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11224,7 +11224,7 @@ prv_tsaccellboard5temperature_cell9_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell10_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11235,7 +11235,7 @@ prv_tsaccellboard5temperature_cell10_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell11_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11246,7 +11246,7 @@ prv_tsaccellboard5temperature_cell11_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell12_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11257,7 +11257,7 @@ prv_tsaccellboard5temperature_cell12_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell13_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11268,7 +11268,7 @@ prv_tsaccellboard5temperature_cell13_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell14_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11279,7 +11279,7 @@ prv_tsaccellboard5temperature_cell14_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell15_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11290,7 +11290,7 @@ prv_tsaccellboard5temperature_cell15_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell16_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11301,7 +11301,7 @@ prv_tsaccellboard5temperature_cell16_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell17_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11312,7 +11312,7 @@ prv_tsaccellboard5temperature_cell17_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell18_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11323,7 +11323,7 @@ prv_tsaccellboard5temperature_cell18_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell19_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11334,7 +11334,7 @@ prv_tsaccellboard5temperature_cell19_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell20_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11345,7 +11345,7 @@ prv_tsaccellboard5temperature_cell20_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell21_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11356,7 +11356,7 @@ prv_tsaccellboard5temperature_cell21_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell22_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11367,7 +11367,7 @@ prv_tsaccellboard5temperature_cell22_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell23_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11378,7 +11378,7 @@ prv_tsaccellboard5temperature_cell23_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell24_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11389,7 +11389,7 @@ prv_tsaccellboard5temperature_cell24_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell25_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11400,7 +11400,7 @@ prv_tsaccellboard5temperature_cell25_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell26_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11411,7 +11411,7 @@ prv_tsaccellboard5temperature_cell26_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell27_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11422,7 +11422,7 @@ prv_tsaccellboard5temperature_cell27_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell28_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11433,7 +11433,7 @@ prv_tsaccellboard5temperature_cell28_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell29_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11444,7 +11444,7 @@ prv_tsaccellboard5temperature_cell29_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell30_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11455,7 +11455,7 @@ prv_tsaccellboard5temperature_cell30_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell31_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11466,7 +11466,7 @@ prv_tsaccellboard5temperature_cell31_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell32_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11477,7 +11477,7 @@ prv_tsaccellboard5temperature_cell32_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell33_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11488,7 +11488,7 @@ prv_tsaccellboard5temperature_cell33_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell34_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11499,7 +11499,7 @@ prv_tsaccellboard5temperature_cell34_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell35_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11510,7 +11510,7 @@ prv_tsaccellboard5temperature_cell35_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell36_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11521,7 +11521,7 @@ prv_tsaccellboard5temperature_cell36_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell37_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11532,7 +11532,7 @@ prv_tsaccellboard5temperature_cell37_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell38_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11543,7 +11543,7 @@ prv_tsaccellboard5temperature_cell38_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell39_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11554,7 +11554,7 @@ prv_tsaccellboard5temperature_cell39_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell40_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11565,7 +11565,7 @@ prv_tsaccellboard5temperature_cell40_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell41_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11576,7 +11576,7 @@ prv_tsaccellboard5temperature_cell41_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell42_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11587,7 +11587,7 @@ prv_tsaccellboard5temperature_cell42_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell43_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11598,7 +11598,7 @@ prv_tsaccellboard5temperature_cell43_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell44_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11609,7 +11609,7 @@ prv_tsaccellboard5temperature_cell44_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell45_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11620,7 +11620,7 @@ prv_tsaccellboard5temperature_cell45_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell46_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11631,7 +11631,7 @@ prv_tsaccellboard5temperature_cell46_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell47_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11642,7 +11642,7 @@ prv_tsaccellboard5temperature_cell47_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5temperature_cell48_decode(uint16_t raw) {
-    return (float)raw * 0.1f;
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -11653,7 +11653,7 @@ prv_tsaccellboard5temperature_cell48_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltageinfo_total_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (48.0f);
 }
 
 /*!
@@ -11664,7 +11664,7 @@ prv_tsaccellboard5voltageinfo_total_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltageinfo_average_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -11675,7 +11675,7 @@ prv_tsaccellboard5voltageinfo_average_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltageinfo_min_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
@@ -11686,7 +11686,7 @@ prv_tsaccellboard5voltageinfo_min_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_tsaccellboard5voltageinfo_max_decode(uint16_t raw) {
-    return (float)raw * 0.005f;
+    return (float)raw * 0.005f + (2.0f);
 }
 
 /*! @} */

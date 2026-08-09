@@ -286,6 +286,7 @@
           "name": "dischargeResistor1",
           "scale": 0.1,
           "min": -50,
+          "offset": -50,
           "max": 125,
           "unit": "degC",
           "attributes": [
@@ -299,6 +300,7 @@
           "name": "dischargeResistor2",
           "scale": 0.1,
           "min": -50,
+          "offset": -50,
           "max": 125,
           "unit": "degC",
           "attributes": [
@@ -312,6 +314,7 @@
           "name": "dischargeResistor3",
           "scale": 0.1,
           "min": -50,
+          "offset": -50,
           "max": 125,
           "unit": "degC",
           "attributes": [
@@ -325,6 +328,7 @@
           "name": "dischargeResistor4",
           "scale": 0.1,
           "min": -50,
+          "offset": -50,
           "max": 125,
           "unit": "degC",
           "attributes": [
@@ -338,6 +342,7 @@
           "name": "dischargeResistor5",
           "scale": 0.1,
           "min": -50,
+          "offset": -50,
           "max": 125,
           "unit": "degC",
           "attributes": [
@@ -1126,6 +1131,7 @@
               "name": "cell1",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1140,6 +1146,7 @@
               "name": "cell2",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1154,6 +1161,7 @@
               "name": "cell3",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1168,6 +1176,7 @@
               "name": "cell4",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1182,6 +1191,7 @@
               "name": "cell5",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1196,6 +1206,7 @@
               "name": "cell6",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1210,6 +1221,7 @@
               "name": "cell7",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1224,6 +1236,7 @@
               "name": "cell8",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1238,6 +1251,7 @@
               "name": "cell9",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1252,6 +1266,7 @@
               "name": "cell10",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1266,6 +1281,7 @@
               "name": "cell11",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1280,6 +1296,7 @@
               "name": "cell12",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1294,6 +1311,7 @@
               "name": "cell13",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1308,6 +1326,7 @@
               "name": "cell14",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1322,6 +1341,7 @@
               "name": "cell15",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1336,6 +1356,7 @@
               "name": "cell16",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1350,6 +1371,7 @@
               "name": "cell17",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1364,6 +1386,7 @@
               "name": "cell18",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1378,6 +1401,7 @@
               "name": "cell19",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1392,6 +1416,7 @@
               "name": "cell20",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1406,6 +1431,7 @@
               "name": "cell21",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1420,6 +1446,7 @@
               "name": "cell22",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1434,6 +1461,7 @@
               "name": "cell23",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1448,6 +1476,7 @@
               "name": "cell24",
               "scale": 0.005,
               "min": 2,
+              "offset": 2,
               "max": 4.5,
               "unit": "V",
               "attributes": [
@@ -1477,6 +1506,7 @@
           "name": "min",
           "scale": 0.1,
           "min": -50,
+          "offset": -50,
           "max": 125,
           "unit": "degC",
           "attributes": [
@@ -1490,6 +1520,7 @@
           "name": "max",
           "scale": 0.1,
           "min": -50,
+          "offset": -50,
           "max": 125,
           "unit": "degC",
           "attributes": [
@@ -1503,6 +1534,7 @@
           "name": "average",
           "scale": 0.1,
           "min": -50,
+          "offset": -50,
           "max": 125,
           "unit": "degC",
           "attributes": [
@@ -1536,6 +1568,7 @@
               "name": "cell1",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1550,6 +1583,7 @@
               "name": "cell2",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1564,6 +1598,7 @@
               "name": "cell3",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1578,6 +1613,7 @@
               "name": "cell4",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1592,6 +1628,7 @@
               "name": "cell5",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1606,6 +1643,7 @@
               "name": "cell6",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1620,7 +1658,8 @@
               "name": "cell7",
               "scale": 0.1,
               "min": -50,
-              "max": 126,
+              "offset": -50,
+              "max": 125,
               "unit": "degC",
               "attributes": [
                 {
@@ -1634,6 +1673,7 @@
               "name": "cell8",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1648,6 +1688,7 @@
               "name": "cell9",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1662,6 +1703,7 @@
               "name": "cell10",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1676,6 +1718,7 @@
               "name": "cell11",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1690,6 +1733,7 @@
               "name": "cell12",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1704,6 +1748,7 @@
               "name": "cell13",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1718,6 +1763,7 @@
               "name": "cell14",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1732,6 +1778,7 @@
               "name": "cell15",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1746,6 +1793,7 @@
               "name": "cell16",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1760,6 +1808,7 @@
               "name": "cell17",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1774,6 +1823,7 @@
               "name": "cell18",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1788,6 +1838,7 @@
               "name": "cell19",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1802,6 +1853,7 @@
               "name": "cell20",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1816,6 +1868,7 @@
               "name": "cell21",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1830,6 +1883,7 @@
               "name": "cell22",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1844,6 +1898,7 @@
               "name": "cell23",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1858,6 +1913,7 @@
               "name": "cell24",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1872,6 +1928,7 @@
               "name": "cell25",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1886,6 +1943,7 @@
               "name": "cell26",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1900,6 +1958,7 @@
               "name": "cell27",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1914,6 +1973,7 @@
               "name": "cell28",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1928,6 +1988,7 @@
               "name": "cell29",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1942,6 +2003,7 @@
               "name": "cell30",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1956,6 +2018,7 @@
               "name": "cell31",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1970,6 +2033,7 @@
               "name": "cell32",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1984,6 +2048,7 @@
               "name": "cell33",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -1998,6 +2063,7 @@
               "name": "cell34",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -2012,6 +2078,7 @@
               "name": "cell35",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -2026,6 +2093,7 @@
               "name": "cell36",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -2040,6 +2108,7 @@
               "name": "cell37",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -2054,6 +2123,7 @@
               "name": "cell38",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -2068,6 +2138,7 @@
               "name": "cell39",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -2082,6 +2153,7 @@
               "name": "cell40",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -2096,6 +2168,7 @@
               "name": "cell41",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -2110,6 +2183,7 @@
               "name": "cell42",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -2124,6 +2198,7 @@
               "name": "cell43",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -2138,6 +2213,7 @@
               "name": "cell44",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -2152,6 +2228,7 @@
               "name": "cell45",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -2166,6 +2243,7 @@
               "name": "cell46",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -2180,6 +2258,7 @@
               "name": "cell47",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -2194,6 +2273,7 @@
               "name": "cell48",
               "scale": 0.1,
               "min": -50,
+              "offset": -50,
               "max": 125,
               "unit": "degC",
               "attributes": [
@@ -2223,6 +2303,7 @@
           "name": "total",
           "scale": 0.005,
           "min": 48,
+          "offset": 48,
           "max": 108,
           "unit": "V",
           "attributes": [
@@ -2236,6 +2317,7 @@
           "name": "average",
           "scale": 0.005,
           "min": 2,
+          "offset": 2,
           "max": 4.5,
           "unit": "V",
           "attributes": [
@@ -2249,6 +2331,7 @@
           "name": "min",
           "scale": 0.005,
           "min": 2,
+          "offset": 2,
           "max": 4.5,
           "unit": "V",
           "attributes": [
@@ -2262,6 +2345,7 @@
           "name": "max",
           "scale": 0.005,
           "min": 2,
+          "offset": 2,
           "max": 4.5,
           "unit": "V",
           "attributes": [

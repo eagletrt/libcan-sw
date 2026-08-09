@@ -1008,7 +1008,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float voltage1;
 
@@ -1017,7 +1017,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float voltage2;
 
@@ -1026,7 +1026,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float voltage3;
 
@@ -1035,7 +1035,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float voltage4;
 
@@ -1044,7 +1044,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float voltage5;
 
@@ -1053,7 +1053,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float voltage6;
 };
@@ -1065,7 +1065,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float voltage7;
 
@@ -1074,7 +1074,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float voltage8;
 
@@ -1083,7 +1083,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float voltage9;
 
@@ -1092,7 +1092,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float voltage10;
 
@@ -1101,7 +1101,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float voltage11;
 
@@ -1110,7 +1110,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float voltage12;
 };
@@ -1142,7 +1142,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell1;
 
@@ -1151,7 +1151,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell2;
 
@@ -1160,7 +1160,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell3;
 
@@ -1169,7 +1169,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell4;
 
@@ -1178,7 +1178,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell5;
 
@@ -1187,7 +1187,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell6;
 };
@@ -1199,7 +1199,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell7;
 
@@ -1208,7 +1208,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell8;
 
@@ -1217,7 +1217,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell9;
 
@@ -1226,7 +1226,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell10;
 
@@ -1235,7 +1235,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell11;
 
@@ -1244,7 +1244,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell12;
 };
@@ -1256,7 +1256,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell13;
 
@@ -1265,7 +1265,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell14;
 
@@ -1274,7 +1274,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell15;
 
@@ -1283,7 +1283,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell16;
 
@@ -1292,7 +1292,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell17;
 
@@ -1301,7 +1301,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell18;
 };
@@ -1313,7 +1313,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell19;
 
@@ -1322,7 +1322,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell20;
 
@@ -1331,7 +1331,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell21;
 
@@ -1340,7 +1340,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell22;
 
@@ -1349,7 +1349,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell23;
 
@@ -1358,7 +1358,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell24;
 };
@@ -1392,7 +1392,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell1;
 
@@ -1401,7 +1401,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell2;
 
@@ -1410,7 +1410,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell3;
 
@@ -1419,7 +1419,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell4;
 
@@ -1428,7 +1428,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell5;
 
@@ -1437,7 +1437,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell6;
 };
@@ -1449,7 +1449,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell7;
 
@@ -1458,7 +1458,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell8;
 
@@ -1467,7 +1467,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell9;
 
@@ -1476,7 +1476,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell10;
 
@@ -1485,7 +1485,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell11;
 
@@ -1494,7 +1494,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell12;
 };
@@ -1506,7 +1506,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell13;
 
@@ -1515,7 +1515,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell14;
 
@@ -1524,7 +1524,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell15;
 
@@ -1533,7 +1533,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell16;
 
@@ -1542,7 +1542,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell17;
 
@@ -1551,7 +1551,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell18;
 };
@@ -1563,7 +1563,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell19;
 
@@ -1572,7 +1572,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell20;
 
@@ -1581,7 +1581,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell21;
 
@@ -1590,7 +1590,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell22;
 
@@ -1599,7 +1599,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell23;
 
@@ -1608,7 +1608,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell24;
 };
@@ -1642,7 +1642,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell1;
 
@@ -1651,7 +1651,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell2;
 
@@ -1660,7 +1660,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell3;
 
@@ -1669,7 +1669,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell4;
 
@@ -1678,7 +1678,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell5;
 
@@ -1687,7 +1687,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell6;
 };
@@ -1699,7 +1699,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell7;
 
@@ -1708,7 +1708,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell8;
 
@@ -1717,7 +1717,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell9;
 
@@ -1726,7 +1726,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell10;
 
@@ -1735,7 +1735,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell11;
 
@@ -1744,7 +1744,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell12;
 };
@@ -1756,7 +1756,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell13;
 
@@ -1765,7 +1765,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell14;
 
@@ -1774,7 +1774,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell15;
 
@@ -1783,7 +1783,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell16;
 
@@ -1792,7 +1792,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell17;
 
@@ -1801,7 +1801,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell18;
 };
@@ -1813,7 +1813,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell19;
 
@@ -1822,7 +1822,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell20;
 
@@ -1831,7 +1831,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell21;
 
@@ -1840,7 +1840,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell22;
 
@@ -1849,7 +1849,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell23;
 
@@ -1858,7 +1858,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell24;
 };
@@ -1892,7 +1892,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell1;
 
@@ -1901,7 +1901,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell2;
 
@@ -1910,7 +1910,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell3;
 
@@ -1919,7 +1919,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell4;
 
@@ -1928,7 +1928,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell5;
 
@@ -1937,7 +1937,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell6;
 };
@@ -1949,7 +1949,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell7;
 
@@ -1958,7 +1958,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell8;
 
@@ -1967,7 +1967,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell9;
 
@@ -1976,7 +1976,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell10;
 
@@ -1985,7 +1985,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell11;
 
@@ -1994,7 +1994,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell12;
 };
@@ -2006,7 +2006,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell13;
 
@@ -2015,7 +2015,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell14;
 
@@ -2024,7 +2024,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell15;
 
@@ -2033,7 +2033,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell16;
 
@@ -2042,7 +2042,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell17;
 
@@ -2051,7 +2051,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell18;
 };
@@ -2063,7 +2063,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell19;
 
@@ -2072,7 +2072,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell20;
 
@@ -2081,7 +2081,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell21;
 
@@ -2090,7 +2090,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell22;
 
@@ -2099,7 +2099,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell23;
 
@@ -2108,7 +2108,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell24;
 };
@@ -2142,7 +2142,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell1;
 
@@ -2151,7 +2151,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell2;
 
@@ -2160,7 +2160,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell3;
 
@@ -2169,7 +2169,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell4;
 
@@ -2178,7 +2178,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell5;
 
@@ -2187,7 +2187,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell6;
 };
@@ -2199,7 +2199,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell7;
 
@@ -2208,7 +2208,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell8;
 
@@ -2217,7 +2217,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell9;
 
@@ -2226,7 +2226,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell10;
 
@@ -2235,7 +2235,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell11;
 
@@ -2244,7 +2244,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell12;
 };
@@ -2256,7 +2256,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell13;
 
@@ -2265,7 +2265,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell14;
 
@@ -2274,7 +2274,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell15;
 
@@ -2283,7 +2283,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell16;
 
@@ -2292,7 +2292,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell17;
 
@@ -2301,7 +2301,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell18;
 };
@@ -2313,7 +2313,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell19;
 
@@ -2322,7 +2322,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell20;
 
@@ -2331,7 +2331,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell21;
 
@@ -2340,7 +2340,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell22;
 
@@ -2349,7 +2349,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell23;
 
@@ -2358,7 +2358,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell24;
 };
@@ -2392,7 +2392,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell1;
 
@@ -2401,7 +2401,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell2;
 
@@ -2410,7 +2410,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell3;
 
@@ -2419,7 +2419,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell4;
 
@@ -2428,7 +2428,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell5;
 
@@ -2437,7 +2437,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux0 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell6;
 };
@@ -2449,7 +2449,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell7;
 
@@ -2458,7 +2458,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell8;
 
@@ -2467,7 +2467,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell9;
 
@@ -2476,7 +2476,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell10;
 
@@ -2485,7 +2485,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell11;
 
@@ -2494,7 +2494,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux1 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell12;
 };
@@ -2506,7 +2506,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell13;
 
@@ -2515,7 +2515,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell14;
 
@@ -2524,7 +2524,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell15;
 
@@ -2533,7 +2533,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell16;
 
@@ -2542,7 +2542,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell17;
 
@@ -2551,7 +2551,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux2 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell18;
 };
@@ -2563,7 +2563,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell19;
 
@@ -2572,7 +2572,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell20;
 
@@ -2581,7 +2581,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell21;
 
@@ -2590,7 +2590,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell22;
 
@@ -2599,7 +2599,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell23;
 
@@ -2608,7 +2608,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6voltageGroupMux3 {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float cell24;
 };
@@ -2642,7 +2642,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell1;
 
@@ -2651,7 +2651,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell2;
 
@@ -2660,7 +2660,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell3;
 
@@ -2669,7 +2669,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell4;
 
@@ -2678,7 +2678,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell5;
 };
@@ -2690,7 +2690,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell6;
 
@@ -2699,7 +2699,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell7;
 
@@ -2708,7 +2708,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell8;
 
@@ -2717,7 +2717,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell9;
 
@@ -2726,7 +2726,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell10;
 };
@@ -2738,7 +2738,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell11;
 
@@ -2747,7 +2747,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell12;
 
@@ -2756,7 +2756,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell13;
 
@@ -2765,7 +2765,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell14;
 
@@ -2774,7 +2774,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell15;
 };
@@ -2786,7 +2786,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell16;
 
@@ -2795,7 +2795,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell17;
 
@@ -2804,7 +2804,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell18;
 
@@ -2813,7 +2813,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell19;
 
@@ -2822,7 +2822,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell20;
 };
@@ -2834,7 +2834,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell21;
 
@@ -2843,7 +2843,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell22;
 
@@ -2852,7 +2852,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell23;
 
@@ -2861,7 +2861,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell24;
 
@@ -2870,7 +2870,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell25;
 };
@@ -2882,7 +2882,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell26;
 
@@ -2891,7 +2891,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell27;
 
@@ -2900,7 +2900,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell28;
 
@@ -2909,7 +2909,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell29;
 
@@ -2918,7 +2918,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell30;
 };
@@ -2930,7 +2930,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell31;
 
@@ -2939,7 +2939,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell32;
 
@@ -2948,7 +2948,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell33;
 
@@ -2957,7 +2957,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell34;
 
@@ -2966,7 +2966,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell35;
 };
@@ -2978,7 +2978,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell36;
 
@@ -2987,7 +2987,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell37;
 
@@ -2996,7 +2996,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell38;
 
@@ -3005,7 +3005,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell39;
 
@@ -3014,7 +3014,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell40;
 };
@@ -3026,7 +3026,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell41;
 
@@ -3035,7 +3035,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell42;
 
@@ -3044,7 +3044,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell43;
 
@@ -3053,7 +3053,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell44;
 
@@ -3062,7 +3062,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell45;
 };
@@ -3074,7 +3074,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux9 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell46;
 
@@ -3083,7 +3083,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux9 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell47;
 
@@ -3092,7 +3092,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1temperatureGroupMux9 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell48;
 };
@@ -3132,7 +3132,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell1;
 
@@ -3141,7 +3141,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell2;
 
@@ -3150,7 +3150,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell3;
 
@@ -3159,7 +3159,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell4;
 
@@ -3168,7 +3168,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell5;
 };
@@ -3180,7 +3180,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell6;
 
@@ -3189,7 +3189,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell7;
 
@@ -3198,7 +3198,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell8;
 
@@ -3207,7 +3207,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell9;
 
@@ -3216,7 +3216,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell10;
 };
@@ -3228,7 +3228,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell11;
 
@@ -3237,7 +3237,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell12;
 
@@ -3246,7 +3246,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell13;
 
@@ -3255,7 +3255,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell14;
 
@@ -3264,7 +3264,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell15;
 };
@@ -3276,7 +3276,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell16;
 
@@ -3285,7 +3285,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell17;
 
@@ -3294,7 +3294,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell18;
 
@@ -3303,7 +3303,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell19;
 
@@ -3312,7 +3312,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell20;
 };
@@ -3324,7 +3324,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell21;
 
@@ -3333,7 +3333,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell22;
 
@@ -3342,7 +3342,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell23;
 
@@ -3351,7 +3351,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell24;
 
@@ -3360,7 +3360,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell25;
 };
@@ -3372,7 +3372,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell26;
 
@@ -3381,7 +3381,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell27;
 
@@ -3390,7 +3390,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell28;
 
@@ -3399,7 +3399,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell29;
 
@@ -3408,7 +3408,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell30;
 };
@@ -3420,7 +3420,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell31;
 
@@ -3429,7 +3429,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell32;
 
@@ -3438,7 +3438,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell33;
 
@@ -3447,7 +3447,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell34;
 
@@ -3456,7 +3456,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell35;
 };
@@ -3468,7 +3468,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell36;
 
@@ -3477,7 +3477,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell37;
 
@@ -3486,7 +3486,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell38;
 
@@ -3495,7 +3495,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell39;
 
@@ -3504,7 +3504,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell40;
 };
@@ -3516,7 +3516,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell41;
 
@@ -3525,7 +3525,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell42;
 
@@ -3534,7 +3534,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell43;
 
@@ -3543,7 +3543,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell44;
 
@@ -3552,7 +3552,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell45;
 };
@@ -3564,7 +3564,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux9 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell46;
 
@@ -3573,7 +3573,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux9 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell47;
 
@@ -3582,7 +3582,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2temperatureGroupMux9 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell48;
 };
@@ -3622,7 +3622,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell1;
 
@@ -3631,7 +3631,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell2;
 
@@ -3640,7 +3640,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell3;
 
@@ -3649,7 +3649,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell4;
 
@@ -3658,7 +3658,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell5;
 };
@@ -3670,7 +3670,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell6;
 
@@ -3679,7 +3679,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell7;
 
@@ -3688,7 +3688,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell8;
 
@@ -3697,7 +3697,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell9;
 
@@ -3706,7 +3706,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell10;
 };
@@ -3718,7 +3718,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell11;
 
@@ -3727,7 +3727,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell12;
 
@@ -3736,7 +3736,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell13;
 
@@ -3745,7 +3745,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell14;
 
@@ -3754,7 +3754,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell15;
 };
@@ -3766,7 +3766,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell16;
 
@@ -3775,7 +3775,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell17;
 
@@ -3784,7 +3784,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell18;
 
@@ -3793,7 +3793,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell19;
 
@@ -3802,7 +3802,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell20;
 };
@@ -3814,7 +3814,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell21;
 
@@ -3823,7 +3823,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell22;
 
@@ -3832,7 +3832,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell23;
 
@@ -3841,7 +3841,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell24;
 
@@ -3850,7 +3850,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell25;
 };
@@ -3862,7 +3862,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell26;
 
@@ -3871,7 +3871,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell27;
 
@@ -3880,7 +3880,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell28;
 
@@ -3889,7 +3889,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell29;
 
@@ -3898,7 +3898,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell30;
 };
@@ -3910,7 +3910,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell31;
 
@@ -3919,7 +3919,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell32;
 
@@ -3928,7 +3928,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell33;
 
@@ -3937,7 +3937,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell34;
 
@@ -3946,7 +3946,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell35;
 };
@@ -3958,7 +3958,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell36;
 
@@ -3967,7 +3967,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell37;
 
@@ -3976,7 +3976,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell38;
 
@@ -3985,7 +3985,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell39;
 
@@ -3994,7 +3994,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell40;
 };
@@ -4006,7 +4006,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell41;
 
@@ -4015,7 +4015,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell42;
 
@@ -4024,7 +4024,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell43;
 
@@ -4033,7 +4033,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell44;
 
@@ -4042,7 +4042,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell45;
 };
@@ -4054,7 +4054,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux9 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell46;
 
@@ -4063,7 +4063,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux9 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell47;
 
@@ -4072,7 +4072,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3temperatureGroupMux9 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell48;
 };
@@ -4112,7 +4112,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell1;
 
@@ -4121,7 +4121,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell2;
 
@@ -4130,7 +4130,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell3;
 
@@ -4139,7 +4139,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell4;
 
@@ -4148,7 +4148,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell5;
 };
@@ -4160,7 +4160,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell6;
 
@@ -4169,7 +4169,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell7;
 
@@ -4178,7 +4178,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell8;
 
@@ -4187,7 +4187,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell9;
 
@@ -4196,7 +4196,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell10;
 };
@@ -4208,7 +4208,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell11;
 
@@ -4217,7 +4217,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell12;
 
@@ -4226,7 +4226,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell13;
 
@@ -4235,7 +4235,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell14;
 
@@ -4244,7 +4244,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell15;
 };
@@ -4256,7 +4256,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell16;
 
@@ -4265,7 +4265,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell17;
 
@@ -4274,7 +4274,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell18;
 
@@ -4283,7 +4283,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell19;
 
@@ -4292,7 +4292,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell20;
 };
@@ -4304,7 +4304,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell21;
 
@@ -4313,7 +4313,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell22;
 
@@ -4322,7 +4322,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell23;
 
@@ -4331,7 +4331,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell24;
 
@@ -4340,7 +4340,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell25;
 };
@@ -4352,7 +4352,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell26;
 
@@ -4361,7 +4361,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell27;
 
@@ -4370,7 +4370,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell28;
 
@@ -4379,7 +4379,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell29;
 
@@ -4388,7 +4388,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell30;
 };
@@ -4400,7 +4400,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell31;
 
@@ -4409,7 +4409,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell32;
 
@@ -4418,7 +4418,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell33;
 
@@ -4427,7 +4427,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell34;
 
@@ -4436,7 +4436,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell35;
 };
@@ -4448,7 +4448,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell36;
 
@@ -4457,7 +4457,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell37;
 
@@ -4466,7 +4466,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell38;
 
@@ -4475,7 +4475,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell39;
 
@@ -4484,7 +4484,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell40;
 };
@@ -4496,7 +4496,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell41;
 
@@ -4505,7 +4505,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell42;
 
@@ -4514,7 +4514,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell43;
 
@@ -4523,7 +4523,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell44;
 
@@ -4532,7 +4532,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell45;
 };
@@ -4544,7 +4544,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux9 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell46;
 
@@ -4553,7 +4553,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux9 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell47;
 
@@ -4562,7 +4562,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4temperatureGroupMux9 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell48;
 };
@@ -4602,7 +4602,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell1;
 
@@ -4611,7 +4611,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell2;
 
@@ -4620,7 +4620,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell3;
 
@@ -4629,7 +4629,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell4;
 
@@ -4638,7 +4638,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell5;
 };
@@ -4650,7 +4650,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell6;
 
@@ -4659,7 +4659,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell7;
 
@@ -4668,7 +4668,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell8;
 
@@ -4677,7 +4677,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell9;
 
@@ -4686,7 +4686,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell10;
 };
@@ -4698,7 +4698,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell11;
 
@@ -4707,7 +4707,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell12;
 
@@ -4716,7 +4716,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell13;
 
@@ -4725,7 +4725,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell14;
 
@@ -4734,7 +4734,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell15;
 };
@@ -4746,7 +4746,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell16;
 
@@ -4755,7 +4755,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell17;
 
@@ -4764,7 +4764,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell18;
 
@@ -4773,7 +4773,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell19;
 
@@ -4782,7 +4782,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell20;
 };
@@ -4794,7 +4794,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell21;
 
@@ -4803,7 +4803,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell22;
 
@@ -4812,7 +4812,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell23;
 
@@ -4821,7 +4821,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell24;
 
@@ -4830,7 +4830,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell25;
 };
@@ -4842,7 +4842,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell26;
 
@@ -4851,7 +4851,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell27;
 
@@ -4860,7 +4860,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell28;
 
@@ -4869,7 +4869,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell29;
 
@@ -4878,7 +4878,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell30;
 };
@@ -4890,7 +4890,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell31;
 
@@ -4899,7 +4899,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell32;
 
@@ -4908,7 +4908,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell33;
 
@@ -4917,7 +4917,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell34;
 
@@ -4926,7 +4926,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell35;
 };
@@ -4938,7 +4938,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell36;
 
@@ -4947,7 +4947,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell37;
 
@@ -4956,7 +4956,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell38;
 
@@ -4965,7 +4965,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell39;
 
@@ -4974,7 +4974,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell40;
 };
@@ -4986,7 +4986,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell41;
 
@@ -4995,7 +4995,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell42;
 
@@ -5004,7 +5004,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell43;
 
@@ -5013,7 +5013,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell44;
 
@@ -5022,7 +5022,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell45;
 };
@@ -5034,7 +5034,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux9 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell46;
 
@@ -5043,7 +5043,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux9 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell47;
 
@@ -5052,7 +5052,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5temperatureGroupMux9 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell48;
 };
@@ -5092,7 +5092,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell1;
 
@@ -5101,7 +5101,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell2;
 
@@ -5110,7 +5110,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell3;
 
@@ -5119,7 +5119,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell4;
 
@@ -5128,7 +5128,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell5;
 };
@@ -5140,7 +5140,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell6;
 
@@ -5149,7 +5149,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell7;
 
@@ -5158,7 +5158,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell8;
 
@@ -5167,7 +5167,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell9;
 
@@ -5176,7 +5176,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell10;
 };
@@ -5188,7 +5188,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell11;
 
@@ -5197,7 +5197,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell12;
 
@@ -5206,7 +5206,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell13;
 
@@ -5215,7 +5215,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell14;
 
@@ -5224,7 +5224,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell15;
 };
@@ -5236,7 +5236,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell16;
 
@@ -5245,7 +5245,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell17;
 
@@ -5254,7 +5254,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell18;
 
@@ -5263,7 +5263,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell19;
 
@@ -5272,7 +5272,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux3 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell20;
 };
@@ -5284,7 +5284,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell21;
 
@@ -5293,7 +5293,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell22;
 
@@ -5302,7 +5302,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell23;
 
@@ -5311,7 +5311,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell24;
 
@@ -5320,7 +5320,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux4 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell25;
 };
@@ -5332,7 +5332,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell26;
 
@@ -5341,7 +5341,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell27;
 
@@ -5350,7 +5350,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell28;
 
@@ -5359,7 +5359,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell29;
 
@@ -5368,7 +5368,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux5 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell30;
 };
@@ -5380,7 +5380,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell31;
 
@@ -5389,7 +5389,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell32;
 
@@ -5398,7 +5398,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell33;
 
@@ -5407,7 +5407,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell34;
 
@@ -5416,7 +5416,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux6 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell35;
 };
@@ -5428,7 +5428,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell36;
 
@@ -5437,7 +5437,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell37;
 
@@ -5446,7 +5446,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell38;
 
@@ -5455,7 +5455,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell39;
 
@@ -5464,7 +5464,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux7 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell40;
 };
@@ -5476,7 +5476,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell41;
 
@@ -5485,7 +5485,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell42;
 
@@ -5494,7 +5494,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell43;
 
@@ -5503,7 +5503,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell44;
 
@@ -5512,7 +5512,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux8 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell45;
 };
@@ -5524,7 +5524,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux9 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell46;
 
@@ -5533,7 +5533,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux9 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell47;
 
@@ -5542,7 +5542,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6temperatureGroupMux9 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float cell48;
 };
@@ -5758,7 +5758,7 @@ struct CAN_PACKING CanPrimaryTyretemperaturerear {
  *
  * \details None [degC]
  *
- *  Scale: 1.0, Offset: 0.0
+ *  Scale: 1.0, Offset: -20.0
  */
     uint8_t rearright;
 
@@ -5767,7 +5767,7 @@ struct CAN_PACKING CanPrimaryTyretemperaturerear {
  *
  * \details None [degC]
  *
- *  Scale: 1.0, Offset: 0.0
+ *  Scale: 1.0, Offset: -20.0
  */
     uint8_t rearleft;
 #ifdef LIBCAN_TIMESTAMP
@@ -5796,7 +5796,7 @@ struct CAN_PACKING CanPrimarySuspensionrear {
  *
  * \details None [mm]
  *
- *  Scale: 0.01, Offset: 0.0
+ *  Scale: 0.01, Offset: -50.0
  */
     float roll;
 #ifdef LIBCAN_TIMESTAMP
@@ -6516,7 +6516,7 @@ struct CAN_PACKING CanPrimaryLvacvoltageinfo {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float min;
 
@@ -6525,7 +6525,7 @@ struct CAN_PACKING CanPrimaryLvacvoltageinfo {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float max;
 
@@ -6534,7 +6534,7 @@ struct CAN_PACKING CanPrimaryLvacvoltageinfo {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float average;
 
@@ -6563,7 +6563,7 @@ struct CAN_PACKING CanPrimaryLvaccellvoltage {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float voltage1;
 
@@ -6572,7 +6572,7 @@ struct CAN_PACKING CanPrimaryLvaccellvoltage {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float voltage2;
 
@@ -6581,7 +6581,7 @@ struct CAN_PACKING CanPrimaryLvaccellvoltage {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float voltage3;
 
@@ -6590,7 +6590,7 @@ struct CAN_PACKING CanPrimaryLvaccellvoltage {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float voltage4;
 
@@ -6599,7 +6599,7 @@ struct CAN_PACKING CanPrimaryLvaccellvoltage {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float voltage5;
 
@@ -6608,7 +6608,7 @@ struct CAN_PACKING CanPrimaryLvaccellvoltage {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float voltage6;
 #ifdef LIBCAN_TIMESTAMP
@@ -6628,7 +6628,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureinfo {
  *
  * \details None [degC]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: -50.0
  */
     float min;
 
@@ -6637,7 +6637,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureinfo {
  *
  * \details None [degC]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: -50.0
  */
     float max;
 
@@ -6646,7 +6646,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureinfo {
  *
  * \details None [degC]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: -50.0
  */
     float average;
 #ifdef LIBCAN_TIMESTAMP
@@ -7133,7 +7133,7 @@ struct CAN_PACKING CanPrimaryCoolingmotortemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float frontleft;
 
@@ -7142,7 +7142,7 @@ struct CAN_PACKING CanPrimaryCoolingmotortemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float frontright;
 
@@ -7151,7 +7151,7 @@ struct CAN_PACKING CanPrimaryCoolingmotortemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float rearleft;
 
@@ -7160,7 +7160,7 @@ struct CAN_PACKING CanPrimaryCoolingmotortemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float rearright;
 #ifdef LIBCAN_TIMESTAMP
@@ -7180,7 +7180,7 @@ struct CAN_PACKING CanPrimaryCoolingcircuittemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float radiatorleft;
 
@@ -7189,7 +7189,7 @@ struct CAN_PACKING CanPrimaryCoolingcircuittemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float radiatorright;
 
@@ -7198,7 +7198,7 @@ struct CAN_PACKING CanPrimaryCoolingcircuittemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float pumpleft;
 
@@ -7207,7 +7207,7 @@ struct CAN_PACKING CanPrimaryCoolingcircuittemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float pumpright;
 #ifdef LIBCAN_TIMESTAMP
@@ -7227,7 +7227,7 @@ struct CAN_PACKING CanPrimaryCoolingpowertemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float tsacin;
 
@@ -7236,7 +7236,7 @@ struct CAN_PACKING CanPrimaryCoolingpowertemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float tsacout;
 
@@ -7245,7 +7245,7 @@ struct CAN_PACKING CanPrimaryCoolingpowertemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float invertersout;
 #ifdef LIBCAN_TIMESTAMP
@@ -7629,7 +7629,7 @@ struct CAN_PACKING CanPrimaryTyretemperaturefront {
  *
  * \details None [degC]
  *
- *  Scale: 1.0, Offset: 0.0
+ *  Scale: 1.0, Offset: -20.0
  */
     uint8_t frontright;
 
@@ -7638,7 +7638,7 @@ struct CAN_PACKING CanPrimaryTyretemperaturefront {
  *
  * \details None [degC]
  *
- *  Scale: 1.0, Offset: 0.0
+ *  Scale: 1.0, Offset: -20.0
  */
     uint8_t frontleft;
 #ifdef LIBCAN_TIMESTAMP
@@ -7667,7 +7667,7 @@ struct CAN_PACKING CanPrimarySuspensionfront {
  *
  * \details None [mm]
  *
- *  Scale: 0.01, Offset: 0.0
+ *  Scale: 0.01, Offset: -50.0
  */
     float roll;
 #ifdef LIBCAN_TIMESTAMP
@@ -8031,7 +8031,7 @@ struct CAN_PACKING CanPrimaryMotortemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.125, Offset: 0.0
+ *  Scale: 0.125, Offset: -256.0
  */
     float temperaturefl;
 
@@ -8040,7 +8040,7 @@ struct CAN_PACKING CanPrimaryMotortemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.125, Offset: 0.0
+ *  Scale: 0.125, Offset: -256.0
  */
     float temperaturefr;
 
@@ -8049,7 +8049,7 @@ struct CAN_PACKING CanPrimaryMotortemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.125, Offset: 0.0
+ *  Scale: 0.125, Offset: -256.0
  */
     float temperaturerl;
 
@@ -8058,7 +8058,7 @@ struct CAN_PACKING CanPrimaryMotortemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.125, Offset: 0.0
+ *  Scale: 0.125, Offset: -256.0
  */
     float temperaturerr;
 #ifdef LIBCAN_TIMESTAMP
@@ -8078,7 +8078,7 @@ struct CAN_PACKING CanPrimaryMotortorque {
  *
  * \details None [Nm]
  *
- *  Scale: 0.00390625, Offset: 0.0
+ *  Scale: 0.00390625, Offset: -128.0
  */
     float torquefl;
 
@@ -8087,7 +8087,7 @@ struct CAN_PACKING CanPrimaryMotortorque {
  *
  * \details None [Nm]
  *
- *  Scale: 0.00390625, Offset: 0.0
+ *  Scale: 0.00390625, Offset: -128.0
  */
     float torquefr;
 
@@ -8096,7 +8096,7 @@ struct CAN_PACKING CanPrimaryMotortorque {
  *
  * \details None [Nm]
  *
- *  Scale: 0.00390625, Offset: 0.0
+ *  Scale: 0.00390625, Offset: -128.0
  */
     float torquerl;
 
@@ -8105,7 +8105,7 @@ struct CAN_PACKING CanPrimaryMotortorque {
  *
  * \details None [Nm]
  *
- *  Scale: 0.00390625, Offset: 0.0
+ *  Scale: 0.00390625, Offset: -128.0
  */
     float torquerr;
 #ifdef LIBCAN_TIMESTAMP
@@ -8297,7 +8297,7 @@ struct CAN_PACKING CanPrimaryEstimatedvehicleposition {
  *
  * \details None [m]
  *
- *  Scale: 0.001, Offset: 0.0
+ *  Scale: 0.001, Offset: -2000.0
  */
     float x;
 
@@ -8306,7 +8306,7 @@ struct CAN_PACKING CanPrimaryEstimatedvehicleposition {
  *
  * \details None [m]
  *
- *  Scale: 0.001, Offset: 0.0
+ *  Scale: 0.001, Offset: -2000.0
  */
     float y;
 
@@ -8344,7 +8344,7 @@ struct CAN_PACKING CanPrimaryEstimatedvehiclevelocity {
  *
  * \details None [mps]
  *
- *  Scale: 0.001, Offset: 0.0
+ *  Scale: 0.001, Offset: -20.0
  */
     float v;
 #ifdef LIBCAN_TIMESTAMP
@@ -8373,7 +8373,7 @@ struct CAN_PACKING CanPrimaryCurrentlap {
  *
  * \details None [s]
  *
- *  Scale: 0.001, Offset: 0.0
+ *  Scale: 0.001, Offset: -128.0
  */
     float deltabestlap;
 #ifdef LIBCAN_TIMESTAMP
@@ -8480,7 +8480,7 @@ struct CAN_PACKING CanPrimaryCurvilinearcoordinates {
  *
  * \details None [m]
  *
- *  Scale: 0.01, Offset: 0.0
+ *  Scale: 0.01, Offset: -25.0
  */
     float n;
 #ifdef LIBCAN_TIMESTAMP
@@ -8509,7 +8509,7 @@ struct CAN_PACKING CanPrimaryRaspberrybalancingset {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float target;
 
@@ -8518,7 +8518,7 @@ struct CAN_PACKING CanPrimaryRaspberrybalancingset {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float threshold;
 #ifdef LIBCAN_TIMESTAMP
@@ -10271,7 +10271,7 @@ struct CAN_PACKING CanPrimaryTsacmainboardcurrentinfo {
  *
  * \details None [A]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -150.0
  */
     float current;
 
@@ -10280,7 +10280,7 @@ struct CAN_PACKING CanPrimaryTsacmainboardcurrentinfo {
  *
  * \details None [kW]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -100.0
  */
     float power;
 #ifdef LIBCAN_TIMESTAMP
@@ -10327,7 +10327,7 @@ struct CAN_PACKING CanPrimaryTsacmainboardvoltageinfo {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float average;
 
@@ -10336,7 +10336,7 @@ struct CAN_PACKING CanPrimaryTsacmainboardvoltageinfo {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float min;
 
@@ -10345,7 +10345,7 @@ struct CAN_PACKING CanPrimaryTsacmainboardvoltageinfo {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 0.0
+ *  Scale: 0.005, Offset: 2.0
  */
     float max;
 #ifdef LIBCAN_TIMESTAMP
@@ -10365,7 +10365,7 @@ struct CAN_PACKING CanPrimaryTsacmainboardtemperatureinfo {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float min;
 
@@ -10374,7 +10374,7 @@ struct CAN_PACKING CanPrimaryTsacmainboardtemperatureinfo {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float max;
 
@@ -10383,7 +10383,7 @@ struct CAN_PACKING CanPrimaryTsacmainboardtemperatureinfo {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float average;
 
@@ -10392,7 +10392,7 @@ struct CAN_PACKING CanPrimaryTsacmainboardtemperatureinfo {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float precharge;
 
@@ -10401,7 +10401,7 @@ struct CAN_PACKING CanPrimaryTsacmainboardtemperatureinfo {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float linearregulator;
 #ifdef LIBCAN_TIMESTAMP
@@ -10421,7 +10421,7 @@ struct CAN_PACKING CanPrimaryTsacmainboardcoolingtemperature1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float inlet;
 
@@ -10430,7 +10430,7 @@ struct CAN_PACKING CanPrimaryTsacmainboardcoolingtemperature1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float outlet1;
 
@@ -10439,7 +10439,7 @@ struct CAN_PACKING CanPrimaryTsacmainboardcoolingtemperature1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float outlet2;
 
@@ -10448,7 +10448,7 @@ struct CAN_PACKING CanPrimaryTsacmainboardcoolingtemperature1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float outlet3;
 #ifdef LIBCAN_TIMESTAMP
@@ -10468,7 +10468,7 @@ struct CAN_PACKING CanPrimaryTsacmainboardcoolingtemperature2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float outlet4;
 
@@ -10477,7 +10477,7 @@ struct CAN_PACKING CanPrimaryTsacmainboardcoolingtemperature2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float outlet5;
 
@@ -10486,7 +10486,7 @@ struct CAN_PACKING CanPrimaryTsacmainboardcoolingtemperature2 {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float outlet6;
 #ifdef LIBCAN_TIMESTAMP
@@ -10506,7 +10506,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor1;
 
@@ -10515,7 +10515,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor2;
 
@@ -10524,7 +10524,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor3;
 
@@ -10533,7 +10533,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor4;
 
@@ -10542,7 +10542,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard1balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor5;
 #ifdef LIBCAN_TIMESTAMP
@@ -10562,7 +10562,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor1;
 
@@ -10571,7 +10571,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor2;
 
@@ -10580,7 +10580,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor3;
 
@@ -10589,7 +10589,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor4;
 
@@ -10598,7 +10598,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard2balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor5;
 #ifdef LIBCAN_TIMESTAMP
@@ -10618,7 +10618,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor1;
 
@@ -10627,7 +10627,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor2;
 
@@ -10636,7 +10636,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor3;
 
@@ -10645,7 +10645,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor4;
 
@@ -10654,7 +10654,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard3balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor5;
 #ifdef LIBCAN_TIMESTAMP
@@ -10674,7 +10674,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor1;
 
@@ -10683,7 +10683,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor2;
 
@@ -10692,7 +10692,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor3;
 
@@ -10701,7 +10701,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor4;
 
@@ -10710,7 +10710,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard4balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor5;
 #ifdef LIBCAN_TIMESTAMP
@@ -10730,7 +10730,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor1;
 
@@ -10739,7 +10739,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor2;
 
@@ -10748,7 +10748,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor3;
 
@@ -10757,7 +10757,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor4;
 
@@ -10766,7 +10766,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard5balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor5;
 #ifdef LIBCAN_TIMESTAMP
@@ -10786,7 +10786,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor1;
 
@@ -10795,7 +10795,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor2;
 
@@ -10804,7 +10804,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor3;
 
@@ -10813,7 +10813,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor4;
 
@@ -10822,7 +10822,7 @@ struct CAN_PACKING CanPrimaryTsaccellboard6balancingtemperature {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float dischargeresistor5;
 #ifdef LIBCAN_TIMESTAMP
@@ -13912,7 +13912,7 @@ struct CAN_PACKING CanPrimaryImuacceleration {
  *
  * \details None [g]
  *
- *  Scale: 0.01, Offset: 0.0
+ *  Scale: 0.01, Offset: -4.0
  */
     float x;
 
@@ -13921,7 +13921,7 @@ struct CAN_PACKING CanPrimaryImuacceleration {
  *
  * \details None [g]
  *
- *  Scale: 0.01, Offset: 0.0
+ *  Scale: 0.01, Offset: -4.0
  */
     float y;
 
@@ -13930,7 +13930,7 @@ struct CAN_PACKING CanPrimaryImuacceleration {
  *
  * \details None [g]
  *
- *  Scale: 0.01, Offset: 0.0
+ *  Scale: 0.01, Offset: -4.0
  */
     float z;
 
@@ -13939,7 +13939,7 @@ struct CAN_PACKING CanPrimaryImuacceleration {
  *
  * \details None [degC]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -20.0
  */
     float temperature;
 #ifdef LIBCAN_TIMESTAMP
@@ -13959,7 +13959,7 @@ struct CAN_PACKING CanPrimaryImuangularrate {
  *
  * \details None [dps]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -250.0
  */
     float x;
 
@@ -13968,7 +13968,7 @@ struct CAN_PACKING CanPrimaryImuangularrate {
  *
  * \details None [dps]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -250.0
  */
     float y;
 
@@ -13977,7 +13977,7 @@ struct CAN_PACKING CanPrimaryImuangularrate {
  *
  * \details None [dps]
  *
- *  Scale: 0.1, Offset: 0.0
+ *  Scale: 0.1, Offset: -250.0
  */
     float z;
 #ifdef LIBCAN_TIMESTAMP

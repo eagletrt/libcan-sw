@@ -284,6 +284,7 @@
         {
           "name": "frontLeft",
           "min": -50,
+          "offset": -50,
           "max": 125,
           "scale": 0.1,
           "unit": "degC",
@@ -297,6 +298,7 @@
         {
           "name": "frontRight",
           "min": -50,
+          "offset": -50,
           "max": 125,
           "scale": 0.1,
           "unit": "degC",
@@ -310,6 +312,7 @@
         {
           "name": "rearLeft",
           "min": -50,
+          "offset": -50,
           "max": 125,
           "scale": 0.1,
           "unit": "degC",
@@ -323,6 +326,7 @@
         {
           "name": "rearRight",
           "min": -50,
+          "offset": -50,
           "max": 125,
           "scale": 0.1,
           "unit": "degC",
@@ -349,6 +353,7 @@
         {
           "name": "radiatorLeft",
           "min": -50,
+          "offset": -50,
           "max": 125,
           "scale": 0.1,
           "unit": "degC",
@@ -362,6 +367,7 @@
         {
           "name": "radiatorRight",
           "min": -50,
+          "offset": -50,
           "max": 125,
           "scale": 0.1,
           "unit": "degC",
@@ -375,6 +381,7 @@
         {
           "name": "pumpLeft",
           "min": -50,
+          "offset": -50,
           "max": 125,
           "scale": 0.1,
           "unit": "degC",
@@ -388,6 +395,7 @@
         {
           "name": "pumpRight",
           "min": -50,
+          "offset": -50,
           "max": 125,
           "scale": 0.1,
           "unit": "degC",
@@ -414,6 +422,7 @@
         {
           "name": "tsacIn",
           "min": -50,
+          "offset": -50,
           "max": 125,
           "scale": 0.1,
           "unit": "degC",
@@ -427,6 +436,7 @@
         {
           "name": "tsacOut",
           "min": -50,
+          "offset": -50,
           "max": 125,
           "scale": 0.1,
           "unit": "degC",
@@ -440,6 +450,7 @@
         {
           "name": "invertersOut",
           "min": -50,
+          "offset": -50,
           "max": 125,
           "scale": 0.1,
           "unit": "degC",

@@ -60,11 +60,11 @@ BO_ 1639 TsacCellboard1LibcanVersionInfo: 8 Cellboard1
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
 BO_ 1227 TsacCellboard1BalancingTemperatu: 7 Cellboard1
- SG_ dischargeResistor1 : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor2 : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor3 : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor4 : 33|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor5 : 44|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor1 : 0|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor2 : 11|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor3 : 22|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor4 : 33|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor5 : 44|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
 
 BO_ 1228 TsacCellboard1Balancing: 3 Cellboard1
  SG_ cell1 : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
@@ -122,92 +122,92 @@ BO_ 1229 TsacCellboard1Fsm: 1 Cellboard1
 
 BO_ 1230 TsacCellboard1Voltage: 8 TsacMainboard
  SG_ group M : 0|3@1+ (1,0) [0|5] "U"  Vector__XXX
- SG_ cell1 m0 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell2 m0 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell3 m0 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell4 m0 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell5 m0 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell6 m0 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell7 m1 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell8 m1 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell9 m1 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell10 m1 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell11 m1 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell12 m1 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell13 m2 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell14 m2 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell15 m2 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell16 m2 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell17 m2 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell18 m2 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell19 m3 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell20 m3 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell21 m3 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell22 m3 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell23 m3 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell24 m3 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell1 m0 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell2 m0 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell3 m0 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell4 m0 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell5 m0 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell6 m0 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell7 m1 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell8 m1 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell9 m1 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell10 m1 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell11 m1 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell12 m1 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell13 m2 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell14 m2 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell15 m2 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell16 m2 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell17 m2 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell18 m2 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell19 m3 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell20 m3 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell21 m3 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell22 m3 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell23 m3 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell24 m3 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
 
 BO_ 1231 TsacCellboard1TemperatureInfo: 5 Cellboard1
- SG_ min : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ max : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ average : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ min : 0|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ max : 11|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ average : 22|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
 
 BO_ 1232 TsacCellboard1Temperature: 8 Cellboard1
  SG_ group M : 0|3@1+ (1,0) [0|4] "U"  Vector__XXX
- SG_ cell1 m0 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell2 m0 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell3 m0 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell4 m0 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell5 m0 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell6 m1 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell7 m1 : 14|11@1+ (0.1,0) [-50|126] "degC"  Vector__XXX
- SG_ cell8 m1 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell9 m1 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell10 m1 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell11 m2 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell12 m2 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell13 m2 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell14 m2 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell15 m2 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell16 m3 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell17 m3 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell18 m3 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell19 m3 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell20 m3 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell21 m4 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell22 m4 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell23 m4 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell24 m4 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell25 m4 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell26 m5 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell27 m5 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell28 m5 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell29 m5 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell30 m5 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell31 m6 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell32 m6 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell33 m6 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell34 m6 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell35 m6 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell36 m7 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell37 m7 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell38 m7 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell39 m7 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell40 m7 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell41 m8 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell42 m8 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell43 m8 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell44 m8 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell45 m8 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell46 m9 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell47 m9 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell48 m9 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell1 m0 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell2 m0 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell3 m0 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell4 m0 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell5 m0 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell6 m1 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell7 m1 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell8 m1 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell9 m1 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell10 m1 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell11 m2 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell12 m2 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell13 m2 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell14 m2 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell15 m2 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell16 m3 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell17 m3 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell18 m3 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell19 m3 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell20 m3 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell21 m4 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell22 m4 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell23 m4 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell24 m4 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell25 m4 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell26 m5 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell27 m5 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell28 m5 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell29 m5 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell30 m5 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell31 m6 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell32 m6 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell33 m6 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell34 m6 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell35 m6 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell36 m7 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell37 m7 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell38 m7 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell39 m7 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell40 m7 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell41 m8 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell42 m8 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell43 m8 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell44 m8 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell45 m8 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell46 m9 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell47 m9 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell48 m9 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
 
 BO_ 410 TsacCellboard1VoltageInfo: 6 Cellboard1
- SG_ total : 0|14@1+ (0.005,0) [48|108] "V"  Vector__XXX
- SG_ average : 14|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ min : 23|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ max : 32|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ total : 0|14@1+ (0.005,48) [48|108] "V"  Vector__XXX
+ SG_ average : 14|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ min : 23|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ max : 32|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
 
 BO_ 819 TsacCellboard6Flash: 8 Cellboard6
  SG_ mainboardTx : 0|64@1+ (1,0) [0|18446744073709551615] "U"  Vector__XXX
@@ -233,11 +233,11 @@ BO_ 1643 TsacCellboard6LibcanVersionInfo: 8 Cellboard6
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
 BO_ 1233 TsacCellboard6BalancingTemperatu: 7 Cellboard6
- SG_ dischargeResistor1 : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor2 : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor3 : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor4 : 33|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor5 : 44|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor1 : 0|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor2 : 11|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor3 : 22|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor4 : 33|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor5 : 44|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
 
 BO_ 1234 TsacCellboard6Balancing: 3 Cellboard6
  SG_ cell1 : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
@@ -295,92 +295,92 @@ BO_ 1235 TsacCellboard6Fsm: 1 Cellboard6
 
 BO_ 1236 TsacCellboard6Voltage: 8 TsacMainboard
  SG_ group M : 0|3@1+ (1,0) [0|5] "U"  Vector__XXX
- SG_ cell1 m0 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell2 m0 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell3 m0 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell4 m0 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell5 m0 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell6 m0 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell7 m1 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell8 m1 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell9 m1 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell10 m1 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell11 m1 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell12 m1 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell13 m2 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell14 m2 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell15 m2 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell16 m2 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell17 m2 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell18 m2 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell19 m3 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell20 m3 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell21 m3 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell22 m3 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell23 m3 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell24 m3 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell1 m0 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell2 m0 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell3 m0 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell4 m0 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell5 m0 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell6 m0 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell7 m1 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell8 m1 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell9 m1 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell10 m1 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell11 m1 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell12 m1 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell13 m2 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell14 m2 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell15 m2 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell16 m2 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell17 m2 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell18 m2 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell19 m3 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell20 m3 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell21 m3 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell22 m3 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell23 m3 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell24 m3 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
 
 BO_ 1237 TsacCellboard6TemperatureInfo: 5 Cellboard6
- SG_ min : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ max : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ average : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ min : 0|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ max : 11|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ average : 22|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
 
 BO_ 1238 TsacCellboard6Temperature: 8 Cellboard6
  SG_ group M : 0|3@1+ (1,0) [0|4] "U"  Vector__XXX
- SG_ cell1 m0 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell2 m0 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell3 m0 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell4 m0 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell5 m0 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell6 m1 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell7 m1 : 14|11@1+ (0.1,0) [-50|126] "degC"  Vector__XXX
- SG_ cell8 m1 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell9 m1 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell10 m1 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell11 m2 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell12 m2 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell13 m2 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell14 m2 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell15 m2 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell16 m3 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell17 m3 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell18 m3 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell19 m3 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell20 m3 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell21 m4 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell22 m4 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell23 m4 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell24 m4 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell25 m4 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell26 m5 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell27 m5 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell28 m5 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell29 m5 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell30 m5 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell31 m6 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell32 m6 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell33 m6 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell34 m6 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell35 m6 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell36 m7 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell37 m7 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell38 m7 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell39 m7 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell40 m7 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell41 m8 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell42 m8 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell43 m8 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell44 m8 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell45 m8 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell46 m9 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell47 m9 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell48 m9 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell1 m0 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell2 m0 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell3 m0 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell4 m0 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell5 m0 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell6 m1 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell7 m1 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell8 m1 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell9 m1 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell10 m1 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell11 m2 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell12 m2 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell13 m2 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell14 m2 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell15 m2 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell16 m3 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell17 m3 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell18 m3 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell19 m3 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell20 m3 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell21 m4 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell22 m4 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell23 m4 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell24 m4 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell25 m4 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell26 m5 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell27 m5 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell28 m5 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell29 m5 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell30 m5 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell31 m6 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell32 m6 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell33 m6 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell34 m6 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell35 m6 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell36 m7 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell37 m7 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell38 m7 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell39 m7 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell40 m7 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell41 m8 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell42 m8 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell43 m8 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell44 m8 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell45 m8 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell46 m9 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell47 m9 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell48 m9 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
 
 BO_ 412 TsacCellboard6VoltageInfo: 6 Cellboard6
- SG_ total : 0|14@1+ (0.005,0) [48|108] "V"  Vector__XXX
- SG_ average : 14|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ min : 23|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ max : 32|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ total : 0|14@1+ (0.005,48) [48|108] "V"  Vector__XXX
+ SG_ average : 14|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ min : 23|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ max : 32|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
 
 BO_ 820 TsacCellboard2Flash: 8 Cellboard2
  SG_ mainboardTx : 0|64@1+ (1,0) [0|18446744073709551615] "U"  Vector__XXX
@@ -406,11 +406,11 @@ BO_ 1647 TsacCellboard2LibcanVersionInfo: 8 Cellboard2
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
 BO_ 1239 TsacCellboard2BalancingTemperatu: 7 Cellboard2
- SG_ dischargeResistor1 : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor2 : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor3 : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor4 : 33|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor5 : 44|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor1 : 0|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor2 : 11|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor3 : 22|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor4 : 33|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor5 : 44|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
 
 BO_ 1240 TsacCellboard2Balancing: 3 Cellboard2
  SG_ cell1 : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
@@ -468,92 +468,92 @@ BO_ 1241 TsacCellboard2Fsm: 1 Cellboard2
 
 BO_ 1242 TsacCellboard2Voltage: 8 TsacMainboard
  SG_ group M : 0|3@1+ (1,0) [0|5] "U"  Vector__XXX
- SG_ cell1 m0 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell2 m0 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell3 m0 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell4 m0 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell5 m0 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell6 m0 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell7 m1 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell8 m1 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell9 m1 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell10 m1 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell11 m1 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell12 m1 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell13 m2 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell14 m2 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell15 m2 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell16 m2 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell17 m2 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell18 m2 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell19 m3 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell20 m3 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell21 m3 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell22 m3 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell23 m3 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell24 m3 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell1 m0 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell2 m0 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell3 m0 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell4 m0 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell5 m0 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell6 m0 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell7 m1 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell8 m1 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell9 m1 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell10 m1 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell11 m1 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell12 m1 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell13 m2 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell14 m2 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell15 m2 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell16 m2 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell17 m2 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell18 m2 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell19 m3 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell20 m3 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell21 m3 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell22 m3 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell23 m3 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell24 m3 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
 
 BO_ 1243 TsacCellboard2TemperatureInfo: 5 Cellboard2
- SG_ min : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ max : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ average : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ min : 0|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ max : 11|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ average : 22|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
 
 BO_ 1244 TsacCellboard2Temperature: 8 Cellboard2
  SG_ group M : 0|3@1+ (1,0) [0|4] "U"  Vector__XXX
- SG_ cell1 m0 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell2 m0 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell3 m0 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell4 m0 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell5 m0 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell6 m1 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell7 m1 : 14|11@1+ (0.1,0) [-50|126] "degC"  Vector__XXX
- SG_ cell8 m1 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell9 m1 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell10 m1 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell11 m2 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell12 m2 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell13 m2 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell14 m2 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell15 m2 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell16 m3 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell17 m3 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell18 m3 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell19 m3 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell20 m3 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell21 m4 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell22 m4 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell23 m4 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell24 m4 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell25 m4 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell26 m5 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell27 m5 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell28 m5 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell29 m5 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell30 m5 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell31 m6 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell32 m6 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell33 m6 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell34 m6 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell35 m6 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell36 m7 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell37 m7 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell38 m7 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell39 m7 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell40 m7 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell41 m8 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell42 m8 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell43 m8 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell44 m8 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell45 m8 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell46 m9 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell47 m9 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell48 m9 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell1 m0 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell2 m0 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell3 m0 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell4 m0 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell5 m0 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell6 m1 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell7 m1 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell8 m1 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell9 m1 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell10 m1 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell11 m2 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell12 m2 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell13 m2 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell14 m2 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell15 m2 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell16 m3 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell17 m3 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell18 m3 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell19 m3 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell20 m3 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell21 m4 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell22 m4 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell23 m4 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell24 m4 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell25 m4 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell26 m5 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell27 m5 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell28 m5 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell29 m5 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell30 m5 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell31 m6 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell32 m6 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell33 m6 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell34 m6 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell35 m6 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell36 m7 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell37 m7 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell38 m7 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell39 m7 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell40 m7 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell41 m8 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell42 m8 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell43 m8 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell44 m8 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell45 m8 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell46 m9 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell47 m9 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell48 m9 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
 
 BO_ 414 TsacCellboard2VoltageInfo: 6 Cellboard2
- SG_ total : 0|14@1+ (0.005,0) [48|108] "V"  Vector__XXX
- SG_ average : 14|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ min : 23|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ max : 32|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ total : 0|14@1+ (0.005,48) [48|108] "V"  Vector__XXX
+ SG_ average : 14|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ min : 23|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ max : 32|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
 
 BO_ 821 TsacCellboard3Flash: 8 Cellboard3
  SG_ mainboardTx : 0|64@1+ (1,0) [0|18446744073709551615] "U"  Vector__XXX
@@ -579,11 +579,11 @@ BO_ 1651 TsacCellboard3LibcanVersionInfo: 8 Cellboard3
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
 BO_ 1245 TsacCellboard3BalancingTemperatu: 7 Cellboard3
- SG_ dischargeResistor1 : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor2 : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor3 : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor4 : 33|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor5 : 44|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor1 : 0|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor2 : 11|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor3 : 22|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor4 : 33|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor5 : 44|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
 
 BO_ 1246 TsacCellboard3Balancing: 3 Cellboard3
  SG_ cell1 : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
@@ -641,92 +641,92 @@ BO_ 1247 TsacCellboard3Fsm: 1 Cellboard3
 
 BO_ 1248 TsacCellboard3Voltage: 8 TsacMainboard
  SG_ group M : 0|3@1+ (1,0) [0|5] "U"  Vector__XXX
- SG_ cell1 m0 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell2 m0 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell3 m0 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell4 m0 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell5 m0 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell6 m0 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell7 m1 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell8 m1 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell9 m1 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell10 m1 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell11 m1 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell12 m1 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell13 m2 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell14 m2 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell15 m2 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell16 m2 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell17 m2 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell18 m2 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell19 m3 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell20 m3 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell21 m3 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell22 m3 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell23 m3 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell24 m3 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell1 m0 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell2 m0 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell3 m0 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell4 m0 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell5 m0 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell6 m0 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell7 m1 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell8 m1 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell9 m1 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell10 m1 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell11 m1 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell12 m1 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell13 m2 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell14 m2 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell15 m2 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell16 m2 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell17 m2 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell18 m2 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell19 m3 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell20 m3 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell21 m3 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell22 m3 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell23 m3 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell24 m3 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
 
 BO_ 1249 TsacCellboard3TemperatureInfo: 5 Cellboard3
- SG_ min : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ max : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ average : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ min : 0|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ max : 11|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ average : 22|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
 
 BO_ 1250 TsacCellboard3Temperature: 8 Cellboard3
  SG_ group M : 0|3@1+ (1,0) [0|4] "U"  Vector__XXX
- SG_ cell1 m0 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell2 m0 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell3 m0 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell4 m0 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell5 m0 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell6 m1 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell7 m1 : 14|11@1+ (0.1,0) [-50|126] "degC"  Vector__XXX
- SG_ cell8 m1 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell9 m1 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell10 m1 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell11 m2 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell12 m2 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell13 m2 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell14 m2 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell15 m2 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell16 m3 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell17 m3 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell18 m3 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell19 m3 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell20 m3 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell21 m4 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell22 m4 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell23 m4 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell24 m4 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell25 m4 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell26 m5 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell27 m5 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell28 m5 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell29 m5 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell30 m5 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell31 m6 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell32 m6 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell33 m6 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell34 m6 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell35 m6 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell36 m7 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell37 m7 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell38 m7 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell39 m7 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell40 m7 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell41 m8 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell42 m8 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell43 m8 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell44 m8 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell45 m8 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell46 m9 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell47 m9 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell48 m9 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell1 m0 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell2 m0 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell3 m0 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell4 m0 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell5 m0 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell6 m1 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell7 m1 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell8 m1 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell9 m1 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell10 m1 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell11 m2 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell12 m2 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell13 m2 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell14 m2 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell15 m2 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell16 m3 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell17 m3 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell18 m3 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell19 m3 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell20 m3 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell21 m4 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell22 m4 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell23 m4 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell24 m4 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell25 m4 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell26 m5 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell27 m5 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell28 m5 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell29 m5 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell30 m5 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell31 m6 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell32 m6 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell33 m6 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell34 m6 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell35 m6 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell36 m7 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell37 m7 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell38 m7 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell39 m7 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell40 m7 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell41 m8 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell42 m8 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell43 m8 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell44 m8 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell45 m8 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell46 m9 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell47 m9 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell48 m9 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
 
 BO_ 416 TsacCellboard3VoltageInfo: 6 Cellboard3
- SG_ total : 0|14@1+ (0.005,0) [48|108] "V"  Vector__XXX
- SG_ average : 14|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ min : 23|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ max : 32|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ total : 0|14@1+ (0.005,48) [48|108] "V"  Vector__XXX
+ SG_ average : 14|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ min : 23|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ max : 32|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
 
 BO_ 1041 IvtMessageCommand: 8 CurrentSensor
  SG_ muxId M : 7|8@0+ (1,0) [0|255] "U"  Vector__XXX
@@ -919,11 +919,11 @@ BO_ 1655 TsacCellboard4LibcanVersionInfo: 8 Cellboard4
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
 BO_ 1251 TsacCellboard4BalancingTemperatu: 7 Cellboard4
- SG_ dischargeResistor1 : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor2 : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor3 : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor4 : 33|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor5 : 44|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor1 : 0|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor2 : 11|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor3 : 22|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor4 : 33|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor5 : 44|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
 
 BO_ 1252 TsacCellboard4Balancing: 3 Cellboard4
  SG_ cell1 : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
@@ -981,92 +981,92 @@ BO_ 1253 TsacCellboard4Fsm: 1 Cellboard4
 
 BO_ 1254 TsacCellboard4Voltage: 8 TsacMainboard
  SG_ group M : 0|3@1+ (1,0) [0|5] "U"  Vector__XXX
- SG_ cell1 m0 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell2 m0 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell3 m0 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell4 m0 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell5 m0 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell6 m0 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell7 m1 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell8 m1 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell9 m1 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell10 m1 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell11 m1 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell12 m1 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell13 m2 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell14 m2 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell15 m2 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell16 m2 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell17 m2 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell18 m2 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell19 m3 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell20 m3 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell21 m3 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell22 m3 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell23 m3 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell24 m3 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell1 m0 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell2 m0 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell3 m0 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell4 m0 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell5 m0 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell6 m0 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell7 m1 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell8 m1 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell9 m1 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell10 m1 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell11 m1 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell12 m1 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell13 m2 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell14 m2 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell15 m2 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell16 m2 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell17 m2 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell18 m2 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell19 m3 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell20 m3 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell21 m3 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell22 m3 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell23 m3 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell24 m3 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
 
 BO_ 1255 TsacCellboard4TemperatureInfo: 5 Cellboard4
- SG_ min : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ max : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ average : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ min : 0|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ max : 11|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ average : 22|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
 
 BO_ 1256 TsacCellboard4Temperature: 8 Cellboard4
  SG_ group M : 0|3@1+ (1,0) [0|4] "U"  Vector__XXX
- SG_ cell1 m0 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell2 m0 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell3 m0 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell4 m0 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell5 m0 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell6 m1 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell7 m1 : 14|11@1+ (0.1,0) [-50|126] "degC"  Vector__XXX
- SG_ cell8 m1 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell9 m1 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell10 m1 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell11 m2 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell12 m2 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell13 m2 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell14 m2 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell15 m2 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell16 m3 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell17 m3 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell18 m3 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell19 m3 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell20 m3 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell21 m4 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell22 m4 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell23 m4 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell24 m4 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell25 m4 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell26 m5 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell27 m5 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell28 m5 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell29 m5 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell30 m5 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell31 m6 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell32 m6 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell33 m6 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell34 m6 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell35 m6 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell36 m7 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell37 m7 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell38 m7 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell39 m7 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell40 m7 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell41 m8 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell42 m8 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell43 m8 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell44 m8 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell45 m8 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell46 m9 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell47 m9 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell48 m9 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell1 m0 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell2 m0 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell3 m0 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell4 m0 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell5 m0 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell6 m1 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell7 m1 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell8 m1 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell9 m1 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell10 m1 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell11 m2 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell12 m2 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell13 m2 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell14 m2 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell15 m2 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell16 m3 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell17 m3 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell18 m3 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell19 m3 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell20 m3 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell21 m4 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell22 m4 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell23 m4 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell24 m4 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell25 m4 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell26 m5 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell27 m5 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell28 m5 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell29 m5 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell30 m5 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell31 m6 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell32 m6 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell33 m6 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell34 m6 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell35 m6 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell36 m7 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell37 m7 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell38 m7 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell39 m7 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell40 m7 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell41 m8 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell42 m8 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell43 m8 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell44 m8 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell45 m8 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell46 m9 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell47 m9 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell48 m9 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
 
 BO_ 418 TsacCellboard4VoltageInfo: 6 Cellboard4
- SG_ total : 0|14@1+ (0.005,0) [48|108] "V"  Vector__XXX
- SG_ average : 14|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ min : 23|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ max : 32|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ total : 0|14@1+ (0.005,48) [48|108] "V"  Vector__XXX
+ SG_ average : 14|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ min : 23|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ max : 32|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
 
 BO_ 823 TsacMainboardFlashSet: 1 Mainboard
  SG_ start : 0|1@1+ (1,0) [0|0] "bool"  Vector__XXX
@@ -1091,8 +1091,8 @@ BO_ 829 TsacMainboardFlashCellboard6: 8 Mainboard
 
 BO_ 830 TsacMainboardBalancingSet: 3 Mainboard
  SG_ start : 0|1@1+ (1,0) [0|0] "bool"  Vector__XXX
- SG_ target : 1|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ threshold : 10|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ target : 1|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ threshold : 10|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
 
 BO_ 831 TsacCellboard5Flash: 8 Cellboard5
  SG_ mainboardTx : 0|64@1+ (1,0) [0|18446744073709551615] "U"  Vector__XXX
@@ -1118,11 +1118,11 @@ BO_ 1659 TsacCellboard5LibcanVersionInfo: 8 Cellboard5
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
 BO_ 1257 TsacCellboard5BalancingTemperatu: 7 Cellboard5
- SG_ dischargeResistor1 : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor2 : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor3 : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor4 : 33|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ dischargeResistor5 : 44|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor1 : 0|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor2 : 11|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor3 : 22|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor4 : 33|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ dischargeResistor5 : 44|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
 
 BO_ 1258 TsacCellboard5Balancing: 3 Cellboard5
  SG_ cell1 : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
@@ -1180,92 +1180,92 @@ BO_ 1259 TsacCellboard5Fsm: 1 Cellboard5
 
 BO_ 1260 TsacCellboard5Voltage: 8 TsacMainboard
  SG_ group M : 0|3@1+ (1,0) [0|5] "U"  Vector__XXX
- SG_ cell1 m0 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell2 m0 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell3 m0 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell4 m0 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell5 m0 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell6 m0 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell7 m1 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell8 m1 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell9 m1 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell10 m1 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell11 m1 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell12 m1 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell13 m2 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell14 m2 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell15 m2 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell16 m2 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell17 m2 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell18 m2 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell19 m3 : 3|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell20 m3 : 12|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell21 m3 : 21|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell22 m3 : 30|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell23 m3 : 39|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ cell24 m3 : 48|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ cell1 m0 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell2 m0 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell3 m0 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell4 m0 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell5 m0 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell6 m0 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell7 m1 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell8 m1 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell9 m1 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell10 m1 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell11 m1 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell12 m1 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell13 m2 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell14 m2 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell15 m2 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell16 m2 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell17 m2 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell18 m2 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell19 m3 : 3|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell20 m3 : 12|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell21 m3 : 21|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell22 m3 : 30|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell23 m3 : 39|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ cell24 m3 : 48|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
 
 BO_ 1261 TsacCellboard5TemperatureInfo: 5 Cellboard5
- SG_ min : 0|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ max : 11|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ average : 22|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ min : 0|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ max : 11|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ average : 22|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
 
 BO_ 1262 TsacCellboard5Temperature: 8 Cellboard5
  SG_ group M : 0|3@1+ (1,0) [0|4] "U"  Vector__XXX
- SG_ cell1 m0 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell2 m0 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell3 m0 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell4 m0 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell5 m0 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell6 m1 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell7 m1 : 14|11@1+ (0.1,0) [-50|126] "degC"  Vector__XXX
- SG_ cell8 m1 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell9 m1 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell10 m1 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell11 m2 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell12 m2 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell13 m2 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell14 m2 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell15 m2 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell16 m3 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell17 m3 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell18 m3 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell19 m3 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell20 m3 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell21 m4 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell22 m4 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell23 m4 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell24 m4 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell25 m4 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell26 m5 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell27 m5 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell28 m5 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell29 m5 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell30 m5 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell31 m6 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell32 m6 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell33 m6 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell34 m6 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell35 m6 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell36 m7 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell37 m7 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell38 m7 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell39 m7 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell40 m7 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell41 m8 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell42 m8 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell43 m8 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell44 m8 : 36|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell45 m8 : 47|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell46 m9 : 3|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell47 m9 : 14|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
- SG_ cell48 m9 : 25|11@1+ (0.1,0) [-50|125] "degC"  Vector__XXX
+ SG_ cell1 m0 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell2 m0 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell3 m0 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell4 m0 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell5 m0 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell6 m1 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell7 m1 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell8 m1 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell9 m1 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell10 m1 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell11 m2 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell12 m2 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell13 m2 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell14 m2 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell15 m2 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell16 m3 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell17 m3 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell18 m3 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell19 m3 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell20 m3 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell21 m4 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell22 m4 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell23 m4 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell24 m4 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell25 m4 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell26 m5 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell27 m5 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell28 m5 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell29 m5 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell30 m5 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell31 m6 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell32 m6 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell33 m6 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell34 m6 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell35 m6 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell36 m7 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell37 m7 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell38 m7 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell39 m7 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell40 m7 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell41 m8 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell42 m8 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell43 m8 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell44 m8 : 36|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell45 m8 : 47|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell46 m9 : 3|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell47 m9 : 14|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ cell48 m9 : 25|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
 
 BO_ 420 TsacCellboard5VoltageInfo: 6 Cellboard5
- SG_ total : 0|14@1+ (0.005,0) [48|108] "V"  Vector__XXX
- SG_ average : 14|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ min : 23|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
- SG_ max : 32|9@1+ (0.005,0) [2|4.5] "V"  Vector__XXX
+ SG_ total : 0|14@1+ (0.005,48) [48|108] "V"  Vector__XXX
+ SG_ average : 14|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ min : 23|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ max : 32|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
 
 
 
