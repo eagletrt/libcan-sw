@@ -614,9 +614,8 @@
         {
           "name": "threshold",
           "scale": 0.005,
-          "min": 2,
-          "offset": 2,
-          "max": 4.5,
+          "min": 0,
+          "max": 0.2,
           "unit": "V",
           "attributes": [
             {
