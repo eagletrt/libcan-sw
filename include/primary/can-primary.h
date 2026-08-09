@@ -444,7 +444,7 @@ constexpr uint8_t can_primary_byte_size_bestlap = 4U;
 constexpr uint8_t can_primary_byte_size_lastlap = 3U;
 constexpr uint8_t can_primary_byte_size_laps = 3U;
 constexpr uint8_t can_primary_byte_size_curvilinearcoordinates = 4U;
-constexpr uint8_t can_primary_byte_size_raspberrybalancingset = 3U;
+constexpr uint8_t can_primary_byte_size_raspberrybalancingset = 2U;
 constexpr uint8_t can_primary_byte_size_controlsversion = 6U;
 constexpr uint8_t can_primary_byte_size_controlsversioninfo = 8U;
 constexpr uint8_t can_primary_byte_size_controlslibcanversion = 6U;
@@ -8518,7 +8518,7 @@ struct CAN_PACKING CanPrimaryRaspberrybalancingset {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 2.0
+ *  Scale: 0.005, Offset: 0.0
  */
     float threshold;
 #ifdef LIBCAN_TIMESTAMP

@@ -894,7 +894,7 @@
 #define BMS_NETWORK_TEST_TSACMAINBOARDFLASHCELLBOARD6_TX_MIN (BMS_NETWORK_TEST_UINT64_ZERO)
 #define BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_START_MIN (BMS_NETWORK_TEST_UINT8_ZERO)
 #define BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_TARGET_MIN (2.0f)
-#define BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_THRESHOLD_MIN (2.0f)
+#define BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_THRESHOLD_MIN (BMS_NETWORK_TEST_FLOAT_ZERO)
 #define BMS_NETWORK_TEST_TSACCELLBOARD5FLASH_MAINBOARDTX_MIN (BMS_NETWORK_TEST_UINT64_ZERO)
 #define BMS_NETWORK_TEST_TSACCELLBOARD5VERSION_MAJOR_MIN (BMS_NETWORK_TEST_UINT16_ZERO)
 #define BMS_NETWORK_TEST_TSACCELLBOARD5VERSION_MINOR_MIN (BMS_NETWORK_TEST_UINT16_ZERO)
@@ -1918,7 +1918,7 @@
 #define BMS_NETWORK_TEST_TSACMAINBOARDFLASHCELLBOARD6_TX_MAX (static_cast<uint64_t>(18446744073709551615u))
 #define BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_START_MAX (BMS_NETWORK_TEST_UINT8_ZERO)
 #define BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_TARGET_MAX (4.5f)
-#define BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_THRESHOLD_MAX (4.5f)
+#define BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_THRESHOLD_MAX (0.2f)
 #define BMS_NETWORK_TEST_TSACCELLBOARD5FLASH_MAINBOARDTX_MAX (static_cast<uint64_t>(18446744073709551615u))
 #define BMS_NETWORK_TEST_TSACCELLBOARD5VERSION_MAJOR_MAX (static_cast<uint16_t>(65535))
 #define BMS_NETWORK_TEST_TSACCELLBOARD5VERSION_MINOR_MAX (static_cast<uint16_t>(65535))
@@ -17078,21 +17078,9 @@ TEST(BmsNetworkTestEncodeDecodeTest,
                 BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_THRESHOLD_TOLERANCE);
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
-     TsacmainboardbalancingsetThresholdEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_tsacmainboardbalancingset_threshold_decode(prv_tsacmainboardbalancingset_threshold_encode(BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_THRESHOLD_MIN - 0.005f)),
-                BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_THRESHOLD_MIN,
-                BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_THRESHOLD_TOLERANCE);
-}
-TEST(BmsNetworkTestEncodeDecodeTest,
      TsacmainboardbalancingsetThresholdEncodeDecodeOverflowTest) {
     EXPECT_NEAR(prv_tsacmainboardbalancingset_threshold_decode(prv_tsacmainboardbalancingset_threshold_encode(BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_THRESHOLD_MAX + 0.005f)),
                 BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_THRESHOLD_MAX,
-                BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_THRESHOLD_TOLERANCE);
-}
-TEST(BmsNetworkTestEncodeDecodeTest,
-     TsacmainboardbalancingsetThresholdEncodeDecodeMiddleValueTest) {
-    EXPECT_NEAR(prv_tsacmainboardbalancingset_threshold_decode(prv_tsacmainboardbalancingset_threshold_encode(3.25f)),
-                3.25f,
                 BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_THRESHOLD_TOLERANCE);
 }
 TEST(BmsNetworkTestEncodeDecodeTest,
@@ -29012,7 +29000,7 @@ TEST(BmsNetworkTestSerializeDeserializeTest,
     u1->tsacmainboardbalancingset.threshold =
         BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_THRESHOLD_MIN;
 
-    uint8_t *dst_p = new uint8_t[3];
+    uint8_t *dst_p = new uint8_t[2];
     (void)can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_TSACMAINBOARDBALANCINGSET, u1, dst_p);
 
     CanBmsMessages *u2 = new CanBmsMessages;
@@ -29040,7 +29028,7 @@ TEST(BmsNetworkTestSerializeDeserializeTest,
     u1->tsacmainboardbalancingset.threshold =
         BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_THRESHOLD_MAX;
 
-    uint8_t *dst_p = new uint8_t[3];
+    uint8_t *dst_p = new uint8_t[2];
     (void)can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_TSACMAINBOARDBALANCINGSET, u1, dst_p);
 
     CanBmsMessages *u2 = new CanBmsMessages;
@@ -29063,10 +29051,8 @@ TEST(BmsNetworkTestSerializeDeserializeTest,
     CanBmsMessages *u1 = new CanBmsMessages;
     u1->tsacmainboardbalancingset.target =
         BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_TARGET_MIN - 0.005f;
-    u1->tsacmainboardbalancingset.threshold =
-        BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_THRESHOLD_MIN - 0.005f;
 
-    uint8_t *dst_p = new uint8_t[3];
+    uint8_t *dst_p = new uint8_t[2];
     (void)can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_TSACMAINBOARDBALANCINGSET, u1, dst_p);
 
     CanBmsMessages *u2 = new CanBmsMessages;
@@ -29074,9 +29060,6 @@ TEST(BmsNetworkTestSerializeDeserializeTest,
     EXPECT_NEAR(u2->tsacmainboardbalancingset.target,
                 BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_TARGET_MIN,
                 BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_TARGET_TOLERANCE);
-    EXPECT_NEAR(u2->tsacmainboardbalancingset.threshold,
-                BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_THRESHOLD_MIN,
-                BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_THRESHOLD_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -29090,7 +29073,7 @@ TEST(BmsNetworkTestSerializeDeserializeTest,
     u1->tsacmainboardbalancingset.threshold =
         BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_THRESHOLD_MAX + 0.005f;
 
-    uint8_t *dst_p = new uint8_t[3];
+    uint8_t *dst_p = new uint8_t[2];
     (void)can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_TSACMAINBOARDBALANCINGSET, u1, dst_p);
 
     CanBmsMessages *u2 = new CanBmsMessages;
@@ -29110,9 +29093,8 @@ TEST(BmsNetworkTestSerializeDeserializeTest,
      TsacmainboardbalancingsetMiddleValueTest) {
     CanBmsMessages *u1 = new CanBmsMessages;
     u1->tsacmainboardbalancingset.target = 3.25f;
-    u1->tsacmainboardbalancingset.threshold = 3.25f;
 
-    uint8_t *dst_p = new uint8_t[3];
+    uint8_t *dst_p = new uint8_t[2];
     (void)can_bms_api_serialize_from_index(CAN_BMS_MESSAGE_INDEX_TSACMAINBOARDBALANCINGSET, u1, dst_p);
 
     CanBmsMessages *u2 = new CanBmsMessages;
@@ -29120,9 +29102,6 @@ TEST(BmsNetworkTestSerializeDeserializeTest,
     EXPECT_NEAR(u1->tsacmainboardbalancingset.target,
                 u2->tsacmainboardbalancingset.target,
                 BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_TARGET_TOLERANCE);
-    EXPECT_NEAR(u1->tsacmainboardbalancingset.threshold,
-                u2->tsacmainboardbalancingset.threshold,
-                BMS_NETWORK_TEST_TSACMAINBOARDBALANCINGSET_THRESHOLD_TOLERANCE);
 
     delete u2;
     delete[] dst_p;

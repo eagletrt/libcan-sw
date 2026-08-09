@@ -437,10 +437,10 @@ BO_ 1261 CurvilinearCoordinates: 4 Raspberry
  SG_ s : 0|18@1+ (0.01,0) [0|2000] "m"  Vector__XXX
  SG_ n : 18|13@1+ (0.01,-25) [-25|25] "m"  Vector__XXX
 
-BO_ 820 RaspberryBalancingSet: 3 Raspberry
+BO_ 820 RaspberryBalancingSet: 2 Raspberry
  SG_ start : 0|1@1+ (1,0) [0|0] "bool"  Vector__XXX
  SG_ target : 1|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
- SG_ threshold : 10|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ threshold : 10|6@1+ (0.005,0) [0|0.2] "V"  Vector__XXX
 
 BO_ 1673 ControlsVersion: 6 Raspberry
  SG_ major : 0|16@1+ (1,0) [0|65535] "U"  Vector__XXX

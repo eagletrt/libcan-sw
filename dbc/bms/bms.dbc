@@ -1089,10 +1089,10 @@ BO_ 828 TsacMainboardFlashCellboard5: 8 Mainboard
 BO_ 829 TsacMainboardFlashCellboard6: 8 Mainboard
  SG_ tx : 0|64@1+ (1,0) [0|18446744073709551615] "U"  Vector__XXX
 
-BO_ 830 TsacMainboardBalancingSet: 3 Mainboard
+BO_ 830 TsacMainboardBalancingSet: 2 Mainboard
  SG_ start : 0|1@1+ (1,0) [0|0] "bool"  Vector__XXX
  SG_ target : 1|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
- SG_ threshold : 10|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
+ SG_ threshold : 10|6@1+ (0.005,0) [0|0.2] "V"  Vector__XXX
 
 BO_ 831 TsacCellboard5Flash: 8 Cellboard5
  SG_ mainboardTx : 0|64@1+ (1,0) [0|18446744073709551615] "U"  Vector__XXX

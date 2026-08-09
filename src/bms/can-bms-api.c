@@ -5184,13 +5184,13 @@ prv_tsacmainboardbalancingset_target_encode(float value) {
 /*!
  * \brief Encode threshold signal from TsacMainboardBalancingSet message
  * \param[in] value Floating point value to encode
- * \return Encoded value as uint16_t
+ * \return Encoded value as uint8_t
  */
 [[nodiscard]]
-EAGLETRT_STATIC_INLINE uint16_t
+EAGLETRT_STATIC_INLINE uint8_t
 prv_tsacmainboardbalancingset_threshold_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 0.2f);
+    return (uint8_t)roundf(clamped / 0.005f);
 }
 /*!
  * \brief Encode dischargeResistor1 signal from TsacCellboard5BalancingTemperature message
@@ -10756,13 +10756,13 @@ prv_tsacmainboardbalancingset_target_decode(uint16_t raw) {
 
 /*!
  * \brief Decode threshold signal from TsacMainboardBalancingSet message
- * \param[in] value Encoded value as uint16_t
+ * \param[in] value Encoded value as uint8_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_tsacmainboardbalancingset_threshold_decode(uint16_t raw) {
-    return (float)raw * 0.005f + (2.0f);
+prv_tsacmainboardbalancingset_threshold_decode(uint8_t raw) {
+    return (float)raw * 0.005f;
 }
 
 /*!
@@ -14684,14 +14684,13 @@ int can_bms_api_serialize_from_id(
 
         case CAN_BMS_MESSAGE_FRAME_ID_TSACMAINBOARDBALANCINGSET: {
             uint16_t target = prv_tsacmainboardbalancingset_target_encode(data->tsacmainboardbalancingset.target);
-            uint16_t threshold = prv_tsacmainboardbalancingset_threshold_encode(data->tsacmainboardbalancingset.threshold);
+            uint8_t threshold = prv_tsacmainboardbalancingset_threshold_encode(data->tsacmainboardbalancingset.threshold);
 
-            memset(dst_p, 0, 3);
+            memset(dst_p, 0, 2);
             dst_p[0] |= int_pack_left_shift_u8(data->tsacmainboardbalancingset.start, 0u, 0x01U);
             dst_p[0] |= int_pack_left_shift_u16(target, 1U, 0xfeU);
             dst_p[1] |= int_pack_right_shift_u16(target, 7U, 0x03U);
-            dst_p[1] |= int_pack_left_shift_u16(threshold, 2U, 0xfcU);
-            dst_p[2] |= int_pack_right_shift_u16(threshold, 6U, 0x07U);
+            dst_p[1] |= int_pack_left_shift_u8(threshold, 2U, 0xfcU);
             return can_bms_byte_size_tsacmainboardbalancingset;
         }
 
@@ -18661,9 +18660,8 @@ int can_bms_api_deserialize_from_id(
             target_raw |= int_unpack_right_shift_u16(data[0], 1U, 0xfeU);
             target_raw |= int_unpack_left_shift_u16(data[1], 7U, 0x03U);
             dst_p->tsacmainboardbalancingset.target = prv_tsacmainboardbalancingset_target_decode(target_raw);
-            uint16_t threshold_raw = {};
-            threshold_raw |= int_unpack_right_shift_u16(data[1], 2U, 0xfcU);
-            threshold_raw |= int_unpack_left_shift_u16(data[2], 6U, 0x07U);
+            uint8_t threshold_raw = {};
+            threshold_raw |= int_unpack_right_shift_u8(data[1], 2U, 0xfcU);
             dst_p->tsacmainboardbalancingset.threshold = prv_tsacmainboardbalancingset_threshold_decode(threshold_raw);
 #ifdef LIBCAN_TIMESTAMP
             dst_p->tsacmainboardbalancingset.timestamp = timestamp;

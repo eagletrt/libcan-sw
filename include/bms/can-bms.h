@@ -312,7 +312,7 @@ constexpr uint8_t can_bms_byte_size_tsacmainboardflashcellboard3 = 8U;
 constexpr uint8_t can_bms_byte_size_tsacmainboardflashcellboard4 = 8U;
 constexpr uint8_t can_bms_byte_size_tsacmainboardflashcellboard5 = 8U;
 constexpr uint8_t can_bms_byte_size_tsacmainboardflashcellboard6 = 8U;
-constexpr uint8_t can_bms_byte_size_tsacmainboardbalancingset = 3U;
+constexpr uint8_t can_bms_byte_size_tsacmainboardbalancingset = 2U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard5flash = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard5version = 6U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard5versioninfo = 8U;
@@ -10916,7 +10916,7 @@ struct CAN_PACKING CanBmsTsacmainboardbalancingset {
  *
  * \details None [V]
  *
- *  Scale: 0.005, Offset: 2.0
+ *  Scale: 0.005, Offset: 0.0
  */
     float threshold;
 #ifdef LIBCAN_TIMESTAMP

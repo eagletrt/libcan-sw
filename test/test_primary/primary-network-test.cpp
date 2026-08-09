@@ -257,7 +257,7 @@
 #define PRIMARY_NETWORK_TEST_CURVILINEARCOORDINATES_N_MIN (-25.0f)
 #define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_START_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MIN (2.0f)
+#define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
 #define PRIMARY_NETWORK_TEST_CONTROLSVERSION_MAJOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
 #define PRIMARY_NETWORK_TEST_CONTROLSVERSION_MINOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
 #define PRIMARY_NETWORK_TEST_CONTROLSVERSION_PATCH_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
@@ -1452,7 +1452,7 @@
 #define PRIMARY_NETWORK_TEST_CURVILINEARCOORDINATES_N_MAX (25.0f)
 #define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_START_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MAX (4.5f)
+#define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MAX (0.2f)
 #define PRIMARY_NETWORK_TEST_CONTROLSVERSION_MAJOR_MAX (static_cast<uint16_t>(65535))
 #define PRIMARY_NETWORK_TEST_CONTROLSVERSION_MINOR_MAX (static_cast<uint16_t>(65535))
 #define PRIMARY_NETWORK_TEST_CONTROLSVERSION_PATCH_MAX (static_cast<uint16_t>(65535))
@@ -8529,21 +8529,9 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
                 PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     RaspberrybalancingsetThresholdEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_raspberrybalancingset_threshold_decode(prv_raspberrybalancingset_threshold_encode(PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MIN - 0.005f)),
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MIN,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
      RaspberrybalancingsetThresholdEncodeDecodeOverflowTest) {
     EXPECT_NEAR(prv_raspberrybalancingset_threshold_decode(prv_raspberrybalancingset_threshold_encode(PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MAX + 0.005f)),
                 PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MAX,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     RaspberrybalancingsetThresholdEncodeDecodeMiddleValueTest) {
-    EXPECT_NEAR(prv_raspberrybalancingset_threshold_decode(prv_raspberrybalancingset_threshold_encode(3.25f)),
-                3.25f,
                 PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
@@ -32261,7 +32249,7 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     u1->raspberrybalancingset.threshold =
         PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MIN;
 
-    uint8_t *dst_p = new uint8_t[3];
+    uint8_t *dst_p = new uint8_t[2];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
@@ -32289,7 +32277,7 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     u1->raspberrybalancingset.threshold =
         PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MAX;
 
-    uint8_t *dst_p = new uint8_t[3];
+    uint8_t *dst_p = new uint8_t[2];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
@@ -32312,10 +32300,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->raspberrybalancingset.target =
         PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MIN - 0.005f;
-    u1->raspberrybalancingset.threshold =
-        PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MIN - 0.005f;
 
-    uint8_t *dst_p = new uint8_t[3];
+    uint8_t *dst_p = new uint8_t[2];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
@@ -32323,9 +32309,6 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     EXPECT_NEAR(u2->raspberrybalancingset.target,
                 PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MIN,
                 PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_TOLERANCE);
-    EXPECT_NEAR(u2->raspberrybalancingset.threshold,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MIN,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -32339,7 +32322,7 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     u1->raspberrybalancingset.threshold =
         PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MAX + 0.005f;
 
-    uint8_t *dst_p = new uint8_t[3];
+    uint8_t *dst_p = new uint8_t[2];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
@@ -32359,9 +32342,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
      RaspberrybalancingsetMiddleValueTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->raspberrybalancingset.target = 3.25f;
-    u1->raspberrybalancingset.threshold = 3.25f;
 
-    uint8_t *dst_p = new uint8_t[3];
+    uint8_t *dst_p = new uint8_t[2];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
@@ -32369,9 +32351,6 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     EXPECT_NEAR(u1->raspberrybalancingset.target,
                 u2->raspberrybalancingset.target,
                 PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_TOLERANCE);
-    EXPECT_NEAR(u1->raspberrybalancingset.threshold,
-                u2->raspberrybalancingset.threshold,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
