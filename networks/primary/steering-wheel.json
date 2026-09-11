@@ -26,6 +26,29 @@
           "name": "AUTONOMOUS"
         }
       ]
+    },
+    "CoolingControlSet": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "AUTO"
+        },
+        {
+          "name": "MODE_0"
+        },
+        {
+          "name": "MODE_1"
+        },
+        {
+          "name": "MODE_2"
+        },
+        {
+          "name": "MODE_3"
+        },
+        {
+          "name": "MODE_4"
+        }
+      ]
     }
   },
   "messages": [
@@ -271,7 +294,6 @@
             }
           ]
         }
-
       ]
     },
     {
@@ -439,6 +461,30 @@
             {
               "name": "StandardName",
               "value": "Driver_Ptt_request_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CoolingControlMode",
+      "priority": "action",
+      "sender": "SteeringWheel",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 5000
+        }
+      ],
+      "signals": [
+        {
+          "name": "mode",
+          "type": "CoolingControlSet",
+          "unit": "enum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_CoolingControlMode_enum"
             }
           ]
         }
