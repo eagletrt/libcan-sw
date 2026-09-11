@@ -10,6 +10,23 @@
 #include "primary/can-primary-api.h"
 
 /* START */
+#define IMUANGULARRATE "IMUANGULARRATE"
+
+#define IMUANGULARRATE_X "x"
+#define IMUANGULARRATE_Y "y"
+#define IMUANGULARRATE_Z "z"
+/* END */
+
+/* START */
+#define IMUACCELERATION "IMUACCELERATION"
+
+#define IMUACCELERATION_X "x"
+#define IMUACCELERATION_Y "y"
+#define IMUACCELERATION_Z "z"
+#define IMUACCELERATION_TEMPERATURE "temperature"
+/* END */
+
+/* START */
 #define DASREARFSM "DASREARFSM"
 
 #define DASREARFSM_STATUS "status"
@@ -234,18 +251,18 @@
 /* START */
 #define LVACTEMPERATURE "LVACTEMPERATURE"
 
-#define LVACTEMPERATURE_VOLTAGE1 "voltage1"
-#define LVACTEMPERATURE_VOLTAGE2 "voltage2"
-#define LVACTEMPERATURE_VOLTAGE3 "voltage3"
-#define LVACTEMPERATURE_VOLTAGE4 "voltage4"
-#define LVACTEMPERATURE_VOLTAGE5 "voltage5"
-#define LVACTEMPERATURE_VOLTAGE6 "voltage6"
-#define LVACTEMPERATURE_VOLTAGE7 "voltage7"
-#define LVACTEMPERATURE_VOLTAGE8 "voltage8"
-#define LVACTEMPERATURE_VOLTAGE9 "voltage9"
-#define LVACTEMPERATURE_VOLTAGE10 "voltage10"
-#define LVACTEMPERATURE_VOLTAGE11 "voltage11"
-#define LVACTEMPERATURE_VOLTAGE12 "voltage12"
+#define LVACTEMPERATURE_TEMPERATURE1 "temperature1"
+#define LVACTEMPERATURE_TEMPERATURE2 "temperature2"
+#define LVACTEMPERATURE_TEMPERATURE3 "temperature3"
+#define LVACTEMPERATURE_TEMPERATURE4 "temperature4"
+#define LVACTEMPERATURE_TEMPERATURE5 "temperature5"
+#define LVACTEMPERATURE_TEMPERATURE6 "temperature6"
+#define LVACTEMPERATURE_TEMPERATURE7 "temperature7"
+#define LVACTEMPERATURE_TEMPERATURE8 "temperature8"
+#define LVACTEMPERATURE_TEMPERATURE9 "temperature9"
+#define LVACTEMPERATURE_TEMPERATURE10 "temperature10"
+#define LVACTEMPERATURE_TEMPERATURE11 "temperature11"
+#define LVACTEMPERATURE_TEMPERATURE12 "temperature12"
 #define GROUP "group"
 
 #define LVACTEMPERATURE_GROUP "group"
@@ -2054,23 +2071,6 @@
 #define TSACCELLBOARDERRORC_CELLBOARD6OPENWIRE13 "cellboard6openwire13"
 /* END */
 
-/* START */
-#define IMUACCELERATION "IMUACCELERATION"
-
-#define IMUACCELERATION_X "x"
-#define IMUACCELERATION_Y "y"
-#define IMUACCELERATION_Z "z"
-#define IMUACCELERATION_TEMPERATURE "temperature"
-/* END */
-
-/* START */
-#define IMUANGULARRATE "IMUANGULARRATE"
-
-#define IMUANGULARRATE_X "x"
-#define IMUANGULARRATE_Y "y"
-#define IMUANGULARRATE_Z "z"
-/* END */
-
 /* START CANLIB UNKNOWN */
 #define CANLIB_UNKNOWN "CANLIB_UNKNOWN"
 /* END CANLIB UNKNOWN */
@@ -2169,10 +2169,11 @@
 /* END MUX MESSAGES ID */
 enum primary_types_id {
 
-    e_primary_uint16_t = -4,
+    e_primary_float = -5,
+    e_primary_int16_t,
+    e_primary_uint16_t,
     e_primary_uint32_t,
     e_primary_uint8_t,
-    e_primary_float,
 
     e_primary_dasrearfsm_status,
     e_primary_pipofsm_status,
@@ -2263,6 +2264,7 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
  * @return the number of fields or 0 if the signal is not an enum
 */
 int primary_enum_fields_from_name(const char *msg_name, const char *sgn_name, char **v);
+
 /*!
  * \brief parse enum fiels to a string
  * \param[in] enum value to be parsed 
@@ -2430,6 +2432,70 @@ int primary_tsacmainboardimd_status_enum_to_string(enum CanPrimaryTsacmainboardi
  * \return the written number of bytes, negative value on error
  */
 int primary_tsacmainboardshutdown_imdstatus_enum_to_string(enum CanPrimaryTsacmainboardshutdownImdstatus value, char *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_imuangularrate_to_string(struct CanPrimaryImuangularrate *message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_imuangularrate_to_string_file(struct CanPrimaryImuangularrate *message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_imuangularrate_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_imuangularrate_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_imuacceleration_to_string(struct CanPrimaryImuacceleration *message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_imuacceleration_to_string_file(struct CanPrimaryImuacceleration *message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_imuacceleration_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_imuacceleration_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -7646,70 +7712,6 @@ int primary_tsaccellboarderrorc_fields(char *buffer);
  * \return the written number of bytes, negative value on error
  */
 int primary_tsaccellboarderrorc_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_imuacceleration_to_string(struct CanPrimaryImuacceleration *message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_imuacceleration_to_string_file(struct CanPrimaryImuacceleration *message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_imuacceleration_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_imuacceleration_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_imuangularrate_to_string(struct CanPrimaryImuangularrate *message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_imuangularrate_to_string_file(struct CanPrimaryImuangularrate *message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_imuangularrate_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_imuangularrate_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message id

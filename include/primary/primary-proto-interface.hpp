@@ -10,6 +10,49 @@
 template <NetworkParserCallable CallableT>
 void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT parseFunc, uint64_t resample_us) {
     char buffer[1024];
+    if (pack->imuangularrate_size() != 0) {
+
+        for (int i = 0; i < pack->imuangularrate_size(); i++) {
+            const primary::primary_imuangularrate &currentMessage = pack->imuangularrate(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(IMUANGULARRATE, IMUANGULARRATE_X, static_cast<double>(currentMessage.x()));
+            parseFunc(IMUANGULARRATE, IMUANGULARRATE_Y, static_cast<double>(currentMessage.y()));
+            parseFunc(IMUANGULARRATE, IMUANGULARRATE_Z, static_cast<double>(currentMessage.z()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(IMUANGULARRATE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->imuacceleration_size() != 0) {
+
+        for (int i = 0; i < pack->imuacceleration_size(); i++) {
+            const primary::primary_imuacceleration &currentMessage = pack->imuacceleration(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(IMUACCELERATION, IMUACCELERATION_X, static_cast<double>(currentMessage.x()));
+            parseFunc(IMUACCELERATION, IMUACCELERATION_Y, static_cast<double>(currentMessage.y()));
+            parseFunc(IMUACCELERATION, IMUACCELERATION_Z, static_cast<double>(currentMessage.z()));
+            parseFunc(IMUACCELERATION, IMUACCELERATION_TEMPERATURE, static_cast<double>(currentMessage.temperature()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(IMUACCELERATION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
     if (pack->dasrearfsm_size() != 0) {
 
         for (int i = 0; i < pack->dasrearfsm_size(); i++) {
@@ -603,22 +646,22 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
             switch (currentMessage.group()) {
                 case LVACTEMPERATURE_MUX_ID_0: {
                     const primary::primary_lvactemperature_group_mux_0 &mux_ref = currentMessage.group_mux0();
-                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_VOLTAGE1, static_cast<double>(mux_ref.voltage1()));
-                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_VOLTAGE2, static_cast<double>(mux_ref.voltage2()));
-                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_VOLTAGE3, static_cast<double>(mux_ref.voltage3()));
-                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_VOLTAGE4, static_cast<double>(mux_ref.voltage4()));
-                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_VOLTAGE5, static_cast<double>(mux_ref.voltage5()));
-                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_VOLTAGE6, static_cast<double>(mux_ref.voltage6()));
+                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE1, static_cast<double>(mux_ref.temperature1()));
+                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE2, static_cast<double>(mux_ref.temperature2()));
+                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE3, static_cast<double>(mux_ref.temperature3()));
+                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE4, static_cast<double>(mux_ref.temperature4()));
+                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE5, static_cast<double>(mux_ref.temperature5()));
+                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE6, static_cast<double>(mux_ref.temperature6()));
                     break;
                 }
                 case LVACTEMPERATURE_MUX_ID_1: {
                     const primary::primary_lvactemperature_group_mux_1 &mux_ref = currentMessage.group_mux1();
-                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_VOLTAGE7, static_cast<double>(mux_ref.voltage7()));
-                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_VOLTAGE8, static_cast<double>(mux_ref.voltage8()));
-                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_VOLTAGE9, static_cast<double>(mux_ref.voltage9()));
-                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_VOLTAGE10, static_cast<double>(mux_ref.voltage10()));
-                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_VOLTAGE11, static_cast<double>(mux_ref.voltage11()));
-                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_VOLTAGE12, static_cast<double>(mux_ref.voltage12()));
+                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE7, static_cast<double>(mux_ref.temperature7()));
+                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE8, static_cast<double>(mux_ref.temperature8()));
+                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE9, static_cast<double>(mux_ref.temperature9()));
+                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE10, static_cast<double>(mux_ref.temperature10()));
+                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE11, static_cast<double>(mux_ref.temperature11()));
+                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE12, static_cast<double>(mux_ref.temperature12()));
                     break;
                 }
                 default: {
@@ -4570,49 +4613,6 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(TSACCELLBOARDERRORC, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->imuacceleration_size() != 0) {
-
-        for (int i = 0; i < pack->imuacceleration_size(); i++) {
-            const primary::primary_imuacceleration &currentMessage = pack->imuacceleration(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(IMUACCELERATION, IMUACCELERATION_X, static_cast<double>(currentMessage.x()));
-            parseFunc(IMUACCELERATION, IMUACCELERATION_Y, static_cast<double>(currentMessage.y()));
-            parseFunc(IMUACCELERATION, IMUACCELERATION_Z, static_cast<double>(currentMessage.z()));
-            parseFunc(IMUACCELERATION, IMUACCELERATION_TEMPERATURE, static_cast<double>(currentMessage.temperature()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(IMUACCELERATION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->imuangularrate_size() != 0) {
-
-        for (int i = 0; i < pack->imuangularrate_size(); i++) {
-            const primary::primary_imuangularrate &currentMessage = pack->imuangularrate(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(IMUANGULARRATE, IMUANGULARRATE_X, static_cast<double>(currentMessage.x()));
-            parseFunc(IMUANGULARRATE, IMUANGULARRATE_Y, static_cast<double>(currentMessage.y()));
-            parseFunc(IMUANGULARRATE, IMUANGULARRATE_Z, static_cast<double>(currentMessage.z()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(IMUANGULARRATE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }

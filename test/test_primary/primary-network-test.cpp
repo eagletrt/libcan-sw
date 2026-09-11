@@ -17,6 +17,13 @@
 #define PRIMARY_NETWORK_TEST_INT64_ZERO (static_cast<int64_t>(0))
 #define PRIMARY_NETWORK_TEST_UINT64_ZERO (static_cast<uint64_t>(0))
 
+#define PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MIN (static_cast<int16_t>(-32768))
 #define PRIMARY_NETWORK_TEST_DASREARFSM_STATUS_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_DASREARVERSION_MAJOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
 #define PRIMARY_NETWORK_TEST_DASREARVERSION_MINOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
@@ -104,18 +111,18 @@
 #define PRIMARY_NETWORK_TEST_LVACTEMPERATUREINFO_MIN_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_LVACTEMPERATUREINFO_MAX_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_LVACTEMPERATUREINFO_AVERAGE_MIN (-50.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_MIN (2.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MIN (2.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MIN (2.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MIN (2.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MIN (2.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MIN (2.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN (2.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MIN (2.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MIN (2.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MIN (2.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MIN (2.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN (2.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN (2.0f)
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELFSM_STATUS_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELVERSION_MAJOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELVERSION_MINOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
@@ -1208,14 +1215,14 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARDERRORC_CELLBOARD6OPENWIRE11_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARDERRORC_CELLBOARD6OPENWIRE12_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARDERRORC_CELLBOARD6OPENWIRE13_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
-#define PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MIN (-4.0f)
-#define PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MIN (-4.0f)
-#define PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MIN (-4.0f)
-#define PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MIN (-20.0f)
-#define PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MIN (-250.0f)
-#define PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MIN (-250.0f)
-#define PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MIN (-250.0f)
 
+#define PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MAX (245.0f)
+#define PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MAX (245.0f)
+#define PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MAX (245.0f)
+#define PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MAX (8.0f)
+#define PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MAX (8.0f)
+#define PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MAX (8.0f)
+#define PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MAX (static_cast<int16_t>(32767))
 #define PRIMARY_NETWORK_TEST_DASREARFSM_STATUS_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_DASREARVERSION_MAJOR_MAX (static_cast<uint16_t>(65535))
 #define PRIMARY_NETWORK_TEST_DASREARVERSION_MINOR_MAX (static_cast<uint16_t>(65535))
@@ -1303,18 +1310,18 @@
 #define PRIMARY_NETWORK_TEST_LVACTEMPERATUREINFO_MIN_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_LVACTEMPERATUREINFO_MAX_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_LVACTEMPERATUREINFO_AVERAGE_MAX (125.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_MAX (4.5f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MAX (4.5f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MAX (4.5f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MAX (4.5f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MAX (4.5f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MAX (4.5f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX (4.5f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MAX (4.5f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MAX (4.5f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MAX (4.5f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MAX (4.5f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX (4.5f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX (4.5f)
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELFSM_STATUS_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELVERSION_MAJOR_MAX (static_cast<uint16_t>(65535))
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELVERSION_MINOR_MAX (static_cast<uint16_t>(65535))
@@ -2407,14 +2414,13 @@
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARDERRORC_CELLBOARD6OPENWIRE11_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARDERRORC_CELLBOARD6OPENWIRE12_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_TSACCELLBOARDERRORC_CELLBOARD6OPENWIRE13_MAX (static_cast<uint8_t>(1))
-#define PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MAX (4.0f)
-#define PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MAX (4.0f)
-#define PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MAX (4.0f)
-#define PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MAX (125.0f)
-#define PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MAX (250.0f)
-#define PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MAX (250.0f)
-#define PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MAX (250.0f)
 
+#define PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_TOLERANCE (0.0101f)
+#define PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_TOLERANCE (0.0101f)
+#define PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_TOLERANCE (0.0101f)
+#define PRIMARY_NETWORK_TEST_IMUACCELERATION_X_TOLERANCE (0.0101f)
+#define PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_TOLERANCE (0.0101f)
+#define PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_TOLERANCE (0.0101f)
 #define PRIMARY_NETWORK_TEST_SUSPENSIONREAR_HEAVE_TOLERANCE (0.0101f)
 #define PRIMARY_NETWORK_TEST_SUSPENSIONREAR_ROLL_TOLERANCE (0.0101f)
 #define PRIMARY_NETWORK_TEST_POWERSUPPLY_VOLTAGE_TOLERANCE (0.0303f)
@@ -2461,18 +2467,18 @@
 #define PRIMARY_NETWORK_TEST_LVACTEMPERATUREINFO_MIN_TOLERANCE (0.00505f)
 #define PRIMARY_NETWORK_TEST_LVACTEMPERATUREINFO_MAX_TOLERANCE (0.00505f)
 #define PRIMARY_NETWORK_TEST_LVACTEMPERATUREINFO_AVERAGE_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE (0.00505f)
 #define PRIMARY_NETWORK_TEST_CONTROLMAPSSET_POWER_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_CONTROLMAPSSET_TORQUEVECTORING_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_CONTROLMAPSSET_REGEN_TOLERANCE (0.101f)
@@ -3041,14 +3047,15 @@
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDFEEDBACK_TSALGREEN_TOLERANCE (0.0303f)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDFEEDBACKSHUTDOWN_SDIN_TOLERANCE (0.0303f)
 #define PRIMARY_NETWORK_TEST_TSACMAINBOARDFEEDBACKSHUTDOWN_SDEND_TOLERANCE (0.0303f)
-#define PRIMARY_NETWORK_TEST_IMUACCELERATION_X_TOLERANCE (0.0101f)
-#define PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_TOLERANCE (0.0101f)
-#define PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_TOLERANCE (0.0101f)
-#define PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_TOLERANCE (0.101f)
-#define PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_TOLERANCE (0.101f)
-#define PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_TOLERANCE (0.101f)
-#define PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_TOLERANCE (0.101f)
 
+TEST(PrimaryNetworkTestIdIsValidTest,
+     ImuangularrateIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     ImuaccelerationIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION)));
+}
 TEST(PrimaryNetworkTestIdIsValidTest,
      DasrearfsmIdTest) {
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM)));
@@ -3702,18 +3709,18 @@ TEST(PrimaryNetworkTestIdIsValidTest,
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORC)));
 }
 TEST(PrimaryNetworkTestIdIsValidTest,
-     ImuaccelerationIdTest) {
-    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION)));
-}
-TEST(PrimaryNetworkTestIdIsValidTest,
-     ImuangularrateIdTest) {
-    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE)));
-}
-TEST(PrimaryNetworkTestIdIsValidTest,
      PrimaryNetworkTestInvalidIdTest) {
     EXPECT_FALSE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(PRIMARY_NETWORK_TEST_INVALID)));
 }
 
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     ImuangularrateIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     ImuaccelerationIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION));
+}
 TEST(PrimaryNetworkTestIndexIsValidTest,
      DasrearfsmIndexTest) {
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_DASREARFSM));
@@ -4367,14 +4374,6 @@ TEST(PrimaryNetworkTestIndexIsValidTest,
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARDERRORC));
 }
 TEST(PrimaryNetworkTestIndexIsValidTest,
-     ImuaccelerationIndexTest) {
-    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION));
-}
-TEST(PrimaryNetworkTestIndexIsValidTest,
-     ImuangularrateIndexTest) {
-    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE));
-}
-TEST(PrimaryNetworkTestIndexIsValidTest,
      PrimaryNetworkTestUnderRangeTest) {
     EXPECT_FALSE(can_primary_api_index_is_valid(static_cast<enum CanPrimaryMessageIndex>(PRIMARY_NETWORK_TEST_UNDER_RANGE)));
 }
@@ -4383,6 +4382,16 @@ TEST(PrimaryNetworkTestIndexIsValidTest,
     EXPECT_FALSE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_COUNT));
 }
 
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     ImuangularrateIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE)),
+              CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     ImuaccelerationIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION)),
+              CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION);
+}
 TEST(PrimaryNetworkTestIndexFromIdTest,
      DasrearfsmIdTest) {
     EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM)),
@@ -5199,21 +5208,21 @@ TEST(PrimaryNetworkTestIndexFromIdTest,
               CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARDERRORC);
 }
 TEST(PrimaryNetworkTestIndexFromIdTest,
-     ImuaccelerationIdTest) {
-    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION)),
-              CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION);
-}
-TEST(PrimaryNetworkTestIndexFromIdTest,
-     ImuangularrateIdTest) {
-    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE)),
-              CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE);
-}
-TEST(PrimaryNetworkTestIndexFromIdTest,
      PrimaryNetworkTestInvalidIdTest) {
     EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(PRIMARY_NETWORK_TEST_INVALID)),
               PRIMARY_NETWORK_TEST_ERROR);
 }
 
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     ImuangularrateIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     ImuaccelerationIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION);
+}
 TEST(PrimaryNetworkTestIdFromIndexTest,
      DasrearfsmIndexTest) {
     EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFSM),
@@ -6030,16 +6039,6 @@ TEST(PrimaryNetworkTestIdFromIndexTest,
               CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORC);
 }
 TEST(PrimaryNetworkTestIdFromIndexTest,
-     ImuaccelerationIndexTest) {
-    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION),
-              CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION);
-}
-TEST(PrimaryNetworkTestIdFromIndexTest,
-     ImuangularrateIndexTest) {
-    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE),
-              CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE);
-}
-TEST(PrimaryNetworkTestIdFromIndexTest,
      PrimaryNetworkTestUnderRangeTest) {
     EXPECT_EQ(can_primary_api_id_from_index(static_cast<enum CanPrimaryMessageIndex>(PRIMARY_NETWORK_TEST_UNDER_RANGE)),
               PRIMARY_NETWORK_TEST_ERROR);
@@ -6050,6 +6049,114 @@ TEST(PrimaryNetworkTestIdFromIndexTest,
               PRIMARY_NETWORK_TEST_ERROR);
 }
 
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     ImuangularrateXEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_imuangularrate_x_decode(prv_imuangularrate_x_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MIN)),
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MIN,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     ImuangularrateXEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_imuangularrate_x_decode(prv_imuangularrate_x_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MAX)),
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MAX,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     ImuangularrateXEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_imuangularrate_x_decode(prv_imuangularrate_x_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MAX,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     ImuangularrateYEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_imuangularrate_y_decode(prv_imuangularrate_y_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MIN)),
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MIN,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     ImuangularrateYEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_imuangularrate_y_decode(prv_imuangularrate_y_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MAX)),
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MAX,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     ImuangularrateYEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_imuangularrate_y_decode(prv_imuangularrate_y_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MAX,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     ImuangularrateZEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_imuangularrate_z_decode(prv_imuangularrate_z_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MIN)),
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MIN,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     ImuangularrateZEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_imuangularrate_z_decode(prv_imuangularrate_z_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MAX)),
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MAX,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     ImuangularrateZEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_imuangularrate_z_decode(prv_imuangularrate_z_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MAX,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     ImuaccelerationXEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_imuacceleration_x_decode(prv_imuacceleration_x_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MIN)),
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MIN,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     ImuaccelerationXEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_imuacceleration_x_decode(prv_imuacceleration_x_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MAX)),
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MAX,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     ImuaccelerationXEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_imuacceleration_x_decode(prv_imuacceleration_x_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MAX,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     ImuaccelerationYEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_imuacceleration_y_decode(prv_imuacceleration_y_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MIN)),
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MIN,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     ImuaccelerationYEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_imuacceleration_y_decode(prv_imuacceleration_y_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MAX)),
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MAX,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     ImuaccelerationYEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_imuacceleration_y_decode(prv_imuacceleration_y_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MAX,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     ImuaccelerationZEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_imuacceleration_z_decode(prv_imuacceleration_z_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MIN)),
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MIN,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     ImuaccelerationZEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_imuacceleration_z_decode(prv_imuacceleration_z_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MAX)),
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MAX,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     ImuaccelerationZEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_imuacceleration_z_decode(prv_imuacceleration_z_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MAX,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_TOLERANCE);
+}
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      SuspensionrearHeaveEncodeDecodeMinimumTest) {
     EXPECT_NEAR(prv_suspensionrear_heave_decode(prv_suspensionrear_heave_encode(PRIMARY_NETWORK_TEST_SUSPENSIONREAR_HEAVE_MIN)),
@@ -7035,364 +7142,364 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATUREINFO_AVERAGE_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage1EncodeDecodeMinimumTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage1_decode(prv_lvactemperature_voltage1_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_MIN)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_TOLERANCE);
+     LvactemperatureTemperature1EncodeDecodeMinimumTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature1_decode(prv_lvactemperature_temperature1_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MIN)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage1EncodeDecodeMaximumTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage1_decode(prv_lvactemperature_voltage1_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_MAX)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_TOLERANCE);
+     LvactemperatureTemperature1EncodeDecodeMaximumTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature1_decode(prv_lvactemperature_temperature1_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MAX)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage1EncodeDecodeUnderflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage1_decode(prv_lvactemperature_voltage1_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_MIN - 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_TOLERANCE);
+     LvactemperatureTemperature1EncodeDecodeUnderflowTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature1_decode(prv_lvactemperature_temperature1_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MIN - 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage1EncodeDecodeOverflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage1_decode(prv_lvactemperature_voltage1_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_MAX + 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_TOLERANCE);
+     LvactemperatureTemperature1EncodeDecodeOverflowTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature1_decode(prv_lvactemperature_temperature1_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MAX + 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage1EncodeDecodeMiddleValueTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage1_decode(prv_lvactemperature_voltage1_encode(3.25f)),
+     LvactemperatureTemperature1EncodeDecodeMiddleValueTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature1_decode(prv_lvactemperature_temperature1_encode(3.25f)),
                 3.25f,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_TOLERANCE);
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage2EncodeDecodeMinimumTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage2_decode(prv_lvactemperature_voltage2_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_MIN)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_TOLERANCE);
+     LvactemperatureTemperature2EncodeDecodeMinimumTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature2_decode(prv_lvactemperature_temperature2_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MIN)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage2EncodeDecodeMaximumTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage2_decode(prv_lvactemperature_voltage2_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_MAX)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_TOLERANCE);
+     LvactemperatureTemperature2EncodeDecodeMaximumTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature2_decode(prv_lvactemperature_temperature2_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MAX)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage2EncodeDecodeUnderflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage2_decode(prv_lvactemperature_voltage2_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_MIN - 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_TOLERANCE);
+     LvactemperatureTemperature2EncodeDecodeUnderflowTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature2_decode(prv_lvactemperature_temperature2_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MIN - 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage2EncodeDecodeOverflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage2_decode(prv_lvactemperature_voltage2_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_MAX + 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_TOLERANCE);
+     LvactemperatureTemperature2EncodeDecodeOverflowTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature2_decode(prv_lvactemperature_temperature2_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MAX + 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage2EncodeDecodeMiddleValueTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage2_decode(prv_lvactemperature_voltage2_encode(3.25f)),
+     LvactemperatureTemperature2EncodeDecodeMiddleValueTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature2_decode(prv_lvactemperature_temperature2_encode(3.25f)),
                 3.25f,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_TOLERANCE);
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage3EncodeDecodeMinimumTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage3_decode(prv_lvactemperature_voltage3_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_MIN)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_TOLERANCE);
+     LvactemperatureTemperature3EncodeDecodeMinimumTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature3_decode(prv_lvactemperature_temperature3_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MIN)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage3EncodeDecodeMaximumTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage3_decode(prv_lvactemperature_voltage3_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_MAX)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_TOLERANCE);
+     LvactemperatureTemperature3EncodeDecodeMaximumTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature3_decode(prv_lvactemperature_temperature3_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MAX)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage3EncodeDecodeUnderflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage3_decode(prv_lvactemperature_voltage3_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_MIN - 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_TOLERANCE);
+     LvactemperatureTemperature3EncodeDecodeUnderflowTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature3_decode(prv_lvactemperature_temperature3_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MIN - 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage3EncodeDecodeOverflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage3_decode(prv_lvactemperature_voltage3_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_MAX + 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_TOLERANCE);
+     LvactemperatureTemperature3EncodeDecodeOverflowTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature3_decode(prv_lvactemperature_temperature3_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MAX + 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage3EncodeDecodeMiddleValueTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage3_decode(prv_lvactemperature_voltage3_encode(3.25f)),
+     LvactemperatureTemperature3EncodeDecodeMiddleValueTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature3_decode(prv_lvactemperature_temperature3_encode(3.25f)),
                 3.25f,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_TOLERANCE);
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage4EncodeDecodeMinimumTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage4_decode(prv_lvactemperature_voltage4_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_MIN)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_TOLERANCE);
+     LvactemperatureTemperature4EncodeDecodeMinimumTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature4_decode(prv_lvactemperature_temperature4_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MIN)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage4EncodeDecodeMaximumTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage4_decode(prv_lvactemperature_voltage4_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_MAX)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_TOLERANCE);
+     LvactemperatureTemperature4EncodeDecodeMaximumTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature4_decode(prv_lvactemperature_temperature4_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MAX)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage4EncodeDecodeUnderflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage4_decode(prv_lvactemperature_voltage4_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_MIN - 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_TOLERANCE);
+     LvactemperatureTemperature4EncodeDecodeUnderflowTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature4_decode(prv_lvactemperature_temperature4_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MIN - 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage4EncodeDecodeOverflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage4_decode(prv_lvactemperature_voltage4_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_MAX + 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_TOLERANCE);
+     LvactemperatureTemperature4EncodeDecodeOverflowTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature4_decode(prv_lvactemperature_temperature4_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MAX + 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage4EncodeDecodeMiddleValueTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage4_decode(prv_lvactemperature_voltage4_encode(3.25f)),
+     LvactemperatureTemperature4EncodeDecodeMiddleValueTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature4_decode(prv_lvactemperature_temperature4_encode(3.25f)),
                 3.25f,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_TOLERANCE);
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage5EncodeDecodeMinimumTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage5_decode(prv_lvactemperature_voltage5_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_MIN)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_TOLERANCE);
+     LvactemperatureTemperature5EncodeDecodeMinimumTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature5_decode(prv_lvactemperature_temperature5_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MIN)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage5EncodeDecodeMaximumTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage5_decode(prv_lvactemperature_voltage5_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_MAX)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_TOLERANCE);
+     LvactemperatureTemperature5EncodeDecodeMaximumTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature5_decode(prv_lvactemperature_temperature5_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MAX)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage5EncodeDecodeUnderflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage5_decode(prv_lvactemperature_voltage5_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_MIN - 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_TOLERANCE);
+     LvactemperatureTemperature5EncodeDecodeUnderflowTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature5_decode(prv_lvactemperature_temperature5_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MIN - 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage5EncodeDecodeOverflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage5_decode(prv_lvactemperature_voltage5_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_MAX + 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_TOLERANCE);
+     LvactemperatureTemperature5EncodeDecodeOverflowTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature5_decode(prv_lvactemperature_temperature5_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MAX + 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage5EncodeDecodeMiddleValueTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage5_decode(prv_lvactemperature_voltage5_encode(3.25f)),
+     LvactemperatureTemperature5EncodeDecodeMiddleValueTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature5_decode(prv_lvactemperature_temperature5_encode(3.25f)),
                 3.25f,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_TOLERANCE);
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage6EncodeDecodeMinimumTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage6_decode(prv_lvactemperature_voltage6_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_MIN)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_TOLERANCE);
+     LvactemperatureTemperature6EncodeDecodeMinimumTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature6_decode(prv_lvactemperature_temperature6_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage6EncodeDecodeMaximumTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage6_decode(prv_lvactemperature_voltage6_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_MAX)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_TOLERANCE);
+     LvactemperatureTemperature6EncodeDecodeMaximumTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature6_decode(prv_lvactemperature_temperature6_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage6EncodeDecodeUnderflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage6_decode(prv_lvactemperature_voltage6_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_MIN - 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_TOLERANCE);
+     LvactemperatureTemperature6EncodeDecodeUnderflowTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature6_decode(prv_lvactemperature_temperature6_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN - 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage6EncodeDecodeOverflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage6_decode(prv_lvactemperature_voltage6_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_MAX + 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_TOLERANCE);
+     LvactemperatureTemperature6EncodeDecodeOverflowTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature6_decode(prv_lvactemperature_temperature6_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX + 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage6EncodeDecodeMiddleValueTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_voltage6_decode(prv_lvactemperature_voltage6_encode(3.25f)),
+     LvactemperatureTemperature6EncodeDecodeMiddleValueTestGroupMux0) {
+    EXPECT_NEAR(prv_lvactemperature_temperature6_decode(prv_lvactemperature_temperature6_encode(3.25f)),
                 3.25f,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_TOLERANCE);
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage7EncodeDecodeMinimumTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage7_decode(prv_lvactemperature_voltage7_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_MIN)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_TOLERANCE);
+     LvactemperatureTemperature7EncodeDecodeMinimumTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature7_decode(prv_lvactemperature_temperature7_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MIN)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage7EncodeDecodeMaximumTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage7_decode(prv_lvactemperature_voltage7_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_MAX)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_TOLERANCE);
+     LvactemperatureTemperature7EncodeDecodeMaximumTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature7_decode(prv_lvactemperature_temperature7_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MAX)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage7EncodeDecodeUnderflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage7_decode(prv_lvactemperature_voltage7_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_MIN - 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_TOLERANCE);
+     LvactemperatureTemperature7EncodeDecodeUnderflowTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature7_decode(prv_lvactemperature_temperature7_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MIN - 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage7EncodeDecodeOverflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage7_decode(prv_lvactemperature_voltage7_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_MAX + 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_TOLERANCE);
+     LvactemperatureTemperature7EncodeDecodeOverflowTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature7_decode(prv_lvactemperature_temperature7_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MAX + 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage7EncodeDecodeMiddleValueTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage7_decode(prv_lvactemperature_voltage7_encode(3.25f)),
+     LvactemperatureTemperature7EncodeDecodeMiddleValueTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature7_decode(prv_lvactemperature_temperature7_encode(3.25f)),
                 3.25f,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_TOLERANCE);
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage8EncodeDecodeMinimumTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage8_decode(prv_lvactemperature_voltage8_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_MIN)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_TOLERANCE);
+     LvactemperatureTemperature8EncodeDecodeMinimumTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature8_decode(prv_lvactemperature_temperature8_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MIN)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage8EncodeDecodeMaximumTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage8_decode(prv_lvactemperature_voltage8_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_MAX)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_TOLERANCE);
+     LvactemperatureTemperature8EncodeDecodeMaximumTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature8_decode(prv_lvactemperature_temperature8_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MAX)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage8EncodeDecodeUnderflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage8_decode(prv_lvactemperature_voltage8_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_MIN - 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_TOLERANCE);
+     LvactemperatureTemperature8EncodeDecodeUnderflowTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature8_decode(prv_lvactemperature_temperature8_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MIN - 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage8EncodeDecodeOverflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage8_decode(prv_lvactemperature_voltage8_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_MAX + 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_TOLERANCE);
+     LvactemperatureTemperature8EncodeDecodeOverflowTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature8_decode(prv_lvactemperature_temperature8_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MAX + 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage8EncodeDecodeMiddleValueTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage8_decode(prv_lvactemperature_voltage8_encode(3.25f)),
+     LvactemperatureTemperature8EncodeDecodeMiddleValueTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature8_decode(prv_lvactemperature_temperature8_encode(3.25f)),
                 3.25f,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_TOLERANCE);
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage9EncodeDecodeMinimumTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage9_decode(prv_lvactemperature_voltage9_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_MIN)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_TOLERANCE);
+     LvactemperatureTemperature9EncodeDecodeMinimumTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature9_decode(prv_lvactemperature_temperature9_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MIN)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage9EncodeDecodeMaximumTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage9_decode(prv_lvactemperature_voltage9_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_MAX)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_TOLERANCE);
+     LvactemperatureTemperature9EncodeDecodeMaximumTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature9_decode(prv_lvactemperature_temperature9_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MAX)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage9EncodeDecodeUnderflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage9_decode(prv_lvactemperature_voltage9_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_MIN - 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_TOLERANCE);
+     LvactemperatureTemperature9EncodeDecodeUnderflowTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature9_decode(prv_lvactemperature_temperature9_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MIN - 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage9EncodeDecodeOverflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage9_decode(prv_lvactemperature_voltage9_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_MAX + 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_TOLERANCE);
+     LvactemperatureTemperature9EncodeDecodeOverflowTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature9_decode(prv_lvactemperature_temperature9_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MAX + 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage9EncodeDecodeMiddleValueTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage9_decode(prv_lvactemperature_voltage9_encode(3.25f)),
+     LvactemperatureTemperature9EncodeDecodeMiddleValueTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature9_decode(prv_lvactemperature_temperature9_encode(3.25f)),
                 3.25f,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_TOLERANCE);
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage10EncodeDecodeMinimumTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage10_decode(prv_lvactemperature_voltage10_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_MIN)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_TOLERANCE);
+     LvactemperatureTemperature10EncodeDecodeMinimumTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature10_decode(prv_lvactemperature_temperature10_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MIN)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage10EncodeDecodeMaximumTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage10_decode(prv_lvactemperature_voltage10_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_MAX)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_TOLERANCE);
+     LvactemperatureTemperature10EncodeDecodeMaximumTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature10_decode(prv_lvactemperature_temperature10_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MAX)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage10EncodeDecodeUnderflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage10_decode(prv_lvactemperature_voltage10_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_MIN - 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_TOLERANCE);
+     LvactemperatureTemperature10EncodeDecodeUnderflowTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature10_decode(prv_lvactemperature_temperature10_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MIN - 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage10EncodeDecodeOverflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage10_decode(prv_lvactemperature_voltage10_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_MAX + 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_TOLERANCE);
+     LvactemperatureTemperature10EncodeDecodeOverflowTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature10_decode(prv_lvactemperature_temperature10_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MAX + 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage10EncodeDecodeMiddleValueTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage10_decode(prv_lvactemperature_voltage10_encode(3.25f)),
+     LvactemperatureTemperature10EncodeDecodeMiddleValueTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature10_decode(prv_lvactemperature_temperature10_encode(3.25f)),
                 3.25f,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_TOLERANCE);
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage11EncodeDecodeMinimumTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage11_decode(prv_lvactemperature_voltage11_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_MIN)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_TOLERANCE);
+     LvactemperatureTemperature11EncodeDecodeMinimumTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature11_decode(prv_lvactemperature_temperature11_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage11EncodeDecodeMaximumTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage11_decode(prv_lvactemperature_voltage11_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_MAX)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_TOLERANCE);
+     LvactemperatureTemperature11EncodeDecodeMaximumTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature11_decode(prv_lvactemperature_temperature11_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage11EncodeDecodeUnderflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage11_decode(prv_lvactemperature_voltage11_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_MIN - 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_TOLERANCE);
+     LvactemperatureTemperature11EncodeDecodeUnderflowTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature11_decode(prv_lvactemperature_temperature11_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN - 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage11EncodeDecodeOverflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage11_decode(prv_lvactemperature_voltage11_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_MAX + 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_TOLERANCE);
+     LvactemperatureTemperature11EncodeDecodeOverflowTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature11_decode(prv_lvactemperature_temperature11_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX + 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage11EncodeDecodeMiddleValueTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage11_decode(prv_lvactemperature_voltage11_encode(3.25f)),
+     LvactemperatureTemperature11EncodeDecodeMiddleValueTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature11_decode(prv_lvactemperature_temperature11_encode(3.25f)),
                 3.25f,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_TOLERANCE);
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage12EncodeDecodeMinimumTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage12_decode(prv_lvactemperature_voltage12_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_MIN)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_TOLERANCE);
+     LvactemperatureTemperature12EncodeDecodeMinimumTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature12_decode(prv_lvactemperature_temperature12_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage12EncodeDecodeMaximumTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage12_decode(prv_lvactemperature_voltage12_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_MAX)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_TOLERANCE);
+     LvactemperatureTemperature12EncodeDecodeMaximumTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature12_decode(prv_lvactemperature_temperature12_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage12EncodeDecodeUnderflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage12_decode(prv_lvactemperature_voltage12_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_MIN - 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_TOLERANCE);
+     LvactemperatureTemperature12EncodeDecodeUnderflowTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature12_decode(prv_lvactemperature_temperature12_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN - 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage12EncodeDecodeOverflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage12_decode(prv_lvactemperature_voltage12_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_MAX + 0.005f)),
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_TOLERANCE);
+     LvactemperatureTemperature12EncodeDecodeOverflowTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature12_decode(prv_lvactemperature_temperature12_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX + 0.005f)),
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureVoltage12EncodeDecodeMiddleValueTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_voltage12_decode(prv_lvactemperature_voltage12_encode(3.25f)),
+     LvactemperatureTemperature12EncodeDecodeMiddleValueTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature12_decode(prv_lvactemperature_temperature12_encode(3.25f)),
                 3.25f,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_TOLERANCE);
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      ControlmapssetPowerEncodeDecodeMinimumTest) {
@@ -23690,217 +23797,248 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
                 PRIMARY_NETWORK_TEST_TSACMAINBOARDFEEDBACKSHUTDOWN_SDEND_MAX,
                 PRIMARY_NETWORK_TEST_TSACMAINBOARDFEEDBACKSHUTDOWN_SDEND_TOLERANCE);
 }
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationXEncodeDecodeMinimumTest) {
-    EXPECT_NEAR(prv_imuacceleration_x_decode(prv_imuacceleration_x_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MIN)),
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MIN,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationXEncodeDecodeMaximumTest) {
-    EXPECT_NEAR(prv_imuacceleration_x_decode(prv_imuacceleration_x_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MAX)),
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MAX,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationXEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_imuacceleration_x_decode(prv_imuacceleration_x_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MIN - 0.01f)),
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MIN,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationXEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_imuacceleration_x_decode(prv_imuacceleration_x_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MAX + 0.01f)),
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MAX,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationXEncodeDecodeMiddleValueTest) {
-    EXPECT_NEAR(prv_imuacceleration_x_decode(prv_imuacceleration_x_encode(0.0f)),
-                0.0f,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationYEncodeDecodeMinimumTest) {
-    EXPECT_NEAR(prv_imuacceleration_y_decode(prv_imuacceleration_y_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MIN)),
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MIN,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationYEncodeDecodeMaximumTest) {
-    EXPECT_NEAR(prv_imuacceleration_y_decode(prv_imuacceleration_y_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MAX)),
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MAX,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationYEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_imuacceleration_y_decode(prv_imuacceleration_y_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MIN - 0.01f)),
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MIN,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationYEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_imuacceleration_y_decode(prv_imuacceleration_y_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MAX + 0.01f)),
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MAX,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationYEncodeDecodeMiddleValueTest) {
-    EXPECT_NEAR(prv_imuacceleration_y_decode(prv_imuacceleration_y_encode(0.0f)),
-                0.0f,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationZEncodeDecodeMinimumTest) {
-    EXPECT_NEAR(prv_imuacceleration_z_decode(prv_imuacceleration_z_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MIN)),
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MIN,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationZEncodeDecodeMaximumTest) {
-    EXPECT_NEAR(prv_imuacceleration_z_decode(prv_imuacceleration_z_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MAX)),
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MAX,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationZEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_imuacceleration_z_decode(prv_imuacceleration_z_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MIN - 0.01f)),
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MIN,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationZEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_imuacceleration_z_decode(prv_imuacceleration_z_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MAX + 0.01f)),
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MAX,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationZEncodeDecodeMiddleValueTest) {
-    EXPECT_NEAR(prv_imuacceleration_z_decode(prv_imuacceleration_z_encode(0.0f)),
-                0.0f,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationTemperatureEncodeDecodeMinimumTest) {
-    EXPECT_NEAR(prv_imuacceleration_temperature_decode(prv_imuacceleration_temperature_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MIN)),
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MIN,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationTemperatureEncodeDecodeMaximumTest) {
-    EXPECT_NEAR(prv_imuacceleration_temperature_decode(prv_imuacceleration_temperature_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MAX)),
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MAX,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationTemperatureEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_imuacceleration_temperature_decode(prv_imuacceleration_temperature_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MIN - 0.1f)),
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MIN,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationTemperatureEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_imuacceleration_temperature_decode(prv_imuacceleration_temperature_encode(PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MAX + 0.1f)),
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MAX,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuaccelerationTemperatureEncodeDecodeMiddleValueTest) {
-    EXPECT_NEAR(prv_imuacceleration_temperature_decode(prv_imuacceleration_temperature_encode(52.5f)),
-                52.5f,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuangularrateXEncodeDecodeMinimumTest) {
-    EXPECT_NEAR(prv_imuangularrate_x_decode(prv_imuangularrate_x_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MIN)),
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MIN,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuangularrateXEncodeDecodeMaximumTest) {
-    EXPECT_NEAR(prv_imuangularrate_x_decode(prv_imuangularrate_x_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MAX)),
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MAX,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuangularrateXEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_imuangularrate_x_decode(prv_imuangularrate_x_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MIN - 0.1f)),
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MIN,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuangularrateXEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_imuangularrate_x_decode(prv_imuangularrate_x_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MAX + 0.1f)),
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MAX,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuangularrateXEncodeDecodeMiddleValueTest) {
-    EXPECT_NEAR(prv_imuangularrate_x_decode(prv_imuangularrate_x_encode(0.0f)),
-                0.0f,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuangularrateYEncodeDecodeMinimumTest) {
-    EXPECT_NEAR(prv_imuangularrate_y_decode(prv_imuangularrate_y_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MIN)),
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MIN,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuangularrateYEncodeDecodeMaximumTest) {
-    EXPECT_NEAR(prv_imuangularrate_y_decode(prv_imuangularrate_y_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MAX)),
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MAX,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuangularrateYEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_imuangularrate_y_decode(prv_imuangularrate_y_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MIN - 0.1f)),
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MIN,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuangularrateYEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_imuangularrate_y_decode(prv_imuangularrate_y_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MAX + 0.1f)),
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MAX,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuangularrateYEncodeDecodeMiddleValueTest) {
-    EXPECT_NEAR(prv_imuangularrate_y_decode(prv_imuangularrate_y_encode(0.0f)),
-                0.0f,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuangularrateZEncodeDecodeMinimumTest) {
-    EXPECT_NEAR(prv_imuangularrate_z_decode(prv_imuangularrate_z_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MIN)),
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MIN,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuangularrateZEncodeDecodeMaximumTest) {
-    EXPECT_NEAR(prv_imuangularrate_z_decode(prv_imuangularrate_z_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MAX)),
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MAX,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuangularrateZEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_imuangularrate_z_decode(prv_imuangularrate_z_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MIN - 0.1f)),
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MIN,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuangularrateZEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_imuangularrate_z_decode(prv_imuangularrate_z_encode(PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MAX + 0.1f)),
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MAX,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_TOLERANCE);
-}
-TEST(PrimaryNetworkTestEncodeDecodeTest,
-     ImuangularrateZEncodeDecodeMiddleValueTest) {
-    EXPECT_NEAR(prv_imuangularrate_z_decode(prv_imuangularrate_z_encode(0.0f)),
-                0.0f,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_TOLERANCE);
-}
 
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ImuangularrateMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->imuangularrate.x =
+        PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MIN;
+    u1->imuangularrate.y =
+        PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MIN;
+    u1->imuangularrate.z =
+        PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MIN;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, dst_p, u2);
+    EXPECT_NEAR(u1->imuangularrate.x,
+                u2->imuangularrate.x,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_TOLERANCE);
+    EXPECT_NEAR(u1->imuangularrate.y,
+                u2->imuangularrate.y,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_TOLERANCE);
+    EXPECT_NEAR(u1->imuangularrate.z,
+                u2->imuangularrate.z,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ImuangularrateMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->imuangularrate.x =
+        PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MAX;
+    u1->imuangularrate.y =
+        PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MAX;
+    u1->imuangularrate.z =
+        PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MAX;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, dst_p, u2);
+    EXPECT_NEAR(u1->imuangularrate.x,
+                u2->imuangularrate.x,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_TOLERANCE);
+    EXPECT_NEAR(u1->imuangularrate.y,
+                u2->imuangularrate.y,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_TOLERANCE);
+    EXPECT_NEAR(u1->imuangularrate.z,
+                u2->imuangularrate.z,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ImuangularrateUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ImuangularrateOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->imuangularrate.x =
+        PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MAX + 0.01f;
+    u1->imuangularrate.y =
+        PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MAX + 0.01f;
+    u1->imuangularrate.z =
+        PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MAX + 0.01f;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, dst_p, u2);
+    EXPECT_NEAR(u2->imuangularrate.x,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MAX,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_TOLERANCE);
+    EXPECT_NEAR(u2->imuangularrate.y,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MAX,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_TOLERANCE);
+    EXPECT_NEAR(u2->imuangularrate.z,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MAX,
+                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ImuangularrateMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[6];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ImuaccelerationMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->imuacceleration.x =
+        PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MIN;
+    u1->imuacceleration.y =
+        PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MIN;
+    u1->imuacceleration.z =
+        PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MIN;
+    u1->imuacceleration.temperature =
+        PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MIN;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, dst_p, u2);
+    EXPECT_NEAR(u1->imuacceleration.x,
+                u2->imuacceleration.x,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_TOLERANCE);
+    EXPECT_NEAR(u1->imuacceleration.y,
+                u2->imuacceleration.y,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_TOLERANCE);
+    EXPECT_NEAR(u1->imuacceleration.z,
+                u2->imuacceleration.z,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_TOLERANCE);
+    EXPECT_EQ(u1->imuacceleration.temperature,
+              u2->imuacceleration.temperature);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ImuaccelerationMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->imuacceleration.x =
+        PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MAX;
+    u1->imuacceleration.y =
+        PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MAX;
+    u1->imuacceleration.z =
+        PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MAX;
+    u1->imuacceleration.temperature =
+        PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MAX;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, dst_p, u2);
+    EXPECT_NEAR(u1->imuacceleration.x,
+                u2->imuacceleration.x,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_TOLERANCE);
+    EXPECT_NEAR(u1->imuacceleration.y,
+                u2->imuacceleration.y,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_TOLERANCE);
+    EXPECT_NEAR(u1->imuacceleration.z,
+                u2->imuacceleration.z,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_TOLERANCE);
+    EXPECT_EQ(u1->imuacceleration.temperature,
+              u2->imuacceleration.temperature);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ImuaccelerationUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ImuaccelerationOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->imuacceleration.x =
+        PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MAX + 0.01f;
+    u1->imuacceleration.y =
+        PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MAX + 0.01f;
+    u1->imuacceleration.z =
+        PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MAX + 0.01f;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, dst_p, u2);
+    EXPECT_NEAR(u2->imuacceleration.x,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MAX,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_TOLERANCE);
+    EXPECT_NEAR(u2->imuacceleration.y,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MAX,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_TOLERANCE);
+    EXPECT_NEAR(u2->imuacceleration.z,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MAX,
+                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     ImuaccelerationMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->imuacceleration.temperature = 0;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, dst_p, u2);
+    EXPECT_EQ(u1->imuacceleration.temperature,
+              u2->imuacceleration.temperature);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
      DasrearfsmMinimum) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
@@ -42486,330 +42624,22 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     delete[] dst_p;
     delete u1;
 }
-TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     ImuaccelerationMinimum) {
-    CanPrimaryMessages *u1 = new CanPrimaryMessages;
-    u1->imuacceleration.x =
-        PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MIN;
-    u1->imuacceleration.y =
-        PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MIN;
-    u1->imuacceleration.z =
-        PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MIN;
-    u1->imuacceleration.temperature =
-        PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MIN;
-
-    uint8_t *dst_p = new uint8_t[5];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, u1, dst_p);
-
-    CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, dst_p, u2);
-    EXPECT_NEAR(u1->imuacceleration.x,
-                u2->imuacceleration.x,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_TOLERANCE);
-    EXPECT_NEAR(u1->imuacceleration.y,
-                u2->imuacceleration.y,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_TOLERANCE);
-    EXPECT_NEAR(u1->imuacceleration.z,
-                u2->imuacceleration.z,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_TOLERANCE);
-    EXPECT_NEAR(u1->imuacceleration.temperature,
-                u2->imuacceleration.temperature,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_TOLERANCE);
-
-    delete u2;
-    delete[] dst_p;
-    delete u1;
-}
-TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     ImuaccelerationMaximum) {
-    CanPrimaryMessages *u1 = new CanPrimaryMessages;
-    u1->imuacceleration.x =
-        PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MAX;
-    u1->imuacceleration.y =
-        PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MAX;
-    u1->imuacceleration.z =
-        PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MAX;
-    u1->imuacceleration.temperature =
-        PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MAX;
-
-    uint8_t *dst_p = new uint8_t[5];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, u1, dst_p);
-
-    CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, dst_p, u2);
-    EXPECT_NEAR(u1->imuacceleration.x,
-                u2->imuacceleration.x,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_TOLERANCE);
-    EXPECT_NEAR(u1->imuacceleration.y,
-                u2->imuacceleration.y,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_TOLERANCE);
-    EXPECT_NEAR(u1->imuacceleration.z,
-                u2->imuacceleration.z,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_TOLERANCE);
-    EXPECT_NEAR(u1->imuacceleration.temperature,
-                u2->imuacceleration.temperature,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_TOLERANCE);
-
-    delete u2;
-    delete[] dst_p;
-    delete u1;
-}
-TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     ImuaccelerationUnderflowTest) {
-    CanPrimaryMessages *u1 = new CanPrimaryMessages;
-    u1->imuacceleration.x =
-        PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MIN - 0.01f;
-    u1->imuacceleration.y =
-        PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MIN - 0.01f;
-    u1->imuacceleration.z =
-        PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MIN - 0.01f;
-    u1->imuacceleration.temperature =
-        PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MIN - 0.1f;
-
-    uint8_t *dst_p = new uint8_t[5];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, u1, dst_p);
-
-    CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, dst_p, u2);
-    EXPECT_NEAR(u2->imuacceleration.x,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MIN,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_TOLERANCE);
-    EXPECT_NEAR(u2->imuacceleration.y,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MIN,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_TOLERANCE);
-    EXPECT_NEAR(u2->imuacceleration.z,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MIN,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_TOLERANCE);
-    EXPECT_NEAR(u2->imuacceleration.temperature,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MIN,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_TOLERANCE);
-
-    delete u2;
-    delete[] dst_p;
-    delete u1;
-}
-TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     ImuaccelerationOverflowTest) {
-    CanPrimaryMessages *u1 = new CanPrimaryMessages;
-    u1->imuacceleration.x =
-        PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MAX + 0.01f;
-    u1->imuacceleration.y =
-        PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MAX + 0.01f;
-    u1->imuacceleration.z =
-        PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MAX + 0.01f;
-    u1->imuacceleration.temperature =
-        PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MAX + 0.1f;
-
-    uint8_t *dst_p = new uint8_t[5];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, u1, dst_p);
-
-    CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, dst_p, u2);
-    EXPECT_NEAR(u2->imuacceleration.x,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_MAX,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_TOLERANCE);
-    EXPECT_NEAR(u2->imuacceleration.y,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_MAX,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_TOLERANCE);
-    EXPECT_NEAR(u2->imuacceleration.z,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_MAX,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_TOLERANCE);
-    EXPECT_NEAR(u2->imuacceleration.temperature,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_MAX,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_TOLERANCE);
-
-    delete u2;
-    delete[] dst_p;
-    delete u1;
-}
-TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     ImuaccelerationMiddleValueTest) {
-    CanPrimaryMessages *u1 = new CanPrimaryMessages;
-    u1->imuacceleration.x = 0.0f;
-    u1->imuacceleration.y = 0.0f;
-    u1->imuacceleration.z = 0.0f;
-    u1->imuacceleration.temperature = 52.5f;
-
-    uint8_t *dst_p = new uint8_t[5];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, u1, dst_p);
-
-    CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, dst_p, u2);
-    EXPECT_NEAR(u1->imuacceleration.x,
-                u2->imuacceleration.x,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_X_TOLERANCE);
-    EXPECT_NEAR(u1->imuacceleration.y,
-                u2->imuacceleration.y,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Y_TOLERANCE);
-    EXPECT_NEAR(u1->imuacceleration.z,
-                u2->imuacceleration.z,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_Z_TOLERANCE);
-    EXPECT_NEAR(u1->imuacceleration.temperature,
-                u2->imuacceleration.temperature,
-                PRIMARY_NETWORK_TEST_IMUACCELERATION_TEMPERATURE_TOLERANCE);
-
-    delete u2;
-    delete[] dst_p;
-    delete u1;
-}
-TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     ImuangularrateMinimum) {
-    CanPrimaryMessages *u1 = new CanPrimaryMessages;
-    u1->imuangularrate.x =
-        PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MIN;
-    u1->imuangularrate.y =
-        PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MIN;
-    u1->imuangularrate.z =
-        PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MIN;
-
-    uint8_t *dst_p = new uint8_t[5];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, u1, dst_p);
-
-    CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, dst_p, u2);
-    EXPECT_NEAR(u1->imuangularrate.x,
-                u2->imuangularrate.x,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_TOLERANCE);
-    EXPECT_NEAR(u1->imuangularrate.y,
-                u2->imuangularrate.y,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_TOLERANCE);
-    EXPECT_NEAR(u1->imuangularrate.z,
-                u2->imuangularrate.z,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_TOLERANCE);
-
-    delete u2;
-    delete[] dst_p;
-    delete u1;
-}
-TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     ImuangularrateMaximum) {
-    CanPrimaryMessages *u1 = new CanPrimaryMessages;
-    u1->imuangularrate.x =
-        PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MAX;
-    u1->imuangularrate.y =
-        PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MAX;
-    u1->imuangularrate.z =
-        PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MAX;
-
-    uint8_t *dst_p = new uint8_t[5];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, u1, dst_p);
-
-    CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, dst_p, u2);
-    EXPECT_NEAR(u1->imuangularrate.x,
-                u2->imuangularrate.x,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_TOLERANCE);
-    EXPECT_NEAR(u1->imuangularrate.y,
-                u2->imuangularrate.y,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_TOLERANCE);
-    EXPECT_NEAR(u1->imuangularrate.z,
-                u2->imuangularrate.z,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_TOLERANCE);
-
-    delete u2;
-    delete[] dst_p;
-    delete u1;
-}
-TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     ImuangularrateUnderflowTest) {
-    CanPrimaryMessages *u1 = new CanPrimaryMessages;
-    u1->imuangularrate.x =
-        PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MIN - 0.1f;
-    u1->imuangularrate.y =
-        PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MIN - 0.1f;
-    u1->imuangularrate.z =
-        PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MIN - 0.1f;
-
-    uint8_t *dst_p = new uint8_t[5];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, u1, dst_p);
-
-    CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, dst_p, u2);
-    EXPECT_NEAR(u2->imuangularrate.x,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MIN,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_TOLERANCE);
-    EXPECT_NEAR(u2->imuangularrate.y,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MIN,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_TOLERANCE);
-    EXPECT_NEAR(u2->imuangularrate.z,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MIN,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_TOLERANCE);
-
-    delete u2;
-    delete[] dst_p;
-    delete u1;
-}
-TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     ImuangularrateOverflowTest) {
-    CanPrimaryMessages *u1 = new CanPrimaryMessages;
-    u1->imuangularrate.x =
-        PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MAX + 0.1f;
-    u1->imuangularrate.y =
-        PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MAX + 0.1f;
-    u1->imuangularrate.z =
-        PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MAX + 0.1f;
-
-    uint8_t *dst_p = new uint8_t[5];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, u1, dst_p);
-
-    CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, dst_p, u2);
-    EXPECT_NEAR(u2->imuangularrate.x,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_MAX,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_TOLERANCE);
-    EXPECT_NEAR(u2->imuangularrate.y,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_MAX,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_TOLERANCE);
-    EXPECT_NEAR(u2->imuangularrate.z,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_MAX,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_TOLERANCE);
-
-    delete u2;
-    delete[] dst_p;
-    delete u1;
-}
-TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     ImuangularrateMiddleValueTest) {
-    CanPrimaryMessages *u1 = new CanPrimaryMessages;
-    u1->imuangularrate.x = 0.0f;
-    u1->imuangularrate.y = 0.0f;
-    u1->imuangularrate.z = 0.0f;
-
-    uint8_t *dst_p = new uint8_t[5];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, u1, dst_p);
-
-    CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, dst_p, u2);
-    EXPECT_NEAR(u1->imuangularrate.x,
-                u2->imuangularrate.x,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_X_TOLERANCE);
-    EXPECT_NEAR(u1->imuangularrate.y,
-                u2->imuangularrate.y,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Y_TOLERANCE);
-    EXPECT_NEAR(u1->imuangularrate.z,
-                u2->imuangularrate.z,
-                PRIMARY_NETWORK_TEST_IMUANGULARRATE_Z_TOLERANCE);
-
-    delete u2;
-    delete[] dst_p;
-    delete u1;
-}
 TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
      LvactemperatureMinimumGroupMux0) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->lvactemperature.group = 0;
-    u1->lvactemperature.group_payload.mux_0.voltage1 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_MIN;
-    u1->lvactemperature.group_payload.mux_0.voltage2 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_MIN;
-    u1->lvactemperature.group_payload.mux_0.voltage3 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_MIN;
-    u1->lvactemperature.group_payload.mux_0.voltage4 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_MIN;
-    u1->lvactemperature.group_payload.mux_0.voltage5 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_MIN;
-    u1->lvactemperature.group_payload.mux_0.voltage6 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_MIN;
+    u1->lvactemperature.group_payload.mux_0.temperature1 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MIN;
+    u1->lvactemperature.group_payload.mux_0.temperature2 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MIN;
+    u1->lvactemperature.group_payload.mux_0.temperature3 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MIN;
+    u1->lvactemperature.group_payload.mux_0.temperature4 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MIN;
+    u1->lvactemperature.group_payload.mux_0.temperature5 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MIN;
+    u1->lvactemperature.group_payload.mux_0.temperature6 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN;
 
     uint8_t *dst_p = new uint8_t[7];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
@@ -42819,24 +42649,24 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
 
     EXPECT_EQ(u1->lvactemperature.group,
               u2->lvactemperature.group);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.voltage1,
-                u2->lvactemperature.group_payload.mux_0.voltage1,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.voltage2,
-                u2->lvactemperature.group_payload.mux_0.voltage2,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.voltage3,
-                u2->lvactemperature.group_payload.mux_0.voltage3,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.voltage4,
-                u2->lvactemperature.group_payload.mux_0.voltage4,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.voltage5,
-                u2->lvactemperature.group_payload.mux_0.voltage5,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.voltage6,
-                u2->lvactemperature.group_payload.mux_0.voltage6,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature1,
+                u2->lvactemperature.group_payload.mux_0.temperature1,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature2,
+                u2->lvactemperature.group_payload.mux_0.temperature2,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature3,
+                u2->lvactemperature.group_payload.mux_0.temperature3,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature4,
+                u2->lvactemperature.group_payload.mux_0.temperature4,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature5,
+                u2->lvactemperature.group_payload.mux_0.temperature5,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature6,
+                u2->lvactemperature.group_payload.mux_0.temperature6,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -42846,18 +42676,18 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
      LvactemperatureMaximumGroupMux0) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->lvactemperature.group = 0;
-    u1->lvactemperature.group_payload.mux_0.voltage1 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_MAX;
-    u1->lvactemperature.group_payload.mux_0.voltage2 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_MAX;
-    u1->lvactemperature.group_payload.mux_0.voltage3 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_MAX;
-    u1->lvactemperature.group_payload.mux_0.voltage4 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_MAX;
-    u1->lvactemperature.group_payload.mux_0.voltage5 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_MAX;
-    u1->lvactemperature.group_payload.mux_0.voltage6 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_MAX;
+    u1->lvactemperature.group_payload.mux_0.temperature1 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MAX;
+    u1->lvactemperature.group_payload.mux_0.temperature2 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MAX;
+    u1->lvactemperature.group_payload.mux_0.temperature3 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MAX;
+    u1->lvactemperature.group_payload.mux_0.temperature4 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MAX;
+    u1->lvactemperature.group_payload.mux_0.temperature5 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MAX;
+    u1->lvactemperature.group_payload.mux_0.temperature6 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX;
 
     uint8_t *dst_p = new uint8_t[7];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
@@ -42867,24 +42697,24 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
 
     EXPECT_EQ(u1->lvactemperature.group,
               u2->lvactemperature.group);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.voltage1,
-                u2->lvactemperature.group_payload.mux_0.voltage1,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.voltage2,
-                u2->lvactemperature.group_payload.mux_0.voltage2,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.voltage3,
-                u2->lvactemperature.group_payload.mux_0.voltage3,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.voltage4,
-                u2->lvactemperature.group_payload.mux_0.voltage4,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.voltage5,
-                u2->lvactemperature.group_payload.mux_0.voltage5,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.voltage6,
-                u2->lvactemperature.group_payload.mux_0.voltage6,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature1,
+                u2->lvactemperature.group_payload.mux_0.temperature1,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature2,
+                u2->lvactemperature.group_payload.mux_0.temperature2,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature3,
+                u2->lvactemperature.group_payload.mux_0.temperature3,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature4,
+                u2->lvactemperature.group_payload.mux_0.temperature4,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature5,
+                u2->lvactemperature.group_payload.mux_0.temperature5,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature6,
+                u2->lvactemperature.group_payload.mux_0.temperature6,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -42894,18 +42724,18 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
      LvactemperatureUnderflowTestGroupMux0) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->lvactemperature.group = 0;
-    u1->lvactemperature.group_payload.mux_0.voltage1 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_MIN - 0.005f;
-    u1->lvactemperature.group_payload.mux_0.voltage2 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_MIN - 0.005f;
-    u1->lvactemperature.group_payload.mux_0.voltage3 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_MIN - 0.005f;
-    u1->lvactemperature.group_payload.mux_0.voltage4 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_MIN - 0.005f;
-    u1->lvactemperature.group_payload.mux_0.voltage5 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_MIN - 0.005f;
-    u1->lvactemperature.group_payload.mux_0.voltage6 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_MIN - 0.005f;
+    u1->lvactemperature.group_payload.mux_0.temperature1 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MIN - 0.005f;
+    u1->lvactemperature.group_payload.mux_0.temperature2 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MIN - 0.005f;
+    u1->lvactemperature.group_payload.mux_0.temperature3 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MIN - 0.005f;
+    u1->lvactemperature.group_payload.mux_0.temperature4 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MIN - 0.005f;
+    u1->lvactemperature.group_payload.mux_0.temperature5 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MIN - 0.005f;
+    u1->lvactemperature.group_payload.mux_0.temperature6 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN - 0.005f;
 
     uint8_t *dst_p = new uint8_t[7];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
@@ -42915,24 +42745,24 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
 
     EXPECT_EQ(u1->lvactemperature.group,
               u2->lvactemperature.group);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.voltage1,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.voltage2,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.voltage3,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.voltage4,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.voltage5,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.voltage6,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.temperature1,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.temperature2,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.temperature3,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.temperature4,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.temperature5,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.temperature6,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -42942,18 +42772,18 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
      LvactemperatureOverflowTestGroupMux0) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->lvactemperature.group = 0;
-    u1->lvactemperature.group_payload.mux_0.voltage1 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_MAX + 0.005f;
-    u1->lvactemperature.group_payload.mux_0.voltage2 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_MAX + 0.005f;
-    u1->lvactemperature.group_payload.mux_0.voltage3 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_MAX + 0.005f;
-    u1->lvactemperature.group_payload.mux_0.voltage4 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_MAX + 0.005f;
-    u1->lvactemperature.group_payload.mux_0.voltage5 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_MAX + 0.005f;
-    u1->lvactemperature.group_payload.mux_0.voltage6 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_MAX + 0.005f;
+    u1->lvactemperature.group_payload.mux_0.temperature1 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MAX + 0.005f;
+    u1->lvactemperature.group_payload.mux_0.temperature2 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MAX + 0.005f;
+    u1->lvactemperature.group_payload.mux_0.temperature3 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MAX + 0.005f;
+    u1->lvactemperature.group_payload.mux_0.temperature4 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MAX + 0.005f;
+    u1->lvactemperature.group_payload.mux_0.temperature5 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MAX + 0.005f;
+    u1->lvactemperature.group_payload.mux_0.temperature6 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX + 0.005f;
 
     uint8_t *dst_p = new uint8_t[7];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
@@ -42963,24 +42793,24 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
 
     EXPECT_EQ(u1->lvactemperature.group,
               u2->lvactemperature.group);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.voltage1,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.voltage2,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.voltage3,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.voltage4,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.voltage5,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.voltage6,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.temperature1,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.temperature2,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.temperature3,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.temperature4,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.temperature5,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.temperature6,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -42990,12 +42820,12 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
      LvactemperatureMiddleValueTestGroupMux0) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->lvactemperature.group = 0;
-    u1->lvactemperature.group_payload.mux_0.voltage1 = 3.25f;
-    u1->lvactemperature.group_payload.mux_0.voltage2 = 3.25f;
-    u1->lvactemperature.group_payload.mux_0.voltage3 = 3.25f;
-    u1->lvactemperature.group_payload.mux_0.voltage4 = 3.25f;
-    u1->lvactemperature.group_payload.mux_0.voltage5 = 3.25f;
-    u1->lvactemperature.group_payload.mux_0.voltage6 = 3.25f;
+    u1->lvactemperature.group_payload.mux_0.temperature1 = 3.25f;
+    u1->lvactemperature.group_payload.mux_0.temperature2 = 3.25f;
+    u1->lvactemperature.group_payload.mux_0.temperature3 = 3.25f;
+    u1->lvactemperature.group_payload.mux_0.temperature4 = 3.25f;
+    u1->lvactemperature.group_payload.mux_0.temperature5 = 3.25f;
+    u1->lvactemperature.group_payload.mux_0.temperature6 = 3.25f;
 
     uint8_t *dst_p = new uint8_t[7];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
@@ -43005,24 +42835,24 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
 
     EXPECT_EQ(u1->lvactemperature.group,
               u2->lvactemperature.group);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.voltage1,
-                u2->lvactemperature.group_payload.mux_0.voltage1,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE1_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.voltage2,
-                u2->lvactemperature.group_payload.mux_0.voltage2,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE2_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.voltage3,
-                u2->lvactemperature.group_payload.mux_0.voltage3,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE3_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.voltage4,
-                u2->lvactemperature.group_payload.mux_0.voltage4,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE4_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.voltage5,
-                u2->lvactemperature.group_payload.mux_0.voltage5,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE5_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.voltage6,
-                u2->lvactemperature.group_payload.mux_0.voltage6,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE6_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature1,
+                u2->lvactemperature.group_payload.mux_0.temperature1,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature2,
+                u2->lvactemperature.group_payload.mux_0.temperature2,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature3,
+                u2->lvactemperature.group_payload.mux_0.temperature3,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature4,
+                u2->lvactemperature.group_payload.mux_0.temperature4,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature5,
+                u2->lvactemperature.group_payload.mux_0.temperature5,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature6,
+                u2->lvactemperature.group_payload.mux_0.temperature6,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -43032,18 +42862,18 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
      LvactemperatureMinimumGroupMux1) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->lvactemperature.group = 1;
-    u1->lvactemperature.group_payload.mux_1.voltage7 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_MIN;
-    u1->lvactemperature.group_payload.mux_1.voltage8 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_MIN;
-    u1->lvactemperature.group_payload.mux_1.voltage9 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_MIN;
-    u1->lvactemperature.group_payload.mux_1.voltage10 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_MIN;
-    u1->lvactemperature.group_payload.mux_1.voltage11 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_MIN;
-    u1->lvactemperature.group_payload.mux_1.voltage12 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_MIN;
+    u1->lvactemperature.group_payload.mux_1.temperature7 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MIN;
+    u1->lvactemperature.group_payload.mux_1.temperature8 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MIN;
+    u1->lvactemperature.group_payload.mux_1.temperature9 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MIN;
+    u1->lvactemperature.group_payload.mux_1.temperature10 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MIN;
+    u1->lvactemperature.group_payload.mux_1.temperature11 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN;
+    u1->lvactemperature.group_payload.mux_1.temperature12 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN;
 
     uint8_t *dst_p = new uint8_t[7];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
@@ -43053,24 +42883,24 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
 
     EXPECT_EQ(u1->lvactemperature.group,
               u2->lvactemperature.group);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.voltage7,
-                u2->lvactemperature.group_payload.mux_1.voltage7,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.voltage8,
-                u2->lvactemperature.group_payload.mux_1.voltage8,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.voltage9,
-                u2->lvactemperature.group_payload.mux_1.voltage9,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.voltage10,
-                u2->lvactemperature.group_payload.mux_1.voltage10,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.voltage11,
-                u2->lvactemperature.group_payload.mux_1.voltage11,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.voltage12,
-                u2->lvactemperature.group_payload.mux_1.voltage12,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature7,
+                u2->lvactemperature.group_payload.mux_1.temperature7,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature8,
+                u2->lvactemperature.group_payload.mux_1.temperature8,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature9,
+                u2->lvactemperature.group_payload.mux_1.temperature9,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature10,
+                u2->lvactemperature.group_payload.mux_1.temperature10,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature11,
+                u2->lvactemperature.group_payload.mux_1.temperature11,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature12,
+                u2->lvactemperature.group_payload.mux_1.temperature12,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -43080,18 +42910,18 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
      LvactemperatureMaximumGroupMux1) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->lvactemperature.group = 1;
-    u1->lvactemperature.group_payload.mux_1.voltage7 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_MAX;
-    u1->lvactemperature.group_payload.mux_1.voltage8 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_MAX;
-    u1->lvactemperature.group_payload.mux_1.voltage9 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_MAX;
-    u1->lvactemperature.group_payload.mux_1.voltage10 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_MAX;
-    u1->lvactemperature.group_payload.mux_1.voltage11 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_MAX;
-    u1->lvactemperature.group_payload.mux_1.voltage12 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_MAX;
+    u1->lvactemperature.group_payload.mux_1.temperature7 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MAX;
+    u1->lvactemperature.group_payload.mux_1.temperature8 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MAX;
+    u1->lvactemperature.group_payload.mux_1.temperature9 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MAX;
+    u1->lvactemperature.group_payload.mux_1.temperature10 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MAX;
+    u1->lvactemperature.group_payload.mux_1.temperature11 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX;
+    u1->lvactemperature.group_payload.mux_1.temperature12 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX;
 
     uint8_t *dst_p = new uint8_t[7];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
@@ -43101,24 +42931,24 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
 
     EXPECT_EQ(u1->lvactemperature.group,
               u2->lvactemperature.group);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.voltage7,
-                u2->lvactemperature.group_payload.mux_1.voltage7,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.voltage8,
-                u2->lvactemperature.group_payload.mux_1.voltage8,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.voltage9,
-                u2->lvactemperature.group_payload.mux_1.voltage9,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.voltage10,
-                u2->lvactemperature.group_payload.mux_1.voltage10,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.voltage11,
-                u2->lvactemperature.group_payload.mux_1.voltage11,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.voltage12,
-                u2->lvactemperature.group_payload.mux_1.voltage12,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature7,
+                u2->lvactemperature.group_payload.mux_1.temperature7,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature8,
+                u2->lvactemperature.group_payload.mux_1.temperature8,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature9,
+                u2->lvactemperature.group_payload.mux_1.temperature9,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature10,
+                u2->lvactemperature.group_payload.mux_1.temperature10,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature11,
+                u2->lvactemperature.group_payload.mux_1.temperature11,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature12,
+                u2->lvactemperature.group_payload.mux_1.temperature12,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -43128,18 +42958,18 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
      LvactemperatureUnderflowTestGroupMux1) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->lvactemperature.group = 1;
-    u1->lvactemperature.group_payload.mux_1.voltage7 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_MIN - 0.005f;
-    u1->lvactemperature.group_payload.mux_1.voltage8 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_MIN - 0.005f;
-    u1->lvactemperature.group_payload.mux_1.voltage9 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_MIN - 0.005f;
-    u1->lvactemperature.group_payload.mux_1.voltage10 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_MIN - 0.005f;
-    u1->lvactemperature.group_payload.mux_1.voltage11 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_MIN - 0.005f;
-    u1->lvactemperature.group_payload.mux_1.voltage12 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_MIN - 0.005f;
+    u1->lvactemperature.group_payload.mux_1.temperature7 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MIN - 0.005f;
+    u1->lvactemperature.group_payload.mux_1.temperature8 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MIN - 0.005f;
+    u1->lvactemperature.group_payload.mux_1.temperature9 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MIN - 0.005f;
+    u1->lvactemperature.group_payload.mux_1.temperature10 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MIN - 0.005f;
+    u1->lvactemperature.group_payload.mux_1.temperature11 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN - 0.005f;
+    u1->lvactemperature.group_payload.mux_1.temperature12 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN - 0.005f;
 
     uint8_t *dst_p = new uint8_t[7];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
@@ -43149,24 +42979,24 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
 
     EXPECT_EQ(u1->lvactemperature.group,
               u2->lvactemperature.group);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.voltage7,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.voltage8,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.voltage9,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.voltage10,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.voltage11,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.voltage12,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature7,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature8,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature9,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature10,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature11,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature12,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -43176,18 +43006,18 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
      LvactemperatureOverflowTestGroupMux1) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->lvactemperature.group = 1;
-    u1->lvactemperature.group_payload.mux_1.voltage7 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_MAX + 0.005f;
-    u1->lvactemperature.group_payload.mux_1.voltage8 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_MAX + 0.005f;
-    u1->lvactemperature.group_payload.mux_1.voltage9 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_MAX + 0.005f;
-    u1->lvactemperature.group_payload.mux_1.voltage10 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_MAX + 0.005f;
-    u1->lvactemperature.group_payload.mux_1.voltage11 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_MAX + 0.005f;
-    u1->lvactemperature.group_payload.mux_1.voltage12 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_MAX + 0.005f;
+    u1->lvactemperature.group_payload.mux_1.temperature7 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MAX + 0.005f;
+    u1->lvactemperature.group_payload.mux_1.temperature8 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MAX + 0.005f;
+    u1->lvactemperature.group_payload.mux_1.temperature9 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MAX + 0.005f;
+    u1->lvactemperature.group_payload.mux_1.temperature10 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MAX + 0.005f;
+    u1->lvactemperature.group_payload.mux_1.temperature11 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX + 0.005f;
+    u1->lvactemperature.group_payload.mux_1.temperature12 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX + 0.005f;
 
     uint8_t *dst_p = new uint8_t[7];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
@@ -43197,24 +43027,24 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
 
     EXPECT_EQ(u1->lvactemperature.group,
               u2->lvactemperature.group);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.voltage7,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.voltage8,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.voltage9,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.voltage10,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.voltage11,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.voltage12,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature7,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature8,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature9,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature10,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature11,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature12,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -43224,12 +43054,12 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
      LvactemperatureMiddleValueTestGroupMux1) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->lvactemperature.group = 1;
-    u1->lvactemperature.group_payload.mux_1.voltage7 = 3.25f;
-    u1->lvactemperature.group_payload.mux_1.voltage8 = 3.25f;
-    u1->lvactemperature.group_payload.mux_1.voltage9 = 3.25f;
-    u1->lvactemperature.group_payload.mux_1.voltage10 = 3.25f;
-    u1->lvactemperature.group_payload.mux_1.voltage11 = 3.25f;
-    u1->lvactemperature.group_payload.mux_1.voltage12 = 3.25f;
+    u1->lvactemperature.group_payload.mux_1.temperature7 = 3.25f;
+    u1->lvactemperature.group_payload.mux_1.temperature8 = 3.25f;
+    u1->lvactemperature.group_payload.mux_1.temperature9 = 3.25f;
+    u1->lvactemperature.group_payload.mux_1.temperature10 = 3.25f;
+    u1->lvactemperature.group_payload.mux_1.temperature11 = 3.25f;
+    u1->lvactemperature.group_payload.mux_1.temperature12 = 3.25f;
 
     uint8_t *dst_p = new uint8_t[7];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
@@ -43239,24 +43069,24 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
 
     EXPECT_EQ(u1->lvactemperature.group,
               u2->lvactemperature.group);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.voltage7,
-                u2->lvactemperature.group_payload.mux_1.voltage7,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE7_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.voltage8,
-                u2->lvactemperature.group_payload.mux_1.voltage8,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE8_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.voltage9,
-                u2->lvactemperature.group_payload.mux_1.voltage9,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE9_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.voltage10,
-                u2->lvactemperature.group_payload.mux_1.voltage10,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE10_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.voltage11,
-                u2->lvactemperature.group_payload.mux_1.voltage11,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE11_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.voltage12,
-                u2->lvactemperature.group_payload.mux_1.voltage12,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_VOLTAGE12_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature7,
+                u2->lvactemperature.group_payload.mux_1.temperature7,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature8,
+                u2->lvactemperature.group_payload.mux_1.temperature8,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature9,
+                u2->lvactemperature.group_payload.mux_1.temperature9,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature10,
+                u2->lvactemperature.group_payload.mux_1.temperature10,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature11,
+                u2->lvactemperature.group_payload.mux_1.temperature11,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature12,
+                u2->lvactemperature.group_payload.mux_1.temperature12,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 
     delete u2;
     delete[] dst_p;

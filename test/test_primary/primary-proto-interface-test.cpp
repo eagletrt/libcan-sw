@@ -20,6 +20,13 @@
 #define PRIMARY_INT64_ZERO (static_cast<int64_t>(0))
 #define PRIMARY_UINT64_ZERO (static_cast<uint64_t>(0))
 
+#define PRIMARY_IMUANGULARRATE_X_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_IMUANGULARRATE_Y_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_IMUANGULARRATE_Z_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_IMUACCELERATION_X_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_IMUACCELERATION_Y_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_IMUACCELERATION_Z_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_IMUACCELERATION_TEMPERATURE_MIN (static_cast<int16_t>(-32768))
 #define PRIMARY_DASREARFSM_STATUS_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_DASREARVERSION_MAJOR_MIN (PRIMARY_UINT16_ZERO)
 #define PRIMARY_DASREARVERSION_MINOR_MIN (PRIMARY_UINT16_ZERO)
@@ -107,18 +114,18 @@
 #define PRIMARY_LVACTEMPERATUREINFO_MIN_MIN (-50.0f)
 #define PRIMARY_LVACTEMPERATUREINFO_MAX_MIN (-50.0f)
 #define PRIMARY_LVACTEMPERATUREINFO_AVERAGE_MIN (-50.0f)
-#define PRIMARY_LVACTEMPERATURE_VOLTAGE1_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_VOLTAGE2_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_VOLTAGE3_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_VOLTAGE4_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_VOLTAGE5_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_VOLTAGE6_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_VOLTAGE7_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_VOLTAGE8_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_VOLTAGE9_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_VOLTAGE10_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_VOLTAGE11_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_VOLTAGE12_MIN (2.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE1_MIN (2.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE2_MIN (2.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE3_MIN (2.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE4_MIN (2.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE5_MIN (2.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE6_MIN (2.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE7_MIN (2.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE8_MIN (2.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE9_MIN (2.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE10_MIN (2.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE11_MIN (2.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE12_MIN (2.0f)
 #define PRIMARY_STEERINGWHEELFSM_STATUS_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_STEERINGWHEELVERSION_MAJOR_MIN (PRIMARY_UINT16_ZERO)
 #define PRIMARY_STEERINGWHEELVERSION_MINOR_MIN (PRIMARY_UINT16_ZERO)
@@ -1211,13 +1218,6 @@
 #define PRIMARY_TSACCELLBOARDERRORC_CELLBOARD6OPENWIRE11_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_TSACCELLBOARDERRORC_CELLBOARD6OPENWIRE12_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_TSACCELLBOARDERRORC_CELLBOARD6OPENWIRE13_MIN (PRIMARY_UINT8_ZERO)
-#define PRIMARY_IMUACCELERATION_X_MIN (-4.0f)
-#define PRIMARY_IMUACCELERATION_Y_MIN (-4.0f)
-#define PRIMARY_IMUACCELERATION_Z_MIN (-4.0f)
-#define PRIMARY_IMUACCELERATION_TEMPERATURE_MIN (-20.0f)
-#define PRIMARY_IMUANGULARRATE_X_MIN (-250.0f)
-#define PRIMARY_IMUANGULARRATE_Y_MIN (-250.0f)
-#define PRIMARY_IMUANGULARRATE_Z_MIN (-250.0f)
 
 typedef std::unordered_map<std::string, std::vector<double>> message_signals;
 typedef std::unordered_map<std::string, std::vector<uint64_t>> message_enums;
@@ -1247,6 +1247,159 @@ struct DummyCircularBuffer {
         msg_enums[sigName].push_back(value);
     }
 };
+
+TEST(TestCanPrimaryImuangularrate, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[IMUANGULARRATE];
+    message_signals &msg_signals = net_signals[IMUANGULARRATE];
+    message_strings &msg_strings = net_strings[IMUANGULARRATE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->imuangularrate.x = PRIMARY_IMUANGULARRATE_X_MIN;
+    messages->imuangularrate.y = PRIMARY_IMUANGULARRATE_Y_MIN;
+    messages->imuangularrate.z = PRIMARY_IMUANGULARRATE_Z_MIN;
+    messages->imuangularrate.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    float x = msg_signals[IMUANGULARRATE_X].back();
+    EXPECT_EQ(messages->imuangularrate.x, x);
+    float y = msg_signals[IMUANGULARRATE_Y].back();
+    EXPECT_EQ(messages->imuangularrate.y, y);
+    float z = msg_signals[IMUANGULARRATE_Z].back();
+    EXPECT_EQ(messages->imuangularrate.z, z);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->imuangularrate.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryImuangularrate, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[IMUANGULARRATE];
+    message_signals &msg_signals = net_signals[IMUANGULARRATE];
+    message_strings &msg_strings = net_strings[IMUANGULARRATE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->imuangularrate.x = PRIMARY_IMUANGULARRATE_X_MIN;
+    messages->imuangularrate.y = PRIMARY_IMUANGULARRATE_Y_MIN;
+    messages->imuangularrate.z = PRIMARY_IMUANGULARRATE_Z_MIN;
+    messages->imuangularrate.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[IMUANGULARRATE_X].empty());
+    EXPECT_TRUE(msg_signals[IMUANGULARRATE_Y].empty());
+    EXPECT_TRUE(msg_signals[IMUANGULARRATE_Z].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryImuacceleration, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[IMUACCELERATION];
+    message_signals &msg_signals = net_signals[IMUACCELERATION];
+    message_strings &msg_strings = net_strings[IMUACCELERATION];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->imuacceleration.x = PRIMARY_IMUACCELERATION_X_MIN;
+    messages->imuacceleration.y = PRIMARY_IMUACCELERATION_Y_MIN;
+    messages->imuacceleration.z = PRIMARY_IMUACCELERATION_Z_MIN;
+    messages->imuacceleration.temperature = PRIMARY_IMUACCELERATION_TEMPERATURE_MIN;
+    messages->imuacceleration.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    float x = msg_signals[IMUACCELERATION_X].back();
+    EXPECT_EQ(messages->imuacceleration.x, x);
+    float y = msg_signals[IMUACCELERATION_Y].back();
+    EXPECT_EQ(messages->imuacceleration.y, y);
+    float z = msg_signals[IMUACCELERATION_Z].back();
+    EXPECT_EQ(messages->imuacceleration.z, z);
+    int16_t temperature = msg_signals[IMUACCELERATION_TEMPERATURE].back();
+    EXPECT_EQ(messages->imuacceleration.temperature, temperature);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->imuacceleration.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryImuacceleration, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[IMUACCELERATION];
+    message_signals &msg_signals = net_signals[IMUACCELERATION];
+    message_strings &msg_strings = net_strings[IMUACCELERATION];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->imuacceleration.x = PRIMARY_IMUACCELERATION_X_MIN;
+    messages->imuacceleration.y = PRIMARY_IMUACCELERATION_Y_MIN;
+    messages->imuacceleration.z = PRIMARY_IMUACCELERATION_Z_MIN;
+    messages->imuacceleration.temperature = PRIMARY_IMUACCELERATION_TEMPERATURE_MIN;
+    messages->imuacceleration.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[IMUACCELERATION_X].empty());
+    EXPECT_TRUE(msg_signals[IMUACCELERATION_Y].empty());
+    EXPECT_TRUE(msg_signals[IMUACCELERATION_Z].empty());
+    EXPECT_TRUE(msg_signals[IMUACCELERATION_TEMPERATURE].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
 
 TEST(TestCanPrimaryDasrearfsm, CheckSerializeDeserialize) {
     network_enums net_enums;
@@ -3771,28 +3924,28 @@ TEST(TestCanPrimaryLvactemperature, CheckSerializeDeserializeGroupMux0) {
     primary::Pack primary_pack;
 
     messages->lvactemperature.group = 0;
-    messages->lvactemperature.group_payload.mux_0.voltage1 = PRIMARY_LVACTEMPERATURE_VOLTAGE1_MIN;
-    messages->lvactemperature.group_payload.mux_0.voltage2 = PRIMARY_LVACTEMPERATURE_VOLTAGE2_MIN;
-    messages->lvactemperature.group_payload.mux_0.voltage3 = PRIMARY_LVACTEMPERATURE_VOLTAGE3_MIN;
-    messages->lvactemperature.group_payload.mux_0.voltage4 = PRIMARY_LVACTEMPERATURE_VOLTAGE4_MIN;
-    messages->lvactemperature.group_payload.mux_0.voltage5 = PRIMARY_LVACTEMPERATURE_VOLTAGE5_MIN;
-    messages->lvactemperature.group_payload.mux_0.voltage6 = PRIMARY_LVACTEMPERATURE_VOLTAGE6_MIN;
+    messages->lvactemperature.group_payload.mux_0.temperature1 = PRIMARY_LVACTEMPERATURE_TEMPERATURE1_MIN;
+    messages->lvactemperature.group_payload.mux_0.temperature2 = PRIMARY_LVACTEMPERATURE_TEMPERATURE2_MIN;
+    messages->lvactemperature.group_payload.mux_0.temperature3 = PRIMARY_LVACTEMPERATURE_TEMPERATURE3_MIN;
+    messages->lvactemperature.group_payload.mux_0.temperature4 = PRIMARY_LVACTEMPERATURE_TEMPERATURE4_MIN;
+    messages->lvactemperature.group_payload.mux_0.temperature5 = PRIMARY_LVACTEMPERATURE_TEMPERATURE5_MIN;
+    messages->lvactemperature.group_payload.mux_0.temperature6 = PRIMARY_LVACTEMPERATURE_TEMPERATURE6_MIN;
     messages->lvactemperature.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
-    float voltage1 = msg_signals[LVACTEMPERATURE_VOLTAGE1].back();
-    EXPECT_EQ(messages->lvactemperature.group_payload.mux_0.voltage1, voltage1);
-    float voltage2 = msg_signals[LVACTEMPERATURE_VOLTAGE2].back();
-    EXPECT_EQ(messages->lvactemperature.group_payload.mux_0.voltage2, voltage2);
-    float voltage3 = msg_signals[LVACTEMPERATURE_VOLTAGE3].back();
-    EXPECT_EQ(messages->lvactemperature.group_payload.mux_0.voltage3, voltage3);
-    float voltage4 = msg_signals[LVACTEMPERATURE_VOLTAGE4].back();
-    EXPECT_EQ(messages->lvactemperature.group_payload.mux_0.voltage4, voltage4);
-    float voltage5 = msg_signals[LVACTEMPERATURE_VOLTAGE5].back();
-    EXPECT_EQ(messages->lvactemperature.group_payload.mux_0.voltage5, voltage5);
-    float voltage6 = msg_signals[LVACTEMPERATURE_VOLTAGE6].back();
-    EXPECT_EQ(messages->lvactemperature.group_payload.mux_0.voltage6, voltage6);
+    float temperature1 = msg_signals[LVACTEMPERATURE_TEMPERATURE1].back();
+    EXPECT_EQ(messages->lvactemperature.group_payload.mux_0.temperature1, temperature1);
+    float temperature2 = msg_signals[LVACTEMPERATURE_TEMPERATURE2].back();
+    EXPECT_EQ(messages->lvactemperature.group_payload.mux_0.temperature2, temperature2);
+    float temperature3 = msg_signals[LVACTEMPERATURE_TEMPERATURE3].back();
+    EXPECT_EQ(messages->lvactemperature.group_payload.mux_0.temperature3, temperature3);
+    float temperature4 = msg_signals[LVACTEMPERATURE_TEMPERATURE4].back();
+    EXPECT_EQ(messages->lvactemperature.group_payload.mux_0.temperature4, temperature4);
+    float temperature5 = msg_signals[LVACTEMPERATURE_TEMPERATURE5].back();
+    EXPECT_EQ(messages->lvactemperature.group_payload.mux_0.temperature5, temperature5);
+    float temperature6 = msg_signals[LVACTEMPERATURE_TEMPERATURE6].back();
+    EXPECT_EQ(messages->lvactemperature.group_payload.mux_0.temperature6, temperature6);
 
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
     EXPECT_EQ(messages->lvactemperature.timestamp, timestamp);
@@ -3821,24 +3974,24 @@ TEST(TestCanPrimaryLvactemperature, CheckTimestampDownsampledGroupMux0) {
     primary::Pack primary_pack;
 
     messages->lvactemperature.group = 0;
-    messages->lvactemperature.group_payload.mux_0.voltage1 = PRIMARY_LVACTEMPERATURE_VOLTAGE1_MIN;
-    messages->lvactemperature.group_payload.mux_0.voltage2 = PRIMARY_LVACTEMPERATURE_VOLTAGE2_MIN;
-    messages->lvactemperature.group_payload.mux_0.voltage3 = PRIMARY_LVACTEMPERATURE_VOLTAGE3_MIN;
-    messages->lvactemperature.group_payload.mux_0.voltage4 = PRIMARY_LVACTEMPERATURE_VOLTAGE4_MIN;
-    messages->lvactemperature.group_payload.mux_0.voltage5 = PRIMARY_LVACTEMPERATURE_VOLTAGE5_MIN;
-    messages->lvactemperature.group_payload.mux_0.voltage6 = PRIMARY_LVACTEMPERATURE_VOLTAGE6_MIN;
+    messages->lvactemperature.group_payload.mux_0.temperature1 = PRIMARY_LVACTEMPERATURE_TEMPERATURE1_MIN;
+    messages->lvactemperature.group_payload.mux_0.temperature2 = PRIMARY_LVACTEMPERATURE_TEMPERATURE2_MIN;
+    messages->lvactemperature.group_payload.mux_0.temperature3 = PRIMARY_LVACTEMPERATURE_TEMPERATURE3_MIN;
+    messages->lvactemperature.group_payload.mux_0.temperature4 = PRIMARY_LVACTEMPERATURE_TEMPERATURE4_MIN;
+    messages->lvactemperature.group_payload.mux_0.temperature5 = PRIMARY_LVACTEMPERATURE_TEMPERATURE5_MIN;
+    messages->lvactemperature.group_payload.mux_0.temperature6 = PRIMARY_LVACTEMPERATURE_TEMPERATURE6_MIN;
     messages->lvactemperature.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
 
     EXPECT_TRUE(msg_enums["group"].empty());
-    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_VOLTAGE1].empty());
-    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_VOLTAGE2].empty());
-    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_VOLTAGE3].empty());
-    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_VOLTAGE4].empty());
-    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_VOLTAGE5].empty());
-    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_VOLTAGE6].empty());
+    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE1].empty());
+    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE2].empty());
+    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE3].empty());
+    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE4].empty());
+    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE5].empty());
+    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE6].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
 
     delete messages;
@@ -3906,28 +4059,28 @@ TEST(TestCanPrimaryLvactemperature, CheckSerializeDeserializeGroupMux1) {
     primary::Pack primary_pack;
 
     messages->lvactemperature.group = 1;
-    messages->lvactemperature.group_payload.mux_1.voltage7 = PRIMARY_LVACTEMPERATURE_VOLTAGE7_MIN;
-    messages->lvactemperature.group_payload.mux_1.voltage8 = PRIMARY_LVACTEMPERATURE_VOLTAGE8_MIN;
-    messages->lvactemperature.group_payload.mux_1.voltage9 = PRIMARY_LVACTEMPERATURE_VOLTAGE9_MIN;
-    messages->lvactemperature.group_payload.mux_1.voltage10 = PRIMARY_LVACTEMPERATURE_VOLTAGE10_MIN;
-    messages->lvactemperature.group_payload.mux_1.voltage11 = PRIMARY_LVACTEMPERATURE_VOLTAGE11_MIN;
-    messages->lvactemperature.group_payload.mux_1.voltage12 = PRIMARY_LVACTEMPERATURE_VOLTAGE12_MIN;
+    messages->lvactemperature.group_payload.mux_1.temperature7 = PRIMARY_LVACTEMPERATURE_TEMPERATURE7_MIN;
+    messages->lvactemperature.group_payload.mux_1.temperature8 = PRIMARY_LVACTEMPERATURE_TEMPERATURE8_MIN;
+    messages->lvactemperature.group_payload.mux_1.temperature9 = PRIMARY_LVACTEMPERATURE_TEMPERATURE9_MIN;
+    messages->lvactemperature.group_payload.mux_1.temperature10 = PRIMARY_LVACTEMPERATURE_TEMPERATURE10_MIN;
+    messages->lvactemperature.group_payload.mux_1.temperature11 = PRIMARY_LVACTEMPERATURE_TEMPERATURE11_MIN;
+    messages->lvactemperature.group_payload.mux_1.temperature12 = PRIMARY_LVACTEMPERATURE_TEMPERATURE12_MIN;
     messages->lvactemperature.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
-    float voltage7 = msg_signals[LVACTEMPERATURE_VOLTAGE7].back();
-    EXPECT_EQ(messages->lvactemperature.group_payload.mux_1.voltage7, voltage7);
-    float voltage8 = msg_signals[LVACTEMPERATURE_VOLTAGE8].back();
-    EXPECT_EQ(messages->lvactemperature.group_payload.mux_1.voltage8, voltage8);
-    float voltage9 = msg_signals[LVACTEMPERATURE_VOLTAGE9].back();
-    EXPECT_EQ(messages->lvactemperature.group_payload.mux_1.voltage9, voltage9);
-    float voltage10 = msg_signals[LVACTEMPERATURE_VOLTAGE10].back();
-    EXPECT_EQ(messages->lvactemperature.group_payload.mux_1.voltage10, voltage10);
-    float voltage11 = msg_signals[LVACTEMPERATURE_VOLTAGE11].back();
-    EXPECT_EQ(messages->lvactemperature.group_payload.mux_1.voltage11, voltage11);
-    float voltage12 = msg_signals[LVACTEMPERATURE_VOLTAGE12].back();
-    EXPECT_EQ(messages->lvactemperature.group_payload.mux_1.voltage12, voltage12);
+    float temperature7 = msg_signals[LVACTEMPERATURE_TEMPERATURE7].back();
+    EXPECT_EQ(messages->lvactemperature.group_payload.mux_1.temperature7, temperature7);
+    float temperature8 = msg_signals[LVACTEMPERATURE_TEMPERATURE8].back();
+    EXPECT_EQ(messages->lvactemperature.group_payload.mux_1.temperature8, temperature8);
+    float temperature9 = msg_signals[LVACTEMPERATURE_TEMPERATURE9].back();
+    EXPECT_EQ(messages->lvactemperature.group_payload.mux_1.temperature9, temperature9);
+    float temperature10 = msg_signals[LVACTEMPERATURE_TEMPERATURE10].back();
+    EXPECT_EQ(messages->lvactemperature.group_payload.mux_1.temperature10, temperature10);
+    float temperature11 = msg_signals[LVACTEMPERATURE_TEMPERATURE11].back();
+    EXPECT_EQ(messages->lvactemperature.group_payload.mux_1.temperature11, temperature11);
+    float temperature12 = msg_signals[LVACTEMPERATURE_TEMPERATURE12].back();
+    EXPECT_EQ(messages->lvactemperature.group_payload.mux_1.temperature12, temperature12);
 
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
     EXPECT_EQ(messages->lvactemperature.timestamp, timestamp);
@@ -3956,24 +4109,24 @@ TEST(TestCanPrimaryLvactemperature, CheckTimestampDownsampledGroupMux1) {
     primary::Pack primary_pack;
 
     messages->lvactemperature.group = 1;
-    messages->lvactemperature.group_payload.mux_1.voltage7 = PRIMARY_LVACTEMPERATURE_VOLTAGE7_MIN;
-    messages->lvactemperature.group_payload.mux_1.voltage8 = PRIMARY_LVACTEMPERATURE_VOLTAGE8_MIN;
-    messages->lvactemperature.group_payload.mux_1.voltage9 = PRIMARY_LVACTEMPERATURE_VOLTAGE9_MIN;
-    messages->lvactemperature.group_payload.mux_1.voltage10 = PRIMARY_LVACTEMPERATURE_VOLTAGE10_MIN;
-    messages->lvactemperature.group_payload.mux_1.voltage11 = PRIMARY_LVACTEMPERATURE_VOLTAGE11_MIN;
-    messages->lvactemperature.group_payload.mux_1.voltage12 = PRIMARY_LVACTEMPERATURE_VOLTAGE12_MIN;
+    messages->lvactemperature.group_payload.mux_1.temperature7 = PRIMARY_LVACTEMPERATURE_TEMPERATURE7_MIN;
+    messages->lvactemperature.group_payload.mux_1.temperature8 = PRIMARY_LVACTEMPERATURE_TEMPERATURE8_MIN;
+    messages->lvactemperature.group_payload.mux_1.temperature9 = PRIMARY_LVACTEMPERATURE_TEMPERATURE9_MIN;
+    messages->lvactemperature.group_payload.mux_1.temperature10 = PRIMARY_LVACTEMPERATURE_TEMPERATURE10_MIN;
+    messages->lvactemperature.group_payload.mux_1.temperature11 = PRIMARY_LVACTEMPERATURE_TEMPERATURE11_MIN;
+    messages->lvactemperature.group_payload.mux_1.temperature12 = PRIMARY_LVACTEMPERATURE_TEMPERATURE12_MIN;
     messages->lvactemperature.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
 
     EXPECT_TRUE(msg_enums["group"].empty());
-    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_VOLTAGE7].empty());
-    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_VOLTAGE8].empty());
-    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_VOLTAGE9].empty());
-    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_VOLTAGE10].empty());
-    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_VOLTAGE11].empty());
-    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_VOLTAGE12].empty());
+    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE7].empty());
+    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE8].empty());
+    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE9].empty());
+    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE10].empty());
+    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE11].empty());
+    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE12].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
 
     delete messages;
@@ -31271,159 +31424,6 @@ TEST(TestCanPrimaryTsaccellboarderrorc, CheckTimestampDownsampled) {
     EXPECT_TRUE(msg_signals[TSACCELLBOARDERRORC_CELLBOARD6OPENWIRE11].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARDERRORC_CELLBOARD6OPENWIRE12].empty());
     EXPECT_TRUE(msg_signals[TSACCELLBOARDERRORC_CELLBOARD6OPENWIRE13].empty());
-    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
-
-    delete messages;
-}
-
-TEST(TestCanPrimaryImuacceleration, CheckSerializeDeserialize) {
-    network_enums net_enums;
-    network_signals net_signals;
-    network_strings net_strings;
-
-    message_enums &msg_enums = net_enums[IMUACCELERATION];
-    message_signals &msg_signals = net_signals[IMUACCELERATION];
-    message_strings &msg_strings = net_strings[IMUACCELERATION];
-
-    DummyCircularBuffer circular_buffer{
-        net_enums,
-        net_signals,
-        net_strings
-    };
-
-    char buffer[1024];
-
-    CanPrimaryMessages *messages = new CanPrimaryMessages();
-    primary::Pack primary_pack;
-    messages->imuacceleration.x = PRIMARY_IMUACCELERATION_X_MIN;
-    messages->imuacceleration.y = PRIMARY_IMUACCELERATION_Y_MIN;
-    messages->imuacceleration.z = PRIMARY_IMUACCELERATION_Z_MIN;
-    messages->imuacceleration.temperature = PRIMARY_IMUACCELERATION_TEMPERATURE_MIN;
-    messages->imuacceleration.timestamp = 0;
-
-    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION, &primary_pack, messages);
-    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
-    float x = msg_signals[IMUACCELERATION_X].back();
-    EXPECT_EQ(messages->imuacceleration.x, x);
-    float y = msg_signals[IMUACCELERATION_Y].back();
-    EXPECT_EQ(messages->imuacceleration.y, y);
-    float z = msg_signals[IMUACCELERATION_Z].back();
-    EXPECT_EQ(messages->imuacceleration.z, z);
-    float temperature = msg_signals[IMUACCELERATION_TEMPERATURE].back();
-    EXPECT_EQ(messages->imuacceleration.temperature, temperature);
-
-    uint64_t timestamp = msg_signals[TIMESTAMP].back();
-    EXPECT_EQ(messages->imuacceleration.timestamp, timestamp);
-
-    delete messages;
-}
-
-TEST(TestCanPrimaryImuacceleration, CheckTimestampDownsampled) {
-    network_enums net_enums;
-    network_signals net_signals;
-    network_strings net_strings;
-
-    message_enums &msg_enums = net_enums[IMUACCELERATION];
-    message_signals &msg_signals = net_signals[IMUACCELERATION];
-    message_strings &msg_strings = net_strings[IMUACCELERATION];
-
-    DummyCircularBuffer circular_buffer{
-        net_enums,
-        net_signals,
-        net_strings
-    };
-
-    char buffer[1024];
-
-    CanPrimaryMessages *messages = new CanPrimaryMessages();
-    primary::Pack primary_pack;
-    messages->imuacceleration.x = PRIMARY_IMUACCELERATION_X_MIN;
-    messages->imuacceleration.y = PRIMARY_IMUACCELERATION_Y_MIN;
-    messages->imuacceleration.z = PRIMARY_IMUACCELERATION_Z_MIN;
-    messages->imuacceleration.temperature = PRIMARY_IMUACCELERATION_TEMPERATURE_MIN;
-    messages->imuacceleration.timestamp = 0;
-
-    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION, &primary_pack, messages);
-    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
-
-    EXPECT_TRUE(msg_signals[IMUACCELERATION_X].empty());
-    EXPECT_TRUE(msg_signals[IMUACCELERATION_Y].empty());
-    EXPECT_TRUE(msg_signals[IMUACCELERATION_Z].empty());
-    EXPECT_TRUE(msg_signals[IMUACCELERATION_TEMPERATURE].empty());
-    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
-
-    delete messages;
-}
-
-TEST(TestCanPrimaryImuangularrate, CheckSerializeDeserialize) {
-    network_enums net_enums;
-    network_signals net_signals;
-    network_strings net_strings;
-
-    message_enums &msg_enums = net_enums[IMUANGULARRATE];
-    message_signals &msg_signals = net_signals[IMUANGULARRATE];
-    message_strings &msg_strings = net_strings[IMUANGULARRATE];
-
-    DummyCircularBuffer circular_buffer{
-        net_enums,
-        net_signals,
-        net_strings
-    };
-
-    char buffer[1024];
-
-    CanPrimaryMessages *messages = new CanPrimaryMessages();
-    primary::Pack primary_pack;
-    messages->imuangularrate.x = PRIMARY_IMUANGULARRATE_X_MIN;
-    messages->imuangularrate.y = PRIMARY_IMUANGULARRATE_Y_MIN;
-    messages->imuangularrate.z = PRIMARY_IMUANGULARRATE_Z_MIN;
-    messages->imuangularrate.timestamp = 0;
-
-    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE, &primary_pack, messages);
-    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
-    float x = msg_signals[IMUANGULARRATE_X].back();
-    EXPECT_EQ(messages->imuangularrate.x, x);
-    float y = msg_signals[IMUANGULARRATE_Y].back();
-    EXPECT_EQ(messages->imuangularrate.y, y);
-    float z = msg_signals[IMUANGULARRATE_Z].back();
-    EXPECT_EQ(messages->imuangularrate.z, z);
-
-    uint64_t timestamp = msg_signals[TIMESTAMP].back();
-    EXPECT_EQ(messages->imuangularrate.timestamp, timestamp);
-
-    delete messages;
-}
-
-TEST(TestCanPrimaryImuangularrate, CheckTimestampDownsampled) {
-    network_enums net_enums;
-    network_signals net_signals;
-    network_strings net_strings;
-
-    message_enums &msg_enums = net_enums[IMUANGULARRATE];
-    message_signals &msg_signals = net_signals[IMUANGULARRATE];
-    message_strings &msg_strings = net_strings[IMUANGULARRATE];
-
-    DummyCircularBuffer circular_buffer{
-        net_enums,
-        net_signals,
-        net_strings
-    };
-
-    char buffer[1024];
-
-    CanPrimaryMessages *messages = new CanPrimaryMessages();
-    primary::Pack primary_pack;
-    messages->imuangularrate.x = PRIMARY_IMUANGULARRATE_X_MIN;
-    messages->imuangularrate.y = PRIMARY_IMUANGULARRATE_Y_MIN;
-    messages->imuangularrate.z = PRIMARY_IMUANGULARRATE_Z_MIN;
-    messages->imuangularrate.timestamp = 0;
-
-    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE, &primary_pack, messages);
-    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
-
-    EXPECT_TRUE(msg_signals[IMUANGULARRATE_X].empty());
-    EXPECT_TRUE(msg_signals[IMUANGULARRATE_Y].empty());
-    EXPECT_TRUE(msg_signals[IMUANGULARRATE_Z].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
 
     delete messages;

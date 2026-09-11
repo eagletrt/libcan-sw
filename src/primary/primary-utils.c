@@ -3,6 +3,23 @@
 int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, size_t fields_size, size_t string_size) {
     switch (id) {
 
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, IMUANGULARRATE_X);
+            snprintf(v[1], string_size, IMUANGULARRATE_Y);
+            snprintf(v[2], string_size, IMUANGULARRATE_Z);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
+            if (fields_size < 4)
+                return 1;
+
+            snprintf(v[0], string_size, IMUACCELERATION_X);
+            snprintf(v[1], string_size, IMUACCELERATION_Y);
+            snprintf(v[2], string_size, IMUACCELERATION_Z);
+            snprintf(v[3], string_size, IMUACCELERATION_TEMPERATURE);
+            return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
             if (fields_size < 1)
                 return 1;
@@ -229,18 +246,18 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             if (fields_size < 13)
                 return 1;
             snprintf(v[0], string_size, LVACTEMPERATURE_GROUP);
-            snprintf(v[1], string_size, LVACTEMPERATURE_VOLTAGE1);
-            snprintf(v[2], string_size, LVACTEMPERATURE_VOLTAGE2);
-            snprintf(v[3], string_size, LVACTEMPERATURE_VOLTAGE3);
-            snprintf(v[4], string_size, LVACTEMPERATURE_VOLTAGE4);
-            snprintf(v[5], string_size, LVACTEMPERATURE_VOLTAGE5);
-            snprintf(v[6], string_size, LVACTEMPERATURE_VOLTAGE6);
-            snprintf(v[7], string_size, LVACTEMPERATURE_VOLTAGE7);
-            snprintf(v[8], string_size, LVACTEMPERATURE_VOLTAGE8);
-            snprintf(v[9], string_size, LVACTEMPERATURE_VOLTAGE9);
-            snprintf(v[10], string_size, LVACTEMPERATURE_VOLTAGE10);
-            snprintf(v[11], string_size, LVACTEMPERATURE_VOLTAGE11);
-            snprintf(v[12], string_size, LVACTEMPERATURE_VOLTAGE12);
+            snprintf(v[1], string_size, LVACTEMPERATURE_TEMPERATURE1);
+            snprintf(v[2], string_size, LVACTEMPERATURE_TEMPERATURE2);
+            snprintf(v[3], string_size, LVACTEMPERATURE_TEMPERATURE3);
+            snprintf(v[4], string_size, LVACTEMPERATURE_TEMPERATURE4);
+            snprintf(v[5], string_size, LVACTEMPERATURE_TEMPERATURE5);
+            snprintf(v[6], string_size, LVACTEMPERATURE_TEMPERATURE6);
+            snprintf(v[7], string_size, LVACTEMPERATURE_TEMPERATURE7);
+            snprintf(v[8], string_size, LVACTEMPERATURE_TEMPERATURE8);
+            snprintf(v[9], string_size, LVACTEMPERATURE_TEMPERATURE9);
+            snprintf(v[10], string_size, LVACTEMPERATURE_TEMPERATURE10);
+            snprintf(v[11], string_size, LVACTEMPERATURE_TEMPERATURE11);
+            snprintf(v[12], string_size, LVACTEMPERATURE_TEMPERATURE12);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM:
             if (fields_size < 1)
@@ -2009,23 +2026,6 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[44], string_size, TSACCELLBOARDERRORC_CELLBOARD6OPENWIRE12);
             snprintf(v[45], string_size, TSACCELLBOARDERRORC_CELLBOARD6OPENWIRE13);
             return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
-            if (fields_size < 4)
-                return 1;
-
-            snprintf(v[0], string_size, IMUACCELERATION_X);
-            snprintf(v[1], string_size, IMUACCELERATION_Y);
-            snprintf(v[2], string_size, IMUACCELERATION_Z);
-            snprintf(v[3], string_size, IMUACCELERATION_TEMPERATURE);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, IMUANGULARRATE_X);
-            snprintf(v[1], string_size, IMUANGULARRATE_Y);
-            snprintf(v[2], string_size, IMUANGULARRATE_Z);
-            return 0;
         default:
             break;
     }
@@ -2266,6 +2266,57 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
 
 int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uint8_t *data, size_t *size) {
     switch (id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE: {
+            union CanPrimaryMessages tmp;
+            float r_x;
+            float r_y;
+            float r_z;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_x,
+                   &r_y,
+                   &r_z);
+
+            tmp.imuangularrate.x =
+                (float)r_x;
+            tmp.imuangularrate.y =
+                (float)r_y;
+            tmp.imuangularrate.z =
+                (float)r_z;
+            *size = (size_t)can_primary_byte_size_imuangularrate;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION: {
+            union CanPrimaryMessages tmp;
+            float r_x;
+            float r_y;
+            float r_z;
+            int16_t r_temperature;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%" SCNi16 ",",
+                   &r_x,
+                   &r_y,
+                   &r_z,
+                   &r_temperature);
+
+            tmp.imuacceleration.x =
+                (float)r_x;
+            tmp.imuacceleration.y =
+                (float)r_y;
+            tmp.imuacceleration.z =
+                (float)r_z;
+            tmp.imuacceleration.temperature =
+                (int16_t)r_temperature;
+            *size = (size_t)can_primary_byte_size_imuacceleration;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, &tmp, data);
+        }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM: {
             union CanPrimaryMessages tmp;
             uint8_t r_status;
@@ -2924,18 +2975,18 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
 
             /* Multiplexer 'group' */
             uint8_t r_group;
-            float r_voltage1;
-            float r_voltage2;
-            float r_voltage3;
-            float r_voltage4;
-            float r_voltage5;
-            float r_voltage6;
-            float r_voltage7;
-            float r_voltage8;
-            float r_voltage9;
-            float r_voltage10;
-            float r_voltage11;
-            float r_voltage12;
+            float r_temperature1;
+            float r_temperature2;
+            float r_temperature3;
+            float r_temperature4;
+            float r_temperature5;
+            float r_temperature6;
+            float r_temperature7;
+            float r_temperature8;
+            float r_temperature9;
+            float r_temperature10;
+            float r_temperature11;
+            float r_temperature12;
 
             if (sscanf(s + offset, "%" SCNu8 ",%n", &r_group, &consumed) != 1)
                 return 0;
@@ -2955,39 +3006,39 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    "%f,"
                    "%f,"
                    "%n",
-                   &r_voltage1,
-                   &r_voltage2,
-                   &r_voltage3,
-                   &r_voltage4,
-                   &r_voltage5,
-                   &r_voltage6,
-                   &r_voltage7,
-                   &r_voltage8,
-                   &r_voltage9,
-                   &r_voltage10,
-                   &r_voltage11,
-                   &r_voltage12,
+                   &r_temperature1,
+                   &r_temperature2,
+                   &r_temperature3,
+                   &r_temperature4,
+                   &r_temperature5,
+                   &r_temperature6,
+                   &r_temperature7,
+                   &r_temperature8,
+                   &r_temperature9,
+                   &r_temperature10,
+                   &r_temperature11,
+                   &r_temperature12,
                    &consumed);
             offset += consumed;
 
             switch (r_group) {
                 case 0: {
-                    tmp.lvactemperature.group_payload.mux_0.voltage1 = (float)r_voltage1;
-                    tmp.lvactemperature.group_payload.mux_0.voltage2 = (float)r_voltage2;
-                    tmp.lvactemperature.group_payload.mux_0.voltage3 = (float)r_voltage3;
-                    tmp.lvactemperature.group_payload.mux_0.voltage4 = (float)r_voltage4;
-                    tmp.lvactemperature.group_payload.mux_0.voltage5 = (float)r_voltage5;
-                    tmp.lvactemperature.group_payload.mux_0.voltage6 = (float)r_voltage6;
+                    tmp.lvactemperature.group_payload.mux_0.temperature1 = (float)r_temperature1;
+                    tmp.lvactemperature.group_payload.mux_0.temperature2 = (float)r_temperature2;
+                    tmp.lvactemperature.group_payload.mux_0.temperature3 = (float)r_temperature3;
+                    tmp.lvactemperature.group_payload.mux_0.temperature4 = (float)r_temperature4;
+                    tmp.lvactemperature.group_payload.mux_0.temperature5 = (float)r_temperature5;
+                    tmp.lvactemperature.group_payload.mux_0.temperature6 = (float)r_temperature6;
 
                     break;
                 }
                 case 1: {
-                    tmp.lvactemperature.group_payload.mux_1.voltage7 = (float)r_voltage7;
-                    tmp.lvactemperature.group_payload.mux_1.voltage8 = (float)r_voltage8;
-                    tmp.lvactemperature.group_payload.mux_1.voltage9 = (float)r_voltage9;
-                    tmp.lvactemperature.group_payload.mux_1.voltage10 = (float)r_voltage10;
-                    tmp.lvactemperature.group_payload.mux_1.voltage11 = (float)r_voltage11;
-                    tmp.lvactemperature.group_payload.mux_1.voltage12 = (float)r_voltage12;
+                    tmp.lvactemperature.group_payload.mux_1.temperature7 = (float)r_temperature7;
+                    tmp.lvactemperature.group_payload.mux_1.temperature8 = (float)r_temperature8;
+                    tmp.lvactemperature.group_payload.mux_1.temperature9 = (float)r_temperature9;
+                    tmp.lvactemperature.group_payload.mux_1.temperature10 = (float)r_temperature10;
+                    tmp.lvactemperature.group_payload.mux_1.temperature11 = (float)r_temperature11;
+                    tmp.lvactemperature.group_payload.mux_1.temperature12 = (float)r_temperature12;
 
                     break;
                 }
@@ -9685,57 +9736,6 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
             *size = (size_t)can_primary_byte_size_tsaccellboarderrorc;
             return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARDERRORC, &tmp, data);
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION: {
-            union CanPrimaryMessages tmp;
-            float r_x;
-            float r_y;
-            float r_z;
-            float r_temperature;
-
-            sscanf(s,
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,",
-                   &r_x,
-                   &r_y,
-                   &r_z,
-                   &r_temperature);
-
-            tmp.imuacceleration.x =
-                (float)r_x;
-            tmp.imuacceleration.y =
-                (float)r_y;
-            tmp.imuacceleration.z =
-                (float)r_z;
-            tmp.imuacceleration.temperature =
-                (float)r_temperature;
-            *size = (size_t)can_primary_byte_size_imuacceleration;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE: {
-            union CanPrimaryMessages tmp;
-            float r_x;
-            float r_y;
-            float r_z;
-
-            sscanf(s,
-                   "%f,"
-                   "%f,"
-                   "%f,",
-                   &r_x,
-                   &r_y,
-                   &r_z);
-
-            tmp.imuangularrate.x =
-                (float)r_x;
-            tmp.imuangularrate.y =
-                (float)r_y;
-            tmp.imuangularrate.z =
-                (float)r_z;
-            *size = (size_t)can_primary_byte_size_imuangularrate;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE, &tmp, data);
-        }
         default:
             break;
     }
@@ -9745,6 +9745,10 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
 
 int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id) {
     switch (id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
+            return 4;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
             return 1;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
@@ -10071,10 +10075,6 @@ int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id) {
             return 46;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORC:
             return 46;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
-            return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
-            return 3;
         default:
             break;
     }
@@ -10083,6 +10083,21 @@ int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id) {
 }
 int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_types, int fields_types_size) {
     switch (id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
+            if (fields_types_size < 4)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            fields_types[3] = e_primary_int16_t;
+            return 4;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
             if (fields_types_size < 1)
                 return 0;
@@ -11939,21 +11954,6 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[44] = e_primary_uint8_t;
             fields_types[45] = e_primary_uint8_t;
             return 46;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
-            if (fields_types_size < 4)
-                return 0;
-            fields_types[0] = e_primary_float;
-            fields_types[1] = e_primary_float;
-            fields_types[2] = e_primary_float;
-            fields_types[3] = e_primary_float;
-            return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_float;
-            fields_types[1] = e_primary_float;
-            fields_types[2] = e_primary_float;
-            return 3;
         default:
             break;
     }
@@ -11961,6 +11961,8 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
 }
 bool primary_id_is_message(enum CanPrimaryMessageFrameId id) {
     switch (id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
@@ -12124,12 +12126,202 @@ bool primary_id_is_message(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORA:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORB:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORC:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
             return true;
         default:
             return false;
     }
+}
+
+int primary_imuangularrate_to_string(struct CanPrimaryImuangularrate message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.x,
+        message.y,
+        message.z
+
+    );
+}
+
+int primary_imuangularrate_to_string_file(struct CanPrimaryImuangularrate message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.x,
+        message.y,
+        message.z
+
+    );
+}
+
+int primary_imuangularrate_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "x"
+        ","
+        "y"
+        ","
+        "z"
+
+    );
+}
+
+int primary_imuangularrate_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "x"
+        ","
+        "y"
+        ","
+        "z"
+
+    );
+}
+
+int primary_imuacceleration_to_string(struct CanPrimaryImuacceleration message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%" PRIi16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.x,
+        message.y,
+        message.z,
+        message.temperature
+
+    );
+}
+
+int primary_imuacceleration_to_string_file(struct CanPrimaryImuacceleration message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%" PRIi16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.x,
+        message.y,
+        message.z,
+        message.temperature
+
+    );
+}
+
+int primary_imuacceleration_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "x"
+        ","
+        "y"
+        ","
+        "z"
+        ","
+        "temperature"
+
+    );
+}
+
+int primary_imuacceleration_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "x"
+        ","
+        "y"
+        ","
+        "z"
+        ","
+        "temperature"
+
+    );
 }
 
 int primary_dasrearfsm_to_string(struct CanPrimaryDasrearfsm message, char *buffer) {
@@ -14617,18 +14809,18 @@ int primary_lvactemperature_to_string(struct CanPrimaryLvactemperature message, 
 #endif // LIBCAN_TIMESTAMP
 
         message.group,
-        (message.group_payload).mux_0.voltage1,
-        (message.group_payload).mux_0.voltage2,
-        (message.group_payload).mux_0.voltage3,
-        (message.group_payload).mux_0.voltage4,
-        (message.group_payload).mux_0.voltage5,
-        (message.group_payload).mux_0.voltage6,
-        (message.group_payload).mux_1.voltage7,
-        (message.group_payload).mux_1.voltage8,
-        (message.group_payload).mux_1.voltage9,
-        (message.group_payload).mux_1.voltage10,
-        (message.group_payload).mux_1.voltage11,
-        (message.group_payload).mux_1.voltage12);
+        (message.group_payload).mux_0.temperature1,
+        (message.group_payload).mux_0.temperature2,
+        (message.group_payload).mux_0.temperature3,
+        (message.group_payload).mux_0.temperature4,
+        (message.group_payload).mux_0.temperature5,
+        (message.group_payload).mux_0.temperature6,
+        (message.group_payload).mux_1.temperature7,
+        (message.group_payload).mux_1.temperature8,
+        (message.group_payload).mux_1.temperature9,
+        (message.group_payload).mux_1.temperature10,
+        (message.group_payload).mux_1.temperature11,
+        (message.group_payload).mux_1.temperature12);
 }
 
 int primary_lvactemperature_to_string_file(struct CanPrimaryLvactemperature message, FILE *buffer) {
@@ -14669,18 +14861,18 @@ int primary_lvactemperature_to_string_file(struct CanPrimaryLvactemperature mess
 #endif // LIBCAN_TIMESTAMP
 
         message.group,
-        (message.group_payload).mux_0.voltage1,
-        (message.group_payload).mux_0.voltage2,
-        (message.group_payload).mux_0.voltage3,
-        (message.group_payload).mux_0.voltage4,
-        (message.group_payload).mux_0.voltage5,
-        (message.group_payload).mux_0.voltage6,
-        (message.group_payload).mux_1.voltage7,
-        (message.group_payload).mux_1.voltage8,
-        (message.group_payload).mux_1.voltage9,
-        (message.group_payload).mux_1.voltage10,
-        (message.group_payload).mux_1.voltage11,
-        (message.group_payload).mux_1.voltage12
+        (message.group_payload).mux_0.temperature1,
+        (message.group_payload).mux_0.temperature2,
+        (message.group_payload).mux_0.temperature3,
+        (message.group_payload).mux_0.temperature4,
+        (message.group_payload).mux_0.temperature5,
+        (message.group_payload).mux_0.temperature6,
+        (message.group_payload).mux_1.temperature7,
+        (message.group_payload).mux_1.temperature8,
+        (message.group_payload).mux_1.temperature9,
+        (message.group_payload).mux_1.temperature10,
+        (message.group_payload).mux_1.temperature11,
+        (message.group_payload).mux_1.temperature12
 
     );
 }
@@ -14694,29 +14886,29 @@ int primary_lvactemperature_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "voltage1"
+        "temperature1"
         ","
-        "voltage2"
+        "temperature2"
         ","
-        "voltage3"
+        "temperature3"
         ","
-        "voltage4"
+        "temperature4"
         ","
-        "voltage5"
+        "temperature5"
         ","
-        "voltage6"
+        "temperature6"
         ","
-        "voltage7"
+        "temperature7"
         ","
-        "voltage8"
+        "temperature8"
         ","
-        "voltage9"
+        "temperature9"
         ","
-        "voltage10"
+        "temperature10"
         ","
-        "voltage11"
+        "temperature11"
         ","
-        "voltage12"
+        "temperature12"
 
     );
 }
@@ -14730,29 +14922,29 @@ int primary_lvactemperature_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "voltage1"
+        "temperature1"
         ","
-        "voltage2"
+        "temperature2"
         ","
-        "voltage3"
+        "temperature3"
         ","
-        "voltage4"
+        "temperature4"
         ","
-        "voltage5"
+        "temperature5"
         ","
-        "voltage6"
+        "temperature6"
         ","
-        "voltage7"
+        "temperature7"
         ","
-        "voltage8"
+        "temperature8"
         ","
-        "voltage9"
+        "temperature9"
         ","
-        "voltage10"
+        "temperature10"
         ","
-        "voltage11"
+        "temperature11"
         ","
-        "voltage12"
+        "temperature12"
 
     );
 }
@@ -33410,202 +33602,12 @@ int primary_tsaccellboarderrorc_fields_file(FILE *buffer) {
     );
 }
 
-int primary_imuacceleration_to_string(struct CanPrimaryImuacceleration message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.x,
-        message.y,
-        message.z,
-        message.temperature
-
-    );
-}
-
-int primary_imuacceleration_to_string_file(struct CanPrimaryImuacceleration message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.x,
-        message.y,
-        message.z,
-        message.temperature
-
-    );
-}
-
-int primary_imuacceleration_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "x"
-        ","
-        "y"
-        ","
-        "z"
-        ","
-        "temperature"
-
-    );
-}
-
-int primary_imuacceleration_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "x"
-        ","
-        "y"
-        ","
-        "z"
-        ","
-        "temperature"
-
-    );
-}
-
-int primary_imuangularrate_to_string(struct CanPrimaryImuangularrate message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.x,
-        message.y,
-        message.z
-
-    );
-}
-
-int primary_imuangularrate_to_string_file(struct CanPrimaryImuangularrate message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.x,
-        message.y,
-        message.z
-
-    );
-}
-
-int primary_imuangularrate_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "x"
-        ","
-        "y"
-        ","
-        "z"
-
-    );
-}
-
-int primary_imuangularrate_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "x"
-        ","
-        "y"
-        ","
-        "z"
-
-    );
-}
-
 int primary_to_string_from_id(enum CanPrimaryMessageFrameId message_id, union CanPrimaryMessages *messages, char *buffer) {
     switch (message_id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
+            return primary_imuangularrate_to_string(messages->imuangularrate, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
+            return primary_imuacceleration_to_string(messages->imuacceleration, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
             return primary_dasrearfsm_to_string(messages->dasrearfsm, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
@@ -33932,10 +33934,6 @@ int primary_to_string_from_id(enum CanPrimaryMessageFrameId message_id, union Ca
             return primary_tsaccellboarderrorb_to_string(messages->tsaccellboarderrorb, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORC:
             return primary_tsaccellboarderrorc_to_string(messages->tsaccellboarderrorc, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
-            return primary_imuacceleration_to_string(messages->imuacceleration, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
-            return primary_imuangularrate_to_string(messages->imuangularrate, buffer);
         default:
             break;
     }
@@ -33944,6 +33942,10 @@ int primary_to_string_from_id(enum CanPrimaryMessageFrameId message_id, union Ca
 
 int primary_to_string_file_from_id(enum CanPrimaryMessageFrameId message_id, union CanPrimaryMessages *messages, FILE *buffer) {
     switch (message_id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
+            return primary_imuangularrate_to_string_file(messages->imuangularrate, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
+            return primary_imuacceleration_to_string_file(messages->imuacceleration, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
             return primary_dasrearfsm_to_string_file(messages->dasrearfsm, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
@@ -34270,10 +34272,6 @@ int primary_to_string_file_from_id(enum CanPrimaryMessageFrameId message_id, uni
             return primary_tsaccellboarderrorb_to_string_file(messages->tsaccellboarderrorb, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORC:
             return primary_tsaccellboarderrorc_to_string_file(messages->tsaccellboarderrorc, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
-            return primary_imuacceleration_to_string_file(messages->imuacceleration, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
-            return primary_imuangularrate_to_string_file(messages->imuangularrate, buffer);
         default:
             break;
     }
@@ -34282,6 +34280,10 @@ int primary_to_string_file_from_id(enum CanPrimaryMessageFrameId message_id, uni
 
 int primary_fields_file_from_id(enum CanPrimaryMessageFrameId message_id, FILE *buffer) {
     switch (message_id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
+            return primary_imuangularrate_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
+            return primary_imuacceleration_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
             return primary_dasrearfsm_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
@@ -34608,10 +34610,6 @@ int primary_fields_file_from_id(enum CanPrimaryMessageFrameId message_id, FILE *
             return primary_tsaccellboarderrorb_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORC:
             return primary_tsaccellboarderrorc_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
-            return primary_imuacceleration_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
-            return primary_imuangularrate_fields_file(buffer);
         default:
             break;
     }
@@ -34620,6 +34618,10 @@ int primary_fields_file_from_id(enum CanPrimaryMessageFrameId message_id, FILE *
 
 int primary_fields_from_id(enum CanPrimaryMessageFrameId message_id, char *buffer) {
     switch (message_id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
+            return primary_imuangularrate_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
+            return primary_imuacceleration_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
             return primary_dasrearfsm_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
@@ -34946,10 +34948,6 @@ int primary_fields_from_id(enum CanPrimaryMessageFrameId message_id, char *buffe
             return primary_tsaccellboarderrorb_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORC:
             return primary_tsaccellboarderrorc_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
-            return primary_imuacceleration_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
-            return primary_imuangularrate_fields(buffer);
         default:
             break;
     }
@@ -34958,6 +34956,10 @@ int primary_fields_from_id(enum CanPrimaryMessageFrameId message_id, char *buffe
 
 int primary_message_name_from_id(enum CanPrimaryMessageFrameId message_id, char *buffer) {
     switch (message_id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
+            return sprintf(buffer, "%s", "imuangularrate");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
+            return sprintf(buffer, "%s", "imuacceleration");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
             return sprintf(buffer, "%s", "dasrearfsm");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
@@ -35284,10 +35286,6 @@ int primary_message_name_from_id(enum CanPrimaryMessageFrameId message_id, char 
             return sprintf(buffer, "%s", "tsaccellboarderrorb");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORC:
             return sprintf(buffer, "%s", "tsaccellboarderrorc");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
-            return sprintf(buffer, "%s", "imuacceleration");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
-            return sprintf(buffer, "%s", "imuangularrate");
         default:
             break;
     }

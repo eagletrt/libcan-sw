@@ -21,6 +21,8 @@
  */
 bool can_primary_api_id_is_valid(enum CanPrimaryMessageFrameId id) {
     switch (id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
@@ -184,8 +186,6 @@ bool can_primary_api_id_is_valid(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORA:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORB:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORC:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
             return true;
         default:
             return false;
@@ -208,6 +208,10 @@ bool can_primary_api_index_is_valid(enum CanPrimaryMessageIndex index) {
  */
 int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
     switch (id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
+            return CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
+            return CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
             return CAN_PRIMARY_MESSAGE_INDEX_DASREARFSM;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
@@ -534,10 +538,6 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARDERRORB;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORC:
             return CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARDERRORC;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
-            return CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
-            return CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE;
         default:
             return -1;
     }
@@ -550,6 +550,10 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
  */
 int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
     switch (index) {
+        case CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE;
+        case CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION;
         case CAN_PRIMARY_MESSAGE_INDEX_DASREARFSM:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM;
         case CAN_PRIMARY_MESSAGE_INDEX_DASREARVERSION:
@@ -876,10 +880,6 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORB;
         case CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARDERRORC:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORC;
-        case CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION:
-            return CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION;
-        case CAN_PRIMARY_MESSAGE_INDEX_IMUANGULARRATE:
-            return CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE;
         default:
             return -1;
     }
@@ -890,6 +890,72 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
  *  @{
  */
 
+/*!
+ * \brief Encode x signal from ImuAngularRate message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_imuangularrate_x_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 245.0f);
+    return (uint16_t)(int16_t)roundf(clamped / 0.01f);
+}
+/*!
+ * \brief Encode y signal from ImuAngularRate message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_imuangularrate_y_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 245.0f);
+    return (uint16_t)(int16_t)roundf(clamped / 0.01f);
+}
+/*!
+ * \brief Encode z signal from ImuAngularRate message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_imuangularrate_z_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 245.0f);
+    return (uint16_t)(int16_t)roundf(clamped / 0.01f);
+}
+/*!
+ * \brief Encode x signal from ImuAcceleration message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_imuacceleration_x_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 8.0f);
+    return (uint16_t)(int16_t)roundf(clamped / 0.01f);
+}
+/*!
+ * \brief Encode y signal from ImuAcceleration message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_imuacceleration_y_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 8.0f);
+    return (uint16_t)(int16_t)roundf(clamped / 0.01f);
+}
+/*!
+ * \brief Encode z signal from ImuAcceleration message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint16_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint16_t
+prv_imuacceleration_z_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 8.0f);
+    return (uint16_t)(int16_t)roundf(clamped / 0.01f);
+}
 /*!
  * \brief Encode heave signal from SuspensionRear message
  * \param[in] value Floating point value to encode
@@ -1397,134 +1463,134 @@ prv_lvactemperatureinfo_average_encode(float value) {
     return (uint16_t)roundf((clamped - (-50.0f)) / 0.005f);
 }
 /*!
- * \brief Encode voltage1 signal from LvacTemperature message (multiplexed)
+ * \brief Encode temperature1 signal from LvacTemperature message (multiplexed)
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_lvactemperature_voltage1_encode(float value) {
+prv_lvactemperature_temperature1_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
     return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
- * \brief Encode voltage2 signal from LvacTemperature message (multiplexed)
+ * \brief Encode temperature2 signal from LvacTemperature message (multiplexed)
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_lvactemperature_voltage2_encode(float value) {
+prv_lvactemperature_temperature2_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
     return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
- * \brief Encode voltage3 signal from LvacTemperature message (multiplexed)
+ * \brief Encode temperature3 signal from LvacTemperature message (multiplexed)
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_lvactemperature_voltage3_encode(float value) {
+prv_lvactemperature_temperature3_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
     return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
- * \brief Encode voltage4 signal from LvacTemperature message (multiplexed)
+ * \brief Encode temperature4 signal from LvacTemperature message (multiplexed)
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_lvactemperature_voltage4_encode(float value) {
+prv_lvactemperature_temperature4_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
     return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
- * \brief Encode voltage5 signal from LvacTemperature message (multiplexed)
+ * \brief Encode temperature5 signal from LvacTemperature message (multiplexed)
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_lvactemperature_voltage5_encode(float value) {
+prv_lvactemperature_temperature5_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
     return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
- * \brief Encode voltage6 signal from LvacTemperature message (multiplexed)
+ * \brief Encode temperature6 signal from LvacTemperature message (multiplexed)
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_lvactemperature_voltage6_encode(float value) {
+prv_lvactemperature_temperature6_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
     return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
- * \brief Encode voltage7 signal from LvacTemperature message (multiplexed)
+ * \brief Encode temperature7 signal from LvacTemperature message (multiplexed)
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_lvactemperature_voltage7_encode(float value) {
+prv_lvactemperature_temperature7_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
     return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
- * \brief Encode voltage8 signal from LvacTemperature message (multiplexed)
+ * \brief Encode temperature8 signal from LvacTemperature message (multiplexed)
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_lvactemperature_voltage8_encode(float value) {
+prv_lvactemperature_temperature8_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
     return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
- * \brief Encode voltage9 signal from LvacTemperature message (multiplexed)
+ * \brief Encode temperature9 signal from LvacTemperature message (multiplexed)
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_lvactemperature_voltage9_encode(float value) {
+prv_lvactemperature_temperature9_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
     return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
- * \brief Encode voltage10 signal from LvacTemperature message (multiplexed)
+ * \brief Encode temperature10 signal from LvacTemperature message (multiplexed)
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_lvactemperature_voltage10_encode(float value) {
+prv_lvactemperature_temperature10_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
     return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
- * \brief Encode voltage11 signal from LvacTemperature message (multiplexed)
+ * \brief Encode temperature11 signal from LvacTemperature message (multiplexed)
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_lvactemperature_voltage11_encode(float value) {
+prv_lvactemperature_temperature11_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
     return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
 /*!
- * \brief Encode voltage12 signal from LvacTemperature message (multiplexed)
+ * \brief Encode temperature12 signal from LvacTemperature message (multiplexed)
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
-prv_lvactemperature_voltage12_encode(float value) {
+prv_lvactemperature_temperature12_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
     return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
 }
@@ -7776,89 +7842,84 @@ prv_tsacmainboardfeedbackshutdown_sdend_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 27.0f);
     return (uint16_t)roundf(clamped / 0.03f);
 }
-/*!
- * \brief Encode x signal from ImuAcceleration message
- * \param[in] value Floating point value to encode
- * \return Encoded value as uint16_t
- */
-[[nodiscard]]
-EAGLETRT_STATIC_INLINE uint16_t
-prv_imuacceleration_x_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, -4.0f, 4.0f);
-    return (uint16_t)roundf((clamped - (-4.0f)) / 0.01f);
-}
-/*!
- * \brief Encode y signal from ImuAcceleration message
- * \param[in] value Floating point value to encode
- * \return Encoded value as uint16_t
- */
-[[nodiscard]]
-EAGLETRT_STATIC_INLINE uint16_t
-prv_imuacceleration_y_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, -4.0f, 4.0f);
-    return (uint16_t)roundf((clamped - (-4.0f)) / 0.01f);
-}
-/*!
- * \brief Encode z signal from ImuAcceleration message
- * \param[in] value Floating point value to encode
- * \return Encoded value as uint16_t
- */
-[[nodiscard]]
-EAGLETRT_STATIC_INLINE uint16_t
-prv_imuacceleration_z_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, -4.0f, 4.0f);
-    return (uint16_t)roundf((clamped - (-4.0f)) / 0.01f);
-}
-/*!
- * \brief Encode temperature signal from ImuAcceleration message
- * \param[in] value Floating point value to encode
- * \return Encoded value as uint8_t
- */
-[[nodiscard]]
-EAGLETRT_STATIC_INLINE uint8_t
-prv_imuacceleration_temperature_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, -20.0f, 125.0f);
-    return (uint8_t)roundf((clamped - (-20.0f)) / 0.1f);
-}
-/*!
- * \brief Encode x signal from ImuAngularRate message
- * \param[in] value Floating point value to encode
- * \return Encoded value as uint16_t
- */
-[[nodiscard]]
-EAGLETRT_STATIC_INLINE uint16_t
-prv_imuangularrate_x_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, -250.0f, 250.0f);
-    return (uint16_t)roundf((clamped - (-250.0f)) / 0.1f);
-}
-/*!
- * \brief Encode y signal from ImuAngularRate message
- * \param[in] value Floating point value to encode
- * \return Encoded value as uint16_t
- */
-[[nodiscard]]
-EAGLETRT_STATIC_INLINE uint16_t
-prv_imuangularrate_y_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, -250.0f, 250.0f);
-    return (uint16_t)roundf((clamped - (-250.0f)) / 0.1f);
-}
-/*!
- * \brief Encode z signal from ImuAngularRate message
- * \param[in] value Floating point value to encode
- * \return Encoded value as uint16_t
- */
-[[nodiscard]]
-EAGLETRT_STATIC_INLINE uint16_t
-prv_imuangularrate_z_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, -250.0f, 250.0f);
-    return (uint16_t)roundf((clamped - (-250.0f)) / 0.1f);
-}
 /*! @} */
 
 /*! \defgroup CAN_Decode_Functions Signal Decoding Functions
  *  \brief Functions to decode CAN format values to floating point.
  *  @{
  */
+
+/*!
+ * \brief Decode x signal from ImuAngularRate message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_imuangularrate_x_decode(uint16_t raw) {
+    int16_t raw_signed = (int16_t)raw;
+    return (float)raw_signed * 0.01f;
+}
+
+/*!
+ * \brief Decode y signal from ImuAngularRate message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_imuangularrate_y_decode(uint16_t raw) {
+    int16_t raw_signed = (int16_t)raw;
+    return (float)raw_signed * 0.01f;
+}
+
+/*!
+ * \brief Decode z signal from ImuAngularRate message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_imuangularrate_z_decode(uint16_t raw) {
+    int16_t raw_signed = (int16_t)raw;
+    return (float)raw_signed * 0.01f;
+}
+
+/*!
+ * \brief Decode x signal from ImuAcceleration message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_imuacceleration_x_decode(uint16_t raw) {
+    int16_t raw_signed = (int16_t)raw;
+    return (float)raw_signed * 0.01f;
+}
+
+/*!
+ * \brief Decode y signal from ImuAcceleration message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_imuacceleration_y_decode(uint16_t raw) {
+    int16_t raw_signed = (int16_t)raw;
+    return (float)raw_signed * 0.01f;
+}
+
+/*!
+ * \brief Decode z signal from ImuAcceleration message
+ * \param[in] value Encoded value as uint16_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_imuacceleration_z_decode(uint16_t raw) {
+    int16_t raw_signed = (int16_t)raw;
+    return (float)raw_signed * 0.01f;
+}
 
 /*!
  * \brief Decode heave signal from SuspensionRear message
@@ -8367,134 +8428,134 @@ prv_lvactemperatureinfo_average_decode(uint16_t raw) {
 }
 
 /*!
- * \brief Decode voltage1 signal from LvacTemperature message (multiplexed)
+ * \brief Decode temperature1 signal from LvacTemperature message (multiplexed)
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_lvactemperature_voltage1_decode(uint16_t raw) {
+prv_lvactemperature_temperature1_decode(uint16_t raw) {
     return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
- * \brief Decode voltage2 signal from LvacTemperature message (multiplexed)
+ * \brief Decode temperature2 signal from LvacTemperature message (multiplexed)
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_lvactemperature_voltage2_decode(uint16_t raw) {
+prv_lvactemperature_temperature2_decode(uint16_t raw) {
     return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
- * \brief Decode voltage3 signal from LvacTemperature message (multiplexed)
+ * \brief Decode temperature3 signal from LvacTemperature message (multiplexed)
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_lvactemperature_voltage3_decode(uint16_t raw) {
+prv_lvactemperature_temperature3_decode(uint16_t raw) {
     return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
- * \brief Decode voltage4 signal from LvacTemperature message (multiplexed)
+ * \brief Decode temperature4 signal from LvacTemperature message (multiplexed)
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_lvactemperature_voltage4_decode(uint16_t raw) {
+prv_lvactemperature_temperature4_decode(uint16_t raw) {
     return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
- * \brief Decode voltage5 signal from LvacTemperature message (multiplexed)
+ * \brief Decode temperature5 signal from LvacTemperature message (multiplexed)
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_lvactemperature_voltage5_decode(uint16_t raw) {
+prv_lvactemperature_temperature5_decode(uint16_t raw) {
     return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
- * \brief Decode voltage6 signal from LvacTemperature message (multiplexed)
+ * \brief Decode temperature6 signal from LvacTemperature message (multiplexed)
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_lvactemperature_voltage6_decode(uint16_t raw) {
+prv_lvactemperature_temperature6_decode(uint16_t raw) {
     return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
- * \brief Decode voltage7 signal from LvacTemperature message (multiplexed)
+ * \brief Decode temperature7 signal from LvacTemperature message (multiplexed)
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_lvactemperature_voltage7_decode(uint16_t raw) {
+prv_lvactemperature_temperature7_decode(uint16_t raw) {
     return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
- * \brief Decode voltage8 signal from LvacTemperature message (multiplexed)
+ * \brief Decode temperature8 signal from LvacTemperature message (multiplexed)
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_lvactemperature_voltage8_decode(uint16_t raw) {
+prv_lvactemperature_temperature8_decode(uint16_t raw) {
     return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
- * \brief Decode voltage9 signal from LvacTemperature message (multiplexed)
+ * \brief Decode temperature9 signal from LvacTemperature message (multiplexed)
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_lvactemperature_voltage9_decode(uint16_t raw) {
+prv_lvactemperature_temperature9_decode(uint16_t raw) {
     return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
- * \brief Decode voltage10 signal from LvacTemperature message (multiplexed)
+ * \brief Decode temperature10 signal from LvacTemperature message (multiplexed)
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_lvactemperature_voltage10_decode(uint16_t raw) {
+prv_lvactemperature_temperature10_decode(uint16_t raw) {
     return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
- * \brief Decode voltage11 signal from LvacTemperature message (multiplexed)
+ * \brief Decode temperature11 signal from LvacTemperature message (multiplexed)
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_lvactemperature_voltage11_decode(uint16_t raw) {
+prv_lvactemperature_temperature11_decode(uint16_t raw) {
     return (float)raw * 0.005f + (2.0f);
 }
 
 /*!
- * \brief Decode voltage12 signal from LvacTemperature message (multiplexed)
+ * \brief Decode temperature12 signal from LvacTemperature message (multiplexed)
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_lvactemperature_voltage12_decode(uint16_t raw) {
+prv_lvactemperature_temperature12_decode(uint16_t raw) {
     return (float)raw * 0.005f + (2.0f);
 }
 
@@ -14746,83 +14807,6 @@ prv_tsacmainboardfeedbackshutdown_sdend_decode(uint16_t raw) {
     return (float)raw * 0.03f;
 }
 
-/*!
- * \brief Decode x signal from ImuAcceleration message
- * \param[in] value Encoded value as uint16_t
- * \return Decoded floating point value
- */
-[[nodiscard]]
-EAGLETRT_STATIC_INLINE float
-prv_imuacceleration_x_decode(uint16_t raw) {
-    return (float)raw * 0.01f + (-4.0f);
-}
-
-/*!
- * \brief Decode y signal from ImuAcceleration message
- * \param[in] value Encoded value as uint16_t
- * \return Decoded floating point value
- */
-[[nodiscard]]
-EAGLETRT_STATIC_INLINE float
-prv_imuacceleration_y_decode(uint16_t raw) {
-    return (float)raw * 0.01f + (-4.0f);
-}
-
-/*!
- * \brief Decode z signal from ImuAcceleration message
- * \param[in] value Encoded value as uint16_t
- * \return Decoded floating point value
- */
-[[nodiscard]]
-EAGLETRT_STATIC_INLINE float
-prv_imuacceleration_z_decode(uint16_t raw) {
-    return (float)raw * 0.01f + (-4.0f);
-}
-
-/*!
- * \brief Decode temperature signal from ImuAcceleration message
- * \param[in] value Encoded value as uint8_t
- * \return Decoded floating point value
- */
-[[nodiscard]]
-EAGLETRT_STATIC_INLINE float
-prv_imuacceleration_temperature_decode(uint8_t raw) {
-    return (float)raw * 0.1f + (-20.0f);
-}
-
-/*!
- * \brief Decode x signal from ImuAngularRate message
- * \param[in] value Encoded value as uint16_t
- * \return Decoded floating point value
- */
-[[nodiscard]]
-EAGLETRT_STATIC_INLINE float
-prv_imuangularrate_x_decode(uint16_t raw) {
-    return (float)raw * 0.1f + (-250.0f);
-}
-
-/*!
- * \brief Decode y signal from ImuAngularRate message
- * \param[in] value Encoded value as uint16_t
- * \return Decoded floating point value
- */
-[[nodiscard]]
-EAGLETRT_STATIC_INLINE float
-prv_imuangularrate_y_decode(uint16_t raw) {
-    return (float)raw * 0.1f + (-250.0f);
-}
-
-/*!
- * \brief Decode z signal from ImuAngularRate message
- * \param[in] value Encoded value as uint16_t
- * \return Decoded floating point value
- */
-[[nodiscard]]
-EAGLETRT_STATIC_INLINE float
-prv_imuangularrate_z_decode(uint16_t raw) {
-    return (float)raw * 0.1f + (-250.0f);
-}
-
 /*! @} */
 
 /*! \defgroup CAN_Serialization Message Serialization
@@ -14842,6 +14826,40 @@ int can_primary_api_serialize_from_id(
     union CanPrimaryMessages *data,
     uint8_t *dst_p) {
     switch (message_id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE: {
+            uint16_t x = prv_imuangularrate_x_encode(data->imuangularrate.x);
+            uint16_t y = prv_imuangularrate_y_encode(data->imuangularrate.y);
+            uint16_t z = prv_imuangularrate_z_encode(data->imuangularrate.z);
+
+            memset(dst_p, 0, 6);
+            dst_p[0] |= int_pack_right_shift_u16(x, 8U, 0xffU);
+            dst_p[1] |= int_pack_left_shift_u16(x, 0U, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u16(y, 8U, 0xffU);
+            dst_p[3] |= int_pack_left_shift_u16(y, 0U, 0xffU);
+            dst_p[4] |= int_pack_right_shift_u16(z, 8U, 0xffU);
+            dst_p[5] |= int_pack_left_shift_u16(z, 0U, 0xffU);
+            return can_primary_byte_size_imuangularrate;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION: {
+            uint16_t x = prv_imuacceleration_x_encode(data->imuacceleration.x);
+            uint16_t y = prv_imuacceleration_y_encode(data->imuacceleration.y);
+            uint16_t z = prv_imuacceleration_z_encode(data->imuacceleration.z);
+            uint16_t temperature = {};
+
+            memset(dst_p, 0, 8);
+            dst_p[0] |= int_pack_right_shift_u16(x, 8U, 0xffU);
+            dst_p[1] |= int_pack_left_shift_u16(x, 0U, 0xffU);
+            dst_p[2] |= int_pack_right_shift_u16(y, 8U, 0xffU);
+            dst_p[3] |= int_pack_left_shift_u16(y, 0U, 0xffU);
+            dst_p[4] |= int_pack_right_shift_u16(z, 8U, 0xffU);
+            dst_p[5] |= int_pack_left_shift_u16(z, 0U, 0xffU);
+            temperature = (uint16_t)EAGLETRT_API_CLAMP(data->imuacceleration.temperature, (int16_t)(-32768), (int16_t)(32767));
+            dst_p[6] |= int_pack_right_shift_u16(temperature, 8U, 0xffU);
+            dst_p[7] |= int_pack_left_shift_u16(temperature, 0U, 0xffU);
+            return can_primary_byte_size_imuacceleration;
+        }
+
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM: {
 
             memset(dst_p, 0, 1);
@@ -15241,49 +15259,49 @@ int can_primary_api_serialize_from_id(
             memset(dst_p, 0, 7);
 
             /* Multiplexer 'group' */
-            uint16_t voltage1 = prv_lvactemperature_voltage1_encode(data->lvactemperature.group_payload.mux_0.voltage1);
-            uint16_t voltage2 = prv_lvactemperature_voltage2_encode(data->lvactemperature.group_payload.mux_0.voltage2);
-            uint16_t voltage3 = prv_lvactemperature_voltage3_encode(data->lvactemperature.group_payload.mux_0.voltage3);
-            uint16_t voltage4 = prv_lvactemperature_voltage4_encode(data->lvactemperature.group_payload.mux_0.voltage4);
-            uint16_t voltage5 = prv_lvactemperature_voltage5_encode(data->lvactemperature.group_payload.mux_0.voltage5);
-            uint16_t voltage6 = prv_lvactemperature_voltage6_encode(data->lvactemperature.group_payload.mux_0.voltage6);
-            uint16_t voltage7 = prv_lvactemperature_voltage7_encode(data->lvactemperature.group_payload.mux_1.voltage7);
-            uint16_t voltage8 = prv_lvactemperature_voltage8_encode(data->lvactemperature.group_payload.mux_1.voltage8);
-            uint16_t voltage9 = prv_lvactemperature_voltage9_encode(data->lvactemperature.group_payload.mux_1.voltage9);
-            uint16_t voltage10 = prv_lvactemperature_voltage10_encode(data->lvactemperature.group_payload.mux_1.voltage10);
-            uint16_t voltage11 = prv_lvactemperature_voltage11_encode(data->lvactemperature.group_payload.mux_1.voltage11);
-            uint16_t voltage12 = prv_lvactemperature_voltage12_encode(data->lvactemperature.group_payload.mux_1.voltage12);
-            dst_p[0] |= int_pack_left_shift_u8(data->lvactemperature.group, 0U, 0x03U);
+            uint16_t temperature1 = prv_lvactemperature_temperature1_encode(data->lvactemperature.group_payload.mux_0.temperature1);
+            uint16_t temperature2 = prv_lvactemperature_temperature2_encode(data->lvactemperature.group_payload.mux_0.temperature2);
+            uint16_t temperature3 = prv_lvactemperature_temperature3_encode(data->lvactemperature.group_payload.mux_0.temperature3);
+            uint16_t temperature4 = prv_lvactemperature_temperature4_encode(data->lvactemperature.group_payload.mux_0.temperature4);
+            uint16_t temperature5 = prv_lvactemperature_temperature5_encode(data->lvactemperature.group_payload.mux_0.temperature5);
+            uint16_t temperature6 = prv_lvactemperature_temperature6_encode(data->lvactemperature.group_payload.mux_0.temperature6);
+            uint16_t temperature7 = prv_lvactemperature_temperature7_encode(data->lvactemperature.group_payload.mux_1.temperature7);
+            uint16_t temperature8 = prv_lvactemperature_temperature8_encode(data->lvactemperature.group_payload.mux_1.temperature8);
+            uint16_t temperature9 = prv_lvactemperature_temperature9_encode(data->lvactemperature.group_payload.mux_1.temperature9);
+            uint16_t temperature10 = prv_lvactemperature_temperature10_encode(data->lvactemperature.group_payload.mux_1.temperature10);
+            uint16_t temperature11 = prv_lvactemperature_temperature11_encode(data->lvactemperature.group_payload.mux_1.temperature11);
+            uint16_t temperature12 = prv_lvactemperature_temperature12_encode(data->lvactemperature.group_payload.mux_1.temperature12);
+            dst_p[0] |= int_pack_left_shift_u8(data->lvactemperature.group, 0U, 0x01U);
 
             switch (data->lvactemperature.group) {
                 case 0: {
-                    dst_p[0] |= int_pack_left_shift_u16(voltage1, 2U, 0xfcU);
-                    dst_p[1] |= int_pack_right_shift_u16(voltage1, 6U, 0x07U);
-                    dst_p[1] |= int_pack_left_shift_u16(voltage2, 3U, 0xf8U);
-                    dst_p[2] |= int_pack_right_shift_u16(voltage2, 5U, 0x0fU);
-                    dst_p[2] |= int_pack_left_shift_u16(voltage3, 4U, 0xf0U);
-                    dst_p[3] |= int_pack_right_shift_u16(voltage3, 4U, 0x1fU);
-                    dst_p[3] |= int_pack_left_shift_u16(voltage4, 5U, 0xe0U);
-                    dst_p[4] |= int_pack_right_shift_u16(voltage4, 3U, 0x3fU);
-                    dst_p[4] |= int_pack_left_shift_u16(voltage5, 6U, 0xc0U);
-                    dst_p[5] |= int_pack_right_shift_u16(voltage5, 2U, 0x7fU);
-                    dst_p[5] |= int_pack_left_shift_u16(voltage6, 7U, 0x80U);
-                    dst_p[6] |= int_pack_right_shift_u16(voltage6, 1U, 0xffU);
+                    dst_p[0] |= int_pack_left_shift_u16(temperature1, 1U, 0xfeU);
+                    dst_p[1] |= int_pack_right_shift_u16(temperature1, 7U, 0x03U);
+                    dst_p[1] |= int_pack_left_shift_u16(temperature2, 2U, 0xfcU);
+                    dst_p[2] |= int_pack_right_shift_u16(temperature2, 6U, 0x07U);
+                    dst_p[2] |= int_pack_left_shift_u16(temperature3, 3U, 0xf8U);
+                    dst_p[3] |= int_pack_right_shift_u16(temperature3, 5U, 0x0fU);
+                    dst_p[3] |= int_pack_left_shift_u16(temperature4, 4U, 0xf0U);
+                    dst_p[4] |= int_pack_right_shift_u16(temperature4, 4U, 0x1fU);
+                    dst_p[4] |= int_pack_left_shift_u16(temperature5, 5U, 0xe0U);
+                    dst_p[5] |= int_pack_right_shift_u16(temperature5, 3U, 0x3fU);
+                    dst_p[5] |= int_pack_left_shift_u16(temperature6, 6U, 0xc0U);
+                    dst_p[6] |= int_pack_right_shift_u16(temperature6, 2U, 0x7fU);
                     break;
                 }
                 case 1: {
-                    dst_p[0] |= int_pack_left_shift_u16(voltage7, 2U, 0xfcU);
-                    dst_p[1] |= int_pack_right_shift_u16(voltage7, 6U, 0x07U);
-                    dst_p[1] |= int_pack_left_shift_u16(voltage8, 3U, 0xf8U);
-                    dst_p[2] |= int_pack_right_shift_u16(voltage8, 5U, 0x0fU);
-                    dst_p[2] |= int_pack_left_shift_u16(voltage9, 4U, 0xf0U);
-                    dst_p[3] |= int_pack_right_shift_u16(voltage9, 4U, 0x1fU);
-                    dst_p[3] |= int_pack_left_shift_u16(voltage10, 5U, 0xe0U);
-                    dst_p[4] |= int_pack_right_shift_u16(voltage10, 3U, 0x3fU);
-                    dst_p[4] |= int_pack_left_shift_u16(voltage11, 6U, 0xc0U);
-                    dst_p[5] |= int_pack_right_shift_u16(voltage11, 2U, 0x7fU);
-                    dst_p[5] |= int_pack_left_shift_u16(voltage12, 7U, 0x80U);
-                    dst_p[6] |= int_pack_right_shift_u16(voltage12, 1U, 0xffU);
+                    dst_p[0] |= int_pack_left_shift_u16(temperature7, 1U, 0xfeU);
+                    dst_p[1] |= int_pack_right_shift_u16(temperature7, 7U, 0x03U);
+                    dst_p[1] |= int_pack_left_shift_u16(temperature8, 2U, 0xfcU);
+                    dst_p[2] |= int_pack_right_shift_u16(temperature8, 6U, 0x07U);
+                    dst_p[2] |= int_pack_left_shift_u16(temperature9, 3U, 0xf8U);
+                    dst_p[3] |= int_pack_right_shift_u16(temperature9, 5U, 0x0fU);
+                    dst_p[3] |= int_pack_left_shift_u16(temperature10, 4U, 0xf0U);
+                    dst_p[4] |= int_pack_right_shift_u16(temperature10, 4U, 0x1fU);
+                    dst_p[4] |= int_pack_left_shift_u16(temperature11, 5U, 0xe0U);
+                    dst_p[5] |= int_pack_right_shift_u16(temperature11, 3U, 0x3fU);
+                    dst_p[5] |= int_pack_left_shift_u16(temperature12, 6U, 0xc0U);
+                    dst_p[6] |= int_pack_right_shift_u16(temperature12, 2U, 0x7fU);
                     break;
                 }
                 default:
@@ -19061,40 +19079,6 @@ int can_primary_api_serialize_from_id(
             return can_primary_byte_size_tsaccellboarderrorc;
         }
 
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION: {
-            uint16_t x = prv_imuacceleration_x_encode(data->imuacceleration.x);
-            uint16_t y = prv_imuacceleration_y_encode(data->imuacceleration.y);
-            uint16_t z = prv_imuacceleration_z_encode(data->imuacceleration.z);
-            uint8_t temperature = prv_imuacceleration_temperature_encode(data->imuacceleration.temperature);
-
-            memset(dst_p, 0, 5);
-            dst_p[0] |= int_pack_left_shift_u16(x, 0U, 0xffU);
-            dst_p[1] |= int_pack_right_shift_u16(x, 8U, 0x03U);
-            dst_p[1] |= int_pack_left_shift_u16(y, 2U, 0xfcU);
-            dst_p[2] |= int_pack_right_shift_u16(y, 6U, 0x0fU);
-            dst_p[2] |= int_pack_left_shift_u16(z, 4U, 0xf0U);
-            dst_p[3] |= int_pack_right_shift_u16(z, 4U, 0x3fU);
-            dst_p[3] |= int_pack_left_shift_u8(temperature, 6U, 0xc0U);
-            dst_p[4] |= int_pack_right_shift_u8(temperature, 2U, 0x1fU);
-            return can_primary_byte_size_imuacceleration;
-        }
-
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE: {
-            uint16_t x = prv_imuangularrate_x_encode(data->imuangularrate.x);
-            uint16_t y = prv_imuangularrate_y_encode(data->imuangularrate.y);
-            uint16_t z = prv_imuangularrate_z_encode(data->imuangularrate.z);
-
-            memset(dst_p, 0, 5);
-            dst_p[0] |= int_pack_left_shift_u16(x, 0U, 0xffU);
-            dst_p[1] |= int_pack_right_shift_u16(x, 8U, 0x1fU);
-            dst_p[1] |= int_pack_left_shift_u16(y, 5U, 0xe0U);
-            dst_p[2] |= int_pack_right_shift_u16(y, 3U, 0xffU);
-            dst_p[3] |= int_pack_right_shift_u16(y, 11U, 0x03U);
-            dst_p[3] |= int_pack_left_shift_u16(z, 2U, 0xfcU);
-            dst_p[4] |= int_pack_right_shift_u16(z, 6U, 0x7fU);
-            return can_primary_byte_size_imuangularrate;
-        }
-
         default:
             return -1;
     }
@@ -19118,6 +19102,46 @@ int can_primary_api_deserialize_from_id(
 #endif // LIBCAN_TIMESTAMP
 ) {
     switch (message_id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE: {
+            uint16_t x_raw = {};
+            uint16_t y_raw = {};
+            uint16_t z_raw = {};
+            x_raw |= int_unpack_left_shift_u16(data[0], 8U, 0xffU);
+            x_raw |= int_unpack_right_shift_u16(data[1], 0U, 0xffU);
+            dst_p->imuangularrate.x = prv_imuangularrate_x_decode(x_raw);
+            y_raw |= int_unpack_left_shift_u16(data[2], 8U, 0xffU);
+            y_raw |= int_unpack_right_shift_u16(data[3], 0U, 0xffU);
+            dst_p->imuangularrate.y = prv_imuangularrate_y_decode(y_raw);
+            z_raw |= int_unpack_left_shift_u16(data[4], 8U, 0xffU);
+            z_raw |= int_unpack_right_shift_u16(data[5], 0U, 0xffU);
+            dst_p->imuangularrate.z = prv_imuangularrate_z_decode(z_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->imuangularrate.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION: {
+            uint16_t x_raw = {};
+            uint16_t y_raw = {};
+            uint16_t z_raw = {};
+            uint16_t temperature_raw = {};
+            x_raw |= int_unpack_left_shift_u16(data[0], 8U, 0xffU);
+            x_raw |= int_unpack_right_shift_u16(data[1], 0U, 0xffU);
+            dst_p->imuacceleration.x = prv_imuacceleration_x_decode(x_raw);
+            y_raw |= int_unpack_left_shift_u16(data[2], 8U, 0xffU);
+            y_raw |= int_unpack_right_shift_u16(data[3], 0U, 0xffU);
+            dst_p->imuacceleration.y = prv_imuacceleration_y_decode(y_raw);
+            z_raw |= int_unpack_left_shift_u16(data[4], 8U, 0xffU);
+            z_raw |= int_unpack_right_shift_u16(data[5], 0U, 0xffU);
+            dst_p->imuacceleration.z = prv_imuacceleration_z_decode(z_raw);
+            temperature_raw |= int_unpack_left_shift_u16(data[6], 8U, 0xffU);
+            temperature_raw |= int_unpack_right_shift_u16(data[7], 0U, 0xffU);
+            dst_p->imuacceleration.temperature = (int16_t)temperature_raw;
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->imuacceleration.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM: {
             dst_p->dasrearfsm.status = int_unpack_right_shift_u8(data[0], 0U, 0x03U);
 #ifdef LIBCAN_TIMESTAMP
@@ -19563,61 +19587,61 @@ int can_primary_api_deserialize_from_id(
             {
 
                 /* Extract multiplexer 'group' value */
-                dst_p->lvactemperature.group = int_unpack_right_shift_u8(data[0], 0U, 0x03U);
+                dst_p->lvactemperature.group = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
 
                 switch (dst_p->lvactemperature.group) {
                     case 0: {
-                        uint16_t voltage1_raw = {};
-                        voltage1_raw |= int_unpack_right_shift_u16(data[0], 2U, 0xfcU);
-                        voltage1_raw |= int_unpack_left_shift_u16(data[1], 6U, 0x07U);
-                        dst_p->lvactemperature.group_payload.mux_0.voltage1 = prv_lvactemperature_voltage1_decode(voltage1_raw);
-                        uint16_t voltage2_raw = {};
-                        voltage2_raw |= int_unpack_right_shift_u16(data[1], 3U, 0xf8U);
-                        voltage2_raw |= int_unpack_left_shift_u16(data[2], 5U, 0x0fU);
-                        dst_p->lvactemperature.group_payload.mux_0.voltage2 = prv_lvactemperature_voltage2_decode(voltage2_raw);
-                        uint16_t voltage3_raw = {};
-                        voltage3_raw |= int_unpack_right_shift_u16(data[2], 4U, 0xf0U);
-                        voltage3_raw |= int_unpack_left_shift_u16(data[3], 4U, 0x1fU);
-                        dst_p->lvactemperature.group_payload.mux_0.voltage3 = prv_lvactemperature_voltage3_decode(voltage3_raw);
-                        uint16_t voltage4_raw = {};
-                        voltage4_raw |= int_unpack_right_shift_u16(data[3], 5U, 0xe0U);
-                        voltage4_raw |= int_unpack_left_shift_u16(data[4], 3U, 0x3fU);
-                        dst_p->lvactemperature.group_payload.mux_0.voltage4 = prv_lvactemperature_voltage4_decode(voltage4_raw);
-                        uint16_t voltage5_raw = {};
-                        voltage5_raw |= int_unpack_right_shift_u16(data[4], 6U, 0xc0U);
-                        voltage5_raw |= int_unpack_left_shift_u16(data[5], 2U, 0x7fU);
-                        dst_p->lvactemperature.group_payload.mux_0.voltage5 = prv_lvactemperature_voltage5_decode(voltage5_raw);
-                        uint16_t voltage6_raw = {};
-                        voltage6_raw |= int_unpack_right_shift_u16(data[5], 7U, 0x80U);
-                        voltage6_raw |= int_unpack_left_shift_u16(data[6], 1U, 0xffU);
-                        dst_p->lvactemperature.group_payload.mux_0.voltage6 = prv_lvactemperature_voltage6_decode(voltage6_raw);
+                        uint16_t temperature1_raw = {};
+                        temperature1_raw |= int_unpack_right_shift_u16(data[0], 1U, 0xfeU);
+                        temperature1_raw |= int_unpack_left_shift_u16(data[1], 7U, 0x03U);
+                        dst_p->lvactemperature.group_payload.mux_0.temperature1 = prv_lvactemperature_temperature1_decode(temperature1_raw);
+                        uint16_t temperature2_raw = {};
+                        temperature2_raw |= int_unpack_right_shift_u16(data[1], 2U, 0xfcU);
+                        temperature2_raw |= int_unpack_left_shift_u16(data[2], 6U, 0x07U);
+                        dst_p->lvactemperature.group_payload.mux_0.temperature2 = prv_lvactemperature_temperature2_decode(temperature2_raw);
+                        uint16_t temperature3_raw = {};
+                        temperature3_raw |= int_unpack_right_shift_u16(data[2], 3U, 0xf8U);
+                        temperature3_raw |= int_unpack_left_shift_u16(data[3], 5U, 0x0fU);
+                        dst_p->lvactemperature.group_payload.mux_0.temperature3 = prv_lvactemperature_temperature3_decode(temperature3_raw);
+                        uint16_t temperature4_raw = {};
+                        temperature4_raw |= int_unpack_right_shift_u16(data[3], 4U, 0xf0U);
+                        temperature4_raw |= int_unpack_left_shift_u16(data[4], 4U, 0x1fU);
+                        dst_p->lvactemperature.group_payload.mux_0.temperature4 = prv_lvactemperature_temperature4_decode(temperature4_raw);
+                        uint16_t temperature5_raw = {};
+                        temperature5_raw |= int_unpack_right_shift_u16(data[4], 5U, 0xe0U);
+                        temperature5_raw |= int_unpack_left_shift_u16(data[5], 3U, 0x3fU);
+                        dst_p->lvactemperature.group_payload.mux_0.temperature5 = prv_lvactemperature_temperature5_decode(temperature5_raw);
+                        uint16_t temperature6_raw = {};
+                        temperature6_raw |= int_unpack_right_shift_u16(data[5], 6U, 0xc0U);
+                        temperature6_raw |= int_unpack_left_shift_u16(data[6], 2U, 0x7fU);
+                        dst_p->lvactemperature.group_payload.mux_0.temperature6 = prv_lvactemperature_temperature6_decode(temperature6_raw);
                         break;
                     }
                     case 1: {
-                        uint16_t voltage7_raw = {};
-                        voltage7_raw |= int_unpack_right_shift_u16(data[0], 2U, 0xfcU);
-                        voltage7_raw |= int_unpack_left_shift_u16(data[1], 6U, 0x07U);
-                        dst_p->lvactemperature.group_payload.mux_1.voltage7 = prv_lvactemperature_voltage7_decode(voltage7_raw);
-                        uint16_t voltage8_raw = {};
-                        voltage8_raw |= int_unpack_right_shift_u16(data[1], 3U, 0xf8U);
-                        voltage8_raw |= int_unpack_left_shift_u16(data[2], 5U, 0x0fU);
-                        dst_p->lvactemperature.group_payload.mux_1.voltage8 = prv_lvactemperature_voltage8_decode(voltage8_raw);
-                        uint16_t voltage9_raw = {};
-                        voltage9_raw |= int_unpack_right_shift_u16(data[2], 4U, 0xf0U);
-                        voltage9_raw |= int_unpack_left_shift_u16(data[3], 4U, 0x1fU);
-                        dst_p->lvactemperature.group_payload.mux_1.voltage9 = prv_lvactemperature_voltage9_decode(voltage9_raw);
-                        uint16_t voltage10_raw = {};
-                        voltage10_raw |= int_unpack_right_shift_u16(data[3], 5U, 0xe0U);
-                        voltage10_raw |= int_unpack_left_shift_u16(data[4], 3U, 0x3fU);
-                        dst_p->lvactemperature.group_payload.mux_1.voltage10 = prv_lvactemperature_voltage10_decode(voltage10_raw);
-                        uint16_t voltage11_raw = {};
-                        voltage11_raw |= int_unpack_right_shift_u16(data[4], 6U, 0xc0U);
-                        voltage11_raw |= int_unpack_left_shift_u16(data[5], 2U, 0x7fU);
-                        dst_p->lvactemperature.group_payload.mux_1.voltage11 = prv_lvactemperature_voltage11_decode(voltage11_raw);
-                        uint16_t voltage12_raw = {};
-                        voltage12_raw |= int_unpack_right_shift_u16(data[5], 7U, 0x80U);
-                        voltage12_raw |= int_unpack_left_shift_u16(data[6], 1U, 0xffU);
-                        dst_p->lvactemperature.group_payload.mux_1.voltage12 = prv_lvactemperature_voltage12_decode(voltage12_raw);
+                        uint16_t temperature7_raw = {};
+                        temperature7_raw |= int_unpack_right_shift_u16(data[0], 1U, 0xfeU);
+                        temperature7_raw |= int_unpack_left_shift_u16(data[1], 7U, 0x03U);
+                        dst_p->lvactemperature.group_payload.mux_1.temperature7 = prv_lvactemperature_temperature7_decode(temperature7_raw);
+                        uint16_t temperature8_raw = {};
+                        temperature8_raw |= int_unpack_right_shift_u16(data[1], 2U, 0xfcU);
+                        temperature8_raw |= int_unpack_left_shift_u16(data[2], 6U, 0x07U);
+                        dst_p->lvactemperature.group_payload.mux_1.temperature8 = prv_lvactemperature_temperature8_decode(temperature8_raw);
+                        uint16_t temperature9_raw = {};
+                        temperature9_raw |= int_unpack_right_shift_u16(data[2], 3U, 0xf8U);
+                        temperature9_raw |= int_unpack_left_shift_u16(data[3], 5U, 0x0fU);
+                        dst_p->lvactemperature.group_payload.mux_1.temperature9 = prv_lvactemperature_temperature9_decode(temperature9_raw);
+                        uint16_t temperature10_raw = {};
+                        temperature10_raw |= int_unpack_right_shift_u16(data[3], 4U, 0xf0U);
+                        temperature10_raw |= int_unpack_left_shift_u16(data[4], 4U, 0x1fU);
+                        dst_p->lvactemperature.group_payload.mux_1.temperature10 = prv_lvactemperature_temperature10_decode(temperature10_raw);
+                        uint16_t temperature11_raw = {};
+                        temperature11_raw |= int_unpack_right_shift_u16(data[4], 5U, 0xe0U);
+                        temperature11_raw |= int_unpack_left_shift_u16(data[5], 3U, 0x3fU);
+                        dst_p->lvactemperature.group_payload.mux_1.temperature11 = prv_lvactemperature_temperature11_decode(temperature11_raw);
+                        uint16_t temperature12_raw = {};
+                        temperature12_raw |= int_unpack_right_shift_u16(data[5], 6U, 0xc0U);
+                        temperature12_raw |= int_unpack_left_shift_u16(data[6], 2U, 0x7fU);
+                        dst_p->lvactemperature.group_payload.mux_1.temperature12 = prv_lvactemperature_temperature12_decode(temperature12_raw);
                         break;
                     }
                     default:
@@ -24012,47 +24036,6 @@ int can_primary_api_deserialize_from_id(
             dst_p->tsaccellboarderrorc.cellboard6openwire13 = int_unpack_right_shift_u8(data[5], 5U, 0x20U);
 #ifdef LIBCAN_TIMESTAMP
             dst_p->tsaccellboarderrorc.timestamp = timestamp;
-#endif // LIBCAN_TIMESTAMP
-            return 0;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION: {
-            uint16_t x_raw = {};
-            x_raw |= int_unpack_right_shift_u16(data[0], 0U, 0xffU);
-            x_raw |= int_unpack_left_shift_u16(data[1], 8U, 0x03U);
-            dst_p->imuacceleration.x = prv_imuacceleration_x_decode(x_raw);
-            uint16_t y_raw = {};
-            y_raw |= int_unpack_right_shift_u16(data[1], 2U, 0xfcU);
-            y_raw |= int_unpack_left_shift_u16(data[2], 6U, 0x0fU);
-            dst_p->imuacceleration.y = prv_imuacceleration_y_decode(y_raw);
-            uint16_t z_raw = {};
-            z_raw |= int_unpack_right_shift_u16(data[2], 4U, 0xf0U);
-            z_raw |= int_unpack_left_shift_u16(data[3], 4U, 0x3fU);
-            dst_p->imuacceleration.z = prv_imuacceleration_z_decode(z_raw);
-            uint8_t temperature_raw = {};
-            temperature_raw |= int_unpack_right_shift_u8(data[3], 6U, 0xc0U);
-            temperature_raw |= int_unpack_left_shift_u8(data[4], 2U, 0x1fU);
-            dst_p->imuacceleration.temperature = prv_imuacceleration_temperature_decode(temperature_raw);
-#ifdef LIBCAN_TIMESTAMP
-            dst_p->imuacceleration.timestamp = timestamp;
-#endif // LIBCAN_TIMESTAMP
-            return 0;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE: {
-            uint16_t x_raw = {};
-            x_raw |= int_unpack_right_shift_u16(data[0], 0U, 0xffU);
-            x_raw |= int_unpack_left_shift_u16(data[1], 8U, 0x1fU);
-            dst_p->imuangularrate.x = prv_imuangularrate_x_decode(x_raw);
-            uint16_t y_raw = {};
-            y_raw |= int_unpack_right_shift_u16(data[1], 5U, 0xe0U);
-            y_raw |= int_unpack_left_shift_u16(data[2], 3U, 0xffU);
-            y_raw |= int_unpack_left_shift_u16(data[3], 11U, 0x03U);
-            dst_p->imuangularrate.y = prv_imuangularrate_y_decode(y_raw);
-            uint16_t z_raw = {};
-            z_raw |= int_unpack_right_shift_u16(data[3], 2U, 0xfcU);
-            z_raw |= int_unpack_left_shift_u16(data[4], 6U, 0x7fU);
-            dst_p->imuangularrate.z = prv_imuangularrate_z_decode(z_raw);
-#ifdef LIBCAN_TIMESTAMP
-            dst_p->imuangularrate.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }

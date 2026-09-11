@@ -2,6 +2,29 @@
 
 void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, primary::Pack *pack, union CanPrimaryMessages *messages) {
     switch (id) {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE: {
+            primary::primary_imuangularrate *proto_msg = pack->add_imuangularrate();
+            proto_msg->set_x(messages->imuangularrate.x);
+            proto_msg->set_y(messages->imuangularrate.y);
+            proto_msg->set_z(messages->imuangularrate.z);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->imuangularrate.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION: {
+            primary::primary_imuacceleration *proto_msg = pack->add_imuacceleration();
+            proto_msg->set_x(messages->imuacceleration.x);
+            proto_msg->set_y(messages->imuacceleration.y);
+            proto_msg->set_z(messages->imuacceleration.z);
+            proto_msg->set_temperature(messages->imuacceleration.temperature);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->imuacceleration.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM: {
             primary::primary_dasrearfsm *proto_msg = pack->add_dasrearfsm();
             proto_msg->set_status((primary::primary_dasrearfsm_status)messages->dasrearfsm.status);
@@ -310,22 +333,22 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
             switch (messages->lvactemperature.group) {
                 case LVACTEMPERATURE_MUX_ID_0: {
                     primary::primary_lvactemperature_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
-                    mux_submessage->set_voltage1((messages->lvactemperature.group_payload).mux_0.voltage1);
-                    mux_submessage->set_voltage2((messages->lvactemperature.group_payload).mux_0.voltage2);
-                    mux_submessage->set_voltage3((messages->lvactemperature.group_payload).mux_0.voltage3);
-                    mux_submessage->set_voltage4((messages->lvactemperature.group_payload).mux_0.voltage4);
-                    mux_submessage->set_voltage5((messages->lvactemperature.group_payload).mux_0.voltage5);
-                    mux_submessage->set_voltage6((messages->lvactemperature.group_payload).mux_0.voltage6);
+                    mux_submessage->set_temperature1((messages->lvactemperature.group_payload).mux_0.temperature1);
+                    mux_submessage->set_temperature2((messages->lvactemperature.group_payload).mux_0.temperature2);
+                    mux_submessage->set_temperature3((messages->lvactemperature.group_payload).mux_0.temperature3);
+                    mux_submessage->set_temperature4((messages->lvactemperature.group_payload).mux_0.temperature4);
+                    mux_submessage->set_temperature5((messages->lvactemperature.group_payload).mux_0.temperature5);
+                    mux_submessage->set_temperature6((messages->lvactemperature.group_payload).mux_0.temperature6);
                     break;
                 }
                 case LVACTEMPERATURE_MUX_ID_1: {
                     primary::primary_lvactemperature_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
-                    mux_submessage->set_voltage7((messages->lvactemperature.group_payload).mux_1.voltage7);
-                    mux_submessage->set_voltage8((messages->lvactemperature.group_payload).mux_1.voltage8);
-                    mux_submessage->set_voltage9((messages->lvactemperature.group_payload).mux_1.voltage9);
-                    mux_submessage->set_voltage10((messages->lvactemperature.group_payload).mux_1.voltage10);
-                    mux_submessage->set_voltage11((messages->lvactemperature.group_payload).mux_1.voltage11);
-                    mux_submessage->set_voltage12((messages->lvactemperature.group_payload).mux_1.voltage12);
+                    mux_submessage->set_temperature7((messages->lvactemperature.group_payload).mux_1.temperature7);
+                    mux_submessage->set_temperature8((messages->lvactemperature.group_payload).mux_1.temperature8);
+                    mux_submessage->set_temperature9((messages->lvactemperature.group_payload).mux_1.temperature9);
+                    mux_submessage->set_temperature10((messages->lvactemperature.group_payload).mux_1.temperature10);
+                    mux_submessage->set_temperature11((messages->lvactemperature.group_payload).mux_1.temperature11);
+                    mux_submessage->set_temperature12((messages->lvactemperature.group_payload).mux_1.temperature12);
                     break;
                 }
                 default: {
@@ -2929,29 +2952,6 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->tsaccellboarderrorc.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION: {
-            primary::primary_imuacceleration *proto_msg = pack->add_imuacceleration();
-            proto_msg->set_x(messages->imuacceleration.x);
-            proto_msg->set_y(messages->imuacceleration.y);
-            proto_msg->set_z(messages->imuacceleration.z);
-            proto_msg->set_temperature(messages->imuacceleration.temperature);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->imuacceleration.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE: {
-            primary::primary_imuangularrate *proto_msg = pack->add_imuangularrate();
-            proto_msg->set_x(messages->imuangularrate.x);
-            proto_msg->set_y(messages->imuangularrate.y);
-            proto_msg->set_z(messages->imuangularrate.z);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->imuangularrate.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
