@@ -336,6 +336,12 @@ extern "C" {
 /* END */
 
 /* START */
+#define COOLINGCONTROLMODE "COOLINGCONTROLMODE"
+
+#define COOLINGCONTROLMODE_MODE "mode"
+/* END */
+
+/* START */
 #define COOLINGFSM "COOLINGFSM"
 
 #define COOLINGFSM_STATUS "status"
@@ -2183,6 +2189,7 @@ enum primary_types_id {
     e_primary_pipofsm_status,
     e_primary_lvacfsm_status,
     e_primary_steeringwheelfsm_status,
+    e_primary_coolingcontrolmode_mode,
     e_primary_coolingfsm_status,
     e_primary_steeringfsm_status,
     e_primary_dasfrontfsm_status,
@@ -2300,6 +2307,14 @@ int primary_lvacfsm_status_enum_to_string(enum CanPrimaryLvacfsmStatus value, ch
  * \return the written number of bytes, negative value on error
  */
 int primary_steeringwheelfsm_status_enum_to_string(enum CanPrimarySteeringwheelfsmStatus value, char *buffer);
+
+/*!
+ * \brief parse enum fiels to a string
+ * \param[in] enum value to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingcontrolmode_mode_enum_to_string(enum CanPrimaryCoolingcontrolmodeMode value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -3652,6 +3667,38 @@ int primary_steeringwheelbuttonstatus_fields(char *buffer);
  * \return the written number of bytes, negative value on error
  */
 int primary_steeringwheelbuttonstatus_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingcontrolmode_to_string(struct CanPrimaryCoolingcontrolmode message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingcontrolmode_to_string_file(struct CanPrimaryCoolingcontrolmode message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingcontrolmode_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingcontrolmode_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 

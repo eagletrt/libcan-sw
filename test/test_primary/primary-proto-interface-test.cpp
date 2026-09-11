@@ -149,6 +149,7 @@
 #define PRIMARY_DRIVERACTION_REPEAT_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_STEERINGWHEELBUTTONSTATUS_TSON_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_STEERINGWHEELBUTTONSTATUS_PTT_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_COOLINGCONTROLMODE_MODE_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_COOLINGFSM_STATUS_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_COOLINGVERSION_MAJOR_MIN (PRIMARY_UINT16_ZERO)
 #define PRIMARY_COOLINGVERSION_MINOR_MIN (PRIMARY_UINT16_ZERO)
@@ -4952,6 +4953,304 @@ TEST(TestCanPrimarySteeringwheelbuttonstatus, CheckTimestampDownsampled) {
     EXPECT_TRUE(msg_signals[STEERINGWHEELBUTTONSTATUS_TSON].empty());
     EXPECT_TRUE(msg_signals[STEERINGWHEELBUTTONSTATUS_PTT].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingcontrolmode, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGCONTROLMODE];
+    message_signals &msg_signals = net_signals[COOLINGCONTROLMODE];
+    message_strings &msg_strings = net_strings[COOLINGCONTROLMODE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingcontrolmode.mode = PRIMARY_COOLINGCONTROLMODE_MODE_MIN;
+    messages->coolingcontrolmode.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    std::string str_mode = msg_strings[COOLINGCONTROLMODE_MODE].back();
+    uint8_t mode = msg_enums[COOLINGCONTROLMODE_MODE].back();
+
+    primary_coolingcontrolmode_mode_enum_to_string((CanPrimaryCoolingcontrolmodeMode)(messages->coolingcontrolmode.mode), buffer);
+    EXPECT_STREQ(str_mode.c_str(), buffer);
+    EXPECT_EQ(messages->coolingcontrolmode.mode, mode);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->coolingcontrolmode.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingcontrolmode, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGCONTROLMODE];
+    message_signals &msg_signals = net_signals[COOLINGCONTROLMODE];
+    message_strings &msg_strings = net_strings[COOLINGCONTROLMODE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingcontrolmode.mode = PRIMARY_COOLINGCONTROLMODE_MODE_MIN;
+    messages->coolingcontrolmode.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_enums[COOLINGCONTROLMODE_MODE].empty());
+    EXPECT_TRUE(msg_strings[COOLINGCONTROLMODE_MODE].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingcontrolmode, TestCanPrimaryCoolingcontrolmodeModeVal0) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGCONTROLMODE];
+    message_signals &msg_signals = net_signals[COOLINGCONTROLMODE];
+    message_strings &msg_strings = net_strings[COOLINGCONTROLMODE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+
+    messages->coolingcontrolmode.mode = CAN_PRIMARY_COOLINGCONTROLMODE_MODE_AUTO;
+    messages->coolingcontrolmode.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+
+    std::string str_mode = msg_strings[COOLINGCONTROLMODE_MODE].back();
+
+    uint8_t mode = msg_enums[COOLINGCONTROLMODE_MODE].back();
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+
+    primary_coolingcontrolmode_mode_enum_to_string((CanPrimaryCoolingcontrolmodeMode)(messages->coolingcontrolmode.mode), buffer);
+    EXPECT_STREQ(str_mode.c_str(), buffer);
+    EXPECT_EQ(messages->coolingcontrolmode.mode, mode);
+    EXPECT_EQ(messages->coolingcontrolmode.timestamp, timestamp);
+
+    delete messages;
+}
+TEST(TestCanPrimaryCoolingcontrolmode, TestCanPrimaryCoolingcontrolmodeModeVal1) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGCONTROLMODE];
+    message_signals &msg_signals = net_signals[COOLINGCONTROLMODE];
+    message_strings &msg_strings = net_strings[COOLINGCONTROLMODE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+
+    messages->coolingcontrolmode.mode = CAN_PRIMARY_COOLINGCONTROLMODE_MODE_MODE_0;
+    messages->coolingcontrolmode.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+
+    std::string str_mode = msg_strings[COOLINGCONTROLMODE_MODE].back();
+
+    uint8_t mode = msg_enums[COOLINGCONTROLMODE_MODE].back();
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+
+    primary_coolingcontrolmode_mode_enum_to_string((CanPrimaryCoolingcontrolmodeMode)(messages->coolingcontrolmode.mode), buffer);
+    EXPECT_STREQ(str_mode.c_str(), buffer);
+    EXPECT_EQ(messages->coolingcontrolmode.mode, mode);
+    EXPECT_EQ(messages->coolingcontrolmode.timestamp, timestamp);
+
+    delete messages;
+}
+TEST(TestCanPrimaryCoolingcontrolmode, TestCanPrimaryCoolingcontrolmodeModeVal2) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGCONTROLMODE];
+    message_signals &msg_signals = net_signals[COOLINGCONTROLMODE];
+    message_strings &msg_strings = net_strings[COOLINGCONTROLMODE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+
+    messages->coolingcontrolmode.mode = CAN_PRIMARY_COOLINGCONTROLMODE_MODE_MODE_1;
+    messages->coolingcontrolmode.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+
+    std::string str_mode = msg_strings[COOLINGCONTROLMODE_MODE].back();
+
+    uint8_t mode = msg_enums[COOLINGCONTROLMODE_MODE].back();
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+
+    primary_coolingcontrolmode_mode_enum_to_string((CanPrimaryCoolingcontrolmodeMode)(messages->coolingcontrolmode.mode), buffer);
+    EXPECT_STREQ(str_mode.c_str(), buffer);
+    EXPECT_EQ(messages->coolingcontrolmode.mode, mode);
+    EXPECT_EQ(messages->coolingcontrolmode.timestamp, timestamp);
+
+    delete messages;
+}
+TEST(TestCanPrimaryCoolingcontrolmode, TestCanPrimaryCoolingcontrolmodeModeVal3) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGCONTROLMODE];
+    message_signals &msg_signals = net_signals[COOLINGCONTROLMODE];
+    message_strings &msg_strings = net_strings[COOLINGCONTROLMODE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+
+    messages->coolingcontrolmode.mode = CAN_PRIMARY_COOLINGCONTROLMODE_MODE_MODE_2;
+    messages->coolingcontrolmode.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+
+    std::string str_mode = msg_strings[COOLINGCONTROLMODE_MODE].back();
+
+    uint8_t mode = msg_enums[COOLINGCONTROLMODE_MODE].back();
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+
+    primary_coolingcontrolmode_mode_enum_to_string((CanPrimaryCoolingcontrolmodeMode)(messages->coolingcontrolmode.mode), buffer);
+    EXPECT_STREQ(str_mode.c_str(), buffer);
+    EXPECT_EQ(messages->coolingcontrolmode.mode, mode);
+    EXPECT_EQ(messages->coolingcontrolmode.timestamp, timestamp);
+
+    delete messages;
+}
+TEST(TestCanPrimaryCoolingcontrolmode, TestCanPrimaryCoolingcontrolmodeModeVal4) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGCONTROLMODE];
+    message_signals &msg_signals = net_signals[COOLINGCONTROLMODE];
+    message_strings &msg_strings = net_strings[COOLINGCONTROLMODE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+
+    messages->coolingcontrolmode.mode = CAN_PRIMARY_COOLINGCONTROLMODE_MODE_MODE_3;
+    messages->coolingcontrolmode.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+
+    std::string str_mode = msg_strings[COOLINGCONTROLMODE_MODE].back();
+
+    uint8_t mode = msg_enums[COOLINGCONTROLMODE_MODE].back();
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+
+    primary_coolingcontrolmode_mode_enum_to_string((CanPrimaryCoolingcontrolmodeMode)(messages->coolingcontrolmode.mode), buffer);
+    EXPECT_STREQ(str_mode.c_str(), buffer);
+    EXPECT_EQ(messages->coolingcontrolmode.mode, mode);
+    EXPECT_EQ(messages->coolingcontrolmode.timestamp, timestamp);
+
+    delete messages;
+}
+TEST(TestCanPrimaryCoolingcontrolmode, TestCanPrimaryCoolingcontrolmodeModeVal5) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGCONTROLMODE];
+    message_signals &msg_signals = net_signals[COOLINGCONTROLMODE];
+    message_strings &msg_strings = net_strings[COOLINGCONTROLMODE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+
+    messages->coolingcontrolmode.mode = CAN_PRIMARY_COOLINGCONTROLMODE_MODE_MODE_4;
+    messages->coolingcontrolmode.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+
+    std::string str_mode = msg_strings[COOLINGCONTROLMODE_MODE].back();
+
+    uint8_t mode = msg_enums[COOLINGCONTROLMODE_MODE].back();
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+
+    primary_coolingcontrolmode_mode_enum_to_string((CanPrimaryCoolingcontrolmodeMode)(messages->coolingcontrolmode.mode), buffer);
+    EXPECT_STREQ(str_mode.c_str(), buffer);
+    EXPECT_EQ(messages->coolingcontrolmode.mode, mode);
+    EXPECT_EQ(messages->coolingcontrolmode.timestamp, timestamp);
 
     delete messages;
 }

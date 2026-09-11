@@ -843,6 +843,27 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
         }
     }
+    if (pack->coolingcontrolmode_size() != 0) {
+
+        for (int i = 0; i < pack->coolingcontrolmode_size(); i++) {
+            const primary::primary_coolingcontrolmode &currentMessage = pack->coolingcontrolmode(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGCONTROLMODE, COOLINGCONTROLMODE_MODE, static_cast<uint64_t>(currentMessage.mode()));
+            primary_coolingcontrolmode_mode_enum_to_string((CanPrimaryCoolingcontrolmodeMode)currentMessage.mode(), buffer);
+            parseFunc(COOLINGCONTROLMODE, COOLINGCONTROLMODE_MODE, static_cast<std::string>(buffer));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGCONTROLMODE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
     if (pack->coolingfsm_size() != 0) {
 
         for (int i = 0; i < pack->coolingfsm_size(); i++) {

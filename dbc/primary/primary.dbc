@@ -242,6 +242,9 @@ BO_ 1 SteeringWheelButtonStatus: 1 SteeringWheel
  SG_ tson : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
  SG_ ptt : 1|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
+BO_ 820 CoolingControlMode: 1 SteeringWheel
+ SG_ mode : 0|3@1+ (1,0) [0|0] "enum"  Vector__XXX
+
 BO_ 1241 CoolingFsm: 1 Cooling
  SG_ status : 0|2@1+ (1,0) [0|0] "enum"  Vector__XXX
 
@@ -454,7 +457,7 @@ BO_ 1264 CurvilinearCoordinates: 4 Raspberry
  SG_ s : 0|18@1+ (0.01,0) [0|2000] "m"  Vector__XXX
  SG_ n : 18|13@1+ (0.01,-25) [-25|25] "m"  Vector__XXX
 
-BO_ 820 RaspberryBalancingSet: 2 Raspberry
+BO_ 821 RaspberryBalancingSet: 2 Raspberry
  SG_ start : 0|1@1+ (1,0) [0|0] "bool"  Vector__XXX
  SG_ target : 1|9@1+ (0.005,2) [2|4.5] "V"  Vector__XXX
  SG_ threshold : 10|6@1+ (0.005,0) [0|0.2] "V"  Vector__XXX
@@ -1773,6 +1776,9 @@ BA_ "SignalType" SG_ 1 ptt "bool";
 BA_ "StandardName" SG_ 1 tson "Kraken_SteeringWheelTsonButton_status_bool";
 BA_ "SignalTypeName" SG_ 1 tson "bool";
 BA_ "SignalType" SG_ 1 tson "bool";
+BA_ "StandardName" SG_ 820 mode "Kraken_CoolingControlMode_enum";
+BA_ "SignalTypeName" SG_ 820 mode "CoolingControlSet";
+BA_ "SignalType" SG_ 820 mode "enum";
 BA_ "StandardName" SG_ 1241 status "Kraken_CoolingFsm_status_enum";
 BA_ "SignalTypeName" SG_ 1241 status "CoolingStatus";
 BA_ "SignalType" SG_ 1241 status "enum";
@@ -1929,11 +1935,11 @@ BA_ "StandardName" SG_ 1263 totalTime "TrackSession_Laps_totalTime_s";
 BA_ "StandardName" SG_ 1263 totalNumber "TrackSession_Laps_totalNumber_U";
 BA_ "StandardName" SG_ 1264 n "TrackSession_CurvilinearCoordinates_n_m";
 BA_ "StandardName" SG_ 1264 s "TrackSession_CurvilinearCoordinates_s_m";
-BA_ "StandardName" SG_ 820 threshold "Kraken_RaspberryBalancingSet_tsacMainboardThreshold_V";
-BA_ "StandardName" SG_ 820 target "Kraken_RaspberryBalancingSet_tsacMainboardTarget_V";
-BA_ "StandardName" SG_ 820 start "Kraken_RaspberryBalancingSet_tsacMainboardStart_bool";
-BA_ "SignalTypeName" SG_ 820 start "bool";
-BA_ "SignalType" SG_ 820 start "bool";
+BA_ "StandardName" SG_ 821 threshold "Kraken_RaspberryBalancingSet_tsacMainboardThreshold_V";
+BA_ "StandardName" SG_ 821 target "Kraken_RaspberryBalancingSet_tsacMainboardTarget_V";
+BA_ "StandardName" SG_ 821 start "Kraken_RaspberryBalancingSet_tsacMainboardStart_bool";
+BA_ "SignalTypeName" SG_ 821 start "bool";
+BA_ "SignalType" SG_ 821 start "bool";
 BA_ "StandardName" SG_ 1673 patch "Kraken_ControlsVersion_patch_U";
 BA_ "StandardName" SG_ 1673 minor "Kraken_ControlsVersion_minor_U";
 BA_ "StandardName" SG_ 1673 major "Kraken_ControlsVersion_major_U";
@@ -3873,6 +3879,7 @@ VAL_ 1227 status 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" ;
 VAL_ 1230 status 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" ;
 VAL_ 1235 status 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" ;
 VAL_ 1240 status 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" 4 "AUTONOMOUS" ;
+VAL_ 820 mode 0 "AUTO" 1 "MODE_0" 2 "MODE_1" 3 "MODE_2" 4 "MODE_3" 5 "MODE_4" ;
 VAL_ 1241 status 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" ;
 VAL_ 1246 status 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" ;
 VAL_ 1248 status 0 "INIT" 1 "IDLE" 2 "ERROR" 3 "FLASH" ;

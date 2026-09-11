@@ -59,6 +59,7 @@ bool can_primary_api_id_is_valid(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
@@ -284,6 +285,8 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_DRIVERACTION;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
             return CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELBUTTONSTATUS;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE:
+            return CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
             return CAN_PRIMARY_MESSAGE_INDEX_COOLINGFSM;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
@@ -626,6 +629,8 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION;
         case CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELBUTTONSTATUS:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS;
+        case CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE;
         case CAN_PRIMARY_MESSAGE_INDEX_COOLINGFSM:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM;
         case CAN_PRIMARY_MESSAGE_INDEX_COOLINGVERSION:
@@ -15401,6 +15406,13 @@ int can_primary_api_serialize_from_id(
             return can_primary_byte_size_steeringwheelbuttonstatus;
         }
 
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE: {
+
+            memset(dst_p, 0, 1);
+            dst_p[0] |= int_pack_left_shift_u8(data->coolingcontrolmode.mode, 0u, 0x07U);
+            return can_primary_byte_size_coolingcontrolmode;
+        }
+
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM: {
 
             memset(dst_p, 0, 1);
@@ -19745,6 +19757,13 @@ int can_primary_api_deserialize_from_id(
             dst_p->steeringwheelbuttonstatus.ptt = int_unpack_right_shift_u8(data[0], 1U, 0x02U);
 #ifdef LIBCAN_TIMESTAMP
             dst_p->steeringwheelbuttonstatus.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE: {
+            dst_p->coolingcontrolmode.mode = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->coolingcontrolmode.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }

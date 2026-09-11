@@ -146,6 +146,7 @@
 #define PRIMARY_NETWORK_TEST_DRIVERACTION_REPEAT_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELBUTTONSTATUS_TSON_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELBUTTONSTATUS_PTT_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_COOLINGCONTROLMODE_MODE_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_COOLINGFSM_STATUS_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_COOLINGVERSION_MAJOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
 #define PRIMARY_NETWORK_TEST_COOLINGVERSION_MINOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
@@ -1345,6 +1346,7 @@
 #define PRIMARY_NETWORK_TEST_DRIVERACTION_REPEAT_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELBUTTONSTATUS_TSON_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELBUTTONSTATUS_PTT_MAX (static_cast<uint8_t>(1))
+#define PRIMARY_NETWORK_TEST_COOLINGCONTROLMODE_MODE_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_COOLINGFSM_STATUS_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_COOLINGVERSION_MAJOR_MAX (static_cast<uint16_t>(65535))
 #define PRIMARY_NETWORK_TEST_COOLINGVERSION_MINOR_MAX (static_cast<uint16_t>(65535))
@@ -3201,6 +3203,10 @@ TEST(PrimaryNetworkTestIdIsValidTest,
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS)));
 }
 TEST(PrimaryNetworkTestIdIsValidTest,
+     CoolingcontrolmodeIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
      CoolingfsmIdTest) {
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM)));
 }
@@ -3864,6 +3870,10 @@ TEST(PrimaryNetworkTestIndexIsValidTest,
 TEST(PrimaryNetworkTestIndexIsValidTest,
      SteeringwheelbuttonstatusIndexTest) {
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELBUTTONSTATUS));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     CoolingcontrolmodeIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE));
 }
 TEST(PrimaryNetworkTestIndexIsValidTest,
      CoolingfsmIndexTest) {
@@ -4571,6 +4581,11 @@ TEST(PrimaryNetworkTestIndexFromIdTest,
      SteeringwheelbuttonstatusIdTest) {
     EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS)),
               CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELBUTTONSTATUS);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     CoolingcontrolmodeIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE)),
+              CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE);
 }
 TEST(PrimaryNetworkTestIndexFromIdTest,
      CoolingfsmIdTest) {
@@ -5402,6 +5417,11 @@ TEST(PrimaryNetworkTestIdFromIndexTest,
      SteeringwheelbuttonstatusIndexTest) {
     EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELBUTTONSTATUS),
               CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     CoolingcontrolmodeIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE);
 }
 TEST(PrimaryNetworkTestIdFromIndexTest,
      CoolingfsmIndexTest) {
@@ -27846,6 +27866,84 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
     (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELBUTTONSTATUS, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingcontrolmodeMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->coolingcontrolmode.mode =
+        PRIMARY_NETWORK_TEST_COOLINGCONTROLMODE_MODE_MIN;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, dst_p, u2);
+    EXPECT_EQ(u1->coolingcontrolmode.mode,
+              u2->coolingcontrolmode.mode);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingcontrolmodeMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->coolingcontrolmode.mode =
+        PRIMARY_NETWORK_TEST_COOLINGCONTROLMODE_MODE_MAX;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, dst_p, u2);
+    EXPECT_EQ(u1->coolingcontrolmode.mode,
+              u2->coolingcontrolmode.mode);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingcontrolmodeUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingcontrolmodeOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingcontrolmodeMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, dst_p, u2);
 
     delete u2;
     delete[] dst_p;

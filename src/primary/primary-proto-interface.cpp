@@ -450,6 +450,15 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
 #endif // LIBCAN_TIMESTAMP
             break;
         }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE: {
+            primary::primary_coolingcontrolmode *proto_msg = pack->add_coolingcontrolmode();
+            proto_msg->set_mode((primary::primary_coolingcontrolmode_mode)messages->coolingcontrolmode.mode);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingcontrolmode.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM: {
             primary::primary_coolingfsm *proto_msg = pack->add_coolingfsm();
             proto_msg->set_status((primary::primary_coolingfsm_status)messages->coolingfsm.status);
