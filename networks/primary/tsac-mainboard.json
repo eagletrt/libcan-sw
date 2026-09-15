@@ -92,7 +92,7 @@
   "messages": [
     {
       "name": "TsacStatus",
-      "priority": "monitoring",
+      "priority": "safety_monitoring",
       "sender": "TsacMainboard",
       "attributes": [
         {

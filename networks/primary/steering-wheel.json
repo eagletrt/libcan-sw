@@ -26,29 +26,6 @@
           "name": "AUTONOMOUS"
         }
       ]
-    },
-    "CoolingControlSet": {
-      "type": "enum",
-      "items": [
-        {
-          "name": "AUTO"
-        },
-        {
-          "name": "MODE_0"
-        },
-        {
-          "name": "MODE_1"
-        },
-        {
-          "name": "MODE_2"
-        },
-        {
-          "name": "MODE_3"
-        },
-        {
-          "name": "MODE_4"
-        }
-      ]
     }
   },
   "messages": [
@@ -467,7 +444,7 @@
       ]
     },
     {
-      "name": "CoolingControlMode",
+      "name": "CoolingSteeringWheelSet",
       "priority": "action",
       "sender": "SteeringWheel",
       "attributes": [
@@ -478,15 +455,36 @@
       ],
       "signals": [
         {
-          "name": "mode",
-          "type": "CoolingControlSet",
-          "unit": "enum",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_CoolingControlMode_enum"
-            }
-          ]
+          "name": "fanRight",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": []
+        },
+        {
+          "name": "fanLeft",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": []
+        },
+        {
+          "name": "pumpRight",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": []
+        },
+        {
+          "name": "pumpLeft",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": []
         }
       ]
     }

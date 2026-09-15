@@ -575,7 +575,7 @@
       ]
     },
     {
-      "name": "RaspberryBalancingSet",
+      "name": "RaspberryTsacBalancingSet",
       "priority": "action",
       "sender": "Raspberry",
       "attributes": [
@@ -593,21 +593,7 @@
           "attributes": [
             {
               "name": "StandardName",
-              "value": "Kraken_RaspberryBalancingSet_tsacMainboardStart_bool"
-            }
-          ]
-        },
-        {
-          "name": "target",
-          "scale": 0.005,
-          "min": 2,
-          "offset": 2,
-          "max": 4.5,
-          "unit": "V",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_RaspberryBalancingSet_tsacMainboardTarget_V"
+              "value": "Kraken_RaspberryTsacBalancingSet_mainboardStart_bool"
             }
           ]
         },
@@ -620,7 +606,45 @@
           "attributes": [
             {
               "name": "StandardName",
-              "value": "Kraken_RaspberryBalancingSet_tsacMainboardThreshold_V"
+              "value": "Kraken_RaspberryTsacBalancingSet_threshold_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RaspberryLvacBalancingSet",
+      "priority": "action",
+      "sender": "Raspberry",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 500
+        }
+      ],
+      "signals": [
+        {
+          "name": "start",
+          "type": "bool",
+          "length": 1,
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_RaspberryLvacBalancingSet_start_bool"
+            }
+          ]
+        },
+        {
+          "name": "threshold",
+          "scale": 0.005,
+          "min": 0,
+          "max": 0.2,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_RaspberryLvacBalancingSet_threshold_V"
             }
           ]
         }
@@ -843,6 +867,51 @@
               "value": "Kraken_ControlsVersionLibcan_dirty_bool"
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "CoolingRaspberrySet",
+      "priority": "action",
+      "sender": "Raspberry",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 5000
+        }
+      ],
+      "signals": [
+        {
+          "name": "fanRight",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": []
+        },
+        {
+          "name": "fanLeft",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": []
+        },
+        {
+          "name": "pumpRight",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": []
+        },
+        {
+          "name": "pumpLeft",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": []
         }
       ]
     }
