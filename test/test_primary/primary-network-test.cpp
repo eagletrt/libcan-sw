@@ -146,6 +146,7 @@
 #define PRIMARY_NETWORK_TEST_DRIVERACTION_REPEAT_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELBUTTONSTATUS_TSON_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELBUTTONSTATUS_PTT_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_MODEAUTO_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
 #define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
 #define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
@@ -243,6 +244,7 @@
 #define PRIMARY_NETWORK_TEST_MOTORTORQUE_TORQUEFR_MIN (-128.0f)
 #define PRIMARY_NETWORK_TEST_MOTORTORQUE_TORQUERL_MIN (-128.0f)
 #define PRIMARY_NETWORK_TEST_MOTORTORQUE_TORQUERR_MIN (-128.0f)
+#define PRIMARY_NETWORK_TEST_COOLINGECUSET_MODEAUTO_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
 #define PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
 #define PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
@@ -290,6 +292,7 @@
 #define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_GENERATIONTIME_MIN (PRIMARY_NETWORK_TEST_UINT32_ZERO)
 #define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_COMMITHASH_MIN (PRIMARY_NETWORK_TEST_UINT32_ZERO)
 #define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_DIRTY_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_MODEAUTO_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
 #define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
 #define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
@@ -1358,6 +1361,7 @@
 #define PRIMARY_NETWORK_TEST_DRIVERACTION_REPEAT_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELBUTTONSTATUS_TSON_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELBUTTONSTATUS_PTT_MAX (static_cast<uint8_t>(1))
+#define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_MODEAUTO_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_MAX (1.0f)
 #define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_MAX (1.0f)
 #define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MAX (1.0f)
@@ -1455,6 +1459,7 @@
 #define PRIMARY_NETWORK_TEST_MOTORTORQUE_TORQUEFR_MAX (127.99609375f)
 #define PRIMARY_NETWORK_TEST_MOTORTORQUE_TORQUERL_MAX (127.99609375f)
 #define PRIMARY_NETWORK_TEST_MOTORTORQUE_TORQUERR_MAX (127.99609375f)
+#define PRIMARY_NETWORK_TEST_COOLINGECUSET_MODEAUTO_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_MAX (1.0f)
 #define PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_MAX (1.0f)
 #define PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_MAX (1.0f)
@@ -1502,6 +1507,7 @@
 #define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_GENERATIONTIME_MAX (static_cast<uint32_t>(4294967295))
 #define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_COMMITHASH_MAX (static_cast<uint32_t>(268435455))
 #define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_DIRTY_MAX (static_cast<uint8_t>(1))
+#define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_MODEAUTO_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_MAX (1.0f)
 #define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_MAX (1.0f)
 #define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_MAX (1.0f)
@@ -28168,6 +28174,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
      CoolingsteeringwheelsetMinimum) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->coolingsteeringwheelset.modeauto =
+        PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_MODEAUTO_MIN;
     u1->coolingsteeringwheelset.fanright =
         PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_MIN;
     u1->coolingsteeringwheelset.fanleft =
@@ -28182,6 +28190,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
     (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGSTEERINGWHEELSET, dst_p, u2);
+    EXPECT_EQ(u1->coolingsteeringwheelset.modeauto,
+              u2->coolingsteeringwheelset.modeauto);
     EXPECT_NEAR(u1->coolingsteeringwheelset.fanright,
                 u2->coolingsteeringwheelset.fanright,
                 PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_TOLERANCE);
@@ -28202,6 +28212,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
      CoolingsteeringwheelsetMaximum) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->coolingsteeringwheelset.modeauto =
+        PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_MODEAUTO_MAX;
     u1->coolingsteeringwheelset.fanright =
         PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_MAX;
     u1->coolingsteeringwheelset.fanleft =
@@ -28216,6 +28228,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
     (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGSTEERINGWHEELSET, dst_p, u2);
+    EXPECT_EQ(u1->coolingsteeringwheelset.modeauto,
+              u2->coolingsteeringwheelset.modeauto);
     EXPECT_NEAR(u1->coolingsteeringwheelset.fanright,
                 u2->coolingsteeringwheelset.fanright,
                 PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_TOLERANCE);
@@ -31885,6 +31899,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
      CoolingecusetMinimum) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->coolingecuset.modeauto =
+        PRIMARY_NETWORK_TEST_COOLINGECUSET_MODEAUTO_MIN;
     u1->coolingecuset.fanright =
         PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_MIN;
     u1->coolingecuset.fanleft =
@@ -31899,6 +31915,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
     (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET, dst_p, u2);
+    EXPECT_EQ(u1->coolingecuset.modeauto,
+              u2->coolingecuset.modeauto);
     EXPECT_NEAR(u1->coolingecuset.fanright,
                 u2->coolingecuset.fanright,
                 PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_TOLERANCE);
@@ -31919,6 +31937,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
      CoolingecusetMaximum) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->coolingecuset.modeauto =
+        PRIMARY_NETWORK_TEST_COOLINGECUSET_MODEAUTO_MAX;
     u1->coolingecuset.fanright =
         PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_MAX;
     u1->coolingecuset.fanleft =
@@ -31933,6 +31953,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
     (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET, dst_p, u2);
+    EXPECT_EQ(u1->coolingecuset.modeauto,
+              u2->coolingecuset.modeauto);
     EXPECT_NEAR(u1->coolingecuset.fanright,
                 u2->coolingecuset.fanright,
                 PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_TOLERANCE);
@@ -33748,6 +33770,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
      CoolingraspberrysetMinimum) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->coolingraspberryset.modeauto =
+        PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_MODEAUTO_MIN;
     u1->coolingraspberryset.fanright =
         PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_MIN;
     u1->coolingraspberryset.fanleft =
@@ -33762,6 +33786,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
     (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET, dst_p, u2);
+    EXPECT_EQ(u1->coolingraspberryset.modeauto,
+              u2->coolingraspberryset.modeauto);
     EXPECT_NEAR(u1->coolingraspberryset.fanright,
                 u2->coolingraspberryset.fanright,
                 PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_TOLERANCE);
@@ -33782,6 +33808,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
      CoolingraspberrysetMaximum) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->coolingraspberryset.modeauto =
+        PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_MODEAUTO_MAX;
     u1->coolingraspberryset.fanright =
         PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_MAX;
     u1->coolingraspberryset.fanleft =
@@ -33796,6 +33824,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
     (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET, dst_p, u2);
+    EXPECT_EQ(u1->coolingraspberryset.modeauto,
+              u2->coolingraspberryset.modeauto);
     EXPECT_NEAR(u1->coolingraspberryset.fanright,
                 u2->coolingraspberryset.fanright,
                 PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_TOLERANCE);

@@ -149,6 +149,7 @@
 #define PRIMARY_DRIVERACTION_REPEAT_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_STEERINGWHEELBUTTONSTATUS_TSON_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_STEERINGWHEELBUTTONSTATUS_PTT_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_COOLINGSTEERINGWHEELSET_MODEAUTO_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_COOLINGSTEERINGWHEELSET_FANRIGHT_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_COOLINGSTEERINGWHEELSET_FANLEFT_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MIN (PRIMARY_FLOAT_ZERO)
@@ -246,6 +247,7 @@
 #define PRIMARY_MOTORTORQUE_TORQUEFR_MIN (-128.0f)
 #define PRIMARY_MOTORTORQUE_TORQUERL_MIN (-128.0f)
 #define PRIMARY_MOTORTORQUE_TORQUERR_MIN (-128.0f)
+#define PRIMARY_COOLINGECUSET_MODEAUTO_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_COOLINGECUSET_FANRIGHT_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_COOLINGECUSET_FANLEFT_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_COOLINGECUSET_PUMPRIGHT_MIN (PRIMARY_FLOAT_ZERO)
@@ -293,6 +295,7 @@
 #define PRIMARY_CONTROLSLIBCANVERSIONINFO_GENERATIONTIME_MIN (PRIMARY_UINT32_ZERO)
 #define PRIMARY_CONTROLSLIBCANVERSIONINFO_COMMITHASH_MIN (PRIMARY_UINT32_ZERO)
 #define PRIMARY_CONTROLSLIBCANVERSIONINFO_DIRTY_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_COOLINGRASPBERRYSET_MODEAUTO_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_COOLINGRASPBERRYSET_FANRIGHT_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_COOLINGRASPBERRYSET_FANLEFT_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_COOLINGRASPBERRYSET_PUMPRIGHT_MIN (PRIMARY_FLOAT_ZERO)
@@ -4988,6 +4991,7 @@ TEST(TestCanPrimaryCoolingsteeringwheelset, CheckSerializeDeserialize) {
 
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
+    messages->coolingsteeringwheelset.modeauto = PRIMARY_COOLINGSTEERINGWHEELSET_MODEAUTO_MIN;
     messages->coolingsteeringwheelset.fanright = PRIMARY_COOLINGSTEERINGWHEELSET_FANRIGHT_MIN;
     messages->coolingsteeringwheelset.fanleft = PRIMARY_COOLINGSTEERINGWHEELSET_FANLEFT_MIN;
     messages->coolingsteeringwheelset.pumpright = PRIMARY_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MIN;
@@ -4996,6 +5000,8 @@ TEST(TestCanPrimaryCoolingsteeringwheelset, CheckSerializeDeserialize) {
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint8_t modeauto = msg_signals[COOLINGSTEERINGWHEELSET_MODEAUTO].back();
+    EXPECT_EQ(messages->coolingsteeringwheelset.modeauto, modeauto);
     float fanright = msg_signals[COOLINGSTEERINGWHEELSET_FANRIGHT].back();
     EXPECT_EQ(messages->coolingsteeringwheelset.fanright, fanright);
     float fanleft = msg_signals[COOLINGSTEERINGWHEELSET_FANLEFT].back();
@@ -5030,6 +5036,7 @@ TEST(TestCanPrimaryCoolingsteeringwheelset, CheckTimestampDownsampled) {
 
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
+    messages->coolingsteeringwheelset.modeauto = PRIMARY_COOLINGSTEERINGWHEELSET_MODEAUTO_MIN;
     messages->coolingsteeringwheelset.fanright = PRIMARY_COOLINGSTEERINGWHEELSET_FANRIGHT_MIN;
     messages->coolingsteeringwheelset.fanleft = PRIMARY_COOLINGSTEERINGWHEELSET_FANLEFT_MIN;
     messages->coolingsteeringwheelset.pumpright = PRIMARY_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MIN;
@@ -5039,6 +5046,7 @@ TEST(TestCanPrimaryCoolingsteeringwheelset, CheckTimestampDownsampled) {
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
 
+    EXPECT_TRUE(msg_signals[COOLINGSTEERINGWHEELSET_MODEAUTO].empty());
     EXPECT_TRUE(msg_signals[COOLINGSTEERINGWHEELSET_FANRIGHT].empty());
     EXPECT_TRUE(msg_signals[COOLINGSTEERINGWHEELSET_FANLEFT].empty());
     EXPECT_TRUE(msg_signals[COOLINGSTEERINGWHEELSET_PUMPRIGHT].empty());
@@ -9545,6 +9553,7 @@ TEST(TestCanPrimaryCoolingecuset, CheckSerializeDeserialize) {
 
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
+    messages->coolingecuset.modeauto = PRIMARY_COOLINGECUSET_MODEAUTO_MIN;
     messages->coolingecuset.fanright = PRIMARY_COOLINGECUSET_FANRIGHT_MIN;
     messages->coolingecuset.fanleft = PRIMARY_COOLINGECUSET_FANLEFT_MIN;
     messages->coolingecuset.pumpright = PRIMARY_COOLINGECUSET_PUMPRIGHT_MIN;
@@ -9553,6 +9562,8 @@ TEST(TestCanPrimaryCoolingecuset, CheckSerializeDeserialize) {
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint8_t modeauto = msg_signals[COOLINGECUSET_MODEAUTO].back();
+    EXPECT_EQ(messages->coolingecuset.modeauto, modeauto);
     float fanright = msg_signals[COOLINGECUSET_FANRIGHT].back();
     EXPECT_EQ(messages->coolingecuset.fanright, fanright);
     float fanleft = msg_signals[COOLINGECUSET_FANLEFT].back();
@@ -9587,6 +9598,7 @@ TEST(TestCanPrimaryCoolingecuset, CheckTimestampDownsampled) {
 
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
+    messages->coolingecuset.modeauto = PRIMARY_COOLINGECUSET_MODEAUTO_MIN;
     messages->coolingecuset.fanright = PRIMARY_COOLINGECUSET_FANRIGHT_MIN;
     messages->coolingecuset.fanleft = PRIMARY_COOLINGECUSET_FANLEFT_MIN;
     messages->coolingecuset.pumpright = PRIMARY_COOLINGECUSET_PUMPRIGHT_MIN;
@@ -9596,6 +9608,7 @@ TEST(TestCanPrimaryCoolingecuset, CheckTimestampDownsampled) {
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
 
+    EXPECT_TRUE(msg_signals[COOLINGECUSET_MODEAUTO].empty());
     EXPECT_TRUE(msg_signals[COOLINGECUSET_FANRIGHT].empty());
     EXPECT_TRUE(msg_signals[COOLINGECUSET_FANLEFT].empty());
     EXPECT_TRUE(msg_signals[COOLINGECUSET_PUMPRIGHT].empty());
@@ -11097,6 +11110,7 @@ TEST(TestCanPrimaryCoolingraspberryset, CheckSerializeDeserialize) {
 
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
+    messages->coolingraspberryset.modeauto = PRIMARY_COOLINGRASPBERRYSET_MODEAUTO_MIN;
     messages->coolingraspberryset.fanright = PRIMARY_COOLINGRASPBERRYSET_FANRIGHT_MIN;
     messages->coolingraspberryset.fanleft = PRIMARY_COOLINGRASPBERRYSET_FANLEFT_MIN;
     messages->coolingraspberryset.pumpright = PRIMARY_COOLINGRASPBERRYSET_PUMPRIGHT_MIN;
@@ -11105,6 +11119,8 @@ TEST(TestCanPrimaryCoolingraspberryset, CheckSerializeDeserialize) {
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint8_t modeauto = msg_signals[COOLINGRASPBERRYSET_MODEAUTO].back();
+    EXPECT_EQ(messages->coolingraspberryset.modeauto, modeauto);
     float fanright = msg_signals[COOLINGRASPBERRYSET_FANRIGHT].back();
     EXPECT_EQ(messages->coolingraspberryset.fanright, fanright);
     float fanleft = msg_signals[COOLINGRASPBERRYSET_FANLEFT].back();
@@ -11139,6 +11155,7 @@ TEST(TestCanPrimaryCoolingraspberryset, CheckTimestampDownsampled) {
 
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
+    messages->coolingraspberryset.modeauto = PRIMARY_COOLINGRASPBERRYSET_MODEAUTO_MIN;
     messages->coolingraspberryset.fanright = PRIMARY_COOLINGRASPBERRYSET_FANRIGHT_MIN;
     messages->coolingraspberryset.fanleft = PRIMARY_COOLINGRASPBERRYSET_FANLEFT_MIN;
     messages->coolingraspberryset.pumpright = PRIMARY_COOLINGRASPBERRYSET_PUMPRIGHT_MIN;
@@ -11148,6 +11165,7 @@ TEST(TestCanPrimaryCoolingraspberryset, CheckTimestampDownsampled) {
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
 
+    EXPECT_TRUE(msg_signals[COOLINGRASPBERRYSET_MODEAUTO].empty());
     EXPECT_TRUE(msg_signals[COOLINGRASPBERRYSET_FANRIGHT].empty());
     EXPECT_TRUE(msg_signals[COOLINGRASPBERRYSET_FANLEFT].empty());
     EXPECT_TRUE(msg_signals[COOLINGRASPBERRYSET_PUMPRIGHT].empty());

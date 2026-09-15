@@ -323,13 +323,14 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[1], string_size, STEERINGWHEELBUTTONSTATUS_PTT);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
-            if (fields_size < 4)
+            if (fields_size < 5)
                 return 1;
 
-            snprintf(v[0], string_size, COOLINGSTEERINGWHEELSET_FANRIGHT);
-            snprintf(v[1], string_size, COOLINGSTEERINGWHEELSET_FANLEFT);
-            snprintf(v[2], string_size, COOLINGSTEERINGWHEELSET_PUMPRIGHT);
-            snprintf(v[3], string_size, COOLINGSTEERINGWHEELSET_PUMPLEFT);
+            snprintf(v[0], string_size, COOLINGSTEERINGWHEELSET_MODEAUTO);
+            snprintf(v[1], string_size, COOLINGSTEERINGWHEELSET_FANRIGHT);
+            snprintf(v[2], string_size, COOLINGSTEERINGWHEELSET_FANLEFT);
+            snprintf(v[3], string_size, COOLINGSTEERINGWHEELSET_PUMPRIGHT);
+            snprintf(v[4], string_size, COOLINGSTEERINGWHEELSET_PUMPLEFT);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
             if (fields_size < 1)
@@ -595,13 +596,14 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[3], string_size, MOTORTORQUE_TORQUERR);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
-            if (fields_size < 4)
+            if (fields_size < 5)
                 return 1;
 
-            snprintf(v[0], string_size, COOLINGECUSET_FANRIGHT);
-            snprintf(v[1], string_size, COOLINGECUSET_FANLEFT);
-            snprintf(v[2], string_size, COOLINGECUSET_PUMPRIGHT);
-            snprintf(v[3], string_size, COOLINGECUSET_PUMPLEFT);
+            snprintf(v[0], string_size, COOLINGECUSET_MODEAUTO);
+            snprintf(v[1], string_size, COOLINGECUSET_FANRIGHT);
+            snprintf(v[2], string_size, COOLINGECUSET_FANLEFT);
+            snprintf(v[3], string_size, COOLINGECUSET_PUMPRIGHT);
+            snprintf(v[4], string_size, COOLINGECUSET_PUMPLEFT);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
             if (fields_size < 1)
@@ -737,13 +739,14 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[2], string_size, CONTROLSLIBCANVERSIONINFO_DIRTY);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
-            if (fields_size < 4)
+            if (fields_size < 5)
                 return 1;
 
-            snprintf(v[0], string_size, COOLINGRASPBERRYSET_FANRIGHT);
-            snprintf(v[1], string_size, COOLINGRASPBERRYSET_FANLEFT);
-            snprintf(v[2], string_size, COOLINGRASPBERRYSET_PUMPRIGHT);
-            snprintf(v[3], string_size, COOLINGRASPBERRYSET_PUMPLEFT);
+            snprintf(v[0], string_size, COOLINGRASPBERRYSET_MODEAUTO);
+            snprintf(v[1], string_size, COOLINGRASPBERRYSET_FANRIGHT);
+            snprintf(v[2], string_size, COOLINGRASPBERRYSET_FANLEFT);
+            snprintf(v[3], string_size, COOLINGRASPBERRYSET_PUMPRIGHT);
+            snprintf(v[4], string_size, COOLINGRASPBERRYSET_PUMPLEFT);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
             if (fields_size < 1)
@@ -3266,21 +3269,26 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET: {
             union CanPrimaryMessages tmp;
+            uint8_t r_modeauto;
             float r_fanright;
             float r_fanleft;
             float r_pumpright;
             float r_pumpleft;
 
             sscanf(s,
+                   "%" SCNu8 ","
                    "%f,"
                    "%f,"
                    "%f,"
                    "%f,",
+                   &r_modeauto,
                    &r_fanright,
                    &r_fanleft,
                    &r_pumpright,
                    &r_pumpleft);
 
+            tmp.coolingsteeringwheelset.modeauto =
+                (uint8_t)r_modeauto;
             tmp.coolingsteeringwheelset.fanright =
                 (float)r_fanright;
             tmp.coolingsteeringwheelset.fanleft =
@@ -4031,21 +4039,26 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET: {
             union CanPrimaryMessages tmp;
+            uint8_t r_modeauto;
             float r_fanright;
             float r_fanleft;
             float r_pumpright;
             float r_pumpleft;
 
             sscanf(s,
+                   "%" SCNu8 ","
                    "%f,"
                    "%f,"
                    "%f,"
                    "%f,",
+                   &r_modeauto,
                    &r_fanright,
                    &r_fanleft,
                    &r_pumpright,
                    &r_pumpleft);
 
+            tmp.coolingecuset.modeauto =
+                (uint8_t)r_modeauto;
             tmp.coolingecuset.fanright =
                 (float)r_fanright;
             tmp.coolingecuset.fanleft =
@@ -4418,21 +4431,26 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET: {
             union CanPrimaryMessages tmp;
+            uint8_t r_modeauto;
             float r_fanright;
             float r_fanleft;
             float r_pumpright;
             float r_pumpleft;
 
             sscanf(s,
+                   "%" SCNu8 ","
                    "%f,"
                    "%f,"
                    "%f,"
                    "%f,",
+                   &r_modeauto,
                    &r_fanright,
                    &r_fanleft,
                    &r_pumpright,
                    &r_pumpleft);
 
+            tmp.coolingraspberryset.modeauto =
+                (uint8_t)r_modeauto;
             tmp.coolingraspberryset.fanright =
                 (float)r_fanright;
             tmp.coolingraspberryset.fanleft =
@@ -9952,7 +9970,7 @@ int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
             return 2;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
-            return 4;
+            return 5;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
             return 1;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
@@ -10022,7 +10040,7 @@ int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
             return 4;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
-            return 4;
+            return 5;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
             return 1;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
@@ -10060,7 +10078,7 @@ int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
             return 3;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
-            return 4;
+            return 5;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
             return 1;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
@@ -10504,13 +10522,14 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[1] = e_primary_uint8_t;
             return 2;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
-            if (fields_types_size < 4)
+            if (fields_types_size < 5)
                 return 0;
-            fields_types[0] = e_primary_float;
+            fields_types[0] = e_primary_uint8_t;
             fields_types[1] = e_primary_float;
             fields_types[2] = e_primary_float;
             fields_types[3] = e_primary_float;
-            return 4;
+            fields_types[4] = e_primary_float;
+            return 5;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
             if (fields_types_size < 1)
                 return 0;
@@ -10741,13 +10760,14 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[3] = e_primary_float;
             return 4;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
-            if (fields_types_size < 4)
+            if (fields_types_size < 5)
                 return 0;
-            fields_types[0] = e_primary_float;
+            fields_types[0] = e_primary_uint8_t;
             fields_types[1] = e_primary_float;
             fields_types[2] = e_primary_float;
             fields_types[3] = e_primary_float;
-            return 4;
+            fields_types[4] = e_primary_float;
+            return 5;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
             if (fields_types_size < 1)
                 return 0;
@@ -10864,13 +10884,14 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[2] = e_primary_uint8_t;
             return 3;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
-            if (fields_types_size < 4)
+            if (fields_types_size < 5)
                 return 0;
-            fields_types[0] = e_primary_float;
+            fields_types[0] = e_primary_uint8_t;
             fields_types[1] = e_primary_float;
             fields_types[2] = e_primary_float;
             fields_types[3] = e_primary_float;
-            return 4;
+            fields_types[4] = e_primary_float;
+            return 5;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
             if (fields_types_size < 1)
                 return 0;
@@ -16432,6 +16453,8 @@ int primary_coolingsteeringwheelset_to_string(struct CanPrimaryCoolingsteeringwh
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
+        "%" PRIu8 ""
+        ","
         "%f"
         ""
         ","
@@ -16448,6 +16471,7 @@ int primary_coolingsteeringwheelset_to_string(struct CanPrimaryCoolingsteeringwh
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
+        message.modeauto,
         message.fanright,
         message.fanleft,
         message.pumpright,
@@ -16464,6 +16488,8 @@ int primary_coolingsteeringwheelset_to_string_file(struct CanPrimaryCoolingsteer
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
+        "%" PRIu8 ""
+        ","
         "%f"
         ""
         ","
@@ -16480,6 +16506,7 @@ int primary_coolingsteeringwheelset_to_string_file(struct CanPrimaryCoolingsteer
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
+        message.modeauto,
         message.fanright,
         message.fanleft,
         message.pumpright,
@@ -16497,6 +16524,8 @@ int primary_coolingsteeringwheelset_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
+        "modeauto"
+        ","
         "fanright"
         ","
         "fanleft"
@@ -16517,6 +16546,8 @@ int primary_coolingsteeringwheelset_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
+        "modeauto"
+        ","
         "fanright"
         ","
         "fanleft"
@@ -19442,6 +19473,8 @@ int primary_coolingecuset_to_string(struct CanPrimaryCoolingecuset message, char
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
+        "%" PRIu8 ""
+        ","
         "%f"
         ""
         ","
@@ -19458,6 +19491,7 @@ int primary_coolingecuset_to_string(struct CanPrimaryCoolingecuset message, char
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
+        message.modeauto,
         message.fanright,
         message.fanleft,
         message.pumpright,
@@ -19474,6 +19508,8 @@ int primary_coolingecuset_to_string_file(struct CanPrimaryCoolingecuset message,
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
+        "%" PRIu8 ""
+        ","
         "%f"
         ""
         ","
@@ -19490,6 +19526,7 @@ int primary_coolingecuset_to_string_file(struct CanPrimaryCoolingecuset message,
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
+        message.modeauto,
         message.fanright,
         message.fanleft,
         message.pumpright,
@@ -19507,6 +19544,8 @@ int primary_coolingecuset_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
+        "modeauto"
+        ","
         "fanright"
         ","
         "fanleft"
@@ -19527,6 +19566,8 @@ int primary_coolingecuset_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
+        "modeauto"
+        ","
         "fanright"
         ","
         "fanleft"
@@ -21008,6 +21049,8 @@ int primary_coolingraspberryset_to_string(struct CanPrimaryCoolingraspberryset m
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
+        "%" PRIu8 ""
+        ","
         "%f"
         ""
         ","
@@ -21024,6 +21067,7 @@ int primary_coolingraspberryset_to_string(struct CanPrimaryCoolingraspberryset m
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
+        message.modeauto,
         message.fanright,
         message.fanleft,
         message.pumpright,
@@ -21040,6 +21084,8 @@ int primary_coolingraspberryset_to_string_file(struct CanPrimaryCoolingraspberry
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
+        "%" PRIu8 ""
+        ","
         "%f"
         ""
         ","
@@ -21056,6 +21102,7 @@ int primary_coolingraspberryset_to_string_file(struct CanPrimaryCoolingraspberry
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
+        message.modeauto,
         message.fanright,
         message.fanleft,
         message.pumpright,
@@ -21073,6 +21120,8 @@ int primary_coolingraspberryset_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
+        "modeauto"
+        ","
         "fanright"
         ","
         "fanleft"
@@ -21093,6 +21142,8 @@ int primary_coolingraspberryset_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
+        "modeauto"
+        ","
         "fanright"
         ","
         "fanleft"

@@ -7062,6 +7062,15 @@ struct CAN_PACKING CanPrimarySteeringwheelbuttonstatus {
 struct CAN_PACKING CanPrimaryCoolingsteeringwheelset {
 
     /*!
+ * \brief modeAuto
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t modeauto;
+
+    /*!
  * \brief fanRight
  *
  * \details None [U]
@@ -8320,6 +8329,15 @@ struct CAN_PACKING CanPrimaryMotortorque {
 struct CAN_PACKING CanPrimaryCoolingecuset {
 
     /*!
+ * \brief modeAuto
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t modeauto;
+
+    /*!
  * \brief fanRight
  *
  * \details None [U]
@@ -8950,6 +8968,15 @@ struct CAN_PACKING CanPrimaryControlslibcanversioninfo {
  * All signal values are as on the CAN bus.
  */
 struct CAN_PACKING CanPrimaryCoolingraspberryset {
+
+    /*!
+ * \brief modeAuto
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t modeauto;
 
     /*!
  * \brief fanRight

@@ -882,6 +882,15 @@
       ],
       "signals": [
         {
+          "name": "modeAuto",
+          "min": 0,
+          "max": 1,
+          "scale": 1,
+          "unit": "bool",
+          "type": "bool",
+          "attributes": []
+        },
+        {
           "name": "fanRight",
           "min": 0,
           "max": 1,

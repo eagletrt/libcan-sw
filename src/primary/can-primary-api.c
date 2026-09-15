@@ -15692,13 +15692,13 @@ int can_primary_api_serialize_from_id(
             uint8_t pumpleft = prv_coolingsteeringwheelset_pumpleft_encode(data->coolingsteeringwheelset.pumpleft);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_left_shift_u8(fanright, 0U, 0x7fU);
-            dst_p[0] |= int_pack_left_shift_u8(fanleft, 7U, 0x80U);
-            dst_p[1] |= int_pack_right_shift_u8(fanleft, 1U, 0x3fU);
-            dst_p[1] |= int_pack_left_shift_u8(pumpright, 6U, 0xc0U);
-            dst_p[2] |= int_pack_right_shift_u8(pumpright, 2U, 0x1fU);
-            dst_p[2] |= int_pack_left_shift_u8(pumpleft, 5U, 0xe0U);
-            dst_p[3] |= int_pack_right_shift_u8(pumpleft, 3U, 0x0fU);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->coolingsteeringwheelset.modeauto, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[0] |= int_pack_left_shift_u8(fanright, 1U, 0xfeU);
+            dst_p[1] |= int_pack_left_shift_u8(fanleft, 0U, 0x7fU);
+            dst_p[1] |= int_pack_left_shift_u8(pumpright, 7U, 0x80U);
+            dst_p[2] |= int_pack_right_shift_u8(pumpright, 1U, 0x3fU);
+            dst_p[2] |= int_pack_left_shift_u8(pumpleft, 6U, 0xc0U);
+            dst_p[3] |= int_pack_right_shift_u8(pumpleft, 2U, 0x1fU);
             return can_primary_byte_size_coolingsteeringwheelset;
         }
 
@@ -16154,13 +16154,13 @@ int can_primary_api_serialize_from_id(
             uint8_t pumpleft = prv_coolingecuset_pumpleft_encode(data->coolingecuset.pumpleft);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_left_shift_u8(fanright, 0U, 0x7fU);
-            dst_p[0] |= int_pack_left_shift_u8(fanleft, 7U, 0x80U);
-            dst_p[1] |= int_pack_right_shift_u8(fanleft, 1U, 0x3fU);
-            dst_p[1] |= int_pack_left_shift_u8(pumpright, 6U, 0xc0U);
-            dst_p[2] |= int_pack_right_shift_u8(pumpright, 2U, 0x1fU);
-            dst_p[2] |= int_pack_left_shift_u8(pumpleft, 5U, 0xe0U);
-            dst_p[3] |= int_pack_right_shift_u8(pumpleft, 3U, 0x0fU);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->coolingecuset.modeauto, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[0] |= int_pack_left_shift_u8(fanright, 1U, 0xfeU);
+            dst_p[1] |= int_pack_left_shift_u8(fanleft, 0U, 0x7fU);
+            dst_p[1] |= int_pack_left_shift_u8(pumpright, 7U, 0x80U);
+            dst_p[2] |= int_pack_right_shift_u8(pumpright, 1U, 0x3fU);
+            dst_p[2] |= int_pack_left_shift_u8(pumpleft, 6U, 0xc0U);
+            dst_p[3] |= int_pack_right_shift_u8(pumpleft, 2U, 0x1fU);
             return can_primary_byte_size_coolingecuset;
         }
 
@@ -16392,13 +16392,13 @@ int can_primary_api_serialize_from_id(
             uint8_t pumpleft = prv_coolingraspberryset_pumpleft_encode(data->coolingraspberryset.pumpleft);
 
             memset(dst_p, 0, 4);
-            dst_p[0] |= int_pack_left_shift_u8(fanright, 0U, 0x7fU);
-            dst_p[0] |= int_pack_left_shift_u8(fanleft, 7U, 0x80U);
-            dst_p[1] |= int_pack_right_shift_u8(fanleft, 1U, 0x3fU);
-            dst_p[1] |= int_pack_left_shift_u8(pumpright, 6U, 0xc0U);
-            dst_p[2] |= int_pack_right_shift_u8(pumpright, 2U, 0x1fU);
-            dst_p[2] |= int_pack_left_shift_u8(pumpleft, 5U, 0xe0U);
-            dst_p[3] |= int_pack_right_shift_u8(pumpleft, 3U, 0x0fU);
+            dst_p[0] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->coolingraspberryset.modeauto, (uint8_t)(1)), 0u, 0x01U);
+            dst_p[0] |= int_pack_left_shift_u8(fanright, 1U, 0xfeU);
+            dst_p[1] |= int_pack_left_shift_u8(fanleft, 0U, 0x7fU);
+            dst_p[1] |= int_pack_left_shift_u8(pumpright, 7U, 0x80U);
+            dst_p[2] |= int_pack_right_shift_u8(pumpright, 1U, 0x3fU);
+            dst_p[2] |= int_pack_left_shift_u8(pumpleft, 6U, 0xc0U);
+            dst_p[3] |= int_pack_right_shift_u8(pumpleft, 2U, 0x1fU);
             return can_primary_byte_size_coolingraspberryset;
         }
 
@@ -20090,20 +20090,20 @@ int can_primary_api_deserialize_from_id(
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET: {
+            dst_p->coolingsteeringwheelset.modeauto = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
             uint8_t fanright_raw = {};
-            fanright_raw |= int_unpack_right_shift_u8(data[0], 0U, 0x7fU);
+            fanright_raw |= int_unpack_right_shift_u8(data[0], 1U, 0xfeU);
             dst_p->coolingsteeringwheelset.fanright = prv_coolingsteeringwheelset_fanright_decode(fanright_raw);
             uint8_t fanleft_raw = {};
-            fanleft_raw |= int_unpack_right_shift_u8(data[0], 7U, 0x80U);
-            fanleft_raw |= int_unpack_left_shift_u8(data[1], 1U, 0x3fU);
+            fanleft_raw |= int_unpack_right_shift_u8(data[1], 0U, 0x7fU);
             dst_p->coolingsteeringwheelset.fanleft = prv_coolingsteeringwheelset_fanleft_decode(fanleft_raw);
             uint8_t pumpright_raw = {};
-            pumpright_raw |= int_unpack_right_shift_u8(data[1], 6U, 0xc0U);
-            pumpright_raw |= int_unpack_left_shift_u8(data[2], 2U, 0x1fU);
+            pumpright_raw |= int_unpack_right_shift_u8(data[1], 7U, 0x80U);
+            pumpright_raw |= int_unpack_left_shift_u8(data[2], 1U, 0x3fU);
             dst_p->coolingsteeringwheelset.pumpright = prv_coolingsteeringwheelset_pumpright_decode(pumpright_raw);
             uint8_t pumpleft_raw = {};
-            pumpleft_raw |= int_unpack_right_shift_u8(data[2], 5U, 0xe0U);
-            pumpleft_raw |= int_unpack_left_shift_u8(data[3], 3U, 0x0fU);
+            pumpleft_raw |= int_unpack_right_shift_u8(data[2], 6U, 0xc0U);
+            pumpleft_raw |= int_unpack_left_shift_u8(data[3], 2U, 0x1fU);
             dst_p->coolingsteeringwheelset.pumpleft = prv_coolingsteeringwheelset_pumpleft_decode(pumpleft_raw);
 #ifdef LIBCAN_TIMESTAMP
             dst_p->coolingsteeringwheelset.timestamp = timestamp;
@@ -20592,20 +20592,20 @@ int can_primary_api_deserialize_from_id(
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET: {
+            dst_p->coolingecuset.modeauto = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
             uint8_t fanright_raw = {};
-            fanright_raw |= int_unpack_right_shift_u8(data[0], 0U, 0x7fU);
+            fanright_raw |= int_unpack_right_shift_u8(data[0], 1U, 0xfeU);
             dst_p->coolingecuset.fanright = prv_coolingecuset_fanright_decode(fanright_raw);
             uint8_t fanleft_raw = {};
-            fanleft_raw |= int_unpack_right_shift_u8(data[0], 7U, 0x80U);
-            fanleft_raw |= int_unpack_left_shift_u8(data[1], 1U, 0x3fU);
+            fanleft_raw |= int_unpack_right_shift_u8(data[1], 0U, 0x7fU);
             dst_p->coolingecuset.fanleft = prv_coolingecuset_fanleft_decode(fanleft_raw);
             uint8_t pumpright_raw = {};
-            pumpright_raw |= int_unpack_right_shift_u8(data[1], 6U, 0xc0U);
-            pumpright_raw |= int_unpack_left_shift_u8(data[2], 2U, 0x1fU);
+            pumpright_raw |= int_unpack_right_shift_u8(data[1], 7U, 0x80U);
+            pumpright_raw |= int_unpack_left_shift_u8(data[2], 1U, 0x3fU);
             dst_p->coolingecuset.pumpright = prv_coolingecuset_pumpright_decode(pumpright_raw);
             uint8_t pumpleft_raw = {};
-            pumpleft_raw |= int_unpack_right_shift_u8(data[2], 5U, 0xe0U);
-            pumpleft_raw |= int_unpack_left_shift_u8(data[3], 3U, 0x0fU);
+            pumpleft_raw |= int_unpack_right_shift_u8(data[2], 6U, 0xc0U);
+            pumpleft_raw |= int_unpack_left_shift_u8(data[3], 2U, 0x1fU);
             dst_p->coolingecuset.pumpleft = prv_coolingecuset_pumpleft_decode(pumpleft_raw);
 #ifdef LIBCAN_TIMESTAMP
             dst_p->coolingecuset.timestamp = timestamp;
@@ -20846,20 +20846,20 @@ int can_primary_api_deserialize_from_id(
             return 0;
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET: {
+            dst_p->coolingraspberryset.modeauto = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
             uint8_t fanright_raw = {};
-            fanright_raw |= int_unpack_right_shift_u8(data[0], 0U, 0x7fU);
+            fanright_raw |= int_unpack_right_shift_u8(data[0], 1U, 0xfeU);
             dst_p->coolingraspberryset.fanright = prv_coolingraspberryset_fanright_decode(fanright_raw);
             uint8_t fanleft_raw = {};
-            fanleft_raw |= int_unpack_right_shift_u8(data[0], 7U, 0x80U);
-            fanleft_raw |= int_unpack_left_shift_u8(data[1], 1U, 0x3fU);
+            fanleft_raw |= int_unpack_right_shift_u8(data[1], 0U, 0x7fU);
             dst_p->coolingraspberryset.fanleft = prv_coolingraspberryset_fanleft_decode(fanleft_raw);
             uint8_t pumpright_raw = {};
-            pumpright_raw |= int_unpack_right_shift_u8(data[1], 6U, 0xc0U);
-            pumpright_raw |= int_unpack_left_shift_u8(data[2], 2U, 0x1fU);
+            pumpright_raw |= int_unpack_right_shift_u8(data[1], 7U, 0x80U);
+            pumpright_raw |= int_unpack_left_shift_u8(data[2], 1U, 0x3fU);
             dst_p->coolingraspberryset.pumpright = prv_coolingraspberryset_pumpright_decode(pumpright_raw);
             uint8_t pumpleft_raw = {};
-            pumpleft_raw |= int_unpack_right_shift_u8(data[2], 5U, 0xe0U);
-            pumpleft_raw |= int_unpack_left_shift_u8(data[3], 3U, 0x0fU);
+            pumpleft_raw |= int_unpack_right_shift_u8(data[2], 6U, 0xc0U);
+            pumpleft_raw |= int_unpack_left_shift_u8(data[3], 2U, 0x1fU);
             dst_p->coolingraspberryset.pumpleft = prv_coolingraspberryset_pumpleft_decode(pumpleft_raw);
 #ifdef LIBCAN_TIMESTAMP
             dst_p->coolingraspberryset.timestamp = timestamp;

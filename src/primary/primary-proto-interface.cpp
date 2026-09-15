@@ -452,6 +452,7 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET: {
             primary::primary_coolingsteeringwheelset *proto_msg = pack->add_coolingsteeringwheelset();
+            proto_msg->set_modeauto(messages->coolingsteeringwheelset.modeauto);
             proto_msg->set_fanright(messages->coolingsteeringwheelset.fanright);
             proto_msg->set_fanleft(messages->coolingsteeringwheelset.fanleft);
             proto_msg->set_pumpright(messages->coolingsteeringwheelset.pumpright);
@@ -829,6 +830,7 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET: {
             primary::primary_coolingecuset *proto_msg = pack->add_coolingecuset();
+            proto_msg->set_modeauto(messages->coolingecuset.modeauto);
             proto_msg->set_fanright(messages->coolingecuset.fanright);
             proto_msg->set_fanleft(messages->coolingecuset.fanleft);
             proto_msg->set_pumpright(messages->coolingecuset.pumpright);
@@ -1028,6 +1030,7 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET: {
             primary::primary_coolingraspberryset *proto_msg = pack->add_coolingraspberryset();
+            proto_msg->set_modeauto(messages->coolingraspberryset.modeauto);
             proto_msg->set_fanright(messages->coolingraspberryset.fanright);
             proto_msg->set_fanleft(messages->coolingraspberryset.fanleft);
             proto_msg->set_pumpright(messages->coolingraspberryset.pumpright);

@@ -497,11 +497,12 @@ message primary_steeringwheelbuttonstatus {
 }
 
 message primary_coolingsteeringwheelset {
-    float fanRight = 1;
-    float fanLeft = 2;
-    float pumpRight = 3;
-    float pumpLeft = 4;
-    uint64 inner_timestamp = 5;
+    bool modeAuto = 1;
+    float fanRight = 2;
+    float fanLeft = 3;
+    float pumpRight = 4;
+    float pumpLeft = 5;
+    uint64 inner_timestamp = 6;
 }
 
 message primary_coolingfsm {
@@ -734,11 +735,12 @@ message primary_motortorque {
 }
 
 message primary_coolingecuset {
-    float fanRight = 1;
-    float fanLeft = 2;
-    float pumpRight = 3;
-    float pumpLeft = 4;
-    uint64 inner_timestamp = 5;
+    bool modeAuto = 1;
+    float fanRight = 2;
+    float fanLeft = 3;
+    float pumpRight = 4;
+    float pumpLeft = 5;
+    uint64 inner_timestamp = 6;
 }
 
 message primary_telemetryfsm {
@@ -857,11 +859,12 @@ message primary_controlslibcanversioninfo {
 }
 
 message primary_coolingraspberryset {
-    float fanRight = 1;
-    float fanLeft = 2;
-    float pumpRight = 3;
-    float pumpLeft = 4;
-    uint64 inner_timestamp = 5;
+    bool modeAuto = 1;
+    float fanRight = 2;
+    float fanLeft = 3;
+    float pumpRight = 4;
+    float pumpLeft = 5;
+    uint64 inner_timestamp = 6;
 }
 
 message primary_pedalsfsm {

@@ -243,10 +243,11 @@ BO_ 1 SteeringWheelButtonStatus: 1 SteeringWheel
  SG_ ptt : 1|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
 BO_ 820 CoolingSteeringWheelSet: 4 SteeringWheel
- SG_ fanRight : 0|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
- SG_ fanLeft : 7|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
- SG_ pumpRight : 14|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
- SG_ pumpLeft : 21|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
+ SG_ modeAuto : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ fanRight : 1|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
+ SG_ fanLeft : 8|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
+ SG_ pumpRight : 15|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
+ SG_ pumpLeft : 22|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
 
 BO_ 1241 CoolingFsm: 1 Cooling
  SG_ status : 0|2@1+ (1,0) [0|0] "enum"  Vector__XXX
@@ -410,10 +411,11 @@ BO_ 1254 MotorTorque: 8 Ecu
  SG_ torqueRR : 48|16@1+ (0.00390625,-128) [-128|127.99609375] "Nm"  Vector__XXX
 
 BO_ 821 CoolingEcuSet: 4 Ecu
- SG_ fanRight : 0|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
- SG_ fanLeft : 7|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
- SG_ pumpRight : 14|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
- SG_ pumpLeft : 21|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
+ SG_ modeAuto : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ fanRight : 1|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
+ SG_ fanLeft : 8|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
+ SG_ pumpRight : 15|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
+ SG_ pumpLeft : 22|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
 
 BO_ 1255 TelemetryFsm: 1 Raspberry
  SG_ status : 0|3@1+ (1,0) [0|0] "enum"  SteeringWheel
@@ -495,10 +497,11 @@ BO_ 1676 ControlsLibcanVersionInfo: 8 Raspberry
  SG_ dirty : 60|1@1+ (1,0) [0|1] "bool"  Vector__XXX
 
 BO_ 824 CoolingRaspberrySet: 4 Raspberry
- SG_ fanRight : 0|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
- SG_ fanLeft : 7|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
- SG_ pumpRight : 14|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
- SG_ pumpLeft : 21|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
+ SG_ modeAuto : 0|1@1+ (1,0) [0|1] "bool"  Vector__XXX
+ SG_ fanRight : 1|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
+ SG_ fanLeft : 8|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
+ SG_ pumpRight : 15|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
+ SG_ pumpLeft : 22|7@1+ (0.01,0) [0|1] "U"  Vector__XXX
 
 BO_ 1265 PedalsFsm: 1 Pedals
  SG_ status : 0|2@1+ (1,0) [0|0] "enum"  Vector__XXX
@@ -1794,6 +1797,8 @@ BA_ "SignalType" SG_ 1 ptt "bool";
 BA_ "StandardName" SG_ 1 tson "Kraken_SteeringWheelTsonButton_status_bool";
 BA_ "SignalTypeName" SG_ 1 tson "bool";
 BA_ "SignalType" SG_ 1 tson "bool";
+BA_ "SignalTypeName" SG_ 820 modeAuto "bool";
+BA_ "SignalType" SG_ 820 modeAuto "bool";
 BA_ "StandardName" SG_ 1241 status "Kraken_CoolingFsm_status_enum";
 BA_ "SignalTypeName" SG_ 1241 status "CoolingStatus";
 BA_ "SignalType" SG_ 1241 status "enum";
@@ -1917,6 +1922,8 @@ BA_ "StandardName" SG_ 1254 torqueRR "Powertrain_WheelRR_torque_Nm";
 BA_ "StandardName" SG_ 1254 torqueRL "Powertrain_WheelRL_torque_Nm";
 BA_ "StandardName" SG_ 1254 torqueFR "Powertrain_WheelFR_torque_Nm";
 BA_ "StandardName" SG_ 1254 torqueFL "Powertrain_WheelFL_torque_Nm";
+BA_ "SignalTypeName" SG_ 821 modeAuto "bool";
+BA_ "SignalType" SG_ 821 modeAuto "bool";
 BA_ "StandardName" SG_ 1255 status "Telemetry_Fsm_status_enum";
 BA_ "SignalTypeName" SG_ 1255 status "TelemetryStatus";
 BA_ "SignalType" SG_ 1255 status "enum";
@@ -1974,6 +1981,8 @@ BA_ "SignalTypeName" SG_ 1676 dirty "bool";
 BA_ "SignalType" SG_ 1676 dirty "bool";
 BA_ "StandardName" SG_ 1676 commitHash "Kraken_ControlsVersionLibcan_commitHash_U";
 BA_ "StandardName" SG_ 1676 generationTime "Kraken_ControlsVersionLibcan_generationTime_s";
+BA_ "SignalTypeName" SG_ 824 modeAuto "bool";
+BA_ "SignalType" SG_ 824 modeAuto "bool";
 BA_ "StandardName" SG_ 1265 status "Kraken_PedalsFsm_status_enum";
 BA_ "SignalTypeName" SG_ 1265 status "PedalsStatus";
 BA_ "SignalType" SG_ 1265 status "enum";

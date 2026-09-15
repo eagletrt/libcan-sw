@@ -855,6 +855,7 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
+            parseFunc(COOLINGSTEERINGWHEELSET, COOLINGSTEERINGWHEELSET_MODEAUTO, static_cast<double>(currentMessage.modeauto()));
             parseFunc(COOLINGSTEERINGWHEELSET, COOLINGSTEERINGWHEELSET_FANRIGHT, static_cast<double>(currentMessage.fanright()));
             parseFunc(COOLINGSTEERINGWHEELSET, COOLINGSTEERINGWHEELSET_FANLEFT, static_cast<double>(currentMessage.fanleft()));
             parseFunc(COOLINGSTEERINGWHEELSET, COOLINGSTEERINGWHEELSET_PUMPRIGHT, static_cast<double>(currentMessage.pumpright()));
@@ -1592,6 +1593,7 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
+            parseFunc(COOLINGECUSET, COOLINGECUSET_MODEAUTO, static_cast<double>(currentMessage.modeauto()));
             parseFunc(COOLINGECUSET, COOLINGECUSET_FANRIGHT, static_cast<double>(currentMessage.fanright()));
             parseFunc(COOLINGECUSET, COOLINGECUSET_FANLEFT, static_cast<double>(currentMessage.fanleft()));
             parseFunc(COOLINGECUSET, COOLINGECUSET_PUMPRIGHT, static_cast<double>(currentMessage.pumpright()));
@@ -1983,6 +1985,7 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
+            parseFunc(COOLINGRASPBERRYSET, COOLINGRASPBERRYSET_MODEAUTO, static_cast<double>(currentMessage.modeauto()));
             parseFunc(COOLINGRASPBERRYSET, COOLINGRASPBERRYSET_FANRIGHT, static_cast<double>(currentMessage.fanright()));
             parseFunc(COOLINGRASPBERRYSET, COOLINGRASPBERRYSET_FANLEFT, static_cast<double>(currentMessage.fanleft()));
             parseFunc(COOLINGRASPBERRYSET, COOLINGRASPBERRYSET_PUMPRIGHT, static_cast<double>(currentMessage.pumpright()));
