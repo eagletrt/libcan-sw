@@ -149,7 +149,10 @@
 #define PRIMARY_DRIVERACTION_REPEAT_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_STEERINGWHEELBUTTONSTATUS_TSON_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_STEERINGWHEELBUTTONSTATUS_PTT_MIN (PRIMARY_UINT8_ZERO)
-#define PRIMARY_COOLINGCONTROLMODE_MODE_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_COOLINGSTEERINGWHEELSET_FANRIGHT_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_COOLINGSTEERINGWHEELSET_FANLEFT_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_COOLINGSTEERINGWHEELSET_PUMPLEFT_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_COOLINGFSM_STATUS_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_COOLINGVERSION_MAJOR_MIN (PRIMARY_UINT16_ZERO)
 #define PRIMARY_COOLINGVERSION_MINOR_MIN (PRIMARY_UINT16_ZERO)
@@ -243,6 +246,10 @@
 #define PRIMARY_MOTORTORQUE_TORQUEFR_MIN (-128.0f)
 #define PRIMARY_MOTORTORQUE_TORQUERL_MIN (-128.0f)
 #define PRIMARY_MOTORTORQUE_TORQUERR_MIN (-128.0f)
+#define PRIMARY_COOLINGECUSET_FANRIGHT_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_COOLINGECUSET_FANLEFT_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_COOLINGECUSET_PUMPRIGHT_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_COOLINGECUSET_PUMPLEFT_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_TELEMETRYFSM_STATUS_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_TELEMETRYVERSION_MAJOR_MIN (PRIMARY_UINT16_ZERO)
 #define PRIMARY_TELEMETRYVERSION_MINOR_MIN (PRIMARY_UINT16_ZERO)
@@ -270,9 +277,10 @@
 #define PRIMARY_LAPS_TOTALTIME_MIN (PRIMARY_UINT16_ZERO)
 #define PRIMARY_CURVILINEARCOORDINATES_S_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_CURVILINEARCOORDINATES_N_MIN (-25.0f)
-#define PRIMARY_RASPBERRYBALANCINGSET_START_MIN (PRIMARY_UINT8_ZERO)
-#define PRIMARY_RASPBERRYBALANCINGSET_TARGET_MIN (2.0f)
-#define PRIMARY_RASPBERRYBALANCINGSET_THRESHOLD_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_RASPBERRYTSACBALANCINGSET_START_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_RASPBERRYTSACBALANCINGSET_THRESHOLD_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_RASPBERRYLVACBALANCINGSET_START_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_RASPBERRYLVACBALANCINGSET_THRESHOLD_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_CONTROLSVERSION_MAJOR_MIN (PRIMARY_UINT16_ZERO)
 #define PRIMARY_CONTROLSVERSION_MINOR_MIN (PRIMARY_UINT16_ZERO)
 #define PRIMARY_CONTROLSVERSION_PATCH_MIN (PRIMARY_UINT16_ZERO)
@@ -285,6 +293,10 @@
 #define PRIMARY_CONTROLSLIBCANVERSIONINFO_GENERATIONTIME_MIN (PRIMARY_UINT32_ZERO)
 #define PRIMARY_CONTROLSLIBCANVERSIONINFO_COMMITHASH_MIN (PRIMARY_UINT32_ZERO)
 #define PRIMARY_CONTROLSLIBCANVERSIONINFO_DIRTY_MIN (PRIMARY_UINT8_ZERO)
+#define PRIMARY_COOLINGRASPBERRYSET_FANRIGHT_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_COOLINGRASPBERRYSET_FANLEFT_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_COOLINGRASPBERRYSET_PUMPRIGHT_MIN (PRIMARY_FLOAT_ZERO)
+#define PRIMARY_COOLINGRASPBERRYSET_PUMPLEFT_MIN (PRIMARY_FLOAT_ZERO)
 #define PRIMARY_PEDALSFSM_STATUS_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_PEDALSVERSION_MAJOR_MIN (PRIMARY_UINT16_ZERO)
 #define PRIMARY_PEDALSVERSION_MINOR_MIN (PRIMARY_UINT16_ZERO)
@@ -4957,14 +4969,14 @@ TEST(TestCanPrimarySteeringwheelbuttonstatus, CheckTimestampDownsampled) {
     delete messages;
 }
 
-TEST(TestCanPrimaryCoolingcontrolmode, CheckSerializeDeserialize) {
+TEST(TestCanPrimaryCoolingsteeringwheelset, CheckSerializeDeserialize) {
     network_enums net_enums;
     network_signals net_signals;
     network_strings net_strings;
 
-    message_enums &msg_enums = net_enums[COOLINGCONTROLMODE];
-    message_signals &msg_signals = net_signals[COOLINGCONTROLMODE];
-    message_strings &msg_strings = net_strings[COOLINGCONTROLMODE];
+    message_enums &msg_enums = net_enums[COOLINGSTEERINGWHEELSET];
+    message_signals &msg_signals = net_signals[COOLINGSTEERINGWHEELSET];
+    message_strings &msg_strings = net_strings[COOLINGSTEERINGWHEELSET];
 
     DummyCircularBuffer circular_buffer{
         net_enums,
@@ -4976,32 +4988,37 @@ TEST(TestCanPrimaryCoolingcontrolmode, CheckSerializeDeserialize) {
 
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
-    messages->coolingcontrolmode.mode = PRIMARY_COOLINGCONTROLMODE_MODE_MIN;
-    messages->coolingcontrolmode.timestamp = 0;
+    messages->coolingsteeringwheelset.fanright = PRIMARY_COOLINGSTEERINGWHEELSET_FANRIGHT_MIN;
+    messages->coolingsteeringwheelset.fanleft = PRIMARY_COOLINGSTEERINGWHEELSET_FANLEFT_MIN;
+    messages->coolingsteeringwheelset.pumpright = PRIMARY_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MIN;
+    messages->coolingsteeringwheelset.pumpleft = PRIMARY_COOLINGSTEERINGWHEELSET_PUMPLEFT_MIN;
+    messages->coolingsteeringwheelset.timestamp = 0;
 
-    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE, &primary_pack, messages);
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
-    std::string str_mode = msg_strings[COOLINGCONTROLMODE_MODE].back();
-    uint8_t mode = msg_enums[COOLINGCONTROLMODE_MODE].back();
-
-    primary_coolingcontrolmode_mode_enum_to_string((CanPrimaryCoolingcontrolmodeMode)(messages->coolingcontrolmode.mode), buffer);
-    EXPECT_STREQ(str_mode.c_str(), buffer);
-    EXPECT_EQ(messages->coolingcontrolmode.mode, mode);
+    float fanright = msg_signals[COOLINGSTEERINGWHEELSET_FANRIGHT].back();
+    EXPECT_EQ(messages->coolingsteeringwheelset.fanright, fanright);
+    float fanleft = msg_signals[COOLINGSTEERINGWHEELSET_FANLEFT].back();
+    EXPECT_EQ(messages->coolingsteeringwheelset.fanleft, fanleft);
+    float pumpright = msg_signals[COOLINGSTEERINGWHEELSET_PUMPRIGHT].back();
+    EXPECT_EQ(messages->coolingsteeringwheelset.pumpright, pumpright);
+    float pumpleft = msg_signals[COOLINGSTEERINGWHEELSET_PUMPLEFT].back();
+    EXPECT_EQ(messages->coolingsteeringwheelset.pumpleft, pumpleft);
 
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
-    EXPECT_EQ(messages->coolingcontrolmode.timestamp, timestamp);
+    EXPECT_EQ(messages->coolingsteeringwheelset.timestamp, timestamp);
 
     delete messages;
 }
 
-TEST(TestCanPrimaryCoolingcontrolmode, CheckTimestampDownsampled) {
+TEST(TestCanPrimaryCoolingsteeringwheelset, CheckTimestampDownsampled) {
     network_enums net_enums;
     network_signals net_signals;
     network_strings net_strings;
 
-    message_enums &msg_enums = net_enums[COOLINGCONTROLMODE];
-    message_signals &msg_signals = net_signals[COOLINGCONTROLMODE];
-    message_strings &msg_strings = net_strings[COOLINGCONTROLMODE];
+    message_enums &msg_enums = net_enums[COOLINGSTEERINGWHEELSET];
+    message_signals &msg_signals = net_signals[COOLINGSTEERINGWHEELSET];
+    message_strings &msg_strings = net_strings[COOLINGSTEERINGWHEELSET];
 
     DummyCircularBuffer circular_buffer{
         net_enums,
@@ -5013,244 +5030,20 @@ TEST(TestCanPrimaryCoolingcontrolmode, CheckTimestampDownsampled) {
 
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
-    messages->coolingcontrolmode.mode = PRIMARY_COOLINGCONTROLMODE_MODE_MIN;
-    messages->coolingcontrolmode.timestamp = 0;
+    messages->coolingsteeringwheelset.fanright = PRIMARY_COOLINGSTEERINGWHEELSET_FANRIGHT_MIN;
+    messages->coolingsteeringwheelset.fanleft = PRIMARY_COOLINGSTEERINGWHEELSET_FANLEFT_MIN;
+    messages->coolingsteeringwheelset.pumpright = PRIMARY_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MIN;
+    messages->coolingsteeringwheelset.pumpleft = PRIMARY_COOLINGSTEERINGWHEELSET_PUMPLEFT_MIN;
+    messages->coolingsteeringwheelset.timestamp = 0;
 
-    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE, &primary_pack, messages);
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
 
-    EXPECT_TRUE(msg_enums[COOLINGCONTROLMODE_MODE].empty());
-    EXPECT_TRUE(msg_strings[COOLINGCONTROLMODE_MODE].empty());
+    EXPECT_TRUE(msg_signals[COOLINGSTEERINGWHEELSET_FANRIGHT].empty());
+    EXPECT_TRUE(msg_signals[COOLINGSTEERINGWHEELSET_FANLEFT].empty());
+    EXPECT_TRUE(msg_signals[COOLINGSTEERINGWHEELSET_PUMPRIGHT].empty());
+    EXPECT_TRUE(msg_signals[COOLINGSTEERINGWHEELSET_PUMPLEFT].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
-
-    delete messages;
-}
-
-TEST(TestCanPrimaryCoolingcontrolmode, TestCanPrimaryCoolingcontrolmodeModeVal0) {
-    network_enums net_enums;
-    network_signals net_signals;
-    network_strings net_strings;
-
-    message_enums &msg_enums = net_enums[COOLINGCONTROLMODE];
-    message_signals &msg_signals = net_signals[COOLINGCONTROLMODE];
-    message_strings &msg_strings = net_strings[COOLINGCONTROLMODE];
-
-    DummyCircularBuffer circular_buffer{
-        net_enums,
-        net_signals,
-        net_strings
-    };
-
-    char buffer[1024];
-
-    CanPrimaryMessages *messages = new CanPrimaryMessages();
-    primary::Pack primary_pack;
-
-    messages->coolingcontrolmode.mode = CAN_PRIMARY_COOLINGCONTROLMODE_MODE_AUTO;
-    messages->coolingcontrolmode.timestamp = 0;
-
-    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE, &primary_pack, messages);
-    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
-
-    std::string str_mode = msg_strings[COOLINGCONTROLMODE_MODE].back();
-
-    uint8_t mode = msg_enums[COOLINGCONTROLMODE_MODE].back();
-    uint64_t timestamp = msg_signals[TIMESTAMP].back();
-
-    primary_coolingcontrolmode_mode_enum_to_string((CanPrimaryCoolingcontrolmodeMode)(messages->coolingcontrolmode.mode), buffer);
-    EXPECT_STREQ(str_mode.c_str(), buffer);
-    EXPECT_EQ(messages->coolingcontrolmode.mode, mode);
-    EXPECT_EQ(messages->coolingcontrolmode.timestamp, timestamp);
-
-    delete messages;
-}
-TEST(TestCanPrimaryCoolingcontrolmode, TestCanPrimaryCoolingcontrolmodeModeVal1) {
-    network_enums net_enums;
-    network_signals net_signals;
-    network_strings net_strings;
-
-    message_enums &msg_enums = net_enums[COOLINGCONTROLMODE];
-    message_signals &msg_signals = net_signals[COOLINGCONTROLMODE];
-    message_strings &msg_strings = net_strings[COOLINGCONTROLMODE];
-
-    DummyCircularBuffer circular_buffer{
-        net_enums,
-        net_signals,
-        net_strings
-    };
-
-    char buffer[1024];
-
-    CanPrimaryMessages *messages = new CanPrimaryMessages();
-    primary::Pack primary_pack;
-
-    messages->coolingcontrolmode.mode = CAN_PRIMARY_COOLINGCONTROLMODE_MODE_MODE_0;
-    messages->coolingcontrolmode.timestamp = 0;
-
-    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE, &primary_pack, messages);
-    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
-
-    std::string str_mode = msg_strings[COOLINGCONTROLMODE_MODE].back();
-
-    uint8_t mode = msg_enums[COOLINGCONTROLMODE_MODE].back();
-    uint64_t timestamp = msg_signals[TIMESTAMP].back();
-
-    primary_coolingcontrolmode_mode_enum_to_string((CanPrimaryCoolingcontrolmodeMode)(messages->coolingcontrolmode.mode), buffer);
-    EXPECT_STREQ(str_mode.c_str(), buffer);
-    EXPECT_EQ(messages->coolingcontrolmode.mode, mode);
-    EXPECT_EQ(messages->coolingcontrolmode.timestamp, timestamp);
-
-    delete messages;
-}
-TEST(TestCanPrimaryCoolingcontrolmode, TestCanPrimaryCoolingcontrolmodeModeVal2) {
-    network_enums net_enums;
-    network_signals net_signals;
-    network_strings net_strings;
-
-    message_enums &msg_enums = net_enums[COOLINGCONTROLMODE];
-    message_signals &msg_signals = net_signals[COOLINGCONTROLMODE];
-    message_strings &msg_strings = net_strings[COOLINGCONTROLMODE];
-
-    DummyCircularBuffer circular_buffer{
-        net_enums,
-        net_signals,
-        net_strings
-    };
-
-    char buffer[1024];
-
-    CanPrimaryMessages *messages = new CanPrimaryMessages();
-    primary::Pack primary_pack;
-
-    messages->coolingcontrolmode.mode = CAN_PRIMARY_COOLINGCONTROLMODE_MODE_MODE_1;
-    messages->coolingcontrolmode.timestamp = 0;
-
-    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE, &primary_pack, messages);
-    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
-
-    std::string str_mode = msg_strings[COOLINGCONTROLMODE_MODE].back();
-
-    uint8_t mode = msg_enums[COOLINGCONTROLMODE_MODE].back();
-    uint64_t timestamp = msg_signals[TIMESTAMP].back();
-
-    primary_coolingcontrolmode_mode_enum_to_string((CanPrimaryCoolingcontrolmodeMode)(messages->coolingcontrolmode.mode), buffer);
-    EXPECT_STREQ(str_mode.c_str(), buffer);
-    EXPECT_EQ(messages->coolingcontrolmode.mode, mode);
-    EXPECT_EQ(messages->coolingcontrolmode.timestamp, timestamp);
-
-    delete messages;
-}
-TEST(TestCanPrimaryCoolingcontrolmode, TestCanPrimaryCoolingcontrolmodeModeVal3) {
-    network_enums net_enums;
-    network_signals net_signals;
-    network_strings net_strings;
-
-    message_enums &msg_enums = net_enums[COOLINGCONTROLMODE];
-    message_signals &msg_signals = net_signals[COOLINGCONTROLMODE];
-    message_strings &msg_strings = net_strings[COOLINGCONTROLMODE];
-
-    DummyCircularBuffer circular_buffer{
-        net_enums,
-        net_signals,
-        net_strings
-    };
-
-    char buffer[1024];
-
-    CanPrimaryMessages *messages = new CanPrimaryMessages();
-    primary::Pack primary_pack;
-
-    messages->coolingcontrolmode.mode = CAN_PRIMARY_COOLINGCONTROLMODE_MODE_MODE_2;
-    messages->coolingcontrolmode.timestamp = 0;
-
-    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE, &primary_pack, messages);
-    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
-
-    std::string str_mode = msg_strings[COOLINGCONTROLMODE_MODE].back();
-
-    uint8_t mode = msg_enums[COOLINGCONTROLMODE_MODE].back();
-    uint64_t timestamp = msg_signals[TIMESTAMP].back();
-
-    primary_coolingcontrolmode_mode_enum_to_string((CanPrimaryCoolingcontrolmodeMode)(messages->coolingcontrolmode.mode), buffer);
-    EXPECT_STREQ(str_mode.c_str(), buffer);
-    EXPECT_EQ(messages->coolingcontrolmode.mode, mode);
-    EXPECT_EQ(messages->coolingcontrolmode.timestamp, timestamp);
-
-    delete messages;
-}
-TEST(TestCanPrimaryCoolingcontrolmode, TestCanPrimaryCoolingcontrolmodeModeVal4) {
-    network_enums net_enums;
-    network_signals net_signals;
-    network_strings net_strings;
-
-    message_enums &msg_enums = net_enums[COOLINGCONTROLMODE];
-    message_signals &msg_signals = net_signals[COOLINGCONTROLMODE];
-    message_strings &msg_strings = net_strings[COOLINGCONTROLMODE];
-
-    DummyCircularBuffer circular_buffer{
-        net_enums,
-        net_signals,
-        net_strings
-    };
-
-    char buffer[1024];
-
-    CanPrimaryMessages *messages = new CanPrimaryMessages();
-    primary::Pack primary_pack;
-
-    messages->coolingcontrolmode.mode = CAN_PRIMARY_COOLINGCONTROLMODE_MODE_MODE_3;
-    messages->coolingcontrolmode.timestamp = 0;
-
-    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE, &primary_pack, messages);
-    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
-
-    std::string str_mode = msg_strings[COOLINGCONTROLMODE_MODE].back();
-
-    uint8_t mode = msg_enums[COOLINGCONTROLMODE_MODE].back();
-    uint64_t timestamp = msg_signals[TIMESTAMP].back();
-
-    primary_coolingcontrolmode_mode_enum_to_string((CanPrimaryCoolingcontrolmodeMode)(messages->coolingcontrolmode.mode), buffer);
-    EXPECT_STREQ(str_mode.c_str(), buffer);
-    EXPECT_EQ(messages->coolingcontrolmode.mode, mode);
-    EXPECT_EQ(messages->coolingcontrolmode.timestamp, timestamp);
-
-    delete messages;
-}
-TEST(TestCanPrimaryCoolingcontrolmode, TestCanPrimaryCoolingcontrolmodeModeVal5) {
-    network_enums net_enums;
-    network_signals net_signals;
-    network_strings net_strings;
-
-    message_enums &msg_enums = net_enums[COOLINGCONTROLMODE];
-    message_signals &msg_signals = net_signals[COOLINGCONTROLMODE];
-    message_strings &msg_strings = net_strings[COOLINGCONTROLMODE];
-
-    DummyCircularBuffer circular_buffer{
-        net_enums,
-        net_signals,
-        net_strings
-    };
-
-    char buffer[1024];
-
-    CanPrimaryMessages *messages = new CanPrimaryMessages();
-    primary::Pack primary_pack;
-
-    messages->coolingcontrolmode.mode = CAN_PRIMARY_COOLINGCONTROLMODE_MODE_MODE_4;
-    messages->coolingcontrolmode.timestamp = 0;
-
-    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE, &primary_pack, messages);
-    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
-
-    std::string str_mode = msg_strings[COOLINGCONTROLMODE_MODE].back();
-
-    uint8_t mode = msg_enums[COOLINGCONTROLMODE_MODE].back();
-    uint64_t timestamp = msg_signals[TIMESTAMP].back();
-
-    primary_coolingcontrolmode_mode_enum_to_string((CanPrimaryCoolingcontrolmodeMode)(messages->coolingcontrolmode.mode), buffer);
-    EXPECT_STREQ(str_mode.c_str(), buffer);
-    EXPECT_EQ(messages->coolingcontrolmode.mode, mode);
-    EXPECT_EQ(messages->coolingcontrolmode.timestamp, timestamp);
 
     delete messages;
 }
@@ -9733,6 +9526,85 @@ TEST(TestCanPrimaryMotortorque, CheckTimestampDownsampled) {
     delete messages;
 }
 
+TEST(TestCanPrimaryCoolingecuset, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGECUSET];
+    message_signals &msg_signals = net_signals[COOLINGECUSET];
+    message_strings &msg_strings = net_strings[COOLINGECUSET];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingecuset.fanright = PRIMARY_COOLINGECUSET_FANRIGHT_MIN;
+    messages->coolingecuset.fanleft = PRIMARY_COOLINGECUSET_FANLEFT_MIN;
+    messages->coolingecuset.pumpright = PRIMARY_COOLINGECUSET_PUMPRIGHT_MIN;
+    messages->coolingecuset.pumpleft = PRIMARY_COOLINGECUSET_PUMPLEFT_MIN;
+    messages->coolingecuset.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    float fanright = msg_signals[COOLINGECUSET_FANRIGHT].back();
+    EXPECT_EQ(messages->coolingecuset.fanright, fanright);
+    float fanleft = msg_signals[COOLINGECUSET_FANLEFT].back();
+    EXPECT_EQ(messages->coolingecuset.fanleft, fanleft);
+    float pumpright = msg_signals[COOLINGECUSET_PUMPRIGHT].back();
+    EXPECT_EQ(messages->coolingecuset.pumpright, pumpright);
+    float pumpleft = msg_signals[COOLINGECUSET_PUMPLEFT].back();
+    EXPECT_EQ(messages->coolingecuset.pumpleft, pumpleft);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->coolingecuset.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingecuset, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGECUSET];
+    message_signals &msg_signals = net_signals[COOLINGECUSET];
+    message_strings &msg_strings = net_strings[COOLINGECUSET];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingecuset.fanright = PRIMARY_COOLINGECUSET_FANRIGHT_MIN;
+    messages->coolingecuset.fanleft = PRIMARY_COOLINGECUSET_FANLEFT_MIN;
+    messages->coolingecuset.pumpright = PRIMARY_COOLINGECUSET_PUMPRIGHT_MIN;
+    messages->coolingecuset.pumpleft = PRIMARY_COOLINGECUSET_PUMPLEFT_MIN;
+    messages->coolingecuset.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[COOLINGECUSET_FANRIGHT].empty());
+    EXPECT_TRUE(msg_signals[COOLINGECUSET_FANLEFT].empty());
+    EXPECT_TRUE(msg_signals[COOLINGECUSET_PUMPRIGHT].empty());
+    EXPECT_TRUE(msg_signals[COOLINGECUSET_PUMPLEFT].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
 TEST(TestCanPrimaryTelemetryfsm, CheckSerializeDeserialize) {
     network_enums net_enums;
     network_signals net_signals;
@@ -10772,14 +10644,14 @@ TEST(TestCanPrimaryCurvilinearcoordinates, CheckTimestampDownsampled) {
     delete messages;
 }
 
-TEST(TestCanPrimaryRaspberrybalancingset, CheckSerializeDeserialize) {
+TEST(TestCanPrimaryRaspberrytsacbalancingset, CheckSerializeDeserialize) {
     network_enums net_enums;
     network_signals net_signals;
     network_strings net_strings;
 
-    message_enums &msg_enums = net_enums[RASPBERRYBALANCINGSET];
-    message_signals &msg_signals = net_signals[RASPBERRYBALANCINGSET];
-    message_strings &msg_strings = net_strings[RASPBERRYBALANCINGSET];
+    message_enums &msg_enums = net_enums[RASPBERRYTSACBALANCINGSET];
+    message_signals &msg_signals = net_signals[RASPBERRYTSACBALANCINGSET];
+    message_strings &msg_strings = net_strings[RASPBERRYTSACBALANCINGSET];
 
     DummyCircularBuffer circular_buffer{
         net_enums,
@@ -10791,34 +10663,31 @@ TEST(TestCanPrimaryRaspberrybalancingset, CheckSerializeDeserialize) {
 
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
-    messages->raspberrybalancingset.start = PRIMARY_RASPBERRYBALANCINGSET_START_MIN;
-    messages->raspberrybalancingset.target = PRIMARY_RASPBERRYBALANCINGSET_TARGET_MIN;
-    messages->raspberrybalancingset.threshold = PRIMARY_RASPBERRYBALANCINGSET_THRESHOLD_MIN;
-    messages->raspberrybalancingset.timestamp = 0;
+    messages->raspberrytsacbalancingset.start = PRIMARY_RASPBERRYTSACBALANCINGSET_START_MIN;
+    messages->raspberrytsacbalancingset.threshold = PRIMARY_RASPBERRYTSACBALANCINGSET_THRESHOLD_MIN;
+    messages->raspberrytsacbalancingset.timestamp = 0;
 
-    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET, &primary_pack, messages);
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
-    uint8_t start = msg_signals[RASPBERRYBALANCINGSET_START].back();
-    EXPECT_EQ(messages->raspberrybalancingset.start, start);
-    float target = msg_signals[RASPBERRYBALANCINGSET_TARGET].back();
-    EXPECT_EQ(messages->raspberrybalancingset.target, target);
-    float threshold = msg_signals[RASPBERRYBALANCINGSET_THRESHOLD].back();
-    EXPECT_EQ(messages->raspberrybalancingset.threshold, threshold);
+    uint8_t start = msg_signals[RASPBERRYTSACBALANCINGSET_START].back();
+    EXPECT_EQ(messages->raspberrytsacbalancingset.start, start);
+    float threshold = msg_signals[RASPBERRYTSACBALANCINGSET_THRESHOLD].back();
+    EXPECT_EQ(messages->raspberrytsacbalancingset.threshold, threshold);
 
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
-    EXPECT_EQ(messages->raspberrybalancingset.timestamp, timestamp);
+    EXPECT_EQ(messages->raspberrytsacbalancingset.timestamp, timestamp);
 
     delete messages;
 }
 
-TEST(TestCanPrimaryRaspberrybalancingset, CheckTimestampDownsampled) {
+TEST(TestCanPrimaryRaspberrytsacbalancingset, CheckTimestampDownsampled) {
     network_enums net_enums;
     network_signals net_signals;
     network_strings net_strings;
 
-    message_enums &msg_enums = net_enums[RASPBERRYBALANCINGSET];
-    message_signals &msg_signals = net_signals[RASPBERRYBALANCINGSET];
-    message_strings &msg_strings = net_strings[RASPBERRYBALANCINGSET];
+    message_enums &msg_enums = net_enums[RASPBERRYTSACBALANCINGSET];
+    message_signals &msg_signals = net_signals[RASPBERRYTSACBALANCINGSET];
+    message_strings &msg_strings = net_strings[RASPBERRYTSACBALANCINGSET];
 
     DummyCircularBuffer circular_buffer{
         net_enums,
@@ -10830,17 +10699,84 @@ TEST(TestCanPrimaryRaspberrybalancingset, CheckTimestampDownsampled) {
 
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
-    messages->raspberrybalancingset.start = PRIMARY_RASPBERRYBALANCINGSET_START_MIN;
-    messages->raspberrybalancingset.target = PRIMARY_RASPBERRYBALANCINGSET_TARGET_MIN;
-    messages->raspberrybalancingset.threshold = PRIMARY_RASPBERRYBALANCINGSET_THRESHOLD_MIN;
-    messages->raspberrybalancingset.timestamp = 0;
+    messages->raspberrytsacbalancingset.start = PRIMARY_RASPBERRYTSACBALANCINGSET_START_MIN;
+    messages->raspberrytsacbalancingset.threshold = PRIMARY_RASPBERRYTSACBALANCINGSET_THRESHOLD_MIN;
+    messages->raspberrytsacbalancingset.timestamp = 0;
 
-    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET, &primary_pack, messages);
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
 
-    EXPECT_TRUE(msg_signals[RASPBERRYBALANCINGSET_START].empty());
-    EXPECT_TRUE(msg_signals[RASPBERRYBALANCINGSET_TARGET].empty());
-    EXPECT_TRUE(msg_signals[RASPBERRYBALANCINGSET_THRESHOLD].empty());
+    EXPECT_TRUE(msg_signals[RASPBERRYTSACBALANCINGSET_START].empty());
+    EXPECT_TRUE(msg_signals[RASPBERRYTSACBALANCINGSET_THRESHOLD].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryRaspberrylvacbalancingset, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[RASPBERRYLVACBALANCINGSET];
+    message_signals &msg_signals = net_signals[RASPBERRYLVACBALANCINGSET];
+    message_strings &msg_strings = net_strings[RASPBERRYLVACBALANCINGSET];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->raspberrylvacbalancingset.start = PRIMARY_RASPBERRYLVACBALANCINGSET_START_MIN;
+    messages->raspberrylvacbalancingset.threshold = PRIMARY_RASPBERRYLVACBALANCINGSET_THRESHOLD_MIN;
+    messages->raspberrylvacbalancingset.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint8_t start = msg_signals[RASPBERRYLVACBALANCINGSET_START].back();
+    EXPECT_EQ(messages->raspberrylvacbalancingset.start, start);
+    float threshold = msg_signals[RASPBERRYLVACBALANCINGSET_THRESHOLD].back();
+    EXPECT_EQ(messages->raspberrylvacbalancingset.threshold, threshold);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->raspberrylvacbalancingset.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryRaspberrylvacbalancingset, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[RASPBERRYLVACBALANCINGSET];
+    message_signals &msg_signals = net_signals[RASPBERRYLVACBALANCINGSET];
+    message_strings &msg_strings = net_strings[RASPBERRYLVACBALANCINGSET];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->raspberrylvacbalancingset.start = PRIMARY_RASPBERRYLVACBALANCINGSET_START_MIN;
+    messages->raspberrylvacbalancingset.threshold = PRIMARY_RASPBERRYLVACBALANCINGSET_THRESHOLD_MIN;
+    messages->raspberrylvacbalancingset.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[RASPBERRYLVACBALANCINGSET_START].empty());
+    EXPECT_TRUE(msg_signals[RASPBERRYLVACBALANCINGSET_THRESHOLD].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
 
     delete messages;
@@ -11137,6 +11073,85 @@ TEST(TestCanPrimaryControlslibcanversioninfo, CheckTimestampDownsampled) {
     EXPECT_TRUE(msg_signals[CONTROLSLIBCANVERSIONINFO_GENERATIONTIME].empty());
     EXPECT_TRUE(msg_signals[CONTROLSLIBCANVERSIONINFO_COMMITHASH].empty());
     EXPECT_TRUE(msg_signals[CONTROLSLIBCANVERSIONINFO_DIRTY].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingraspberryset, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGRASPBERRYSET];
+    message_signals &msg_signals = net_signals[COOLINGRASPBERRYSET];
+    message_strings &msg_strings = net_strings[COOLINGRASPBERRYSET];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingraspberryset.fanright = PRIMARY_COOLINGRASPBERRYSET_FANRIGHT_MIN;
+    messages->coolingraspberryset.fanleft = PRIMARY_COOLINGRASPBERRYSET_FANLEFT_MIN;
+    messages->coolingraspberryset.pumpright = PRIMARY_COOLINGRASPBERRYSET_PUMPRIGHT_MIN;
+    messages->coolingraspberryset.pumpleft = PRIMARY_COOLINGRASPBERRYSET_PUMPLEFT_MIN;
+    messages->coolingraspberryset.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    float fanright = msg_signals[COOLINGRASPBERRYSET_FANRIGHT].back();
+    EXPECT_EQ(messages->coolingraspberryset.fanright, fanright);
+    float fanleft = msg_signals[COOLINGRASPBERRYSET_FANLEFT].back();
+    EXPECT_EQ(messages->coolingraspberryset.fanleft, fanleft);
+    float pumpright = msg_signals[COOLINGRASPBERRYSET_PUMPRIGHT].back();
+    EXPECT_EQ(messages->coolingraspberryset.pumpright, pumpright);
+    float pumpleft = msg_signals[COOLINGRASPBERRYSET_PUMPLEFT].back();
+    EXPECT_EQ(messages->coolingraspberryset.pumpleft, pumpleft);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->coolingraspberryset.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingraspberryset, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGRASPBERRYSET];
+    message_signals &msg_signals = net_signals[COOLINGRASPBERRYSET];
+    message_strings &msg_strings = net_strings[COOLINGRASPBERRYSET];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingraspberryset.fanright = PRIMARY_COOLINGRASPBERRYSET_FANRIGHT_MIN;
+    messages->coolingraspberryset.fanleft = PRIMARY_COOLINGRASPBERRYSET_FANLEFT_MIN;
+    messages->coolingraspberryset.pumpright = PRIMARY_COOLINGRASPBERRYSET_PUMPRIGHT_MIN;
+    messages->coolingraspberryset.pumpleft = PRIMARY_COOLINGRASPBERRYSET_PUMPLEFT_MIN;
+    messages->coolingraspberryset.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[COOLINGRASPBERRYSET_FANRIGHT].empty());
+    EXPECT_TRUE(msg_signals[COOLINGRASPBERRYSET_FANLEFT].empty());
+    EXPECT_TRUE(msg_signals[COOLINGRASPBERRYSET_PUMPRIGHT].empty());
+    EXPECT_TRUE(msg_signals[COOLINGRASPBERRYSET_PUMPLEFT].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
 
     delete messages;

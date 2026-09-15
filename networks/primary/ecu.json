@@ -683,6 +683,51 @@
           ]
         }
       ]
+    },
+    {
+      "name": "CoolingEcuSet",
+      "priority": "action",
+      "sender": "Ecu",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 5000
+        }
+      ],
+      "signals": [
+        {
+          "name": "fanRight",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": []
+        },
+        {
+          "name": "fanLeft",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": []
+        },
+        {
+          "name": "pumpRight",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": []
+        },
+        {
+          "name": "pumpLeft",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": []
+        }
+      ]
     }
   ]
 }

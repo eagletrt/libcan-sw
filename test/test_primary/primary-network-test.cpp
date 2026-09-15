@@ -146,7 +146,10 @@
 #define PRIMARY_NETWORK_TEST_DRIVERACTION_REPEAT_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELBUTTONSTATUS_TSON_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELBUTTONSTATUS_PTT_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
-#define PRIMARY_NETWORK_TEST_COOLINGCONTROLMODE_MODE_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPLEFT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
 #define PRIMARY_NETWORK_TEST_COOLINGFSM_STATUS_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_COOLINGVERSION_MAJOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
 #define PRIMARY_NETWORK_TEST_COOLINGVERSION_MINOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
@@ -240,6 +243,10 @@
 #define PRIMARY_NETWORK_TEST_MOTORTORQUE_TORQUEFR_MIN (-128.0f)
 #define PRIMARY_NETWORK_TEST_MOTORTORQUE_TORQUERL_MIN (-128.0f)
 #define PRIMARY_NETWORK_TEST_MOTORTORQUE_TORQUERR_MIN (-128.0f)
+#define PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPLEFT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
 #define PRIMARY_NETWORK_TEST_TELEMETRYFSM_STATUS_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_TELEMETRYVERSION_MAJOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
 #define PRIMARY_NETWORK_TEST_TELEMETRYVERSION_MINOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
@@ -267,9 +274,10 @@
 #define PRIMARY_NETWORK_TEST_LAPS_TOTALTIME_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
 #define PRIMARY_NETWORK_TEST_CURVILINEARCOORDINATES_S_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
 #define PRIMARY_NETWORK_TEST_CURVILINEARCOORDINATES_N_MIN (-25.0f)
-#define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_START_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
-#define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_START_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_THRESHOLD_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_START_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_THRESHOLD_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
 #define PRIMARY_NETWORK_TEST_CONTROLSVERSION_MAJOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
 #define PRIMARY_NETWORK_TEST_CONTROLSVERSION_MINOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
 #define PRIMARY_NETWORK_TEST_CONTROLSVERSION_PATCH_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
@@ -282,6 +290,10 @@
 #define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_GENERATIONTIME_MIN (PRIMARY_NETWORK_TEST_UINT32_ZERO)
 #define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_COMMITHASH_MIN (PRIMARY_NETWORK_TEST_UINT32_ZERO)
 #define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_DIRTY_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
+#define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPLEFT_MIN (PRIMARY_NETWORK_TEST_FLOAT_ZERO)
 #define PRIMARY_NETWORK_TEST_PEDALSFSM_STATUS_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_PEDALSVERSION_MAJOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
 #define PRIMARY_NETWORK_TEST_PEDALSVERSION_MINOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
@@ -1346,7 +1358,10 @@
 #define PRIMARY_NETWORK_TEST_DRIVERACTION_REPEAT_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELBUTTONSTATUS_TSON_MAX (static_cast<uint8_t>(1))
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELBUTTONSTATUS_PTT_MAX (static_cast<uint8_t>(1))
-#define PRIMARY_NETWORK_TEST_COOLINGCONTROLMODE_MODE_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_MAX (1.0f)
+#define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_MAX (1.0f)
+#define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MAX (1.0f)
+#define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPLEFT_MAX (1.0f)
 #define PRIMARY_NETWORK_TEST_COOLINGFSM_STATUS_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_COOLINGVERSION_MAJOR_MAX (static_cast<uint16_t>(65535))
 #define PRIMARY_NETWORK_TEST_COOLINGVERSION_MINOR_MAX (static_cast<uint16_t>(65535))
@@ -1440,6 +1455,10 @@
 #define PRIMARY_NETWORK_TEST_MOTORTORQUE_TORQUEFR_MAX (127.99609375f)
 #define PRIMARY_NETWORK_TEST_MOTORTORQUE_TORQUERL_MAX (127.99609375f)
 #define PRIMARY_NETWORK_TEST_MOTORTORQUE_TORQUERR_MAX (127.99609375f)
+#define PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_MAX (1.0f)
+#define PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_MAX (1.0f)
+#define PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_MAX (1.0f)
+#define PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPLEFT_MAX (1.0f)
 #define PRIMARY_NETWORK_TEST_TELEMETRYFSM_STATUS_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_TELEMETRYVERSION_MAJOR_MAX (static_cast<uint16_t>(65535))
 #define PRIMARY_NETWORK_TEST_TELEMETRYVERSION_MINOR_MAX (static_cast<uint16_t>(65535))
@@ -1467,9 +1486,10 @@
 #define PRIMARY_NETWORK_TEST_LAPS_TOTALTIME_MAX (static_cast<uint16_t>(8191))
 #define PRIMARY_NETWORK_TEST_CURVILINEARCOORDINATES_S_MAX (2000.0f)
 #define PRIMARY_NETWORK_TEST_CURVILINEARCOORDINATES_N_MAX (25.0f)
-#define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_START_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
-#define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MAX (0.2f)
+#define PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_START_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_THRESHOLD_MAX (0.2f)
+#define PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_START_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
+#define PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_THRESHOLD_MAX (0.2f)
 #define PRIMARY_NETWORK_TEST_CONTROLSVERSION_MAJOR_MAX (static_cast<uint16_t>(65535))
 #define PRIMARY_NETWORK_TEST_CONTROLSVERSION_MINOR_MAX (static_cast<uint16_t>(65535))
 #define PRIMARY_NETWORK_TEST_CONTROLSVERSION_PATCH_MAX (static_cast<uint16_t>(65535))
@@ -1482,6 +1502,10 @@
 #define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_GENERATIONTIME_MAX (static_cast<uint32_t>(4294967295))
 #define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_COMMITHASH_MAX (static_cast<uint32_t>(268435455))
 #define PRIMARY_NETWORK_TEST_CONTROLSLIBCANVERSIONINFO_DIRTY_MAX (static_cast<uint8_t>(1))
+#define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_MAX (1.0f)
+#define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_MAX (1.0f)
+#define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_MAX (1.0f)
+#define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPLEFT_MAX (1.0f)
 #define PRIMARY_NETWORK_TEST_PEDALSFSM_STATUS_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_PEDALSVERSION_MAJOR_MAX (static_cast<uint16_t>(65535))
 #define PRIMARY_NETWORK_TEST_PEDALSVERSION_MINOR_MAX (static_cast<uint16_t>(65535))
@@ -2484,6 +2508,10 @@
 #define PRIMARY_NETWORK_TEST_CONTROLMAPSSET_POWER_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_CONTROLMAPSSET_TORQUEVECTORING_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_CONTROLMAPSSET_REGEN_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_TOLERANCE (0.0101f)
+#define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_TOLERANCE (0.0101f)
+#define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_TOLERANCE (0.0101f)
+#define PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPLEFT_TOLERANCE (0.0101f)
 #define PRIMARY_NETWORK_TEST_COOLINGMOTORTEMPERATURE_FRONTLEFT_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_COOLINGMOTORTEMPERATURE_FRONTRIGHT_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_COOLINGMOTORTEMPERATURE_REARLEFT_TOLERANCE (0.101f)
@@ -2520,6 +2548,10 @@
 #define PRIMARY_NETWORK_TEST_MOTORTORQUE_TORQUEFR_TOLERANCE (0.0039453125f)
 #define PRIMARY_NETWORK_TEST_MOTORTORQUE_TORQUERL_TOLERANCE (0.0039453125f)
 #define PRIMARY_NETWORK_TEST_MOTORTORQUE_TORQUERR_TOLERANCE (0.0039453125f)
+#define PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_TOLERANCE (0.0101f)
+#define PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_TOLERANCE (0.0101f)
+#define PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_TOLERANCE (0.0101f)
+#define PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPLEFT_TOLERANCE (0.0101f)
 #define PRIMARY_NETWORK_TEST_ESTIMATEDVEHICLEPOSITION_X_TOLERANCE (0.00101f)
 #define PRIMARY_NETWORK_TEST_ESTIMATEDVEHICLEPOSITION_Y_TOLERANCE (0.00101f)
 #define PRIMARY_NETWORK_TEST_ESTIMATEDVEHICLEPOSITION_PSI_TOLERANCE (1.0100000000000002e-05f)
@@ -2530,8 +2562,12 @@
 #define PRIMARY_NETWORK_TEST_LASTLAP_TIME_TOLERANCE (0.00101f)
 #define PRIMARY_NETWORK_TEST_CURVILINEARCOORDINATES_S_TOLERANCE (0.0101f)
 #define PRIMARY_NETWORK_TEST_CURVILINEARCOORDINATES_N_TOLERANCE (0.0101f)
-#define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_THRESHOLD_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_THRESHOLD_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_TOLERANCE (0.0101f)
+#define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_TOLERANCE (0.0101f)
+#define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_TOLERANCE (0.0101f)
+#define PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPLEFT_TOLERANCE (0.0101f)
 #define PRIMARY_NETWORK_TEST_PEDALSTHROTTLE_APPS1_TOLERANCE (0.0101f)
 #define PRIMARY_NETWORK_TEST_PEDALSTHROTTLE_APPS2_TOLERANCE (0.0101f)
 #define PRIMARY_NETWORK_TEST_PEDALSTHROTTLE_APPS3_TOLERANCE (0.0101f)
@@ -3203,8 +3239,8 @@ TEST(PrimaryNetworkTestIdIsValidTest,
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS)));
 }
 TEST(PrimaryNetworkTestIdIsValidTest,
-     CoolingcontrolmodeIdTest) {
-    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE)));
+     CoolingsteeringwheelsetIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET)));
 }
 TEST(PrimaryNetworkTestIdIsValidTest,
      CoolingfsmIdTest) {
@@ -3343,6 +3379,10 @@ TEST(PrimaryNetworkTestIdIsValidTest,
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE)));
 }
 TEST(PrimaryNetworkTestIdIsValidTest,
+     CoolingecusetIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
      TelemetryfsmIdTest) {
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM)));
 }
@@ -3391,8 +3431,12 @@ TEST(PrimaryNetworkTestIdIsValidTest,
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES)));
 }
 TEST(PrimaryNetworkTestIdIsValidTest,
-     RaspberrybalancingsetIdTest) {
-    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET)));
+     RaspberrytsacbalancingsetIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     RaspberrylvacbalancingsetIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET)));
 }
 TEST(PrimaryNetworkTestIdIsValidTest,
      ControlsversionIdTest) {
@@ -3409,6 +3453,10 @@ TEST(PrimaryNetworkTestIdIsValidTest,
 TEST(PrimaryNetworkTestIdIsValidTest,
      ControlslibcanversioninfoIdTest) {
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     CoolingraspberrysetIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET)));
 }
 TEST(PrimaryNetworkTestIdIsValidTest,
      PedalsfsmIdTest) {
@@ -3872,8 +3920,8 @@ TEST(PrimaryNetworkTestIndexIsValidTest,
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELBUTTONSTATUS));
 }
 TEST(PrimaryNetworkTestIndexIsValidTest,
-     CoolingcontrolmodeIndexTest) {
-    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE));
+     CoolingsteeringwheelsetIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_COOLINGSTEERINGWHEELSET));
 }
 TEST(PrimaryNetworkTestIndexIsValidTest,
      CoolingfsmIndexTest) {
@@ -4012,6 +4060,10 @@ TEST(PrimaryNetworkTestIndexIsValidTest,
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_MOTORTORQUE));
 }
 TEST(PrimaryNetworkTestIndexIsValidTest,
+     CoolingecusetIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
      TelemetryfsmIndexTest) {
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYFSM));
 }
@@ -4060,8 +4112,12 @@ TEST(PrimaryNetworkTestIndexIsValidTest,
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_CURVILINEARCOORDINATES));
 }
 TEST(PrimaryNetworkTestIndexIsValidTest,
-     RaspberrybalancingsetIndexTest) {
-    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET));
+     RaspberrytsacbalancingsetIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYTSACBALANCINGSET));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     RaspberrylvacbalancingsetIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYLVACBALANCINGSET));
 }
 TEST(PrimaryNetworkTestIndexIsValidTest,
      ControlsversionIndexTest) {
@@ -4078,6 +4134,10 @@ TEST(PrimaryNetworkTestIndexIsValidTest,
 TEST(PrimaryNetworkTestIndexIsValidTest,
      ControlslibcanversioninfoIndexTest) {
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     CoolingraspberrysetIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET));
 }
 TEST(PrimaryNetworkTestIndexIsValidTest,
      PedalsfsmIndexTest) {
@@ -4583,9 +4643,9 @@ TEST(PrimaryNetworkTestIndexFromIdTest,
               CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELBUTTONSTATUS);
 }
 TEST(PrimaryNetworkTestIndexFromIdTest,
-     CoolingcontrolmodeIdTest) {
-    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE)),
-              CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE);
+     CoolingsteeringwheelsetIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET)),
+              CAN_PRIMARY_MESSAGE_INDEX_COOLINGSTEERINGWHEELSET);
 }
 TEST(PrimaryNetworkTestIndexFromIdTest,
      CoolingfsmIdTest) {
@@ -4758,6 +4818,11 @@ TEST(PrimaryNetworkTestIndexFromIdTest,
               CAN_PRIMARY_MESSAGE_INDEX_MOTORTORQUE);
 }
 TEST(PrimaryNetworkTestIndexFromIdTest,
+     CoolingecusetIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET)),
+              CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
      TelemetryfsmIdTest) {
     EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM)),
               CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYFSM);
@@ -4818,9 +4883,14 @@ TEST(PrimaryNetworkTestIndexFromIdTest,
               CAN_PRIMARY_MESSAGE_INDEX_CURVILINEARCOORDINATES);
 }
 TEST(PrimaryNetworkTestIndexFromIdTest,
-     RaspberrybalancingsetIdTest) {
-    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET)),
-              CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET);
+     RaspberrytsacbalancingsetIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET)),
+              CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYTSACBALANCINGSET);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     RaspberrylvacbalancingsetIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET)),
+              CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYLVACBALANCINGSET);
 }
 TEST(PrimaryNetworkTestIndexFromIdTest,
      ControlsversionIdTest) {
@@ -4841,6 +4911,11 @@ TEST(PrimaryNetworkTestIndexFromIdTest,
      ControlslibcanversioninfoIdTest) {
     EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO)),
               CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     CoolingraspberrysetIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET)),
+              CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET);
 }
 TEST(PrimaryNetworkTestIndexFromIdTest,
      PedalsfsmIdTest) {
@@ -5419,9 +5494,9 @@ TEST(PrimaryNetworkTestIdFromIndexTest,
               CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS);
 }
 TEST(PrimaryNetworkTestIdFromIndexTest,
-     CoolingcontrolmodeIndexTest) {
-    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE),
-              CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE);
+     CoolingsteeringwheelsetIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGSTEERINGWHEELSET),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET);
 }
 TEST(PrimaryNetworkTestIdFromIndexTest,
      CoolingfsmIndexTest) {
@@ -5594,6 +5669,11 @@ TEST(PrimaryNetworkTestIdFromIndexTest,
               CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE);
 }
 TEST(PrimaryNetworkTestIdFromIndexTest,
+     CoolingecusetIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
      TelemetryfsmIndexTest) {
     EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYFSM),
               CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM);
@@ -5654,9 +5734,14 @@ TEST(PrimaryNetworkTestIdFromIndexTest,
               CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES);
 }
 TEST(PrimaryNetworkTestIdFromIndexTest,
-     RaspberrybalancingsetIndexTest) {
-    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET),
-              CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET);
+     RaspberrytsacbalancingsetIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYTSACBALANCINGSET),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     RaspberrylvacbalancingsetIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYLVACBALANCINGSET),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET);
 }
 TEST(PrimaryNetworkTestIdFromIndexTest,
      ControlsversionIndexTest) {
@@ -5677,6 +5762,11 @@ TEST(PrimaryNetworkTestIdFromIndexTest,
      ControlslibcanversioninfoIndexTest) {
     EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO),
               CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     CoolingraspberrysetIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET);
 }
 TEST(PrimaryNetworkTestIdFromIndexTest,
      PedalsfsmIndexTest) {
@@ -7576,6 +7666,78 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
                 PRIMARY_NETWORK_TEST_CONTROLMAPSSET_REGEN_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingsteeringwheelsetFanrightEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_coolingsteeringwheelset_fanright_decode(prv_coolingsteeringwheelset_fanright_encode(PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_MIN)),
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_MIN,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingsteeringwheelsetFanrightEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_coolingsteeringwheelset_fanright_decode(prv_coolingsteeringwheelset_fanright_encode(PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_MAX)),
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingsteeringwheelsetFanrightEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_coolingsteeringwheelset_fanright_decode(prv_coolingsteeringwheelset_fanright_encode(PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingsteeringwheelsetFanleftEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_coolingsteeringwheelset_fanleft_decode(prv_coolingsteeringwheelset_fanleft_encode(PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_MIN)),
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_MIN,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingsteeringwheelsetFanleftEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_coolingsteeringwheelset_fanleft_decode(prv_coolingsteeringwheelset_fanleft_encode(PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_MAX)),
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingsteeringwheelsetFanleftEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_coolingsteeringwheelset_fanleft_decode(prv_coolingsteeringwheelset_fanleft_encode(PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingsteeringwheelsetPumprightEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_coolingsteeringwheelset_pumpright_decode(prv_coolingsteeringwheelset_pumpright_encode(PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MIN)),
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MIN,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingsteeringwheelsetPumprightEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_coolingsteeringwheelset_pumpright_decode(prv_coolingsteeringwheelset_pumpright_encode(PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MAX)),
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingsteeringwheelsetPumprightEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_coolingsteeringwheelset_pumpright_decode(prv_coolingsteeringwheelset_pumpright_encode(PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingsteeringwheelsetPumpleftEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_coolingsteeringwheelset_pumpleft_decode(prv_coolingsteeringwheelset_pumpleft_encode(PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPLEFT_MIN)),
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPLEFT_MIN,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingsteeringwheelsetPumpleftEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_coolingsteeringwheelset_pumpleft_decode(prv_coolingsteeringwheelset_pumpleft_encode(PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPLEFT_MAX)),
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingsteeringwheelsetPumpleftEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_coolingsteeringwheelset_pumpleft_decode(prv_coolingsteeringwheelset_pumpleft_encode(PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPLEFT_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
      CoolingmotortemperatureFrontleftEncodeDecodeMinimumTest) {
     EXPECT_NEAR(prv_coolingmotortemperature_frontleft_decode(prv_coolingmotortemperature_frontleft_encode(PRIMARY_NETWORK_TEST_COOLINGMOTORTEMPERATURE_FRONTLEFT_MIN)),
                 PRIMARY_NETWORK_TEST_COOLINGMOTORTEMPERATURE_FRONTLEFT_MIN,
@@ -8476,6 +8638,78 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
                 PRIMARY_NETWORK_TEST_MOTORTORQUE_TORQUERR_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingecusetFanrightEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_coolingecuset_fanright_decode(prv_coolingecuset_fanright_encode(PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_MIN)),
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_MIN,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingecusetFanrightEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_coolingecuset_fanright_decode(prv_coolingecuset_fanright_encode(PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_MAX)),
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingecusetFanrightEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_coolingecuset_fanright_decode(prv_coolingecuset_fanright_encode(PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingecusetFanleftEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_coolingecuset_fanleft_decode(prv_coolingecuset_fanleft_encode(PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_MIN)),
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_MIN,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingecusetFanleftEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_coolingecuset_fanleft_decode(prv_coolingecuset_fanleft_encode(PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_MAX)),
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingecusetFanleftEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_coolingecuset_fanleft_decode(prv_coolingecuset_fanleft_encode(PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingecusetPumprightEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_coolingecuset_pumpright_decode(prv_coolingecuset_pumpright_encode(PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_MIN)),
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_MIN,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingecusetPumprightEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_coolingecuset_pumpright_decode(prv_coolingecuset_pumpright_encode(PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_MAX)),
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingecusetPumprightEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_coolingecuset_pumpright_decode(prv_coolingecuset_pumpright_encode(PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingecusetPumpleftEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_coolingecuset_pumpleft_decode(prv_coolingecuset_pumpleft_encode(PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPLEFT_MIN)),
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPLEFT_MIN,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingecusetPumpleftEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_coolingecuset_pumpleft_decode(prv_coolingecuset_pumpleft_encode(PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPLEFT_MAX)),
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingecusetPumpleftEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_coolingecuset_pumpleft_decode(prv_coolingecuset_pumpleft_encode(PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPLEFT_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
      EstimatedvehiclepositionXEncodeDecodeMinimumTest) {
     EXPECT_NEAR(prv_estimatedvehicleposition_x_decode(prv_estimatedvehicleposition_x_encode(PRIMARY_NETWORK_TEST_ESTIMATEDVEHICLEPOSITION_X_MIN)),
                 PRIMARY_NETWORK_TEST_ESTIMATEDVEHICLEPOSITION_X_MIN,
@@ -8716,52 +8950,112 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
                 PRIMARY_NETWORK_TEST_CURVILINEARCOORDINATES_N_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     RaspberrybalancingsetTargetEncodeDecodeMinimumTest) {
-    EXPECT_NEAR(prv_raspberrybalancingset_target_decode(prv_raspberrybalancingset_target_encode(PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MIN)),
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MIN,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_TOLERANCE);
+     RaspberrytsacbalancingsetThresholdEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_raspberrytsacbalancingset_threshold_decode(prv_raspberrytsacbalancingset_threshold_encode(PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_THRESHOLD_MIN)),
+                PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_THRESHOLD_MIN,
+                PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_THRESHOLD_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     RaspberrybalancingsetTargetEncodeDecodeMaximumTest) {
-    EXPECT_NEAR(prv_raspberrybalancingset_target_decode(prv_raspberrybalancingset_target_encode(PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MAX)),
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MAX,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_TOLERANCE);
+     RaspberrytsacbalancingsetThresholdEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_raspberrytsacbalancingset_threshold_decode(prv_raspberrytsacbalancingset_threshold_encode(PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_THRESHOLD_MAX)),
+                PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_THRESHOLD_MAX,
+                PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_THRESHOLD_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     RaspberrybalancingsetTargetEncodeDecodeUnderflowTest) {
-    EXPECT_NEAR(prv_raspberrybalancingset_target_decode(prv_raspberrybalancingset_target_encode(PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MIN - 0.005f)),
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MIN,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_TOLERANCE);
+     RaspberrytsacbalancingsetThresholdEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_raspberrytsacbalancingset_threshold_decode(prv_raspberrytsacbalancingset_threshold_encode(PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_THRESHOLD_MAX + 0.005f)),
+                PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_THRESHOLD_MAX,
+                PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_THRESHOLD_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     RaspberrybalancingsetTargetEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_raspberrybalancingset_target_decode(prv_raspberrybalancingset_target_encode(PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MAX + 0.005f)),
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MAX,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_TOLERANCE);
+     RaspberrylvacbalancingsetThresholdEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_raspberrylvacbalancingset_threshold_decode(prv_raspberrylvacbalancingset_threshold_encode(PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_THRESHOLD_MIN)),
+                PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_THRESHOLD_MIN,
+                PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_THRESHOLD_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     RaspberrybalancingsetTargetEncodeDecodeMiddleValueTest) {
-    EXPECT_NEAR(prv_raspberrybalancingset_target_decode(prv_raspberrybalancingset_target_encode(3.25f)),
-                3.25f,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_TOLERANCE);
+     RaspberrylvacbalancingsetThresholdEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_raspberrylvacbalancingset_threshold_decode(prv_raspberrylvacbalancingset_threshold_encode(PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_THRESHOLD_MAX)),
+                PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_THRESHOLD_MAX,
+                PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_THRESHOLD_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     RaspberrybalancingsetThresholdEncodeDecodeMinimumTest) {
-    EXPECT_NEAR(prv_raspberrybalancingset_threshold_decode(prv_raspberrybalancingset_threshold_encode(PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MIN)),
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MIN,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_TOLERANCE);
+     RaspberrylvacbalancingsetThresholdEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_raspberrylvacbalancingset_threshold_decode(prv_raspberrylvacbalancingset_threshold_encode(PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_THRESHOLD_MAX + 0.005f)),
+                PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_THRESHOLD_MAX,
+                PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_THRESHOLD_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     RaspberrybalancingsetThresholdEncodeDecodeMaximumTest) {
-    EXPECT_NEAR(prv_raspberrybalancingset_threshold_decode(prv_raspberrybalancingset_threshold_encode(PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MAX)),
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MAX,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_TOLERANCE);
+     CoolingraspberrysetFanrightEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_coolingraspberryset_fanright_decode(prv_coolingraspberryset_fanright_encode(PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_MIN)),
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_MIN,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     RaspberrybalancingsetThresholdEncodeDecodeOverflowTest) {
-    EXPECT_NEAR(prv_raspberrybalancingset_threshold_decode(prv_raspberrybalancingset_threshold_encode(PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MAX + 0.005f)),
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MAX,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_TOLERANCE);
+     CoolingraspberrysetFanrightEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_coolingraspberryset_fanright_decode(prv_coolingraspberryset_fanright_encode(PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_MAX)),
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingraspberrysetFanrightEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_coolingraspberryset_fanright_decode(prv_coolingraspberryset_fanright_encode(PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingraspberrysetFanleftEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_coolingraspberryset_fanleft_decode(prv_coolingraspberryset_fanleft_encode(PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_MIN)),
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_MIN,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingraspberrysetFanleftEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_coolingraspberryset_fanleft_decode(prv_coolingraspberryset_fanleft_encode(PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_MAX)),
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingraspberrysetFanleftEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_coolingraspberryset_fanleft_decode(prv_coolingraspberryset_fanleft_encode(PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingraspberrysetPumprightEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_coolingraspberryset_pumpright_decode(prv_coolingraspberryset_pumpright_encode(PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_MIN)),
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_MIN,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingraspberrysetPumprightEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_coolingraspberryset_pumpright_decode(prv_coolingraspberryset_pumpright_encode(PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_MAX)),
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingraspberrysetPumprightEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_coolingraspberryset_pumpright_decode(prv_coolingraspberryset_pumpright_encode(PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingraspberrysetPumpleftEncodeDecodeMinimumTest) {
+    EXPECT_NEAR(prv_coolingraspberryset_pumpleft_decode(prv_coolingraspberryset_pumpleft_encode(PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPLEFT_MIN)),
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPLEFT_MIN,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingraspberrysetPumpleftEncodeDecodeMaximumTest) {
+    EXPECT_NEAR(prv_coolingraspberryset_pumpleft_decode(prv_coolingraspberryset_pumpleft_encode(PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPLEFT_MAX)),
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPLEFT_TOLERANCE);
+}
+TEST(PrimaryNetworkTestEncodeDecodeTest,
+     CoolingraspberrysetPumpleftEncodeDecodeOverflowTest) {
+    EXPECT_NEAR(prv_coolingraspberryset_pumpleft_decode(prv_coolingraspberryset_pumpleft_encode(PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPLEFT_MAX + 0.01f)),
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPLEFT_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      PedalsthrottleApps1EncodeDecodeMinimumTest) {
@@ -27872,78 +28166,130 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     delete u1;
 }
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     CoolingcontrolmodeMinimum) {
+     CoolingsteeringwheelsetMinimum) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
-    u1->coolingcontrolmode.mode =
-        PRIMARY_NETWORK_TEST_COOLINGCONTROLMODE_MODE_MIN;
+    u1->coolingsteeringwheelset.fanright =
+        PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_MIN;
+    u1->coolingsteeringwheelset.fanleft =
+        PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_MIN;
+    u1->coolingsteeringwheelset.pumpright =
+        PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MIN;
+    u1->coolingsteeringwheelset.pumpleft =
+        PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPLEFT_MIN;
 
-    uint8_t *dst_p = new uint8_t[1];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, u1, dst_p);
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGSTEERINGWHEELSET, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, dst_p, u2);
-    EXPECT_EQ(u1->coolingcontrolmode.mode,
-              u2->coolingcontrolmode.mode);
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGSTEERINGWHEELSET, dst_p, u2);
+    EXPECT_NEAR(u1->coolingsteeringwheelset.fanright,
+                u2->coolingsteeringwheelset.fanright,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingsteeringwheelset.fanleft,
+                u2->coolingsteeringwheelset.fanleft,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingsteeringwheelset.pumpright,
+                u2->coolingsteeringwheelset.pumpright,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingsteeringwheelset.pumpleft,
+                u2->coolingsteeringwheelset.pumpleft,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPLEFT_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
     delete u1;
 }
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     CoolingcontrolmodeMaximum) {
+     CoolingsteeringwheelsetMaximum) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
-    u1->coolingcontrolmode.mode =
-        PRIMARY_NETWORK_TEST_COOLINGCONTROLMODE_MODE_MAX;
+    u1->coolingsteeringwheelset.fanright =
+        PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_MAX;
+    u1->coolingsteeringwheelset.fanleft =
+        PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_MAX;
+    u1->coolingsteeringwheelset.pumpright =
+        PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MAX;
+    u1->coolingsteeringwheelset.pumpleft =
+        PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPLEFT_MAX;
 
-    uint8_t *dst_p = new uint8_t[1];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, u1, dst_p);
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGSTEERINGWHEELSET, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, dst_p, u2);
-    EXPECT_EQ(u1->coolingcontrolmode.mode,
-              u2->coolingcontrolmode.mode);
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGSTEERINGWHEELSET, dst_p, u2);
+    EXPECT_NEAR(u1->coolingsteeringwheelset.fanright,
+                u2->coolingsteeringwheelset.fanright,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingsteeringwheelset.fanleft,
+                u2->coolingsteeringwheelset.fanleft,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingsteeringwheelset.pumpright,
+                u2->coolingsteeringwheelset.pumpright,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingsteeringwheelset.pumpleft,
+                u2->coolingsteeringwheelset.pumpleft,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPLEFT_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
     delete u1;
 }
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     CoolingcontrolmodeUnderflowTest) {
+     CoolingsteeringwheelsetUnderflowTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
 
-    uint8_t *dst_p = new uint8_t[1];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, u1, dst_p);
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGSTEERINGWHEELSET, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, dst_p, u2);
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGSTEERINGWHEELSET, dst_p, u2);
 
     delete u2;
     delete[] dst_p;
     delete u1;
 }
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     CoolingcontrolmodeOverflowTest) {
+     CoolingsteeringwheelsetOverflowTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->coolingsteeringwheelset.fanright =
+        PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_MAX + 0.01f;
+    u1->coolingsteeringwheelset.fanleft =
+        PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_MAX + 0.01f;
+    u1->coolingsteeringwheelset.pumpright =
+        PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MAX + 0.01f;
+    u1->coolingsteeringwheelset.pumpleft =
+        PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPLEFT_MAX + 0.01f;
 
-    uint8_t *dst_p = new uint8_t[1];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, u1, dst_p);
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGSTEERINGWHEELSET, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, dst_p, u2);
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGSTEERINGWHEELSET, dst_p, u2);
+    EXPECT_NEAR(u2->coolingsteeringwheelset.fanright,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANRIGHT_TOLERANCE);
+    EXPECT_NEAR(u2->coolingsteeringwheelset.fanleft,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_FANLEFT_TOLERANCE);
+    EXPECT_NEAR(u2->coolingsteeringwheelset.pumpright,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPRIGHT_TOLERANCE);
+    EXPECT_NEAR(u2->coolingsteeringwheelset.pumpleft,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGSTEERINGWHEELSET_PUMPLEFT_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
     delete u1;
 }
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     CoolingcontrolmodeMiddleValueTest) {
+     CoolingsteeringwheelsetMiddleValueTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
 
-    uint8_t *dst_p = new uint8_t[1];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, u1, dst_p);
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGSTEERINGWHEELSET, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE, dst_p, u2);
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGSTEERINGWHEELSET, dst_p, u2);
 
     delete u2;
     delete[] dst_p;
@@ -31537,6 +31883,136 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     delete u1;
 }
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingecusetMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->coolingecuset.fanright =
+        PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_MIN;
+    u1->coolingecuset.fanleft =
+        PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_MIN;
+    u1->coolingecuset.pumpright =
+        PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_MIN;
+    u1->coolingecuset.pumpleft =
+        PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPLEFT_MIN;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET, dst_p, u2);
+    EXPECT_NEAR(u1->coolingecuset.fanright,
+                u2->coolingecuset.fanright,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingecuset.fanleft,
+                u2->coolingecuset.fanleft,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingecuset.pumpright,
+                u2->coolingecuset.pumpright,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingecuset.pumpleft,
+                u2->coolingecuset.pumpleft,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPLEFT_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingecusetMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->coolingecuset.fanright =
+        PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_MAX;
+    u1->coolingecuset.fanleft =
+        PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_MAX;
+    u1->coolingecuset.pumpright =
+        PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_MAX;
+    u1->coolingecuset.pumpleft =
+        PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPLEFT_MAX;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET, dst_p, u2);
+    EXPECT_NEAR(u1->coolingecuset.fanright,
+                u2->coolingecuset.fanright,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingecuset.fanleft,
+                u2->coolingecuset.fanleft,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingecuset.pumpright,
+                u2->coolingecuset.pumpright,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingecuset.pumpleft,
+                u2->coolingecuset.pumpleft,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPLEFT_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingecusetUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingecusetOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->coolingecuset.fanright =
+        PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_MAX + 0.01f;
+    u1->coolingecuset.fanleft =
+        PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_MAX + 0.01f;
+    u1->coolingecuset.pumpright =
+        PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_MAX + 0.01f;
+    u1->coolingecuset.pumpleft =
+        PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPLEFT_MAX + 0.01f;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET, dst_p, u2);
+    EXPECT_NEAR(u2->coolingecuset.fanright,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANRIGHT_TOLERANCE);
+    EXPECT_NEAR(u2->coolingecuset.fanleft,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_FANLEFT_TOLERANCE);
+    EXPECT_NEAR(u2->coolingecuset.pumpright,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPRIGHT_TOLERANCE);
+    EXPECT_NEAR(u2->coolingecuset.pumpleft,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGECUSET_PUMPLEFT_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingecusetMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
      TelemetryfsmMinimum) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->telemetryfsm.status =
@@ -32708,117 +33184,186 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     delete u1;
 }
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     RaspberrybalancingsetMinimum) {
+     RaspberrytsacbalancingsetMinimum) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
-    u1->raspberrybalancingset.start =
-        PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_START_MIN;
-    u1->raspberrybalancingset.target =
-        PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MIN;
-    u1->raspberrybalancingset.threshold =
-        PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MIN;
+    u1->raspberrytsacbalancingset.start =
+        PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_START_MIN;
+    u1->raspberrytsacbalancingset.threshold =
+        PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_THRESHOLD_MIN;
 
-    uint8_t *dst_p = new uint8_t[2];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET, u1, dst_p);
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYTSACBALANCINGSET, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET, dst_p, u2);
-    EXPECT_EQ(u1->raspberrybalancingset.start,
-              u2->raspberrybalancingset.start);
-    EXPECT_NEAR(u1->raspberrybalancingset.target,
-                u2->raspberrybalancingset.target,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_TOLERANCE);
-    EXPECT_NEAR(u1->raspberrybalancingset.threshold,
-                u2->raspberrybalancingset.threshold,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_TOLERANCE);
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYTSACBALANCINGSET, dst_p, u2);
+    EXPECT_EQ(u1->raspberrytsacbalancingset.start,
+              u2->raspberrytsacbalancingset.start);
+    EXPECT_NEAR(u1->raspberrytsacbalancingset.threshold,
+                u2->raspberrytsacbalancingset.threshold,
+                PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_THRESHOLD_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
     delete u1;
 }
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     RaspberrybalancingsetMaximum) {
+     RaspberrytsacbalancingsetMaximum) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
-    u1->raspberrybalancingset.start =
-        PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_START_MAX;
-    u1->raspberrybalancingset.target =
-        PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MAX;
-    u1->raspberrybalancingset.threshold =
-        PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MAX;
+    u1->raspberrytsacbalancingset.start =
+        PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_START_MAX;
+    u1->raspberrytsacbalancingset.threshold =
+        PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_THRESHOLD_MAX;
 
-    uint8_t *dst_p = new uint8_t[2];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET, u1, dst_p);
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYTSACBALANCINGSET, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET, dst_p, u2);
-    EXPECT_EQ(u1->raspberrybalancingset.start,
-              u2->raspberrybalancingset.start);
-    EXPECT_NEAR(u1->raspberrybalancingset.target,
-                u2->raspberrybalancingset.target,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_TOLERANCE);
-    EXPECT_NEAR(u1->raspberrybalancingset.threshold,
-                u2->raspberrybalancingset.threshold,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_TOLERANCE);
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYTSACBALANCINGSET, dst_p, u2);
+    EXPECT_EQ(u1->raspberrytsacbalancingset.start,
+              u2->raspberrytsacbalancingset.start);
+    EXPECT_NEAR(u1->raspberrytsacbalancingset.threshold,
+                u2->raspberrytsacbalancingset.threshold,
+                PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_THRESHOLD_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
     delete u1;
 }
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     RaspberrybalancingsetUnderflowTest) {
+     RaspberrytsacbalancingsetUnderflowTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
-    u1->raspberrybalancingset.target =
-        PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MIN - 0.005f;
 
-    uint8_t *dst_p = new uint8_t[2];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET, u1, dst_p);
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYTSACBALANCINGSET, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET, dst_p, u2);
-    EXPECT_NEAR(u2->raspberrybalancingset.target,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MIN,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_TOLERANCE);
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYTSACBALANCINGSET, dst_p, u2);
 
     delete u2;
     delete[] dst_p;
     delete u1;
 }
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     RaspberrybalancingsetOverflowTest) {
+     RaspberrytsacbalancingsetOverflowTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
-    u1->raspberrybalancingset.target =
-        PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MAX + 0.005f;
-    u1->raspberrybalancingset.threshold =
-        PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MAX + 0.005f;
+    u1->raspberrytsacbalancingset.threshold =
+        PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_THRESHOLD_MAX + 0.005f;
 
-    uint8_t *dst_p = new uint8_t[2];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET, u1, dst_p);
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYTSACBALANCINGSET, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET, dst_p, u2);
-    EXPECT_NEAR(u2->raspberrybalancingset.target,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_MAX,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_TOLERANCE);
-    EXPECT_NEAR(u2->raspberrybalancingset.threshold,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_MAX,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_THRESHOLD_TOLERANCE);
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYTSACBALANCINGSET, dst_p, u2);
+    EXPECT_NEAR(u2->raspberrytsacbalancingset.threshold,
+                PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_THRESHOLD_MAX,
+                PRIMARY_NETWORK_TEST_RASPBERRYTSACBALANCINGSET_THRESHOLD_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
     delete u1;
 }
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
-     RaspberrybalancingsetMiddleValueTest) {
+     RaspberrytsacbalancingsetMiddleValueTest) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
-    u1->raspberrybalancingset.target = 3.25f;
 
-    uint8_t *dst_p = new uint8_t[2];
-    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET, u1, dst_p);
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYTSACBALANCINGSET, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
-    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET, dst_p, u2);
-    EXPECT_NEAR(u1->raspberrybalancingset.target,
-                u2->raspberrybalancingset.target,
-                PRIMARY_NETWORK_TEST_RASPBERRYBALANCINGSET_TARGET_TOLERANCE);
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYTSACBALANCINGSET, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     RaspberrylvacbalancingsetMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->raspberrylvacbalancingset.start =
+        PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_START_MIN;
+    u1->raspberrylvacbalancingset.threshold =
+        PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_THRESHOLD_MIN;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYLVACBALANCINGSET, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYLVACBALANCINGSET, dst_p, u2);
+    EXPECT_EQ(u1->raspberrylvacbalancingset.start,
+              u2->raspberrylvacbalancingset.start);
+    EXPECT_NEAR(u1->raspberrylvacbalancingset.threshold,
+                u2->raspberrylvacbalancingset.threshold,
+                PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_THRESHOLD_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     RaspberrylvacbalancingsetMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->raspberrylvacbalancingset.start =
+        PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_START_MAX;
+    u1->raspberrylvacbalancingset.threshold =
+        PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_THRESHOLD_MAX;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYLVACBALANCINGSET, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYLVACBALANCINGSET, dst_p, u2);
+    EXPECT_EQ(u1->raspberrylvacbalancingset.start,
+              u2->raspberrylvacbalancingset.start);
+    EXPECT_NEAR(u1->raspberrylvacbalancingset.threshold,
+                u2->raspberrylvacbalancingset.threshold,
+                PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_THRESHOLD_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     RaspberrylvacbalancingsetUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYLVACBALANCINGSET, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYLVACBALANCINGSET, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     RaspberrylvacbalancingsetOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->raspberrylvacbalancingset.threshold =
+        PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_THRESHOLD_MAX + 0.005f;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYLVACBALANCINGSET, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYLVACBALANCINGSET, dst_p, u2);
+    EXPECT_NEAR(u2->raspberrylvacbalancingset.threshold,
+                PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_THRESHOLD_MAX,
+                PRIMARY_NETWORK_TEST_RASPBERRYLVACBALANCINGSET_THRESHOLD_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     RaspberrylvacbalancingsetMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[1];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYLVACBALANCINGSET, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYLVACBALANCINGSET, dst_p, u2);
 
     delete u2;
     delete[] dst_p;
@@ -33195,6 +33740,136 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
     (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingraspberrysetMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->coolingraspberryset.fanright =
+        PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_MIN;
+    u1->coolingraspberryset.fanleft =
+        PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_MIN;
+    u1->coolingraspberryset.pumpright =
+        PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_MIN;
+    u1->coolingraspberryset.pumpleft =
+        PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPLEFT_MIN;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET, dst_p, u2);
+    EXPECT_NEAR(u1->coolingraspberryset.fanright,
+                u2->coolingraspberryset.fanright,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingraspberryset.fanleft,
+                u2->coolingraspberryset.fanleft,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingraspberryset.pumpright,
+                u2->coolingraspberryset.pumpright,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingraspberryset.pumpleft,
+                u2->coolingraspberryset.pumpleft,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPLEFT_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingraspberrysetMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->coolingraspberryset.fanright =
+        PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_MAX;
+    u1->coolingraspberryset.fanleft =
+        PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_MAX;
+    u1->coolingraspberryset.pumpright =
+        PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_MAX;
+    u1->coolingraspberryset.pumpleft =
+        PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPLEFT_MAX;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET, dst_p, u2);
+    EXPECT_NEAR(u1->coolingraspberryset.fanright,
+                u2->coolingraspberryset.fanright,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingraspberryset.fanleft,
+                u2->coolingraspberryset.fanleft,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingraspberryset.pumpright,
+                u2->coolingraspberryset.pumpright,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_TOLERANCE);
+    EXPECT_NEAR(u1->coolingraspberryset.pumpleft,
+                u2->coolingraspberryset.pumpleft,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPLEFT_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingraspberrysetUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingraspberrysetOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->coolingraspberryset.fanright =
+        PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_MAX + 0.01f;
+    u1->coolingraspberryset.fanleft =
+        PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_MAX + 0.01f;
+    u1->coolingraspberryset.pumpright =
+        PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_MAX + 0.01f;
+    u1->coolingraspberryset.pumpleft =
+        PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPLEFT_MAX + 0.01f;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET, dst_p, u2);
+    EXPECT_NEAR(u2->coolingraspberryset.fanright,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANRIGHT_TOLERANCE);
+    EXPECT_NEAR(u2->coolingraspberryset.fanleft,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_FANLEFT_TOLERANCE);
+    EXPECT_NEAR(u2->coolingraspberryset.pumpright,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPRIGHT_TOLERANCE);
+    EXPECT_NEAR(u2->coolingraspberryset.pumpleft,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPLEFT_MAX,
+                PRIMARY_NETWORK_TEST_COOLINGRASPBERRYSET_PUMPLEFT_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingraspberrysetMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[4];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET, dst_p, u2);
 
     delete u2;
     delete[] dst_p;

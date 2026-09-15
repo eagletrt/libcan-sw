@@ -843,10 +843,10 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->coolingcontrolmode_size() != 0) {
+    if (pack->coolingsteeringwheelset_size() != 0) {
 
-        for (int i = 0; i < pack->coolingcontrolmode_size(); i++) {
-            const primary::primary_coolingcontrolmode &currentMessage = pack->coolingcontrolmode(i);
+        for (int i = 0; i < pack->coolingsteeringwheelset_size(); i++) {
+            const primary::primary_coolingsteeringwheelset &currentMessage = pack->coolingsteeringwheelset(i);
 #ifdef LIBCAN_TIMESTAMP
             static uint64_t last_timestamp = 0;
             if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
@@ -855,12 +855,13 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(COOLINGCONTROLMODE, COOLINGCONTROLMODE_MODE, static_cast<uint64_t>(currentMessage.mode()));
-            primary_coolingcontrolmode_mode_enum_to_string((CanPrimaryCoolingcontrolmodeMode)currentMessage.mode(), buffer);
-            parseFunc(COOLINGCONTROLMODE, COOLINGCONTROLMODE_MODE, static_cast<std::string>(buffer));
+            parseFunc(COOLINGSTEERINGWHEELSET, COOLINGSTEERINGWHEELSET_FANRIGHT, static_cast<double>(currentMessage.fanright()));
+            parseFunc(COOLINGSTEERINGWHEELSET, COOLINGSTEERINGWHEELSET_FANLEFT, static_cast<double>(currentMessage.fanleft()));
+            parseFunc(COOLINGSTEERINGWHEELSET, COOLINGSTEERINGWHEELSET_PUMPRIGHT, static_cast<double>(currentMessage.pumpright()));
+            parseFunc(COOLINGSTEERINGWHEELSET, COOLINGSTEERINGWHEELSET_PUMPLEFT, static_cast<double>(currentMessage.pumpleft()));
 
 #ifdef LIBCAN_TIMESTAMP
-            parseFunc(COOLINGCONTROLMODE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+            parseFunc(COOLINGSTEERINGWHEELSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }
@@ -1579,6 +1580,28 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
         }
     }
+    if (pack->coolingecuset_size() != 0) {
+
+        for (int i = 0; i < pack->coolingecuset_size(); i++) {
+            const primary::primary_coolingecuset &currentMessage = pack->coolingecuset(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGECUSET, COOLINGECUSET_FANRIGHT, static_cast<double>(currentMessage.fanright()));
+            parseFunc(COOLINGECUSET, COOLINGECUSET_FANLEFT, static_cast<double>(currentMessage.fanleft()));
+            parseFunc(COOLINGECUSET, COOLINGECUSET_PUMPRIGHT, static_cast<double>(currentMessage.pumpright()));
+            parseFunc(COOLINGECUSET, COOLINGECUSET_PUMPLEFT, static_cast<double>(currentMessage.pumpleft()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGECUSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
     if (pack->telemetryfsm_size() != 0) {
 
         for (int i = 0; i < pack->telemetryfsm_size(); i++) {
@@ -1824,10 +1847,10 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->raspberrybalancingset_size() != 0) {
+    if (pack->raspberrytsacbalancingset_size() != 0) {
 
-        for (int i = 0; i < pack->raspberrybalancingset_size(); i++) {
-            const primary::primary_raspberrybalancingset &currentMessage = pack->raspberrybalancingset(i);
+        for (int i = 0; i < pack->raspberrytsacbalancingset_size(); i++) {
+            const primary::primary_raspberrytsacbalancingset &currentMessage = pack->raspberrytsacbalancingset(i);
 #ifdef LIBCAN_TIMESTAMP
             static uint64_t last_timestamp = 0;
             if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
@@ -1836,12 +1859,31 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(RASPBERRYBALANCINGSET, RASPBERRYBALANCINGSET_START, static_cast<double>(currentMessage.start()));
-            parseFunc(RASPBERRYBALANCINGSET, RASPBERRYBALANCINGSET_TARGET, static_cast<double>(currentMessage.target()));
-            parseFunc(RASPBERRYBALANCINGSET, RASPBERRYBALANCINGSET_THRESHOLD, static_cast<double>(currentMessage.threshold()));
+            parseFunc(RASPBERRYTSACBALANCINGSET, RASPBERRYTSACBALANCINGSET_START, static_cast<double>(currentMessage.start()));
+            parseFunc(RASPBERRYTSACBALANCINGSET, RASPBERRYTSACBALANCINGSET_THRESHOLD, static_cast<double>(currentMessage.threshold()));
 
 #ifdef LIBCAN_TIMESTAMP
-            parseFunc(RASPBERRYBALANCINGSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+            parseFunc(RASPBERRYTSACBALANCINGSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->raspberrylvacbalancingset_size() != 0) {
+
+        for (int i = 0; i < pack->raspberrylvacbalancingset_size(); i++) {
+            const primary::primary_raspberrylvacbalancingset &currentMessage = pack->raspberrylvacbalancingset(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(RASPBERRYLVACBALANCINGSET, RASPBERRYLVACBALANCINGSET_START, static_cast<double>(currentMessage.start()));
+            parseFunc(RASPBERRYLVACBALANCINGSET, RASPBERRYLVACBALANCINGSET_THRESHOLD, static_cast<double>(currentMessage.threshold()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(RASPBERRYLVACBALANCINGSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }
@@ -1926,6 +1968,28 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(CONTROLSLIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingraspberryset_size() != 0) {
+
+        for (int i = 0; i < pack->coolingraspberryset_size(); i++) {
+            const primary::primary_coolingraspberryset &currentMessage = pack->coolingraspberryset(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGRASPBERRYSET, COOLINGRASPBERRYSET_FANRIGHT, static_cast<double>(currentMessage.fanright()));
+            parseFunc(COOLINGRASPBERRYSET, COOLINGRASPBERRYSET_FANLEFT, static_cast<double>(currentMessage.fanleft()));
+            parseFunc(COOLINGRASPBERRYSET, COOLINGRASPBERRYSET_PUMPRIGHT, static_cast<double>(currentMessage.pumpright()));
+            parseFunc(COOLINGRASPBERRYSET, COOLINGRASPBERRYSET_PUMPLEFT, static_cast<double>(currentMessage.pumpleft()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGRASPBERRYSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }

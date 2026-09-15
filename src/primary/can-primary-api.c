@@ -59,7 +59,7 @@ bool can_primary_api_id_is_valid(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
@@ -94,6 +94,7 @@ bool can_primary_api_id_is_valid(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO:
@@ -106,11 +107,13 @@ bool can_primary_api_id_is_valid(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
@@ -285,8 +288,8 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_DRIVERACTION;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
             return CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELBUTTONSTATUS;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE:
-            return CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
+            return CAN_PRIMARY_MESSAGE_INDEX_COOLINGSTEERINGWHEELSET;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
             return CAN_PRIMARY_MESSAGE_INDEX_COOLINGFSM;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
@@ -355,6 +358,8 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_MOTORTEMPERATURE;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
             return CAN_PRIMARY_MESSAGE_INDEX_MOTORTORQUE;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
+            return CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
             return CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYFSM;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
@@ -379,8 +384,10 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_LAPS;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
             return CAN_PRIMARY_MESSAGE_INDEX_CURVILINEARCOORDINATES;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET:
-            return CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
+            return CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYTSACBALANCINGSET;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
+            return CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYLVACBALANCINGSET;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
             return CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
@@ -389,6 +396,8 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
             return CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
+            return CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
             return CAN_PRIMARY_MESSAGE_INDEX_PEDALSFSM;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
@@ -629,8 +638,8 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION;
         case CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELBUTTONSTATUS:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS;
-        case CAN_PRIMARY_MESSAGE_INDEX_COOLINGCONTROLMODE:
-            return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE;
+        case CAN_PRIMARY_MESSAGE_INDEX_COOLINGSTEERINGWHEELSET:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET;
         case CAN_PRIMARY_MESSAGE_INDEX_COOLINGFSM:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM;
         case CAN_PRIMARY_MESSAGE_INDEX_COOLINGVERSION:
@@ -699,6 +708,8 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE;
         case CAN_PRIMARY_MESSAGE_INDEX_MOTORTORQUE:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE;
+        case CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET;
         case CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYFSM:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM;
         case CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYVERSION:
@@ -723,8 +734,10 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS;
         case CAN_PRIMARY_MESSAGE_INDEX_CURVILINEARCOORDINATES:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES;
-        case CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYBALANCINGSET:
-            return CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET;
+        case CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYTSACBALANCINGSET:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET;
+        case CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYLVACBALANCINGSET:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET;
         case CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION;
         case CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO:
@@ -733,6 +746,8 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION;
         case CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO;
+        case CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET;
         case CAN_PRIMARY_MESSAGE_INDEX_PEDALSFSM:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM;
         case CAN_PRIMARY_MESSAGE_INDEX_PEDALSVERSION:
@@ -1633,6 +1648,50 @@ prv_controlmapsset_regen_encode(float value) {
     return (uint8_t)roundf(clamped / 0.1f);
 }
 /*!
+ * \brief Encode fanRight signal from CoolingSteeringWheelSet message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_coolingsteeringwheelset_fanright_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
+    return (uint8_t)roundf(clamped / 0.01f);
+}
+/*!
+ * \brief Encode fanLeft signal from CoolingSteeringWheelSet message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_coolingsteeringwheelset_fanleft_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
+    return (uint8_t)roundf(clamped / 0.01f);
+}
+/*!
+ * \brief Encode pumpRight signal from CoolingSteeringWheelSet message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_coolingsteeringwheelset_pumpright_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
+    return (uint8_t)roundf(clamped / 0.01f);
+}
+/*!
+ * \brief Encode pumpLeft signal from CoolingSteeringWheelSet message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_coolingsteeringwheelset_pumpleft_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
+    return (uint8_t)roundf(clamped / 0.01f);
+}
+/*!
  * \brief Encode frontLeft signal from CoolingMotorTemperature message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint16_t
@@ -2029,6 +2088,50 @@ prv_motortorque_torquerr_encode(float value) {
     return (uint16_t)roundf((clamped - (-128.0f)) / 0.00390625f);
 }
 /*!
+ * \brief Encode fanRight signal from CoolingEcuSet message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_coolingecuset_fanright_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
+    return (uint8_t)roundf(clamped / 0.01f);
+}
+/*!
+ * \brief Encode fanLeft signal from CoolingEcuSet message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_coolingecuset_fanleft_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
+    return (uint8_t)roundf(clamped / 0.01f);
+}
+/*!
+ * \brief Encode pumpRight signal from CoolingEcuSet message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_coolingecuset_pumpright_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
+    return (uint8_t)roundf(clamped / 0.01f);
+}
+/*!
+ * \brief Encode pumpLeft signal from CoolingEcuSet message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_coolingecuset_pumpleft_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
+    return (uint8_t)roundf(clamped / 0.01f);
+}
+/*!
  * \brief Encode x signal from EstimatedVehiclePosition message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint32_t
@@ -2139,26 +2242,70 @@ prv_curvilinearcoordinates_n_encode(float value) {
     return (uint16_t)roundf((clamped - (-25.0f)) / 0.01f);
 }
 /*!
- * \brief Encode target signal from RaspberryBalancingSet message
- * \param[in] value Floating point value to encode
- * \return Encoded value as uint16_t
- */
-[[nodiscard]]
-EAGLETRT_STATIC_INLINE uint16_t
-prv_raspberrybalancingset_target_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
-}
-/*!
- * \brief Encode threshold signal from RaspberryBalancingSet message
+ * \brief Encode threshold signal from RaspberryTsacBalancingSet message
  * \param[in] value Floating point value to encode
  * \return Encoded value as uint8_t
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint8_t
-prv_raspberrybalancingset_threshold_encode(float value) {
+prv_raspberrytsacbalancingset_threshold_encode(float value) {
     float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 0.2f);
     return (uint8_t)roundf(clamped / 0.005f);
+}
+/*!
+ * \brief Encode threshold signal from RaspberryLvacBalancingSet message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_raspberrylvacbalancingset_threshold_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 0.2f);
+    return (uint8_t)roundf(clamped / 0.005f);
+}
+/*!
+ * \brief Encode fanRight signal from CoolingRaspberrySet message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_coolingraspberryset_fanright_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
+    return (uint8_t)roundf(clamped / 0.01f);
+}
+/*!
+ * \brief Encode fanLeft signal from CoolingRaspberrySet message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_coolingraspberryset_fanleft_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
+    return (uint8_t)roundf(clamped / 0.01f);
+}
+/*!
+ * \brief Encode pumpRight signal from CoolingRaspberrySet message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_coolingraspberryset_pumpright_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
+    return (uint8_t)roundf(clamped / 0.01f);
+}
+/*!
+ * \brief Encode pumpLeft signal from CoolingRaspberrySet message
+ * \param[in] value Floating point value to encode
+ * \return Encoded value as uint8_t
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE uint8_t
+prv_coolingraspberryset_pumpleft_encode(float value) {
+    float clamped = EAGLETRT_API_CLAMP(value, 0.0f, 1.0f);
+    return (uint8_t)roundf(clamped / 0.01f);
 }
 /*!
  * \brief Encode apps1 signal from PedalsThrottle message
@@ -8598,6 +8745,50 @@ prv_controlmapsset_regen_decode(uint8_t raw) {
 }
 
 /*!
+ * \brief Decode fanRight signal from CoolingSteeringWheelSet message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingsteeringwheelset_fanright_decode(uint8_t raw) {
+    return (float)raw * 0.01f;
+}
+
+/*!
+ * \brief Decode fanLeft signal from CoolingSteeringWheelSet message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingsteeringwheelset_fanleft_decode(uint8_t raw) {
+    return (float)raw * 0.01f;
+}
+
+/*!
+ * \brief Decode pumpRight signal from CoolingSteeringWheelSet message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingsteeringwheelset_pumpright_decode(uint8_t raw) {
+    return (float)raw * 0.01f;
+}
+
+/*!
+ * \brief Decode pumpLeft signal from CoolingSteeringWheelSet message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingsteeringwheelset_pumpleft_decode(uint8_t raw) {
+    return (float)raw * 0.01f;
+}
+
+/*!
  * \brief Decode frontLeft signal from CoolingMotorTemperature message
  * \param[in] value Encoded value as uint16_t
  * \return Decoded floating point value
@@ -8994,6 +9185,50 @@ prv_motortorque_torquerr_decode(uint16_t raw) {
 }
 
 /*!
+ * \brief Decode fanRight signal from CoolingEcuSet message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingecuset_fanright_decode(uint8_t raw) {
+    return (float)raw * 0.01f;
+}
+
+/*!
+ * \brief Decode fanLeft signal from CoolingEcuSet message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingecuset_fanleft_decode(uint8_t raw) {
+    return (float)raw * 0.01f;
+}
+
+/*!
+ * \brief Decode pumpRight signal from CoolingEcuSet message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingecuset_pumpright_decode(uint8_t raw) {
+    return (float)raw * 0.01f;
+}
+
+/*!
+ * \brief Decode pumpLeft signal from CoolingEcuSet message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingecuset_pumpleft_decode(uint8_t raw) {
+    return (float)raw * 0.01f;
+}
+
+/*!
  * \brief Decode x signal from EstimatedVehiclePosition message
  * \param[in] value Encoded value as uint32_t
  * \return Decoded floating point value
@@ -9104,25 +9339,69 @@ prv_curvilinearcoordinates_n_decode(uint16_t raw) {
 }
 
 /*!
- * \brief Decode target signal from RaspberryBalancingSet message
- * \param[in] value Encoded value as uint16_t
- * \return Decoded floating point value
- */
-[[nodiscard]]
-EAGLETRT_STATIC_INLINE float
-prv_raspberrybalancingset_target_decode(uint16_t raw) {
-    return (float)raw * 0.005f + (2.0f);
-}
-
-/*!
- * \brief Decode threshold signal from RaspberryBalancingSet message
+ * \brief Decode threshold signal from RaspberryTsacBalancingSet message
  * \param[in] value Encoded value as uint8_t
  * \return Decoded floating point value
  */
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
-prv_raspberrybalancingset_threshold_decode(uint8_t raw) {
+prv_raspberrytsacbalancingset_threshold_decode(uint8_t raw) {
     return (float)raw * 0.005f;
+}
+
+/*!
+ * \brief Decode threshold signal from RaspberryLvacBalancingSet message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_raspberrylvacbalancingset_threshold_decode(uint8_t raw) {
+    return (float)raw * 0.005f;
+}
+
+/*!
+ * \brief Decode fanRight signal from CoolingRaspberrySet message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingraspberryset_fanright_decode(uint8_t raw) {
+    return (float)raw * 0.01f;
+}
+
+/*!
+ * \brief Decode fanLeft signal from CoolingRaspberrySet message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingraspberryset_fanleft_decode(uint8_t raw) {
+    return (float)raw * 0.01f;
+}
+
+/*!
+ * \brief Decode pumpRight signal from CoolingRaspberrySet message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingraspberryset_pumpright_decode(uint8_t raw) {
+    return (float)raw * 0.01f;
+}
+
+/*!
+ * \brief Decode pumpLeft signal from CoolingRaspberrySet message
+ * \param[in] value Encoded value as uint8_t
+ * \return Decoded floating point value
+ */
+[[nodiscard]]
+EAGLETRT_STATIC_INLINE float
+prv_coolingraspberryset_pumpleft_decode(uint8_t raw) {
+    return (float)raw * 0.01f;
 }
 
 /*!
@@ -15406,11 +15685,21 @@ int can_primary_api_serialize_from_id(
             return can_primary_byte_size_steeringwheelbuttonstatus;
         }
 
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE: {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET: {
+            uint8_t fanright = prv_coolingsteeringwheelset_fanright_encode(data->coolingsteeringwheelset.fanright);
+            uint8_t fanleft = prv_coolingsteeringwheelset_fanleft_encode(data->coolingsteeringwheelset.fanleft);
+            uint8_t pumpright = prv_coolingsteeringwheelset_pumpright_encode(data->coolingsteeringwheelset.pumpright);
+            uint8_t pumpleft = prv_coolingsteeringwheelset_pumpleft_encode(data->coolingsteeringwheelset.pumpleft);
 
-            memset(dst_p, 0, 1);
-            dst_p[0] |= int_pack_left_shift_u8(data->coolingcontrolmode.mode, 0u, 0x07U);
-            return can_primary_byte_size_coolingcontrolmode;
+            memset(dst_p, 0, 4);
+            dst_p[0] |= int_pack_left_shift_u8(fanright, 0U, 0x7fU);
+            dst_p[0] |= int_pack_left_shift_u8(fanleft, 7U, 0x80U);
+            dst_p[1] |= int_pack_right_shift_u8(fanleft, 1U, 0x3fU);
+            dst_p[1] |= int_pack_left_shift_u8(pumpright, 6U, 0xc0U);
+            dst_p[2] |= int_pack_right_shift_u8(pumpright, 2U, 0x1fU);
+            dst_p[2] |= int_pack_left_shift_u8(pumpleft, 5U, 0xe0U);
+            dst_p[3] |= int_pack_right_shift_u8(pumpleft, 3U, 0x0fU);
+            return can_primary_byte_size_coolingsteeringwheelset;
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM: {
@@ -15858,6 +16147,23 @@ int can_primary_api_serialize_from_id(
             return can_primary_byte_size_motortorque;
         }
 
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET: {
+            uint8_t fanright = prv_coolingecuset_fanright_encode(data->coolingecuset.fanright);
+            uint8_t fanleft = prv_coolingecuset_fanleft_encode(data->coolingecuset.fanleft);
+            uint8_t pumpright = prv_coolingecuset_pumpright_encode(data->coolingecuset.pumpright);
+            uint8_t pumpleft = prv_coolingecuset_pumpleft_encode(data->coolingecuset.pumpleft);
+
+            memset(dst_p, 0, 4);
+            dst_p[0] |= int_pack_left_shift_u8(fanright, 0U, 0x7fU);
+            dst_p[0] |= int_pack_left_shift_u8(fanleft, 7U, 0x80U);
+            dst_p[1] |= int_pack_right_shift_u8(fanleft, 1U, 0x3fU);
+            dst_p[1] |= int_pack_left_shift_u8(pumpright, 6U, 0xc0U);
+            dst_p[2] |= int_pack_right_shift_u8(pumpright, 2U, 0x1fU);
+            dst_p[2] |= int_pack_left_shift_u8(pumpleft, 5U, 0xe0U);
+            dst_p[3] |= int_pack_right_shift_u8(pumpleft, 3U, 0x0fU);
+            return can_primary_byte_size_coolingecuset;
+        }
+
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM: {
 
             memset(dst_p, 0, 1);
@@ -16007,16 +16313,22 @@ int can_primary_api_serialize_from_id(
             return can_primary_byte_size_curvilinearcoordinates;
         }
 
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET: {
-            uint16_t target = prv_raspberrybalancingset_target_encode(data->raspberrybalancingset.target);
-            uint8_t threshold = prv_raspberrybalancingset_threshold_encode(data->raspberrybalancingset.threshold);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET: {
+            uint8_t threshold = prv_raspberrytsacbalancingset_threshold_encode(data->raspberrytsacbalancingset.threshold);
 
-            memset(dst_p, 0, 2);
-            dst_p[0] |= int_pack_left_shift_u8(data->raspberrybalancingset.start, 0u, 0x01U);
-            dst_p[0] |= int_pack_left_shift_u16(target, 1U, 0xfeU);
-            dst_p[1] |= int_pack_right_shift_u16(target, 7U, 0x03U);
-            dst_p[1] |= int_pack_left_shift_u8(threshold, 2U, 0xfcU);
-            return can_primary_byte_size_raspberrybalancingset;
+            memset(dst_p, 0, 1);
+            dst_p[0] |= int_pack_left_shift_u8(data->raspberrytsacbalancingset.start, 0u, 0x01U);
+            dst_p[0] |= int_pack_left_shift_u8(threshold, 1U, 0x7eU);
+            return can_primary_byte_size_raspberrytsacbalancingset;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET: {
+            uint8_t threshold = prv_raspberrylvacbalancingset_threshold_encode(data->raspberrylvacbalancingset.threshold);
+
+            memset(dst_p, 0, 1);
+            dst_p[0] |= int_pack_left_shift_u8(data->raspberrylvacbalancingset.start, 0u, 0x01U);
+            dst_p[0] |= int_pack_left_shift_u8(threshold, 1U, 0x7eU);
+            return can_primary_byte_size_raspberrylvacbalancingset;
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION: {
@@ -16071,6 +16383,23 @@ int can_primary_api_serialize_from_id(
             dst_p[7] |= int_pack_right_shift_u32(EAGLETRT_API_MIN(data->controlslibcanversioninfo.commithash, (uint32_t)(268435455)), 24u, 0x0fU);
             dst_p[7] |= int_pack_left_shift_u8(EAGLETRT_API_MIN(data->controlslibcanversioninfo.dirty, (uint8_t)(1)), 4u, 0x10U);
             return can_primary_byte_size_controlslibcanversioninfo;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET: {
+            uint8_t fanright = prv_coolingraspberryset_fanright_encode(data->coolingraspberryset.fanright);
+            uint8_t fanleft = prv_coolingraspberryset_fanleft_encode(data->coolingraspberryset.fanleft);
+            uint8_t pumpright = prv_coolingraspberryset_pumpright_encode(data->coolingraspberryset.pumpright);
+            uint8_t pumpleft = prv_coolingraspberryset_pumpleft_encode(data->coolingraspberryset.pumpleft);
+
+            memset(dst_p, 0, 4);
+            dst_p[0] |= int_pack_left_shift_u8(fanright, 0U, 0x7fU);
+            dst_p[0] |= int_pack_left_shift_u8(fanleft, 7U, 0x80U);
+            dst_p[1] |= int_pack_right_shift_u8(fanleft, 1U, 0x3fU);
+            dst_p[1] |= int_pack_left_shift_u8(pumpright, 6U, 0xc0U);
+            dst_p[2] |= int_pack_right_shift_u8(pumpright, 2U, 0x1fU);
+            dst_p[2] |= int_pack_left_shift_u8(pumpleft, 5U, 0xe0U);
+            dst_p[3] |= int_pack_right_shift_u8(pumpleft, 3U, 0x0fU);
+            return can_primary_byte_size_coolingraspberryset;
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM: {
@@ -19760,10 +20089,24 @@ int can_primary_api_deserialize_from_id(
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE: {
-            dst_p->coolingcontrolmode.mode = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET: {
+            uint8_t fanright_raw = {};
+            fanright_raw |= int_unpack_right_shift_u8(data[0], 0U, 0x7fU);
+            dst_p->coolingsteeringwheelset.fanright = prv_coolingsteeringwheelset_fanright_decode(fanright_raw);
+            uint8_t fanleft_raw = {};
+            fanleft_raw |= int_unpack_right_shift_u8(data[0], 7U, 0x80U);
+            fanleft_raw |= int_unpack_left_shift_u8(data[1], 1U, 0x3fU);
+            dst_p->coolingsteeringwheelset.fanleft = prv_coolingsteeringwheelset_fanleft_decode(fanleft_raw);
+            uint8_t pumpright_raw = {};
+            pumpright_raw |= int_unpack_right_shift_u8(data[1], 6U, 0xc0U);
+            pumpright_raw |= int_unpack_left_shift_u8(data[2], 2U, 0x1fU);
+            dst_p->coolingsteeringwheelset.pumpright = prv_coolingsteeringwheelset_pumpright_decode(pumpright_raw);
+            uint8_t pumpleft_raw = {};
+            pumpleft_raw |= int_unpack_right_shift_u8(data[2], 5U, 0xe0U);
+            pumpleft_raw |= int_unpack_left_shift_u8(data[3], 3U, 0x0fU);
+            dst_p->coolingsteeringwheelset.pumpleft = prv_coolingsteeringwheelset_pumpleft_decode(pumpleft_raw);
 #ifdef LIBCAN_TIMESTAMP
-            dst_p->coolingcontrolmode.timestamp = timestamp;
+            dst_p->coolingsteeringwheelset.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
@@ -20248,6 +20591,27 @@ int can_primary_api_deserialize_from_id(
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET: {
+            uint8_t fanright_raw = {};
+            fanright_raw |= int_unpack_right_shift_u8(data[0], 0U, 0x7fU);
+            dst_p->coolingecuset.fanright = prv_coolingecuset_fanright_decode(fanright_raw);
+            uint8_t fanleft_raw = {};
+            fanleft_raw |= int_unpack_right_shift_u8(data[0], 7U, 0x80U);
+            fanleft_raw |= int_unpack_left_shift_u8(data[1], 1U, 0x3fU);
+            dst_p->coolingecuset.fanleft = prv_coolingecuset_fanleft_decode(fanleft_raw);
+            uint8_t pumpright_raw = {};
+            pumpright_raw |= int_unpack_right_shift_u8(data[1], 6U, 0xc0U);
+            pumpright_raw |= int_unpack_left_shift_u8(data[2], 2U, 0x1fU);
+            dst_p->coolingecuset.pumpright = prv_coolingecuset_pumpright_decode(pumpright_raw);
+            uint8_t pumpleft_raw = {};
+            pumpleft_raw |= int_unpack_right_shift_u8(data[2], 5U, 0xe0U);
+            pumpleft_raw |= int_unpack_left_shift_u8(data[3], 3U, 0x0fU);
+            dst_p->coolingecuset.pumpleft = prv_coolingecuset_pumpleft_decode(pumpleft_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->coolingecuset.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM: {
             dst_p->telemetryfsm.status = int_unpack_right_shift_u8(data[0], 0U, 0x07U);
 #ifdef LIBCAN_TIMESTAMP
@@ -20407,17 +20771,23 @@ int can_primary_api_deserialize_from_id(
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET: {
-            dst_p->raspberrybalancingset.start = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
-            uint16_t target_raw = {};
-            target_raw |= int_unpack_right_shift_u16(data[0], 1U, 0xfeU);
-            target_raw |= int_unpack_left_shift_u16(data[1], 7U, 0x03U);
-            dst_p->raspberrybalancingset.target = prv_raspberrybalancingset_target_decode(target_raw);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET: {
+            dst_p->raspberrytsacbalancingset.start = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
             uint8_t threshold_raw = {};
-            threshold_raw |= int_unpack_right_shift_u8(data[1], 2U, 0xfcU);
-            dst_p->raspberrybalancingset.threshold = prv_raspberrybalancingset_threshold_decode(threshold_raw);
+            threshold_raw |= int_unpack_right_shift_u8(data[0], 1U, 0x7eU);
+            dst_p->raspberrytsacbalancingset.threshold = prv_raspberrytsacbalancingset_threshold_decode(threshold_raw);
 #ifdef LIBCAN_TIMESTAMP
-            dst_p->raspberrybalancingset.timestamp = timestamp;
+            dst_p->raspberrytsacbalancingset.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET: {
+            dst_p->raspberrylvacbalancingset.start = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
+            uint8_t threshold_raw = {};
+            threshold_raw |= int_unpack_right_shift_u8(data[0], 1U, 0x7eU);
+            dst_p->raspberrylvacbalancingset.threshold = prv_raspberrylvacbalancingset_threshold_decode(threshold_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->raspberrylvacbalancingset.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }
@@ -20472,6 +20842,27 @@ int can_primary_api_deserialize_from_id(
             dst_p->controlslibcanversioninfo.dirty = int_unpack_right_shift_u8(data[7], 4U, 0x10U);
 #ifdef LIBCAN_TIMESTAMP
             dst_p->controlslibcanversioninfo.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET: {
+            uint8_t fanright_raw = {};
+            fanright_raw |= int_unpack_right_shift_u8(data[0], 0U, 0x7fU);
+            dst_p->coolingraspberryset.fanright = prv_coolingraspberryset_fanright_decode(fanright_raw);
+            uint8_t fanleft_raw = {};
+            fanleft_raw |= int_unpack_right_shift_u8(data[0], 7U, 0x80U);
+            fanleft_raw |= int_unpack_left_shift_u8(data[1], 1U, 0x3fU);
+            dst_p->coolingraspberryset.fanleft = prv_coolingraspberryset_fanleft_decode(fanleft_raw);
+            uint8_t pumpright_raw = {};
+            pumpright_raw |= int_unpack_right_shift_u8(data[1], 6U, 0xc0U);
+            pumpright_raw |= int_unpack_left_shift_u8(data[2], 2U, 0x1fU);
+            dst_p->coolingraspberryset.pumpright = prv_coolingraspberryset_pumpright_decode(pumpright_raw);
+            uint8_t pumpleft_raw = {};
+            pumpleft_raw |= int_unpack_right_shift_u8(data[2], 5U, 0xe0U);
+            pumpleft_raw |= int_unpack_left_shift_u8(data[3], 3U, 0x0fU);
+            dst_p->coolingraspberryset.pumpleft = prv_coolingraspberryset_pumpleft_decode(pumpleft_raw);
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->coolingraspberryset.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }

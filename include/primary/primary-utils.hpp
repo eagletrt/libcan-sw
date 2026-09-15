@@ -332,9 +332,12 @@
 /* END */
 
 /* START */
-#define COOLINGCONTROLMODE "COOLINGCONTROLMODE"
+#define COOLINGSTEERINGWHEELSET "COOLINGSTEERINGWHEELSET"
 
-#define COOLINGCONTROLMODE_MODE "mode"
+#define COOLINGSTEERINGWHEELSET_FANRIGHT "fanright"
+#define COOLINGSTEERINGWHEELSET_FANLEFT "fanleft"
+#define COOLINGSTEERINGWHEELSET_PUMPRIGHT "pumpright"
+#define COOLINGSTEERINGWHEELSET_PUMPLEFT "pumpleft"
 /* END */
 
 /* START */
@@ -601,6 +604,15 @@
 /* END */
 
 /* START */
+#define COOLINGECUSET "COOLINGECUSET"
+
+#define COOLINGECUSET_FANRIGHT "fanright"
+#define COOLINGECUSET_FANLEFT "fanleft"
+#define COOLINGECUSET_PUMPRIGHT "pumpright"
+#define COOLINGECUSET_PUMPLEFT "pumpleft"
+/* END */
+
+/* START */
 #define TELEMETRYFSM "TELEMETRYFSM"
 
 #define TELEMETRYFSM_STATUS "status"
@@ -688,11 +700,17 @@
 /* END */
 
 /* START */
-#define RASPBERRYBALANCINGSET "RASPBERRYBALANCINGSET"
+#define RASPBERRYTSACBALANCINGSET "RASPBERRYTSACBALANCINGSET"
 
-#define RASPBERRYBALANCINGSET_START "start"
-#define RASPBERRYBALANCINGSET_TARGET "target"
-#define RASPBERRYBALANCINGSET_THRESHOLD "threshold"
+#define RASPBERRYTSACBALANCINGSET_START "start"
+#define RASPBERRYTSACBALANCINGSET_THRESHOLD "threshold"
+/* END */
+
+/* START */
+#define RASPBERRYLVACBALANCINGSET "RASPBERRYLVACBALANCINGSET"
+
+#define RASPBERRYLVACBALANCINGSET_START "start"
+#define RASPBERRYLVACBALANCINGSET_THRESHOLD "threshold"
 /* END */
 
 /* START */
@@ -725,6 +743,15 @@
 #define CONTROLSLIBCANVERSIONINFO_GENERATIONTIME "generationtime"
 #define CONTROLSLIBCANVERSIONINFO_COMMITHASH "commithash"
 #define CONTROLSLIBCANVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
+#define COOLINGRASPBERRYSET "COOLINGRASPBERRYSET"
+
+#define COOLINGRASPBERRYSET_FANRIGHT "fanright"
+#define COOLINGRASPBERRYSET_FANLEFT "fanleft"
+#define COOLINGRASPBERRYSET_PUMPRIGHT "pumpright"
+#define COOLINGRASPBERRYSET_PUMPLEFT "pumpleft"
 /* END */
 
 /* START */
@@ -2185,7 +2212,6 @@ enum primary_types_id {
     e_primary_pipofsm_status,
     e_primary_lvacfsm_status,
     e_primary_steeringwheelfsm_status,
-    e_primary_coolingcontrolmode_mode,
     e_primary_coolingfsm_status,
     e_primary_steeringfsm_status,
     e_primary_dasfrontfsm_status,
@@ -2303,14 +2329,6 @@ int primary_lvacfsm_status_enum_to_string(enum CanPrimaryLvacfsmStatus value, ch
  * \return the written number of bytes, negative value on error
  */
 int primary_steeringwheelfsm_status_enum_to_string(enum CanPrimarySteeringwheelfsmStatus value, char *buffer);
-
-/*!
- * \brief parse enum fiels to a string
- * \param[in] enum value to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingcontrolmode_mode_enum_to_string(enum CanPrimaryCoolingcontrolmodeMode value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -3670,7 +3688,7 @@ int primary_steeringwheelbuttonstatus_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_coolingcontrolmode_to_string(struct CanPrimaryCoolingcontrolmode *message, char *buffer);
+int primary_coolingsteeringwheelset_to_string(struct CanPrimaryCoolingsteeringwheelset *message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -3678,7 +3696,7 @@ int primary_coolingcontrolmode_to_string(struct CanPrimaryCoolingcontrolmode *me
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_coolingcontrolmode_to_string_file(struct CanPrimaryCoolingcontrolmode *message, FILE *buffer);
+int primary_coolingsteeringwheelset_to_string_file(struct CanPrimaryCoolingsteeringwheelset *message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -3686,7 +3704,7 @@ int primary_coolingcontrolmode_to_string_file(struct CanPrimaryCoolingcontrolmod
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_coolingcontrolmode_fields(char *buffer);
+int primary_coolingsteeringwheelset_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -3694,7 +3712,7 @@ int primary_coolingcontrolmode_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_coolingcontrolmode_fields_file(FILE *buffer);
+int primary_coolingsteeringwheelset_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -4790,6 +4808,38 @@ int primary_motortorque_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
+int primary_coolingecuset_to_string(struct CanPrimaryCoolingecuset *message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingecuset_to_string_file(struct CanPrimaryCoolingecuset *message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingecuset_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingecuset_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
 int primary_telemetryfsm_to_string(struct CanPrimaryTelemetryfsm *message, char *buffer);
 
 /*!
@@ -5174,7 +5224,7 @@ int primary_curvilinearcoordinates_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_raspberrybalancingset_to_string(struct CanPrimaryRaspberrybalancingset *message, char *buffer);
+int primary_raspberrytsacbalancingset_to_string(struct CanPrimaryRaspberrytsacbalancingset *message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -5182,7 +5232,7 @@ int primary_raspberrybalancingset_to_string(struct CanPrimaryRaspberrybalancings
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_raspberrybalancingset_to_string_file(struct CanPrimaryRaspberrybalancingset *message, FILE *buffer);
+int primary_raspberrytsacbalancingset_to_string_file(struct CanPrimaryRaspberrytsacbalancingset *message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -5190,7 +5240,7 @@ int primary_raspberrybalancingset_to_string_file(struct CanPrimaryRaspberrybalan
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_raspberrybalancingset_fields(char *buffer);
+int primary_raspberrytsacbalancingset_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -5198,7 +5248,39 @@ int primary_raspberrybalancingset_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_raspberrybalancingset_fields_file(FILE *buffer);
+int primary_raspberrytsacbalancingset_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_raspberrylvacbalancingset_to_string(struct CanPrimaryRaspberrylvacbalancingset *message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_raspberrylvacbalancingset_to_string_file(struct CanPrimaryRaspberrylvacbalancingset *message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_raspberrylvacbalancingset_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_raspberrylvacbalancingset_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -5327,6 +5409,38 @@ int primary_controlslibcanversioninfo_fields(char *buffer);
  * \return the written number of bytes, negative value on error
  */
 int primary_controlslibcanversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingraspberryset_to_string(struct CanPrimaryCoolingraspberryset *message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingraspberryset_to_string_file(struct CanPrimaryCoolingraspberryset *message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingraspberryset_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingraspberryset_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 

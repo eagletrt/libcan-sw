@@ -450,12 +450,15 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCONTROLMODE: {
-            primary::primary_coolingcontrolmode *proto_msg = pack->add_coolingcontrolmode();
-            proto_msg->set_mode((primary::primary_coolingcontrolmode_mode)messages->coolingcontrolmode.mode);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET: {
+            primary::primary_coolingsteeringwheelset *proto_msg = pack->add_coolingsteeringwheelset();
+            proto_msg->set_fanright(messages->coolingsteeringwheelset.fanright);
+            proto_msg->set_fanleft(messages->coolingsteeringwheelset.fanleft);
+            proto_msg->set_pumpright(messages->coolingsteeringwheelset.pumpright);
+            proto_msg->set_pumpleft(messages->coolingsteeringwheelset.pumpleft);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->coolingcontrolmode.timestamp);
+            proto_msg->set_inner_timestamp(messages->coolingsteeringwheelset.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
@@ -824,6 +827,18 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
 #endif // LIBCAN_TIMESTAMP
             break;
         }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET: {
+            primary::primary_coolingecuset *proto_msg = pack->add_coolingecuset();
+            proto_msg->set_fanright(messages->coolingecuset.fanright);
+            proto_msg->set_fanleft(messages->coolingecuset.fanleft);
+            proto_msg->set_pumpright(messages->coolingecuset.pumpright);
+            proto_msg->set_pumpleft(messages->coolingecuset.pumpleft);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingecuset.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM: {
             primary::primary_telemetryfsm *proto_msg = pack->add_telemetryfsm();
             proto_msg->set_status((primary::primary_telemetryfsm_status)messages->telemetryfsm.status);
@@ -947,14 +962,23 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYBALANCINGSET: {
-            primary::primary_raspberrybalancingset *proto_msg = pack->add_raspberrybalancingset();
-            proto_msg->set_start(messages->raspberrybalancingset.start);
-            proto_msg->set_target(messages->raspberrybalancingset.target);
-            proto_msg->set_threshold(messages->raspberrybalancingset.threshold);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET: {
+            primary::primary_raspberrytsacbalancingset *proto_msg = pack->add_raspberrytsacbalancingset();
+            proto_msg->set_start(messages->raspberrytsacbalancingset.start);
+            proto_msg->set_threshold(messages->raspberrytsacbalancingset.threshold);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->raspberrybalancingset.timestamp);
+            proto_msg->set_inner_timestamp(messages->raspberrytsacbalancingset.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET: {
+            primary::primary_raspberrylvacbalancingset *proto_msg = pack->add_raspberrylvacbalancingset();
+            proto_msg->set_start(messages->raspberrylvacbalancingset.start);
+            proto_msg->set_threshold(messages->raspberrylvacbalancingset.threshold);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->raspberrylvacbalancingset.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
@@ -999,6 +1023,18 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->controlslibcanversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET: {
+            primary::primary_coolingraspberryset *proto_msg = pack->add_coolingraspberryset();
+            proto_msg->set_fanright(messages->coolingraspberryset.fanright);
+            proto_msg->set_fanleft(messages->coolingraspberryset.fanleft);
+            proto_msg->set_pumpright(messages->coolingraspberryset.pumpright);
+            proto_msg->set_pumpleft(messages->coolingraspberryset.pumpleft);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingraspberryset.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
