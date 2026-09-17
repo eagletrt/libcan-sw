@@ -1560,7 +1560,7 @@
         {
           "name": "group",
           "min": 0,
-          "max": 4,
+          "max": 9,
           "scale": 1,
           "unit": "U",
           "multiplexed": [
