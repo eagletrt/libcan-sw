@@ -33,7 +33,7 @@ NS_ :
 
 BS_:
 
-BU_: Cooling DasFront DasRear Ecu Imu Lvac Pedals Pipo Raspberry Steering SteeringWheel TsacMainboard
+BU_: Cooling DasFront DasRear Ecu Flashing_messages Imu Lvac Pedals Pipo Raspberry Steering SteeringWheel TsacMainboard
 
 
 BO_ 1260 ImuAngularRate: 6 Imu
@@ -188,20 +188,20 @@ BO_ 1238 LvacTemperatureInfo: 6 Lvac
  SG_ max : 16|16@1+ (0.005,-50) [-50|125] "degC"  Vector__XXX
  SG_ average : 32|16@1+ (0.005,-50) [-50|125] "degC"  Vector__XXX
 
-BO_ 1239 LvacTemperature: 7 Lvac
- SG_ group M : 0|1@1+ (1,0) [0|1] "U"  Vector__XXX
- SG_ temperature1 m0 : 1|9@1+ (0.005,2) [2|4.5] "degC"  Vector__XXX
- SG_ temperature2 m0 : 10|9@1+ (0.005,2) [2|4.5] "degC"  Vector__XXX
- SG_ temperature3 m0 : 19|9@1+ (0.005,2) [2|4.5] "degC"  Vector__XXX
- SG_ temperature4 m0 : 28|9@1+ (0.005,2) [2|4.5] "degC"  Vector__XXX
- SG_ temperature5 m0 : 37|9@1+ (0.005,2) [2|4.5] "degC"  Vector__XXX
- SG_ temperature6 m0 : 46|9@1+ (0.005,2) [2|4.5] "degC"  Vector__XXX
- SG_ temperature7 m1 : 1|9@1+ (0.005,2) [2|4.5] "degC"  Vector__XXX
- SG_ temperature8 m1 : 10|9@1+ (0.005,2) [2|4.5] "degC"  Vector__XXX
- SG_ temperature9 m1 : 19|9@1+ (0.005,2) [2|4.5] "degC"  Vector__XXX
- SG_ temperature10 m1 : 28|9@1+ (0.005,2) [2|4.5] "degC"  Vector__XXX
- SG_ temperature11 m1 : 37|9@1+ (0.005,2) [2|4.5] "degC"  Vector__XXX
- SG_ temperature12 m1 : 46|9@1+ (0.005,2) [2|4.5] "degC"  Vector__XXX
+BO_ 1239 LvacTemperature: 8 Lvac
+ SG_ group M : 0|2@1+ (1,0) [0|3] "U"  Vector__XXX
+ SG_ temperature1 m0 : 2|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ temperature2 m0 : 13|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ temperature3 m0 : 24|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ temperature4 m0 : 35|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ temperature5 m0 : 46|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ temperature6 m1 : 2|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ temperature7 m1 : 13|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ temperature8 m1 : 24|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ temperature9 m1 : 35|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ temperature10 m1 : 46|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ temperature11 m2 : 2|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
+ SG_ temperature12 m2 : 13|11@1+ (0.1,-50) [-50|125] "degC"  Vector__XXX
 
 BO_ 1240 SteeringWheelFsm: 1 SteeringWheel
  SG_ status : 0|3@1+ (1,0) [0|0] "enum"  Vector__XXX
@@ -320,6 +320,74 @@ BO_ 1660 SteeringLibcanVersionInfo: 8 Steering
 
 BO_ 1247 SteeringEncoder: 2 Steering
  SG_ angle : 0|13@1+ (0.001,0) [-2.1|2.1] "rad"  Vector__XXX
+
+BO_ 100 ECUFlashingTX: 8 Ecu
+
+BO_ 101 ECUFlashingRX: 8 Raspberry
+
+BO_ 102 PedalsFlashingTX: 8 Pedals
+
+BO_ 103 PedalsFlashingRX: 8 Raspberry
+
+BO_ 104 CoolingFlashingTX: 8 Cooling
+
+BO_ 105 CoolingFlashingRX: 8 Raspberry
+
+BO_ 106 LvacFlashingTX: 8 Lvac
+
+BO_ 107 LvacFlashingRX: 8 Raspberry
+
+BO_ 108 PipoFlashingTX: 8 Pipo
+
+BO_ 109 PipoFlashingRX: 8 Raspberry
+
+BO_ 110 SteeringWheelFlashingTX: 8 SteeringWheel
+
+BO_ 111 SteeringWheelFlashingRX: 8 Raspberry
+
+BO_ 112 BatteryFlashingTX: 8 Battery
+
+BO_ 113 BatteryFlashingRX: 8 Raspberry
+
+BO_ 114 DasFrontFlashingTX: 8 DasFront
+
+BO_ 115 DasFrontFlashingRX: 8 Raspberry
+
+BO_ 116 DasRearFlashingTX: 8 DasRear
+
+BO_ 117 DasRearFlashingRX: 8 Raspberry
+
+BO_ 118 TsacMainboardFlashingTX: 8 TsacMainboard
+
+BO_ 119 TsacMainboardFlashingRX: 8 Raspberry
+
+BO_ 120 TsacCellboard1FlashingTX: 8 TsacCellboard1
+
+BO_ 121 TsacCellboard1FlashingRX: 8 Raspberry
+
+BO_ 122 TsacCellboard2FlashingTX: 8 TsacCellboard2
+
+BO_ 123 TsacCellboard2FlashingRX: 8 Raspberry
+
+BO_ 124 TsacCellboard3FlashingTX: 8 TsacCellboard3
+
+BO_ 125 TsacCellboard3FlashingRX: 8 Raspberry
+
+BO_ 126 TsacCellboard4FlashingTX: 8 TsacCellboard4
+
+BO_ 127 TsacCellboard4FlashingRX: 8 Raspberry
+
+BO_ 128 TsacCellboard5FlashingTX: 8 TsacCellboard5
+
+BO_ 129 TsacCellboard5FlashingRX: 8 Raspberry
+
+BO_ 130 TsacCellboard6FlashingTX: 8 TsacCellboard6
+
+BO_ 131 TsacCellboard6FlashingRX: 8 Raspberry
+
+BO_ 132 SteeringBoardFlashingTX: 8 TsacCellboard6
+
+BO_ 133 SteeringBoardFlashingRX: 8 Raspberry
 
 BO_ 1248 DasFrontFsm: 1 DasFront
  SG_ status : 0|2@1+ (1,0) [0|0] "enum"  Vector__XXX
@@ -1608,6 +1676,7 @@ CM_ BU_ Cooling "The cooling board is a board that receives temperatures through
 CM_ BU_ DasFront "Front Das is a board that receives data from multiple sources and sends it resampled to the main network.";
 CM_ BU_ DasRear "Rear Das is a board that receives data from multiple sources and sends it resampled to the main network.";
 CM_ BU_ Ecu "Ecu of the vehicle, talks to inverters and keeps car state.";
+CM_ BU_ Flashing_messages "All flashing messages for the boards.";
 CM_ BU_ Imu "Inertial Measurement Unit, reads acceleration and angular velocity from the IMU sensor and provides it to other nodes.";
 CM_ BU_ Lvac "Low Voltage Battery Management System (LVBMS) is a device that monitors and manages the low voltage battery system. It provides information about the battery status, voltage, current, and other parameters.";
 CM_ BU_ Pedals "Pedals handle throttle and brake inputs, as well as BOTS and brake pressures.";
@@ -1742,17 +1811,17 @@ BA_ "StandardName" SG_ 1237 voltage1 "Kraken_LowVoltageAccumulatorCellVoltage_vo
 BA_ "StandardName" SG_ 1238 average "LowVoltage_AccumulatorTemperature_average_degC";
 BA_ "StandardName" SG_ 1238 max "LowVoltage_AccumulatorTemperature_max_degC";
 BA_ "StandardName" SG_ 1238 min "LowVoltage_AccumulatorTemperature_min_degC";
-BA_ "StandardName" SG_ 1239 temperature12 "Kraken_LowVoltageAccumulatorTemperature_temperature12_degC";
-BA_ "StandardName" SG_ 1239 temperature6 "Kraken_LowVoltageAccumulatorTemperature_temperature6_degC";
-BA_ "StandardName" SG_ 1239 temperature11 "Kraken_LowVoltageAccumulatorTemperature_temperature11_degC";
-BA_ "StandardName" SG_ 1239 temperature5 "Kraken_LowVoltageAccumulatorTemperature_temperature5_degC";
 BA_ "StandardName" SG_ 1239 temperature10 "Kraken_LowVoltageAccumulatorTemperature_temperature10_degC";
-BA_ "StandardName" SG_ 1239 temperature4 "Kraken_LowVoltageAccumulatorTemperature_temperature4_degC";
+BA_ "StandardName" SG_ 1239 temperature5 "Kraken_LowVoltageAccumulatorTemperature_temperature5_degC";
 BA_ "StandardName" SG_ 1239 temperature9 "Kraken_LowVoltageAccumulatorTemperature_temperature9_degC";
-BA_ "StandardName" SG_ 1239 temperature3 "Kraken_LowVoltageAccumulatorTemperature_temperature3_degC";
+BA_ "StandardName" SG_ 1239 temperature4 "Kraken_LowVoltageAccumulatorTemperature_temperature4_degC";
 BA_ "StandardName" SG_ 1239 temperature8 "Kraken_LowVoltageAccumulatorTemperature_temperature8_degC";
-BA_ "StandardName" SG_ 1239 temperature2 "Kraken_LowVoltageAccumulatorTemperature_temperature2_degC";
+BA_ "StandardName" SG_ 1239 temperature3 "Kraken_LowVoltageAccumulatorTemperature_temperature3_degC";
+BA_ "StandardName" SG_ 1239 temperature12 "Kraken_LowVoltageAccumulatorTemperature_temperature12_degC";
 BA_ "StandardName" SG_ 1239 temperature7 "Kraken_LowVoltageAccumulatorTemperature_temperature7_degC";
+BA_ "StandardName" SG_ 1239 temperature2 "Kraken_LowVoltageAccumulatorTemperature_temperature2_degC";
+BA_ "StandardName" SG_ 1239 temperature11 "Kraken_LowVoltageAccumulatorTemperature_temperature11_degC";
+BA_ "StandardName" SG_ 1239 temperature6 "Kraken_LowVoltageAccumulatorTemperature_temperature6_degC";
 BA_ "StandardName" SG_ 1239 temperature1 "Kraken_LowVoltageAccumulatorTemperature_temperature1_degC";
 BA_ "StandardName" SG_ 1240 status "Kraken_SteeringWheelFsm_status_enum";
 BA_ "SignalTypeName" SG_ 1240 status "SteeringWheelStatus";

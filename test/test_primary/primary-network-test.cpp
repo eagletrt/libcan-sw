@@ -111,18 +111,18 @@
 #define PRIMARY_NETWORK_TEST_LVACTEMPERATUREINFO_MIN_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_LVACTEMPERATUREINFO_MAX_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_LVACTEMPERATUREINFO_AVERAGE_MIN (-50.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN (2.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN (2.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MIN (-50.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MIN (-50.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MIN (-50.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MIN (-50.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MIN (-50.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN (-50.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MIN (-50.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MIN (-50.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MIN (-50.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MIN (-50.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN (-50.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN (-50.0f)
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELFSM_STATUS_MIN (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELVERSION_MAJOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELVERSION_MINOR_MIN (PRIMARY_NETWORK_TEST_UINT16_ZERO)
@@ -1326,18 +1326,18 @@
 #define PRIMARY_NETWORK_TEST_LVACTEMPERATUREINFO_MIN_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_LVACTEMPERATUREINFO_MAX_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_LVACTEMPERATUREINFO_AVERAGE_MAX (125.0f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX (4.5f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX (4.5f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MAX (125.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MAX (125.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MAX (125.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MAX (125.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MAX (125.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX (125.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MAX (125.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MAX (125.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MAX (125.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MAX (125.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX (125.0f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX (125.0f)
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELFSM_STATUS_MAX (PRIMARY_NETWORK_TEST_UINT8_ZERO)
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELVERSION_MAJOR_MAX (static_cast<uint16_t>(65535))
 #define PRIMARY_NETWORK_TEST_STEERINGWHEELVERSION_MINOR_MAX (static_cast<uint16_t>(65535))
@@ -2499,18 +2499,18 @@
 #define PRIMARY_NETWORK_TEST_LVACTEMPERATUREINFO_MIN_TOLERANCE (0.00505f)
 #define PRIMARY_NETWORK_TEST_LVACTEMPERATUREINFO_MAX_TOLERANCE (0.00505f)
 #define PRIMARY_NETWORK_TEST_LVACTEMPERATUREINFO_AVERAGE_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE (0.00505f)
-#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE (0.00505f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE (0.101f)
+#define PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_CONTROLMAPSSET_POWER_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_CONTROLMAPSSET_TORQUEVECTORING_TOLERANCE (0.101f)
 #define PRIMARY_NETWORK_TEST_CONTROLMAPSSET_REGEN_TOLERANCE (0.101f)
@@ -3309,6 +3309,142 @@ TEST(PrimaryNetworkTestIdIsValidTest,
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER)));
 }
 TEST(PrimaryNetworkTestIdIsValidTest,
+     EcuflashingtxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     EcuflashingrxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     PedalsflashingtxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     PedalsflashingrxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     CoolingflashingtxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     CoolingflashingrxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     LvacflashingtxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     LvacflashingrxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     PipoflashingtxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     PipoflashingrxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     SteeringwheelflashingtxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     SteeringwheelflashingrxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     BatteryflashingtxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     BatteryflashingrxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     DasfrontflashingtxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     DasfrontflashingrxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     DasrearflashingtxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     DasrearflashingrxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     TsacmainboardflashingtxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     TsacmainboardflashingrxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     Tsaccellboard1flashingtxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     Tsaccellboard1flashingrxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     Tsaccellboard2flashingtxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     Tsaccellboard2flashingrxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     Tsaccellboard3flashingtxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     Tsaccellboard3flashingrxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     Tsaccellboard4flashingtxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     Tsaccellboard4flashingrxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     Tsaccellboard5flashingtxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     Tsaccellboard5flashingrxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     Tsaccellboard6flashingtxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     Tsaccellboard6flashingrxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     SteeringboardflashingtxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
+     SteeringboardflashingrxIdTest) {
+    EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX)));
+}
+TEST(PrimaryNetworkTestIdIsValidTest,
      DasfrontfsmIdTest) {
     EXPECT_TRUE(can_primary_api_id_is_valid(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM)));
 }
@@ -3988,6 +4124,142 @@ TEST(PrimaryNetworkTestIndexIsValidTest,
 TEST(PrimaryNetworkTestIndexIsValidTest,
      SteeringencoderIndexTest) {
     EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     EcuflashingtxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGTX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     EcuflashingrxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGRX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     PedalsflashingtxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGTX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     PedalsflashingrxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGRX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     CoolingflashingtxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGTX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     CoolingflashingrxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGRX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     LvacflashingtxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGTX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     LvacflashingrxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGRX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     PipoflashingtxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGTX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     PipoflashingrxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGRX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     SteeringwheelflashingtxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGTX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     SteeringwheelflashingrxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGRX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     BatteryflashingtxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGTX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     BatteryflashingrxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGRX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     DasfrontflashingtxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGTX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     DasfrontflashingrxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGRX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     DasrearflashingtxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGTX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     DasrearflashingrxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGRX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     TsacmainboardflashingtxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGTX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     TsacmainboardflashingrxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGRX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     Tsaccellboard1flashingtxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGTX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     Tsaccellboard1flashingrxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGRX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     Tsaccellboard2flashingtxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGTX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     Tsaccellboard2flashingrxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGRX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     Tsaccellboard3flashingtxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGTX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     Tsaccellboard3flashingrxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGRX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     Tsaccellboard4flashingtxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGTX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     Tsaccellboard4flashingrxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGRX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     Tsaccellboard5flashingtxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGTX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     Tsaccellboard5flashingrxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGRX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     Tsaccellboard6flashingtxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGTX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     Tsaccellboard6flashingrxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGRX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     SteeringboardflashingtxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGTX));
+}
+TEST(PrimaryNetworkTestIndexIsValidTest,
+     SteeringboardflashingrxIndexTest) {
+    EXPECT_TRUE(can_primary_api_index_is_valid(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGRX));
 }
 TEST(PrimaryNetworkTestIndexIsValidTest,
      DasfrontfsmIndexTest) {
@@ -4727,6 +4999,176 @@ TEST(PrimaryNetworkTestIndexFromIdTest,
      SteeringencoderIdTest) {
     EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER)),
               CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     EcuflashingtxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX)),
+              CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     EcuflashingrxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX)),
+              CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     PedalsflashingtxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX)),
+              CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     PedalsflashingrxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX)),
+              CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     CoolingflashingtxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX)),
+              CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     CoolingflashingrxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX)),
+              CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     LvacflashingtxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX)),
+              CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     LvacflashingrxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX)),
+              CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     PipoflashingtxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX)),
+              CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     PipoflashingrxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX)),
+              CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     SteeringwheelflashingtxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX)),
+              CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     SteeringwheelflashingrxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX)),
+              CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     BatteryflashingtxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX)),
+              CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     BatteryflashingrxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX)),
+              CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     DasfrontflashingtxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX)),
+              CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     DasfrontflashingrxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX)),
+              CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     DasrearflashingtxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX)),
+              CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     DasrearflashingrxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX)),
+              CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     TsacmainboardflashingtxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX)),
+              CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     TsacmainboardflashingrxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX)),
+              CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     Tsaccellboard1flashingtxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX)),
+              CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGTX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     Tsaccellboard1flashingrxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX)),
+              CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGRX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     Tsaccellboard2flashingtxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX)),
+              CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGTX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     Tsaccellboard2flashingrxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX)),
+              CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGRX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     Tsaccellboard3flashingtxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX)),
+              CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGTX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     Tsaccellboard3flashingrxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX)),
+              CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGRX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     Tsaccellboard4flashingtxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX)),
+              CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGTX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     Tsaccellboard4flashingrxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX)),
+              CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGRX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     Tsaccellboard5flashingtxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX)),
+              CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGTX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     Tsaccellboard5flashingrxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX)),
+              CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGRX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     Tsaccellboard6flashingtxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX)),
+              CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGTX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     Tsaccellboard6flashingrxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX)),
+              CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGRX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     SteeringboardflashingtxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX)),
+              CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIndexFromIdTest,
+     SteeringboardflashingrxIdTest) {
+    EXPECT_EQ(can_primary_api_index_from_id(static_cast<enum CanPrimaryMessageFrameId>(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX)),
+              CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGRX);
 }
 TEST(PrimaryNetworkTestIndexFromIdTest,
      DasfrontfsmIdTest) {
@@ -5578,6 +6020,176 @@ TEST(PrimaryNetworkTestIdFromIndexTest,
      SteeringencoderIndexTest) {
     EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER),
               CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     EcuflashingtxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGTX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     EcuflashingrxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGRX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     PedalsflashingtxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGTX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     PedalsflashingrxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGRX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     CoolingflashingtxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGTX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     CoolingflashingrxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGRX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     LvacflashingtxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGTX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     LvacflashingrxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGRX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     PipoflashingtxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGTX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     PipoflashingrxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGRX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     SteeringwheelflashingtxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGTX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     SteeringwheelflashingrxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGRX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     BatteryflashingtxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGTX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     BatteryflashingrxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGRX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     DasfrontflashingtxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGTX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     DasfrontflashingrxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGRX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     DasrearflashingtxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGTX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     DasrearflashingrxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGRX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     TsacmainboardflashingtxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGTX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     TsacmainboardflashingrxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGRX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     Tsaccellboard1flashingtxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGTX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     Tsaccellboard1flashingrxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGRX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     Tsaccellboard2flashingtxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGTX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     Tsaccellboard2flashingrxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGRX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     Tsaccellboard3flashingtxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGTX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     Tsaccellboard3flashingrxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGRX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     Tsaccellboard4flashingtxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGTX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     Tsaccellboard4flashingrxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGRX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     Tsaccellboard5flashingtxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGTX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     Tsaccellboard5flashingrxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGRX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     Tsaccellboard6flashingtxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGTX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     Tsaccellboard6flashingrxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGRX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     SteeringboardflashingtxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGTX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX);
+}
+TEST(PrimaryNetworkTestIdFromIndexTest,
+     SteeringboardflashingrxIndexTest) {
+    EXPECT_EQ(can_primary_api_id_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGRX),
+              CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX);
 }
 TEST(PrimaryNetworkTestIdFromIndexTest,
      DasfrontfsmIndexTest) {
@@ -7271,20 +7883,20 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature1EncodeDecodeUnderflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_temperature1_decode(prv_lvactemperature_temperature1_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MIN - 0.005f)),
+    EXPECT_NEAR(prv_lvactemperature_temperature1_decode(prv_lvactemperature_temperature1_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MIN - 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MIN,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature1EncodeDecodeOverflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_temperature1_decode(prv_lvactemperature_temperature1_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MAX + 0.005f)),
+    EXPECT_NEAR(prv_lvactemperature_temperature1_decode(prv_lvactemperature_temperature1_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MAX + 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MAX,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature1EncodeDecodeMiddleValueTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_temperature1_decode(prv_lvactemperature_temperature1_encode(3.25f)),
-                3.25f,
+    EXPECT_NEAR(prv_lvactemperature_temperature1_decode(prv_lvactemperature_temperature1_encode(37.5f)),
+                37.5f,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
@@ -7301,20 +7913,20 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature2EncodeDecodeUnderflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_temperature2_decode(prv_lvactemperature_temperature2_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MIN - 0.005f)),
+    EXPECT_NEAR(prv_lvactemperature_temperature2_decode(prv_lvactemperature_temperature2_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MIN - 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MIN,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature2EncodeDecodeOverflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_temperature2_decode(prv_lvactemperature_temperature2_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MAX + 0.005f)),
+    EXPECT_NEAR(prv_lvactemperature_temperature2_decode(prv_lvactemperature_temperature2_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MAX + 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MAX,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature2EncodeDecodeMiddleValueTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_temperature2_decode(prv_lvactemperature_temperature2_encode(3.25f)),
-                3.25f,
+    EXPECT_NEAR(prv_lvactemperature_temperature2_decode(prv_lvactemperature_temperature2_encode(37.5f)),
+                37.5f,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
@@ -7331,20 +7943,20 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature3EncodeDecodeUnderflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_temperature3_decode(prv_lvactemperature_temperature3_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MIN - 0.005f)),
+    EXPECT_NEAR(prv_lvactemperature_temperature3_decode(prv_lvactemperature_temperature3_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MIN - 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MIN,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature3EncodeDecodeOverflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_temperature3_decode(prv_lvactemperature_temperature3_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MAX + 0.005f)),
+    EXPECT_NEAR(prv_lvactemperature_temperature3_decode(prv_lvactemperature_temperature3_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MAX + 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MAX,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature3EncodeDecodeMiddleValueTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_temperature3_decode(prv_lvactemperature_temperature3_encode(3.25f)),
-                3.25f,
+    EXPECT_NEAR(prv_lvactemperature_temperature3_decode(prv_lvactemperature_temperature3_encode(37.5f)),
+                37.5f,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
@@ -7361,20 +7973,20 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature4EncodeDecodeUnderflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_temperature4_decode(prv_lvactemperature_temperature4_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MIN - 0.005f)),
+    EXPECT_NEAR(prv_lvactemperature_temperature4_decode(prv_lvactemperature_temperature4_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MIN - 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MIN,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature4EncodeDecodeOverflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_temperature4_decode(prv_lvactemperature_temperature4_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MAX + 0.005f)),
+    EXPECT_NEAR(prv_lvactemperature_temperature4_decode(prv_lvactemperature_temperature4_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MAX + 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MAX,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature4EncodeDecodeMiddleValueTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_temperature4_decode(prv_lvactemperature_temperature4_encode(3.25f)),
-                3.25f,
+    EXPECT_NEAR(prv_lvactemperature_temperature4_decode(prv_lvactemperature_temperature4_encode(37.5f)),
+                37.5f,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
@@ -7391,50 +8003,50 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature5EncodeDecodeUnderflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_temperature5_decode(prv_lvactemperature_temperature5_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MIN - 0.005f)),
+    EXPECT_NEAR(prv_lvactemperature_temperature5_decode(prv_lvactemperature_temperature5_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MIN - 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MIN,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature5EncodeDecodeOverflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_temperature5_decode(prv_lvactemperature_temperature5_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MAX + 0.005f)),
+    EXPECT_NEAR(prv_lvactemperature_temperature5_decode(prv_lvactemperature_temperature5_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MAX + 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MAX,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature5EncodeDecodeMiddleValueTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_temperature5_decode(prv_lvactemperature_temperature5_encode(3.25f)),
-                3.25f,
+    EXPECT_NEAR(prv_lvactemperature_temperature5_decode(prv_lvactemperature_temperature5_encode(37.5f)),
+                37.5f,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureTemperature6EncodeDecodeMinimumTestGroupMux0) {
+     LvactemperatureTemperature6EncodeDecodeMinimumTestGroupMux1) {
     EXPECT_NEAR(prv_lvactemperature_temperature6_decode(prv_lvactemperature_temperature6_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureTemperature6EncodeDecodeMaximumTestGroupMux0) {
+     LvactemperatureTemperature6EncodeDecodeMaximumTestGroupMux1) {
     EXPECT_NEAR(prv_lvactemperature_temperature6_decode(prv_lvactemperature_temperature6_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureTemperature6EncodeDecodeUnderflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_temperature6_decode(prv_lvactemperature_temperature6_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN - 0.005f)),
+     LvactemperatureTemperature6EncodeDecodeUnderflowTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature6_decode(prv_lvactemperature_temperature6_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN - 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureTemperature6EncodeDecodeOverflowTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_temperature6_decode(prv_lvactemperature_temperature6_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX + 0.005f)),
+     LvactemperatureTemperature6EncodeDecodeOverflowTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature6_decode(prv_lvactemperature_temperature6_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX + 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureTemperature6EncodeDecodeMiddleValueTestGroupMux0) {
-    EXPECT_NEAR(prv_lvactemperature_temperature6_decode(prv_lvactemperature_temperature6_encode(3.25f)),
-                3.25f,
+     LvactemperatureTemperature6EncodeDecodeMiddleValueTestGroupMux1) {
+    EXPECT_NEAR(prv_lvactemperature_temperature6_decode(prv_lvactemperature_temperature6_encode(37.5f)),
+                37.5f,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
@@ -7451,20 +8063,20 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature7EncodeDecodeUnderflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_temperature7_decode(prv_lvactemperature_temperature7_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MIN - 0.005f)),
+    EXPECT_NEAR(prv_lvactemperature_temperature7_decode(prv_lvactemperature_temperature7_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MIN - 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MIN,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature7EncodeDecodeOverflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_temperature7_decode(prv_lvactemperature_temperature7_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MAX + 0.005f)),
+    EXPECT_NEAR(prv_lvactemperature_temperature7_decode(prv_lvactemperature_temperature7_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MAX + 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MAX,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature7EncodeDecodeMiddleValueTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_temperature7_decode(prv_lvactemperature_temperature7_encode(3.25f)),
-                3.25f,
+    EXPECT_NEAR(prv_lvactemperature_temperature7_decode(prv_lvactemperature_temperature7_encode(37.5f)),
+                37.5f,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
@@ -7481,20 +8093,20 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature8EncodeDecodeUnderflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_temperature8_decode(prv_lvactemperature_temperature8_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MIN - 0.005f)),
+    EXPECT_NEAR(prv_lvactemperature_temperature8_decode(prv_lvactemperature_temperature8_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MIN - 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MIN,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature8EncodeDecodeOverflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_temperature8_decode(prv_lvactemperature_temperature8_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MAX + 0.005f)),
+    EXPECT_NEAR(prv_lvactemperature_temperature8_decode(prv_lvactemperature_temperature8_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MAX + 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MAX,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature8EncodeDecodeMiddleValueTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_temperature8_decode(prv_lvactemperature_temperature8_encode(3.25f)),
-                3.25f,
+    EXPECT_NEAR(prv_lvactemperature_temperature8_decode(prv_lvactemperature_temperature8_encode(37.5f)),
+                37.5f,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
@@ -7511,20 +8123,20 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature9EncodeDecodeUnderflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_temperature9_decode(prv_lvactemperature_temperature9_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MIN - 0.005f)),
+    EXPECT_NEAR(prv_lvactemperature_temperature9_decode(prv_lvactemperature_temperature9_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MIN - 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MIN,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature9EncodeDecodeOverflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_temperature9_decode(prv_lvactemperature_temperature9_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MAX + 0.005f)),
+    EXPECT_NEAR(prv_lvactemperature_temperature9_decode(prv_lvactemperature_temperature9_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MAX + 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MAX,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature9EncodeDecodeMiddleValueTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_temperature9_decode(prv_lvactemperature_temperature9_encode(3.25f)),
-                3.25f,
+    EXPECT_NEAR(prv_lvactemperature_temperature9_decode(prv_lvactemperature_temperature9_encode(37.5f)),
+                37.5f,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
@@ -7541,80 +8153,80 @@ TEST(PrimaryNetworkTestEncodeDecodeTest,
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature10EncodeDecodeUnderflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_temperature10_decode(prv_lvactemperature_temperature10_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MIN - 0.005f)),
+    EXPECT_NEAR(prv_lvactemperature_temperature10_decode(prv_lvactemperature_temperature10_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MIN - 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MIN,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature10EncodeDecodeOverflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_temperature10_decode(prv_lvactemperature_temperature10_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MAX + 0.005f)),
+    EXPECT_NEAR(prv_lvactemperature_temperature10_decode(prv_lvactemperature_temperature10_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MAX + 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MAX,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
      LvactemperatureTemperature10EncodeDecodeMiddleValueTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_temperature10_decode(prv_lvactemperature_temperature10_encode(3.25f)),
-                3.25f,
+    EXPECT_NEAR(prv_lvactemperature_temperature10_decode(prv_lvactemperature_temperature10_encode(37.5f)),
+                37.5f,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureTemperature11EncodeDecodeMinimumTestGroupMux1) {
+     LvactemperatureTemperature11EncodeDecodeMinimumTestGroupMux2) {
     EXPECT_NEAR(prv_lvactemperature_temperature11_decode(prv_lvactemperature_temperature11_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureTemperature11EncodeDecodeMaximumTestGroupMux1) {
+     LvactemperatureTemperature11EncodeDecodeMaximumTestGroupMux2) {
     EXPECT_NEAR(prv_lvactemperature_temperature11_decode(prv_lvactemperature_temperature11_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureTemperature11EncodeDecodeUnderflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_temperature11_decode(prv_lvactemperature_temperature11_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN - 0.005f)),
+     LvactemperatureTemperature11EncodeDecodeUnderflowTestGroupMux2) {
+    EXPECT_NEAR(prv_lvactemperature_temperature11_decode(prv_lvactemperature_temperature11_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN - 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureTemperature11EncodeDecodeOverflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_temperature11_decode(prv_lvactemperature_temperature11_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX + 0.005f)),
+     LvactemperatureTemperature11EncodeDecodeOverflowTestGroupMux2) {
+    EXPECT_NEAR(prv_lvactemperature_temperature11_decode(prv_lvactemperature_temperature11_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX + 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureTemperature11EncodeDecodeMiddleValueTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_temperature11_decode(prv_lvactemperature_temperature11_encode(3.25f)),
-                3.25f,
+     LvactemperatureTemperature11EncodeDecodeMiddleValueTestGroupMux2) {
+    EXPECT_NEAR(prv_lvactemperature_temperature11_decode(prv_lvactemperature_temperature11_encode(37.5f)),
+                37.5f,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureTemperature12EncodeDecodeMinimumTestGroupMux1) {
+     LvactemperatureTemperature12EncodeDecodeMinimumTestGroupMux2) {
     EXPECT_NEAR(prv_lvactemperature_temperature12_decode(prv_lvactemperature_temperature12_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureTemperature12EncodeDecodeMaximumTestGroupMux1) {
+     LvactemperatureTemperature12EncodeDecodeMaximumTestGroupMux2) {
     EXPECT_NEAR(prv_lvactemperature_temperature12_decode(prv_lvactemperature_temperature12_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureTemperature12EncodeDecodeUnderflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_temperature12_decode(prv_lvactemperature_temperature12_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN - 0.005f)),
+     LvactemperatureTemperature12EncodeDecodeUnderflowTestGroupMux2) {
+    EXPECT_NEAR(prv_lvactemperature_temperature12_decode(prv_lvactemperature_temperature12_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN - 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureTemperature12EncodeDecodeOverflowTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_temperature12_decode(prv_lvactemperature_temperature12_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX + 0.005f)),
+     LvactemperatureTemperature12EncodeDecodeOverflowTestGroupMux2) {
+    EXPECT_NEAR(prv_lvactemperature_temperature12_decode(prv_lvactemperature_temperature12_encode(PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX + 0.1f)),
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
-     LvactemperatureTemperature12EncodeDecodeMiddleValueTestGroupMux1) {
-    EXPECT_NEAR(prv_lvactemperature_temperature12_decode(prv_lvactemperature_temperature12_encode(3.25f)),
-                3.25f,
+     LvactemperatureTemperature12EncodeDecodeMiddleValueTestGroupMux2) {
+    EXPECT_NEAR(prv_lvactemperature_temperature12_decode(prv_lvactemperature_temperature12_encode(37.5f)),
+                37.5f,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 }
 TEST(PrimaryNetworkTestEncodeDecodeTest,
@@ -29916,6 +30528,2386 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     delete u1;
 }
 TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     EcuflashingtxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     EcuflashingtxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     EcuflashingtxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     EcuflashingtxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     EcuflashingtxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     EcuflashingrxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     EcuflashingrxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     EcuflashingrxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     EcuflashingrxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     EcuflashingrxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PedalsflashingtxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PedalsflashingtxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PedalsflashingtxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PedalsflashingtxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PedalsflashingtxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PedalsflashingrxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PedalsflashingrxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PedalsflashingrxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PedalsflashingrxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PedalsflashingrxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingflashingtxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingflashingtxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingflashingtxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingflashingtxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingflashingtxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingflashingrxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingflashingrxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingflashingrxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingflashingrxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     CoolingflashingrxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacflashingtxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacflashingtxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacflashingtxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacflashingtxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacflashingtxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacflashingrxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacflashingrxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacflashingrxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacflashingrxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvacflashingrxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PipoflashingtxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PipoflashingtxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PipoflashingtxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PipoflashingtxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PipoflashingtxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PipoflashingrxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PipoflashingrxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PipoflashingrxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PipoflashingrxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     PipoflashingrxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringwheelflashingtxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringwheelflashingtxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringwheelflashingtxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringwheelflashingtxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringwheelflashingtxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringwheelflashingrxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringwheelflashingrxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringwheelflashingrxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringwheelflashingrxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringwheelflashingrxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     BatteryflashingtxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     BatteryflashingtxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     BatteryflashingtxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     BatteryflashingtxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     BatteryflashingtxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     BatteryflashingrxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     BatteryflashingrxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     BatteryflashingrxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     BatteryflashingrxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     BatteryflashingrxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasfrontflashingtxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasfrontflashingtxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasfrontflashingtxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasfrontflashingtxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasfrontflashingtxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasfrontflashingrxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasfrontflashingrxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasfrontflashingrxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasfrontflashingrxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasfrontflashingrxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasrearflashingtxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasrearflashingtxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasrearflashingtxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasrearflashingtxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasrearflashingtxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasrearflashingrxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasrearflashingrxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasrearflashingrxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasrearflashingrxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     DasrearflashingrxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardflashingtxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardflashingtxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardflashingtxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardflashingtxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardflashingtxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardflashingrxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardflashingrxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardflashingrxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardflashingrxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     TsacmainboardflashingrxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard1flashingtxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard1flashingtxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard1flashingtxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard1flashingtxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard1flashingtxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard1flashingrxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard1flashingrxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard1flashingrxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard1flashingrxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard1flashingrxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard2flashingtxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard2flashingtxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard2flashingtxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard2flashingtxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard2flashingtxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard2flashingrxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard2flashingrxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard2flashingrxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard2flashingrxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard2flashingrxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard3flashingtxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard3flashingtxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard3flashingtxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard3flashingtxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard3flashingtxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard3flashingrxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard3flashingrxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard3flashingrxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard3flashingrxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard3flashingrxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard4flashingtxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard4flashingtxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard4flashingtxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard4flashingtxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard4flashingtxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard4flashingrxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard4flashingrxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard4flashingrxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard4flashingrxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard4flashingrxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard5flashingtxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard5flashingtxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard5flashingtxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard5flashingtxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard5flashingtxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard5flashingrxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard5flashingrxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard5flashingrxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard5flashingrxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard5flashingrxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard6flashingtxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard6flashingtxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard6flashingtxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard6flashingtxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard6flashingtxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard6flashingrxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard6flashingrxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard6flashingrxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard6flashingrxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     Tsaccellboard6flashingrxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringboardflashingtxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringboardflashingtxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringboardflashingtxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringboardflashingtxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringboardflashingtxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGTX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGTX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringboardflashingrxMinimum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringboardflashingrxMaximum) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringboardflashingrxUnderflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringboardflashingrxOverflowTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     SteeringboardflashingrxMiddleValueTest) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGRX, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGRX, dst_p, u2);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
      DasfrontfsmMinimum) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->dasfrontfsm.status =
@@ -43441,10 +46433,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MIN;
     u1->lvactemperature.group_payload.mux_0.temperature5 =
         PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MIN;
-    u1->lvactemperature.group_payload.mux_0.temperature6 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN;
 
-    uint8_t *dst_p = new uint8_t[7];
+    uint8_t *dst_p = new uint8_t[8];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
@@ -43467,9 +46457,6 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature5,
                 u2->lvactemperature.group_payload.mux_0.temperature5,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature6,
-                u2->lvactemperature.group_payload.mux_0.temperature6,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -43489,10 +46476,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MAX;
     u1->lvactemperature.group_payload.mux_0.temperature5 =
         PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MAX;
-    u1->lvactemperature.group_payload.mux_0.temperature6 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX;
 
-    uint8_t *dst_p = new uint8_t[7];
+    uint8_t *dst_p = new uint8_t[8];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
@@ -43515,9 +46500,6 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature5,
                 u2->lvactemperature.group_payload.mux_0.temperature5,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature6,
-                u2->lvactemperature.group_payload.mux_0.temperature6,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -43528,19 +46510,17 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->lvactemperature.group = 0;
     u1->lvactemperature.group_payload.mux_0.temperature1 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MIN - 0.005f;
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MIN - 0.1f;
     u1->lvactemperature.group_payload.mux_0.temperature2 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MIN - 0.005f;
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MIN - 0.1f;
     u1->lvactemperature.group_payload.mux_0.temperature3 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MIN - 0.005f;
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MIN - 0.1f;
     u1->lvactemperature.group_payload.mux_0.temperature4 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MIN - 0.005f;
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MIN - 0.1f;
     u1->lvactemperature.group_payload.mux_0.temperature5 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MIN - 0.005f;
-    u1->lvactemperature.group_payload.mux_0.temperature6 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN - 0.005f;
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MIN - 0.1f;
 
-    uint8_t *dst_p = new uint8_t[7];
+    uint8_t *dst_p = new uint8_t[8];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
@@ -43563,9 +46543,6 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.temperature5,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MIN,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.temperature6,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -43576,19 +46553,17 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->lvactemperature.group = 0;
     u1->lvactemperature.group_payload.mux_0.temperature1 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MAX + 0.005f;
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE1_MAX + 0.1f;
     u1->lvactemperature.group_payload.mux_0.temperature2 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MAX + 0.005f;
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE2_MAX + 0.1f;
     u1->lvactemperature.group_payload.mux_0.temperature3 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MAX + 0.005f;
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE3_MAX + 0.1f;
     u1->lvactemperature.group_payload.mux_0.temperature4 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MAX + 0.005f;
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE4_MAX + 0.1f;
     u1->lvactemperature.group_payload.mux_0.temperature5 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MAX + 0.005f;
-    u1->lvactemperature.group_payload.mux_0.temperature6 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX + 0.005f;
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MAX + 0.1f;
 
-    uint8_t *dst_p = new uint8_t[7];
+    uint8_t *dst_p = new uint8_t[8];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
@@ -43611,9 +46586,6 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.temperature5,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_MAX,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_0.temperature6,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -43623,14 +46595,13 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
      LvactemperatureMiddleValueTestGroupMux0) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->lvactemperature.group = 0;
-    u1->lvactemperature.group_payload.mux_0.temperature1 = 3.25f;
-    u1->lvactemperature.group_payload.mux_0.temperature2 = 3.25f;
-    u1->lvactemperature.group_payload.mux_0.temperature3 = 3.25f;
-    u1->lvactemperature.group_payload.mux_0.temperature4 = 3.25f;
-    u1->lvactemperature.group_payload.mux_0.temperature5 = 3.25f;
-    u1->lvactemperature.group_payload.mux_0.temperature6 = 3.25f;
+    u1->lvactemperature.group_payload.mux_0.temperature1 = 37.5f;
+    u1->lvactemperature.group_payload.mux_0.temperature2 = 37.5f;
+    u1->lvactemperature.group_payload.mux_0.temperature3 = 37.5f;
+    u1->lvactemperature.group_payload.mux_0.temperature4 = 37.5f;
+    u1->lvactemperature.group_payload.mux_0.temperature5 = 37.5f;
 
-    uint8_t *dst_p = new uint8_t[7];
+    uint8_t *dst_p = new uint8_t[8];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
@@ -43653,9 +46624,6 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature5,
                 u2->lvactemperature.group_payload.mux_0.temperature5,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE5_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_0.temperature6,
-                u2->lvactemperature.group_payload.mux_0.temperature6,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -43665,6 +46633,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
      LvactemperatureMinimumGroupMux1) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->lvactemperature.group = 1;
+    u1->lvactemperature.group_payload.mux_1.temperature6 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN;
     u1->lvactemperature.group_payload.mux_1.temperature7 =
         PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MIN;
     u1->lvactemperature.group_payload.mux_1.temperature8 =
@@ -43673,12 +46643,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MIN;
     u1->lvactemperature.group_payload.mux_1.temperature10 =
         PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MIN;
-    u1->lvactemperature.group_payload.mux_1.temperature11 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN;
-    u1->lvactemperature.group_payload.mux_1.temperature12 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN;
 
-    uint8_t *dst_p = new uint8_t[7];
+    uint8_t *dst_p = new uint8_t[8];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
@@ -43686,6 +46652,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
 
     EXPECT_EQ(u1->lvactemperature.group,
               u2->lvactemperature.group);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature6,
+                u2->lvactemperature.group_payload.mux_1.temperature6,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
     EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature7,
                 u2->lvactemperature.group_payload.mux_1.temperature7,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE);
@@ -43698,12 +46667,6 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature10,
                 u2->lvactemperature.group_payload.mux_1.temperature10,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature11,
-                u2->lvactemperature.group_payload.mux_1.temperature11,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature12,
-                u2->lvactemperature.group_payload.mux_1.temperature12,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -43713,6 +46676,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
      LvactemperatureMaximumGroupMux1) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->lvactemperature.group = 1;
+    u1->lvactemperature.group_payload.mux_1.temperature6 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX;
     u1->lvactemperature.group_payload.mux_1.temperature7 =
         PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MAX;
     u1->lvactemperature.group_payload.mux_1.temperature8 =
@@ -43721,12 +46686,8 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
         PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MAX;
     u1->lvactemperature.group_payload.mux_1.temperature10 =
         PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MAX;
-    u1->lvactemperature.group_payload.mux_1.temperature11 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX;
-    u1->lvactemperature.group_payload.mux_1.temperature12 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX;
 
-    uint8_t *dst_p = new uint8_t[7];
+    uint8_t *dst_p = new uint8_t[8];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
@@ -43734,6 +46695,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
 
     EXPECT_EQ(u1->lvactemperature.group,
               u2->lvactemperature.group);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature6,
+                u2->lvactemperature.group_payload.mux_1.temperature6,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
     EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature7,
                 u2->lvactemperature.group_payload.mux_1.temperature7,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE);
@@ -43746,12 +46710,6 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature10,
                 u2->lvactemperature.group_payload.mux_1.temperature10,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature11,
-                u2->lvactemperature.group_payload.mux_1.temperature11,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature12,
-                u2->lvactemperature.group_payload.mux_1.temperature12,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -43761,20 +46719,18 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
      LvactemperatureUnderflowTestGroupMux1) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->lvactemperature.group = 1;
+    u1->lvactemperature.group_payload.mux_1.temperature6 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN - 0.1f;
     u1->lvactemperature.group_payload.mux_1.temperature7 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MIN - 0.005f;
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MIN - 0.1f;
     u1->lvactemperature.group_payload.mux_1.temperature8 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MIN - 0.005f;
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MIN - 0.1f;
     u1->lvactemperature.group_payload.mux_1.temperature9 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MIN - 0.005f;
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MIN - 0.1f;
     u1->lvactemperature.group_payload.mux_1.temperature10 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MIN - 0.005f;
-    u1->lvactemperature.group_payload.mux_1.temperature11 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN - 0.005f;
-    u1->lvactemperature.group_payload.mux_1.temperature12 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN - 0.005f;
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MIN - 0.1f;
 
-    uint8_t *dst_p = new uint8_t[7];
+    uint8_t *dst_p = new uint8_t[8];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
@@ -43782,6 +46738,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
 
     EXPECT_EQ(u1->lvactemperature.group,
               u2->lvactemperature.group);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature6,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
     EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature7,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MIN,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE);
@@ -43794,12 +46753,6 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature10,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MIN,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature11,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature12,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -43809,20 +46762,18 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
      LvactemperatureOverflowTestGroupMux1) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->lvactemperature.group = 1;
+    u1->lvactemperature.group_payload.mux_1.temperature6 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX + 0.1f;
     u1->lvactemperature.group_payload.mux_1.temperature7 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MAX + 0.005f;
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MAX + 0.1f;
     u1->lvactemperature.group_payload.mux_1.temperature8 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MAX + 0.005f;
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE8_MAX + 0.1f;
     u1->lvactemperature.group_payload.mux_1.temperature9 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MAX + 0.005f;
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE9_MAX + 0.1f;
     u1->lvactemperature.group_payload.mux_1.temperature10 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MAX + 0.005f;
-    u1->lvactemperature.group_payload.mux_1.temperature11 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX + 0.005f;
-    u1->lvactemperature.group_payload.mux_1.temperature12 =
-        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX + 0.005f;
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MAX + 0.1f;
 
-    uint8_t *dst_p = new uint8_t[7];
+    uint8_t *dst_p = new uint8_t[8];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
@@ -43830,6 +46781,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
 
     EXPECT_EQ(u1->lvactemperature.group,
               u2->lvactemperature.group);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature6,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
     EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature7,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_MAX,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE);
@@ -43842,12 +46796,6 @@ TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
     EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature10,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_MAX,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature11,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
-    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_1.temperature12,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX,
-                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 
     delete u2;
     delete[] dst_p;
@@ -43857,14 +46805,13 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
      LvactemperatureMiddleValueTestGroupMux1) {
     CanPrimaryMessages *u1 = new CanPrimaryMessages;
     u1->lvactemperature.group = 1;
-    u1->lvactemperature.group_payload.mux_1.temperature7 = 3.25f;
-    u1->lvactemperature.group_payload.mux_1.temperature8 = 3.25f;
-    u1->lvactemperature.group_payload.mux_1.temperature9 = 3.25f;
-    u1->lvactemperature.group_payload.mux_1.temperature10 = 3.25f;
-    u1->lvactemperature.group_payload.mux_1.temperature11 = 3.25f;
-    u1->lvactemperature.group_payload.mux_1.temperature12 = 3.25f;
+    u1->lvactemperature.group_payload.mux_1.temperature6 = 37.5f;
+    u1->lvactemperature.group_payload.mux_1.temperature7 = 37.5f;
+    u1->lvactemperature.group_payload.mux_1.temperature8 = 37.5f;
+    u1->lvactemperature.group_payload.mux_1.temperature9 = 37.5f;
+    u1->lvactemperature.group_payload.mux_1.temperature10 = 37.5f;
 
-    uint8_t *dst_p = new uint8_t[7];
+    uint8_t *dst_p = new uint8_t[8];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
 
     CanPrimaryMessages *u2 = new CanPrimaryMessages;
@@ -43872,6 +46819,9 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
 
     EXPECT_EQ(u1->lvactemperature.group,
               u2->lvactemperature.group);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature6,
+                u2->lvactemperature.group_payload.mux_1.temperature6,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE6_TOLERANCE);
     EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature7,
                 u2->lvactemperature.group_payload.mux_1.temperature7,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE7_TOLERANCE);
@@ -43884,11 +46834,143 @@ TEST(PrimaryNetworkTestSerializeDeserializeTest,
     EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature10,
                 u2->lvactemperature.group_payload.mux_1.temperature10,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE10_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature11,
-                u2->lvactemperature.group_payload.mux_1.temperature11,
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
+     LvactemperatureMinimumGroupMux2) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->lvactemperature.group = 2;
+    u1->lvactemperature.group_payload.mux_2.temperature11 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN;
+    u1->lvactemperature.group_payload.mux_2.temperature12 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, dst_p, u2);
+
+    EXPECT_EQ(u1->lvactemperature.group,
+              u2->lvactemperature.group);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_2.temperature11,
+                u2->lvactemperature.group_payload.mux_2.temperature11,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
-    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_1.temperature12,
-                u2->lvactemperature.group_payload.mux_1.temperature12,
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_2.temperature12,
+                u2->lvactemperature.group_payload.mux_2.temperature12,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
+     LvactemperatureMaximumGroupMux2) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->lvactemperature.group = 2;
+    u1->lvactemperature.group_payload.mux_2.temperature11 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX;
+    u1->lvactemperature.group_payload.mux_2.temperature12 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, dst_p, u2);
+
+    EXPECT_EQ(u1->lvactemperature.group,
+              u2->lvactemperature.group);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_2.temperature11,
+                u2->lvactemperature.group_payload.mux_2.temperature11,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_2.temperature12,
+                u2->lvactemperature.group_payload.mux_2.temperature12,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
+     LvactemperatureUnderflowTestGroupMux2) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->lvactemperature.group = 2;
+    u1->lvactemperature.group_payload.mux_2.temperature11 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN - 0.1f;
+    u1->lvactemperature.group_payload.mux_2.temperature12 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN - 0.1f;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, dst_p, u2);
+
+    EXPECT_EQ(u1->lvactemperature.group,
+              u2->lvactemperature.group);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_2.temperature11,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_2.temperature12,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MIN,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTestMux,
+     LvactemperatureOverflowTestGroupMux2) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->lvactemperature.group = 2;
+    u1->lvactemperature.group_payload.mux_2.temperature11 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX + 0.1f;
+    u1->lvactemperature.group_payload.mux_2.temperature12 =
+        PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX + 0.1f;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, dst_p, u2);
+
+    EXPECT_EQ(u1->lvactemperature.group,
+              u2->lvactemperature.group);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_2.temperature11,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
+    EXPECT_NEAR(u2->lvactemperature.group_payload.mux_2.temperature12,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_MAX,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
+
+    delete u2;
+    delete[] dst_p;
+    delete u1;
+}
+TEST(PrimaryNetworkTestSerializeDeserializeTest,
+     LvactemperatureMiddleValueTestGroupMux2) {
+    CanPrimaryMessages *u1 = new CanPrimaryMessages;
+    u1->lvactemperature.group = 2;
+    u1->lvactemperature.group_payload.mux_2.temperature11 = 37.5f;
+    u1->lvactemperature.group_payload.mux_2.temperature12 = 37.5f;
+
+    uint8_t *dst_p = new uint8_t[8];
+    (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, u1, dst_p);
+
+    CanPrimaryMessages *u2 = new CanPrimaryMessages;
+    (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, dst_p, u2);
+
+    EXPECT_EQ(u1->lvactemperature.group,
+              u2->lvactemperature.group);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_2.temperature11,
+                u2->lvactemperature.group_payload.mux_2.temperature11,
+                PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE11_TOLERANCE);
+    EXPECT_NEAR(u1->lvactemperature.group_payload.mux_2.temperature12,
+                u2->lvactemperature.group_payload.mux_2.temperature12,
                 PRIMARY_NETWORK_TEST_LVACTEMPERATURE_TEMPERATURE12_TOLERANCE);
 
     delete u2;

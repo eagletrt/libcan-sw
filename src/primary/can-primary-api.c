@@ -75,6 +75,40 @@ bool can_primary_api_id_is_valid(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSIONINFO:
@@ -320,6 +354,74 @@ int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id) {
             return CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
             return CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGRX;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             return CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFSM;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
@@ -670,6 +772,74 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index) {
             return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO;
         case CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER;
+        case CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX;
+        case CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGTX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX;
+        case CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGRX:
+            return CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX;
         case CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFSM:
             return CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM;
         case CAN_PRIMARY_MESSAGE_INDEX_DASFRONTVERSION:
@@ -1490,8 +1660,8 @@ prv_lvactemperatureinfo_average_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_lvactemperature_temperature1_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode temperature2 signal from LvacTemperature message (multiplexed)
@@ -1501,8 +1671,8 @@ prv_lvactemperature_temperature1_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_lvactemperature_temperature2_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode temperature3 signal from LvacTemperature message (multiplexed)
@@ -1512,8 +1682,8 @@ prv_lvactemperature_temperature2_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_lvactemperature_temperature3_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode temperature4 signal from LvacTemperature message (multiplexed)
@@ -1523,8 +1693,8 @@ prv_lvactemperature_temperature3_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_lvactemperature_temperature4_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode temperature5 signal from LvacTemperature message (multiplexed)
@@ -1534,8 +1704,8 @@ prv_lvactemperature_temperature4_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_lvactemperature_temperature5_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode temperature6 signal from LvacTemperature message (multiplexed)
@@ -1545,8 +1715,8 @@ prv_lvactemperature_temperature5_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_lvactemperature_temperature6_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode temperature7 signal from LvacTemperature message (multiplexed)
@@ -1556,8 +1726,8 @@ prv_lvactemperature_temperature6_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_lvactemperature_temperature7_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode temperature8 signal from LvacTemperature message (multiplexed)
@@ -1567,8 +1737,8 @@ prv_lvactemperature_temperature7_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_lvactemperature_temperature8_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode temperature9 signal from LvacTemperature message (multiplexed)
@@ -1578,8 +1748,8 @@ prv_lvactemperature_temperature8_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_lvactemperature_temperature9_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode temperature10 signal from LvacTemperature message (multiplexed)
@@ -1589,8 +1759,8 @@ prv_lvactemperature_temperature9_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_lvactemperature_temperature10_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode temperature11 signal from LvacTemperature message (multiplexed)
@@ -1600,8 +1770,8 @@ prv_lvactemperature_temperature10_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_lvactemperature_temperature11_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode temperature12 signal from LvacTemperature message (multiplexed)
@@ -1611,8 +1781,8 @@ prv_lvactemperature_temperature11_encode(float value) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE uint16_t
 prv_lvactemperature_temperature12_encode(float value) {
-    float clamped = EAGLETRT_API_CLAMP(value, 2.0f, 4.5f);
-    return (uint16_t)roundf((clamped - (2.0f)) / 0.005f);
+    float clamped = EAGLETRT_API_CLAMP(value, -50.0f, 125.0f);
+    return (uint16_t)roundf((clamped - (-50.0f)) / 0.1f);
 }
 /*!
  * \brief Encode power signal from ControlMapsSet message
@@ -8587,7 +8757,7 @@ prv_lvactemperatureinfo_average_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_lvactemperature_temperature1_decode(uint16_t raw) {
-    return (float)raw * 0.005f + (2.0f);
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8598,7 +8768,7 @@ prv_lvactemperature_temperature1_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_lvactemperature_temperature2_decode(uint16_t raw) {
-    return (float)raw * 0.005f + (2.0f);
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8609,7 +8779,7 @@ prv_lvactemperature_temperature2_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_lvactemperature_temperature3_decode(uint16_t raw) {
-    return (float)raw * 0.005f + (2.0f);
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8620,7 +8790,7 @@ prv_lvactemperature_temperature3_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_lvactemperature_temperature4_decode(uint16_t raw) {
-    return (float)raw * 0.005f + (2.0f);
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8631,7 +8801,7 @@ prv_lvactemperature_temperature4_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_lvactemperature_temperature5_decode(uint16_t raw) {
-    return (float)raw * 0.005f + (2.0f);
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8642,7 +8812,7 @@ prv_lvactemperature_temperature5_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_lvactemperature_temperature6_decode(uint16_t raw) {
-    return (float)raw * 0.005f + (2.0f);
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8653,7 +8823,7 @@ prv_lvactemperature_temperature6_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_lvactemperature_temperature7_decode(uint16_t raw) {
-    return (float)raw * 0.005f + (2.0f);
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8664,7 +8834,7 @@ prv_lvactemperature_temperature7_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_lvactemperature_temperature8_decode(uint16_t raw) {
-    return (float)raw * 0.005f + (2.0f);
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8675,7 +8845,7 @@ prv_lvactemperature_temperature8_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_lvactemperature_temperature9_decode(uint16_t raw) {
-    return (float)raw * 0.005f + (2.0f);
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8686,7 +8856,7 @@ prv_lvactemperature_temperature9_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_lvactemperature_temperature10_decode(uint16_t raw) {
-    return (float)raw * 0.005f + (2.0f);
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8697,7 +8867,7 @@ prv_lvactemperature_temperature10_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_lvactemperature_temperature11_decode(uint16_t raw) {
-    return (float)raw * 0.005f + (2.0f);
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -8708,7 +8878,7 @@ prv_lvactemperature_temperature11_decode(uint16_t raw) {
 [[nodiscard]]
 EAGLETRT_STATIC_INLINE float
 prv_lvactemperature_temperature12_decode(uint16_t raw) {
-    return (float)raw * 0.005f + (2.0f);
+    return (float)raw * 0.1f + (-50.0f);
 }
 
 /*!
@@ -15540,7 +15710,7 @@ int can_primary_api_serialize_from_id(
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE: {
-            memset(dst_p, 0, 7);
+            memset(dst_p, 0, 8);
 
             /* Multiplexer 'group' */
             uint16_t temperature1 = prv_lvactemperature_temperature1_encode(data->lvactemperature.group_payload.mux_0.temperature1);
@@ -15548,44 +15718,49 @@ int can_primary_api_serialize_from_id(
             uint16_t temperature3 = prv_lvactemperature_temperature3_encode(data->lvactemperature.group_payload.mux_0.temperature3);
             uint16_t temperature4 = prv_lvactemperature_temperature4_encode(data->lvactemperature.group_payload.mux_0.temperature4);
             uint16_t temperature5 = prv_lvactemperature_temperature5_encode(data->lvactemperature.group_payload.mux_0.temperature5);
-            uint16_t temperature6 = prv_lvactemperature_temperature6_encode(data->lvactemperature.group_payload.mux_0.temperature6);
+            uint16_t temperature6 = prv_lvactemperature_temperature6_encode(data->lvactemperature.group_payload.mux_1.temperature6);
             uint16_t temperature7 = prv_lvactemperature_temperature7_encode(data->lvactemperature.group_payload.mux_1.temperature7);
             uint16_t temperature8 = prv_lvactemperature_temperature8_encode(data->lvactemperature.group_payload.mux_1.temperature8);
             uint16_t temperature9 = prv_lvactemperature_temperature9_encode(data->lvactemperature.group_payload.mux_1.temperature9);
             uint16_t temperature10 = prv_lvactemperature_temperature10_encode(data->lvactemperature.group_payload.mux_1.temperature10);
-            uint16_t temperature11 = prv_lvactemperature_temperature11_encode(data->lvactemperature.group_payload.mux_1.temperature11);
-            uint16_t temperature12 = prv_lvactemperature_temperature12_encode(data->lvactemperature.group_payload.mux_1.temperature12);
-            dst_p[0] |= int_pack_left_shift_u8(data->lvactemperature.group, 0U, 0x01U);
+            uint16_t temperature11 = prv_lvactemperature_temperature11_encode(data->lvactemperature.group_payload.mux_2.temperature11);
+            uint16_t temperature12 = prv_lvactemperature_temperature12_encode(data->lvactemperature.group_payload.mux_2.temperature12);
+            dst_p[0] |= int_pack_left_shift_u8(data->lvactemperature.group, 0U, 0x03U);
 
             switch (data->lvactemperature.group) {
                 case 0: {
-                    dst_p[0] |= int_pack_left_shift_u16(temperature1, 1U, 0xfeU);
-                    dst_p[1] |= int_pack_right_shift_u16(temperature1, 7U, 0x03U);
-                    dst_p[1] |= int_pack_left_shift_u16(temperature2, 2U, 0xfcU);
-                    dst_p[2] |= int_pack_right_shift_u16(temperature2, 6U, 0x07U);
-                    dst_p[2] |= int_pack_left_shift_u16(temperature3, 3U, 0xf8U);
-                    dst_p[3] |= int_pack_right_shift_u16(temperature3, 5U, 0x0fU);
-                    dst_p[3] |= int_pack_left_shift_u16(temperature4, 4U, 0xf0U);
-                    dst_p[4] |= int_pack_right_shift_u16(temperature4, 4U, 0x1fU);
-                    dst_p[4] |= int_pack_left_shift_u16(temperature5, 5U, 0xe0U);
-                    dst_p[5] |= int_pack_right_shift_u16(temperature5, 3U, 0x3fU);
-                    dst_p[5] |= int_pack_left_shift_u16(temperature6, 6U, 0xc0U);
-                    dst_p[6] |= int_pack_right_shift_u16(temperature6, 2U, 0x7fU);
+                    dst_p[0] |= int_pack_left_shift_u16(temperature1, 2U, 0xfcU);
+                    dst_p[1] |= int_pack_right_shift_u16(temperature1, 6U, 0x1fU);
+                    dst_p[1] |= int_pack_left_shift_u16(temperature2, 5U, 0xe0U);
+                    dst_p[2] |= int_pack_right_shift_u16(temperature2, 3U, 0xffU);
+                    dst_p[3] |= int_pack_left_shift_u16(temperature3, 0U, 0xffU);
+                    dst_p[4] |= int_pack_right_shift_u16(temperature3, 8U, 0x07U);
+                    dst_p[4] |= int_pack_left_shift_u16(temperature4, 3U, 0xf8U);
+                    dst_p[5] |= int_pack_right_shift_u16(temperature4, 5U, 0x3fU);
+                    dst_p[5] |= int_pack_left_shift_u16(temperature5, 6U, 0xc0U);
+                    dst_p[6] |= int_pack_right_shift_u16(temperature5, 2U, 0xffU);
+                    dst_p[7] |= int_pack_right_shift_u16(temperature5, 10U, 0x01U);
                     break;
                 }
                 case 1: {
-                    dst_p[0] |= int_pack_left_shift_u16(temperature7, 1U, 0xfeU);
-                    dst_p[1] |= int_pack_right_shift_u16(temperature7, 7U, 0x03U);
-                    dst_p[1] |= int_pack_left_shift_u16(temperature8, 2U, 0xfcU);
-                    dst_p[2] |= int_pack_right_shift_u16(temperature8, 6U, 0x07U);
-                    dst_p[2] |= int_pack_left_shift_u16(temperature9, 3U, 0xf8U);
-                    dst_p[3] |= int_pack_right_shift_u16(temperature9, 5U, 0x0fU);
-                    dst_p[3] |= int_pack_left_shift_u16(temperature10, 4U, 0xf0U);
-                    dst_p[4] |= int_pack_right_shift_u16(temperature10, 4U, 0x1fU);
-                    dst_p[4] |= int_pack_left_shift_u16(temperature11, 5U, 0xe0U);
-                    dst_p[5] |= int_pack_right_shift_u16(temperature11, 3U, 0x3fU);
-                    dst_p[5] |= int_pack_left_shift_u16(temperature12, 6U, 0xc0U);
-                    dst_p[6] |= int_pack_right_shift_u16(temperature12, 2U, 0x7fU);
+                    dst_p[0] |= int_pack_left_shift_u16(temperature6, 2U, 0xfcU);
+                    dst_p[1] |= int_pack_right_shift_u16(temperature6, 6U, 0x1fU);
+                    dst_p[1] |= int_pack_left_shift_u16(temperature7, 5U, 0xe0U);
+                    dst_p[2] |= int_pack_right_shift_u16(temperature7, 3U, 0xffU);
+                    dst_p[3] |= int_pack_left_shift_u16(temperature8, 0U, 0xffU);
+                    dst_p[4] |= int_pack_right_shift_u16(temperature8, 8U, 0x07U);
+                    dst_p[4] |= int_pack_left_shift_u16(temperature9, 3U, 0xf8U);
+                    dst_p[5] |= int_pack_right_shift_u16(temperature9, 5U, 0x3fU);
+                    dst_p[5] |= int_pack_left_shift_u16(temperature10, 6U, 0xc0U);
+                    dst_p[6] |= int_pack_right_shift_u16(temperature10, 2U, 0xffU);
+                    dst_p[7] |= int_pack_right_shift_u16(temperature10, 10U, 0x01U);
+                    break;
+                }
+                case 2: {
+                    dst_p[0] |= int_pack_left_shift_u16(temperature11, 2U, 0xfcU);
+                    dst_p[1] |= int_pack_right_shift_u16(temperature11, 6U, 0x1fU);
+                    dst_p[1] |= int_pack_left_shift_u16(temperature12, 5U, 0xe0U);
+                    dst_p[2] |= int_pack_right_shift_u16(temperature12, 3U, 0xffU);
                     break;
                 }
                 default:
@@ -15902,6 +16077,210 @@ int can_primary_api_serialize_from_id(
             dst_p[0] |= int_pack_left_shift_u16(angle, 0U, 0xffU);
             dst_p[1] |= int_pack_right_shift_u16(angle, 8U, 0x1fU);
             return can_primary_byte_size_steeringencoder;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_ecuflashingtx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_ecuflashingrx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_pedalsflashingtx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_pedalsflashingrx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_coolingflashingtx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_coolingflashingrx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_lvacflashingtx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_lvacflashingrx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_pipoflashingtx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_pipoflashingrx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_steeringwheelflashingtx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_steeringwheelflashingrx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_batteryflashingtx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_batteryflashingrx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_dasfrontflashingtx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_dasfrontflashingrx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_dasrearflashingtx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_dasrearflashingrx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_tsacmainboardflashingtx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_tsacmainboardflashingrx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_tsaccellboard1flashingtx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_tsaccellboard1flashingrx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_tsaccellboard2flashingtx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_tsaccellboard2flashingrx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_tsaccellboard3flashingtx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_tsaccellboard3flashingrx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_tsaccellboard4flashingtx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_tsaccellboard4flashingrx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_tsaccellboard5flashingtx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_tsaccellboard5flashingrx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_tsaccellboard6flashingtx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_tsaccellboard6flashingrx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_steeringboardflashingtx;
+        }
+
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX: {
+
+            memset(dst_p, 0, 8);
+            return can_primary_byte_size_steeringboardflashingrx;
         }
 
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM: {
@@ -19874,61 +20253,66 @@ int can_primary_api_deserialize_from_id(
             {
 
                 /* Extract multiplexer 'group' value */
-                dst_p->lvactemperature.group = int_unpack_right_shift_u8(data[0], 0U, 0x01U);
+                dst_p->lvactemperature.group = int_unpack_right_shift_u8(data[0], 0U, 0x03U);
 
                 switch (dst_p->lvactemperature.group) {
                     case 0: {
                         uint16_t temperature1_raw = {};
-                        temperature1_raw |= int_unpack_right_shift_u16(data[0], 1U, 0xfeU);
-                        temperature1_raw |= int_unpack_left_shift_u16(data[1], 7U, 0x03U);
+                        temperature1_raw |= int_unpack_right_shift_u16(data[0], 2U, 0xfcU);
+                        temperature1_raw |= int_unpack_left_shift_u16(data[1], 6U, 0x1fU);
                         dst_p->lvactemperature.group_payload.mux_0.temperature1 = prv_lvactemperature_temperature1_decode(temperature1_raw);
                         uint16_t temperature2_raw = {};
-                        temperature2_raw |= int_unpack_right_shift_u16(data[1], 2U, 0xfcU);
-                        temperature2_raw |= int_unpack_left_shift_u16(data[2], 6U, 0x07U);
+                        temperature2_raw |= int_unpack_right_shift_u16(data[1], 5U, 0xe0U);
+                        temperature2_raw |= int_unpack_left_shift_u16(data[2], 3U, 0xffU);
                         dst_p->lvactemperature.group_payload.mux_0.temperature2 = prv_lvactemperature_temperature2_decode(temperature2_raw);
                         uint16_t temperature3_raw = {};
-                        temperature3_raw |= int_unpack_right_shift_u16(data[2], 3U, 0xf8U);
-                        temperature3_raw |= int_unpack_left_shift_u16(data[3], 5U, 0x0fU);
+                        temperature3_raw |= int_unpack_right_shift_u16(data[3], 0U, 0xffU);
+                        temperature3_raw |= int_unpack_left_shift_u16(data[4], 8U, 0x07U);
                         dst_p->lvactemperature.group_payload.mux_0.temperature3 = prv_lvactemperature_temperature3_decode(temperature3_raw);
                         uint16_t temperature4_raw = {};
-                        temperature4_raw |= int_unpack_right_shift_u16(data[3], 4U, 0xf0U);
-                        temperature4_raw |= int_unpack_left_shift_u16(data[4], 4U, 0x1fU);
+                        temperature4_raw |= int_unpack_right_shift_u16(data[4], 3U, 0xf8U);
+                        temperature4_raw |= int_unpack_left_shift_u16(data[5], 5U, 0x3fU);
                         dst_p->lvactemperature.group_payload.mux_0.temperature4 = prv_lvactemperature_temperature4_decode(temperature4_raw);
                         uint16_t temperature5_raw = {};
-                        temperature5_raw |= int_unpack_right_shift_u16(data[4], 5U, 0xe0U);
-                        temperature5_raw |= int_unpack_left_shift_u16(data[5], 3U, 0x3fU);
+                        temperature5_raw |= int_unpack_right_shift_u16(data[5], 6U, 0xc0U);
+                        temperature5_raw |= int_unpack_left_shift_u16(data[6], 2U, 0xffU);
+                        temperature5_raw |= int_unpack_left_shift_u16(data[7], 10U, 0x01U);
                         dst_p->lvactemperature.group_payload.mux_0.temperature5 = prv_lvactemperature_temperature5_decode(temperature5_raw);
-                        uint16_t temperature6_raw = {};
-                        temperature6_raw |= int_unpack_right_shift_u16(data[5], 6U, 0xc0U);
-                        temperature6_raw |= int_unpack_left_shift_u16(data[6], 2U, 0x7fU);
-                        dst_p->lvactemperature.group_payload.mux_0.temperature6 = prv_lvactemperature_temperature6_decode(temperature6_raw);
                         break;
                     }
                     case 1: {
+                        uint16_t temperature6_raw = {};
+                        temperature6_raw |= int_unpack_right_shift_u16(data[0], 2U, 0xfcU);
+                        temperature6_raw |= int_unpack_left_shift_u16(data[1], 6U, 0x1fU);
+                        dst_p->lvactemperature.group_payload.mux_1.temperature6 = prv_lvactemperature_temperature6_decode(temperature6_raw);
                         uint16_t temperature7_raw = {};
-                        temperature7_raw |= int_unpack_right_shift_u16(data[0], 1U, 0xfeU);
-                        temperature7_raw |= int_unpack_left_shift_u16(data[1], 7U, 0x03U);
+                        temperature7_raw |= int_unpack_right_shift_u16(data[1], 5U, 0xe0U);
+                        temperature7_raw |= int_unpack_left_shift_u16(data[2], 3U, 0xffU);
                         dst_p->lvactemperature.group_payload.mux_1.temperature7 = prv_lvactemperature_temperature7_decode(temperature7_raw);
                         uint16_t temperature8_raw = {};
-                        temperature8_raw |= int_unpack_right_shift_u16(data[1], 2U, 0xfcU);
-                        temperature8_raw |= int_unpack_left_shift_u16(data[2], 6U, 0x07U);
+                        temperature8_raw |= int_unpack_right_shift_u16(data[3], 0U, 0xffU);
+                        temperature8_raw |= int_unpack_left_shift_u16(data[4], 8U, 0x07U);
                         dst_p->lvactemperature.group_payload.mux_1.temperature8 = prv_lvactemperature_temperature8_decode(temperature8_raw);
                         uint16_t temperature9_raw = {};
-                        temperature9_raw |= int_unpack_right_shift_u16(data[2], 3U, 0xf8U);
-                        temperature9_raw |= int_unpack_left_shift_u16(data[3], 5U, 0x0fU);
+                        temperature9_raw |= int_unpack_right_shift_u16(data[4], 3U, 0xf8U);
+                        temperature9_raw |= int_unpack_left_shift_u16(data[5], 5U, 0x3fU);
                         dst_p->lvactemperature.group_payload.mux_1.temperature9 = prv_lvactemperature_temperature9_decode(temperature9_raw);
                         uint16_t temperature10_raw = {};
-                        temperature10_raw |= int_unpack_right_shift_u16(data[3], 4U, 0xf0U);
-                        temperature10_raw |= int_unpack_left_shift_u16(data[4], 4U, 0x1fU);
+                        temperature10_raw |= int_unpack_right_shift_u16(data[5], 6U, 0xc0U);
+                        temperature10_raw |= int_unpack_left_shift_u16(data[6], 2U, 0xffU);
+                        temperature10_raw |= int_unpack_left_shift_u16(data[7], 10U, 0x01U);
                         dst_p->lvactemperature.group_payload.mux_1.temperature10 = prv_lvactemperature_temperature10_decode(temperature10_raw);
+                        break;
+                    }
+                    case 2: {
                         uint16_t temperature11_raw = {};
-                        temperature11_raw |= int_unpack_right_shift_u16(data[4], 5U, 0xe0U);
-                        temperature11_raw |= int_unpack_left_shift_u16(data[5], 3U, 0x3fU);
-                        dst_p->lvactemperature.group_payload.mux_1.temperature11 = prv_lvactemperature_temperature11_decode(temperature11_raw);
+                        temperature11_raw |= int_unpack_right_shift_u16(data[0], 2U, 0xfcU);
+                        temperature11_raw |= int_unpack_left_shift_u16(data[1], 6U, 0x1fU);
+                        dst_p->lvactemperature.group_payload.mux_2.temperature11 = prv_lvactemperature_temperature11_decode(temperature11_raw);
                         uint16_t temperature12_raw = {};
-                        temperature12_raw |= int_unpack_right_shift_u16(data[5], 6U, 0xc0U);
-                        temperature12_raw |= int_unpack_left_shift_u16(data[6], 2U, 0x7fU);
-                        dst_p->lvactemperature.group_payload.mux_1.temperature12 = prv_lvactemperature_temperature12_decode(temperature12_raw);
+                        temperature12_raw |= int_unpack_right_shift_u16(data[1], 5U, 0xe0U);
+                        temperature12_raw |= int_unpack_left_shift_u16(data[2], 3U, 0xffU);
+                        dst_p->lvactemperature.group_payload.mux_2.temperature12 = prv_lvactemperature_temperature12_decode(temperature12_raw);
                         break;
                     }
                     default:
@@ -20271,6 +20655,210 @@ int can_primary_api_deserialize_from_id(
             dst_p->steeringencoder.angle = prv_steeringencoder_angle_decode(angle_raw);
 #ifdef LIBCAN_TIMESTAMP
             dst_p->steeringencoder.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->ecuflashingtx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->ecuflashingrx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->pedalsflashingtx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->pedalsflashingrx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->coolingflashingtx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->coolingflashingrx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->lvacflashingtx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->lvacflashingrx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->pipoflashingtx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->pipoflashingrx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->steeringwheelflashingtx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->steeringwheelflashingrx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->batteryflashingtx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->batteryflashingrx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->dasfrontflashingtx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->dasfrontflashingrx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->dasrearflashingtx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->dasrearflashingrx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->tsacmainboardflashingtx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->tsacmainboardflashingrx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->tsaccellboard1flashingtx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->tsaccellboard1flashingrx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->tsaccellboard2flashingtx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->tsaccellboard2flashingrx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->tsaccellboard3flashingtx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->tsaccellboard3flashingrx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->tsaccellboard4flashingtx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->tsaccellboard4flashingrx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->tsaccellboard5flashingtx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->tsaccellboard5flashingrx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->tsaccellboard6flashingtx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->tsaccellboard6flashingrx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->steeringboardflashingtx.timestamp = timestamp;
+#endif // LIBCAN_TIMESTAMP
+            return 0;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX: {
+#ifdef LIBCAN_TIMESTAMP
+            dst_p->steeringboardflashingrx.timestamp = timestamp;
 #endif // LIBCAN_TIMESTAMP
             return 0;
         }

@@ -114,18 +114,18 @@
 #define PRIMARY_LVACTEMPERATUREINFO_MIN_MIN (-50.0f)
 #define PRIMARY_LVACTEMPERATUREINFO_MAX_MIN (-50.0f)
 #define PRIMARY_LVACTEMPERATUREINFO_AVERAGE_MIN (-50.0f)
-#define PRIMARY_LVACTEMPERATURE_TEMPERATURE1_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_TEMPERATURE2_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_TEMPERATURE3_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_TEMPERATURE4_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_TEMPERATURE5_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_TEMPERATURE6_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_TEMPERATURE7_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_TEMPERATURE8_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_TEMPERATURE9_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_TEMPERATURE10_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_TEMPERATURE11_MIN (2.0f)
-#define PRIMARY_LVACTEMPERATURE_TEMPERATURE12_MIN (2.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE1_MIN (-50.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE2_MIN (-50.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE3_MIN (-50.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE4_MIN (-50.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE5_MIN (-50.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE6_MIN (-50.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE7_MIN (-50.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE8_MIN (-50.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE9_MIN (-50.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE10_MIN (-50.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE11_MIN (-50.0f)
+#define PRIMARY_LVACTEMPERATURE_TEMPERATURE12_MIN (-50.0f)
 #define PRIMARY_STEERINGWHEELFSM_STATUS_MIN (PRIMARY_UINT8_ZERO)
 #define PRIMARY_STEERINGWHEELVERSION_MAJOR_MIN (PRIMARY_UINT16_ZERO)
 #define PRIMARY_STEERINGWHEELVERSION_MINOR_MIN (PRIMARY_UINT16_ZERO)
@@ -3945,7 +3945,6 @@ TEST(TestCanPrimaryLvactemperature, CheckSerializeDeserializeGroupMux0) {
     messages->lvactemperature.group_payload.mux_0.temperature3 = PRIMARY_LVACTEMPERATURE_TEMPERATURE3_MIN;
     messages->lvactemperature.group_payload.mux_0.temperature4 = PRIMARY_LVACTEMPERATURE_TEMPERATURE4_MIN;
     messages->lvactemperature.group_payload.mux_0.temperature5 = PRIMARY_LVACTEMPERATURE_TEMPERATURE5_MIN;
-    messages->lvactemperature.group_payload.mux_0.temperature6 = PRIMARY_LVACTEMPERATURE_TEMPERATURE6_MIN;
     messages->lvactemperature.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE, &primary_pack, messages);
@@ -3960,8 +3959,6 @@ TEST(TestCanPrimaryLvactemperature, CheckSerializeDeserializeGroupMux0) {
     EXPECT_EQ(messages->lvactemperature.group_payload.mux_0.temperature4, temperature4);
     float temperature5 = msg_signals[LVACTEMPERATURE_TEMPERATURE5].back();
     EXPECT_EQ(messages->lvactemperature.group_payload.mux_0.temperature5, temperature5);
-    float temperature6 = msg_signals[LVACTEMPERATURE_TEMPERATURE6].back();
-    EXPECT_EQ(messages->lvactemperature.group_payload.mux_0.temperature6, temperature6);
 
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
     EXPECT_EQ(messages->lvactemperature.timestamp, timestamp);
@@ -3995,7 +3992,6 @@ TEST(TestCanPrimaryLvactemperature, CheckTimestampDownsampledGroupMux0) {
     messages->lvactemperature.group_payload.mux_0.temperature3 = PRIMARY_LVACTEMPERATURE_TEMPERATURE3_MIN;
     messages->lvactemperature.group_payload.mux_0.temperature4 = PRIMARY_LVACTEMPERATURE_TEMPERATURE4_MIN;
     messages->lvactemperature.group_payload.mux_0.temperature5 = PRIMARY_LVACTEMPERATURE_TEMPERATURE5_MIN;
-    messages->lvactemperature.group_payload.mux_0.temperature6 = PRIMARY_LVACTEMPERATURE_TEMPERATURE6_MIN;
     messages->lvactemperature.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE, &primary_pack, messages);
@@ -4007,7 +4003,6 @@ TEST(TestCanPrimaryLvactemperature, CheckTimestampDownsampledGroupMux0) {
     EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE3].empty());
     EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE4].empty());
     EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE5].empty());
-    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE6].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
 
     delete messages;
@@ -4017,7 +4012,7 @@ TEST(TestCanPrimaryLvactemperature, CheckSerializeWrongIdGroupMux0) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->lvactemperature.group = 2;
+    messages->lvactemperature.group = 3;
     messages->lvactemperature.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE, &primary_pack, messages);
@@ -4045,7 +4040,7 @@ TEST(TestCanPrimaryLvactemperature, CheckDeserializeWrongIdGroupMux0) {
     primary::Pack primary_pack;
 
     primary::primary_lvactemperature *proto_msg = primary_pack.add_lvactemperature();
-    proto_msg->set_group((uint8_t)2);
+    proto_msg->set_group((uint8_t)3);
     proto_msg->set_inner_timestamp(0);
 
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
@@ -4075,16 +4070,17 @@ TEST(TestCanPrimaryLvactemperature, CheckSerializeDeserializeGroupMux1) {
     primary::Pack primary_pack;
 
     messages->lvactemperature.group = 1;
+    messages->lvactemperature.group_payload.mux_1.temperature6 = PRIMARY_LVACTEMPERATURE_TEMPERATURE6_MIN;
     messages->lvactemperature.group_payload.mux_1.temperature7 = PRIMARY_LVACTEMPERATURE_TEMPERATURE7_MIN;
     messages->lvactemperature.group_payload.mux_1.temperature8 = PRIMARY_LVACTEMPERATURE_TEMPERATURE8_MIN;
     messages->lvactemperature.group_payload.mux_1.temperature9 = PRIMARY_LVACTEMPERATURE_TEMPERATURE9_MIN;
     messages->lvactemperature.group_payload.mux_1.temperature10 = PRIMARY_LVACTEMPERATURE_TEMPERATURE10_MIN;
-    messages->lvactemperature.group_payload.mux_1.temperature11 = PRIMARY_LVACTEMPERATURE_TEMPERATURE11_MIN;
-    messages->lvactemperature.group_payload.mux_1.temperature12 = PRIMARY_LVACTEMPERATURE_TEMPERATURE12_MIN;
     messages->lvactemperature.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    float temperature6 = msg_signals[LVACTEMPERATURE_TEMPERATURE6].back();
+    EXPECT_EQ(messages->lvactemperature.group_payload.mux_1.temperature6, temperature6);
     float temperature7 = msg_signals[LVACTEMPERATURE_TEMPERATURE7].back();
     EXPECT_EQ(messages->lvactemperature.group_payload.mux_1.temperature7, temperature7);
     float temperature8 = msg_signals[LVACTEMPERATURE_TEMPERATURE8].back();
@@ -4093,10 +4089,6 @@ TEST(TestCanPrimaryLvactemperature, CheckSerializeDeserializeGroupMux1) {
     EXPECT_EQ(messages->lvactemperature.group_payload.mux_1.temperature9, temperature9);
     float temperature10 = msg_signals[LVACTEMPERATURE_TEMPERATURE10].back();
     EXPECT_EQ(messages->lvactemperature.group_payload.mux_1.temperature10, temperature10);
-    float temperature11 = msg_signals[LVACTEMPERATURE_TEMPERATURE11].back();
-    EXPECT_EQ(messages->lvactemperature.group_payload.mux_1.temperature11, temperature11);
-    float temperature12 = msg_signals[LVACTEMPERATURE_TEMPERATURE12].back();
-    EXPECT_EQ(messages->lvactemperature.group_payload.mux_1.temperature12, temperature12);
 
     uint64_t timestamp = msg_signals[TIMESTAMP].back();
     EXPECT_EQ(messages->lvactemperature.timestamp, timestamp);
@@ -4125,24 +4117,22 @@ TEST(TestCanPrimaryLvactemperature, CheckTimestampDownsampledGroupMux1) {
     primary::Pack primary_pack;
 
     messages->lvactemperature.group = 1;
+    messages->lvactemperature.group_payload.mux_1.temperature6 = PRIMARY_LVACTEMPERATURE_TEMPERATURE6_MIN;
     messages->lvactemperature.group_payload.mux_1.temperature7 = PRIMARY_LVACTEMPERATURE_TEMPERATURE7_MIN;
     messages->lvactemperature.group_payload.mux_1.temperature8 = PRIMARY_LVACTEMPERATURE_TEMPERATURE8_MIN;
     messages->lvactemperature.group_payload.mux_1.temperature9 = PRIMARY_LVACTEMPERATURE_TEMPERATURE9_MIN;
     messages->lvactemperature.group_payload.mux_1.temperature10 = PRIMARY_LVACTEMPERATURE_TEMPERATURE10_MIN;
-    messages->lvactemperature.group_payload.mux_1.temperature11 = PRIMARY_LVACTEMPERATURE_TEMPERATURE11_MIN;
-    messages->lvactemperature.group_payload.mux_1.temperature12 = PRIMARY_LVACTEMPERATURE_TEMPERATURE12_MIN;
     messages->lvactemperature.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE, &primary_pack, messages);
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
 
     EXPECT_TRUE(msg_enums["group"].empty());
+    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE6].empty());
     EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE7].empty());
     EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE8].empty());
     EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE9].empty());
     EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE10].empty());
-    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE11].empty());
-    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE12].empty());
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
 
     delete messages;
@@ -4152,7 +4142,7 @@ TEST(TestCanPrimaryLvactemperature, CheckSerializeWrongIdGroupMux1) {
     CanPrimaryMessages *messages = new CanPrimaryMessages();
     primary::Pack primary_pack;
 
-    messages->lvactemperature.group = 2;
+    messages->lvactemperature.group = 3;
     messages->lvactemperature.timestamp = 0;
 
     primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE, &primary_pack, messages);
@@ -4180,7 +4170,122 @@ TEST(TestCanPrimaryLvactemperature, CheckDeserializeWrongIdGroupMux1) {
     primary::Pack primary_pack;
 
     primary::primary_lvactemperature *proto_msg = primary_pack.add_lvactemperature();
-    proto_msg->set_group((uint8_t)2);
+    proto_msg->set_group((uint8_t)3);
+    proto_msg->set_inner_timestamp(0);
+
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    EXPECT_TRUE(msg_enums[GROUP].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+    EXPECT_TRUE(msg_strings[GROUP].empty());
+}
+
+TEST(TestCanPrimaryLvactemperature, CheckSerializeDeserializeGroupMux2) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[LVACTEMPERATURE];
+    message_signals &msg_signals = net_signals[LVACTEMPERATURE];
+    message_strings &msg_strings = net_strings[LVACTEMPERATURE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+
+    messages->lvactemperature.group = 2;
+    messages->lvactemperature.group_payload.mux_2.temperature11 = PRIMARY_LVACTEMPERATURE_TEMPERATURE11_MIN;
+    messages->lvactemperature.group_payload.mux_2.temperature12 = PRIMARY_LVACTEMPERATURE_TEMPERATURE12_MIN;
+    messages->lvactemperature.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    float temperature11 = msg_signals[LVACTEMPERATURE_TEMPERATURE11].back();
+    EXPECT_EQ(messages->lvactemperature.group_payload.mux_2.temperature11, temperature11);
+    float temperature12 = msg_signals[LVACTEMPERATURE_TEMPERATURE12].back();
+    EXPECT_EQ(messages->lvactemperature.group_payload.mux_2.temperature12, temperature12);
+
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->lvactemperature.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryLvactemperature, CheckTimestampDownsampledGroupMux2) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[LVACTEMPERATURE];
+    message_signals &msg_signals = net_signals[LVACTEMPERATURE];
+    message_strings &msg_strings = net_strings[LVACTEMPERATURE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+
+    messages->lvactemperature.group = 2;
+    messages->lvactemperature.group_payload.mux_2.temperature11 = PRIMARY_LVACTEMPERATURE_TEMPERATURE11_MIN;
+    messages->lvactemperature.group_payload.mux_2.temperature12 = PRIMARY_LVACTEMPERATURE_TEMPERATURE12_MIN;
+    messages->lvactemperature.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_enums["group"].empty());
+    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE11].empty());
+    EXPECT_TRUE(msg_signals[LVACTEMPERATURE_TEMPERATURE12].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryLvactemperature, CheckSerializeWrongIdGroupMux2) {
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+
+    messages->lvactemperature.group = 3;
+    messages->lvactemperature.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE, &primary_pack, messages);
+    EXPECT_TRUE(primary_pack.lvactemperature().empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryLvactemperature, CheckDeserializeWrongIdGroupMux2) {
+
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[LVACTEMPERATURE];
+    message_signals &msg_signals = net_signals[LVACTEMPERATURE];
+    message_strings &msg_strings = net_strings[LVACTEMPERATURE];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    primary::Pack primary_pack;
+
+    primary::primary_lvactemperature *proto_msg = primary_pack.add_lvactemperature();
+    proto_msg->set_group((uint8_t)3);
     proto_msg->set_inner_timestamp(0);
 
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
@@ -6462,6 +6567,1978 @@ TEST(TestCanPrimarySteeringencoder, CheckTimestampDownsampled) {
     primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
 
     EXPECT_TRUE(msg_signals[STEERINGENCODER_ANGLE].empty());
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryEcuflashingtx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[ECUFLASHINGTX];
+    message_signals &msg_signals = net_signals[ECUFLASHINGTX];
+    message_strings &msg_strings = net_strings[ECUFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->ecuflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->ecuflashingtx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryEcuflashingtx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[ECUFLASHINGTX];
+    message_signals &msg_signals = net_signals[ECUFLASHINGTX];
+    message_strings &msg_strings = net_strings[ECUFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->ecuflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryEcuflashingrx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[ECUFLASHINGRX];
+    message_signals &msg_signals = net_signals[ECUFLASHINGRX];
+    message_strings &msg_strings = net_strings[ECUFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->ecuflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->ecuflashingrx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryEcuflashingrx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[ECUFLASHINGRX];
+    message_signals &msg_signals = net_signals[ECUFLASHINGRX];
+    message_strings &msg_strings = net_strings[ECUFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->ecuflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryPedalsflashingtx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[PEDALSFLASHINGTX];
+    message_signals &msg_signals = net_signals[PEDALSFLASHINGTX];
+    message_strings &msg_strings = net_strings[PEDALSFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->pedalsflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->pedalsflashingtx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryPedalsflashingtx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[PEDALSFLASHINGTX];
+    message_signals &msg_signals = net_signals[PEDALSFLASHINGTX];
+    message_strings &msg_strings = net_strings[PEDALSFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->pedalsflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryPedalsflashingrx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[PEDALSFLASHINGRX];
+    message_signals &msg_signals = net_signals[PEDALSFLASHINGRX];
+    message_strings &msg_strings = net_strings[PEDALSFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->pedalsflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->pedalsflashingrx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryPedalsflashingrx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[PEDALSFLASHINGRX];
+    message_signals &msg_signals = net_signals[PEDALSFLASHINGRX];
+    message_strings &msg_strings = net_strings[PEDALSFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->pedalsflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingflashingtx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGFLASHINGTX];
+    message_signals &msg_signals = net_signals[COOLINGFLASHINGTX];
+    message_strings &msg_strings = net_strings[COOLINGFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->coolingflashingtx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingflashingtx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGFLASHINGTX];
+    message_signals &msg_signals = net_signals[COOLINGFLASHINGTX];
+    message_strings &msg_strings = net_strings[COOLINGFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingflashingrx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGFLASHINGRX];
+    message_signals &msg_signals = net_signals[COOLINGFLASHINGRX];
+    message_strings &msg_strings = net_strings[COOLINGFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->coolingflashingrx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryCoolingflashingrx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[COOLINGFLASHINGRX];
+    message_signals &msg_signals = net_signals[COOLINGFLASHINGRX];
+    message_strings &msg_strings = net_strings[COOLINGFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->coolingflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryLvacflashingtx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[LVACFLASHINGTX];
+    message_signals &msg_signals = net_signals[LVACFLASHINGTX];
+    message_strings &msg_strings = net_strings[LVACFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->lvacflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->lvacflashingtx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryLvacflashingtx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[LVACFLASHINGTX];
+    message_signals &msg_signals = net_signals[LVACFLASHINGTX];
+    message_strings &msg_strings = net_strings[LVACFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->lvacflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryLvacflashingrx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[LVACFLASHINGRX];
+    message_signals &msg_signals = net_signals[LVACFLASHINGRX];
+    message_strings &msg_strings = net_strings[LVACFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->lvacflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->lvacflashingrx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryLvacflashingrx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[LVACFLASHINGRX];
+    message_signals &msg_signals = net_signals[LVACFLASHINGRX];
+    message_strings &msg_strings = net_strings[LVACFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->lvacflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryPipoflashingtx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[PIPOFLASHINGTX];
+    message_signals &msg_signals = net_signals[PIPOFLASHINGTX];
+    message_strings &msg_strings = net_strings[PIPOFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->pipoflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->pipoflashingtx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryPipoflashingtx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[PIPOFLASHINGTX];
+    message_signals &msg_signals = net_signals[PIPOFLASHINGTX];
+    message_strings &msg_strings = net_strings[PIPOFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->pipoflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryPipoflashingrx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[PIPOFLASHINGRX];
+    message_signals &msg_signals = net_signals[PIPOFLASHINGRX];
+    message_strings &msg_strings = net_strings[PIPOFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->pipoflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->pipoflashingrx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryPipoflashingrx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[PIPOFLASHINGRX];
+    message_signals &msg_signals = net_signals[PIPOFLASHINGRX];
+    message_strings &msg_strings = net_strings[PIPOFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->pipoflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringwheelflashingtx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGWHEELFLASHINGTX];
+    message_signals &msg_signals = net_signals[STEERINGWHEELFLASHINGTX];
+    message_strings &msg_strings = net_strings[STEERINGWHEELFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringwheelflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->steeringwheelflashingtx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringwheelflashingtx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGWHEELFLASHINGTX];
+    message_signals &msg_signals = net_signals[STEERINGWHEELFLASHINGTX];
+    message_strings &msg_strings = net_strings[STEERINGWHEELFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringwheelflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringwheelflashingrx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGWHEELFLASHINGRX];
+    message_signals &msg_signals = net_signals[STEERINGWHEELFLASHINGRX];
+    message_strings &msg_strings = net_strings[STEERINGWHEELFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringwheelflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->steeringwheelflashingrx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringwheelflashingrx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGWHEELFLASHINGRX];
+    message_signals &msg_signals = net_signals[STEERINGWHEELFLASHINGRX];
+    message_strings &msg_strings = net_strings[STEERINGWHEELFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringwheelflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryBatteryflashingtx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[BATTERYFLASHINGTX];
+    message_signals &msg_signals = net_signals[BATTERYFLASHINGTX];
+    message_strings &msg_strings = net_strings[BATTERYFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->batteryflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->batteryflashingtx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryBatteryflashingtx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[BATTERYFLASHINGTX];
+    message_signals &msg_signals = net_signals[BATTERYFLASHINGTX];
+    message_strings &msg_strings = net_strings[BATTERYFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->batteryflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryBatteryflashingrx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[BATTERYFLASHINGRX];
+    message_signals &msg_signals = net_signals[BATTERYFLASHINGRX];
+    message_strings &msg_strings = net_strings[BATTERYFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->batteryflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->batteryflashingrx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryBatteryflashingrx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[BATTERYFLASHINGRX];
+    message_signals &msg_signals = net_signals[BATTERYFLASHINGRX];
+    message_strings &msg_strings = net_strings[BATTERYFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->batteryflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryDasfrontflashingtx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[DASFRONTFLASHINGTX];
+    message_signals &msg_signals = net_signals[DASFRONTFLASHINGTX];
+    message_strings &msg_strings = net_strings[DASFRONTFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->dasfrontflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->dasfrontflashingtx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryDasfrontflashingtx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[DASFRONTFLASHINGTX];
+    message_signals &msg_signals = net_signals[DASFRONTFLASHINGTX];
+    message_strings &msg_strings = net_strings[DASFRONTFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->dasfrontflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryDasfrontflashingrx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[DASFRONTFLASHINGRX];
+    message_signals &msg_signals = net_signals[DASFRONTFLASHINGRX];
+    message_strings &msg_strings = net_strings[DASFRONTFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->dasfrontflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->dasfrontflashingrx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryDasfrontflashingrx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[DASFRONTFLASHINGRX];
+    message_signals &msg_signals = net_signals[DASFRONTFLASHINGRX];
+    message_strings &msg_strings = net_strings[DASFRONTFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->dasfrontflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryDasrearflashingtx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[DASREARFLASHINGTX];
+    message_signals &msg_signals = net_signals[DASREARFLASHINGTX];
+    message_strings &msg_strings = net_strings[DASREARFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->dasrearflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->dasrearflashingtx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryDasrearflashingtx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[DASREARFLASHINGTX];
+    message_signals &msg_signals = net_signals[DASREARFLASHINGTX];
+    message_strings &msg_strings = net_strings[DASREARFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->dasrearflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryDasrearflashingrx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[DASREARFLASHINGRX];
+    message_signals &msg_signals = net_signals[DASREARFLASHINGRX];
+    message_strings &msg_strings = net_strings[DASREARFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->dasrearflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->dasrearflashingrx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryDasrearflashingrx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[DASREARFLASHINGRX];
+    message_signals &msg_signals = net_signals[DASREARFLASHINGRX];
+    message_strings &msg_strings = net_strings[DASREARFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->dasrearflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsacmainboardflashingtx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACMAINBOARDFLASHINGTX];
+    message_signals &msg_signals = net_signals[TSACMAINBOARDFLASHINGTX];
+    message_strings &msg_strings = net_strings[TSACMAINBOARDFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsacmainboardflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->tsacmainboardflashingtx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsacmainboardflashingtx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACMAINBOARDFLASHINGTX];
+    message_signals &msg_signals = net_signals[TSACMAINBOARDFLASHINGTX];
+    message_strings &msg_strings = net_strings[TSACMAINBOARDFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsacmainboardflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsacmainboardflashingrx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACMAINBOARDFLASHINGRX];
+    message_signals &msg_signals = net_signals[TSACMAINBOARDFLASHINGRX];
+    message_strings &msg_strings = net_strings[TSACMAINBOARDFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsacmainboardflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->tsacmainboardflashingrx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsacmainboardflashingrx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACMAINBOARDFLASHINGRX];
+    message_signals &msg_signals = net_signals[TSACMAINBOARDFLASHINGRX];
+    message_strings &msg_strings = net_strings[TSACMAINBOARDFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsacmainboardflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard1flashingtx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD1FLASHINGTX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD1FLASHINGTX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD1FLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard1flashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->tsaccellboard1flashingtx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard1flashingtx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD1FLASHINGTX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD1FLASHINGTX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD1FLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard1flashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard1flashingrx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD1FLASHINGRX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD1FLASHINGRX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD1FLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard1flashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->tsaccellboard1flashingrx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard1flashingrx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD1FLASHINGRX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD1FLASHINGRX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD1FLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard1flashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard2flashingtx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD2FLASHINGTX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD2FLASHINGTX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD2FLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard2flashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->tsaccellboard2flashingtx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard2flashingtx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD2FLASHINGTX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD2FLASHINGTX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD2FLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard2flashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard2flashingrx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD2FLASHINGRX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD2FLASHINGRX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD2FLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard2flashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->tsaccellboard2flashingrx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard2flashingrx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD2FLASHINGRX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD2FLASHINGRX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD2FLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard2flashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard3flashingtx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD3FLASHINGTX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD3FLASHINGTX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD3FLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard3flashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->tsaccellboard3flashingtx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard3flashingtx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD3FLASHINGTX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD3FLASHINGTX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD3FLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard3flashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard3flashingrx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD3FLASHINGRX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD3FLASHINGRX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD3FLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard3flashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->tsaccellboard3flashingrx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard3flashingrx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD3FLASHINGRX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD3FLASHINGRX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD3FLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard3flashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard4flashingtx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD4FLASHINGTX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD4FLASHINGTX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD4FLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard4flashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->tsaccellboard4flashingtx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard4flashingtx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD4FLASHINGTX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD4FLASHINGTX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD4FLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard4flashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard4flashingrx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD4FLASHINGRX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD4FLASHINGRX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD4FLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard4flashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->tsaccellboard4flashingrx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard4flashingrx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD4FLASHINGRX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD4FLASHINGRX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD4FLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard4flashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard5flashingtx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD5FLASHINGTX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD5FLASHINGTX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD5FLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard5flashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->tsaccellboard5flashingtx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard5flashingtx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD5FLASHINGTX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD5FLASHINGTX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD5FLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard5flashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard5flashingrx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD5FLASHINGRX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD5FLASHINGRX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD5FLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard5flashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->tsaccellboard5flashingrx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard5flashingrx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD5FLASHINGRX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD5FLASHINGRX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD5FLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard5flashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard6flashingtx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD6FLASHINGTX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD6FLASHINGTX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD6FLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard6flashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->tsaccellboard6flashingtx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard6flashingtx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD6FLASHINGTX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD6FLASHINGTX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD6FLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard6flashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard6flashingrx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD6FLASHINGRX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD6FLASHINGRX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD6FLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard6flashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->tsaccellboard6flashingrx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimaryTsaccellboard6flashingrx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[TSACCELLBOARD6FLASHINGRX];
+    message_signals &msg_signals = net_signals[TSACCELLBOARD6FLASHINGRX];
+    message_strings &msg_strings = net_strings[TSACCELLBOARD6FLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->tsaccellboard6flashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringboardflashingtx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGBOARDFLASHINGTX];
+    message_signals &msg_signals = net_signals[STEERINGBOARDFLASHINGTX];
+    message_strings &msg_strings = net_strings[STEERINGBOARDFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringboardflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->steeringboardflashingtx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringboardflashingtx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGBOARDFLASHINGTX];
+    message_signals &msg_signals = net_signals[STEERINGBOARDFLASHINGTX];
+    message_strings &msg_strings = net_strings[STEERINGBOARDFLASHINGTX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringboardflashingtx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
+    EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringboardflashingrx, CheckSerializeDeserialize) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGBOARDFLASHINGRX];
+    message_signals &msg_signals = net_signals[STEERINGBOARDFLASHINGRX];
+    message_strings &msg_strings = net_strings[STEERINGBOARDFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringboardflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 0);
+    uint64_t timestamp = msg_signals[TIMESTAMP].back();
+    EXPECT_EQ(messages->steeringboardflashingrx.timestamp, timestamp);
+
+    delete messages;
+}
+
+TEST(TestCanPrimarySteeringboardflashingrx, CheckTimestampDownsampled) {
+    network_enums net_enums;
+    network_signals net_signals;
+    network_strings net_strings;
+
+    message_enums &msg_enums = net_enums[STEERINGBOARDFLASHINGRX];
+    message_signals &msg_signals = net_signals[STEERINGBOARDFLASHINGRX];
+    message_strings &msg_strings = net_strings[STEERINGBOARDFLASHINGRX];
+
+    DummyCircularBuffer circular_buffer{
+        net_enums,
+        net_signals,
+        net_strings
+    };
+
+    char buffer[1024];
+
+    CanPrimaryMessages *messages = new CanPrimaryMessages();
+    primary::Pack primary_pack;
+    messages->steeringboardflashingrx.timestamp = 0;
+
+    primary_proto_interface_serialize_from_id(CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX, &primary_pack, messages);
+    primary_proto_interface_deserialize(&primary_pack, circular_buffer, 10);
+
     EXPECT_TRUE(msg_signals[TIMESTAMP].empty());
 
     delete messages;

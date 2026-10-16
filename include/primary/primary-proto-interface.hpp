@@ -651,15 +651,19 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                     parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE3, static_cast<double>(mux_ref.temperature3()));
                     parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE4, static_cast<double>(mux_ref.temperature4()));
                     parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE5, static_cast<double>(mux_ref.temperature5()));
-                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE6, static_cast<double>(mux_ref.temperature6()));
                     break;
                 }
                 case LVACTEMPERATURE_MUX_ID_1: {
                     const primary::primary_lvactemperature_group_mux_1 &mux_ref = currentMessage.group_mux1();
+                    parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE6, static_cast<double>(mux_ref.temperature6()));
                     parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE7, static_cast<double>(mux_ref.temperature7()));
                     parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE8, static_cast<double>(mux_ref.temperature8()));
                     parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE9, static_cast<double>(mux_ref.temperature9()));
                     parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE10, static_cast<double>(mux_ref.temperature10()));
+                    break;
+                }
+                case LVACTEMPERATURE_MUX_ID_2: {
+                    const primary::primary_lvactemperature_group_mux_2 &mux_ref = currentMessage.group_mux2();
                     parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE11, static_cast<double>(mux_ref.temperature11()));
                     parseFunc(LVACTEMPERATURE, LVACTEMPERATURE_TEMPERATURE12, static_cast<double>(mux_ref.temperature12()));
                     break;
@@ -1179,6 +1183,584 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(STEERINGENCODER, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->ecuflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->ecuflashingtx_size(); i++) {
+            const primary::primary_ecuflashingtx &currentMessage = pack->ecuflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(ECUFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->ecuflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->ecuflashingrx_size(); i++) {
+            const primary::primary_ecuflashingrx &currentMessage = pack->ecuflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(ECUFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->pedalsflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->pedalsflashingtx_size(); i++) {
+            const primary::primary_pedalsflashingtx &currentMessage = pack->pedalsflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(PEDALSFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->pedalsflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->pedalsflashingrx_size(); i++) {
+            const primary::primary_pedalsflashingrx &currentMessage = pack->pedalsflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(PEDALSFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->coolingflashingtx_size(); i++) {
+            const primary::primary_coolingflashingtx &currentMessage = pack->coolingflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->coolingflashingrx_size(); i++) {
+            const primary::primary_coolingflashingrx &currentMessage = pack->coolingflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->lvacflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->lvacflashingtx_size(); i++) {
+            const primary::primary_lvacflashingtx &currentMessage = pack->lvacflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(LVACFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->lvacflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->lvacflashingrx_size(); i++) {
+            const primary::primary_lvacflashingrx &currentMessage = pack->lvacflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(LVACFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->pipoflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->pipoflashingtx_size(); i++) {
+            const primary::primary_pipoflashingtx &currentMessage = pack->pipoflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(PIPOFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->pipoflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->pipoflashingrx_size(); i++) {
+            const primary::primary_pipoflashingrx &currentMessage = pack->pipoflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(PIPOFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringwheelflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->steeringwheelflashingtx_size(); i++) {
+            const primary::primary_steeringwheelflashingtx &currentMessage = pack->steeringwheelflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGWHEELFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringwheelflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->steeringwheelflashingrx_size(); i++) {
+            const primary::primary_steeringwheelflashingrx &currentMessage = pack->steeringwheelflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGWHEELFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->batteryflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->batteryflashingtx_size(); i++) {
+            const primary::primary_batteryflashingtx &currentMessage = pack->batteryflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(BATTERYFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->batteryflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->batteryflashingrx_size(); i++) {
+            const primary::primary_batteryflashingrx &currentMessage = pack->batteryflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(BATTERYFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->dasfrontflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->dasfrontflashingtx_size(); i++) {
+            const primary::primary_dasfrontflashingtx &currentMessage = pack->dasfrontflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(DASFRONTFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->dasfrontflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->dasfrontflashingrx_size(); i++) {
+            const primary::primary_dasfrontflashingrx &currentMessage = pack->dasfrontflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(DASFRONTFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->dasrearflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->dasrearflashingtx_size(); i++) {
+            const primary::primary_dasrearflashingtx &currentMessage = pack->dasrearflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(DASREARFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->dasrearflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->dasrearflashingrx_size(); i++) {
+            const primary::primary_dasrearflashingrx &currentMessage = pack->dasrearflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(DASREARFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsacmainboardflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsacmainboardflashingtx_size(); i++) {
+            const primary::primary_tsacmainboardflashingtx &currentMessage = pack->tsacmainboardflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACMAINBOARDFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsacmainboardflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsacmainboardflashingrx_size(); i++) {
+            const primary::primary_tsacmainboardflashingrx &currentMessage = pack->tsacmainboardflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACMAINBOARDFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard1flashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard1flashingtx_size(); i++) {
+            const primary::primary_tsaccellboard1flashingtx &currentMessage = pack->tsaccellboard1flashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD1FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard1flashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard1flashingrx_size(); i++) {
+            const primary::primary_tsaccellboard1flashingrx &currentMessage = pack->tsaccellboard1flashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD1FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard2flashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard2flashingtx_size(); i++) {
+            const primary::primary_tsaccellboard2flashingtx &currentMessage = pack->tsaccellboard2flashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD2FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard2flashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard2flashingrx_size(); i++) {
+            const primary::primary_tsaccellboard2flashingrx &currentMessage = pack->tsaccellboard2flashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD2FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard3flashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard3flashingtx_size(); i++) {
+            const primary::primary_tsaccellboard3flashingtx &currentMessage = pack->tsaccellboard3flashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD3FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard3flashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard3flashingrx_size(); i++) {
+            const primary::primary_tsaccellboard3flashingrx &currentMessage = pack->tsaccellboard3flashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD3FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard4flashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard4flashingtx_size(); i++) {
+            const primary::primary_tsaccellboard4flashingtx &currentMessage = pack->tsaccellboard4flashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD4FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard4flashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard4flashingrx_size(); i++) {
+            const primary::primary_tsaccellboard4flashingrx &currentMessage = pack->tsaccellboard4flashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD4FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard5flashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard5flashingtx_size(); i++) {
+            const primary::primary_tsaccellboard5flashingtx &currentMessage = pack->tsaccellboard5flashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD5FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard5flashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard5flashingrx_size(); i++) {
+            const primary::primary_tsaccellboard5flashingrx &currentMessage = pack->tsaccellboard5flashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD5FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard6flashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard6flashingtx_size(); i++) {
+            const primary::primary_tsaccellboard6flashingtx &currentMessage = pack->tsaccellboard6flashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD6FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard6flashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard6flashingrx_size(); i++) {
+            const primary::primary_tsaccellboard6flashingrx &currentMessage = pack->tsaccellboard6flashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD6FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringboardflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->steeringboardflashingtx_size(); i++) {
+            const primary::primary_steeringboardflashingtx &currentMessage = pack->steeringboardflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGBOARDFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringboardflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->steeringboardflashingrx_size(); i++) {
+            const primary::primary_steeringboardflashingrx &currentMessage = pack->steeringboardflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGBOARDFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }

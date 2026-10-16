@@ -449,6 +449,176 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
 
             snprintf(v[0], string_size, STEERINGENCODER_ANGLE);
             return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             if (fields_size < 1)
                 return 1;
@@ -3064,17 +3234,21 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                     tmp.lvactemperature.group_payload.mux_0.temperature3 = (float)r_temperature3;
                     tmp.lvactemperature.group_payload.mux_0.temperature4 = (float)r_temperature4;
                     tmp.lvactemperature.group_payload.mux_0.temperature5 = (float)r_temperature5;
-                    tmp.lvactemperature.group_payload.mux_0.temperature6 = (float)r_temperature6;
 
                     break;
                 }
                 case 1: {
+                    tmp.lvactemperature.group_payload.mux_1.temperature6 = (float)r_temperature6;
                     tmp.lvactemperature.group_payload.mux_1.temperature7 = (float)r_temperature7;
                     tmp.lvactemperature.group_payload.mux_1.temperature8 = (float)r_temperature8;
                     tmp.lvactemperature.group_payload.mux_1.temperature9 = (float)r_temperature9;
                     tmp.lvactemperature.group_payload.mux_1.temperature10 = (float)r_temperature10;
-                    tmp.lvactemperature.group_payload.mux_1.temperature11 = (float)r_temperature11;
-                    tmp.lvactemperature.group_payload.mux_1.temperature12 = (float)r_temperature12;
+
+                    break;
+                }
+                case 2: {
+                    tmp.lvactemperature.group_payload.mux_2.temperature11 = (float)r_temperature11;
+                    tmp.lvactemperature.group_payload.mux_2.temperature12 = (float)r_temperature12;
 
                     break;
                 }
@@ -10001,6 +10175,74 @@ int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id) {
             return 3;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
             return 1;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX:
+            return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             return 1;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
@@ -15624,13 +15866,13 @@ int primary_lvactemperature_to_string(struct CanPrimaryLvactemperature message, 
         (message.group_payload).mux_0.temperature3,
         (message.group_payload).mux_0.temperature4,
         (message.group_payload).mux_0.temperature5,
-        (message.group_payload).mux_0.temperature6,
+        (message.group_payload).mux_1.temperature6,
         (message.group_payload).mux_1.temperature7,
         (message.group_payload).mux_1.temperature8,
         (message.group_payload).mux_1.temperature9,
         (message.group_payload).mux_1.temperature10,
-        (message.group_payload).mux_1.temperature11,
-        (message.group_payload).mux_1.temperature12
+        (message.group_payload).mux_2.temperature11,
+        (message.group_payload).mux_2.temperature12
 
     );
 }
@@ -15678,13 +15920,13 @@ int primary_lvactemperature_to_string_file(struct CanPrimaryLvactemperature mess
         (message.group_payload).mux_0.temperature3,
         (message.group_payload).mux_0.temperature4,
         (message.group_payload).mux_0.temperature5,
-        (message.group_payload).mux_0.temperature6,
+        (message.group_payload).mux_1.temperature6,
         (message.group_payload).mux_1.temperature7,
         (message.group_payload).mux_1.temperature8,
         (message.group_payload).mux_1.temperature9,
         (message.group_payload).mux_1.temperature10,
-        (message.group_payload).mux_1.temperature11,
-        (message.group_payload).mux_1.temperature12
+        (message.group_payload).mux_2.temperature11,
+        (message.group_payload).mux_2.temperature12
 
     );
 }
@@ -36463,6 +36705,74 @@ int primary_message_name_from_id(enum CanPrimaryMessageFrameId message_id, char 
             return sprintf(buffer, "%s", "steeringlibcanversioninfo");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
             return sprintf(buffer, "%s", "steeringencoder");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX:
+            return sprintf(buffer, "%s", "ecuflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX:
+            return sprintf(buffer, "%s", "ecuflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX:
+            return sprintf(buffer, "%s", "pedalsflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX:
+            return sprintf(buffer, "%s", "pedalsflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX:
+            return sprintf(buffer, "%s", "coolingflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX:
+            return sprintf(buffer, "%s", "coolingflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX:
+            return sprintf(buffer, "%s", "lvacflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX:
+            return sprintf(buffer, "%s", "lvacflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX:
+            return sprintf(buffer, "%s", "pipoflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX:
+            return sprintf(buffer, "%s", "pipoflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX:
+            return sprintf(buffer, "%s", "steeringwheelflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX:
+            return sprintf(buffer, "%s", "steeringwheelflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX:
+            return sprintf(buffer, "%s", "batteryflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX:
+            return sprintf(buffer, "%s", "batteryflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX:
+            return sprintf(buffer, "%s", "dasfrontflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX:
+            return sprintf(buffer, "%s", "dasfrontflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX:
+            return sprintf(buffer, "%s", "dasrearflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX:
+            return sprintf(buffer, "%s", "dasrearflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX:
+            return sprintf(buffer, "%s", "tsacmainboardflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX:
+            return sprintf(buffer, "%s", "tsacmainboardflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX:
+            return sprintf(buffer, "%s", "tsaccellboard1flashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX:
+            return sprintf(buffer, "%s", "tsaccellboard1flashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX:
+            return sprintf(buffer, "%s", "tsaccellboard2flashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX:
+            return sprintf(buffer, "%s", "tsaccellboard2flashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX:
+            return sprintf(buffer, "%s", "tsaccellboard3flashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX:
+            return sprintf(buffer, "%s", "tsaccellboard3flashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX:
+            return sprintf(buffer, "%s", "tsaccellboard4flashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX:
+            return sprintf(buffer, "%s", "tsaccellboard4flashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX:
+            return sprintf(buffer, "%s", "tsaccellboard5flashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX:
+            return sprintf(buffer, "%s", "tsaccellboard5flashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX:
+            return sprintf(buffer, "%s", "tsaccellboard6flashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX:
+            return sprintf(buffer, "%s", "tsaccellboard6flashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX:
+            return sprintf(buffer, "%s", "steeringboardflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX:
+            return sprintf(buffer, "%s", "steeringboardflashingrx");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             return sprintf(buffer, "%s", "dasfrontfsm");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:

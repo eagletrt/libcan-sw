@@ -73,122 +73,156 @@ enum CanPrimaryMessageIndex : uint8_t {
     CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSION = 51,
     CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO = 52,
     CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER = 53,
-    CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFSM = 54,
-    CAN_PRIMARY_MESSAGE_INDEX_DASFRONTVERSION = 55,
-    CAN_PRIMARY_MESSAGE_INDEX_DASFRONTVERSIONINFO = 56,
-    CAN_PRIMARY_MESSAGE_INDEX_DASFRONTLIBCANVERSION = 57,
-    CAN_PRIMARY_MESSAGE_INDEX_DASFRONTLIBCANVERSIONINFO = 58,
-    CAN_PRIMARY_MESSAGE_INDEX_TYRETEMPERATUREFRONT = 59,
-    CAN_PRIMARY_MESSAGE_INDEX_SUSPENSIONFRONT = 60,
-    CAN_PRIMARY_MESSAGE_INDEX_DASSHUTDOWN = 61,
-    CAN_PRIMARY_MESSAGE_INDEX_ECUFSM = 62,
-    CAN_PRIMARY_MESSAGE_INDEX_ECUVERSION = 63,
-    CAN_PRIMARY_MESSAGE_INDEX_ECUVERSIONINFO = 64,
-    CAN_PRIMARY_MESSAGE_INDEX_ECULIBCANVERSION = 65,
-    CAN_PRIMARY_MESSAGE_INDEX_ECULIBCANVERSIONINFO = 66,
-    CAN_PRIMARY_MESSAGE_INDEX_BMSSET = 67,
-    CAN_PRIMARY_MESSAGE_INDEX_SHUTDOWNSTATE = 68,
-    CAN_PRIMARY_MESSAGE_INDEX_PTT = 69,
-    CAN_PRIMARY_MESSAGE_INDEX_INVERTERTEMPERATURE = 70,
-    CAN_PRIMARY_MESSAGE_INDEX_MOTORTEMPERATURE = 71,
-    CAN_PRIMARY_MESSAGE_INDEX_MOTORTORQUE = 72,
-    CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET = 73,
-    CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYFSM = 74,
-    CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYVERSION = 75,
-    CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYVERSIONINFO = 76,
-    CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYLIBCANVERSION = 77,
-    CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYLIBCANVERSIONINFO = 78,
-    CAN_PRIMARY_MESSAGE_INDEX_ESTIMATEDVEHICLEPOSITION = 79,
-    CAN_PRIMARY_MESSAGE_INDEX_ESTIMATEDVEHICLEVELOCITY = 80,
-    CAN_PRIMARY_MESSAGE_INDEX_CURRENTLAP = 81,
-    CAN_PRIMARY_MESSAGE_INDEX_BESTLAP = 82,
-    CAN_PRIMARY_MESSAGE_INDEX_LASTLAP = 83,
-    CAN_PRIMARY_MESSAGE_INDEX_LAPS = 84,
-    CAN_PRIMARY_MESSAGE_INDEX_CURVILINEARCOORDINATES = 85,
-    CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYTSACBALANCINGSET = 86,
-    CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYLVACBALANCINGSET = 87,
-    CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION = 88,
-    CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO = 89,
-    CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION = 90,
-    CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO = 91,
-    CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET = 92,
-    CAN_PRIMARY_MESSAGE_INDEX_PEDALSFSM = 93,
-    CAN_PRIMARY_MESSAGE_INDEX_PEDALSVERSION = 94,
-    CAN_PRIMARY_MESSAGE_INDEX_PEDALSVERSIONINFO = 95,
-    CAN_PRIMARY_MESSAGE_INDEX_PEDALSLIBCANVERSION = 96,
-    CAN_PRIMARY_MESSAGE_INDEX_PEDALSLIBCANVERSIONINFO = 97,
-    CAN_PRIMARY_MESSAGE_INDEX_PEDALSTHROTTLE = 98,
-    CAN_PRIMARY_MESSAGE_INDEX_PEDALSBRAKE = 99,
-    CAN_PRIMARY_MESSAGE_INDEX_BRAKESEBS = 100,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACSTATUS = 101,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDVERSION = 102,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDVERSIONINFO = 103,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDLIBCANVERSION = 104,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDLIBCANVERSIONINFO = 105,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1VERSION = 106,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1VERSIONINFO = 107,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1LIBCANVERSION = 108,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1LIBCANVERSIONINFO = 109,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2VERSION = 110,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2VERSIONINFO = 111,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2LIBCANVERSION = 112,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2LIBCANVERSIONINFO = 113,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3VERSION = 114,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3VERSIONINFO = 115,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3LIBCANVERSION = 116,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3LIBCANVERSIONINFO = 117,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4VERSION = 118,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4VERSIONINFO = 119,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4LIBCANVERSION = 120,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4LIBCANVERSIONINFO = 121,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5VERSION = 122,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5VERSIONINFO = 123,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5LIBCANVERSION = 124,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5LIBCANVERSIONINFO = 125,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6VERSION = 126,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6VERSIONINFO = 127,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6LIBCANVERSION = 128,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6LIBCANVERSIONINFO = 129,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDSOC = 130,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDCOVARIANCE = 131,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDCURRENTINFO = 132,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDVOLTAGEINFO = 133,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1VOLTAGE = 134,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2VOLTAGE = 135,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3VOLTAGE = 136,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4VOLTAGE = 137,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5VOLTAGE = 138,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6VOLTAGE = 139,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDTEMPERATUREINFO = 140,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1TEMPERATURE = 141,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2TEMPERATURE = 142,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3TEMPERATURE = 143,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4TEMPERATURE = 144,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5TEMPERATURE = 145,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6TEMPERATURE = 146,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDCOOLINGTEMPERATURE1 = 147,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDCOOLINGTEMPERATURE2 = 148,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1BALANCINGTEMPERATURE = 149,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2BALANCINGTEMPERATURE = 150,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3BALANCINGTEMPERATURE = 151,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4BALANCINGTEMPERATURE = 152,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5BALANCINGTEMPERATURE = 153,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6BALANCINGTEMPERATURE = 154,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1BALANCING = 155,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2BALANCING = 156,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3BALANCING = 157,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4BALANCING = 158,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5BALANCING = 159,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6BALANCING = 160,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDIMD = 161,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDSHUTDOWN = 162,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFEEDBACK = 163,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFEEDBACKSHUTDOWN = 164,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDERROR = 165,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARDERRORA = 166,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARDERRORB = 167,
-    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARDERRORC = 168,
-    CAN_PRIMARY_MESSAGE_COUNT = 169,
+    CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGTX = 54,
+    CAN_PRIMARY_MESSAGE_INDEX_ECUFLASHINGRX = 55,
+    CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGTX = 56,
+    CAN_PRIMARY_MESSAGE_INDEX_PEDALSFLASHINGRX = 57,
+    CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGTX = 58,
+    CAN_PRIMARY_MESSAGE_INDEX_COOLINGFLASHINGRX = 59,
+    CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGTX = 60,
+    CAN_PRIMARY_MESSAGE_INDEX_LVACFLASHINGRX = 61,
+    CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGTX = 62,
+    CAN_PRIMARY_MESSAGE_INDEX_PIPOFLASHINGRX = 63,
+    CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGTX = 64,
+    CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFLASHINGRX = 65,
+    CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGTX = 66,
+    CAN_PRIMARY_MESSAGE_INDEX_BATTERYFLASHINGRX = 67,
+    CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGTX = 68,
+    CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFLASHINGRX = 69,
+    CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGTX = 70,
+    CAN_PRIMARY_MESSAGE_INDEX_DASREARFLASHINGRX = 71,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGTX = 72,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFLASHINGRX = 73,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGTX = 74,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGRX = 75,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGTX = 76,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGRX = 77,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGTX = 78,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGRX = 79,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGTX = 80,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGRX = 81,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGTX = 82,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGRX = 83,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGTX = 84,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGRX = 85,
+    CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGTX = 86,
+    CAN_PRIMARY_MESSAGE_INDEX_STEERINGBOARDFLASHINGRX = 87,
+    CAN_PRIMARY_MESSAGE_INDEX_DASFRONTFSM = 88,
+    CAN_PRIMARY_MESSAGE_INDEX_DASFRONTVERSION = 89,
+    CAN_PRIMARY_MESSAGE_INDEX_DASFRONTVERSIONINFO = 90,
+    CAN_PRIMARY_MESSAGE_INDEX_DASFRONTLIBCANVERSION = 91,
+    CAN_PRIMARY_MESSAGE_INDEX_DASFRONTLIBCANVERSIONINFO = 92,
+    CAN_PRIMARY_MESSAGE_INDEX_TYRETEMPERATUREFRONT = 93,
+    CAN_PRIMARY_MESSAGE_INDEX_SUSPENSIONFRONT = 94,
+    CAN_PRIMARY_MESSAGE_INDEX_DASSHUTDOWN = 95,
+    CAN_PRIMARY_MESSAGE_INDEX_ECUFSM = 96,
+    CAN_PRIMARY_MESSAGE_INDEX_ECUVERSION = 97,
+    CAN_PRIMARY_MESSAGE_INDEX_ECUVERSIONINFO = 98,
+    CAN_PRIMARY_MESSAGE_INDEX_ECULIBCANVERSION = 99,
+    CAN_PRIMARY_MESSAGE_INDEX_ECULIBCANVERSIONINFO = 100,
+    CAN_PRIMARY_MESSAGE_INDEX_BMSSET = 101,
+    CAN_PRIMARY_MESSAGE_INDEX_SHUTDOWNSTATE = 102,
+    CAN_PRIMARY_MESSAGE_INDEX_PTT = 103,
+    CAN_PRIMARY_MESSAGE_INDEX_INVERTERTEMPERATURE = 104,
+    CAN_PRIMARY_MESSAGE_INDEX_MOTORTEMPERATURE = 105,
+    CAN_PRIMARY_MESSAGE_INDEX_MOTORTORQUE = 106,
+    CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET = 107,
+    CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYFSM = 108,
+    CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYVERSION = 109,
+    CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYVERSIONINFO = 110,
+    CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYLIBCANVERSION = 111,
+    CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYLIBCANVERSIONINFO = 112,
+    CAN_PRIMARY_MESSAGE_INDEX_ESTIMATEDVEHICLEPOSITION = 113,
+    CAN_PRIMARY_MESSAGE_INDEX_ESTIMATEDVEHICLEVELOCITY = 114,
+    CAN_PRIMARY_MESSAGE_INDEX_CURRENTLAP = 115,
+    CAN_PRIMARY_MESSAGE_INDEX_BESTLAP = 116,
+    CAN_PRIMARY_MESSAGE_INDEX_LASTLAP = 117,
+    CAN_PRIMARY_MESSAGE_INDEX_LAPS = 118,
+    CAN_PRIMARY_MESSAGE_INDEX_CURVILINEARCOORDINATES = 119,
+    CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYTSACBALANCINGSET = 120,
+    CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYLVACBALANCINGSET = 121,
+    CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION = 122,
+    CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO = 123,
+    CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION = 124,
+    CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO = 125,
+    CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET = 126,
+    CAN_PRIMARY_MESSAGE_INDEX_PEDALSFSM = 127,
+    CAN_PRIMARY_MESSAGE_INDEX_PEDALSVERSION = 128,
+    CAN_PRIMARY_MESSAGE_INDEX_PEDALSVERSIONINFO = 129,
+    CAN_PRIMARY_MESSAGE_INDEX_PEDALSLIBCANVERSION = 130,
+    CAN_PRIMARY_MESSAGE_INDEX_PEDALSLIBCANVERSIONINFO = 131,
+    CAN_PRIMARY_MESSAGE_INDEX_PEDALSTHROTTLE = 132,
+    CAN_PRIMARY_MESSAGE_INDEX_PEDALSBRAKE = 133,
+    CAN_PRIMARY_MESSAGE_INDEX_BRAKESEBS = 134,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACSTATUS = 135,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDVERSION = 136,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDVERSIONINFO = 137,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDLIBCANVERSION = 138,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDLIBCANVERSIONINFO = 139,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1VERSION = 140,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1VERSIONINFO = 141,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1LIBCANVERSION = 142,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1LIBCANVERSIONINFO = 143,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2VERSION = 144,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2VERSIONINFO = 145,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2LIBCANVERSION = 146,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2LIBCANVERSIONINFO = 147,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3VERSION = 148,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3VERSIONINFO = 149,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3LIBCANVERSION = 150,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3LIBCANVERSIONINFO = 151,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4VERSION = 152,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4VERSIONINFO = 153,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4LIBCANVERSION = 154,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4LIBCANVERSIONINFO = 155,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5VERSION = 156,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5VERSIONINFO = 157,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5LIBCANVERSION = 158,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5LIBCANVERSIONINFO = 159,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6VERSION = 160,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6VERSIONINFO = 161,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6LIBCANVERSION = 162,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6LIBCANVERSIONINFO = 163,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDSOC = 164,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDESTIMATEDCOVARIANCE = 165,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDCURRENTINFO = 166,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDVOLTAGEINFO = 167,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1VOLTAGE = 168,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2VOLTAGE = 169,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3VOLTAGE = 170,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4VOLTAGE = 171,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5VOLTAGE = 172,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6VOLTAGE = 173,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDTEMPERATUREINFO = 174,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1TEMPERATURE = 175,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2TEMPERATURE = 176,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3TEMPERATURE = 177,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4TEMPERATURE = 178,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5TEMPERATURE = 179,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6TEMPERATURE = 180,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDCOOLINGTEMPERATURE1 = 181,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDCOOLINGTEMPERATURE2 = 182,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1BALANCINGTEMPERATURE = 183,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2BALANCINGTEMPERATURE = 184,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3BALANCINGTEMPERATURE = 185,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4BALANCINGTEMPERATURE = 186,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5BALANCINGTEMPERATURE = 187,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6BALANCINGTEMPERATURE = 188,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD1BALANCING = 189,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD2BALANCING = 190,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD3BALANCING = 191,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD4BALANCING = 192,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD5BALANCING = 193,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARD6BALANCING = 194,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDIMD = 195,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDSHUTDOWN = 196,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFEEDBACK = 197,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDFEEDBACKSHUTDOWN = 198,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACMAINBOARDERROR = 199,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARDERRORA = 200,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARDERRORB = 201,
+    CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARDERRORC = 202,
+    CAN_PRIMARY_MESSAGE_COUNT = 203,
 };
 
 /*! @} */
@@ -251,6 +285,40 @@ enum CanPrimaryMessageFrameId : uint16_t {
     CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION = 0x67BU,
     CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO = 0x67CU,
     CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER = 0x4DFU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX = 0x64U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX = 0x65U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX = 0x66U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX = 0x67U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX = 0x68U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX = 0x69U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX = 0x6AU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX = 0x6BU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX = 0x6CU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX = 0x6DU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX = 0x6EU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX = 0x6FU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX = 0x70U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX = 0x71U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX = 0x72U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX = 0x73U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX = 0x74U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX = 0x75U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX = 0x76U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX = 0x77U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX = 0x78U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX = 0x79U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX = 0x7AU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX = 0x7BU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX = 0x7CU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX = 0x7DU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX = 0x7EU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX = 0x7FU,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX = 0x80U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX = 0x81U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX = 0x82U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX = 0x83U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX = 0x84U,
+    CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX = 0x85U,
     CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM = 0x4E0U,
     CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION = 0x67DU,
     CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSIONINFO = 0x67EU,
@@ -402,7 +470,7 @@ constexpr uint8_t can_primary_byte_size_lvacestimatedcovariance = 7U;
 constexpr uint8_t can_primary_byte_size_lvacvoltageinfo = 7U;
 constexpr uint8_t can_primary_byte_size_lvaccellvoltage = 7U;
 constexpr uint8_t can_primary_byte_size_lvactemperatureinfo = 6U;
-constexpr uint8_t can_primary_byte_size_lvactemperature = 7U;
+constexpr uint8_t can_primary_byte_size_lvactemperature = 8U;
 constexpr uint8_t can_primary_byte_size_steeringwheelfsm = 1U;
 constexpr uint8_t can_primary_byte_size_steeringwheelversion = 6U;
 constexpr uint8_t can_primary_byte_size_steeringwheelversioninfo = 8U;
@@ -427,6 +495,40 @@ constexpr uint8_t can_primary_byte_size_steeringversioninfo = 8U;
 constexpr uint8_t can_primary_byte_size_steeringlibcanversion = 6U;
 constexpr uint8_t can_primary_byte_size_steeringlibcanversioninfo = 8U;
 constexpr uint8_t can_primary_byte_size_steeringencoder = 2U;
+constexpr uint8_t can_primary_byte_size_ecuflashingtx = 8U;
+constexpr uint8_t can_primary_byte_size_ecuflashingrx = 8U;
+constexpr uint8_t can_primary_byte_size_pedalsflashingtx = 8U;
+constexpr uint8_t can_primary_byte_size_pedalsflashingrx = 8U;
+constexpr uint8_t can_primary_byte_size_coolingflashingtx = 8U;
+constexpr uint8_t can_primary_byte_size_coolingflashingrx = 8U;
+constexpr uint8_t can_primary_byte_size_lvacflashingtx = 8U;
+constexpr uint8_t can_primary_byte_size_lvacflashingrx = 8U;
+constexpr uint8_t can_primary_byte_size_pipoflashingtx = 8U;
+constexpr uint8_t can_primary_byte_size_pipoflashingrx = 8U;
+constexpr uint8_t can_primary_byte_size_steeringwheelflashingtx = 8U;
+constexpr uint8_t can_primary_byte_size_steeringwheelflashingrx = 8U;
+constexpr uint8_t can_primary_byte_size_batteryflashingtx = 8U;
+constexpr uint8_t can_primary_byte_size_batteryflashingrx = 8U;
+constexpr uint8_t can_primary_byte_size_dasfrontflashingtx = 8U;
+constexpr uint8_t can_primary_byte_size_dasfrontflashingrx = 8U;
+constexpr uint8_t can_primary_byte_size_dasrearflashingtx = 8U;
+constexpr uint8_t can_primary_byte_size_dasrearflashingrx = 8U;
+constexpr uint8_t can_primary_byte_size_tsacmainboardflashingtx = 8U;
+constexpr uint8_t can_primary_byte_size_tsacmainboardflashingrx = 8U;
+constexpr uint8_t can_primary_byte_size_tsaccellboard1flashingtx = 8U;
+constexpr uint8_t can_primary_byte_size_tsaccellboard1flashingrx = 8U;
+constexpr uint8_t can_primary_byte_size_tsaccellboard2flashingtx = 8U;
+constexpr uint8_t can_primary_byte_size_tsaccellboard2flashingrx = 8U;
+constexpr uint8_t can_primary_byte_size_tsaccellboard3flashingtx = 8U;
+constexpr uint8_t can_primary_byte_size_tsaccellboard3flashingrx = 8U;
+constexpr uint8_t can_primary_byte_size_tsaccellboard4flashingtx = 8U;
+constexpr uint8_t can_primary_byte_size_tsaccellboard4flashingrx = 8U;
+constexpr uint8_t can_primary_byte_size_tsaccellboard5flashingtx = 8U;
+constexpr uint8_t can_primary_byte_size_tsaccellboard5flashingrx = 8U;
+constexpr uint8_t can_primary_byte_size_tsaccellboard6flashingtx = 8U;
+constexpr uint8_t can_primary_byte_size_tsaccellboard6flashingrx = 8U;
+constexpr uint8_t can_primary_byte_size_steeringboardflashingtx = 8U;
+constexpr uint8_t can_primary_byte_size_steeringboardflashingrx = 8U;
 constexpr uint8_t can_primary_byte_size_dasfrontfsm = 1U;
 constexpr uint8_t can_primary_byte_size_dasfrontversion = 6U;
 constexpr uint8_t can_primary_byte_size_dasfrontversioninfo = 8U;
@@ -602,6 +704,40 @@ constexpr int32_t can_primary_cycle_time_steeringversioninfo = 10000U;
 constexpr int32_t can_primary_cycle_time_steeringlibcanversion = 10000U;
 constexpr int32_t can_primary_cycle_time_steeringlibcanversioninfo = 10000U;
 constexpr int32_t can_primary_cycle_time_steeringencoder = 5U;
+constexpr int32_t can_primary_cycle_time_ecuflashingtx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_ecuflashingrx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_pedalsflashingtx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_pedalsflashingrx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_coolingflashingtx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_coolingflashingrx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_lvacflashingtx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_lvacflashingrx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_pipoflashingtx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_pipoflashingrx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_steeringwheelflashingtx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_steeringwheelflashingrx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_batteryflashingtx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_batteryflashingrx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_dasfrontflashingtx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_dasfrontflashingrx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_dasrearflashingtx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_dasrearflashingrx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_tsacmainboardflashingtx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_tsacmainboardflashingrx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_tsaccellboard1flashingtx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_tsaccellboard1flashingrx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_tsaccellboard2flashingtx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_tsaccellboard2flashingrx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_tsaccellboard3flashingtx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_tsaccellboard3flashingrx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_tsaccellboard4flashingtx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_tsaccellboard4flashingrx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_tsaccellboard5flashingtx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_tsaccellboard5flashingrx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_tsaccellboard6flashingtx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_tsaccellboard6flashingrx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_steeringboardflashingtx = can_oneshot;
+constexpr int32_t can_primary_cycle_time_steeringboardflashingrx = can_oneshot;
 constexpr int32_t can_primary_cycle_time_dasfrontfsm = 200U;
 constexpr int32_t can_primary_cycle_time_dasfrontversion = 10000U;
 constexpr int32_t can_primary_cycle_time_dasfrontversioninfo = 10000U;
@@ -1028,7 +1164,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.005, Offset: 2.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float temperature1;
 
@@ -1037,7 +1173,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.005, Offset: 2.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float temperature2;
 
@@ -1046,7 +1182,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.005, Offset: 2.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float temperature3;
 
@@ -1055,7 +1191,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.005, Offset: 2.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float temperature4;
 
@@ -1064,28 +1200,28 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux0 {
  *
  * \details None [degC]
  *
- *  Scale: 0.005, Offset: 2.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float temperature5;
+};
+
+struct CAN_PACKING CanPrimaryLvactemperatureGroupMux1 {
 
     /*!
  * \brief temperature6
  *
  * \details None [degC]
  *
- *  Scale: 0.005, Offset: 2.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float temperature6;
-};
-
-struct CAN_PACKING CanPrimaryLvactemperatureGroupMux1 {
 
     /*!
  * \brief temperature7
  *
  * \details None [degC]
  *
- *  Scale: 0.005, Offset: 2.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float temperature7;
 
@@ -1094,7 +1230,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.005, Offset: 2.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float temperature8;
 
@@ -1103,7 +1239,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.005, Offset: 2.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float temperature9;
 
@@ -1112,16 +1248,19 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.005, Offset: 2.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float temperature10;
+};
+
+struct CAN_PACKING CanPrimaryLvactemperatureGroupMux2 {
 
     /*!
  * \brief temperature11
  *
  * \details None [degC]
  *
- *  Scale: 0.005, Offset: 2.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float temperature11;
 
@@ -1130,7 +1269,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux1 {
  *
  * \details None [degC]
  *
- *  Scale: 0.005, Offset: 2.0
+ *  Scale: 0.1, Offset: -50.0
  */
     float temperature12;
 };
@@ -1138,6 +1277,7 @@ struct CAN_PACKING CanPrimaryLvactemperatureGroupMux1 {
 union CanPrimaryLvactemperatureGroupPayload {
     struct CanPrimaryLvactemperatureGroupMux0 mux_0;
     struct CanPrimaryLvactemperatureGroupMux1 mux_1;
+    struct CanPrimaryLvactemperatureGroupMux2 mux_2;
 };
 
 struct CanPrimaryLvactemperature {
@@ -7648,6 +7788,482 @@ struct CAN_PACKING CanPrimarySteeringencoder {
  *  Scale: 0.001, Offset: 0.0
  */
     float angle;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: ECUFlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryEcuflashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: ECUFlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryEcuflashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: PedalsFlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryPedalsflashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: PedalsFlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryPedalsflashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: CoolingFlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryCoolingflashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: CoolingFlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryCoolingflashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: LvacFlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryLvacflashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: LvacFlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryLvacflashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: PipoFlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryPipoflashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: PipoFlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryPipoflashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: SteeringWheelFlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimarySteeringwheelflashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: SteeringWheelFlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimarySteeringwheelflashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: BatteryFlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryBatteryflashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: BatteryFlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryBatteryflashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: DasFrontFlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryDasfrontflashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: DasFrontFlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryDasfrontflashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: DasRearFlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryDasrearflashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: DasRearFlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryDasrearflashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacMainboardFlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryTsacmainboardflashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacMainboardFlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryTsacmainboardflashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard1FlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryTsaccellboard1flashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard1FlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryTsaccellboard1flashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard2FlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryTsaccellboard2flashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard2FlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryTsaccellboard2flashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard3FlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryTsaccellboard3flashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard3FlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryTsaccellboard3flashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard4FlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryTsaccellboard4flashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard4FlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryTsaccellboard4flashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard5FlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryTsaccellboard5flashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard5FlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryTsaccellboard5flashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard6FlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryTsaccellboard6flashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard6FlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimaryTsaccellboard6flashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: SteeringBoardFlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimarySteeringboardflashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: SteeringBoardFlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanPrimarySteeringboardflashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -14298,6 +14914,40 @@ union CAN_PACKING CanPrimaryMessages {
     struct CanPrimarySteeringlibcanversion steeringlibcanversion;
     struct CanPrimarySteeringlibcanversioninfo steeringlibcanversioninfo;
     struct CanPrimarySteeringencoder steeringencoder;
+    struct CanPrimaryEcuflashingtx ecuflashingtx;
+    struct CanPrimaryEcuflashingrx ecuflashingrx;
+    struct CanPrimaryPedalsflashingtx pedalsflashingtx;
+    struct CanPrimaryPedalsflashingrx pedalsflashingrx;
+    struct CanPrimaryCoolingflashingtx coolingflashingtx;
+    struct CanPrimaryCoolingflashingrx coolingflashingrx;
+    struct CanPrimaryLvacflashingtx lvacflashingtx;
+    struct CanPrimaryLvacflashingrx lvacflashingrx;
+    struct CanPrimaryPipoflashingtx pipoflashingtx;
+    struct CanPrimaryPipoflashingrx pipoflashingrx;
+    struct CanPrimarySteeringwheelflashingtx steeringwheelflashingtx;
+    struct CanPrimarySteeringwheelflashingrx steeringwheelflashingrx;
+    struct CanPrimaryBatteryflashingtx batteryflashingtx;
+    struct CanPrimaryBatteryflashingrx batteryflashingrx;
+    struct CanPrimaryDasfrontflashingtx dasfrontflashingtx;
+    struct CanPrimaryDasfrontflashingrx dasfrontflashingrx;
+    struct CanPrimaryDasrearflashingtx dasrearflashingtx;
+    struct CanPrimaryDasrearflashingrx dasrearflashingrx;
+    struct CanPrimaryTsacmainboardflashingtx tsacmainboardflashingtx;
+    struct CanPrimaryTsacmainboardflashingrx tsacmainboardflashingrx;
+    struct CanPrimaryTsaccellboard1flashingtx tsaccellboard1flashingtx;
+    struct CanPrimaryTsaccellboard1flashingrx tsaccellboard1flashingrx;
+    struct CanPrimaryTsaccellboard2flashingtx tsaccellboard2flashingtx;
+    struct CanPrimaryTsaccellboard2flashingrx tsaccellboard2flashingrx;
+    struct CanPrimaryTsaccellboard3flashingtx tsaccellboard3flashingtx;
+    struct CanPrimaryTsaccellboard3flashingrx tsaccellboard3flashingrx;
+    struct CanPrimaryTsaccellboard4flashingtx tsaccellboard4flashingtx;
+    struct CanPrimaryTsaccellboard4flashingrx tsaccellboard4flashingrx;
+    struct CanPrimaryTsaccellboard5flashingtx tsaccellboard5flashingtx;
+    struct CanPrimaryTsaccellboard5flashingrx tsaccellboard5flashingrx;
+    struct CanPrimaryTsaccellboard6flashingtx tsaccellboard6flashingtx;
+    struct CanPrimaryTsaccellboard6flashingrx tsaccellboard6flashingrx;
+    struct CanPrimarySteeringboardflashingtx steeringboardflashingtx;
+    struct CanPrimarySteeringboardflashingrx steeringboardflashingrx;
     struct CanPrimaryDasfrontfsm dasfrontfsm;
     struct CanPrimaryDasfrontversion dasfrontversion;
     struct CanPrimaryDasfrontversioninfo dasfrontversioninfo;
