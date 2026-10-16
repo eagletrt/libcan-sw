@@ -1,0 +1,215 @@
+{
+  "version": 0.1,
+  "nodes": [
+    {
+      "name": "Flashing-messages",
+      "comment": "All flashing messages for the boards."
+    }
+  ],
+  "messages": [
+    {
+      "name": "ECUFlashingTX",
+      "can_id": 100,
+      "sender": "Ecu",
+      "length": 8
+    },
+    {
+      "name": "ECUFlashingRX",
+      "can_id": 101,
+      "sender": "Raspberry",
+      "length": 8
+    },
+    {
+      "name": "PedalsFlashingTX",
+      "can_id": 102,
+      "sender": "Pedals",
+      "length": 8
+    },
+    {
+      "name": "PedalsFlashingRX",
+      "can_id": 103,
+      "sender": "Raspberry",
+      "length": 8
+    },
+    {
+      "name": "CoolingFlashingTX",
+      "can_id": 104,
+      "sender": "Cooling",
+      "length": 8
+    },
+    {
+      "name": "CoolingFlashingRX",
+      "can_id": 105,
+      "sender": "Raspberry",
+      "length": 8
+    },
+    {
+      "name": "LvacFlashingTX",
+      "can_id": 106,
+      "sender": "Lvac",
+      "length": 8
+    },
+    {
+      "name": "LvacFlashingRX",
+      "can_id": 107,
+      "sender": "Raspberry",
+      "length": 8
+    },
+    {
+      "name": "PipoFlashingTX",
+      "can_id": 108,
+      "sender": "Pipo",
+      "length": 8
+    },
+    {
+      "name": "PipoFlashingRX",
+      "can_id": 109,
+      "sender": "Raspberry",
+      "length": 8
+    },
+    {
+      "name": "SteeringWheelFlashingTX",
+      "can_id": 110,
+      "sender": "SteeringWheel",
+      "length": 8
+    },
+    {
+      "name": "SteeringWheelFlashingRX",
+      "can_id": 111,
+      "sender": "Raspberry",
+      "length": 8
+    },
+    {
+      "name": "BatteryFlashingTX",
+      "can_id": 112,
+      "sender": "Battery",
+      "length": 8
+    },
+    {
+      "name": "BatteryFlashingRX",
+      "can_id": 113,
+      "sender": "Raspberry",
+      "length": 8
+    },
+    {
+      "name": "DasFrontFlashingTX",
+      "can_id": 114,
+      "sender": "DasFront",
+      "length": 8
+    },
+    {
+      "name": "DasFrontFlashingRX",
+      "can_id": 115,
+      "sender": "Raspberry",
+      "length": 8
+    },
+    {
+      "name": "DasRearFlashingTX",
+      "can_id": 116,
+      "sender": "DasRear",
+      "length": 8
+    },
+    {
+      "name": "DasRearFlashingRX",
+      "can_id": 117,
+      "sender": "Raspberry",
+      "length": 8
+    },
+    {
+      "name": "TsacMainboardFlashingTX",
+      "can_id": 118,
+      "sender": "TsacMainboard",
+      "length": 8
+    },
+    {
+      "name": "TsacMainboardFlashingRX",
+      "can_id": 119,
+      "sender": "Raspberry",
+      "length": 8
+    },
+    {
+      "name": "TsacCellboard1FlashingTX",
+      "can_id": 120,
+      "sender": "TsacCellboard1",
+      "length": 8
+    },
+    {
+      "name": "TsacCellboard1FlashingRX",
+      "can_id": 121,
+      "sender": "Raspberry",
+      "length": 8
+    },
+    {
+      "name": "TsacCellboard2FlashingTX",
+      "can_id": 122,
+      "sender": "TsacCellboard2",
+      "length": 8
+    },
+    {
+      "name": "TsacCellboard2FlashingRX",
+      "can_id": 123,
+      "sender": "Raspberry",
+      "length": 8
+    },
+    {
+      "name": "TsacCellboard3FlashingTX",
+      "can_id": 124,
+      "sender": "TsacCellboard3",
+      "length": 8
+    },
+    {
+      "name": "TsacCellboard3FlashingRX",
+      "can_id": 125,
+      "sender": "Raspberry",
+      "length": 8
+    },
+    {
+      "name": "TsacCellboard4FlashingTX",
+      "can_id": 126,
+      "sender": "TsacCellboard4",
+      "length": 8
+    },
+    {
+      "name": "TsacCellboard4FlashingRX",
+      "can_id": 127,
+      "sender": "Raspberry",
+      "length": 8
+    },
+    {
+      "name": "TsacCellboard5FlashingTX",
+      "can_id": 128,
+      "sender": "TsacCellboard5",
+      "length": 8
+    },
+    {
+      "name": "TsacCellboard5FlashingRX",
+      "can_id": 129,
+      "sender": "Raspberry",
+      "length": 8
+    },
+    {
+      "name": "TsacCellboard6FlashingTX",
+      "can_id": 130,
+      "sender": "TsacCellboard6",
+      "length": 8
+    },
+    {
+      "name": "TsacCellboard6FlashingRX",
+      "can_id": 131,
+      "sender": "Raspberry",
+      "length": 8
+    },
+    {
+      "name": "SteeringBoardFlashingTX",
+      "can_id": 132,
+      "sender": "TsacCellboard6",
+      "length": 8
+    },
+    {
+      "name": "SteeringBoardFlashingRX",
+      "can_id": 133,
+      "sender": "Raspberry",
+      "length": 8
+    }
+  ]
+}
