@@ -621,16 +621,16 @@
         {
           "name": "group",
           "min": 0,
-          "max": 1,
+          "max": 3,
           "scale": 1,
           "unit": "U",
           "multiplexed": [
             {
               "name": "temperature1",
-              "min": 2,
-              "offset": 2,
-              "max": 4.5,
-              "scale": 0.005,
+              "min": -50,
+              "offset": -50,
+              "max": 125,
+              "scale": 0.1,
               "unit": "degC",
               "mux_id": 0,
               "attributes": [
@@ -642,10 +642,10 @@
             },
             {
               "name": "temperature2",
-              "min": 2,
-              "offset": 2,
-              "max": 4.5,
-              "scale": 0.005,
+              "min": -50,
+              "offset": -50,
+              "max": 125,
+              "scale": 0.1,
               "unit": "degC",
               "mux_id": 0,
               "attributes": [
@@ -657,10 +657,10 @@
             },
             {
               "name": "temperature3",
-              "min": 2,
-              "offset": 2,
-              "max": 4.5,
-              "scale": 0.005,
+              "min": -50,
+              "offset": -50,
+              "max": 125,
+              "scale": 0.1,
               "unit": "degC",
               "mux_id": 0,
               "attributes": [
@@ -672,10 +672,10 @@
             },
             {
               "name": "temperature4",
-              "min": 2,
-              "offset": 2,
-              "max": 4.5,
-              "scale": 0.005,
+              "min": -50,
+              "offset": -50,
+              "max": 125,
+              "scale": 0.1,
               "unit": "degC",
               "mux_id": 0,
               "attributes": [
@@ -687,10 +687,10 @@
             },
             {
               "name": "temperature5",
-              "min": 2,
-              "offset": 2,
-              "max": 4.5,
-              "scale": 0.005,
+              "min": -50,
+              "offset": -50,
+              "max": 125,
+              "scale": 0.1,
               "unit": "degC",
               "mux_id": 0,
               "attributes": [
@@ -702,12 +702,12 @@
             },
             {
               "name": "temperature6",
-              "min": 2,
-              "offset": 2,
-              "max": 4.5,
-              "scale": 0.005,
+              "min": -50,
+              "offset": -50,
+              "max": 125,
+              "scale": 0.1,
               "unit": "degC",
-              "mux_id": 0,
+              "mux_id": 1,
               "attributes": [
                 {
                   "name": "StandardName",
@@ -717,10 +717,10 @@
             },
             {
               "name": "temperature7",
-              "min": 2,
-              "offset": 2,
-              "max": 4.5,
-              "scale": 0.005,
+              "min": -50,
+              "offset": -50,
+              "max": 125,
+              "scale": 0.1,
               "unit": "degC",
               "mux_id": 1,
               "attributes": [
@@ -732,10 +732,10 @@
             },
             {
               "name": "temperature8",
-              "min": 2,
-              "offset": 2,
-              "max": 4.5,
-              "scale": 0.005,
+              "min": -50,
+              "offset": -50,
+              "max": 125,
+              "scale": 0.1,
               "unit": "degC",
               "mux_id": 1,
               "attributes": [
@@ -747,10 +747,10 @@
             },
             {
               "name": "temperature9",
-              "min": 2,
-              "offset": 2,
-              "max": 4.5,
-              "scale": 0.005,
+              "min": -50,
+              "offset": -50,
+              "max": 125,
+              "scale": 0.1,
               "unit": "degC",
               "mux_id": 1,
               "attributes": [
@@ -762,10 +762,10 @@
             },
             {
               "name": "temperature10",
-              "min": 2,
-              "offset": 2,
-              "max": 4.5,
-              "scale": 0.005,
+              "min": -50,
+              "offset": -50,
+              "max": 125,
+              "scale": 0.1,
               "unit": "degC",
               "mux_id": 1,
               "attributes": [
@@ -777,12 +777,12 @@
             },
             {
               "name": "temperature11",
-              "min": 2,
-              "offset": 2,
-              "max": 4.5,
-              "scale": 0.005,
+              "min": -50,
+              "offset": -50,
+              "max": 125,
+              "scale": 0.1,
               "unit": "degC",
-              "mux_id": 1,
+              "mux_id": 2,
               "attributes": [
                 {
                   "name": "StandardName",
@@ -792,12 +792,12 @@
             },
             {
               "name": "temperature12",
-              "min": 2,
-              "offset": 2,
-              "max": 4.5,
-              "scale": 0.005,
+              "min": -50,
+              "offset": -50,
+              "max": 125,
+              "scale": 0.1,
               "unit": "degC",
-              "mux_id": 1,
+              "mux_id": 2,
               "attributes": [
                 {
                   "name": "StandardName",
