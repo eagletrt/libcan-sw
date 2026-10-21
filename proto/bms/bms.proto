@@ -3,40 +3,13 @@
 syntax = "proto3";
 package bms;
 
-enum bms_tsaccellboard1fsm_status {
-    BMS_TSACCELLBOARD1FSM_STATUS_INIT = 0;
-    BMS_TSACCELLBOARD1FSM_STATUS_IDLE = 1;
-    BMS_TSACCELLBOARD1FSM_STATUS_ERROR = 2;
-    BMS_TSACCELLBOARD1FSM_STATUS_FLASH = 3;
-    BMS_TSACCELLBOARD1FSM_STATUS_DISCHARGE = 4;
-    BMS_TSACCELLBOARD1FSM_STATUS_COOLDOWN = 5;
-}
-
-enum bms_tsaccellboard6fsm_status {
-    BMS_TSACCELLBOARD6FSM_STATUS_INIT = 0;
-    BMS_TSACCELLBOARD6FSM_STATUS_IDLE = 1;
-    BMS_TSACCELLBOARD6FSM_STATUS_ERROR = 2;
-    BMS_TSACCELLBOARD6FSM_STATUS_FLASH = 3;
-    BMS_TSACCELLBOARD6FSM_STATUS_DISCHARGE = 4;
-    BMS_TSACCELLBOARD6FSM_STATUS_COOLDOWN = 5;
-}
-
-enum bms_tsaccellboard2fsm_status {
-    BMS_TSACCELLBOARD2FSM_STATUS_INIT = 0;
-    BMS_TSACCELLBOARD2FSM_STATUS_IDLE = 1;
-    BMS_TSACCELLBOARD2FSM_STATUS_ERROR = 2;
-    BMS_TSACCELLBOARD2FSM_STATUS_FLASH = 3;
-    BMS_TSACCELLBOARD2FSM_STATUS_DISCHARGE = 4;
-    BMS_TSACCELLBOARD2FSM_STATUS_COOLDOWN = 5;
-}
-
-enum bms_tsaccellboard3fsm_status {
-    BMS_TSACCELLBOARD3FSM_STATUS_INIT = 0;
-    BMS_TSACCELLBOARD3FSM_STATUS_IDLE = 1;
-    BMS_TSACCELLBOARD3FSM_STATUS_ERROR = 2;
-    BMS_TSACCELLBOARD3FSM_STATUS_FLASH = 3;
-    BMS_TSACCELLBOARD3FSM_STATUS_DISCHARGE = 4;
-    BMS_TSACCELLBOARD3FSM_STATUS_COOLDOWN = 5;
+enum bms_tsaccellboard5fsm_status {
+    BMS_TSACCELLBOARD5FSM_STATUS_INIT = 0;
+    BMS_TSACCELLBOARD5FSM_STATUS_IDLE = 1;
+    BMS_TSACCELLBOARD5FSM_STATUS_ERROR = 2;
+    BMS_TSACCELLBOARD5FSM_STATUS_FLASH = 3;
+    BMS_TSACCELLBOARD5FSM_STATUS_DISCHARGE = 4;
+    BMS_TSACCELLBOARD5FSM_STATUS_COOLDOWN = 5;
 }
 
 enum bms_ivtmessagecommand_configmessageresultitriggermode {
@@ -249,6 +222,15 @@ enum bms_ivtmessagecommand_logdataerroritem {
     BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_TEMPERATURE_MINIMUM = 42;
 }
 
+enum bms_tsaccellboard1fsm_status {
+    BMS_TSACCELLBOARD1FSM_STATUS_INIT = 0;
+    BMS_TSACCELLBOARD1FSM_STATUS_IDLE = 1;
+    BMS_TSACCELLBOARD1FSM_STATUS_ERROR = 2;
+    BMS_TSACCELLBOARD1FSM_STATUS_FLASH = 3;
+    BMS_TSACCELLBOARD1FSM_STATUS_DISCHARGE = 4;
+    BMS_TSACCELLBOARD1FSM_STATUS_COOLDOWN = 5;
+}
+
 enum bms_tsaccellboard4fsm_status {
     BMS_TSACCELLBOARD4FSM_STATUS_INIT = 0;
     BMS_TSACCELLBOARD4FSM_STATUS_IDLE = 1;
@@ -258,49 +240,67 @@ enum bms_tsaccellboard4fsm_status {
     BMS_TSACCELLBOARD4FSM_STATUS_COOLDOWN = 5;
 }
 
-enum bms_tsaccellboard5fsm_status {
-    BMS_TSACCELLBOARD5FSM_STATUS_INIT = 0;
-    BMS_TSACCELLBOARD5FSM_STATUS_IDLE = 1;
-    BMS_TSACCELLBOARD5FSM_STATUS_ERROR = 2;
-    BMS_TSACCELLBOARD5FSM_STATUS_FLASH = 3;
-    BMS_TSACCELLBOARD5FSM_STATUS_DISCHARGE = 4;
-    BMS_TSACCELLBOARD5FSM_STATUS_COOLDOWN = 5;
+enum bms_tsaccellboard3fsm_status {
+    BMS_TSACCELLBOARD3FSM_STATUS_INIT = 0;
+    BMS_TSACCELLBOARD3FSM_STATUS_IDLE = 1;
+    BMS_TSACCELLBOARD3FSM_STATUS_ERROR = 2;
+    BMS_TSACCELLBOARD3FSM_STATUS_FLASH = 3;
+    BMS_TSACCELLBOARD3FSM_STATUS_DISCHARGE = 4;
+    BMS_TSACCELLBOARD3FSM_STATUS_COOLDOWN = 5;
 }
 
-message bms_tsaccellboard1flash {
+enum bms_tsaccellboard2fsm_status {
+    BMS_TSACCELLBOARD2FSM_STATUS_INIT = 0;
+    BMS_TSACCELLBOARD2FSM_STATUS_IDLE = 1;
+    BMS_TSACCELLBOARD2FSM_STATUS_ERROR = 2;
+    BMS_TSACCELLBOARD2FSM_STATUS_FLASH = 3;
+    BMS_TSACCELLBOARD2FSM_STATUS_DISCHARGE = 4;
+    BMS_TSACCELLBOARD2FSM_STATUS_COOLDOWN = 5;
+}
+
+enum bms_tsaccellboard6fsm_status {
+    BMS_TSACCELLBOARD6FSM_STATUS_INIT = 0;
+    BMS_TSACCELLBOARD6FSM_STATUS_IDLE = 1;
+    BMS_TSACCELLBOARD6FSM_STATUS_ERROR = 2;
+    BMS_TSACCELLBOARD6FSM_STATUS_FLASH = 3;
+    BMS_TSACCELLBOARD6FSM_STATUS_DISCHARGE = 4;
+    BMS_TSACCELLBOARD6FSM_STATUS_COOLDOWN = 5;
+}
+
+message bms_tsaccellboard5flash {
     uint64 mainboardTx = 1;
     uint64 inner_timestamp = 2;
 }
 
-message bms_tsaccellboard1version {
+message bms_tsaccellboard5version {
     uint32 major = 1;
     uint32 minor = 2;
     uint32 patch = 3;
     uint64 inner_timestamp = 4;
 }
 
-message bms_tsaccellboard1versioninfo {
+message bms_tsaccellboard5versioninfo {
     uint32 buildTime = 1;
     uint32 commitHash = 2;
     bool dirty = 3;
     uint64 inner_timestamp = 4;
 }
 
-message bms_tsaccellboard1libcanversion {
+message bms_tsaccellboard5libcanversion {
     uint32 major = 1;
     uint32 minor = 2;
     uint32 patch = 3;
     uint64 inner_timestamp = 4;
 }
 
-message bms_tsaccellboard1libcanversioninfo {
+message bms_tsaccellboard5libcanversioninfo {
     uint32 generationTime = 1;
     uint32 commitHash = 2;
     bool dirty = 3;
     uint64 inner_timestamp = 4;
 }
 
-message bms_tsaccellboard1balancingtemperature {
+message bms_tsaccellboard5balancingtemperature {
     float dischargeResistor1 = 1;
     float dischargeResistor2 = 2;
     float dischargeResistor3 = 3;
@@ -309,7 +309,7 @@ message bms_tsaccellboard1balancingtemperature {
     uint64 inner_timestamp = 6;
 }
 
-message bms_tsaccellboard1balancing {
+message bms_tsaccellboard5balancing {
     bool cell1 = 1;
     bool cell2 = 2;
     bool cell3 = 3;
@@ -337,7 +337,7 @@ message bms_tsaccellboard1balancing {
     uint64 inner_timestamp = 25;
 }
 
-message bms_tsaccellboard1error {
+message bms_tsaccellboard5error {
     bool post = 1;
     bool cellUndervoltage = 2;
     bool cellOvervoltage = 3;
@@ -364,11 +364,11 @@ message bms_tsaccellboard1error {
     uint64 inner_timestamp = 24;
 }
 
-message bms_tsaccellboard1fsm {
-    bms_tsaccellboard1fsm_status status = 1;
+message bms_tsaccellboard5fsm {
+    bms_tsaccellboard5fsm_status status = 1;
     uint64 inner_timestamp = 2;
 }
-message bms_tsaccellboard1voltage_group_mux_0 {
+message bms_tsaccellboard5voltage_group_mux_0 {
     float cell1 = 1;
     float cell2 = 2;
     float cell3 = 3;
@@ -377,7 +377,7 @@ message bms_tsaccellboard1voltage_group_mux_0 {
     float cell6 = 6;
 }
 
-message bms_tsaccellboard1voltage_group_mux_1 {
+message bms_tsaccellboard5voltage_group_mux_1 {
     float cell7 = 1;
     float cell8 = 2;
     float cell9 = 3;
@@ -386,7 +386,7 @@ message bms_tsaccellboard1voltage_group_mux_1 {
     float cell12 = 6;
 }
 
-message bms_tsaccellboard1voltage_group_mux_2 {
+message bms_tsaccellboard5voltage_group_mux_2 {
     float cell13 = 1;
     float cell14 = 2;
     float cell15 = 3;
@@ -395,7 +395,7 @@ message bms_tsaccellboard1voltage_group_mux_2 {
     float cell18 = 6;
 }
 
-message bms_tsaccellboard1voltage_group_mux_3 {
+message bms_tsaccellboard5voltage_group_mux_3 {
     float cell19 = 1;
     float cell20 = 2;
     float cell21 = 3;
@@ -404,24 +404,24 @@ message bms_tsaccellboard1voltage_group_mux_3 {
     float cell24 = 6;
 }
 
-message bms_tsaccellboard1voltage {
+message bms_tsaccellboard5voltage {
     uint32 group = 1;
     oneof group_payload {
-        bms_tsaccellboard1voltage_group_mux_0 group_mux0 = 2;
-        bms_tsaccellboard1voltage_group_mux_1 group_mux1 = 3;
-        bms_tsaccellboard1voltage_group_mux_2 group_mux2 = 4;
-        bms_tsaccellboard1voltage_group_mux_3 group_mux3 = 5;
+        bms_tsaccellboard5voltage_group_mux_0 group_mux0 = 2;
+        bms_tsaccellboard5voltage_group_mux_1 group_mux1 = 3;
+        bms_tsaccellboard5voltage_group_mux_2 group_mux2 = 4;
+        bms_tsaccellboard5voltage_group_mux_3 group_mux3 = 5;
     }
     uint64 inner_timestamp = 6;
 }
 
-message bms_tsaccellboard1temperatureinfo {
+message bms_tsaccellboard5temperatureinfo {
     float min = 1;
     float max = 2;
     float average = 3;
     uint64 inner_timestamp = 4;
 }
-message bms_tsaccellboard1temperature_group_mux_0 {
+message bms_tsaccellboard5temperature_group_mux_0 {
     float cell1 = 1;
     float cell2 = 2;
     float cell3 = 3;
@@ -429,7 +429,7 @@ message bms_tsaccellboard1temperature_group_mux_0 {
     float cell5 = 5;
 }
 
-message bms_tsaccellboard1temperature_group_mux_1 {
+message bms_tsaccellboard5temperature_group_mux_1 {
     float cell6 = 1;
     float cell7 = 2;
     float cell8 = 3;
@@ -437,7 +437,7 @@ message bms_tsaccellboard1temperature_group_mux_1 {
     float cell10 = 5;
 }
 
-message bms_tsaccellboard1temperature_group_mux_2 {
+message bms_tsaccellboard5temperature_group_mux_2 {
     float cell11 = 1;
     float cell12 = 2;
     float cell13 = 3;
@@ -445,7 +445,7 @@ message bms_tsaccellboard1temperature_group_mux_2 {
     float cell15 = 5;
 }
 
-message bms_tsaccellboard1temperature_group_mux_3 {
+message bms_tsaccellboard5temperature_group_mux_3 {
     float cell16 = 1;
     float cell17 = 2;
     float cell18 = 3;
@@ -453,7 +453,7 @@ message bms_tsaccellboard1temperature_group_mux_3 {
     float cell20 = 5;
 }
 
-message bms_tsaccellboard1temperature_group_mux_4 {
+message bms_tsaccellboard5temperature_group_mux_4 {
     float cell21 = 1;
     float cell22 = 2;
     float cell23 = 3;
@@ -461,7 +461,7 @@ message bms_tsaccellboard1temperature_group_mux_4 {
     float cell25 = 5;
 }
 
-message bms_tsaccellboard1temperature_group_mux_5 {
+message bms_tsaccellboard5temperature_group_mux_5 {
     float cell26 = 1;
     float cell27 = 2;
     float cell28 = 3;
@@ -469,7 +469,7 @@ message bms_tsaccellboard1temperature_group_mux_5 {
     float cell30 = 5;
 }
 
-message bms_tsaccellboard1temperature_group_mux_6 {
+message bms_tsaccellboard5temperature_group_mux_6 {
     float cell31 = 1;
     float cell32 = 2;
     float cell33 = 3;
@@ -477,7 +477,7 @@ message bms_tsaccellboard1temperature_group_mux_6 {
     float cell35 = 5;
 }
 
-message bms_tsaccellboard1temperature_group_mux_7 {
+message bms_tsaccellboard5temperature_group_mux_7 {
     float cell36 = 1;
     float cell37 = 2;
     float cell38 = 3;
@@ -485,7 +485,7 @@ message bms_tsaccellboard1temperature_group_mux_7 {
     float cell40 = 5;
 }
 
-message bms_tsaccellboard1temperature_group_mux_8 {
+message bms_tsaccellboard5temperature_group_mux_8 {
     float cell41 = 1;
     float cell42 = 2;
     float cell43 = 3;
@@ -493,801 +493,30 @@ message bms_tsaccellboard1temperature_group_mux_8 {
     float cell45 = 5;
 }
 
-message bms_tsaccellboard1temperature_group_mux_9 {
+message bms_tsaccellboard5temperature_group_mux_9 {
     float cell46 = 1;
     float cell47 = 2;
     float cell48 = 3;
 }
 
-message bms_tsaccellboard1temperature {
+message bms_tsaccellboard5temperature {
     uint32 group = 1;
     oneof group_payload {
-        bms_tsaccellboard1temperature_group_mux_0 group_mux0 = 2;
-        bms_tsaccellboard1temperature_group_mux_1 group_mux1 = 3;
-        bms_tsaccellboard1temperature_group_mux_2 group_mux2 = 4;
-        bms_tsaccellboard1temperature_group_mux_3 group_mux3 = 5;
-        bms_tsaccellboard1temperature_group_mux_4 group_mux4 = 6;
-        bms_tsaccellboard1temperature_group_mux_5 group_mux5 = 7;
-        bms_tsaccellboard1temperature_group_mux_6 group_mux6 = 8;
-        bms_tsaccellboard1temperature_group_mux_7 group_mux7 = 9;
-        bms_tsaccellboard1temperature_group_mux_8 group_mux8 = 10;
-        bms_tsaccellboard1temperature_group_mux_9 group_mux9 = 11;
+        bms_tsaccellboard5temperature_group_mux_0 group_mux0 = 2;
+        bms_tsaccellboard5temperature_group_mux_1 group_mux1 = 3;
+        bms_tsaccellboard5temperature_group_mux_2 group_mux2 = 4;
+        bms_tsaccellboard5temperature_group_mux_3 group_mux3 = 5;
+        bms_tsaccellboard5temperature_group_mux_4 group_mux4 = 6;
+        bms_tsaccellboard5temperature_group_mux_5 group_mux5 = 7;
+        bms_tsaccellboard5temperature_group_mux_6 group_mux6 = 8;
+        bms_tsaccellboard5temperature_group_mux_7 group_mux7 = 9;
+        bms_tsaccellboard5temperature_group_mux_8 group_mux8 = 10;
+        bms_tsaccellboard5temperature_group_mux_9 group_mux9 = 11;
     }
     uint64 inner_timestamp = 12;
 }
 
-message bms_tsaccellboard1voltageinfo {
-    float total = 1;
-    float average = 2;
-    float min = 3;
-    float max = 4;
-    uint64 inner_timestamp = 5;
-}
-
-message bms_tsaccellboard6flash {
-    uint64 mainboardTx = 1;
-    uint64 inner_timestamp = 2;
-}
-
-message bms_tsaccellboard6version {
-    uint32 major = 1;
-    uint32 minor = 2;
-    uint32 patch = 3;
-    uint64 inner_timestamp = 4;
-}
-
-message bms_tsaccellboard6versioninfo {
-    uint32 buildTime = 1;
-    uint32 commitHash = 2;
-    bool dirty = 3;
-    uint64 inner_timestamp = 4;
-}
-
-message bms_tsaccellboard6libcanversion {
-    uint32 major = 1;
-    uint32 minor = 2;
-    uint32 patch = 3;
-    uint64 inner_timestamp = 4;
-}
-
-message bms_tsaccellboard6libcanversioninfo {
-    uint32 generationTime = 1;
-    uint32 commitHash = 2;
-    bool dirty = 3;
-    uint64 inner_timestamp = 4;
-}
-
-message bms_tsaccellboard6balancingtemperature {
-    float dischargeResistor1 = 1;
-    float dischargeResistor2 = 2;
-    float dischargeResistor3 = 3;
-    float dischargeResistor4 = 4;
-    float dischargeResistor5 = 5;
-    uint64 inner_timestamp = 6;
-}
-
-message bms_tsaccellboard6balancing {
-    bool cell1 = 1;
-    bool cell2 = 2;
-    bool cell3 = 3;
-    bool cell4 = 4;
-    bool cell5 = 5;
-    bool cell6 = 6;
-    bool cell7 = 7;
-    bool cell8 = 8;
-    bool cell9 = 9;
-    bool cell10 = 10;
-    bool cell11 = 11;
-    bool cell12 = 12;
-    bool cell13 = 13;
-    bool cell14 = 14;
-    bool cell15 = 15;
-    bool cell16 = 16;
-    bool cell17 = 17;
-    bool cell18 = 18;
-    bool cell19 = 19;
-    bool cell20 = 20;
-    bool cell21 = 21;
-    bool cell22 = 22;
-    bool cell23 = 23;
-    bool cell24 = 24;
-    uint64 inner_timestamp = 25;
-}
-
-message bms_tsaccellboard6error {
-    bool post = 1;
-    bool cellUndervoltage = 2;
-    bool cellOvervoltage = 3;
-    bool cellUndertemperature = 4;
-    bool cellOvertemperature = 5;
-    bool dischargeResistorUndertemperature = 6;
-    bool dischargeResistorOvertemperature = 7;
-    bool canCommunication = 8;
-    bool flash = 9;
-    bool bmsMonitorCommunication = 10;
-    bool openWire1 = 11;
-    bool openWire2 = 12;
-    bool openWire3 = 13;
-    bool openWire4 = 14;
-    bool openWire5 = 15;
-    bool openWire6 = 16;
-    bool openWire7 = 17;
-    bool openWire8 = 18;
-    bool openWire9 = 19;
-    bool openWire10 = 20;
-    bool openWire11 = 21;
-    bool openWire12 = 22;
-    bool openWire13 = 23;
-    uint64 inner_timestamp = 24;
-}
-
-message bms_tsaccellboard6fsm {
-    bms_tsaccellboard6fsm_status status = 1;
-    uint64 inner_timestamp = 2;
-}
-message bms_tsaccellboard6voltage_group_mux_0 {
-    float cell1 = 1;
-    float cell2 = 2;
-    float cell3 = 3;
-    float cell4 = 4;
-    float cell5 = 5;
-    float cell6 = 6;
-}
-
-message bms_tsaccellboard6voltage_group_mux_1 {
-    float cell7 = 1;
-    float cell8 = 2;
-    float cell9 = 3;
-    float cell10 = 4;
-    float cell11 = 5;
-    float cell12 = 6;
-}
-
-message bms_tsaccellboard6voltage_group_mux_2 {
-    float cell13 = 1;
-    float cell14 = 2;
-    float cell15 = 3;
-    float cell16 = 4;
-    float cell17 = 5;
-    float cell18 = 6;
-}
-
-message bms_tsaccellboard6voltage_group_mux_3 {
-    float cell19 = 1;
-    float cell20 = 2;
-    float cell21 = 3;
-    float cell22 = 4;
-    float cell23 = 5;
-    float cell24 = 6;
-}
-
-message bms_tsaccellboard6voltage {
-    uint32 group = 1;
-    oneof group_payload {
-        bms_tsaccellboard6voltage_group_mux_0 group_mux0 = 2;
-        bms_tsaccellboard6voltage_group_mux_1 group_mux1 = 3;
-        bms_tsaccellboard6voltage_group_mux_2 group_mux2 = 4;
-        bms_tsaccellboard6voltage_group_mux_3 group_mux3 = 5;
-    }
-    uint64 inner_timestamp = 6;
-}
-
-message bms_tsaccellboard6temperatureinfo {
-    float min = 1;
-    float max = 2;
-    float average = 3;
-    uint64 inner_timestamp = 4;
-}
-message bms_tsaccellboard6temperature_group_mux_0 {
-    float cell1 = 1;
-    float cell2 = 2;
-    float cell3 = 3;
-    float cell4 = 4;
-    float cell5 = 5;
-}
-
-message bms_tsaccellboard6temperature_group_mux_1 {
-    float cell6 = 1;
-    float cell7 = 2;
-    float cell8 = 3;
-    float cell9 = 4;
-    float cell10 = 5;
-}
-
-message bms_tsaccellboard6temperature_group_mux_2 {
-    float cell11 = 1;
-    float cell12 = 2;
-    float cell13 = 3;
-    float cell14 = 4;
-    float cell15 = 5;
-}
-
-message bms_tsaccellboard6temperature_group_mux_3 {
-    float cell16 = 1;
-    float cell17 = 2;
-    float cell18 = 3;
-    float cell19 = 4;
-    float cell20 = 5;
-}
-
-message bms_tsaccellboard6temperature_group_mux_4 {
-    float cell21 = 1;
-    float cell22 = 2;
-    float cell23 = 3;
-    float cell24 = 4;
-    float cell25 = 5;
-}
-
-message bms_tsaccellboard6temperature_group_mux_5 {
-    float cell26 = 1;
-    float cell27 = 2;
-    float cell28 = 3;
-    float cell29 = 4;
-    float cell30 = 5;
-}
-
-message bms_tsaccellboard6temperature_group_mux_6 {
-    float cell31 = 1;
-    float cell32 = 2;
-    float cell33 = 3;
-    float cell34 = 4;
-    float cell35 = 5;
-}
-
-message bms_tsaccellboard6temperature_group_mux_7 {
-    float cell36 = 1;
-    float cell37 = 2;
-    float cell38 = 3;
-    float cell39 = 4;
-    float cell40 = 5;
-}
-
-message bms_tsaccellboard6temperature_group_mux_8 {
-    float cell41 = 1;
-    float cell42 = 2;
-    float cell43 = 3;
-    float cell44 = 4;
-    float cell45 = 5;
-}
-
-message bms_tsaccellboard6temperature_group_mux_9 {
-    float cell46 = 1;
-    float cell47 = 2;
-    float cell48 = 3;
-}
-
-message bms_tsaccellboard6temperature {
-    uint32 group = 1;
-    oneof group_payload {
-        bms_tsaccellboard6temperature_group_mux_0 group_mux0 = 2;
-        bms_tsaccellboard6temperature_group_mux_1 group_mux1 = 3;
-        bms_tsaccellboard6temperature_group_mux_2 group_mux2 = 4;
-        bms_tsaccellboard6temperature_group_mux_3 group_mux3 = 5;
-        bms_tsaccellboard6temperature_group_mux_4 group_mux4 = 6;
-        bms_tsaccellboard6temperature_group_mux_5 group_mux5 = 7;
-        bms_tsaccellboard6temperature_group_mux_6 group_mux6 = 8;
-        bms_tsaccellboard6temperature_group_mux_7 group_mux7 = 9;
-        bms_tsaccellboard6temperature_group_mux_8 group_mux8 = 10;
-        bms_tsaccellboard6temperature_group_mux_9 group_mux9 = 11;
-    }
-    uint64 inner_timestamp = 12;
-}
-
-message bms_tsaccellboard6voltageinfo {
-    float total = 1;
-    float average = 2;
-    float min = 3;
-    float max = 4;
-    uint64 inner_timestamp = 5;
-}
-
-message bms_tsaccellboard2flash {
-    uint64 mainboardTx = 1;
-    uint64 inner_timestamp = 2;
-}
-
-message bms_tsaccellboard2version {
-    uint32 major = 1;
-    uint32 minor = 2;
-    uint32 patch = 3;
-    uint64 inner_timestamp = 4;
-}
-
-message bms_tsaccellboard2versioninfo {
-    uint32 buildTime = 1;
-    uint32 commitHash = 2;
-    bool dirty = 3;
-    uint64 inner_timestamp = 4;
-}
-
-message bms_tsaccellboard2libcanversion {
-    uint32 major = 1;
-    uint32 minor = 2;
-    uint32 patch = 3;
-    uint64 inner_timestamp = 4;
-}
-
-message bms_tsaccellboard2libcanversioninfo {
-    uint32 generationTime = 1;
-    uint32 commitHash = 2;
-    bool dirty = 3;
-    uint64 inner_timestamp = 4;
-}
-
-message bms_tsaccellboard2balancingtemperature {
-    float dischargeResistor1 = 1;
-    float dischargeResistor2 = 2;
-    float dischargeResistor3 = 3;
-    float dischargeResistor4 = 4;
-    float dischargeResistor5 = 5;
-    uint64 inner_timestamp = 6;
-}
-
-message bms_tsaccellboard2balancing {
-    bool cell1 = 1;
-    bool cell2 = 2;
-    bool cell3 = 3;
-    bool cell4 = 4;
-    bool cell5 = 5;
-    bool cell6 = 6;
-    bool cell7 = 7;
-    bool cell8 = 8;
-    bool cell9 = 9;
-    bool cell10 = 10;
-    bool cell11 = 11;
-    bool cell12 = 12;
-    bool cell13 = 13;
-    bool cell14 = 14;
-    bool cell15 = 15;
-    bool cell16 = 16;
-    bool cell17 = 17;
-    bool cell18 = 18;
-    bool cell19 = 19;
-    bool cell20 = 20;
-    bool cell21 = 21;
-    bool cell22 = 22;
-    bool cell23 = 23;
-    bool cell24 = 24;
-    uint64 inner_timestamp = 25;
-}
-
-message bms_tsaccellboard2error {
-    bool post = 1;
-    bool cellUndervoltage = 2;
-    bool cellOvervoltage = 3;
-    bool cellUndertemperature = 4;
-    bool cellOvertemperature = 5;
-    bool dischargeResistorUndertemperature = 6;
-    bool dischargeResistorOvertemperature = 7;
-    bool canCommunication = 8;
-    bool flash = 9;
-    bool bmsMonitorCommunication = 10;
-    bool openWire1 = 11;
-    bool openWire2 = 12;
-    bool openWire3 = 13;
-    bool openWire4 = 14;
-    bool openWire5 = 15;
-    bool openWire6 = 16;
-    bool openWire7 = 17;
-    bool openWire8 = 18;
-    bool openWire9 = 19;
-    bool openWire10 = 20;
-    bool openWire11 = 21;
-    bool openWire12 = 22;
-    bool openWire13 = 23;
-    uint64 inner_timestamp = 24;
-}
-
-message bms_tsaccellboard2fsm {
-    bms_tsaccellboard2fsm_status status = 1;
-    uint64 inner_timestamp = 2;
-}
-message bms_tsaccellboard2voltage_group_mux_0 {
-    float cell1 = 1;
-    float cell2 = 2;
-    float cell3 = 3;
-    float cell4 = 4;
-    float cell5 = 5;
-    float cell6 = 6;
-}
-
-message bms_tsaccellboard2voltage_group_mux_1 {
-    float cell7 = 1;
-    float cell8 = 2;
-    float cell9 = 3;
-    float cell10 = 4;
-    float cell11 = 5;
-    float cell12 = 6;
-}
-
-message bms_tsaccellboard2voltage_group_mux_2 {
-    float cell13 = 1;
-    float cell14 = 2;
-    float cell15 = 3;
-    float cell16 = 4;
-    float cell17 = 5;
-    float cell18 = 6;
-}
-
-message bms_tsaccellboard2voltage_group_mux_3 {
-    float cell19 = 1;
-    float cell20 = 2;
-    float cell21 = 3;
-    float cell22 = 4;
-    float cell23 = 5;
-    float cell24 = 6;
-}
-
-message bms_tsaccellboard2voltage {
-    uint32 group = 1;
-    oneof group_payload {
-        bms_tsaccellboard2voltage_group_mux_0 group_mux0 = 2;
-        bms_tsaccellboard2voltage_group_mux_1 group_mux1 = 3;
-        bms_tsaccellboard2voltage_group_mux_2 group_mux2 = 4;
-        bms_tsaccellboard2voltage_group_mux_3 group_mux3 = 5;
-    }
-    uint64 inner_timestamp = 6;
-}
-
-message bms_tsaccellboard2temperatureinfo {
-    float min = 1;
-    float max = 2;
-    float average = 3;
-    uint64 inner_timestamp = 4;
-}
-message bms_tsaccellboard2temperature_group_mux_0 {
-    float cell1 = 1;
-    float cell2 = 2;
-    float cell3 = 3;
-    float cell4 = 4;
-    float cell5 = 5;
-}
-
-message bms_tsaccellboard2temperature_group_mux_1 {
-    float cell6 = 1;
-    float cell7 = 2;
-    float cell8 = 3;
-    float cell9 = 4;
-    float cell10 = 5;
-}
-
-message bms_tsaccellboard2temperature_group_mux_2 {
-    float cell11 = 1;
-    float cell12 = 2;
-    float cell13 = 3;
-    float cell14 = 4;
-    float cell15 = 5;
-}
-
-message bms_tsaccellboard2temperature_group_mux_3 {
-    float cell16 = 1;
-    float cell17 = 2;
-    float cell18 = 3;
-    float cell19 = 4;
-    float cell20 = 5;
-}
-
-message bms_tsaccellboard2temperature_group_mux_4 {
-    float cell21 = 1;
-    float cell22 = 2;
-    float cell23 = 3;
-    float cell24 = 4;
-    float cell25 = 5;
-}
-
-message bms_tsaccellboard2temperature_group_mux_5 {
-    float cell26 = 1;
-    float cell27 = 2;
-    float cell28 = 3;
-    float cell29 = 4;
-    float cell30 = 5;
-}
-
-message bms_tsaccellboard2temperature_group_mux_6 {
-    float cell31 = 1;
-    float cell32 = 2;
-    float cell33 = 3;
-    float cell34 = 4;
-    float cell35 = 5;
-}
-
-message bms_tsaccellboard2temperature_group_mux_7 {
-    float cell36 = 1;
-    float cell37 = 2;
-    float cell38 = 3;
-    float cell39 = 4;
-    float cell40 = 5;
-}
-
-message bms_tsaccellboard2temperature_group_mux_8 {
-    float cell41 = 1;
-    float cell42 = 2;
-    float cell43 = 3;
-    float cell44 = 4;
-    float cell45 = 5;
-}
-
-message bms_tsaccellboard2temperature_group_mux_9 {
-    float cell46 = 1;
-    float cell47 = 2;
-    float cell48 = 3;
-}
-
-message bms_tsaccellboard2temperature {
-    uint32 group = 1;
-    oneof group_payload {
-        bms_tsaccellboard2temperature_group_mux_0 group_mux0 = 2;
-        bms_tsaccellboard2temperature_group_mux_1 group_mux1 = 3;
-        bms_tsaccellboard2temperature_group_mux_2 group_mux2 = 4;
-        bms_tsaccellboard2temperature_group_mux_3 group_mux3 = 5;
-        bms_tsaccellboard2temperature_group_mux_4 group_mux4 = 6;
-        bms_tsaccellboard2temperature_group_mux_5 group_mux5 = 7;
-        bms_tsaccellboard2temperature_group_mux_6 group_mux6 = 8;
-        bms_tsaccellboard2temperature_group_mux_7 group_mux7 = 9;
-        bms_tsaccellboard2temperature_group_mux_8 group_mux8 = 10;
-        bms_tsaccellboard2temperature_group_mux_9 group_mux9 = 11;
-    }
-    uint64 inner_timestamp = 12;
-}
-
-message bms_tsaccellboard2voltageinfo {
-    float total = 1;
-    float average = 2;
-    float min = 3;
-    float max = 4;
-    uint64 inner_timestamp = 5;
-}
-
-message bms_tsaccellboard3flash {
-    uint64 mainboardTx = 1;
-    uint64 inner_timestamp = 2;
-}
-
-message bms_tsaccellboard3version {
-    uint32 major = 1;
-    uint32 minor = 2;
-    uint32 patch = 3;
-    uint64 inner_timestamp = 4;
-}
-
-message bms_tsaccellboard3versioninfo {
-    uint32 buildTime = 1;
-    uint32 commitHash = 2;
-    bool dirty = 3;
-    uint64 inner_timestamp = 4;
-}
-
-message bms_tsaccellboard3libcanversion {
-    uint32 major = 1;
-    uint32 minor = 2;
-    uint32 patch = 3;
-    uint64 inner_timestamp = 4;
-}
-
-message bms_tsaccellboard3libcanversioninfo {
-    uint32 generationTime = 1;
-    uint32 commitHash = 2;
-    bool dirty = 3;
-    uint64 inner_timestamp = 4;
-}
-
-message bms_tsaccellboard3balancingtemperature {
-    float dischargeResistor1 = 1;
-    float dischargeResistor2 = 2;
-    float dischargeResistor3 = 3;
-    float dischargeResistor4 = 4;
-    float dischargeResistor5 = 5;
-    uint64 inner_timestamp = 6;
-}
-
-message bms_tsaccellboard3balancing {
-    bool cell1 = 1;
-    bool cell2 = 2;
-    bool cell3 = 3;
-    bool cell4 = 4;
-    bool cell5 = 5;
-    bool cell6 = 6;
-    bool cell7 = 7;
-    bool cell8 = 8;
-    bool cell9 = 9;
-    bool cell10 = 10;
-    bool cell11 = 11;
-    bool cell12 = 12;
-    bool cell13 = 13;
-    bool cell14 = 14;
-    bool cell15 = 15;
-    bool cell16 = 16;
-    bool cell17 = 17;
-    bool cell18 = 18;
-    bool cell19 = 19;
-    bool cell20 = 20;
-    bool cell21 = 21;
-    bool cell22 = 22;
-    bool cell23 = 23;
-    bool cell24 = 24;
-    uint64 inner_timestamp = 25;
-}
-
-message bms_tsaccellboard3error {
-    bool post = 1;
-    bool cellUndervoltage = 2;
-    bool cellOvervoltage = 3;
-    bool cellUndertemperature = 4;
-    bool cellOvertemperature = 5;
-    bool dischargeResistorUndertemperature = 6;
-    bool dischargeResistorOvertemperature = 7;
-    bool canCommunication = 8;
-    bool flash = 9;
-    bool bmsMonitorCommunication = 10;
-    bool openWire1 = 11;
-    bool openWire2 = 12;
-    bool openWire3 = 13;
-    bool openWire4 = 14;
-    bool openWire5 = 15;
-    bool openWire6 = 16;
-    bool openWire7 = 17;
-    bool openWire8 = 18;
-    bool openWire9 = 19;
-    bool openWire10 = 20;
-    bool openWire11 = 21;
-    bool openWire12 = 22;
-    bool openWire13 = 23;
-    uint64 inner_timestamp = 24;
-}
-
-message bms_tsaccellboard3fsm {
-    bms_tsaccellboard3fsm_status status = 1;
-    uint64 inner_timestamp = 2;
-}
-message bms_tsaccellboard3voltage_group_mux_0 {
-    float cell1 = 1;
-    float cell2 = 2;
-    float cell3 = 3;
-    float cell4 = 4;
-    float cell5 = 5;
-    float cell6 = 6;
-}
-
-message bms_tsaccellboard3voltage_group_mux_1 {
-    float cell7 = 1;
-    float cell8 = 2;
-    float cell9 = 3;
-    float cell10 = 4;
-    float cell11 = 5;
-    float cell12 = 6;
-}
-
-message bms_tsaccellboard3voltage_group_mux_2 {
-    float cell13 = 1;
-    float cell14 = 2;
-    float cell15 = 3;
-    float cell16 = 4;
-    float cell17 = 5;
-    float cell18 = 6;
-}
-
-message bms_tsaccellboard3voltage_group_mux_3 {
-    float cell19 = 1;
-    float cell20 = 2;
-    float cell21 = 3;
-    float cell22 = 4;
-    float cell23 = 5;
-    float cell24 = 6;
-}
-
-message bms_tsaccellboard3voltage {
-    uint32 group = 1;
-    oneof group_payload {
-        bms_tsaccellboard3voltage_group_mux_0 group_mux0 = 2;
-        bms_tsaccellboard3voltage_group_mux_1 group_mux1 = 3;
-        bms_tsaccellboard3voltage_group_mux_2 group_mux2 = 4;
-        bms_tsaccellboard3voltage_group_mux_3 group_mux3 = 5;
-    }
-    uint64 inner_timestamp = 6;
-}
-
-message bms_tsaccellboard3temperatureinfo {
-    float min = 1;
-    float max = 2;
-    float average = 3;
-    uint64 inner_timestamp = 4;
-}
-message bms_tsaccellboard3temperature_group_mux_0 {
-    float cell1 = 1;
-    float cell2 = 2;
-    float cell3 = 3;
-    float cell4 = 4;
-    float cell5 = 5;
-}
-
-message bms_tsaccellboard3temperature_group_mux_1 {
-    float cell6 = 1;
-    float cell7 = 2;
-    float cell8 = 3;
-    float cell9 = 4;
-    float cell10 = 5;
-}
-
-message bms_tsaccellboard3temperature_group_mux_2 {
-    float cell11 = 1;
-    float cell12 = 2;
-    float cell13 = 3;
-    float cell14 = 4;
-    float cell15 = 5;
-}
-
-message bms_tsaccellboard3temperature_group_mux_3 {
-    float cell16 = 1;
-    float cell17 = 2;
-    float cell18 = 3;
-    float cell19 = 4;
-    float cell20 = 5;
-}
-
-message bms_tsaccellboard3temperature_group_mux_4 {
-    float cell21 = 1;
-    float cell22 = 2;
-    float cell23 = 3;
-    float cell24 = 4;
-    float cell25 = 5;
-}
-
-message bms_tsaccellboard3temperature_group_mux_5 {
-    float cell26 = 1;
-    float cell27 = 2;
-    float cell28 = 3;
-    float cell29 = 4;
-    float cell30 = 5;
-}
-
-message bms_tsaccellboard3temperature_group_mux_6 {
-    float cell31 = 1;
-    float cell32 = 2;
-    float cell33 = 3;
-    float cell34 = 4;
-    float cell35 = 5;
-}
-
-message bms_tsaccellboard3temperature_group_mux_7 {
-    float cell36 = 1;
-    float cell37 = 2;
-    float cell38 = 3;
-    float cell39 = 4;
-    float cell40 = 5;
-}
-
-message bms_tsaccellboard3temperature_group_mux_8 {
-    float cell41 = 1;
-    float cell42 = 2;
-    float cell43 = 3;
-    float cell44 = 4;
-    float cell45 = 5;
-}
-
-message bms_tsaccellboard3temperature_group_mux_9 {
-    float cell46 = 1;
-    float cell47 = 2;
-    float cell48 = 3;
-}
-
-message bms_tsaccellboard3temperature {
-    uint32 group = 1;
-    oneof group_payload {
-        bms_tsaccellboard3temperature_group_mux_0 group_mux0 = 2;
-        bms_tsaccellboard3temperature_group_mux_1 group_mux1 = 3;
-        bms_tsaccellboard3temperature_group_mux_2 group_mux2 = 4;
-        bms_tsaccellboard3temperature_group_mux_3 group_mux3 = 5;
-        bms_tsaccellboard3temperature_group_mux_4 group_mux4 = 6;
-        bms_tsaccellboard3temperature_group_mux_5 group_mux5 = 7;
-        bms_tsaccellboard3temperature_group_mux_6 group_mux6 = 8;
-        bms_tsaccellboard3temperature_group_mux_7 group_mux7 = 9;
-        bms_tsaccellboard3temperature_group_mux_8 group_mux8 = 10;
-        bms_tsaccellboard3temperature_group_mux_9 group_mux9 = 11;
-    }
-    uint64 inner_timestamp = 12;
-}
-
-message bms_tsaccellboard3voltageinfo {
+message bms_tsaccellboard5voltageinfo {
     float total = 1;
     float average = 2;
     float min = 3;
@@ -1610,6 +839,263 @@ message bms_ivtmessageresultwh {
     uint64 inner_timestamp = 8;
 }
 
+message bms_tsaccellboard1flash {
+    uint64 mainboardTx = 1;
+    uint64 inner_timestamp = 2;
+}
+
+message bms_tsaccellboard1version {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message bms_tsaccellboard1versioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message bms_tsaccellboard1libcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message bms_tsaccellboard1libcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message bms_tsaccellboard1balancingtemperature {
+    float dischargeResistor1 = 1;
+    float dischargeResistor2 = 2;
+    float dischargeResistor3 = 3;
+    float dischargeResistor4 = 4;
+    float dischargeResistor5 = 5;
+    uint64 inner_timestamp = 6;
+}
+
+message bms_tsaccellboard1balancing {
+    bool cell1 = 1;
+    bool cell2 = 2;
+    bool cell3 = 3;
+    bool cell4 = 4;
+    bool cell5 = 5;
+    bool cell6 = 6;
+    bool cell7 = 7;
+    bool cell8 = 8;
+    bool cell9 = 9;
+    bool cell10 = 10;
+    bool cell11 = 11;
+    bool cell12 = 12;
+    bool cell13 = 13;
+    bool cell14 = 14;
+    bool cell15 = 15;
+    bool cell16 = 16;
+    bool cell17 = 17;
+    bool cell18 = 18;
+    bool cell19 = 19;
+    bool cell20 = 20;
+    bool cell21 = 21;
+    bool cell22 = 22;
+    bool cell23 = 23;
+    bool cell24 = 24;
+    uint64 inner_timestamp = 25;
+}
+
+message bms_tsaccellboard1error {
+    bool post = 1;
+    bool cellUndervoltage = 2;
+    bool cellOvervoltage = 3;
+    bool cellUndertemperature = 4;
+    bool cellOvertemperature = 5;
+    bool dischargeResistorUndertemperature = 6;
+    bool dischargeResistorOvertemperature = 7;
+    bool canCommunication = 8;
+    bool flash = 9;
+    bool bmsMonitorCommunication = 10;
+    bool openWire1 = 11;
+    bool openWire2 = 12;
+    bool openWire3 = 13;
+    bool openWire4 = 14;
+    bool openWire5 = 15;
+    bool openWire6 = 16;
+    bool openWire7 = 17;
+    bool openWire8 = 18;
+    bool openWire9 = 19;
+    bool openWire10 = 20;
+    bool openWire11 = 21;
+    bool openWire12 = 22;
+    bool openWire13 = 23;
+    uint64 inner_timestamp = 24;
+}
+
+message bms_tsaccellboard1fsm {
+    bms_tsaccellboard1fsm_status status = 1;
+    uint64 inner_timestamp = 2;
+}
+message bms_tsaccellboard1voltage_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+    float cell6 = 6;
+}
+
+message bms_tsaccellboard1voltage_group_mux_1 {
+    float cell7 = 1;
+    float cell8 = 2;
+    float cell9 = 3;
+    float cell10 = 4;
+    float cell11 = 5;
+    float cell12 = 6;
+}
+
+message bms_tsaccellboard1voltage_group_mux_2 {
+    float cell13 = 1;
+    float cell14 = 2;
+    float cell15 = 3;
+    float cell16 = 4;
+    float cell17 = 5;
+    float cell18 = 6;
+}
+
+message bms_tsaccellboard1voltage_group_mux_3 {
+    float cell19 = 1;
+    float cell20 = 2;
+    float cell21 = 3;
+    float cell22 = 4;
+    float cell23 = 5;
+    float cell24 = 6;
+}
+
+message bms_tsaccellboard1voltage {
+    uint32 group = 1;
+    oneof group_payload {
+        bms_tsaccellboard1voltage_group_mux_0 group_mux0 = 2;
+        bms_tsaccellboard1voltage_group_mux_1 group_mux1 = 3;
+        bms_tsaccellboard1voltage_group_mux_2 group_mux2 = 4;
+        bms_tsaccellboard1voltage_group_mux_3 group_mux3 = 5;
+    }
+    uint64 inner_timestamp = 6;
+}
+
+message bms_tsaccellboard1temperatureinfo {
+    float min = 1;
+    float max = 2;
+    float average = 3;
+    uint64 inner_timestamp = 4;
+}
+message bms_tsaccellboard1temperature_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+}
+
+message bms_tsaccellboard1temperature_group_mux_1 {
+    float cell6 = 1;
+    float cell7 = 2;
+    float cell8 = 3;
+    float cell9 = 4;
+    float cell10 = 5;
+}
+
+message bms_tsaccellboard1temperature_group_mux_2 {
+    float cell11 = 1;
+    float cell12 = 2;
+    float cell13 = 3;
+    float cell14 = 4;
+    float cell15 = 5;
+}
+
+message bms_tsaccellboard1temperature_group_mux_3 {
+    float cell16 = 1;
+    float cell17 = 2;
+    float cell18 = 3;
+    float cell19 = 4;
+    float cell20 = 5;
+}
+
+message bms_tsaccellboard1temperature_group_mux_4 {
+    float cell21 = 1;
+    float cell22 = 2;
+    float cell23 = 3;
+    float cell24 = 4;
+    float cell25 = 5;
+}
+
+message bms_tsaccellboard1temperature_group_mux_5 {
+    float cell26 = 1;
+    float cell27 = 2;
+    float cell28 = 3;
+    float cell29 = 4;
+    float cell30 = 5;
+}
+
+message bms_tsaccellboard1temperature_group_mux_6 {
+    float cell31 = 1;
+    float cell32 = 2;
+    float cell33 = 3;
+    float cell34 = 4;
+    float cell35 = 5;
+}
+
+message bms_tsaccellboard1temperature_group_mux_7 {
+    float cell36 = 1;
+    float cell37 = 2;
+    float cell38 = 3;
+    float cell39 = 4;
+    float cell40 = 5;
+}
+
+message bms_tsaccellboard1temperature_group_mux_8 {
+    float cell41 = 1;
+    float cell42 = 2;
+    float cell43 = 3;
+    float cell44 = 4;
+    float cell45 = 5;
+}
+
+message bms_tsaccellboard1temperature_group_mux_9 {
+    float cell46 = 1;
+    float cell47 = 2;
+    float cell48 = 3;
+}
+
+message bms_tsaccellboard1temperature {
+    uint32 group = 1;
+    oneof group_payload {
+        bms_tsaccellboard1temperature_group_mux_0 group_mux0 = 2;
+        bms_tsaccellboard1temperature_group_mux_1 group_mux1 = 3;
+        bms_tsaccellboard1temperature_group_mux_2 group_mux2 = 4;
+        bms_tsaccellboard1temperature_group_mux_3 group_mux3 = 5;
+        bms_tsaccellboard1temperature_group_mux_4 group_mux4 = 6;
+        bms_tsaccellboard1temperature_group_mux_5 group_mux5 = 7;
+        bms_tsaccellboard1temperature_group_mux_6 group_mux6 = 8;
+        bms_tsaccellboard1temperature_group_mux_7 group_mux7 = 9;
+        bms_tsaccellboard1temperature_group_mux_8 group_mux8 = 10;
+        bms_tsaccellboard1temperature_group_mux_9 group_mux9 = 11;
+    }
+    uint64 inner_timestamp = 12;
+}
+
+message bms_tsaccellboard1voltageinfo {
+    float total = 1;
+    float average = 2;
+    float min = 3;
+    float max = 4;
+    uint64 inner_timestamp = 5;
+}
+
 message bms_tsaccellboard4flash {
     uint64 mainboardTx = 1;
     uint64 inner_timestamp = 2;
@@ -1867,6 +1353,777 @@ message bms_tsaccellboard4voltageinfo {
     uint64 inner_timestamp = 5;
 }
 
+message bms_tsaccellboard3flash {
+    uint64 mainboardTx = 1;
+    uint64 inner_timestamp = 2;
+}
+
+message bms_tsaccellboard3version {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message bms_tsaccellboard3versioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message bms_tsaccellboard3libcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message bms_tsaccellboard3libcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message bms_tsaccellboard3balancingtemperature {
+    float dischargeResistor1 = 1;
+    float dischargeResistor2 = 2;
+    float dischargeResistor3 = 3;
+    float dischargeResistor4 = 4;
+    float dischargeResistor5 = 5;
+    uint64 inner_timestamp = 6;
+}
+
+message bms_tsaccellboard3balancing {
+    bool cell1 = 1;
+    bool cell2 = 2;
+    bool cell3 = 3;
+    bool cell4 = 4;
+    bool cell5 = 5;
+    bool cell6 = 6;
+    bool cell7 = 7;
+    bool cell8 = 8;
+    bool cell9 = 9;
+    bool cell10 = 10;
+    bool cell11 = 11;
+    bool cell12 = 12;
+    bool cell13 = 13;
+    bool cell14 = 14;
+    bool cell15 = 15;
+    bool cell16 = 16;
+    bool cell17 = 17;
+    bool cell18 = 18;
+    bool cell19 = 19;
+    bool cell20 = 20;
+    bool cell21 = 21;
+    bool cell22 = 22;
+    bool cell23 = 23;
+    bool cell24 = 24;
+    uint64 inner_timestamp = 25;
+}
+
+message bms_tsaccellboard3error {
+    bool post = 1;
+    bool cellUndervoltage = 2;
+    bool cellOvervoltage = 3;
+    bool cellUndertemperature = 4;
+    bool cellOvertemperature = 5;
+    bool dischargeResistorUndertemperature = 6;
+    bool dischargeResistorOvertemperature = 7;
+    bool canCommunication = 8;
+    bool flash = 9;
+    bool bmsMonitorCommunication = 10;
+    bool openWire1 = 11;
+    bool openWire2 = 12;
+    bool openWire3 = 13;
+    bool openWire4 = 14;
+    bool openWire5 = 15;
+    bool openWire6 = 16;
+    bool openWire7 = 17;
+    bool openWire8 = 18;
+    bool openWire9 = 19;
+    bool openWire10 = 20;
+    bool openWire11 = 21;
+    bool openWire12 = 22;
+    bool openWire13 = 23;
+    uint64 inner_timestamp = 24;
+}
+
+message bms_tsaccellboard3fsm {
+    bms_tsaccellboard3fsm_status status = 1;
+    uint64 inner_timestamp = 2;
+}
+message bms_tsaccellboard3voltage_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+    float cell6 = 6;
+}
+
+message bms_tsaccellboard3voltage_group_mux_1 {
+    float cell7 = 1;
+    float cell8 = 2;
+    float cell9 = 3;
+    float cell10 = 4;
+    float cell11 = 5;
+    float cell12 = 6;
+}
+
+message bms_tsaccellboard3voltage_group_mux_2 {
+    float cell13 = 1;
+    float cell14 = 2;
+    float cell15 = 3;
+    float cell16 = 4;
+    float cell17 = 5;
+    float cell18 = 6;
+}
+
+message bms_tsaccellboard3voltage_group_mux_3 {
+    float cell19 = 1;
+    float cell20 = 2;
+    float cell21 = 3;
+    float cell22 = 4;
+    float cell23 = 5;
+    float cell24 = 6;
+}
+
+message bms_tsaccellboard3voltage {
+    uint32 group = 1;
+    oneof group_payload {
+        bms_tsaccellboard3voltage_group_mux_0 group_mux0 = 2;
+        bms_tsaccellboard3voltage_group_mux_1 group_mux1 = 3;
+        bms_tsaccellboard3voltage_group_mux_2 group_mux2 = 4;
+        bms_tsaccellboard3voltage_group_mux_3 group_mux3 = 5;
+    }
+    uint64 inner_timestamp = 6;
+}
+
+message bms_tsaccellboard3temperatureinfo {
+    float min = 1;
+    float max = 2;
+    float average = 3;
+    uint64 inner_timestamp = 4;
+}
+message bms_tsaccellboard3temperature_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+}
+
+message bms_tsaccellboard3temperature_group_mux_1 {
+    float cell6 = 1;
+    float cell7 = 2;
+    float cell8 = 3;
+    float cell9 = 4;
+    float cell10 = 5;
+}
+
+message bms_tsaccellboard3temperature_group_mux_2 {
+    float cell11 = 1;
+    float cell12 = 2;
+    float cell13 = 3;
+    float cell14 = 4;
+    float cell15 = 5;
+}
+
+message bms_tsaccellboard3temperature_group_mux_3 {
+    float cell16 = 1;
+    float cell17 = 2;
+    float cell18 = 3;
+    float cell19 = 4;
+    float cell20 = 5;
+}
+
+message bms_tsaccellboard3temperature_group_mux_4 {
+    float cell21 = 1;
+    float cell22 = 2;
+    float cell23 = 3;
+    float cell24 = 4;
+    float cell25 = 5;
+}
+
+message bms_tsaccellboard3temperature_group_mux_5 {
+    float cell26 = 1;
+    float cell27 = 2;
+    float cell28 = 3;
+    float cell29 = 4;
+    float cell30 = 5;
+}
+
+message bms_tsaccellboard3temperature_group_mux_6 {
+    float cell31 = 1;
+    float cell32 = 2;
+    float cell33 = 3;
+    float cell34 = 4;
+    float cell35 = 5;
+}
+
+message bms_tsaccellboard3temperature_group_mux_7 {
+    float cell36 = 1;
+    float cell37 = 2;
+    float cell38 = 3;
+    float cell39 = 4;
+    float cell40 = 5;
+}
+
+message bms_tsaccellboard3temperature_group_mux_8 {
+    float cell41 = 1;
+    float cell42 = 2;
+    float cell43 = 3;
+    float cell44 = 4;
+    float cell45 = 5;
+}
+
+message bms_tsaccellboard3temperature_group_mux_9 {
+    float cell46 = 1;
+    float cell47 = 2;
+    float cell48 = 3;
+}
+
+message bms_tsaccellboard3temperature {
+    uint32 group = 1;
+    oneof group_payload {
+        bms_tsaccellboard3temperature_group_mux_0 group_mux0 = 2;
+        bms_tsaccellboard3temperature_group_mux_1 group_mux1 = 3;
+        bms_tsaccellboard3temperature_group_mux_2 group_mux2 = 4;
+        bms_tsaccellboard3temperature_group_mux_3 group_mux3 = 5;
+        bms_tsaccellboard3temperature_group_mux_4 group_mux4 = 6;
+        bms_tsaccellboard3temperature_group_mux_5 group_mux5 = 7;
+        bms_tsaccellboard3temperature_group_mux_6 group_mux6 = 8;
+        bms_tsaccellboard3temperature_group_mux_7 group_mux7 = 9;
+        bms_tsaccellboard3temperature_group_mux_8 group_mux8 = 10;
+        bms_tsaccellboard3temperature_group_mux_9 group_mux9 = 11;
+    }
+    uint64 inner_timestamp = 12;
+}
+
+message bms_tsaccellboard3voltageinfo {
+    float total = 1;
+    float average = 2;
+    float min = 3;
+    float max = 4;
+    uint64 inner_timestamp = 5;
+}
+
+message bms_tsaccellboard2flash {
+    uint64 mainboardTx = 1;
+    uint64 inner_timestamp = 2;
+}
+
+message bms_tsaccellboard2version {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message bms_tsaccellboard2versioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message bms_tsaccellboard2libcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message bms_tsaccellboard2libcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message bms_tsaccellboard2balancingtemperature {
+    float dischargeResistor1 = 1;
+    float dischargeResistor2 = 2;
+    float dischargeResistor3 = 3;
+    float dischargeResistor4 = 4;
+    float dischargeResistor5 = 5;
+    uint64 inner_timestamp = 6;
+}
+
+message bms_tsaccellboard2balancing {
+    bool cell1 = 1;
+    bool cell2 = 2;
+    bool cell3 = 3;
+    bool cell4 = 4;
+    bool cell5 = 5;
+    bool cell6 = 6;
+    bool cell7 = 7;
+    bool cell8 = 8;
+    bool cell9 = 9;
+    bool cell10 = 10;
+    bool cell11 = 11;
+    bool cell12 = 12;
+    bool cell13 = 13;
+    bool cell14 = 14;
+    bool cell15 = 15;
+    bool cell16 = 16;
+    bool cell17 = 17;
+    bool cell18 = 18;
+    bool cell19 = 19;
+    bool cell20 = 20;
+    bool cell21 = 21;
+    bool cell22 = 22;
+    bool cell23 = 23;
+    bool cell24 = 24;
+    uint64 inner_timestamp = 25;
+}
+
+message bms_tsaccellboard2error {
+    bool post = 1;
+    bool cellUndervoltage = 2;
+    bool cellOvervoltage = 3;
+    bool cellUndertemperature = 4;
+    bool cellOvertemperature = 5;
+    bool dischargeResistorUndertemperature = 6;
+    bool dischargeResistorOvertemperature = 7;
+    bool canCommunication = 8;
+    bool flash = 9;
+    bool bmsMonitorCommunication = 10;
+    bool openWire1 = 11;
+    bool openWire2 = 12;
+    bool openWire3 = 13;
+    bool openWire4 = 14;
+    bool openWire5 = 15;
+    bool openWire6 = 16;
+    bool openWire7 = 17;
+    bool openWire8 = 18;
+    bool openWire9 = 19;
+    bool openWire10 = 20;
+    bool openWire11 = 21;
+    bool openWire12 = 22;
+    bool openWire13 = 23;
+    uint64 inner_timestamp = 24;
+}
+
+message bms_tsaccellboard2fsm {
+    bms_tsaccellboard2fsm_status status = 1;
+    uint64 inner_timestamp = 2;
+}
+message bms_tsaccellboard2voltage_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+    float cell6 = 6;
+}
+
+message bms_tsaccellboard2voltage_group_mux_1 {
+    float cell7 = 1;
+    float cell8 = 2;
+    float cell9 = 3;
+    float cell10 = 4;
+    float cell11 = 5;
+    float cell12 = 6;
+}
+
+message bms_tsaccellboard2voltage_group_mux_2 {
+    float cell13 = 1;
+    float cell14 = 2;
+    float cell15 = 3;
+    float cell16 = 4;
+    float cell17 = 5;
+    float cell18 = 6;
+}
+
+message bms_tsaccellboard2voltage_group_mux_3 {
+    float cell19 = 1;
+    float cell20 = 2;
+    float cell21 = 3;
+    float cell22 = 4;
+    float cell23 = 5;
+    float cell24 = 6;
+}
+
+message bms_tsaccellboard2voltage {
+    uint32 group = 1;
+    oneof group_payload {
+        bms_tsaccellboard2voltage_group_mux_0 group_mux0 = 2;
+        bms_tsaccellboard2voltage_group_mux_1 group_mux1 = 3;
+        bms_tsaccellboard2voltage_group_mux_2 group_mux2 = 4;
+        bms_tsaccellboard2voltage_group_mux_3 group_mux3 = 5;
+    }
+    uint64 inner_timestamp = 6;
+}
+
+message bms_tsaccellboard2temperatureinfo {
+    float min = 1;
+    float max = 2;
+    float average = 3;
+    uint64 inner_timestamp = 4;
+}
+message bms_tsaccellboard2temperature_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+}
+
+message bms_tsaccellboard2temperature_group_mux_1 {
+    float cell6 = 1;
+    float cell7 = 2;
+    float cell8 = 3;
+    float cell9 = 4;
+    float cell10 = 5;
+}
+
+message bms_tsaccellboard2temperature_group_mux_2 {
+    float cell11 = 1;
+    float cell12 = 2;
+    float cell13 = 3;
+    float cell14 = 4;
+    float cell15 = 5;
+}
+
+message bms_tsaccellboard2temperature_group_mux_3 {
+    float cell16 = 1;
+    float cell17 = 2;
+    float cell18 = 3;
+    float cell19 = 4;
+    float cell20 = 5;
+}
+
+message bms_tsaccellboard2temperature_group_mux_4 {
+    float cell21 = 1;
+    float cell22 = 2;
+    float cell23 = 3;
+    float cell24 = 4;
+    float cell25 = 5;
+}
+
+message bms_tsaccellboard2temperature_group_mux_5 {
+    float cell26 = 1;
+    float cell27 = 2;
+    float cell28 = 3;
+    float cell29 = 4;
+    float cell30 = 5;
+}
+
+message bms_tsaccellboard2temperature_group_mux_6 {
+    float cell31 = 1;
+    float cell32 = 2;
+    float cell33 = 3;
+    float cell34 = 4;
+    float cell35 = 5;
+}
+
+message bms_tsaccellboard2temperature_group_mux_7 {
+    float cell36 = 1;
+    float cell37 = 2;
+    float cell38 = 3;
+    float cell39 = 4;
+    float cell40 = 5;
+}
+
+message bms_tsaccellboard2temperature_group_mux_8 {
+    float cell41 = 1;
+    float cell42 = 2;
+    float cell43 = 3;
+    float cell44 = 4;
+    float cell45 = 5;
+}
+
+message bms_tsaccellboard2temperature_group_mux_9 {
+    float cell46 = 1;
+    float cell47 = 2;
+    float cell48 = 3;
+}
+
+message bms_tsaccellboard2temperature {
+    uint32 group = 1;
+    oneof group_payload {
+        bms_tsaccellboard2temperature_group_mux_0 group_mux0 = 2;
+        bms_tsaccellboard2temperature_group_mux_1 group_mux1 = 3;
+        bms_tsaccellboard2temperature_group_mux_2 group_mux2 = 4;
+        bms_tsaccellboard2temperature_group_mux_3 group_mux3 = 5;
+        bms_tsaccellboard2temperature_group_mux_4 group_mux4 = 6;
+        bms_tsaccellboard2temperature_group_mux_5 group_mux5 = 7;
+        bms_tsaccellboard2temperature_group_mux_6 group_mux6 = 8;
+        bms_tsaccellboard2temperature_group_mux_7 group_mux7 = 9;
+        bms_tsaccellboard2temperature_group_mux_8 group_mux8 = 10;
+        bms_tsaccellboard2temperature_group_mux_9 group_mux9 = 11;
+    }
+    uint64 inner_timestamp = 12;
+}
+
+message bms_tsaccellboard2voltageinfo {
+    float total = 1;
+    float average = 2;
+    float min = 3;
+    float max = 4;
+    uint64 inner_timestamp = 5;
+}
+
+message bms_tsaccellboard6flash {
+    uint64 mainboardTx = 1;
+    uint64 inner_timestamp = 2;
+}
+
+message bms_tsaccellboard6version {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message bms_tsaccellboard6versioninfo {
+    uint32 buildTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message bms_tsaccellboard6libcanversion {
+    uint32 major = 1;
+    uint32 minor = 2;
+    uint32 patch = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message bms_tsaccellboard6libcanversioninfo {
+    uint32 generationTime = 1;
+    uint32 commitHash = 2;
+    bool dirty = 3;
+    uint64 inner_timestamp = 4;
+}
+
+message bms_tsaccellboard6balancingtemperature {
+    float dischargeResistor1 = 1;
+    float dischargeResistor2 = 2;
+    float dischargeResistor3 = 3;
+    float dischargeResistor4 = 4;
+    float dischargeResistor5 = 5;
+    uint64 inner_timestamp = 6;
+}
+
+message bms_tsaccellboard6balancing {
+    bool cell1 = 1;
+    bool cell2 = 2;
+    bool cell3 = 3;
+    bool cell4 = 4;
+    bool cell5 = 5;
+    bool cell6 = 6;
+    bool cell7 = 7;
+    bool cell8 = 8;
+    bool cell9 = 9;
+    bool cell10 = 10;
+    bool cell11 = 11;
+    bool cell12 = 12;
+    bool cell13 = 13;
+    bool cell14 = 14;
+    bool cell15 = 15;
+    bool cell16 = 16;
+    bool cell17 = 17;
+    bool cell18 = 18;
+    bool cell19 = 19;
+    bool cell20 = 20;
+    bool cell21 = 21;
+    bool cell22 = 22;
+    bool cell23 = 23;
+    bool cell24 = 24;
+    uint64 inner_timestamp = 25;
+}
+
+message bms_tsaccellboard6error {
+    bool post = 1;
+    bool cellUndervoltage = 2;
+    bool cellOvervoltage = 3;
+    bool cellUndertemperature = 4;
+    bool cellOvertemperature = 5;
+    bool dischargeResistorUndertemperature = 6;
+    bool dischargeResistorOvertemperature = 7;
+    bool canCommunication = 8;
+    bool flash = 9;
+    bool bmsMonitorCommunication = 10;
+    bool openWire1 = 11;
+    bool openWire2 = 12;
+    bool openWire3 = 13;
+    bool openWire4 = 14;
+    bool openWire5 = 15;
+    bool openWire6 = 16;
+    bool openWire7 = 17;
+    bool openWire8 = 18;
+    bool openWire9 = 19;
+    bool openWire10 = 20;
+    bool openWire11 = 21;
+    bool openWire12 = 22;
+    bool openWire13 = 23;
+    uint64 inner_timestamp = 24;
+}
+
+message bms_tsaccellboard6fsm {
+    bms_tsaccellboard6fsm_status status = 1;
+    uint64 inner_timestamp = 2;
+}
+message bms_tsaccellboard6voltage_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+    float cell6 = 6;
+}
+
+message bms_tsaccellboard6voltage_group_mux_1 {
+    float cell7 = 1;
+    float cell8 = 2;
+    float cell9 = 3;
+    float cell10 = 4;
+    float cell11 = 5;
+    float cell12 = 6;
+}
+
+message bms_tsaccellboard6voltage_group_mux_2 {
+    float cell13 = 1;
+    float cell14 = 2;
+    float cell15 = 3;
+    float cell16 = 4;
+    float cell17 = 5;
+    float cell18 = 6;
+}
+
+message bms_tsaccellboard6voltage_group_mux_3 {
+    float cell19 = 1;
+    float cell20 = 2;
+    float cell21 = 3;
+    float cell22 = 4;
+    float cell23 = 5;
+    float cell24 = 6;
+}
+
+message bms_tsaccellboard6voltage {
+    uint32 group = 1;
+    oneof group_payload {
+        bms_tsaccellboard6voltage_group_mux_0 group_mux0 = 2;
+        bms_tsaccellboard6voltage_group_mux_1 group_mux1 = 3;
+        bms_tsaccellboard6voltage_group_mux_2 group_mux2 = 4;
+        bms_tsaccellboard6voltage_group_mux_3 group_mux3 = 5;
+    }
+    uint64 inner_timestamp = 6;
+}
+
+message bms_tsaccellboard6temperatureinfo {
+    float min = 1;
+    float max = 2;
+    float average = 3;
+    uint64 inner_timestamp = 4;
+}
+message bms_tsaccellboard6temperature_group_mux_0 {
+    float cell1 = 1;
+    float cell2 = 2;
+    float cell3 = 3;
+    float cell4 = 4;
+    float cell5 = 5;
+}
+
+message bms_tsaccellboard6temperature_group_mux_1 {
+    float cell6 = 1;
+    float cell7 = 2;
+    float cell8 = 3;
+    float cell9 = 4;
+    float cell10 = 5;
+}
+
+message bms_tsaccellboard6temperature_group_mux_2 {
+    float cell11 = 1;
+    float cell12 = 2;
+    float cell13 = 3;
+    float cell14 = 4;
+    float cell15 = 5;
+}
+
+message bms_tsaccellboard6temperature_group_mux_3 {
+    float cell16 = 1;
+    float cell17 = 2;
+    float cell18 = 3;
+    float cell19 = 4;
+    float cell20 = 5;
+}
+
+message bms_tsaccellboard6temperature_group_mux_4 {
+    float cell21 = 1;
+    float cell22 = 2;
+    float cell23 = 3;
+    float cell24 = 4;
+    float cell25 = 5;
+}
+
+message bms_tsaccellboard6temperature_group_mux_5 {
+    float cell26 = 1;
+    float cell27 = 2;
+    float cell28 = 3;
+    float cell29 = 4;
+    float cell30 = 5;
+}
+
+message bms_tsaccellboard6temperature_group_mux_6 {
+    float cell31 = 1;
+    float cell32 = 2;
+    float cell33 = 3;
+    float cell34 = 4;
+    float cell35 = 5;
+}
+
+message bms_tsaccellboard6temperature_group_mux_7 {
+    float cell36 = 1;
+    float cell37 = 2;
+    float cell38 = 3;
+    float cell39 = 4;
+    float cell40 = 5;
+}
+
+message bms_tsaccellboard6temperature_group_mux_8 {
+    float cell41 = 1;
+    float cell42 = 2;
+    float cell43 = 3;
+    float cell44 = 4;
+    float cell45 = 5;
+}
+
+message bms_tsaccellboard6temperature_group_mux_9 {
+    float cell46 = 1;
+    float cell47 = 2;
+    float cell48 = 3;
+}
+
+message bms_tsaccellboard6temperature {
+    uint32 group = 1;
+    oneof group_payload {
+        bms_tsaccellboard6temperature_group_mux_0 group_mux0 = 2;
+        bms_tsaccellboard6temperature_group_mux_1 group_mux1 = 3;
+        bms_tsaccellboard6temperature_group_mux_2 group_mux2 = 4;
+        bms_tsaccellboard6temperature_group_mux_3 group_mux3 = 5;
+        bms_tsaccellboard6temperature_group_mux_4 group_mux4 = 6;
+        bms_tsaccellboard6temperature_group_mux_5 group_mux5 = 7;
+        bms_tsaccellboard6temperature_group_mux_6 group_mux6 = 8;
+        bms_tsaccellboard6temperature_group_mux_7 group_mux7 = 9;
+        bms_tsaccellboard6temperature_group_mux_8 group_mux8 = 10;
+        bms_tsaccellboard6temperature_group_mux_9 group_mux9 = 11;
+    }
+    uint64 inner_timestamp = 12;
+}
+
+message bms_tsaccellboard6voltageinfo {
+    float total = 1;
+    float average = 2;
+    float min = 3;
+    float max = 4;
+    uint64 inner_timestamp = 5;
+}
+
 message bms_tsacmainboardflashset {
     bool start = 1;
     uint64 inner_timestamp = 2;
@@ -1909,359 +2166,102 @@ message bms_tsacmainboardbalancingset {
     uint64 inner_timestamp = 4;
 }
 
-message bms_tsaccellboard5flash {
-    uint64 mainboardTx = 1;
-    uint64 inner_timestamp = 2;
-}
-
-message bms_tsaccellboard5version {
-    uint32 major = 1;
-    uint32 minor = 2;
-    uint32 patch = 3;
-    uint64 inner_timestamp = 4;
-}
-
-message bms_tsaccellboard5versioninfo {
-    uint32 buildTime = 1;
-    uint32 commitHash = 2;
-    bool dirty = 3;
-    uint64 inner_timestamp = 4;
-}
-
-message bms_tsaccellboard5libcanversion {
-    uint32 major = 1;
-    uint32 minor = 2;
-    uint32 patch = 3;
-    uint64 inner_timestamp = 4;
-}
-
-message bms_tsaccellboard5libcanversioninfo {
-    uint32 generationTime = 1;
-    uint32 commitHash = 2;
-    bool dirty = 3;
-    uint64 inner_timestamp = 4;
-}
-
-message bms_tsaccellboard5balancingtemperature {
-    float dischargeResistor1 = 1;
-    float dischargeResistor2 = 2;
-    float dischargeResistor3 = 3;
-    float dischargeResistor4 = 4;
-    float dischargeResistor5 = 5;
-    uint64 inner_timestamp = 6;
-}
-
-message bms_tsaccellboard5balancing {
-    bool cell1 = 1;
-    bool cell2 = 2;
-    bool cell3 = 3;
-    bool cell4 = 4;
-    bool cell5 = 5;
-    bool cell6 = 6;
-    bool cell7 = 7;
-    bool cell8 = 8;
-    bool cell9 = 9;
-    bool cell10 = 10;
-    bool cell11 = 11;
-    bool cell12 = 12;
-    bool cell13 = 13;
-    bool cell14 = 14;
-    bool cell15 = 15;
-    bool cell16 = 16;
-    bool cell17 = 17;
-    bool cell18 = 18;
-    bool cell19 = 19;
-    bool cell20 = 20;
-    bool cell21 = 21;
-    bool cell22 = 22;
-    bool cell23 = 23;
-    bool cell24 = 24;
-    uint64 inner_timestamp = 25;
-}
-
-message bms_tsaccellboard5error {
-    bool post = 1;
-    bool cellUndervoltage = 2;
-    bool cellOvervoltage = 3;
-    bool cellUndertemperature = 4;
-    bool cellOvertemperature = 5;
-    bool dischargeResistorUndertemperature = 6;
-    bool dischargeResistorOvertemperature = 7;
-    bool canCommunication = 8;
-    bool flash = 9;
-    bool bmsMonitorCommunication = 10;
-    bool openWire1 = 11;
-    bool openWire2 = 12;
-    bool openWire3 = 13;
-    bool openWire4 = 14;
-    bool openWire5 = 15;
-    bool openWire6 = 16;
-    bool openWire7 = 17;
-    bool openWire8 = 18;
-    bool openWire9 = 19;
-    bool openWire10 = 20;
-    bool openWire11 = 21;
-    bool openWire12 = 22;
-    bool openWire13 = 23;
-    uint64 inner_timestamp = 24;
-}
-
-message bms_tsaccellboard5fsm {
-    bms_tsaccellboard5fsm_status status = 1;
-    uint64 inner_timestamp = 2;
-}
-message bms_tsaccellboard5voltage_group_mux_0 {
-    float cell1 = 1;
-    float cell2 = 2;
-    float cell3 = 3;
-    float cell4 = 4;
-    float cell5 = 5;
-    float cell6 = 6;
-}
-
-message bms_tsaccellboard5voltage_group_mux_1 {
-    float cell7 = 1;
-    float cell8 = 2;
-    float cell9 = 3;
-    float cell10 = 4;
-    float cell11 = 5;
-    float cell12 = 6;
-}
-
-message bms_tsaccellboard5voltage_group_mux_2 {
-    float cell13 = 1;
-    float cell14 = 2;
-    float cell15 = 3;
-    float cell16 = 4;
-    float cell17 = 5;
-    float cell18 = 6;
-}
-
-message bms_tsaccellboard5voltage_group_mux_3 {
-    float cell19 = 1;
-    float cell20 = 2;
-    float cell21 = 3;
-    float cell22 = 4;
-    float cell23 = 5;
-    float cell24 = 6;
-}
-
-message bms_tsaccellboard5voltage {
-    uint32 group = 1;
-    oneof group_payload {
-        bms_tsaccellboard5voltage_group_mux_0 group_mux0 = 2;
-        bms_tsaccellboard5voltage_group_mux_1 group_mux1 = 3;
-        bms_tsaccellboard5voltage_group_mux_2 group_mux2 = 4;
-        bms_tsaccellboard5voltage_group_mux_3 group_mux3 = 5;
-    }
-    uint64 inner_timestamp = 6;
-}
-
-message bms_tsaccellboard5temperatureinfo {
-    float min = 1;
-    float max = 2;
-    float average = 3;
-    uint64 inner_timestamp = 4;
-}
-message bms_tsaccellboard5temperature_group_mux_0 {
-    float cell1 = 1;
-    float cell2 = 2;
-    float cell3 = 3;
-    float cell4 = 4;
-    float cell5 = 5;
-}
-
-message bms_tsaccellboard5temperature_group_mux_1 {
-    float cell6 = 1;
-    float cell7 = 2;
-    float cell8 = 3;
-    float cell9 = 4;
-    float cell10 = 5;
-}
-
-message bms_tsaccellboard5temperature_group_mux_2 {
-    float cell11 = 1;
-    float cell12 = 2;
-    float cell13 = 3;
-    float cell14 = 4;
-    float cell15 = 5;
-}
-
-message bms_tsaccellboard5temperature_group_mux_3 {
-    float cell16 = 1;
-    float cell17 = 2;
-    float cell18 = 3;
-    float cell19 = 4;
-    float cell20 = 5;
-}
-
-message bms_tsaccellboard5temperature_group_mux_4 {
-    float cell21 = 1;
-    float cell22 = 2;
-    float cell23 = 3;
-    float cell24 = 4;
-    float cell25 = 5;
-}
-
-message bms_tsaccellboard5temperature_group_mux_5 {
-    float cell26 = 1;
-    float cell27 = 2;
-    float cell28 = 3;
-    float cell29 = 4;
-    float cell30 = 5;
-}
-
-message bms_tsaccellboard5temperature_group_mux_6 {
-    float cell31 = 1;
-    float cell32 = 2;
-    float cell33 = 3;
-    float cell34 = 4;
-    float cell35 = 5;
-}
-
-message bms_tsaccellboard5temperature_group_mux_7 {
-    float cell36 = 1;
-    float cell37 = 2;
-    float cell38 = 3;
-    float cell39 = 4;
-    float cell40 = 5;
-}
-
-message bms_tsaccellboard5temperature_group_mux_8 {
-    float cell41 = 1;
-    float cell42 = 2;
-    float cell43 = 3;
-    float cell44 = 4;
-    float cell45 = 5;
-}
-
-message bms_tsaccellboard5temperature_group_mux_9 {
-    float cell46 = 1;
-    float cell47 = 2;
-    float cell48 = 3;
-}
-
-message bms_tsaccellboard5temperature {
-    uint32 group = 1;
-    oneof group_payload {
-        bms_tsaccellboard5temperature_group_mux_0 group_mux0 = 2;
-        bms_tsaccellboard5temperature_group_mux_1 group_mux1 = 3;
-        bms_tsaccellboard5temperature_group_mux_2 group_mux2 = 4;
-        bms_tsaccellboard5temperature_group_mux_3 group_mux3 = 5;
-        bms_tsaccellboard5temperature_group_mux_4 group_mux4 = 6;
-        bms_tsaccellboard5temperature_group_mux_5 group_mux5 = 7;
-        bms_tsaccellboard5temperature_group_mux_6 group_mux6 = 8;
-        bms_tsaccellboard5temperature_group_mux_7 group_mux7 = 9;
-        bms_tsaccellboard5temperature_group_mux_8 group_mux8 = 10;
-        bms_tsaccellboard5temperature_group_mux_9 group_mux9 = 11;
-    }
-    uint64 inner_timestamp = 12;
-}
-
-message bms_tsaccellboard5voltageinfo {
-    float total = 1;
-    float average = 2;
-    float min = 3;
-    float max = 4;
-    uint64 inner_timestamp = 5;
-}
-
 message Pack {
-    repeated bms_tsaccellboard1flash tsaccellboard1flash = 1;
-    repeated bms_tsaccellboard1version tsaccellboard1version = 2;
-    repeated bms_tsaccellboard1versioninfo tsaccellboard1versioninfo = 3;
-    repeated bms_tsaccellboard1libcanversion tsaccellboard1libcanversion = 4;
-    repeated bms_tsaccellboard1libcanversioninfo tsaccellboard1libcanversioninfo = 5;
-    repeated bms_tsaccellboard1balancingtemperature tsaccellboard1balancingtemperature = 6;
-    repeated bms_tsaccellboard1balancing tsaccellboard1balancing = 7;
-    repeated bms_tsaccellboard1error tsaccellboard1error = 8;
-    repeated bms_tsaccellboard1fsm tsaccellboard1fsm = 9;
-    repeated bms_tsaccellboard1voltage tsaccellboard1voltage = 10;
-    repeated bms_tsaccellboard1temperatureinfo tsaccellboard1temperatureinfo = 11;
-    repeated bms_tsaccellboard1temperature tsaccellboard1temperature = 12;
-    repeated bms_tsaccellboard1voltageinfo tsaccellboard1voltageinfo = 13;
-    repeated bms_tsaccellboard6flash tsaccellboard6flash = 14;
-    repeated bms_tsaccellboard6version tsaccellboard6version = 15;
-    repeated bms_tsaccellboard6versioninfo tsaccellboard6versioninfo = 16;
-    repeated bms_tsaccellboard6libcanversion tsaccellboard6libcanversion = 17;
-    repeated bms_tsaccellboard6libcanversioninfo tsaccellboard6libcanversioninfo = 18;
-    repeated bms_tsaccellboard6balancingtemperature tsaccellboard6balancingtemperature = 19;
-    repeated bms_tsaccellboard6balancing tsaccellboard6balancing = 20;
-    repeated bms_tsaccellboard6error tsaccellboard6error = 21;
-    repeated bms_tsaccellboard6fsm tsaccellboard6fsm = 22;
-    repeated bms_tsaccellboard6voltage tsaccellboard6voltage = 23;
-    repeated bms_tsaccellboard6temperatureinfo tsaccellboard6temperatureinfo = 24;
-    repeated bms_tsaccellboard6temperature tsaccellboard6temperature = 25;
-    repeated bms_tsaccellboard6voltageinfo tsaccellboard6voltageinfo = 26;
-    repeated bms_tsaccellboard2flash tsaccellboard2flash = 27;
-    repeated bms_tsaccellboard2version tsaccellboard2version = 28;
-    repeated bms_tsaccellboard2versioninfo tsaccellboard2versioninfo = 29;
-    repeated bms_tsaccellboard2libcanversion tsaccellboard2libcanversion = 30;
-    repeated bms_tsaccellboard2libcanversioninfo tsaccellboard2libcanversioninfo = 31;
-    repeated bms_tsaccellboard2balancingtemperature tsaccellboard2balancingtemperature = 32;
-    repeated bms_tsaccellboard2balancing tsaccellboard2balancing = 33;
-    repeated bms_tsaccellboard2error tsaccellboard2error = 34;
-    repeated bms_tsaccellboard2fsm tsaccellboard2fsm = 35;
-    repeated bms_tsaccellboard2voltage tsaccellboard2voltage = 36;
-    repeated bms_tsaccellboard2temperatureinfo tsaccellboard2temperatureinfo = 37;
-    repeated bms_tsaccellboard2temperature tsaccellboard2temperature = 38;
-    repeated bms_tsaccellboard2voltageinfo tsaccellboard2voltageinfo = 39;
-    repeated bms_tsaccellboard3flash tsaccellboard3flash = 40;
-    repeated bms_tsaccellboard3version tsaccellboard3version = 41;
-    repeated bms_tsaccellboard3versioninfo tsaccellboard3versioninfo = 42;
-    repeated bms_tsaccellboard3libcanversion tsaccellboard3libcanversion = 43;
-    repeated bms_tsaccellboard3libcanversioninfo tsaccellboard3libcanversioninfo = 44;
-    repeated bms_tsaccellboard3balancingtemperature tsaccellboard3balancingtemperature = 45;
-    repeated bms_tsaccellboard3balancing tsaccellboard3balancing = 46;
-    repeated bms_tsaccellboard3error tsaccellboard3error = 47;
-    repeated bms_tsaccellboard3fsm tsaccellboard3fsm = 48;
-    repeated bms_tsaccellboard3voltage tsaccellboard3voltage = 49;
-    repeated bms_tsaccellboard3temperatureinfo tsaccellboard3temperatureinfo = 50;
-    repeated bms_tsaccellboard3temperature tsaccellboard3temperature = 51;
-    repeated bms_tsaccellboard3voltageinfo tsaccellboard3voltageinfo = 52;
-    repeated bms_ivtmessagecommand ivtmessagecommand = 53;
-    repeated bms_ivtmessagedebug ivtmessagedebug = 54;
-    repeated bms_ivtmessageresponse ivtmessageresponse = 55;
-    repeated bms_ivtmessageresulti ivtmessageresulti = 56;
-    repeated bms_ivtmessageresultu1 ivtmessageresultu1 = 57;
-    repeated bms_ivtmessageresultu2 ivtmessageresultu2 = 58;
-    repeated bms_ivtmessageresultu3 ivtmessageresultu3 = 59;
-    repeated bms_ivtmessageresultt ivtmessageresultt = 60;
-    repeated bms_ivtmessageresultw ivtmessageresultw = 61;
-    repeated bms_ivtmessageresultas ivtmessageresultas = 62;
-    repeated bms_ivtmessageresultwh ivtmessageresultwh = 63;
-    repeated bms_tsaccellboard4flash tsaccellboard4flash = 64;
-    repeated bms_tsaccellboard4version tsaccellboard4version = 65;
-    repeated bms_tsaccellboard4versioninfo tsaccellboard4versioninfo = 66;
-    repeated bms_tsaccellboard4libcanversion tsaccellboard4libcanversion = 67;
-    repeated bms_tsaccellboard4libcanversioninfo tsaccellboard4libcanversioninfo = 68;
-    repeated bms_tsaccellboard4balancingtemperature tsaccellboard4balancingtemperature = 69;
-    repeated bms_tsaccellboard4balancing tsaccellboard4balancing = 70;
-    repeated bms_tsaccellboard4error tsaccellboard4error = 71;
-    repeated bms_tsaccellboard4fsm tsaccellboard4fsm = 72;
-    repeated bms_tsaccellboard4voltage tsaccellboard4voltage = 73;
-    repeated bms_tsaccellboard4temperatureinfo tsaccellboard4temperatureinfo = 74;
-    repeated bms_tsaccellboard4temperature tsaccellboard4temperature = 75;
-    repeated bms_tsaccellboard4voltageinfo tsaccellboard4voltageinfo = 76;
-    repeated bms_tsacmainboardflashset tsacmainboardflashset = 77;
-    repeated bms_tsacmainboardflashcellboard1 tsacmainboardflashcellboard1 = 78;
-    repeated bms_tsacmainboardflashcellboard2 tsacmainboardflashcellboard2 = 79;
-    repeated bms_tsacmainboardflashcellboard3 tsacmainboardflashcellboard3 = 80;
-    repeated bms_tsacmainboardflashcellboard4 tsacmainboardflashcellboard4 = 81;
-    repeated bms_tsacmainboardflashcellboard5 tsacmainboardflashcellboard5 = 82;
-    repeated bms_tsacmainboardflashcellboard6 tsacmainboardflashcellboard6 = 83;
-    repeated bms_tsacmainboardbalancingset tsacmainboardbalancingset = 84;
-    repeated bms_tsaccellboard5flash tsaccellboard5flash = 85;
-    repeated bms_tsaccellboard5version tsaccellboard5version = 86;
-    repeated bms_tsaccellboard5versioninfo tsaccellboard5versioninfo = 87;
-    repeated bms_tsaccellboard5libcanversion tsaccellboard5libcanversion = 88;
-    repeated bms_tsaccellboard5libcanversioninfo tsaccellboard5libcanversioninfo = 89;
-    repeated bms_tsaccellboard5balancingtemperature tsaccellboard5balancingtemperature = 90;
-    repeated bms_tsaccellboard5balancing tsaccellboard5balancing = 91;
-    repeated bms_tsaccellboard5error tsaccellboard5error = 92;
-    repeated bms_tsaccellboard5fsm tsaccellboard5fsm = 93;
-    repeated bms_tsaccellboard5voltage tsaccellboard5voltage = 94;
-    repeated bms_tsaccellboard5temperatureinfo tsaccellboard5temperatureinfo = 95;
-    repeated bms_tsaccellboard5temperature tsaccellboard5temperature = 96;
-    repeated bms_tsaccellboard5voltageinfo tsaccellboard5voltageinfo = 97;
+    repeated bms_tsaccellboard5flash tsaccellboard5flash = 1;
+    repeated bms_tsaccellboard5version tsaccellboard5version = 2;
+    repeated bms_tsaccellboard5versioninfo tsaccellboard5versioninfo = 3;
+    repeated bms_tsaccellboard5libcanversion tsaccellboard5libcanversion = 4;
+    repeated bms_tsaccellboard5libcanversioninfo tsaccellboard5libcanversioninfo = 5;
+    repeated bms_tsaccellboard5balancingtemperature tsaccellboard5balancingtemperature = 6;
+    repeated bms_tsaccellboard5balancing tsaccellboard5balancing = 7;
+    repeated bms_tsaccellboard5error tsaccellboard5error = 8;
+    repeated bms_tsaccellboard5fsm tsaccellboard5fsm = 9;
+    repeated bms_tsaccellboard5voltage tsaccellboard5voltage = 10;
+    repeated bms_tsaccellboard5temperatureinfo tsaccellboard5temperatureinfo = 11;
+    repeated bms_tsaccellboard5temperature tsaccellboard5temperature = 12;
+    repeated bms_tsaccellboard5voltageinfo tsaccellboard5voltageinfo = 13;
+    repeated bms_ivtmessagecommand ivtmessagecommand = 14;
+    repeated bms_ivtmessagedebug ivtmessagedebug = 15;
+    repeated bms_ivtmessageresponse ivtmessageresponse = 16;
+    repeated bms_ivtmessageresulti ivtmessageresulti = 17;
+    repeated bms_ivtmessageresultu1 ivtmessageresultu1 = 18;
+    repeated bms_ivtmessageresultu2 ivtmessageresultu2 = 19;
+    repeated bms_ivtmessageresultu3 ivtmessageresultu3 = 20;
+    repeated bms_ivtmessageresultt ivtmessageresultt = 21;
+    repeated bms_ivtmessageresultw ivtmessageresultw = 22;
+    repeated bms_ivtmessageresultas ivtmessageresultas = 23;
+    repeated bms_ivtmessageresultwh ivtmessageresultwh = 24;
+    repeated bms_tsaccellboard1flash tsaccellboard1flash = 25;
+    repeated bms_tsaccellboard1version tsaccellboard1version = 26;
+    repeated bms_tsaccellboard1versioninfo tsaccellboard1versioninfo = 27;
+    repeated bms_tsaccellboard1libcanversion tsaccellboard1libcanversion = 28;
+    repeated bms_tsaccellboard1libcanversioninfo tsaccellboard1libcanversioninfo = 29;
+    repeated bms_tsaccellboard1balancingtemperature tsaccellboard1balancingtemperature = 30;
+    repeated bms_tsaccellboard1balancing tsaccellboard1balancing = 31;
+    repeated bms_tsaccellboard1error tsaccellboard1error = 32;
+    repeated bms_tsaccellboard1fsm tsaccellboard1fsm = 33;
+    repeated bms_tsaccellboard1voltage tsaccellboard1voltage = 34;
+    repeated bms_tsaccellboard1temperatureinfo tsaccellboard1temperatureinfo = 35;
+    repeated bms_tsaccellboard1temperature tsaccellboard1temperature = 36;
+    repeated bms_tsaccellboard1voltageinfo tsaccellboard1voltageinfo = 37;
+    repeated bms_tsaccellboard4flash tsaccellboard4flash = 38;
+    repeated bms_tsaccellboard4version tsaccellboard4version = 39;
+    repeated bms_tsaccellboard4versioninfo tsaccellboard4versioninfo = 40;
+    repeated bms_tsaccellboard4libcanversion tsaccellboard4libcanversion = 41;
+    repeated bms_tsaccellboard4libcanversioninfo tsaccellboard4libcanversioninfo = 42;
+    repeated bms_tsaccellboard4balancingtemperature tsaccellboard4balancingtemperature = 43;
+    repeated bms_tsaccellboard4balancing tsaccellboard4balancing = 44;
+    repeated bms_tsaccellboard4error tsaccellboard4error = 45;
+    repeated bms_tsaccellboard4fsm tsaccellboard4fsm = 46;
+    repeated bms_tsaccellboard4voltage tsaccellboard4voltage = 47;
+    repeated bms_tsaccellboard4temperatureinfo tsaccellboard4temperatureinfo = 48;
+    repeated bms_tsaccellboard4temperature tsaccellboard4temperature = 49;
+    repeated bms_tsaccellboard4voltageinfo tsaccellboard4voltageinfo = 50;
+    repeated bms_tsaccellboard3flash tsaccellboard3flash = 51;
+    repeated bms_tsaccellboard3version tsaccellboard3version = 52;
+    repeated bms_tsaccellboard3versioninfo tsaccellboard3versioninfo = 53;
+    repeated bms_tsaccellboard3libcanversion tsaccellboard3libcanversion = 54;
+    repeated bms_tsaccellboard3libcanversioninfo tsaccellboard3libcanversioninfo = 55;
+    repeated bms_tsaccellboard3balancingtemperature tsaccellboard3balancingtemperature = 56;
+    repeated bms_tsaccellboard3balancing tsaccellboard3balancing = 57;
+    repeated bms_tsaccellboard3error tsaccellboard3error = 58;
+    repeated bms_tsaccellboard3fsm tsaccellboard3fsm = 59;
+    repeated bms_tsaccellboard3voltage tsaccellboard3voltage = 60;
+    repeated bms_tsaccellboard3temperatureinfo tsaccellboard3temperatureinfo = 61;
+    repeated bms_tsaccellboard3temperature tsaccellboard3temperature = 62;
+    repeated bms_tsaccellboard3voltageinfo tsaccellboard3voltageinfo = 63;
+    repeated bms_tsaccellboard2flash tsaccellboard2flash = 64;
+    repeated bms_tsaccellboard2version tsaccellboard2version = 65;
+    repeated bms_tsaccellboard2versioninfo tsaccellboard2versioninfo = 66;
+    repeated bms_tsaccellboard2libcanversion tsaccellboard2libcanversion = 67;
+    repeated bms_tsaccellboard2libcanversioninfo tsaccellboard2libcanversioninfo = 68;
+    repeated bms_tsaccellboard2balancingtemperature tsaccellboard2balancingtemperature = 69;
+    repeated bms_tsaccellboard2balancing tsaccellboard2balancing = 70;
+    repeated bms_tsaccellboard2error tsaccellboard2error = 71;
+    repeated bms_tsaccellboard2fsm tsaccellboard2fsm = 72;
+    repeated bms_tsaccellboard2voltage tsaccellboard2voltage = 73;
+    repeated bms_tsaccellboard2temperatureinfo tsaccellboard2temperatureinfo = 74;
+    repeated bms_tsaccellboard2temperature tsaccellboard2temperature = 75;
+    repeated bms_tsaccellboard2voltageinfo tsaccellboard2voltageinfo = 76;
+    repeated bms_tsaccellboard6flash tsaccellboard6flash = 77;
+    repeated bms_tsaccellboard6version tsaccellboard6version = 78;
+    repeated bms_tsaccellboard6versioninfo tsaccellboard6versioninfo = 79;
+    repeated bms_tsaccellboard6libcanversion tsaccellboard6libcanversion = 80;
+    repeated bms_tsaccellboard6libcanversioninfo tsaccellboard6libcanversioninfo = 81;
+    repeated bms_tsaccellboard6balancingtemperature tsaccellboard6balancingtemperature = 82;
+    repeated bms_tsaccellboard6balancing tsaccellboard6balancing = 83;
+    repeated bms_tsaccellboard6error tsaccellboard6error = 84;
+    repeated bms_tsaccellboard6fsm tsaccellboard6fsm = 85;
+    repeated bms_tsaccellboard6voltage tsaccellboard6voltage = 86;
+    repeated bms_tsaccellboard6temperatureinfo tsaccellboard6temperatureinfo = 87;
+    repeated bms_tsaccellboard6temperature tsaccellboard6temperature = 88;
+    repeated bms_tsaccellboard6voltageinfo tsaccellboard6voltageinfo = 89;
+    repeated bms_tsacmainboardflashset tsacmainboardflashset = 90;
+    repeated bms_tsacmainboardflashcellboard1 tsacmainboardflashcellboard1 = 91;
+    repeated bms_tsacmainboardflashcellboard2 tsacmainboardflashcellboard2 = 92;
+    repeated bms_tsacmainboardflashcellboard3 tsacmainboardflashcellboard3 = 93;
+    repeated bms_tsacmainboardflashcellboard4 tsacmainboardflashcellboard4 = 94;
+    repeated bms_tsacmainboardflashcellboard5 tsacmainboardflashcellboard5 = 95;
+    repeated bms_tsacmainboardflashcellboard6 tsacmainboardflashcellboard6 = 96;
+    repeated bms_tsacmainboardbalancingset tsacmainboardbalancingset = 97;
 }

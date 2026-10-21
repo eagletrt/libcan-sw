@@ -31,55 +31,219 @@ extern "C" {
 /* END */
 
 /* START */
-#define DASREARFSM "DASREARFSM"
+#define COOLINGFSM "COOLINGFSM"
 
-#define DASREARFSM_STATUS "status"
+#define COOLINGFSM_STATUS "status"
 /* END */
 
 /* START */
-#define DASREARVERSION "DASREARVERSION"
+#define COOLINGVERSION "COOLINGVERSION"
 
-#define DASREARVERSION_MAJOR "major"
-#define DASREARVERSION_MINOR "minor"
-#define DASREARVERSION_PATCH "patch"
+#define COOLINGVERSION_MAJOR "major"
+#define COOLINGVERSION_MINOR "minor"
+#define COOLINGVERSION_PATCH "patch"
 /* END */
 
 /* START */
-#define DASREARVERSIONINFO "DASREARVERSIONINFO"
+#define COOLINGVERSIONINFO "COOLINGVERSIONINFO"
 
-#define DASREARVERSIONINFO_BUILDTIME "buildtime"
-#define DASREARVERSIONINFO_COMMITHASH "commithash"
-#define DASREARVERSIONINFO_DIRTY "dirty"
+#define COOLINGVERSIONINFO_BUILDTIME "buildtime"
+#define COOLINGVERSIONINFO_COMMITHASH "commithash"
+#define COOLINGVERSIONINFO_DIRTY "dirty"
 /* END */
 
 /* START */
-#define DASREARLIBCANVERSION "DASREARLIBCANVERSION"
+#define COOLINGLIBCANVERSION "COOLINGLIBCANVERSION"
 
-#define DASREARLIBCANVERSION_MAJOR "major"
-#define DASREARLIBCANVERSION_MINOR "minor"
-#define DASREARLIBCANVERSION_PATCH "patch"
+#define COOLINGLIBCANVERSION_MAJOR "major"
+#define COOLINGLIBCANVERSION_MINOR "minor"
+#define COOLINGLIBCANVERSION_PATCH "patch"
 /* END */
 
 /* START */
-#define DASREARLIBCANVERSIONINFO "DASREARLIBCANVERSIONINFO"
+#define COOLINGLIBCANVERSIONINFO "COOLINGLIBCANVERSIONINFO"
 
-#define DASREARLIBCANVERSIONINFO_GENERATIONTIME "generationtime"
-#define DASREARLIBCANVERSIONINFO_COMMITHASH "commithash"
-#define DASREARLIBCANVERSIONINFO_DIRTY "dirty"
+#define COOLINGLIBCANVERSIONINFO_GENERATIONTIME "generationtime"
+#define COOLINGLIBCANVERSIONINFO_COMMITHASH "commithash"
+#define COOLINGLIBCANVERSIONINFO_DIRTY "dirty"
 /* END */
 
 /* START */
-#define TYRETEMPERATUREREAR "TYRETEMPERATUREREAR"
+#define COOLINGMOTORTEMPERATURE "COOLINGMOTORTEMPERATURE"
 
-#define TYRETEMPERATUREREAR_REARRIGHT "rearright"
-#define TYRETEMPERATUREREAR_REARLEFT "rearleft"
+#define COOLINGMOTORTEMPERATURE_FRONTLEFT "frontleft"
+#define COOLINGMOTORTEMPERATURE_FRONTRIGHT "frontright"
+#define COOLINGMOTORTEMPERATURE_REARLEFT "rearleft"
+#define COOLINGMOTORTEMPERATURE_REARRIGHT "rearright"
 /* END */
 
 /* START */
-#define SUSPENSIONREAR "SUSPENSIONREAR"
+#define COOLINGCIRCUITTEMPERATURE "COOLINGCIRCUITTEMPERATURE"
 
-#define SUSPENSIONREAR_HEAVE "heave"
-#define SUSPENSIONREAR_ROLL "roll"
+#define COOLINGCIRCUITTEMPERATURE_RADIATORLEFT "radiatorleft"
+#define COOLINGCIRCUITTEMPERATURE_RADIATORRIGHT "radiatorright"
+#define COOLINGCIRCUITTEMPERATURE_PUMPLEFT "pumpleft"
+#define COOLINGCIRCUITTEMPERATURE_PUMPRIGHT "pumpright"
+/* END */
+
+/* START */
+#define COOLINGPOWERTEMPERATURE "COOLINGPOWERTEMPERATURE"
+
+#define COOLINGPOWERTEMPERATURE_TSACIN "tsacin"
+#define COOLINGPOWERTEMPERATURE_TSACOUT "tsacout"
+#define COOLINGPOWERTEMPERATURE_INVERTERSOUT "invertersout"
+/* END */
+
+/* START */
+#define COOLINGOUT "COOLINGOUT"
+
+#define COOLINGOUT_PUMPLEFT "pumpleft"
+#define COOLINGOUT_PUMPRIGHT "pumpright"
+#define COOLINGOUT_FANLEFT "fanleft"
+#define COOLINGOUT_FANRIGHT "fanright"
+/* END */
+
+/* START */
+#define TELEMETRYFSM "TELEMETRYFSM"
+
+#define TELEMETRYFSM_STATUS "status"
+/* END */
+
+/* START */
+#define TELEMETRYVERSION "TELEMETRYVERSION"
+
+#define TELEMETRYVERSION_MAJOR "major"
+#define TELEMETRYVERSION_MINOR "minor"
+#define TELEMETRYVERSION_PATCH "patch"
+/* END */
+
+/* START */
+#define TELEMETRYVERSIONINFO "TELEMETRYVERSIONINFO"
+
+#define TELEMETRYVERSIONINFO_BUILDTIME "buildtime"
+#define TELEMETRYVERSIONINFO_COMMITHASH "commithash"
+#define TELEMETRYVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
+#define TELEMETRYLIBCANVERSION "TELEMETRYLIBCANVERSION"
+
+#define TELEMETRYLIBCANVERSION_MAJOR "major"
+#define TELEMETRYLIBCANVERSION_MINOR "minor"
+#define TELEMETRYLIBCANVERSION_PATCH "patch"
+/* END */
+
+/* START */
+#define TELEMETRYLIBCANVERSIONINFO "TELEMETRYLIBCANVERSIONINFO"
+
+#define TELEMETRYLIBCANVERSIONINFO_GENERATIONTIME "generationtime"
+#define TELEMETRYLIBCANVERSIONINFO_COMMITHASH "commithash"
+#define TELEMETRYLIBCANVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
+#define ESTIMATEDVEHICLEPOSITION "ESTIMATEDVEHICLEPOSITION"
+
+#define ESTIMATEDVEHICLEPOSITION_X "x"
+#define ESTIMATEDVEHICLEPOSITION_Y "y"
+#define ESTIMATEDVEHICLEPOSITION_PSI "psi"
+/* END */
+
+/* START */
+#define ESTIMATEDVEHICLEVELOCITY "ESTIMATEDVEHICLEVELOCITY"
+
+#define ESTIMATEDVEHICLEVELOCITY_U "u"
+#define ESTIMATEDVEHICLEVELOCITY_V "v"
+/* END */
+
+/* START */
+#define CURRENTLAP "CURRENTLAP"
+
+#define CURRENTLAP_NUMBER "number"
+#define CURRENTLAP_DELTABESTLAP "deltabestlap"
+/* END */
+
+/* START */
+#define BESTLAP "BESTLAP"
+
+#define BESTLAP_NUMBER "number"
+#define BESTLAP_TIME "time"
+/* END */
+
+/* START */
+#define LASTLAP "LASTLAP"
+
+#define LASTLAP_TIME "time"
+/* END */
+
+/* START */
+#define LAPS "LAPS"
+
+#define LAPS_TOTALNUMBER "totalnumber"
+#define LAPS_TOTALTIME "totaltime"
+/* END */
+
+/* START */
+#define CURVILINEARCOORDINATES "CURVILINEARCOORDINATES"
+
+#define CURVILINEARCOORDINATES_S "s"
+#define CURVILINEARCOORDINATES_N "n"
+/* END */
+
+/* START */
+#define RASPBERRYTSACBALANCINGSET "RASPBERRYTSACBALANCINGSET"
+
+#define RASPBERRYTSACBALANCINGSET_START "start"
+#define RASPBERRYTSACBALANCINGSET_THRESHOLD "threshold"
+/* END */
+
+/* START */
+#define RASPBERRYLVACBALANCINGSET "RASPBERRYLVACBALANCINGSET"
+
+#define RASPBERRYLVACBALANCINGSET_START "start"
+#define RASPBERRYLVACBALANCINGSET_THRESHOLD "threshold"
+/* END */
+
+/* START */
+#define CONTROLSVERSION "CONTROLSVERSION"
+
+#define CONTROLSVERSION_MAJOR "major"
+#define CONTROLSVERSION_MINOR "minor"
+#define CONTROLSVERSION_PATCH "patch"
+/* END */
+
+/* START */
+#define CONTROLSVERSIONINFO "CONTROLSVERSIONINFO"
+
+#define CONTROLSVERSIONINFO_BUILDTIME "buildtime"
+#define CONTROLSVERSIONINFO_COMMITHASH "commithash"
+#define CONTROLSVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
+#define CONTROLSLIBCANVERSION "CONTROLSLIBCANVERSION"
+
+#define CONTROLSLIBCANVERSION_MAJOR "major"
+#define CONTROLSLIBCANVERSION_MINOR "minor"
+#define CONTROLSLIBCANVERSION_PATCH "patch"
+/* END */
+
+/* START */
+#define CONTROLSLIBCANVERSIONINFO "CONTROLSLIBCANVERSIONINFO"
+
+#define CONTROLSLIBCANVERSIONINFO_GENERATIONTIME "generationtime"
+#define CONTROLSLIBCANVERSIONINFO_COMMITHASH "commithash"
+#define CONTROLSLIBCANVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
+#define COOLINGRASPBERRYSET "COOLINGRASPBERRYSET"
+
+#define COOLINGRASPBERRYSET_MODEAUTO "modeauto"
+#define COOLINGRASPBERRYSET_FANRIGHT "fanright"
+#define COOLINGRASPBERRYSET_FANLEFT "fanleft"
+#define COOLINGRASPBERRYSET_PUMPRIGHT "pumpright"
+#define COOLINGRASPBERRYSET_PUMPLEFT "pumpleft"
 /* END */
 
 /* START */
@@ -273,363 +437,55 @@ extern "C" {
 /* END */
 
 /* START */
-#define STEERINGWHEELFSM "STEERINGWHEELFSM"
+#define DASREARFSM "DASREARFSM"
 
-#define STEERINGWHEELFSM_STATUS "status"
+#define DASREARFSM_STATUS "status"
 /* END */
 
 /* START */
-#define STEERINGWHEELVERSION "STEERINGWHEELVERSION"
+#define DASREARVERSION "DASREARVERSION"
 
-#define STEERINGWHEELVERSION_MAJOR "major"
-#define STEERINGWHEELVERSION_MINOR "minor"
-#define STEERINGWHEELVERSION_PATCH "patch"
+#define DASREARVERSION_MAJOR "major"
+#define DASREARVERSION_MINOR "minor"
+#define DASREARVERSION_PATCH "patch"
 /* END */
 
 /* START */
-#define STEERINGWHEELVERSIONINFO "STEERINGWHEELVERSIONINFO"
+#define DASREARVERSIONINFO "DASREARVERSIONINFO"
 
-#define STEERINGWHEELVERSIONINFO_BUILDTIME "buildtime"
-#define STEERINGWHEELVERSIONINFO_COMMITHASH "commithash"
-#define STEERINGWHEELVERSIONINFO_DIRTY "dirty"
+#define DASREARVERSIONINFO_BUILDTIME "buildtime"
+#define DASREARVERSIONINFO_COMMITHASH "commithash"
+#define DASREARVERSIONINFO_DIRTY "dirty"
 /* END */
 
 /* START */
-#define STEERINGWHEELLIBCANVERSION "STEERINGWHEELLIBCANVERSION"
+#define DASREARLIBCANVERSION "DASREARLIBCANVERSION"
 
-#define STEERINGWHEELLIBCANVERSION_MAJOR "major"
-#define STEERINGWHEELLIBCANVERSION_MINOR "minor"
-#define STEERINGWHEELLIBCANVERSION_PATCH "patch"
+#define DASREARLIBCANVERSION_MAJOR "major"
+#define DASREARLIBCANVERSION_MINOR "minor"
+#define DASREARLIBCANVERSION_PATCH "patch"
 /* END */
 
 /* START */
-#define STEERINGWHEELLIBCANVERSIONINFO "STEERINGWHEELLIBCANVERSIONINFO"
+#define DASREARLIBCANVERSIONINFO "DASREARLIBCANVERSIONINFO"
 
-#define STEERINGWHEELLIBCANVERSIONINFO_GENERATIONTIME "generationtime"
-#define STEERINGWHEELLIBCANVERSIONINFO_COMMITHASH "commithash"
-#define STEERINGWHEELLIBCANVERSIONINFO_DIRTY "dirty"
+#define DASREARLIBCANVERSIONINFO_GENERATIONTIME "generationtime"
+#define DASREARLIBCANVERSIONINFO_COMMITHASH "commithash"
+#define DASREARLIBCANVERSIONINFO_DIRTY "dirty"
 /* END */
 
 /* START */
-#define CONTROLMAPSSET "CONTROLMAPSSET"
+#define TYRETEMPERATUREREAR "TYRETEMPERATUREREAR"
 
-#define CONTROLMAPSSET_POWER "power"
-#define CONTROLMAPSSET_TORQUEVECTORING "torquevectoring"
-#define CONTROLMAPSSET_REGEN "regen"
-#define CONTROLMAPSSET_LAUNCHCONTROL "launchcontrol"
+#define TYRETEMPERATUREREAR_REARRIGHT "rearright"
+#define TYRETEMPERATUREREAR_REARLEFT "rearleft"
 /* END */
 
 /* START */
-#define DRIVERACTION "DRIVERACTION"
+#define SUSPENSIONREAR "SUSPENSIONREAR"
 
-#define DRIVERACTION_LOG "log"
-#define DRIVERACTION_MARKER "marker"
-#define DRIVERACTION_OK "ok"
-#define DRIVERACTION_REPEAT "repeat"
-/* END */
-
-/* START */
-#define STEERINGWHEELBUTTONSTATUS "STEERINGWHEELBUTTONSTATUS"
-
-#define STEERINGWHEELBUTTONSTATUS_TSON "tson"
-#define STEERINGWHEELBUTTONSTATUS_PTT "ptt"
-/* END */
-
-/* START */
-#define COOLINGSTEERINGWHEELSET "COOLINGSTEERINGWHEELSET"
-
-#define COOLINGSTEERINGWHEELSET_MODEAUTO "modeauto"
-#define COOLINGSTEERINGWHEELSET_FANRIGHT "fanright"
-#define COOLINGSTEERINGWHEELSET_FANLEFT "fanleft"
-#define COOLINGSTEERINGWHEELSET_PUMPRIGHT "pumpright"
-#define COOLINGSTEERINGWHEELSET_PUMPLEFT "pumpleft"
-/* END */
-
-/* START */
-#define COOLINGFSM "COOLINGFSM"
-
-#define COOLINGFSM_STATUS "status"
-/* END */
-
-/* START */
-#define COOLINGVERSION "COOLINGVERSION"
-
-#define COOLINGVERSION_MAJOR "major"
-#define COOLINGVERSION_MINOR "minor"
-#define COOLINGVERSION_PATCH "patch"
-/* END */
-
-/* START */
-#define COOLINGVERSIONINFO "COOLINGVERSIONINFO"
-
-#define COOLINGVERSIONINFO_BUILDTIME "buildtime"
-#define COOLINGVERSIONINFO_COMMITHASH "commithash"
-#define COOLINGVERSIONINFO_DIRTY "dirty"
-/* END */
-
-/* START */
-#define COOLINGLIBCANVERSION "COOLINGLIBCANVERSION"
-
-#define COOLINGLIBCANVERSION_MAJOR "major"
-#define COOLINGLIBCANVERSION_MINOR "minor"
-#define COOLINGLIBCANVERSION_PATCH "patch"
-/* END */
-
-/* START */
-#define COOLINGLIBCANVERSIONINFO "COOLINGLIBCANVERSIONINFO"
-
-#define COOLINGLIBCANVERSIONINFO_GENERATIONTIME "generationtime"
-#define COOLINGLIBCANVERSIONINFO_COMMITHASH "commithash"
-#define COOLINGLIBCANVERSIONINFO_DIRTY "dirty"
-/* END */
-
-/* START */
-#define COOLINGMOTORTEMPERATURE "COOLINGMOTORTEMPERATURE"
-
-#define COOLINGMOTORTEMPERATURE_FRONTLEFT "frontleft"
-#define COOLINGMOTORTEMPERATURE_FRONTRIGHT "frontright"
-#define COOLINGMOTORTEMPERATURE_REARLEFT "rearleft"
-#define COOLINGMOTORTEMPERATURE_REARRIGHT "rearright"
-/* END */
-
-/* START */
-#define COOLINGCIRCUITTEMPERATURE "COOLINGCIRCUITTEMPERATURE"
-
-#define COOLINGCIRCUITTEMPERATURE_RADIATORLEFT "radiatorleft"
-#define COOLINGCIRCUITTEMPERATURE_RADIATORRIGHT "radiatorright"
-#define COOLINGCIRCUITTEMPERATURE_PUMPLEFT "pumpleft"
-#define COOLINGCIRCUITTEMPERATURE_PUMPRIGHT "pumpright"
-/* END */
-
-/* START */
-#define COOLINGPOWERTEMPERATURE "COOLINGPOWERTEMPERATURE"
-
-#define COOLINGPOWERTEMPERATURE_TSACIN "tsacin"
-#define COOLINGPOWERTEMPERATURE_TSACOUT "tsacout"
-#define COOLINGPOWERTEMPERATURE_INVERTERSOUT "invertersout"
-/* END */
-
-/* START */
-#define COOLINGOUT "COOLINGOUT"
-
-#define COOLINGOUT_PUMPLEFT "pumpleft"
-#define COOLINGOUT_PUMPRIGHT "pumpright"
-#define COOLINGOUT_FANLEFT "fanleft"
-#define COOLINGOUT_FANRIGHT "fanright"
-/* END */
-
-/* START */
-#define STEERINGFSM "STEERINGFSM"
-
-#define STEERINGFSM_STATUS "status"
-/* END */
-
-/* START */
-#define STEERINGVERSION "STEERINGVERSION"
-
-#define STEERINGVERSION_MAJOR "major"
-#define STEERINGVERSION_MINOR "minor"
-#define STEERINGVERSION_PATCH "patch"
-/* END */
-
-/* START */
-#define STEERINGVERSIONINFO "STEERINGVERSIONINFO"
-
-#define STEERINGVERSIONINFO_BUILDTIME "buildtime"
-#define STEERINGVERSIONINFO_COMMITHASH "commithash"
-#define STEERINGVERSIONINFO_DIRTY "dirty"
-/* END */
-
-/* START */
-#define STEERINGLIBCANVERSION "STEERINGLIBCANVERSION"
-
-#define STEERINGLIBCANVERSION_MAJOR "major"
-#define STEERINGLIBCANVERSION_MINOR "minor"
-#define STEERINGLIBCANVERSION_PATCH "patch"
-/* END */
-
-/* START */
-#define STEERINGLIBCANVERSIONINFO "STEERINGLIBCANVERSIONINFO"
-
-#define STEERINGLIBCANVERSIONINFO_GENERATIONTIME "generationtime"
-#define STEERINGLIBCANVERSIONINFO_COMMITHASH "commithash"
-#define STEERINGLIBCANVERSIONINFO_DIRTY "dirty"
-/* END */
-
-/* START */
-#define STEERINGENCODER "STEERINGENCODER"
-
-#define STEERINGENCODER_ANGLE "angle"
-/* END */
-
-/* START */
-#define ECUFLASHINGTX "ECUFLASHINGTX"
-
-/* END */
-
-/* START */
-#define ECUFLASHINGRX "ECUFLASHINGRX"
-
-/* END */
-
-/* START */
-#define PEDALSFLASHINGTX "PEDALSFLASHINGTX"
-
-/* END */
-
-/* START */
-#define PEDALSFLASHINGRX "PEDALSFLASHINGRX"
-
-/* END */
-
-/* START */
-#define COOLINGFLASHINGTX "COOLINGFLASHINGTX"
-
-/* END */
-
-/* START */
-#define COOLINGFLASHINGRX "COOLINGFLASHINGRX"
-
-/* END */
-
-/* START */
-#define LVACFLASHINGTX "LVACFLASHINGTX"
-
-/* END */
-
-/* START */
-#define LVACFLASHINGRX "LVACFLASHINGRX"
-
-/* END */
-
-/* START */
-#define PIPOFLASHINGTX "PIPOFLASHINGTX"
-
-/* END */
-
-/* START */
-#define PIPOFLASHINGRX "PIPOFLASHINGRX"
-
-/* END */
-
-/* START */
-#define STEERINGWHEELFLASHINGTX "STEERINGWHEELFLASHINGTX"
-
-/* END */
-
-/* START */
-#define STEERINGWHEELFLASHINGRX "STEERINGWHEELFLASHINGRX"
-
-/* END */
-
-/* START */
-#define BATTERYFLASHINGTX "BATTERYFLASHINGTX"
-
-/* END */
-
-/* START */
-#define BATTERYFLASHINGRX "BATTERYFLASHINGRX"
-
-/* END */
-
-/* START */
-#define DASFRONTFLASHINGTX "DASFRONTFLASHINGTX"
-
-/* END */
-
-/* START */
-#define DASFRONTFLASHINGRX "DASFRONTFLASHINGRX"
-
-/* END */
-
-/* START */
-#define DASREARFLASHINGTX "DASREARFLASHINGTX"
-
-/* END */
-
-/* START */
-#define DASREARFLASHINGRX "DASREARFLASHINGRX"
-
-/* END */
-
-/* START */
-#define TSACMAINBOARDFLASHINGTX "TSACMAINBOARDFLASHINGTX"
-
-/* END */
-
-/* START */
-#define TSACMAINBOARDFLASHINGRX "TSACMAINBOARDFLASHINGRX"
-
-/* END */
-
-/* START */
-#define TSACCELLBOARD1FLASHINGTX "TSACCELLBOARD1FLASHINGTX"
-
-/* END */
-
-/* START */
-#define TSACCELLBOARD1FLASHINGRX "TSACCELLBOARD1FLASHINGRX"
-
-/* END */
-
-/* START */
-#define TSACCELLBOARD2FLASHINGTX "TSACCELLBOARD2FLASHINGTX"
-
-/* END */
-
-/* START */
-#define TSACCELLBOARD2FLASHINGRX "TSACCELLBOARD2FLASHINGRX"
-
-/* END */
-
-/* START */
-#define TSACCELLBOARD3FLASHINGTX "TSACCELLBOARD3FLASHINGTX"
-
-/* END */
-
-/* START */
-#define TSACCELLBOARD3FLASHINGRX "TSACCELLBOARD3FLASHINGRX"
-
-/* END */
-
-/* START */
-#define TSACCELLBOARD4FLASHINGTX "TSACCELLBOARD4FLASHINGTX"
-
-/* END */
-
-/* START */
-#define TSACCELLBOARD4FLASHINGRX "TSACCELLBOARD4FLASHINGRX"
-
-/* END */
-
-/* START */
-#define TSACCELLBOARD5FLASHINGTX "TSACCELLBOARD5FLASHINGTX"
-
-/* END */
-
-/* START */
-#define TSACCELLBOARD5FLASHINGRX "TSACCELLBOARD5FLASHINGRX"
-
-/* END */
-
-/* START */
-#define TSACCELLBOARD6FLASHINGTX "TSACCELLBOARD6FLASHINGTX"
-
-/* END */
-
-/* START */
-#define TSACCELLBOARD6FLASHINGRX "TSACCELLBOARD6FLASHINGRX"
-
-/* END */
-
-/* START */
-#define STEERINGBOARDFLASHINGTX "STEERINGBOARDFLASHINGTX"
-
-/* END */
-
-/* START */
-#define STEERINGBOARDFLASHINGRX "STEERINGBOARDFLASHINGRX"
-
+#define SUSPENSIONREAR_HEAVE "heave"
+#define SUSPENSIONREAR_ROLL "roll"
 /* END */
 
 /* START */
@@ -691,315 +547,6 @@ extern "C" {
 #define DASSHUTDOWN_MUSHROOMLEFT "mushroomleft"
 #define DASSHUTDOWN_MUSHROOMCOCKPIT "mushroomcockpit"
 #define DASSHUTDOWN_INERTIA "inertia"
-/* END */
-
-/* START */
-#define ECUFSM "ECUFSM"
-
-#define ECUFSM_VEHICLESTATUS "vehiclestatus"
-#define ECUFSM_KRAKENSTATUS "krakenstatus"
-/* END */
-
-/* START */
-#define ECUVERSION "ECUVERSION"
-
-#define ECUVERSION_MAJOR "major"
-#define ECUVERSION_MINOR "minor"
-#define ECUVERSION_PATCH "patch"
-/* END */
-
-/* START */
-#define ECUVERSIONINFO "ECUVERSIONINFO"
-
-#define ECUVERSIONINFO_BUILDTIME "buildtime"
-#define ECUVERSIONINFO_COMMITHASH "commithash"
-#define ECUVERSIONINFO_DIRTY "dirty"
-/* END */
-
-/* START */
-#define ECULIBCANVERSION "ECULIBCANVERSION"
-
-#define ECULIBCANVERSION_MAJOR "major"
-#define ECULIBCANVERSION_MINOR "minor"
-#define ECULIBCANVERSION_PATCH "patch"
-/* END */
-
-/* START */
-#define ECULIBCANVERSIONINFO "ECULIBCANVERSIONINFO"
-
-#define ECULIBCANVERSIONINFO_GENERATIONTIME "generationtime"
-#define ECULIBCANVERSIONINFO_COMMITHASH "commithash"
-#define ECULIBCANVERSIONINFO_DIRTY "dirty"
-/* END */
-
-/* START */
-#define BMSSET "BMSSET"
-
-#define BMSSET_STATUS "status"
-/* END */
-
-/* START */
-#define SHUTDOWNSTATE "SHUTDOWNSTATE"
-
-#define SHUTDOWNSTATE_VOLTAGEIN "voltagein"
-#define SHUTDOWNSTATE_VOLTAGEOUT "voltageout"
-/* END */
-
-/* START */
-#define PTT "PTT"
-
-#define PTT_STATUS "status"
-/* END */
-
-/* START */
-#define INVERTERTEMPERATURE "INVERTERTEMPERATURE"
-
-#define INVERTERTEMPERATURE_TEMPERATUREFL "temperaturefl"
-#define INVERTERTEMPERATURE_TEMPERATUREFR "temperaturefr"
-#define INVERTERTEMPERATURE_TEMPERATURERL "temperaturerl"
-#define INVERTERTEMPERATURE_TEMPERATURERR "temperaturerr"
-/* END */
-
-/* START */
-#define MOTORTEMPERATURE "MOTORTEMPERATURE"
-
-#define MOTORTEMPERATURE_TEMPERATUREFL "temperaturefl"
-#define MOTORTEMPERATURE_TEMPERATUREFR "temperaturefr"
-#define MOTORTEMPERATURE_TEMPERATURERL "temperaturerl"
-#define MOTORTEMPERATURE_TEMPERATURERR "temperaturerr"
-/* END */
-
-/* START */
-#define MOTORTORQUE "MOTORTORQUE"
-
-#define MOTORTORQUE_TORQUEFL "torquefl"
-#define MOTORTORQUE_TORQUEFR "torquefr"
-#define MOTORTORQUE_TORQUERL "torquerl"
-#define MOTORTORQUE_TORQUERR "torquerr"
-/* END */
-
-/* START */
-#define COOLINGECUSET "COOLINGECUSET"
-
-#define COOLINGECUSET_MODEAUTO "modeauto"
-#define COOLINGECUSET_FANRIGHT "fanright"
-#define COOLINGECUSET_FANLEFT "fanleft"
-#define COOLINGECUSET_PUMPRIGHT "pumpright"
-#define COOLINGECUSET_PUMPLEFT "pumpleft"
-/* END */
-
-/* START */
-#define TELEMETRYFSM "TELEMETRYFSM"
-
-#define TELEMETRYFSM_STATUS "status"
-/* END */
-
-/* START */
-#define TELEMETRYVERSION "TELEMETRYVERSION"
-
-#define TELEMETRYVERSION_MAJOR "major"
-#define TELEMETRYVERSION_MINOR "minor"
-#define TELEMETRYVERSION_PATCH "patch"
-/* END */
-
-/* START */
-#define TELEMETRYVERSIONINFO "TELEMETRYVERSIONINFO"
-
-#define TELEMETRYVERSIONINFO_BUILDTIME "buildtime"
-#define TELEMETRYVERSIONINFO_COMMITHASH "commithash"
-#define TELEMETRYVERSIONINFO_DIRTY "dirty"
-/* END */
-
-/* START */
-#define TELEMETRYLIBCANVERSION "TELEMETRYLIBCANVERSION"
-
-#define TELEMETRYLIBCANVERSION_MAJOR "major"
-#define TELEMETRYLIBCANVERSION_MINOR "minor"
-#define TELEMETRYLIBCANVERSION_PATCH "patch"
-/* END */
-
-/* START */
-#define TELEMETRYLIBCANVERSIONINFO "TELEMETRYLIBCANVERSIONINFO"
-
-#define TELEMETRYLIBCANVERSIONINFO_GENERATIONTIME "generationtime"
-#define TELEMETRYLIBCANVERSIONINFO_COMMITHASH "commithash"
-#define TELEMETRYLIBCANVERSIONINFO_DIRTY "dirty"
-/* END */
-
-/* START */
-#define ESTIMATEDVEHICLEPOSITION "ESTIMATEDVEHICLEPOSITION"
-
-#define ESTIMATEDVEHICLEPOSITION_X "x"
-#define ESTIMATEDVEHICLEPOSITION_Y "y"
-#define ESTIMATEDVEHICLEPOSITION_PSI "psi"
-/* END */
-
-/* START */
-#define ESTIMATEDVEHICLEVELOCITY "ESTIMATEDVEHICLEVELOCITY"
-
-#define ESTIMATEDVEHICLEVELOCITY_U "u"
-#define ESTIMATEDVEHICLEVELOCITY_V "v"
-/* END */
-
-/* START */
-#define CURRENTLAP "CURRENTLAP"
-
-#define CURRENTLAP_NUMBER "number"
-#define CURRENTLAP_DELTABESTLAP "deltabestlap"
-/* END */
-
-/* START */
-#define BESTLAP "BESTLAP"
-
-#define BESTLAP_NUMBER "number"
-#define BESTLAP_TIME "time"
-/* END */
-
-/* START */
-#define LASTLAP "LASTLAP"
-
-#define LASTLAP_TIME "time"
-/* END */
-
-/* START */
-#define LAPS "LAPS"
-
-#define LAPS_TOTALNUMBER "totalnumber"
-#define LAPS_TOTALTIME "totaltime"
-/* END */
-
-/* START */
-#define CURVILINEARCOORDINATES "CURVILINEARCOORDINATES"
-
-#define CURVILINEARCOORDINATES_S "s"
-#define CURVILINEARCOORDINATES_N "n"
-/* END */
-
-/* START */
-#define RASPBERRYTSACBALANCINGSET "RASPBERRYTSACBALANCINGSET"
-
-#define RASPBERRYTSACBALANCINGSET_START "start"
-#define RASPBERRYTSACBALANCINGSET_THRESHOLD "threshold"
-/* END */
-
-/* START */
-#define RASPBERRYLVACBALANCINGSET "RASPBERRYLVACBALANCINGSET"
-
-#define RASPBERRYLVACBALANCINGSET_START "start"
-#define RASPBERRYLVACBALANCINGSET_THRESHOLD "threshold"
-/* END */
-
-/* START */
-#define CONTROLSVERSION "CONTROLSVERSION"
-
-#define CONTROLSVERSION_MAJOR "major"
-#define CONTROLSVERSION_MINOR "minor"
-#define CONTROLSVERSION_PATCH "patch"
-/* END */
-
-/* START */
-#define CONTROLSVERSIONINFO "CONTROLSVERSIONINFO"
-
-#define CONTROLSVERSIONINFO_BUILDTIME "buildtime"
-#define CONTROLSVERSIONINFO_COMMITHASH "commithash"
-#define CONTROLSVERSIONINFO_DIRTY "dirty"
-/* END */
-
-/* START */
-#define CONTROLSLIBCANVERSION "CONTROLSLIBCANVERSION"
-
-#define CONTROLSLIBCANVERSION_MAJOR "major"
-#define CONTROLSLIBCANVERSION_MINOR "minor"
-#define CONTROLSLIBCANVERSION_PATCH "patch"
-/* END */
-
-/* START */
-#define CONTROLSLIBCANVERSIONINFO "CONTROLSLIBCANVERSIONINFO"
-
-#define CONTROLSLIBCANVERSIONINFO_GENERATIONTIME "generationtime"
-#define CONTROLSLIBCANVERSIONINFO_COMMITHASH "commithash"
-#define CONTROLSLIBCANVERSIONINFO_DIRTY "dirty"
-/* END */
-
-/* START */
-#define COOLINGRASPBERRYSET "COOLINGRASPBERRYSET"
-
-#define COOLINGRASPBERRYSET_MODEAUTO "modeauto"
-#define COOLINGRASPBERRYSET_FANRIGHT "fanright"
-#define COOLINGRASPBERRYSET_FANLEFT "fanleft"
-#define COOLINGRASPBERRYSET_PUMPRIGHT "pumpright"
-#define COOLINGRASPBERRYSET_PUMPLEFT "pumpleft"
-/* END */
-
-/* START */
-#define PEDALSFSM "PEDALSFSM"
-
-#define PEDALSFSM_STATUS "status"
-/* END */
-
-/* START */
-#define PEDALSVERSION "PEDALSVERSION"
-
-#define PEDALSVERSION_MAJOR "major"
-#define PEDALSVERSION_MINOR "minor"
-#define PEDALSVERSION_PATCH "patch"
-/* END */
-
-/* START */
-#define PEDALSVERSIONINFO "PEDALSVERSIONINFO"
-
-#define PEDALSVERSIONINFO_BUILDTIME "buildtime"
-#define PEDALSVERSIONINFO_COMMITHASH "commithash"
-#define PEDALSVERSIONINFO_DIRTY "dirty"
-/* END */
-
-/* START */
-#define PEDALSLIBCANVERSION "PEDALSLIBCANVERSION"
-
-#define PEDALSLIBCANVERSION_MAJOR "major"
-#define PEDALSLIBCANVERSION_MINOR "minor"
-#define PEDALSLIBCANVERSION_PATCH "patch"
-/* END */
-
-/* START */
-#define PEDALSLIBCANVERSIONINFO "PEDALSLIBCANVERSIONINFO"
-
-#define PEDALSLIBCANVERSIONINFO_GENERATIONTIME "generationtime"
-#define PEDALSLIBCANVERSIONINFO_COMMITHASH "commithash"
-#define PEDALSLIBCANVERSIONINFO_DIRTY "dirty"
-/* END */
-
-/* START */
-#define PEDALSTHROTTLE "PEDALSTHROTTLE"
-
-#define PEDALSTHROTTLE_APPS1 "apps1"
-#define PEDALSTHROTTLE_APPS2 "apps2"
-#define PEDALSTHROTTLE_APPS3 "apps3"
-#define PEDALSTHROTTLE_TRAVEL "travel"
-#define PEDALSTHROTTLE_PLAUSIBILITY "plausibility"
-/* END */
-
-/* START */
-#define PEDALSBRAKE "PEDALSBRAKE"
-
-#define PEDALSBRAKE_PRESSUREFL "pressurefl"
-#define PEDALSBRAKE_PRESSUREFR "pressurefr"
-#define PEDALSBRAKE_PRESSURERL "pressurerl"
-#define PEDALSBRAKE_PRESSURERR "pressurerr"
-#define PEDALSBRAKE_TRAVEL "travel"
-#define PEDALSBRAKE_BOTSVOLTAGE "botsvoltage"
-/* END */
-
-/* START */
-#define BRAKESEBS "BRAKESEBS"
-
-#define BRAKESEBS_PRESSURETANK1 "pressuretank1"
-#define BRAKESEBS_PRESSURETANK2 "pressuretank2"
-#define BRAKESEBS_PRESSURELINE1 "pressureline1"
-#define BRAKESEBS_PRESSURELINE2 "pressureline2"
-#define BRAKESEBS_LOADLINE1 "loadline1"
-#define BRAKESEBS_LOADLINE2 "loadline2"
-#define BRAKESEBS_SHUTDOWNVOLTAGE "shutdownvoltage"
 /* END */
 
 /* START */
@@ -2281,6 +1828,514 @@ extern "C" {
 #define TSACCELLBOARDERRORC_CELLBOARD6OPENWIRE13 "cellboard6openwire13"
 /* END */
 
+/* START */
+#define STEERINGFSM "STEERINGFSM"
+
+#define STEERINGFSM_STATUS "status"
+/* END */
+
+/* START */
+#define STEERINGVERSION "STEERINGVERSION"
+
+#define STEERINGVERSION_MAJOR "major"
+#define STEERINGVERSION_MINOR "minor"
+#define STEERINGVERSION_PATCH "patch"
+/* END */
+
+/* START */
+#define STEERINGVERSIONINFO "STEERINGVERSIONINFO"
+
+#define STEERINGVERSIONINFO_BUILDTIME "buildtime"
+#define STEERINGVERSIONINFO_COMMITHASH "commithash"
+#define STEERINGVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
+#define STEERINGLIBCANVERSION "STEERINGLIBCANVERSION"
+
+#define STEERINGLIBCANVERSION_MAJOR "major"
+#define STEERINGLIBCANVERSION_MINOR "minor"
+#define STEERINGLIBCANVERSION_PATCH "patch"
+/* END */
+
+/* START */
+#define STEERINGLIBCANVERSIONINFO "STEERINGLIBCANVERSIONINFO"
+
+#define STEERINGLIBCANVERSIONINFO_GENERATIONTIME "generationtime"
+#define STEERINGLIBCANVERSIONINFO_COMMITHASH "commithash"
+#define STEERINGLIBCANVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
+#define STEERINGENCODER "STEERINGENCODER"
+
+#define STEERINGENCODER_ANGLE "angle"
+/* END */
+
+/* START */
+#define CHARGER256 "CHARGER256"
+
+/* END */
+
+/* START */
+#define CHARGER272 "CHARGER272"
+
+/* END */
+
+/* START */
+#define CHARGER288 "CHARGER288"
+
+/* END */
+
+/* START */
+#define CHARGER304 "CHARGER304"
+
+/* END */
+
+/* START */
+#define CHARGER320 "CHARGER320"
+
+/* END */
+
+/* START */
+#define CHARGER344 "CHARGER344"
+
+/* END */
+
+/* START */
+#define CHARGER352 "CHARGER352"
+
+/* END */
+
+/* START */
+#define CHARGER368 "CHARGER368"
+
+/* END */
+
+/* START */
+#define CHARGER416 "CHARGER416"
+
+/* END */
+
+/* START */
+#define CHARGER432 "CHARGER432"
+
+/* END */
+
+/* START */
+#define CHARGER448 "CHARGER448"
+
+/* END */
+
+/* START */
+#define STEERINGWHEELFSM "STEERINGWHEELFSM"
+
+#define STEERINGWHEELFSM_STATUS "status"
+/* END */
+
+/* START */
+#define STEERINGWHEELVERSION "STEERINGWHEELVERSION"
+
+#define STEERINGWHEELVERSION_MAJOR "major"
+#define STEERINGWHEELVERSION_MINOR "minor"
+#define STEERINGWHEELVERSION_PATCH "patch"
+/* END */
+
+/* START */
+#define STEERINGWHEELVERSIONINFO "STEERINGWHEELVERSIONINFO"
+
+#define STEERINGWHEELVERSIONINFO_BUILDTIME "buildtime"
+#define STEERINGWHEELVERSIONINFO_COMMITHASH "commithash"
+#define STEERINGWHEELVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
+#define STEERINGWHEELLIBCANVERSION "STEERINGWHEELLIBCANVERSION"
+
+#define STEERINGWHEELLIBCANVERSION_MAJOR "major"
+#define STEERINGWHEELLIBCANVERSION_MINOR "minor"
+#define STEERINGWHEELLIBCANVERSION_PATCH "patch"
+/* END */
+
+/* START */
+#define STEERINGWHEELLIBCANVERSIONINFO "STEERINGWHEELLIBCANVERSIONINFO"
+
+#define STEERINGWHEELLIBCANVERSIONINFO_GENERATIONTIME "generationtime"
+#define STEERINGWHEELLIBCANVERSIONINFO_COMMITHASH "commithash"
+#define STEERINGWHEELLIBCANVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
+#define CONTROLMAPSSET "CONTROLMAPSSET"
+
+#define CONTROLMAPSSET_POWER "power"
+#define CONTROLMAPSSET_TORQUEVECTORING "torquevectoring"
+#define CONTROLMAPSSET_REGEN "regen"
+#define CONTROLMAPSSET_LAUNCHCONTROL "launchcontrol"
+/* END */
+
+/* START */
+#define DRIVERACTION "DRIVERACTION"
+
+#define DRIVERACTION_LOG "log"
+#define DRIVERACTION_MARKER "marker"
+#define DRIVERACTION_OK "ok"
+#define DRIVERACTION_REPEAT "repeat"
+/* END */
+
+/* START */
+#define STEERINGWHEELBUTTONSTATUS "STEERINGWHEELBUTTONSTATUS"
+
+#define STEERINGWHEELBUTTONSTATUS_TSON "tson"
+#define STEERINGWHEELBUTTONSTATUS_PTT "ptt"
+/* END */
+
+/* START */
+#define COOLINGSTEERINGWHEELSET "COOLINGSTEERINGWHEELSET"
+
+#define COOLINGSTEERINGWHEELSET_MODEAUTO "modeauto"
+#define COOLINGSTEERINGWHEELSET_FANRIGHT "fanright"
+#define COOLINGSTEERINGWHEELSET_FANLEFT "fanleft"
+#define COOLINGSTEERINGWHEELSET_PUMPRIGHT "pumpright"
+#define COOLINGSTEERINGWHEELSET_PUMPLEFT "pumpleft"
+/* END */
+
+/* START */
+#define PEDALSFSM "PEDALSFSM"
+
+#define PEDALSFSM_STATUS "status"
+/* END */
+
+/* START */
+#define PEDALSVERSION "PEDALSVERSION"
+
+#define PEDALSVERSION_MAJOR "major"
+#define PEDALSVERSION_MINOR "minor"
+#define PEDALSVERSION_PATCH "patch"
+/* END */
+
+/* START */
+#define PEDALSVERSIONINFO "PEDALSVERSIONINFO"
+
+#define PEDALSVERSIONINFO_BUILDTIME "buildtime"
+#define PEDALSVERSIONINFO_COMMITHASH "commithash"
+#define PEDALSVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
+#define PEDALSLIBCANVERSION "PEDALSLIBCANVERSION"
+
+#define PEDALSLIBCANVERSION_MAJOR "major"
+#define PEDALSLIBCANVERSION_MINOR "minor"
+#define PEDALSLIBCANVERSION_PATCH "patch"
+/* END */
+
+/* START */
+#define PEDALSLIBCANVERSIONINFO "PEDALSLIBCANVERSIONINFO"
+
+#define PEDALSLIBCANVERSIONINFO_GENERATIONTIME "generationtime"
+#define PEDALSLIBCANVERSIONINFO_COMMITHASH "commithash"
+#define PEDALSLIBCANVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
+#define PEDALSTHROTTLE "PEDALSTHROTTLE"
+
+#define PEDALSTHROTTLE_APPS1 "apps1"
+#define PEDALSTHROTTLE_APPS2 "apps2"
+#define PEDALSTHROTTLE_APPS3 "apps3"
+#define PEDALSTHROTTLE_TRAVEL "travel"
+#define PEDALSTHROTTLE_PLAUSIBILITY "plausibility"
+/* END */
+
+/* START */
+#define PEDALSBRAKE "PEDALSBRAKE"
+
+#define PEDALSBRAKE_PRESSUREFL "pressurefl"
+#define PEDALSBRAKE_PRESSUREFR "pressurefr"
+#define PEDALSBRAKE_PRESSURERL "pressurerl"
+#define PEDALSBRAKE_PRESSURERR "pressurerr"
+#define PEDALSBRAKE_TRAVEL "travel"
+#define PEDALSBRAKE_BOTSVOLTAGE "botsvoltage"
+/* END */
+
+/* START */
+#define BRAKESEBS "BRAKESEBS"
+
+#define BRAKESEBS_PRESSURETANK1 "pressuretank1"
+#define BRAKESEBS_PRESSURETANK2 "pressuretank2"
+#define BRAKESEBS_PRESSURELINE1 "pressureline1"
+#define BRAKESEBS_PRESSURELINE2 "pressureline2"
+#define BRAKESEBS_LOADLINE1 "loadline1"
+#define BRAKESEBS_LOADLINE2 "loadline2"
+#define BRAKESEBS_SHUTDOWNVOLTAGE "shutdownvoltage"
+/* END */
+
+/* START */
+#define ECUFLASHINGTX "ECUFLASHINGTX"
+
+/* END */
+
+/* START */
+#define ECUFLASHINGRX "ECUFLASHINGRX"
+
+/* END */
+
+/* START */
+#define PEDALSFLASHINGTX "PEDALSFLASHINGTX"
+
+/* END */
+
+/* START */
+#define PEDALSFLASHINGRX "PEDALSFLASHINGRX"
+
+/* END */
+
+/* START */
+#define COOLINGFLASHINGTX "COOLINGFLASHINGTX"
+
+/* END */
+
+/* START */
+#define COOLINGFLASHINGRX "COOLINGFLASHINGRX"
+
+/* END */
+
+/* START */
+#define LVACFLASHINGTX "LVACFLASHINGTX"
+
+/* END */
+
+/* START */
+#define LVACFLASHINGRX "LVACFLASHINGRX"
+
+/* END */
+
+/* START */
+#define PIPOFLASHINGTX "PIPOFLASHINGTX"
+
+/* END */
+
+/* START */
+#define PIPOFLASHINGRX "PIPOFLASHINGRX"
+
+/* END */
+
+/* START */
+#define STEERINGWHEELFLASHINGTX "STEERINGWHEELFLASHINGTX"
+
+/* END */
+
+/* START */
+#define STEERINGWHEELFLASHINGRX "STEERINGWHEELFLASHINGRX"
+
+/* END */
+
+/* START */
+#define BATTERYFLASHINGTX "BATTERYFLASHINGTX"
+
+/* END */
+
+/* START */
+#define BATTERYFLASHINGRX "BATTERYFLASHINGRX"
+
+/* END */
+
+/* START */
+#define DASFRONTFLASHINGTX "DASFRONTFLASHINGTX"
+
+/* END */
+
+/* START */
+#define DASFRONTFLASHINGRX "DASFRONTFLASHINGRX"
+
+/* END */
+
+/* START */
+#define DASREARFLASHINGTX "DASREARFLASHINGTX"
+
+/* END */
+
+/* START */
+#define DASREARFLASHINGRX "DASREARFLASHINGRX"
+
+/* END */
+
+/* START */
+#define TSACMAINBOARDFLASHINGTX "TSACMAINBOARDFLASHINGTX"
+
+/* END */
+
+/* START */
+#define TSACMAINBOARDFLASHINGRX "TSACMAINBOARDFLASHINGRX"
+
+/* END */
+
+/* START */
+#define TSACCELLBOARD1FLASHINGTX "TSACCELLBOARD1FLASHINGTX"
+
+/* END */
+
+/* START */
+#define TSACCELLBOARD1FLASHINGRX "TSACCELLBOARD1FLASHINGRX"
+
+/* END */
+
+/* START */
+#define TSACCELLBOARD2FLASHINGTX "TSACCELLBOARD2FLASHINGTX"
+
+/* END */
+
+/* START */
+#define TSACCELLBOARD2FLASHINGRX "TSACCELLBOARD2FLASHINGRX"
+
+/* END */
+
+/* START */
+#define TSACCELLBOARD3FLASHINGTX "TSACCELLBOARD3FLASHINGTX"
+
+/* END */
+
+/* START */
+#define TSACCELLBOARD3FLASHINGRX "TSACCELLBOARD3FLASHINGRX"
+
+/* END */
+
+/* START */
+#define TSACCELLBOARD4FLASHINGTX "TSACCELLBOARD4FLASHINGTX"
+
+/* END */
+
+/* START */
+#define TSACCELLBOARD4FLASHINGRX "TSACCELLBOARD4FLASHINGRX"
+
+/* END */
+
+/* START */
+#define TSACCELLBOARD5FLASHINGTX "TSACCELLBOARD5FLASHINGTX"
+
+/* END */
+
+/* START */
+#define TSACCELLBOARD5FLASHINGRX "TSACCELLBOARD5FLASHINGRX"
+
+/* END */
+
+/* START */
+#define TSACCELLBOARD6FLASHINGTX "TSACCELLBOARD6FLASHINGTX"
+
+/* END */
+
+/* START */
+#define TSACCELLBOARD6FLASHINGRX "TSACCELLBOARD6FLASHINGRX"
+
+/* END */
+
+/* START */
+#define STEERINGBOARDFLASHINGTX "STEERINGBOARDFLASHINGTX"
+
+/* END */
+
+/* START */
+#define STEERINGBOARDFLASHINGRX "STEERINGBOARDFLASHINGRX"
+
+/* END */
+
+/* START */
+#define ECUFSM "ECUFSM"
+
+#define ECUFSM_VEHICLESTATUS "vehiclestatus"
+#define ECUFSM_KRAKENSTATUS "krakenstatus"
+/* END */
+
+/* START */
+#define ECUVERSION "ECUVERSION"
+
+#define ECUVERSION_MAJOR "major"
+#define ECUVERSION_MINOR "minor"
+#define ECUVERSION_PATCH "patch"
+/* END */
+
+/* START */
+#define ECUVERSIONINFO "ECUVERSIONINFO"
+
+#define ECUVERSIONINFO_BUILDTIME "buildtime"
+#define ECUVERSIONINFO_COMMITHASH "commithash"
+#define ECUVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
+#define ECULIBCANVERSION "ECULIBCANVERSION"
+
+#define ECULIBCANVERSION_MAJOR "major"
+#define ECULIBCANVERSION_MINOR "minor"
+#define ECULIBCANVERSION_PATCH "patch"
+/* END */
+
+/* START */
+#define ECULIBCANVERSIONINFO "ECULIBCANVERSIONINFO"
+
+#define ECULIBCANVERSIONINFO_GENERATIONTIME "generationtime"
+#define ECULIBCANVERSIONINFO_COMMITHASH "commithash"
+#define ECULIBCANVERSIONINFO_DIRTY "dirty"
+/* END */
+
+/* START */
+#define BMSSET "BMSSET"
+
+#define BMSSET_STATUS "status"
+/* END */
+
+/* START */
+#define SHUTDOWNSTATE "SHUTDOWNSTATE"
+
+#define SHUTDOWNSTATE_VOLTAGEIN "voltagein"
+#define SHUTDOWNSTATE_VOLTAGEOUT "voltageout"
+/* END */
+
+/* START */
+#define PTT "PTT"
+
+#define PTT_STATUS "status"
+/* END */
+
+/* START */
+#define INVERTERTEMPERATURE "INVERTERTEMPERATURE"
+
+#define INVERTERTEMPERATURE_TEMPERATUREFL "temperaturefl"
+#define INVERTERTEMPERATURE_TEMPERATUREFR "temperaturefr"
+#define INVERTERTEMPERATURE_TEMPERATURERL "temperaturerl"
+#define INVERTERTEMPERATURE_TEMPERATURERR "temperaturerr"
+/* END */
+
+/* START */
+#define MOTORTEMPERATURE "MOTORTEMPERATURE"
+
+#define MOTORTEMPERATURE_TEMPERATUREFL "temperaturefl"
+#define MOTORTEMPERATURE_TEMPERATUREFR "temperaturefr"
+#define MOTORTEMPERATURE_TEMPERATURERL "temperaturerl"
+#define MOTORTEMPERATURE_TEMPERATURERR "temperaturerr"
+/* END */
+
+/* START */
+#define MOTORTORQUE "MOTORTORQUE"
+
+#define MOTORTORQUE_TORQUEFL "torquefl"
+#define MOTORTORQUE_TORQUEFR "torquefr"
+#define MOTORTORQUE_TORQUERL "torquerl"
+#define MOTORTORQUE_TORQUERR "torquerr"
+/* END */
+
+/* START */
+#define COOLINGECUSET "COOLINGECUSET"
+
+#define COOLINGECUSET_MODEAUTO "modeauto"
+#define COOLINGECUSET_FANRIGHT "fanright"
+#define COOLINGECUSET_FANLEFT "fanleft"
+#define COOLINGECUSET_PUMPRIGHT "pumpright"
+#define COOLINGECUSET_PUMPLEFT "pumpleft"
+/* END */
+
 /* START CANLIB UNKNOWN */
 #define CANLIB_UNKNOWN "CANLIB_UNKNOWN"
 /* END CANLIB UNKNOWN */
@@ -2386,18 +2441,12 @@ enum primary_types_id {
     e_primary_uint32_t,
     e_primary_uint8_t,
 
-    e_primary_dasrearfsm_status,
+    e_primary_coolingfsm_status,
+    e_primary_telemetryfsm_status,
     e_primary_pipofsm_status,
     e_primary_lvacfsm_status,
-    e_primary_steeringwheelfsm_status,
-    e_primary_coolingfsm_status,
-    e_primary_steeringfsm_status,
+    e_primary_dasrearfsm_status,
     e_primary_dasfrontfsm_status,
-    e_primary_ecufsm_vehiclestatus,
-    e_primary_ecufsm_krakenstatus,
-    e_primary_telemetryfsm_status,
-    e_primary_pedalsfsm_status,
-    e_primary_pedalsthrottle_plausibility,
     e_primary_tsacstatus_mainboardstatus,
     e_primary_tsacstatus_cellboard1status,
     e_primary_tsacstatus_cellboard2status,
@@ -2406,7 +2455,13 @@ enum primary_types_id {
     e_primary_tsacstatus_cellboard5status,
     e_primary_tsacstatus_cellboard6status,
     e_primary_tsacmainboardimd_status,
-    e_primary_tsacmainboardshutdown_imdstatus
+    e_primary_tsacmainboardshutdown_imdstatus,
+    e_primary_steeringfsm_status,
+    e_primary_steeringwheelfsm_status,
+    e_primary_pedalsfsm_status,
+    e_primary_pedalsthrottle_plausibility,
+    e_primary_ecufsm_vehiclestatus,
+    e_primary_ecufsm_krakenstatus
 };
 
 /**
@@ -2482,7 +2537,15 @@ int primary_enum_fields_from_name(const char *msg_name, const char *sgn_name, ch
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearfsm_status_enum_to_string(enum CanPrimaryDasrearfsmStatus value, char *buffer);
+int primary_coolingfsm_status_enum_to_string(enum CanPrimaryCoolingfsmStatus value, char *buffer);
+
+/*!
+ * \brief parse enum fiels to a string
+ * \param[in] enum value to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetryfsm_status_enum_to_string(enum CanPrimaryTelemetryfsmStatus value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -2506,23 +2569,7 @@ int primary_lvacfsm_status_enum_to_string(enum CanPrimaryLvacfsmStatus value, ch
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheelfsm_status_enum_to_string(enum CanPrimarySteeringwheelfsmStatus value, char *buffer);
-
-/*!
- * \brief parse enum fiels to a string
- * \param[in] enum value to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingfsm_status_enum_to_string(enum CanPrimaryCoolingfsmStatus value, char *buffer);
-
-/*!
- * \brief parse enum fiels to a string
- * \param[in] enum value to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringfsm_status_enum_to_string(enum CanPrimarySteeringfsmStatus value, char *buffer);
+int primary_dasrearfsm_status_enum_to_string(enum CanPrimaryDasrearfsmStatus value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -2531,46 +2578,6 @@ int primary_steeringfsm_status_enum_to_string(enum CanPrimarySteeringfsmStatus v
  * \return the written number of bytes, negative value on error
  */
 int primary_dasfrontfsm_status_enum_to_string(enum CanPrimaryDasfrontfsmStatus value, char *buffer);
-
-/*!
- * \brief parse enum fiels to a string
- * \param[in] enum value to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecufsm_vehiclestatus_enum_to_string(enum CanPrimaryEcufsmVehiclestatus value, char *buffer);
-
-/*!
- * \brief parse enum fiels to a string
- * \param[in] enum value to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecufsm_krakenstatus_enum_to_string(enum CanPrimaryEcufsmKrakenstatus value, char *buffer);
-
-/*!
- * \brief parse enum fiels to a string
- * \param[in] enum value to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetryfsm_status_enum_to_string(enum CanPrimaryTelemetryfsmStatus value, char *buffer);
-
-/*!
- * \brief parse enum fiels to a string
- * \param[in] enum value to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsfsm_status_enum_to_string(enum CanPrimaryPedalsfsmStatus value, char *buffer);
-
-/*!
- * \brief parse enum fiels to a string
- * \param[in] enum value to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsthrottle_plausibility_enum_to_string(enum CanPrimaryPedalsthrottlePlausibility value, char *buffer);
 
 /*!
  * \brief parse enum fiels to a string
@@ -2645,6 +2652,54 @@ int primary_tsacmainboardimd_status_enum_to_string(enum CanPrimaryTsacmainboardi
 int primary_tsacmainboardshutdown_imdstatus_enum_to_string(enum CanPrimaryTsacmainboardshutdownImdstatus value, char *buffer);
 
 /*!
+ * \brief parse enum fiels to a string
+ * \param[in] enum value to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringfsm_status_enum_to_string(enum CanPrimarySteeringfsmStatus value, char *buffer);
+
+/*!
+ * \brief parse enum fiels to a string
+ * \param[in] enum value to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelfsm_status_enum_to_string(enum CanPrimarySteeringwheelfsmStatus value, char *buffer);
+
+/*!
+ * \brief parse enum fiels to a string
+ * \param[in] enum value to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsfsm_status_enum_to_string(enum CanPrimaryPedalsfsmStatus value, char *buffer);
+
+/*!
+ * \brief parse enum fiels to a string
+ * \param[in] enum value to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsthrottle_plausibility_enum_to_string(enum CanPrimaryPedalsthrottlePlausibility value, char *buffer);
+
+/*!
+ * \brief parse enum fiels to a string
+ * \param[in] enum value to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecufsm_vehiclestatus_enum_to_string(enum CanPrimaryEcufsmVehiclestatus value, char *buffer);
+
+/*!
+ * \brief parse enum fiels to a string
+ * \param[in] enum value to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecufsm_krakenstatus_enum_to_string(enum CanPrimaryEcufsmKrakenstatus value, char *buffer);
+
+/*!
  * \brief parse message fields to a string given a message 
  * \param[in] the message to be parsed 
  * \param[out] string buffer that contains the string output
@@ -2714,7 +2769,7 @@ int primary_imuacceleration_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearfsm_to_string(struct CanPrimaryDasrearfsm message, char *buffer);
+int primary_coolingfsm_to_string(struct CanPrimaryCoolingfsm message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -2722,7 +2777,7 @@ int primary_dasrearfsm_to_string(struct CanPrimaryDasrearfsm message, char *buff
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearfsm_to_string_file(struct CanPrimaryDasrearfsm message, FILE *buffer);
+int primary_coolingfsm_to_string_file(struct CanPrimaryCoolingfsm message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -2730,7 +2785,7 @@ int primary_dasrearfsm_to_string_file(struct CanPrimaryDasrearfsm message, FILE 
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearfsm_fields(char *buffer);
+int primary_coolingfsm_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -2738,7 +2793,7 @@ int primary_dasrearfsm_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearfsm_fields_file(FILE *buffer);
+int primary_coolingfsm_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -2746,7 +2801,7 @@ int primary_dasrearfsm_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearversion_to_string(struct CanPrimaryDasrearversion message, char *buffer);
+int primary_coolingversion_to_string(struct CanPrimaryCoolingversion message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -2754,7 +2809,7 @@ int primary_dasrearversion_to_string(struct CanPrimaryDasrearversion message, ch
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearversion_to_string_file(struct CanPrimaryDasrearversion message, FILE *buffer);
+int primary_coolingversion_to_string_file(struct CanPrimaryCoolingversion message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -2762,7 +2817,7 @@ int primary_dasrearversion_to_string_file(struct CanPrimaryDasrearversion messag
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearversion_fields(char *buffer);
+int primary_coolingversion_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -2770,7 +2825,7 @@ int primary_dasrearversion_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearversion_fields_file(FILE *buffer);
+int primary_coolingversion_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -2778,7 +2833,7 @@ int primary_dasrearversion_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearversioninfo_to_string(struct CanPrimaryDasrearversioninfo message, char *buffer);
+int primary_coolingversioninfo_to_string(struct CanPrimaryCoolingversioninfo message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -2786,7 +2841,7 @@ int primary_dasrearversioninfo_to_string(struct CanPrimaryDasrearversioninfo mes
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearversioninfo_to_string_file(struct CanPrimaryDasrearversioninfo message, FILE *buffer);
+int primary_coolingversioninfo_to_string_file(struct CanPrimaryCoolingversioninfo message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -2794,7 +2849,7 @@ int primary_dasrearversioninfo_to_string_file(struct CanPrimaryDasrearversioninf
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearversioninfo_fields(char *buffer);
+int primary_coolingversioninfo_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -2802,7 +2857,7 @@ int primary_dasrearversioninfo_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearversioninfo_fields_file(FILE *buffer);
+int primary_coolingversioninfo_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -2810,7 +2865,7 @@ int primary_dasrearversioninfo_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearlibcanversion_to_string(struct CanPrimaryDasrearlibcanversion message, char *buffer);
+int primary_coolinglibcanversion_to_string(struct CanPrimaryCoolinglibcanversion message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -2818,7 +2873,7 @@ int primary_dasrearlibcanversion_to_string(struct CanPrimaryDasrearlibcanversion
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearlibcanversion_to_string_file(struct CanPrimaryDasrearlibcanversion message, FILE *buffer);
+int primary_coolinglibcanversion_to_string_file(struct CanPrimaryCoolinglibcanversion message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -2826,7 +2881,7 @@ int primary_dasrearlibcanversion_to_string_file(struct CanPrimaryDasrearlibcanve
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearlibcanversion_fields(char *buffer);
+int primary_coolinglibcanversion_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -2834,7 +2889,7 @@ int primary_dasrearlibcanversion_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearlibcanversion_fields_file(FILE *buffer);
+int primary_coolinglibcanversion_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -2842,7 +2897,7 @@ int primary_dasrearlibcanversion_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearlibcanversioninfo_to_string(struct CanPrimaryDasrearlibcanversioninfo message, char *buffer);
+int primary_coolinglibcanversioninfo_to_string(struct CanPrimaryCoolinglibcanversioninfo message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -2850,7 +2905,7 @@ int primary_dasrearlibcanversioninfo_to_string(struct CanPrimaryDasrearlibcanver
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearlibcanversioninfo_to_string_file(struct CanPrimaryDasrearlibcanversioninfo message, FILE *buffer);
+int primary_coolinglibcanversioninfo_to_string_file(struct CanPrimaryCoolinglibcanversioninfo message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -2858,7 +2913,7 @@ int primary_dasrearlibcanversioninfo_to_string_file(struct CanPrimaryDasrearlibc
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearlibcanversioninfo_fields(char *buffer);
+int primary_coolinglibcanversioninfo_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -2866,7 +2921,7 @@ int primary_dasrearlibcanversioninfo_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_dasrearlibcanversioninfo_fields_file(FILE *buffer);
+int primary_coolinglibcanversioninfo_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -2874,7 +2929,7 @@ int primary_dasrearlibcanversioninfo_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_tyretemperaturerear_to_string(struct CanPrimaryTyretemperaturerear message, char *buffer);
+int primary_coolingmotortemperature_to_string(struct CanPrimaryCoolingmotortemperature message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -2882,7 +2937,7 @@ int primary_tyretemperaturerear_to_string(struct CanPrimaryTyretemperaturerear m
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_tyretemperaturerear_to_string_file(struct CanPrimaryTyretemperaturerear message, FILE *buffer);
+int primary_coolingmotortemperature_to_string_file(struct CanPrimaryCoolingmotortemperature message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -2890,7 +2945,7 @@ int primary_tyretemperaturerear_to_string_file(struct CanPrimaryTyretemperaturer
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_tyretemperaturerear_fields(char *buffer);
+int primary_coolingmotortemperature_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -2898,7 +2953,7 @@ int primary_tyretemperaturerear_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_tyretemperaturerear_fields_file(FILE *buffer);
+int primary_coolingmotortemperature_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -2906,7 +2961,7 @@ int primary_tyretemperaturerear_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_suspensionrear_to_string(struct CanPrimarySuspensionrear message, char *buffer);
+int primary_coolingcircuittemperature_to_string(struct CanPrimaryCoolingcircuittemperature message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -2914,7 +2969,7 @@ int primary_suspensionrear_to_string(struct CanPrimarySuspensionrear message, ch
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_suspensionrear_to_string_file(struct CanPrimarySuspensionrear message, FILE *buffer);
+int primary_coolingcircuittemperature_to_string_file(struct CanPrimaryCoolingcircuittemperature message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -2922,7 +2977,7 @@ int primary_suspensionrear_to_string_file(struct CanPrimarySuspensionrear messag
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_suspensionrear_fields(char *buffer);
+int primary_coolingcircuittemperature_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -2930,7 +2985,679 @@ int primary_suspensionrear_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_suspensionrear_fields_file(FILE *buffer);
+int primary_coolingcircuittemperature_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingpowertemperature_to_string(struct CanPrimaryCoolingpowertemperature message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingpowertemperature_to_string_file(struct CanPrimaryCoolingpowertemperature message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingpowertemperature_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingpowertemperature_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingout_to_string(struct CanPrimaryCoolingout message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingout_to_string_file(struct CanPrimaryCoolingout message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingout_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingout_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetryfsm_to_string(struct CanPrimaryTelemetryfsm message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetryfsm_to_string_file(struct CanPrimaryTelemetryfsm message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetryfsm_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetryfsm_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetryversion_to_string(struct CanPrimaryTelemetryversion message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetryversion_to_string_file(struct CanPrimaryTelemetryversion message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetryversion_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetryversion_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetryversioninfo_to_string(struct CanPrimaryTelemetryversioninfo message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetryversioninfo_to_string_file(struct CanPrimaryTelemetryversioninfo message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetryversioninfo_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetryversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetrylibcanversion_to_string(struct CanPrimaryTelemetrylibcanversion message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetrylibcanversion_to_string_file(struct CanPrimaryTelemetrylibcanversion message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetrylibcanversion_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetrylibcanversion_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetrylibcanversioninfo_to_string(struct CanPrimaryTelemetrylibcanversioninfo message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetrylibcanversioninfo_to_string_file(struct CanPrimaryTelemetrylibcanversioninfo message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetrylibcanversioninfo_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_telemetrylibcanversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_estimatedvehicleposition_to_string(struct CanPrimaryEstimatedvehicleposition message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_estimatedvehicleposition_to_string_file(struct CanPrimaryEstimatedvehicleposition message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_estimatedvehicleposition_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_estimatedvehicleposition_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_estimatedvehiclevelocity_to_string(struct CanPrimaryEstimatedvehiclevelocity message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_estimatedvehiclevelocity_to_string_file(struct CanPrimaryEstimatedvehiclevelocity message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_estimatedvehiclevelocity_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_estimatedvehiclevelocity_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_currentlap_to_string(struct CanPrimaryCurrentlap message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_currentlap_to_string_file(struct CanPrimaryCurrentlap message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_currentlap_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_currentlap_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_bestlap_to_string(struct CanPrimaryBestlap message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_bestlap_to_string_file(struct CanPrimaryBestlap message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_bestlap_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_bestlap_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lastlap_to_string(struct CanPrimaryLastlap message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lastlap_to_string_file(struct CanPrimaryLastlap message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lastlap_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lastlap_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_laps_to_string(struct CanPrimaryLaps message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_laps_to_string_file(struct CanPrimaryLaps message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_laps_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_laps_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_curvilinearcoordinates_to_string(struct CanPrimaryCurvilinearcoordinates message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_curvilinearcoordinates_to_string_file(struct CanPrimaryCurvilinearcoordinates message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_curvilinearcoordinates_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_curvilinearcoordinates_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_raspberrytsacbalancingset_to_string(struct CanPrimaryRaspberrytsacbalancingset message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_raspberrytsacbalancingset_to_string_file(struct CanPrimaryRaspberrytsacbalancingset message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_raspberrytsacbalancingset_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_raspberrytsacbalancingset_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_raspberrylvacbalancingset_to_string(struct CanPrimaryRaspberrylvacbalancingset message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_raspberrylvacbalancingset_to_string_file(struct CanPrimaryRaspberrylvacbalancingset message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_raspberrylvacbalancingset_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_raspberrylvacbalancingset_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlsversion_to_string(struct CanPrimaryControlsversion message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlsversion_to_string_file(struct CanPrimaryControlsversion message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlsversion_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlsversion_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlsversioninfo_to_string(struct CanPrimaryControlsversioninfo message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlsversioninfo_to_string_file(struct CanPrimaryControlsversioninfo message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlsversioninfo_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlsversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlslibcanversion_to_string(struct CanPrimaryControlslibcanversion message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlslibcanversion_to_string_file(struct CanPrimaryControlslibcanversion message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlslibcanversion_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlslibcanversion_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlslibcanversioninfo_to_string(struct CanPrimaryControlslibcanversioninfo message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlslibcanversioninfo_to_string_file(struct CanPrimaryControlslibcanversioninfo message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlslibcanversioninfo_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlslibcanversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingraspberryset_to_string(struct CanPrimaryCoolingraspberryset message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingraspberryset_to_string_file(struct CanPrimaryCoolingraspberryset message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingraspberryset_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingraspberryset_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -3610,7 +4337,7 @@ int primary_lvactemperature_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheelfsm_to_string(struct CanPrimarySteeringwheelfsm message, char *buffer);
+int primary_dasrearfsm_to_string(struct CanPrimaryDasrearfsm message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -3618,7 +4345,7 @@ int primary_steeringwheelfsm_to_string(struct CanPrimarySteeringwheelfsm message
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheelfsm_to_string_file(struct CanPrimarySteeringwheelfsm message, FILE *buffer);
+int primary_dasrearfsm_to_string_file(struct CanPrimaryDasrearfsm message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -3626,7 +4353,7 @@ int primary_steeringwheelfsm_to_string_file(struct CanPrimarySteeringwheelfsm me
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheelfsm_fields(char *buffer);
+int primary_dasrearfsm_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -3634,7 +4361,7 @@ int primary_steeringwheelfsm_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheelfsm_fields_file(FILE *buffer);
+int primary_dasrearfsm_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -3642,7 +4369,7 @@ int primary_steeringwheelfsm_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheelversion_to_string(struct CanPrimarySteeringwheelversion message, char *buffer);
+int primary_dasrearversion_to_string(struct CanPrimaryDasrearversion message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -3650,7 +4377,7 @@ int primary_steeringwheelversion_to_string(struct CanPrimarySteeringwheelversion
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheelversion_to_string_file(struct CanPrimarySteeringwheelversion message, FILE *buffer);
+int primary_dasrearversion_to_string_file(struct CanPrimaryDasrearversion message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -3658,7 +4385,7 @@ int primary_steeringwheelversion_to_string_file(struct CanPrimarySteeringwheelve
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheelversion_fields(char *buffer);
+int primary_dasrearversion_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -3666,7 +4393,7 @@ int primary_steeringwheelversion_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheelversion_fields_file(FILE *buffer);
+int primary_dasrearversion_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -3674,7 +4401,7 @@ int primary_steeringwheelversion_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheelversioninfo_to_string(struct CanPrimarySteeringwheelversioninfo message, char *buffer);
+int primary_dasrearversioninfo_to_string(struct CanPrimaryDasrearversioninfo message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -3682,7 +4409,7 @@ int primary_steeringwheelversioninfo_to_string(struct CanPrimarySteeringwheelver
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheelversioninfo_to_string_file(struct CanPrimarySteeringwheelversioninfo message, FILE *buffer);
+int primary_dasrearversioninfo_to_string_file(struct CanPrimaryDasrearversioninfo message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -3690,7 +4417,7 @@ int primary_steeringwheelversioninfo_to_string_file(struct CanPrimarySteeringwhe
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheelversioninfo_fields(char *buffer);
+int primary_dasrearversioninfo_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -3698,7 +4425,7 @@ int primary_steeringwheelversioninfo_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheelversioninfo_fields_file(FILE *buffer);
+int primary_dasrearversioninfo_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -3706,7 +4433,7 @@ int primary_steeringwheelversioninfo_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheellibcanversion_to_string(struct CanPrimarySteeringwheellibcanversion message, char *buffer);
+int primary_dasrearlibcanversion_to_string(struct CanPrimaryDasrearlibcanversion message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -3714,7 +4441,7 @@ int primary_steeringwheellibcanversion_to_string(struct CanPrimarySteeringwheell
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheellibcanversion_to_string_file(struct CanPrimarySteeringwheellibcanversion message, FILE *buffer);
+int primary_dasrearlibcanversion_to_string_file(struct CanPrimaryDasrearlibcanversion message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -3722,7 +4449,7 @@ int primary_steeringwheellibcanversion_to_string_file(struct CanPrimarySteeringw
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheellibcanversion_fields(char *buffer);
+int primary_dasrearlibcanversion_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -3730,7 +4457,7 @@ int primary_steeringwheellibcanversion_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheellibcanversion_fields_file(FILE *buffer);
+int primary_dasrearlibcanversion_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -3738,7 +4465,7 @@ int primary_steeringwheellibcanversion_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheellibcanversioninfo_to_string(struct CanPrimarySteeringwheellibcanversioninfo message, char *buffer);
+int primary_dasrearlibcanversioninfo_to_string(struct CanPrimaryDasrearlibcanversioninfo message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -3746,7 +4473,7 @@ int primary_steeringwheellibcanversioninfo_to_string(struct CanPrimarySteeringwh
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheellibcanversioninfo_to_string_file(struct CanPrimarySteeringwheellibcanversioninfo message, FILE *buffer);
+int primary_dasrearlibcanversioninfo_to_string_file(struct CanPrimaryDasrearlibcanversioninfo message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -3754,7 +4481,7 @@ int primary_steeringwheellibcanversioninfo_to_string_file(struct CanPrimarySteer
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheellibcanversioninfo_fields(char *buffer);
+int primary_dasrearlibcanversioninfo_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -3762,7 +4489,7 @@ int primary_steeringwheellibcanversioninfo_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_steeringwheellibcanversioninfo_fields_file(FILE *buffer);
+int primary_dasrearlibcanversioninfo_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -3770,7 +4497,7 @@ int primary_steeringwheellibcanversioninfo_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_controlmapsset_to_string(struct CanPrimaryControlmapsset message, char *buffer);
+int primary_tyretemperaturerear_to_string(struct CanPrimaryTyretemperaturerear message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -3778,7 +4505,7 @@ int primary_controlmapsset_to_string(struct CanPrimaryControlmapsset message, ch
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_controlmapsset_to_string_file(struct CanPrimaryControlmapsset message, FILE *buffer);
+int primary_tyretemperaturerear_to_string_file(struct CanPrimaryTyretemperaturerear message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -3786,7 +4513,7 @@ int primary_controlmapsset_to_string_file(struct CanPrimaryControlmapsset messag
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_controlmapsset_fields(char *buffer);
+int primary_tyretemperaturerear_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -3794,7 +4521,7 @@ int primary_controlmapsset_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_controlmapsset_fields_file(FILE *buffer);
+int primary_tyretemperaturerear_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -3802,7 +4529,7 @@ int primary_controlmapsset_fields_file(FILE *buffer);
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_driveraction_to_string(struct CanPrimaryDriveraction message, char *buffer);
+int primary_suspensionrear_to_string(struct CanPrimarySuspensionrear message, char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -3810,7 +4537,7 @@ int primary_driveraction_to_string(struct CanPrimaryDriveraction message, char *
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_driveraction_to_string_file(struct CanPrimaryDriveraction message, FILE *buffer);
+int primary_suspensionrear_to_string_file(struct CanPrimarySuspensionrear message, FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -3818,7 +4545,7 @@ int primary_driveraction_to_string_file(struct CanPrimaryDriveraction message, F
  * \param[out] string buffer that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_driveraction_fields(char *buffer);
+int primary_suspensionrear_fields(char *buffer);
 
 /*!
  * \brief parse message fields to a file descriptor given a message 
@@ -3826,1639 +4553,7 @@ int primary_driveraction_fields(char *buffer);
  * \param[out] file descriptor that contains the string output
  * \return the written number of bytes, negative value on error
  */
-int primary_driveraction_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringwheelbuttonstatus_to_string(struct CanPrimarySteeringwheelbuttonstatus message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringwheelbuttonstatus_to_string_file(struct CanPrimarySteeringwheelbuttonstatus message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringwheelbuttonstatus_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringwheelbuttonstatus_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingsteeringwheelset_to_string(struct CanPrimaryCoolingsteeringwheelset message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingsteeringwheelset_to_string_file(struct CanPrimaryCoolingsteeringwheelset message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingsteeringwheelset_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingsteeringwheelset_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingfsm_to_string(struct CanPrimaryCoolingfsm message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingfsm_to_string_file(struct CanPrimaryCoolingfsm message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingfsm_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingfsm_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingversion_to_string(struct CanPrimaryCoolingversion message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingversion_to_string_file(struct CanPrimaryCoolingversion message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingversion_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingversion_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingversioninfo_to_string(struct CanPrimaryCoolingversioninfo message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingversioninfo_to_string_file(struct CanPrimaryCoolingversioninfo message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingversioninfo_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingversioninfo_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolinglibcanversion_to_string(struct CanPrimaryCoolinglibcanversion message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolinglibcanversion_to_string_file(struct CanPrimaryCoolinglibcanversion message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolinglibcanversion_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolinglibcanversion_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolinglibcanversioninfo_to_string(struct CanPrimaryCoolinglibcanversioninfo message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolinglibcanversioninfo_to_string_file(struct CanPrimaryCoolinglibcanversioninfo message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolinglibcanversioninfo_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolinglibcanversioninfo_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingmotortemperature_to_string(struct CanPrimaryCoolingmotortemperature message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingmotortemperature_to_string_file(struct CanPrimaryCoolingmotortemperature message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingmotortemperature_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingmotortemperature_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingcircuittemperature_to_string(struct CanPrimaryCoolingcircuittemperature message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingcircuittemperature_to_string_file(struct CanPrimaryCoolingcircuittemperature message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingcircuittemperature_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingcircuittemperature_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingpowertemperature_to_string(struct CanPrimaryCoolingpowertemperature message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingpowertemperature_to_string_file(struct CanPrimaryCoolingpowertemperature message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingpowertemperature_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingpowertemperature_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingout_to_string(struct CanPrimaryCoolingout message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingout_to_string_file(struct CanPrimaryCoolingout message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingout_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingout_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringfsm_to_string(struct CanPrimarySteeringfsm message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringfsm_to_string_file(struct CanPrimarySteeringfsm message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringfsm_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringfsm_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringversion_to_string(struct CanPrimarySteeringversion message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringversion_to_string_file(struct CanPrimarySteeringversion message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringversion_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringversion_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringversioninfo_to_string(struct CanPrimarySteeringversioninfo message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringversioninfo_to_string_file(struct CanPrimarySteeringversioninfo message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringversioninfo_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringversioninfo_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringlibcanversion_to_string(struct CanPrimarySteeringlibcanversion message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringlibcanversion_to_string_file(struct CanPrimarySteeringlibcanversion message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringlibcanversion_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringlibcanversion_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringlibcanversioninfo_to_string(struct CanPrimarySteeringlibcanversioninfo message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringlibcanversioninfo_to_string_file(struct CanPrimarySteeringlibcanversioninfo message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringlibcanversioninfo_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringlibcanversioninfo_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringencoder_to_string(struct CanPrimarySteeringencoder message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringencoder_to_string_file(struct CanPrimarySteeringencoder message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringencoder_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringencoder_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecuflashingtx_to_string(struct CanPrimaryEcuflashingtx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecuflashingtx_to_string_file(struct CanPrimaryEcuflashingtx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecuflashingtx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecuflashingtx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecuflashingrx_to_string(struct CanPrimaryEcuflashingrx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecuflashingrx_to_string_file(struct CanPrimaryEcuflashingrx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecuflashingrx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecuflashingrx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsflashingtx_to_string(struct CanPrimaryPedalsflashingtx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsflashingtx_to_string_file(struct CanPrimaryPedalsflashingtx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsflashingtx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsflashingtx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsflashingrx_to_string(struct CanPrimaryPedalsflashingrx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsflashingrx_to_string_file(struct CanPrimaryPedalsflashingrx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsflashingrx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsflashingrx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingflashingtx_to_string(struct CanPrimaryCoolingflashingtx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingflashingtx_to_string_file(struct CanPrimaryCoolingflashingtx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingflashingtx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingflashingtx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingflashingrx_to_string(struct CanPrimaryCoolingflashingrx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingflashingrx_to_string_file(struct CanPrimaryCoolingflashingrx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingflashingrx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingflashingrx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_lvacflashingtx_to_string(struct CanPrimaryLvacflashingtx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_lvacflashingtx_to_string_file(struct CanPrimaryLvacflashingtx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_lvacflashingtx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_lvacflashingtx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_lvacflashingrx_to_string(struct CanPrimaryLvacflashingrx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_lvacflashingrx_to_string_file(struct CanPrimaryLvacflashingrx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_lvacflashingrx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_lvacflashingrx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pipoflashingtx_to_string(struct CanPrimaryPipoflashingtx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pipoflashingtx_to_string_file(struct CanPrimaryPipoflashingtx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pipoflashingtx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pipoflashingtx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pipoflashingrx_to_string(struct CanPrimaryPipoflashingrx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pipoflashingrx_to_string_file(struct CanPrimaryPipoflashingrx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pipoflashingrx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pipoflashingrx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringwheelflashingtx_to_string(struct CanPrimarySteeringwheelflashingtx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringwheelflashingtx_to_string_file(struct CanPrimarySteeringwheelflashingtx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringwheelflashingtx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringwheelflashingtx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringwheelflashingrx_to_string(struct CanPrimarySteeringwheelflashingrx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringwheelflashingrx_to_string_file(struct CanPrimarySteeringwheelflashingrx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringwheelflashingrx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringwheelflashingrx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_batteryflashingtx_to_string(struct CanPrimaryBatteryflashingtx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_batteryflashingtx_to_string_file(struct CanPrimaryBatteryflashingtx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_batteryflashingtx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_batteryflashingtx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_batteryflashingrx_to_string(struct CanPrimaryBatteryflashingrx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_batteryflashingrx_to_string_file(struct CanPrimaryBatteryflashingrx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_batteryflashingrx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_batteryflashingrx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_dasfrontflashingtx_to_string(struct CanPrimaryDasfrontflashingtx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_dasfrontflashingtx_to_string_file(struct CanPrimaryDasfrontflashingtx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_dasfrontflashingtx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_dasfrontflashingtx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_dasfrontflashingrx_to_string(struct CanPrimaryDasfrontflashingrx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_dasfrontflashingrx_to_string_file(struct CanPrimaryDasfrontflashingrx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_dasfrontflashingrx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_dasfrontflashingrx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_dasrearflashingtx_to_string(struct CanPrimaryDasrearflashingtx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_dasrearflashingtx_to_string_file(struct CanPrimaryDasrearflashingtx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_dasrearflashingtx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_dasrearflashingtx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_dasrearflashingrx_to_string(struct CanPrimaryDasrearflashingrx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_dasrearflashingrx_to_string_file(struct CanPrimaryDasrearflashingrx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_dasrearflashingrx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_dasrearflashingrx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsacmainboardflashingtx_to_string(struct CanPrimaryTsacmainboardflashingtx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsacmainboardflashingtx_to_string_file(struct CanPrimaryTsacmainboardflashingtx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsacmainboardflashingtx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsacmainboardflashingtx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsacmainboardflashingrx_to_string(struct CanPrimaryTsacmainboardflashingrx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsacmainboardflashingrx_to_string_file(struct CanPrimaryTsacmainboardflashingrx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsacmainboardflashingrx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsacmainboardflashingrx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard1flashingtx_to_string(struct CanPrimaryTsaccellboard1flashingtx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard1flashingtx_to_string_file(struct CanPrimaryTsaccellboard1flashingtx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard1flashingtx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard1flashingtx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard1flashingrx_to_string(struct CanPrimaryTsaccellboard1flashingrx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard1flashingrx_to_string_file(struct CanPrimaryTsaccellboard1flashingrx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard1flashingrx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard1flashingrx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard2flashingtx_to_string(struct CanPrimaryTsaccellboard2flashingtx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard2flashingtx_to_string_file(struct CanPrimaryTsaccellboard2flashingtx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard2flashingtx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard2flashingtx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard2flashingrx_to_string(struct CanPrimaryTsaccellboard2flashingrx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard2flashingrx_to_string_file(struct CanPrimaryTsaccellboard2flashingrx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard2flashingrx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard2flashingrx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard3flashingtx_to_string(struct CanPrimaryTsaccellboard3flashingtx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard3flashingtx_to_string_file(struct CanPrimaryTsaccellboard3flashingtx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard3flashingtx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard3flashingtx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard3flashingrx_to_string(struct CanPrimaryTsaccellboard3flashingrx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard3flashingrx_to_string_file(struct CanPrimaryTsaccellboard3flashingrx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard3flashingrx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard3flashingrx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard4flashingtx_to_string(struct CanPrimaryTsaccellboard4flashingtx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard4flashingtx_to_string_file(struct CanPrimaryTsaccellboard4flashingtx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard4flashingtx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard4flashingtx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard4flashingrx_to_string(struct CanPrimaryTsaccellboard4flashingrx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard4flashingrx_to_string_file(struct CanPrimaryTsaccellboard4flashingrx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard4flashingrx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard4flashingrx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard5flashingtx_to_string(struct CanPrimaryTsaccellboard5flashingtx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard5flashingtx_to_string_file(struct CanPrimaryTsaccellboard5flashingtx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard5flashingtx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard5flashingtx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard5flashingrx_to_string(struct CanPrimaryTsaccellboard5flashingrx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard5flashingrx_to_string_file(struct CanPrimaryTsaccellboard5flashingrx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard5flashingrx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard5flashingrx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard6flashingtx_to_string(struct CanPrimaryTsaccellboard6flashingtx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard6flashingtx_to_string_file(struct CanPrimaryTsaccellboard6flashingtx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard6flashingtx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard6flashingtx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard6flashingrx_to_string(struct CanPrimaryTsaccellboard6flashingrx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard6flashingrx_to_string_file(struct CanPrimaryTsaccellboard6flashingrx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard6flashingrx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_tsaccellboard6flashingrx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringboardflashingtx_to_string(struct CanPrimarySteeringboardflashingtx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringboardflashingtx_to_string_file(struct CanPrimarySteeringboardflashingtx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringboardflashingtx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringboardflashingtx_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringboardflashingrx_to_string(struct CanPrimarySteeringboardflashingrx message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringboardflashingrx_to_string_file(struct CanPrimarySteeringboardflashingrx message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringboardflashingrx_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_steeringboardflashingrx_fields_file(FILE *buffer);
+int primary_suspensionrear_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -5715,1254 +4810,6 @@ int primary_dasshutdown_fields(char *buffer);
  * \return the written number of bytes, negative value on error
  */
 int primary_dasshutdown_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecufsm_to_string(struct CanPrimaryEcufsm message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecufsm_to_string_file(struct CanPrimaryEcufsm message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecufsm_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecufsm_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecuversion_to_string(struct CanPrimaryEcuversion message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecuversion_to_string_file(struct CanPrimaryEcuversion message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecuversion_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecuversion_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecuversioninfo_to_string(struct CanPrimaryEcuversioninfo message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecuversioninfo_to_string_file(struct CanPrimaryEcuversioninfo message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecuversioninfo_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ecuversioninfo_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_eculibcanversion_to_string(struct CanPrimaryEculibcanversion message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_eculibcanversion_to_string_file(struct CanPrimaryEculibcanversion message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_eculibcanversion_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_eculibcanversion_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_eculibcanversioninfo_to_string(struct CanPrimaryEculibcanversioninfo message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_eculibcanversioninfo_to_string_file(struct CanPrimaryEculibcanversioninfo message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_eculibcanversioninfo_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_eculibcanversioninfo_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_bmsset_to_string(struct CanPrimaryBmsset message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_bmsset_to_string_file(struct CanPrimaryBmsset message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_bmsset_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_bmsset_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_shutdownstate_to_string(struct CanPrimaryShutdownstate message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_shutdownstate_to_string_file(struct CanPrimaryShutdownstate message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_shutdownstate_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_shutdownstate_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ptt_to_string(struct CanPrimaryPtt message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ptt_to_string_file(struct CanPrimaryPtt message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ptt_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_ptt_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_invertertemperature_to_string(struct CanPrimaryInvertertemperature message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_invertertemperature_to_string_file(struct CanPrimaryInvertertemperature message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_invertertemperature_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_invertertemperature_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_motortemperature_to_string(struct CanPrimaryMotortemperature message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_motortemperature_to_string_file(struct CanPrimaryMotortemperature message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_motortemperature_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_motortemperature_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_motortorque_to_string(struct CanPrimaryMotortorque message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_motortorque_to_string_file(struct CanPrimaryMotortorque message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_motortorque_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_motortorque_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingecuset_to_string(struct CanPrimaryCoolingecuset message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingecuset_to_string_file(struct CanPrimaryCoolingecuset message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingecuset_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingecuset_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetryfsm_to_string(struct CanPrimaryTelemetryfsm message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetryfsm_to_string_file(struct CanPrimaryTelemetryfsm message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetryfsm_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetryfsm_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetryversion_to_string(struct CanPrimaryTelemetryversion message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetryversion_to_string_file(struct CanPrimaryTelemetryversion message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetryversion_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetryversion_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetryversioninfo_to_string(struct CanPrimaryTelemetryversioninfo message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetryversioninfo_to_string_file(struct CanPrimaryTelemetryversioninfo message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetryversioninfo_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetryversioninfo_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetrylibcanversion_to_string(struct CanPrimaryTelemetrylibcanversion message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetrylibcanversion_to_string_file(struct CanPrimaryTelemetrylibcanversion message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetrylibcanversion_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetrylibcanversion_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetrylibcanversioninfo_to_string(struct CanPrimaryTelemetrylibcanversioninfo message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetrylibcanversioninfo_to_string_file(struct CanPrimaryTelemetrylibcanversioninfo message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetrylibcanversioninfo_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_telemetrylibcanversioninfo_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_estimatedvehicleposition_to_string(struct CanPrimaryEstimatedvehicleposition message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_estimatedvehicleposition_to_string_file(struct CanPrimaryEstimatedvehicleposition message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_estimatedvehicleposition_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_estimatedvehicleposition_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_estimatedvehiclevelocity_to_string(struct CanPrimaryEstimatedvehiclevelocity message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_estimatedvehiclevelocity_to_string_file(struct CanPrimaryEstimatedvehiclevelocity message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_estimatedvehiclevelocity_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_estimatedvehiclevelocity_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_currentlap_to_string(struct CanPrimaryCurrentlap message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_currentlap_to_string_file(struct CanPrimaryCurrentlap message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_currentlap_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_currentlap_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_bestlap_to_string(struct CanPrimaryBestlap message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_bestlap_to_string_file(struct CanPrimaryBestlap message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_bestlap_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_bestlap_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_lastlap_to_string(struct CanPrimaryLastlap message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_lastlap_to_string_file(struct CanPrimaryLastlap message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_lastlap_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_lastlap_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_laps_to_string(struct CanPrimaryLaps message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_laps_to_string_file(struct CanPrimaryLaps message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_laps_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_laps_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_curvilinearcoordinates_to_string(struct CanPrimaryCurvilinearcoordinates message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_curvilinearcoordinates_to_string_file(struct CanPrimaryCurvilinearcoordinates message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_curvilinearcoordinates_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_curvilinearcoordinates_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_raspberrytsacbalancingset_to_string(struct CanPrimaryRaspberrytsacbalancingset message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_raspberrytsacbalancingset_to_string_file(struct CanPrimaryRaspberrytsacbalancingset message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_raspberrytsacbalancingset_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_raspberrytsacbalancingset_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_raspberrylvacbalancingset_to_string(struct CanPrimaryRaspberrylvacbalancingset message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_raspberrylvacbalancingset_to_string_file(struct CanPrimaryRaspberrylvacbalancingset message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_raspberrylvacbalancingset_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_raspberrylvacbalancingset_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_controlsversion_to_string(struct CanPrimaryControlsversion message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_controlsversion_to_string_file(struct CanPrimaryControlsversion message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_controlsversion_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_controlsversion_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_controlsversioninfo_to_string(struct CanPrimaryControlsversioninfo message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_controlsversioninfo_to_string_file(struct CanPrimaryControlsversioninfo message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_controlsversioninfo_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_controlsversioninfo_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_controlslibcanversion_to_string(struct CanPrimaryControlslibcanversion message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_controlslibcanversion_to_string_file(struct CanPrimaryControlslibcanversion message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_controlslibcanversion_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_controlslibcanversion_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_controlslibcanversioninfo_to_string(struct CanPrimaryControlslibcanversioninfo message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_controlslibcanversioninfo_to_string_file(struct CanPrimaryControlslibcanversioninfo message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_controlslibcanversioninfo_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_controlslibcanversioninfo_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingraspberryset_to_string(struct CanPrimaryCoolingraspberryset message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingraspberryset_to_string_file(struct CanPrimaryCoolingraspberryset message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingraspberryset_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_coolingraspberryset_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsfsm_to_string(struct CanPrimaryPedalsfsm message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsfsm_to_string_file(struct CanPrimaryPedalsfsm message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsfsm_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsfsm_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsversion_to_string(struct CanPrimaryPedalsversion message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsversion_to_string_file(struct CanPrimaryPedalsversion message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsversion_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsversion_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsversioninfo_to_string(struct CanPrimaryPedalsversioninfo message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsversioninfo_to_string_file(struct CanPrimaryPedalsversioninfo message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsversioninfo_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsversioninfo_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalslibcanversion_to_string(struct CanPrimaryPedalslibcanversion message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalslibcanversion_to_string_file(struct CanPrimaryPedalslibcanversion message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalslibcanversion_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalslibcanversion_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalslibcanversioninfo_to_string(struct CanPrimaryPedalslibcanversioninfo message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalslibcanversioninfo_to_string_file(struct CanPrimaryPedalslibcanversioninfo message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalslibcanversioninfo_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalslibcanversioninfo_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsthrottle_to_string(struct CanPrimaryPedalsthrottle message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsthrottle_to_string_file(struct CanPrimaryPedalsthrottle message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsthrottle_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsthrottle_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsbrake_to_string(struct CanPrimaryPedalsbrake message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsbrake_to_string_file(struct CanPrimaryPedalsbrake message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsbrake_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_pedalsbrake_fields_file(FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_brakesebs_to_string(struct CanPrimaryBrakesebs message, char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_brakesebs_to_string_file(struct CanPrimaryBrakesebs message, FILE *buffer);
-
-/*!
- * \brief parse message fields to a string given a message 
- * \param[in] the message to be parsed 
- * \param[out] string buffer that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_brakesebs_fields(char *buffer);
-
-/*!
- * \brief parse message fields to a file descriptor given a message 
- * \param[in] the message to be parsed 
- * \param[out] file descriptor that contains the string output
- * \return the written number of bytes, negative value on error
- */
-int primary_brakesebs_fields_file(FILE *buffer);
 
 /*!
  * \brief parse message fields to a string given a message 
@@ -9139,6 +6986,2566 @@ int primary_tsaccellboarderrorc_fields(char *buffer);
  * \return the written number of bytes, negative value on error
  */
 int primary_tsaccellboarderrorc_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringfsm_to_string(struct CanPrimarySteeringfsm message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringfsm_to_string_file(struct CanPrimarySteeringfsm message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringfsm_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringfsm_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringversion_to_string(struct CanPrimarySteeringversion message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringversion_to_string_file(struct CanPrimarySteeringversion message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringversion_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringversion_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringversioninfo_to_string(struct CanPrimarySteeringversioninfo message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringversioninfo_to_string_file(struct CanPrimarySteeringversioninfo message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringversioninfo_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringlibcanversion_to_string(struct CanPrimarySteeringlibcanversion message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringlibcanversion_to_string_file(struct CanPrimarySteeringlibcanversion message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringlibcanversion_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringlibcanversion_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringlibcanversioninfo_to_string(struct CanPrimarySteeringlibcanversioninfo message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringlibcanversioninfo_to_string_file(struct CanPrimarySteeringlibcanversioninfo message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringlibcanversioninfo_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringlibcanversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringencoder_to_string(struct CanPrimarySteeringencoder message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringencoder_to_string_file(struct CanPrimarySteeringencoder message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringencoder_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringencoder_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger256_to_string(struct CanPrimaryCharger256 message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger256_to_string_file(struct CanPrimaryCharger256 message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger256_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger256_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger272_to_string(struct CanPrimaryCharger272 message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger272_to_string_file(struct CanPrimaryCharger272 message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger272_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger272_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger288_to_string(struct CanPrimaryCharger288 message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger288_to_string_file(struct CanPrimaryCharger288 message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger288_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger288_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger304_to_string(struct CanPrimaryCharger304 message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger304_to_string_file(struct CanPrimaryCharger304 message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger304_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger304_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger320_to_string(struct CanPrimaryCharger320 message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger320_to_string_file(struct CanPrimaryCharger320 message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger320_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger320_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger344_to_string(struct CanPrimaryCharger344 message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger344_to_string_file(struct CanPrimaryCharger344 message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger344_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger344_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger352_to_string(struct CanPrimaryCharger352 message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger352_to_string_file(struct CanPrimaryCharger352 message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger352_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger352_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger368_to_string(struct CanPrimaryCharger368 message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger368_to_string_file(struct CanPrimaryCharger368 message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger368_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger368_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger416_to_string(struct CanPrimaryCharger416 message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger416_to_string_file(struct CanPrimaryCharger416 message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger416_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger416_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger432_to_string(struct CanPrimaryCharger432 message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger432_to_string_file(struct CanPrimaryCharger432 message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger432_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger432_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger448_to_string(struct CanPrimaryCharger448 message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger448_to_string_file(struct CanPrimaryCharger448 message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger448_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_charger448_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelfsm_to_string(struct CanPrimarySteeringwheelfsm message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelfsm_to_string_file(struct CanPrimarySteeringwheelfsm message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelfsm_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelfsm_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelversion_to_string(struct CanPrimarySteeringwheelversion message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelversion_to_string_file(struct CanPrimarySteeringwheelversion message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelversion_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelversion_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelversioninfo_to_string(struct CanPrimarySteeringwheelversioninfo message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelversioninfo_to_string_file(struct CanPrimarySteeringwheelversioninfo message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelversioninfo_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheellibcanversion_to_string(struct CanPrimarySteeringwheellibcanversion message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheellibcanversion_to_string_file(struct CanPrimarySteeringwheellibcanversion message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheellibcanversion_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheellibcanversion_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheellibcanversioninfo_to_string(struct CanPrimarySteeringwheellibcanversioninfo message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheellibcanversioninfo_to_string_file(struct CanPrimarySteeringwheellibcanversioninfo message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheellibcanversioninfo_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheellibcanversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlmapsset_to_string(struct CanPrimaryControlmapsset message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlmapsset_to_string_file(struct CanPrimaryControlmapsset message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlmapsset_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_controlmapsset_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_driveraction_to_string(struct CanPrimaryDriveraction message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_driveraction_to_string_file(struct CanPrimaryDriveraction message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_driveraction_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_driveraction_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelbuttonstatus_to_string(struct CanPrimarySteeringwheelbuttonstatus message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelbuttonstatus_to_string_file(struct CanPrimarySteeringwheelbuttonstatus message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelbuttonstatus_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelbuttonstatus_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingsteeringwheelset_to_string(struct CanPrimaryCoolingsteeringwheelset message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingsteeringwheelset_to_string_file(struct CanPrimaryCoolingsteeringwheelset message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingsteeringwheelset_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingsteeringwheelset_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsfsm_to_string(struct CanPrimaryPedalsfsm message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsfsm_to_string_file(struct CanPrimaryPedalsfsm message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsfsm_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsfsm_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsversion_to_string(struct CanPrimaryPedalsversion message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsversion_to_string_file(struct CanPrimaryPedalsversion message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsversion_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsversion_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsversioninfo_to_string(struct CanPrimaryPedalsversioninfo message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsversioninfo_to_string_file(struct CanPrimaryPedalsversioninfo message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsversioninfo_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalslibcanversion_to_string(struct CanPrimaryPedalslibcanversion message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalslibcanversion_to_string_file(struct CanPrimaryPedalslibcanversion message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalslibcanversion_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalslibcanversion_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalslibcanversioninfo_to_string(struct CanPrimaryPedalslibcanversioninfo message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalslibcanversioninfo_to_string_file(struct CanPrimaryPedalslibcanversioninfo message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalslibcanversioninfo_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalslibcanversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsthrottle_to_string(struct CanPrimaryPedalsthrottle message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsthrottle_to_string_file(struct CanPrimaryPedalsthrottle message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsthrottle_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsthrottle_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsbrake_to_string(struct CanPrimaryPedalsbrake message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsbrake_to_string_file(struct CanPrimaryPedalsbrake message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsbrake_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsbrake_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_brakesebs_to_string(struct CanPrimaryBrakesebs message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_brakesebs_to_string_file(struct CanPrimaryBrakesebs message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_brakesebs_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_brakesebs_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecuflashingtx_to_string(struct CanPrimaryEcuflashingtx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecuflashingtx_to_string_file(struct CanPrimaryEcuflashingtx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecuflashingtx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecuflashingtx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecuflashingrx_to_string(struct CanPrimaryEcuflashingrx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecuflashingrx_to_string_file(struct CanPrimaryEcuflashingrx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecuflashingrx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecuflashingrx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsflashingtx_to_string(struct CanPrimaryPedalsflashingtx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsflashingtx_to_string_file(struct CanPrimaryPedalsflashingtx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsflashingtx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsflashingtx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsflashingrx_to_string(struct CanPrimaryPedalsflashingrx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsflashingrx_to_string_file(struct CanPrimaryPedalsflashingrx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsflashingrx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pedalsflashingrx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingflashingtx_to_string(struct CanPrimaryCoolingflashingtx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingflashingtx_to_string_file(struct CanPrimaryCoolingflashingtx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingflashingtx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingflashingtx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingflashingrx_to_string(struct CanPrimaryCoolingflashingrx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingflashingrx_to_string_file(struct CanPrimaryCoolingflashingrx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingflashingrx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingflashingrx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lvacflashingtx_to_string(struct CanPrimaryLvacflashingtx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lvacflashingtx_to_string_file(struct CanPrimaryLvacflashingtx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lvacflashingtx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lvacflashingtx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lvacflashingrx_to_string(struct CanPrimaryLvacflashingrx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lvacflashingrx_to_string_file(struct CanPrimaryLvacflashingrx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lvacflashingrx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_lvacflashingrx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pipoflashingtx_to_string(struct CanPrimaryPipoflashingtx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pipoflashingtx_to_string_file(struct CanPrimaryPipoflashingtx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pipoflashingtx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pipoflashingtx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pipoflashingrx_to_string(struct CanPrimaryPipoflashingrx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pipoflashingrx_to_string_file(struct CanPrimaryPipoflashingrx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pipoflashingrx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_pipoflashingrx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelflashingtx_to_string(struct CanPrimarySteeringwheelflashingtx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelflashingtx_to_string_file(struct CanPrimarySteeringwheelflashingtx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelflashingtx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelflashingtx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelflashingrx_to_string(struct CanPrimarySteeringwheelflashingrx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelflashingrx_to_string_file(struct CanPrimarySteeringwheelflashingrx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelflashingrx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringwheelflashingrx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_batteryflashingtx_to_string(struct CanPrimaryBatteryflashingtx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_batteryflashingtx_to_string_file(struct CanPrimaryBatteryflashingtx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_batteryflashingtx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_batteryflashingtx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_batteryflashingrx_to_string(struct CanPrimaryBatteryflashingrx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_batteryflashingrx_to_string_file(struct CanPrimaryBatteryflashingrx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_batteryflashingrx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_batteryflashingrx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_dasfrontflashingtx_to_string(struct CanPrimaryDasfrontflashingtx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_dasfrontflashingtx_to_string_file(struct CanPrimaryDasfrontflashingtx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_dasfrontflashingtx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_dasfrontflashingtx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_dasfrontflashingrx_to_string(struct CanPrimaryDasfrontflashingrx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_dasfrontflashingrx_to_string_file(struct CanPrimaryDasfrontflashingrx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_dasfrontflashingrx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_dasfrontflashingrx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_dasrearflashingtx_to_string(struct CanPrimaryDasrearflashingtx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_dasrearflashingtx_to_string_file(struct CanPrimaryDasrearflashingtx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_dasrearflashingtx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_dasrearflashingtx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_dasrearflashingrx_to_string(struct CanPrimaryDasrearflashingrx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_dasrearflashingrx_to_string_file(struct CanPrimaryDasrearflashingrx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_dasrearflashingrx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_dasrearflashingrx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsacmainboardflashingtx_to_string(struct CanPrimaryTsacmainboardflashingtx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsacmainboardflashingtx_to_string_file(struct CanPrimaryTsacmainboardflashingtx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsacmainboardflashingtx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsacmainboardflashingtx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsacmainboardflashingrx_to_string(struct CanPrimaryTsacmainboardflashingrx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsacmainboardflashingrx_to_string_file(struct CanPrimaryTsacmainboardflashingrx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsacmainboardflashingrx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsacmainboardflashingrx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard1flashingtx_to_string(struct CanPrimaryTsaccellboard1flashingtx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard1flashingtx_to_string_file(struct CanPrimaryTsaccellboard1flashingtx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard1flashingtx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard1flashingtx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard1flashingrx_to_string(struct CanPrimaryTsaccellboard1flashingrx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard1flashingrx_to_string_file(struct CanPrimaryTsaccellboard1flashingrx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard1flashingrx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard1flashingrx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard2flashingtx_to_string(struct CanPrimaryTsaccellboard2flashingtx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard2flashingtx_to_string_file(struct CanPrimaryTsaccellboard2flashingtx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard2flashingtx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard2flashingtx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard2flashingrx_to_string(struct CanPrimaryTsaccellboard2flashingrx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard2flashingrx_to_string_file(struct CanPrimaryTsaccellboard2flashingrx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard2flashingrx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard2flashingrx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard3flashingtx_to_string(struct CanPrimaryTsaccellboard3flashingtx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard3flashingtx_to_string_file(struct CanPrimaryTsaccellboard3flashingtx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard3flashingtx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard3flashingtx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard3flashingrx_to_string(struct CanPrimaryTsaccellboard3flashingrx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard3flashingrx_to_string_file(struct CanPrimaryTsaccellboard3flashingrx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard3flashingrx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard3flashingrx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard4flashingtx_to_string(struct CanPrimaryTsaccellboard4flashingtx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard4flashingtx_to_string_file(struct CanPrimaryTsaccellboard4flashingtx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard4flashingtx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard4flashingtx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard4flashingrx_to_string(struct CanPrimaryTsaccellboard4flashingrx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard4flashingrx_to_string_file(struct CanPrimaryTsaccellboard4flashingrx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard4flashingrx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard4flashingrx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard5flashingtx_to_string(struct CanPrimaryTsaccellboard5flashingtx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard5flashingtx_to_string_file(struct CanPrimaryTsaccellboard5flashingtx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard5flashingtx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard5flashingtx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard5flashingrx_to_string(struct CanPrimaryTsaccellboard5flashingrx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard5flashingrx_to_string_file(struct CanPrimaryTsaccellboard5flashingrx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard5flashingrx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard5flashingrx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard6flashingtx_to_string(struct CanPrimaryTsaccellboard6flashingtx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard6flashingtx_to_string_file(struct CanPrimaryTsaccellboard6flashingtx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard6flashingtx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard6flashingtx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard6flashingrx_to_string(struct CanPrimaryTsaccellboard6flashingrx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard6flashingrx_to_string_file(struct CanPrimaryTsaccellboard6flashingrx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard6flashingrx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_tsaccellboard6flashingrx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringboardflashingtx_to_string(struct CanPrimarySteeringboardflashingtx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringboardflashingtx_to_string_file(struct CanPrimarySteeringboardflashingtx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringboardflashingtx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringboardflashingtx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringboardflashingrx_to_string(struct CanPrimarySteeringboardflashingrx message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringboardflashingrx_to_string_file(struct CanPrimarySteeringboardflashingrx message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringboardflashingrx_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_steeringboardflashingrx_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecufsm_to_string(struct CanPrimaryEcufsm message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecufsm_to_string_file(struct CanPrimaryEcufsm message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecufsm_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecufsm_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecuversion_to_string(struct CanPrimaryEcuversion message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecuversion_to_string_file(struct CanPrimaryEcuversion message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecuversion_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecuversion_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecuversioninfo_to_string(struct CanPrimaryEcuversioninfo message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecuversioninfo_to_string_file(struct CanPrimaryEcuversioninfo message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecuversioninfo_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ecuversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_eculibcanversion_to_string(struct CanPrimaryEculibcanversion message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_eculibcanversion_to_string_file(struct CanPrimaryEculibcanversion message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_eculibcanversion_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_eculibcanversion_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_eculibcanversioninfo_to_string(struct CanPrimaryEculibcanversioninfo message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_eculibcanversioninfo_to_string_file(struct CanPrimaryEculibcanversioninfo message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_eculibcanversioninfo_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_eculibcanversioninfo_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_bmsset_to_string(struct CanPrimaryBmsset message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_bmsset_to_string_file(struct CanPrimaryBmsset message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_bmsset_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_bmsset_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_shutdownstate_to_string(struct CanPrimaryShutdownstate message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_shutdownstate_to_string_file(struct CanPrimaryShutdownstate message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_shutdownstate_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_shutdownstate_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ptt_to_string(struct CanPrimaryPtt message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ptt_to_string_file(struct CanPrimaryPtt message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ptt_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_ptt_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_invertertemperature_to_string(struct CanPrimaryInvertertemperature message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_invertertemperature_to_string_file(struct CanPrimaryInvertertemperature message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_invertertemperature_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_invertertemperature_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_motortemperature_to_string(struct CanPrimaryMotortemperature message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_motortemperature_to_string_file(struct CanPrimaryMotortemperature message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_motortemperature_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_motortemperature_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_motortorque_to_string(struct CanPrimaryMotortorque message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_motortorque_to_string_file(struct CanPrimaryMotortorque message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_motortorque_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_motortorque_fields_file(FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingecuset_to_string(struct CanPrimaryCoolingecuset message, char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingecuset_to_string_file(struct CanPrimaryCoolingecuset message, FILE *buffer);
+
+/*!
+ * \brief parse message fields to a string given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] string buffer that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingecuset_fields(char *buffer);
+
+/*!
+ * \brief parse message fields to a file descriptor given a message 
+ * \param[in] the message to be parsed 
+ * \param[out] file descriptor that contains the string output
+ * \return the written number of bytes, negative value on error
+ */
+int primary_coolingecuset_fields_file(FILE *buffer);
 
 /*!
  * \brief put signal names of messages in a string given a specific message id 

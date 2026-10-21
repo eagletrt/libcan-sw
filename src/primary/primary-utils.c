@@ -20,57 +20,221 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[2], string_size, IMUACCELERATION_Z);
             snprintf(v[3], string_size, IMUACCELERATION_TEMPERATURE);
             return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
             if (fields_size < 1)
                 return 1;
 
-            snprintf(v[0], string_size, DASREARFSM_STATUS);
+            snprintf(v[0], string_size, COOLINGFSM_STATUS);
             return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
             if (fields_size < 3)
                 return 1;
 
-            snprintf(v[0], string_size, DASREARVERSION_MAJOR);
-            snprintf(v[1], string_size, DASREARVERSION_MINOR);
-            snprintf(v[2], string_size, DASREARVERSION_PATCH);
+            snprintf(v[0], string_size, COOLINGVERSION_MAJOR);
+            snprintf(v[1], string_size, COOLINGVERSION_MINOR);
+            snprintf(v[2], string_size, COOLINGVERSION_PATCH);
             return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
             if (fields_size < 3)
                 return 1;
 
-            snprintf(v[0], string_size, DASREARVERSIONINFO_BUILDTIME);
-            snprintf(v[1], string_size, DASREARVERSIONINFO_COMMITHASH);
-            snprintf(v[2], string_size, DASREARVERSIONINFO_DIRTY);
+            snprintf(v[0], string_size, COOLINGVERSIONINFO_BUILDTIME);
+            snprintf(v[1], string_size, COOLINGVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, COOLINGVERSIONINFO_DIRTY);
             return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
             if (fields_size < 3)
                 return 1;
 
-            snprintf(v[0], string_size, DASREARLIBCANVERSION_MAJOR);
-            snprintf(v[1], string_size, DASREARLIBCANVERSION_MINOR);
-            snprintf(v[2], string_size, DASREARLIBCANVERSION_PATCH);
+            snprintf(v[0], string_size, COOLINGLIBCANVERSION_MAJOR);
+            snprintf(v[1], string_size, COOLINGLIBCANVERSION_MINOR);
+            snprintf(v[2], string_size, COOLINGLIBCANVERSION_PATCH);
             return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
             if (fields_size < 3)
                 return 1;
 
-            snprintf(v[0], string_size, DASREARLIBCANVERSIONINFO_GENERATIONTIME);
-            snprintf(v[1], string_size, DASREARLIBCANVERSIONINFO_COMMITHASH);
-            snprintf(v[2], string_size, DASREARLIBCANVERSIONINFO_DIRTY);
+            snprintf(v[0], string_size, COOLINGLIBCANVERSIONINFO_GENERATIONTIME);
+            snprintf(v[1], string_size, COOLINGLIBCANVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, COOLINGLIBCANVERSIONINFO_DIRTY);
             return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
+            if (fields_size < 4)
+                return 1;
+
+            snprintf(v[0], string_size, COOLINGMOTORTEMPERATURE_FRONTLEFT);
+            snprintf(v[1], string_size, COOLINGMOTORTEMPERATURE_FRONTRIGHT);
+            snprintf(v[2], string_size, COOLINGMOTORTEMPERATURE_REARLEFT);
+            snprintf(v[3], string_size, COOLINGMOTORTEMPERATURE_REARRIGHT);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
+            if (fields_size < 4)
+                return 1;
+
+            snprintf(v[0], string_size, COOLINGCIRCUITTEMPERATURE_RADIATORLEFT);
+            snprintf(v[1], string_size, COOLINGCIRCUITTEMPERATURE_RADIATORRIGHT);
+            snprintf(v[2], string_size, COOLINGCIRCUITTEMPERATURE_PUMPLEFT);
+            snprintf(v[3], string_size, COOLINGCIRCUITTEMPERATURE_PUMPRIGHT);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, COOLINGPOWERTEMPERATURE_TSACIN);
+            snprintf(v[1], string_size, COOLINGPOWERTEMPERATURE_TSACOUT);
+            snprintf(v[2], string_size, COOLINGPOWERTEMPERATURE_INVERTERSOUT);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
+            if (fields_size < 4)
+                return 1;
+
+            snprintf(v[0], string_size, COOLINGOUT_PUMPLEFT);
+            snprintf(v[1], string_size, COOLINGOUT_PUMPRIGHT);
+            snprintf(v[2], string_size, COOLINGOUT_FANLEFT);
+            snprintf(v[3], string_size, COOLINGOUT_FANRIGHT);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
+            if (fields_size < 1)
+                return 1;
+
+            snprintf(v[0], string_size, TELEMETRYFSM_STATUS);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, TELEMETRYVERSION_MAJOR);
+            snprintf(v[1], string_size, TELEMETRYVERSION_MINOR);
+            snprintf(v[2], string_size, TELEMETRYVERSION_PATCH);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, TELEMETRYVERSIONINFO_BUILDTIME);
+            snprintf(v[1], string_size, TELEMETRYVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, TELEMETRYVERSIONINFO_DIRTY);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, TELEMETRYLIBCANVERSION_MAJOR);
+            snprintf(v[1], string_size, TELEMETRYLIBCANVERSION_MINOR);
+            snprintf(v[2], string_size, TELEMETRYLIBCANVERSION_PATCH);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, TELEMETRYLIBCANVERSIONINFO_GENERATIONTIME);
+            snprintf(v[1], string_size, TELEMETRYLIBCANVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, TELEMETRYLIBCANVERSIONINFO_DIRTY);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, ESTIMATEDVEHICLEPOSITION_X);
+            snprintf(v[1], string_size, ESTIMATEDVEHICLEPOSITION_Y);
+            snprintf(v[2], string_size, ESTIMATEDVEHICLEPOSITION_PSI);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY:
             if (fields_size < 2)
                 return 1;
 
-            snprintf(v[0], string_size, TYRETEMPERATUREREAR_REARRIGHT);
-            snprintf(v[1], string_size, TYRETEMPERATUREREAR_REARLEFT);
+            snprintf(v[0], string_size, ESTIMATEDVEHICLEVELOCITY_U);
+            snprintf(v[1], string_size, ESTIMATEDVEHICLEVELOCITY_V);
             return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP:
             if (fields_size < 2)
                 return 1;
 
-            snprintf(v[0], string_size, SUSPENSIONREAR_HEAVE);
-            snprintf(v[1], string_size, SUSPENSIONREAR_ROLL);
+            snprintf(v[0], string_size, CURRENTLAP_NUMBER);
+            snprintf(v[1], string_size, CURRENTLAP_DELTABESTLAP);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP:
+            if (fields_size < 2)
+                return 1;
+
+            snprintf(v[0], string_size, BESTLAP_NUMBER);
+            snprintf(v[1], string_size, BESTLAP_TIME);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP:
+            if (fields_size < 1)
+                return 1;
+
+            snprintf(v[0], string_size, LASTLAP_TIME);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
+            if (fields_size < 2)
+                return 1;
+
+            snprintf(v[0], string_size, LAPS_TOTALNUMBER);
+            snprintf(v[1], string_size, LAPS_TOTALTIME);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
+            if (fields_size < 2)
+                return 1;
+
+            snprintf(v[0], string_size, CURVILINEARCOORDINATES_S);
+            snprintf(v[1], string_size, CURVILINEARCOORDINATES_N);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
+            if (fields_size < 2)
+                return 1;
+
+            snprintf(v[0], string_size, RASPBERRYTSACBALANCINGSET_START);
+            snprintf(v[1], string_size, RASPBERRYTSACBALANCINGSET_THRESHOLD);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
+            if (fields_size < 2)
+                return 1;
+
+            snprintf(v[0], string_size, RASPBERRYLVACBALANCINGSET_START);
+            snprintf(v[1], string_size, RASPBERRYLVACBALANCINGSET_THRESHOLD);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, CONTROLSVERSION_MAJOR);
+            snprintf(v[1], string_size, CONTROLSVERSION_MINOR);
+            snprintf(v[2], string_size, CONTROLSVERSION_PATCH);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, CONTROLSVERSIONINFO_BUILDTIME);
+            snprintf(v[1], string_size, CONTROLSVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, CONTROLSVERSIONINFO_DIRTY);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, CONTROLSLIBCANVERSION_MAJOR);
+            snprintf(v[1], string_size, CONTROLSLIBCANVERSION_MINOR);
+            snprintf(v[2], string_size, CONTROLSLIBCANVERSION_PATCH);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, CONTROLSLIBCANVERSIONINFO_GENERATIONTIME);
+            snprintf(v[1], string_size, CONTROLSLIBCANVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, CONTROLSLIBCANVERSIONINFO_DIRTY);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
+            if (fields_size < 5)
+                return 1;
+
+            snprintf(v[0], string_size, COOLINGRASPBERRYSET_MODEAUTO);
+            snprintf(v[1], string_size, COOLINGRASPBERRYSET_FANRIGHT);
+            snprintf(v[2], string_size, COOLINGRASPBERRYSET_FANLEFT);
+            snprintf(v[3], string_size, COOLINGRASPBERRYSET_PUMPRIGHT);
+            snprintf(v[4], string_size, COOLINGRASPBERRYSET_PUMPLEFT);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFSM:
             if (fields_size < 1)
@@ -259,365 +423,57 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[11], string_size, LVACTEMPERATURE_TEMPERATURE11);
             snprintf(v[12], string_size, LVACTEMPERATURE_TEMPERATURE12);
             return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
             if (fields_size < 1)
                 return 1;
 
-            snprintf(v[0], string_size, STEERINGWHEELFSM_STATUS);
+            snprintf(v[0], string_size, DASREARFSM_STATUS);
             return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
             if (fields_size < 3)
                 return 1;
 
-            snprintf(v[0], string_size, STEERINGWHEELVERSION_MAJOR);
-            snprintf(v[1], string_size, STEERINGWHEELVERSION_MINOR);
-            snprintf(v[2], string_size, STEERINGWHEELVERSION_PATCH);
+            snprintf(v[0], string_size, DASREARVERSION_MAJOR);
+            snprintf(v[1], string_size, DASREARVERSION_MINOR);
+            snprintf(v[2], string_size, DASREARVERSION_PATCH);
             return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
             if (fields_size < 3)
                 return 1;
 
-            snprintf(v[0], string_size, STEERINGWHEELVERSIONINFO_BUILDTIME);
-            snprintf(v[1], string_size, STEERINGWHEELVERSIONINFO_COMMITHASH);
-            snprintf(v[2], string_size, STEERINGWHEELVERSIONINFO_DIRTY);
+            snprintf(v[0], string_size, DASREARVERSIONINFO_BUILDTIME);
+            snprintf(v[1], string_size, DASREARVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, DASREARVERSIONINFO_DIRTY);
             return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION:
             if (fields_size < 3)
                 return 1;
 
-            snprintf(v[0], string_size, STEERINGWHEELLIBCANVERSION_MAJOR);
-            snprintf(v[1], string_size, STEERINGWHEELLIBCANVERSION_MINOR);
-            snprintf(v[2], string_size, STEERINGWHEELLIBCANVERSION_PATCH);
+            snprintf(v[0], string_size, DASREARLIBCANVERSION_MAJOR);
+            snprintf(v[1], string_size, DASREARLIBCANVERSION_MINOR);
+            snprintf(v[2], string_size, DASREARLIBCANVERSION_PATCH);
             return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO:
             if (fields_size < 3)
                 return 1;
 
-            snprintf(v[0], string_size, STEERINGWHEELLIBCANVERSIONINFO_GENERATIONTIME);
-            snprintf(v[1], string_size, STEERINGWHEELLIBCANVERSIONINFO_COMMITHASH);
-            snprintf(v[2], string_size, STEERINGWHEELLIBCANVERSIONINFO_DIRTY);
+            snprintf(v[0], string_size, DASREARLIBCANVERSIONINFO_GENERATIONTIME);
+            snprintf(v[1], string_size, DASREARLIBCANVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, DASREARLIBCANVERSIONINFO_DIRTY);
             return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
-            if (fields_size < 4)
-                return 1;
-
-            snprintf(v[0], string_size, CONTROLMAPSSET_POWER);
-            snprintf(v[1], string_size, CONTROLMAPSSET_TORQUEVECTORING);
-            snprintf(v[2], string_size, CONTROLMAPSSET_REGEN);
-            snprintf(v[3], string_size, CONTROLMAPSSET_LAUNCHCONTROL);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
-            if (fields_size < 4)
-                return 1;
-
-            snprintf(v[0], string_size, DRIVERACTION_LOG);
-            snprintf(v[1], string_size, DRIVERACTION_MARKER);
-            snprintf(v[2], string_size, DRIVERACTION_OK);
-            snprintf(v[3], string_size, DRIVERACTION_REPEAT);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR:
             if (fields_size < 2)
                 return 1;
 
-            snprintf(v[0], string_size, STEERINGWHEELBUTTONSTATUS_TSON);
-            snprintf(v[1], string_size, STEERINGWHEELBUTTONSTATUS_PTT);
+            snprintf(v[0], string_size, TYRETEMPERATUREREAR_REARRIGHT);
+            snprintf(v[1], string_size, TYRETEMPERATUREREAR_REARLEFT);
             return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
-            if (fields_size < 5)
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR:
+            if (fields_size < 2)
                 return 1;
 
-            snprintf(v[0], string_size, COOLINGSTEERINGWHEELSET_MODEAUTO);
-            snprintf(v[1], string_size, COOLINGSTEERINGWHEELSET_FANRIGHT);
-            snprintf(v[2], string_size, COOLINGSTEERINGWHEELSET_FANLEFT);
-            snprintf(v[3], string_size, COOLINGSTEERINGWHEELSET_PUMPRIGHT);
-            snprintf(v[4], string_size, COOLINGSTEERINGWHEELSET_PUMPLEFT);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
-            if (fields_size < 1)
-                return 1;
-
-            snprintf(v[0], string_size, COOLINGFSM_STATUS);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, COOLINGVERSION_MAJOR);
-            snprintf(v[1], string_size, COOLINGVERSION_MINOR);
-            snprintf(v[2], string_size, COOLINGVERSION_PATCH);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, COOLINGVERSIONINFO_BUILDTIME);
-            snprintf(v[1], string_size, COOLINGVERSIONINFO_COMMITHASH);
-            snprintf(v[2], string_size, COOLINGVERSIONINFO_DIRTY);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, COOLINGLIBCANVERSION_MAJOR);
-            snprintf(v[1], string_size, COOLINGLIBCANVERSION_MINOR);
-            snprintf(v[2], string_size, COOLINGLIBCANVERSION_PATCH);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, COOLINGLIBCANVERSIONINFO_GENERATIONTIME);
-            snprintf(v[1], string_size, COOLINGLIBCANVERSIONINFO_COMMITHASH);
-            snprintf(v[2], string_size, COOLINGLIBCANVERSIONINFO_DIRTY);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
-            if (fields_size < 4)
-                return 1;
-
-            snprintf(v[0], string_size, COOLINGMOTORTEMPERATURE_FRONTLEFT);
-            snprintf(v[1], string_size, COOLINGMOTORTEMPERATURE_FRONTRIGHT);
-            snprintf(v[2], string_size, COOLINGMOTORTEMPERATURE_REARLEFT);
-            snprintf(v[3], string_size, COOLINGMOTORTEMPERATURE_REARRIGHT);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
-            if (fields_size < 4)
-                return 1;
-
-            snprintf(v[0], string_size, COOLINGCIRCUITTEMPERATURE_RADIATORLEFT);
-            snprintf(v[1], string_size, COOLINGCIRCUITTEMPERATURE_RADIATORRIGHT);
-            snprintf(v[2], string_size, COOLINGCIRCUITTEMPERATURE_PUMPLEFT);
-            snprintf(v[3], string_size, COOLINGCIRCUITTEMPERATURE_PUMPRIGHT);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, COOLINGPOWERTEMPERATURE_TSACIN);
-            snprintf(v[1], string_size, COOLINGPOWERTEMPERATURE_TSACOUT);
-            snprintf(v[2], string_size, COOLINGPOWERTEMPERATURE_INVERTERSOUT);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
-            if (fields_size < 4)
-                return 1;
-
-            snprintf(v[0], string_size, COOLINGOUT_PUMPLEFT);
-            snprintf(v[1], string_size, COOLINGOUT_PUMPRIGHT);
-            snprintf(v[2], string_size, COOLINGOUT_FANLEFT);
-            snprintf(v[3], string_size, COOLINGOUT_FANRIGHT);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
-            if (fields_size < 1)
-                return 1;
-
-            snprintf(v[0], string_size, STEERINGFSM_STATUS);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, STEERINGVERSION_MAJOR);
-            snprintf(v[1], string_size, STEERINGVERSION_MINOR);
-            snprintf(v[2], string_size, STEERINGVERSION_PATCH);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, STEERINGVERSIONINFO_BUILDTIME);
-            snprintf(v[1], string_size, STEERINGVERSIONINFO_COMMITHASH);
-            snprintf(v[2], string_size, STEERINGVERSIONINFO_DIRTY);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, STEERINGLIBCANVERSION_MAJOR);
-            snprintf(v[1], string_size, STEERINGLIBCANVERSION_MINOR);
-            snprintf(v[2], string_size, STEERINGLIBCANVERSION_PATCH);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, STEERINGLIBCANVERSIONINFO_GENERATIONTIME);
-            snprintf(v[1], string_size, STEERINGLIBCANVERSIONINFO_COMMITHASH);
-            snprintf(v[2], string_size, STEERINGLIBCANVERSIONINFO_DIRTY);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
-            if (fields_size < 1)
-                return 1;
-
-            snprintf(v[0], string_size, STEERINGENCODER_ANGLE);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX:
-            if (fields_size < 0)
-                return 1;
-
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX:
-            if (fields_size < 0)
-                return 1;
-
+            snprintf(v[0], string_size, SUSPENSIONREAR_HEAVE);
+            snprintf(v[1], string_size, SUSPENSIONREAR_ROLL);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             if (fields_size < 1)
@@ -679,315 +535,6 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[1], string_size, DASSHUTDOWN_MUSHROOMLEFT);
             snprintf(v[2], string_size, DASSHUTDOWN_MUSHROOMCOCKPIT);
             snprintf(v[3], string_size, DASSHUTDOWN_INERTIA);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM:
-            if (fields_size < 2)
-                return 1;
-
-            snprintf(v[0], string_size, ECUFSM_VEHICLESTATUS);
-            snprintf(v[1], string_size, ECUFSM_KRAKENSTATUS);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, ECUVERSION_MAJOR);
-            snprintf(v[1], string_size, ECUVERSION_MINOR);
-            snprintf(v[2], string_size, ECUVERSION_PATCH);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, ECUVERSIONINFO_BUILDTIME);
-            snprintf(v[1], string_size, ECUVERSIONINFO_COMMITHASH);
-            snprintf(v[2], string_size, ECUVERSIONINFO_DIRTY);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, ECULIBCANVERSION_MAJOR);
-            snprintf(v[1], string_size, ECULIBCANVERSION_MINOR);
-            snprintf(v[2], string_size, ECULIBCANVERSION_PATCH);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, ECULIBCANVERSIONINFO_GENERATIONTIME);
-            snprintf(v[1], string_size, ECULIBCANVERSIONINFO_COMMITHASH);
-            snprintf(v[2], string_size, ECULIBCANVERSIONINFO_DIRTY);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET:
-            if (fields_size < 1)
-                return 1;
-
-            snprintf(v[0], string_size, BMSSET_STATUS);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE:
-            if (fields_size < 2)
-                return 1;
-
-            snprintf(v[0], string_size, SHUTDOWNSTATE_VOLTAGEIN);
-            snprintf(v[1], string_size, SHUTDOWNSTATE_VOLTAGEOUT);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT:
-            if (fields_size < 1)
-                return 1;
-
-            snprintf(v[0], string_size, PTT_STATUS);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE:
-            if (fields_size < 4)
-                return 1;
-
-            snprintf(v[0], string_size, INVERTERTEMPERATURE_TEMPERATUREFL);
-            snprintf(v[1], string_size, INVERTERTEMPERATURE_TEMPERATUREFR);
-            snprintf(v[2], string_size, INVERTERTEMPERATURE_TEMPERATURERL);
-            snprintf(v[3], string_size, INVERTERTEMPERATURE_TEMPERATURERR);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE:
-            if (fields_size < 4)
-                return 1;
-
-            snprintf(v[0], string_size, MOTORTEMPERATURE_TEMPERATUREFL);
-            snprintf(v[1], string_size, MOTORTEMPERATURE_TEMPERATUREFR);
-            snprintf(v[2], string_size, MOTORTEMPERATURE_TEMPERATURERL);
-            snprintf(v[3], string_size, MOTORTEMPERATURE_TEMPERATURERR);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
-            if (fields_size < 4)
-                return 1;
-
-            snprintf(v[0], string_size, MOTORTORQUE_TORQUEFL);
-            snprintf(v[1], string_size, MOTORTORQUE_TORQUEFR);
-            snprintf(v[2], string_size, MOTORTORQUE_TORQUERL);
-            snprintf(v[3], string_size, MOTORTORQUE_TORQUERR);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
-            if (fields_size < 5)
-                return 1;
-
-            snprintf(v[0], string_size, COOLINGECUSET_MODEAUTO);
-            snprintf(v[1], string_size, COOLINGECUSET_FANRIGHT);
-            snprintf(v[2], string_size, COOLINGECUSET_FANLEFT);
-            snprintf(v[3], string_size, COOLINGECUSET_PUMPRIGHT);
-            snprintf(v[4], string_size, COOLINGECUSET_PUMPLEFT);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
-            if (fields_size < 1)
-                return 1;
-
-            snprintf(v[0], string_size, TELEMETRYFSM_STATUS);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, TELEMETRYVERSION_MAJOR);
-            snprintf(v[1], string_size, TELEMETRYVERSION_MINOR);
-            snprintf(v[2], string_size, TELEMETRYVERSION_PATCH);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, TELEMETRYVERSIONINFO_BUILDTIME);
-            snprintf(v[1], string_size, TELEMETRYVERSIONINFO_COMMITHASH);
-            snprintf(v[2], string_size, TELEMETRYVERSIONINFO_DIRTY);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, TELEMETRYLIBCANVERSION_MAJOR);
-            snprintf(v[1], string_size, TELEMETRYLIBCANVERSION_MINOR);
-            snprintf(v[2], string_size, TELEMETRYLIBCANVERSION_PATCH);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, TELEMETRYLIBCANVERSIONINFO_GENERATIONTIME);
-            snprintf(v[1], string_size, TELEMETRYLIBCANVERSIONINFO_COMMITHASH);
-            snprintf(v[2], string_size, TELEMETRYLIBCANVERSIONINFO_DIRTY);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, ESTIMATEDVEHICLEPOSITION_X);
-            snprintf(v[1], string_size, ESTIMATEDVEHICLEPOSITION_Y);
-            snprintf(v[2], string_size, ESTIMATEDVEHICLEPOSITION_PSI);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY:
-            if (fields_size < 2)
-                return 1;
-
-            snprintf(v[0], string_size, ESTIMATEDVEHICLEVELOCITY_U);
-            snprintf(v[1], string_size, ESTIMATEDVEHICLEVELOCITY_V);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP:
-            if (fields_size < 2)
-                return 1;
-
-            snprintf(v[0], string_size, CURRENTLAP_NUMBER);
-            snprintf(v[1], string_size, CURRENTLAP_DELTABESTLAP);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP:
-            if (fields_size < 2)
-                return 1;
-
-            snprintf(v[0], string_size, BESTLAP_NUMBER);
-            snprintf(v[1], string_size, BESTLAP_TIME);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP:
-            if (fields_size < 1)
-                return 1;
-
-            snprintf(v[0], string_size, LASTLAP_TIME);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
-            if (fields_size < 2)
-                return 1;
-
-            snprintf(v[0], string_size, LAPS_TOTALNUMBER);
-            snprintf(v[1], string_size, LAPS_TOTALTIME);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
-            if (fields_size < 2)
-                return 1;
-
-            snprintf(v[0], string_size, CURVILINEARCOORDINATES_S);
-            snprintf(v[1], string_size, CURVILINEARCOORDINATES_N);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
-            if (fields_size < 2)
-                return 1;
-
-            snprintf(v[0], string_size, RASPBERRYTSACBALANCINGSET_START);
-            snprintf(v[1], string_size, RASPBERRYTSACBALANCINGSET_THRESHOLD);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
-            if (fields_size < 2)
-                return 1;
-
-            snprintf(v[0], string_size, RASPBERRYLVACBALANCINGSET_START);
-            snprintf(v[1], string_size, RASPBERRYLVACBALANCINGSET_THRESHOLD);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, CONTROLSVERSION_MAJOR);
-            snprintf(v[1], string_size, CONTROLSVERSION_MINOR);
-            snprintf(v[2], string_size, CONTROLSVERSION_PATCH);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, CONTROLSVERSIONINFO_BUILDTIME);
-            snprintf(v[1], string_size, CONTROLSVERSIONINFO_COMMITHASH);
-            snprintf(v[2], string_size, CONTROLSVERSIONINFO_DIRTY);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, CONTROLSLIBCANVERSION_MAJOR);
-            snprintf(v[1], string_size, CONTROLSLIBCANVERSION_MINOR);
-            snprintf(v[2], string_size, CONTROLSLIBCANVERSION_PATCH);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, CONTROLSLIBCANVERSIONINFO_GENERATIONTIME);
-            snprintf(v[1], string_size, CONTROLSLIBCANVERSIONINFO_COMMITHASH);
-            snprintf(v[2], string_size, CONTROLSLIBCANVERSIONINFO_DIRTY);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
-            if (fields_size < 5)
-                return 1;
-
-            snprintf(v[0], string_size, COOLINGRASPBERRYSET_MODEAUTO);
-            snprintf(v[1], string_size, COOLINGRASPBERRYSET_FANRIGHT);
-            snprintf(v[2], string_size, COOLINGRASPBERRYSET_FANLEFT);
-            snprintf(v[3], string_size, COOLINGRASPBERRYSET_PUMPRIGHT);
-            snprintf(v[4], string_size, COOLINGRASPBERRYSET_PUMPLEFT);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
-            if (fields_size < 1)
-                return 1;
-
-            snprintf(v[0], string_size, PEDALSFSM_STATUS);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, PEDALSVERSION_MAJOR);
-            snprintf(v[1], string_size, PEDALSVERSION_MINOR);
-            snprintf(v[2], string_size, PEDALSVERSION_PATCH);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, PEDALSVERSIONINFO_BUILDTIME);
-            snprintf(v[1], string_size, PEDALSVERSIONINFO_COMMITHASH);
-            snprintf(v[2], string_size, PEDALSVERSIONINFO_DIRTY);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, PEDALSLIBCANVERSION_MAJOR);
-            snprintf(v[1], string_size, PEDALSLIBCANVERSION_MINOR);
-            snprintf(v[2], string_size, PEDALSLIBCANVERSION_PATCH);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO:
-            if (fields_size < 3)
-                return 1;
-
-            snprintf(v[0], string_size, PEDALSLIBCANVERSIONINFO_GENERATIONTIME);
-            snprintf(v[1], string_size, PEDALSLIBCANVERSIONINFO_COMMITHASH);
-            snprintf(v[2], string_size, PEDALSLIBCANVERSIONINFO_DIRTY);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE:
-            if (fields_size < 5)
-                return 1;
-
-            snprintf(v[0], string_size, PEDALSTHROTTLE_APPS1);
-            snprintf(v[1], string_size, PEDALSTHROTTLE_APPS2);
-            snprintf(v[2], string_size, PEDALSTHROTTLE_APPS3);
-            snprintf(v[3], string_size, PEDALSTHROTTLE_TRAVEL);
-            snprintf(v[4], string_size, PEDALSTHROTTLE_PLAUSIBILITY);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE:
-            if (fields_size < 6)
-                return 1;
-
-            snprintf(v[0], string_size, PEDALSBRAKE_PRESSUREFL);
-            snprintf(v[1], string_size, PEDALSBRAKE_PRESSUREFR);
-            snprintf(v[2], string_size, PEDALSBRAKE_PRESSURERL);
-            snprintf(v[3], string_size, PEDALSBRAKE_PRESSURERR);
-            snprintf(v[4], string_size, PEDALSBRAKE_TRAVEL);
-            snprintf(v[5], string_size, PEDALSBRAKE_BOTSVOLTAGE);
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS:
-            if (fields_size < 7)
-                return 1;
-
-            snprintf(v[0], string_size, BRAKESEBS_PRESSURETANK1);
-            snprintf(v[1], string_size, BRAKESEBS_PRESSURETANK2);
-            snprintf(v[2], string_size, BRAKESEBS_PRESSURELINE1);
-            snprintf(v[3], string_size, BRAKESEBS_PRESSURELINE2);
-            snprintf(v[4], string_size, BRAKESEBS_LOADLINE1);
-            snprintf(v[5], string_size, BRAKESEBS_LOADLINE2);
-            snprintf(v[6], string_size, BRAKESEBS_SHUTDOWNVOLTAGE);
             return 0;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACSTATUS:
             if (fields_size < 7)
@@ -2232,6 +1779,514 @@ int primary_fields_string_from_id(enum CanPrimaryMessageFrameId id, char **v, si
             snprintf(v[44], string_size, TSACCELLBOARDERRORC_CELLBOARD6OPENWIRE12);
             snprintf(v[45], string_size, TSACCELLBOARDERRORC_CELLBOARD6OPENWIRE13);
             return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+            if (fields_size < 1)
+                return 1;
+
+            snprintf(v[0], string_size, STEERINGFSM_STATUS);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, STEERINGVERSION_MAJOR);
+            snprintf(v[1], string_size, STEERINGVERSION_MINOR);
+            snprintf(v[2], string_size, STEERINGVERSION_PATCH);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, STEERINGVERSIONINFO_BUILDTIME);
+            snprintf(v[1], string_size, STEERINGVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, STEERINGVERSIONINFO_DIRTY);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, STEERINGLIBCANVERSION_MAJOR);
+            snprintf(v[1], string_size, STEERINGLIBCANVERSION_MINOR);
+            snprintf(v[2], string_size, STEERINGLIBCANVERSION_PATCH);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, STEERINGLIBCANVERSIONINFO_GENERATIONTIME);
+            snprintf(v[1], string_size, STEERINGLIBCANVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, STEERINGLIBCANVERSIONINFO_DIRTY);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
+            if (fields_size < 1)
+                return 1;
+
+            snprintf(v[0], string_size, STEERINGENCODER_ANGLE);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER256:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER272:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER288:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER304:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER320:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER344:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER352:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER368:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER416:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER432:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER448:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM:
+            if (fields_size < 1)
+                return 1;
+
+            snprintf(v[0], string_size, STEERINGWHEELFSM_STATUS);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, STEERINGWHEELVERSION_MAJOR);
+            snprintf(v[1], string_size, STEERINGWHEELVERSION_MINOR);
+            snprintf(v[2], string_size, STEERINGWHEELVERSION_PATCH);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, STEERINGWHEELVERSIONINFO_BUILDTIME);
+            snprintf(v[1], string_size, STEERINGWHEELVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, STEERINGWHEELVERSIONINFO_DIRTY);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, STEERINGWHEELLIBCANVERSION_MAJOR);
+            snprintf(v[1], string_size, STEERINGWHEELLIBCANVERSION_MINOR);
+            snprintf(v[2], string_size, STEERINGWHEELLIBCANVERSION_PATCH);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, STEERINGWHEELLIBCANVERSIONINFO_GENERATIONTIME);
+            snprintf(v[1], string_size, STEERINGWHEELLIBCANVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, STEERINGWHEELLIBCANVERSIONINFO_DIRTY);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
+            if (fields_size < 4)
+                return 1;
+
+            snprintf(v[0], string_size, CONTROLMAPSSET_POWER);
+            snprintf(v[1], string_size, CONTROLMAPSSET_TORQUEVECTORING);
+            snprintf(v[2], string_size, CONTROLMAPSSET_REGEN);
+            snprintf(v[3], string_size, CONTROLMAPSSET_LAUNCHCONTROL);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
+            if (fields_size < 4)
+                return 1;
+
+            snprintf(v[0], string_size, DRIVERACTION_LOG);
+            snprintf(v[1], string_size, DRIVERACTION_MARKER);
+            snprintf(v[2], string_size, DRIVERACTION_OK);
+            snprintf(v[3], string_size, DRIVERACTION_REPEAT);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
+            if (fields_size < 2)
+                return 1;
+
+            snprintf(v[0], string_size, STEERINGWHEELBUTTONSTATUS_TSON);
+            snprintf(v[1], string_size, STEERINGWHEELBUTTONSTATUS_PTT);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
+            if (fields_size < 5)
+                return 1;
+
+            snprintf(v[0], string_size, COOLINGSTEERINGWHEELSET_MODEAUTO);
+            snprintf(v[1], string_size, COOLINGSTEERINGWHEELSET_FANRIGHT);
+            snprintf(v[2], string_size, COOLINGSTEERINGWHEELSET_FANLEFT);
+            snprintf(v[3], string_size, COOLINGSTEERINGWHEELSET_PUMPRIGHT);
+            snprintf(v[4], string_size, COOLINGSTEERINGWHEELSET_PUMPLEFT);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
+            if (fields_size < 1)
+                return 1;
+
+            snprintf(v[0], string_size, PEDALSFSM_STATUS);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, PEDALSVERSION_MAJOR);
+            snprintf(v[1], string_size, PEDALSVERSION_MINOR);
+            snprintf(v[2], string_size, PEDALSVERSION_PATCH);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, PEDALSVERSIONINFO_BUILDTIME);
+            snprintf(v[1], string_size, PEDALSVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, PEDALSVERSIONINFO_DIRTY);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, PEDALSLIBCANVERSION_MAJOR);
+            snprintf(v[1], string_size, PEDALSLIBCANVERSION_MINOR);
+            snprintf(v[2], string_size, PEDALSLIBCANVERSION_PATCH);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, PEDALSLIBCANVERSIONINFO_GENERATIONTIME);
+            snprintf(v[1], string_size, PEDALSLIBCANVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, PEDALSLIBCANVERSIONINFO_DIRTY);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE:
+            if (fields_size < 5)
+                return 1;
+
+            snprintf(v[0], string_size, PEDALSTHROTTLE_APPS1);
+            snprintf(v[1], string_size, PEDALSTHROTTLE_APPS2);
+            snprintf(v[2], string_size, PEDALSTHROTTLE_APPS3);
+            snprintf(v[3], string_size, PEDALSTHROTTLE_TRAVEL);
+            snprintf(v[4], string_size, PEDALSTHROTTLE_PLAUSIBILITY);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE:
+            if (fields_size < 6)
+                return 1;
+
+            snprintf(v[0], string_size, PEDALSBRAKE_PRESSUREFL);
+            snprintf(v[1], string_size, PEDALSBRAKE_PRESSUREFR);
+            snprintf(v[2], string_size, PEDALSBRAKE_PRESSURERL);
+            snprintf(v[3], string_size, PEDALSBRAKE_PRESSURERR);
+            snprintf(v[4], string_size, PEDALSBRAKE_TRAVEL);
+            snprintf(v[5], string_size, PEDALSBRAKE_BOTSVOLTAGE);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS:
+            if (fields_size < 7)
+                return 1;
+
+            snprintf(v[0], string_size, BRAKESEBS_PRESSURETANK1);
+            snprintf(v[1], string_size, BRAKESEBS_PRESSURETANK2);
+            snprintf(v[2], string_size, BRAKESEBS_PRESSURELINE1);
+            snprintf(v[3], string_size, BRAKESEBS_PRESSURELINE2);
+            snprintf(v[4], string_size, BRAKESEBS_LOADLINE1);
+            snprintf(v[5], string_size, BRAKESEBS_LOADLINE2);
+            snprintf(v[6], string_size, BRAKESEBS_SHUTDOWNVOLTAGE);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX:
+            if (fields_size < 0)
+                return 1;
+
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM:
+            if (fields_size < 2)
+                return 1;
+
+            snprintf(v[0], string_size, ECUFSM_VEHICLESTATUS);
+            snprintf(v[1], string_size, ECUFSM_KRAKENSTATUS);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, ECUVERSION_MAJOR);
+            snprintf(v[1], string_size, ECUVERSION_MINOR);
+            snprintf(v[2], string_size, ECUVERSION_PATCH);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, ECUVERSIONINFO_BUILDTIME);
+            snprintf(v[1], string_size, ECUVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, ECUVERSIONINFO_DIRTY);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, ECULIBCANVERSION_MAJOR);
+            snprintf(v[1], string_size, ECULIBCANVERSION_MINOR);
+            snprintf(v[2], string_size, ECULIBCANVERSION_PATCH);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO:
+            if (fields_size < 3)
+                return 1;
+
+            snprintf(v[0], string_size, ECULIBCANVERSIONINFO_GENERATIONTIME);
+            snprintf(v[1], string_size, ECULIBCANVERSIONINFO_COMMITHASH);
+            snprintf(v[2], string_size, ECULIBCANVERSIONINFO_DIRTY);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET:
+            if (fields_size < 1)
+                return 1;
+
+            snprintf(v[0], string_size, BMSSET_STATUS);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE:
+            if (fields_size < 2)
+                return 1;
+
+            snprintf(v[0], string_size, SHUTDOWNSTATE_VOLTAGEIN);
+            snprintf(v[1], string_size, SHUTDOWNSTATE_VOLTAGEOUT);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT:
+            if (fields_size < 1)
+                return 1;
+
+            snprintf(v[0], string_size, PTT_STATUS);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE:
+            if (fields_size < 4)
+                return 1;
+
+            snprintf(v[0], string_size, INVERTERTEMPERATURE_TEMPERATUREFL);
+            snprintf(v[1], string_size, INVERTERTEMPERATURE_TEMPERATUREFR);
+            snprintf(v[2], string_size, INVERTERTEMPERATURE_TEMPERATURERL);
+            snprintf(v[3], string_size, INVERTERTEMPERATURE_TEMPERATURERR);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE:
+            if (fields_size < 4)
+                return 1;
+
+            snprintf(v[0], string_size, MOTORTEMPERATURE_TEMPERATUREFL);
+            snprintf(v[1], string_size, MOTORTEMPERATURE_TEMPERATUREFR);
+            snprintf(v[2], string_size, MOTORTEMPERATURE_TEMPERATURERL);
+            snprintf(v[3], string_size, MOTORTEMPERATURE_TEMPERATURERR);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
+            if (fields_size < 4)
+                return 1;
+
+            snprintf(v[0], string_size, MOTORTORQUE_TORQUEFL);
+            snprintf(v[1], string_size, MOTORTORQUE_TORQUEFR);
+            snprintf(v[2], string_size, MOTORTORQUE_TORQUERL);
+            snprintf(v[3], string_size, MOTORTORQUE_TORQUERR);
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
+            if (fields_size < 5)
+                return 1;
+
+            snprintf(v[0], string_size, COOLINGECUSET_MODEAUTO);
+            snprintf(v[1], string_size, COOLINGECUSET_FANRIGHT);
+            snprintf(v[2], string_size, COOLINGECUSET_FANLEFT);
+            snprintf(v[3], string_size, COOLINGECUSET_PUMPRIGHT);
+            snprintf(v[4], string_size, COOLINGECUSET_PUMPLEFT);
+            return 0;
         default:
             break;
     }
@@ -2242,12 +2297,21 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
         case 0:
             if (4 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_PRIMARY_DASREARFSM_STATUS_INIT");
-            snprintf(v[1], string_size, "CAN_PRIMARY_DASREARFSM_STATUS_IDLE");
-            snprintf(v[2], string_size, "CAN_PRIMARY_DASREARFSM_STATUS_ERROR");
-            snprintf(v[3], string_size, "CAN_PRIMARY_DASREARFSM_STATUS_FLASH");
+            snprintf(v[0], string_size, "CAN_PRIMARY_COOLINGFSM_STATUS_INIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_COOLINGFSM_STATUS_IDLE");
+            snprintf(v[2], string_size, "CAN_PRIMARY_COOLINGFSM_STATUS_ERROR");
+            snprintf(v[3], string_size, "CAN_PRIMARY_COOLINGFSM_STATUS_FLASH");
             return 0;
         case 1:
+            if (5 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_TELEMETRYFSM_STATUS_INIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_TELEMETRYFSM_STATUS_IDLE");
+            snprintf(v[2], string_size, "CAN_PRIMARY_TELEMETRYFSM_STATUS_SETUP_RUN");
+            snprintf(v[3], string_size, "CAN_PRIMARY_TELEMETRYFSM_STATUS_RUN");
+            snprintf(v[4], string_size, "CAN_PRIMARY_TELEMETRYFSM_STATUS_ERROR");
+            return 0;
+        case 2:
             if (4 > fields_size)
                 return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_PIPOFSM_STATUS_INIT");
@@ -2255,7 +2319,7 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[2], string_size, "CAN_PRIMARY_PIPOFSM_STATUS_ERROR");
             snprintf(v[3], string_size, "CAN_PRIMARY_PIPOFSM_STATUS_FLASH");
             return 0;
-        case 2:
+        case 3:
             if (4 > fields_size)
                 return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_LVACFSM_STATUS_INIT");
@@ -2264,7 +2328,127 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[3], string_size, "CAN_PRIMARY_LVACFSM_STATUS_FLASH");
             return 0;
 
-        case 3:
+        case 4:
+            if (4 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_DASREARFSM_STATUS_INIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_DASREARFSM_STATUS_IDLE");
+            snprintf(v[2], string_size, "CAN_PRIMARY_DASREARFSM_STATUS_ERROR");
+            snprintf(v[3], string_size, "CAN_PRIMARY_DASREARFSM_STATUS_FLASH");
+            return 0;
+        case 5:
+            if (4 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_DASFRONTFSM_STATUS_INIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_DASFRONTFSM_STATUS_IDLE");
+            snprintf(v[2], string_size, "CAN_PRIMARY_DASFRONTFSM_STATUS_ERROR");
+            snprintf(v[3], string_size, "CAN_PRIMARY_DASFRONTFSM_STATUS_FLASH");
+            return 0;
+        case 6:
+            if (9 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_INIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_IDLE");
+            snprintf(v[2], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_ERROR");
+            snprintf(v[3], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_FLASH");
+            snprintf(v[4], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_BALANCING");
+            snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_AIRN_CHECK");
+            snprintf(v[6], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_PRECHARGE");
+            snprintf(v[7], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_AIRP_CHECK");
+            snprintf(v[8], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_TS_ON");
+            return 0;
+        case 7:
+            if (6 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD1STATUS_INIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD1STATUS_IDLE");
+            snprintf(v[2], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD1STATUS_ERROR");
+            snprintf(v[3], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD1STATUS_FLASH");
+            snprintf(v[4], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD1STATUS_DISCHARGE");
+            snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD1STATUS_COOLDOWN");
+            return 0;
+        case 8:
+            if (6 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD2STATUS_INIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD2STATUS_IDLE");
+            snprintf(v[2], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD2STATUS_ERROR");
+            snprintf(v[3], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD2STATUS_FLASH");
+            snprintf(v[4], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD2STATUS_DISCHARGE");
+            snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD2STATUS_COOLDOWN");
+            return 0;
+        case 9:
+            if (6 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD3STATUS_INIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD3STATUS_IDLE");
+            snprintf(v[2], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD3STATUS_ERROR");
+            snprintf(v[3], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD3STATUS_FLASH");
+            snprintf(v[4], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD3STATUS_DISCHARGE");
+            snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD3STATUS_COOLDOWN");
+            return 0;
+        case 10:
+            if (6 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD4STATUS_INIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD4STATUS_IDLE");
+            snprintf(v[2], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD4STATUS_ERROR");
+            snprintf(v[3], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD4STATUS_FLASH");
+            snprintf(v[4], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD4STATUS_DISCHARGE");
+            snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD4STATUS_COOLDOWN");
+            return 0;
+        case 11:
+            if (6 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD5STATUS_INIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD5STATUS_IDLE");
+            snprintf(v[2], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD5STATUS_ERROR");
+            snprintf(v[3], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD5STATUS_FLASH");
+            snprintf(v[4], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD5STATUS_DISCHARGE");
+            snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD5STATUS_COOLDOWN");
+            return 0;
+        case 12:
+            if (6 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD6STATUS_INIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD6STATUS_IDLE");
+            snprintf(v[2], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD6STATUS_ERROR");
+            snprintf(v[3], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD6STATUS_FLASH");
+            snprintf(v[4], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD6STATUS_DISCHARGE");
+            snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD6STATUS_COOLDOWN");
+            return 0;
+
+        case 13:
+            if (7 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_TSACMAINBOARDIMD_STATUS_SHORT_CIRCUIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_TSACMAINBOARDIMD_STATUS_NORMAL");
+            snprintf(v[2], string_size, "CAN_PRIMARY_TSACMAINBOARDIMD_STATUS_UNDERVOLTAGE");
+            snprintf(v[3], string_size, "CAN_PRIMARY_TSACMAINBOARDIMD_STATUS_START_MEASURE");
+            snprintf(v[4], string_size, "CAN_PRIMARY_TSACMAINBOARDIMD_STATUS_DEVICE_ERROR");
+            snprintf(v[5], string_size, "CAN_PRIMARY_TSACMAINBOARDIMD_STATUS_EARTH_FAULT");
+            snprintf(v[6], string_size, "CAN_PRIMARY_TSACMAINBOARDIMD_STATUS_INVALID");
+            return 0;
+        case 14:
+            if (7 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_SHORT_CIRCUIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_NORMAL");
+            snprintf(v[2], string_size, "CAN_PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_UNDERVOLTAGE");
+            snprintf(v[3], string_size, "CAN_PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_START_MEASURE");
+            snprintf(v[4], string_size, "CAN_PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_DEVICE_ERROR");
+            snprintf(v[5], string_size, "CAN_PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_EARTH_FAULT");
+            snprintf(v[6], string_size, "CAN_PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_INVALID");
+            return 0;
+        case 15:
+            if (4 > fields_size)
+                return 1;
+            snprintf(v[0], string_size, "CAN_PRIMARY_STEERINGFSM_STATUS_INIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_STEERINGFSM_STATUS_IDLE");
+            snprintf(v[2], string_size, "CAN_PRIMARY_STEERINGFSM_STATUS_ERROR");
+            snprintf(v[3], string_size, "CAN_PRIMARY_STEERINGFSM_STATUS_FLASH");
+            return 0;
+        case 16:
             if (5 > fields_size)
                 return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_STEERINGWHEELFSM_STATUS_INIT");
@@ -2273,31 +2457,23 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[3], string_size, "CAN_PRIMARY_STEERINGWHEELFSM_STATUS_FLASH");
             snprintf(v[4], string_size, "CAN_PRIMARY_STEERINGWHEELFSM_STATUS_AUTONOMOUS");
             return 0;
-        case 4:
+        case 17:
             if (4 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_PRIMARY_COOLINGFSM_STATUS_INIT");
-            snprintf(v[1], string_size, "CAN_PRIMARY_COOLINGFSM_STATUS_IDLE");
-            snprintf(v[2], string_size, "CAN_PRIMARY_COOLINGFSM_STATUS_ERROR");
-            snprintf(v[3], string_size, "CAN_PRIMARY_COOLINGFSM_STATUS_FLASH");
+            snprintf(v[0], string_size, "CAN_PRIMARY_PEDALSFSM_STATUS_INIT");
+            snprintf(v[1], string_size, "CAN_PRIMARY_PEDALSFSM_STATUS_IDLE");
+            snprintf(v[2], string_size, "CAN_PRIMARY_PEDALSFSM_STATUS_ERROR");
+            snprintf(v[3], string_size, "CAN_PRIMARY_PEDALSFSM_STATUS_FLASH");
             return 0;
-        case 5:
+        case 18:
             if (4 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_PRIMARY_STEERINGFSM_STATUS_INIT");
-            snprintf(v[1], string_size, "CAN_PRIMARY_STEERINGFSM_STATUS_IDLE");
-            snprintf(v[2], string_size, "CAN_PRIMARY_STEERINGFSM_STATUS_ERROR");
-            snprintf(v[3], string_size, "CAN_PRIMARY_STEERINGFSM_STATUS_FLASH");
+            snprintf(v[0], string_size, "CAN_PRIMARY_PEDALSTHROTTLE_PLAUSIBILITY_OK");
+            snprintf(v[1], string_size, "CAN_PRIMARY_PEDALSTHROTTLE_PLAUSIBILITY_IMPLAUSIBILITY_RECOVERABLE");
+            snprintf(v[2], string_size, "CAN_PRIMARY_PEDALSTHROTTLE_PLAUSIBILITY_IMPLAUSIBILITY_ERROR");
+            snprintf(v[3], string_size, "CAN_PRIMARY_PEDALSTHROTTLE_PLAUSIBILITY_CALLBACK_ERROR");
             return 0;
-        case 6:
-            if (4 > fields_size)
-                return 1;
-            snprintf(v[0], string_size, "CAN_PRIMARY_DASFRONTFSM_STATUS_INIT");
-            snprintf(v[1], string_size, "CAN_PRIMARY_DASFRONTFSM_STATUS_IDLE");
-            snprintf(v[2], string_size, "CAN_PRIMARY_DASFRONTFSM_STATUS_ERROR");
-            snprintf(v[3], string_size, "CAN_PRIMARY_DASFRONTFSM_STATUS_FLASH");
-            return 0;
-        case 7:
+        case 19:
             if (13 > fields_size)
                 return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_ECUFSM_VEHICLESTATUS_INIT");
@@ -2314,7 +2490,7 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[11], string_size, "CAN_PRIMARY_ECUFSM_VEHICLESTATUS_AS_FINISHED");
             snprintf(v[12], string_size, "CAN_PRIMARY_ECUFSM_VEHICLESTATUS_AS_EMERGENCY");
             return 0;
-        case 8:
+        case 20:
             if (25 > fields_size)
                 return 1;
             snprintf(v[0], string_size, "CAN_PRIMARY_ECUFSM_KRAKENSTATUS_INIT");
@@ -2342,127 +2518,6 @@ int primary_enum_fields(int enum_id, char **v, size_t fields_size, size_t string
             snprintf(v[22], string_size, "CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_FINISHED_WAIT_TS_DISCHARGE");
             snprintf(v[23], string_size, "CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_EMERGENCY_WAIT_INV_DISABLE");
             snprintf(v[24], string_size, "CAN_PRIMARY_ECUFSM_KRAKENSTATUS_AS_EMERGENCY_WAIT_TS_DISCHARGE");
-            return 0;
-        case 9:
-            if (5 > fields_size)
-                return 1;
-            snprintf(v[0], string_size, "CAN_PRIMARY_TELEMETRYFSM_STATUS_INIT");
-            snprintf(v[1], string_size, "CAN_PRIMARY_TELEMETRYFSM_STATUS_IDLE");
-            snprintf(v[2], string_size, "CAN_PRIMARY_TELEMETRYFSM_STATUS_SETUP_RUN");
-            snprintf(v[3], string_size, "CAN_PRIMARY_TELEMETRYFSM_STATUS_RUN");
-            snprintf(v[4], string_size, "CAN_PRIMARY_TELEMETRYFSM_STATUS_ERROR");
-            return 0;
-        case 10:
-            if (4 > fields_size)
-                return 1;
-            snprintf(v[0], string_size, "CAN_PRIMARY_PEDALSFSM_STATUS_INIT");
-            snprintf(v[1], string_size, "CAN_PRIMARY_PEDALSFSM_STATUS_IDLE");
-            snprintf(v[2], string_size, "CAN_PRIMARY_PEDALSFSM_STATUS_ERROR");
-            snprintf(v[3], string_size, "CAN_PRIMARY_PEDALSFSM_STATUS_FLASH");
-            return 0;
-        case 11:
-            if (4 > fields_size)
-                return 1;
-            snprintf(v[0], string_size, "CAN_PRIMARY_PEDALSTHROTTLE_PLAUSIBILITY_OK");
-            snprintf(v[1], string_size, "CAN_PRIMARY_PEDALSTHROTTLE_PLAUSIBILITY_IMPLAUSIBILITY_RECOVERABLE");
-            snprintf(v[2], string_size, "CAN_PRIMARY_PEDALSTHROTTLE_PLAUSIBILITY_IMPLAUSIBILITY_ERROR");
-            snprintf(v[3], string_size, "CAN_PRIMARY_PEDALSTHROTTLE_PLAUSIBILITY_CALLBACK_ERROR");
-            return 0;
-        case 12:
-            if (9 > fields_size)
-                return 1;
-            snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_INIT");
-            snprintf(v[1], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_IDLE");
-            snprintf(v[2], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_ERROR");
-            snprintf(v[3], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_FLASH");
-            snprintf(v[4], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_BALANCING");
-            snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_AIRN_CHECK");
-            snprintf(v[6], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_PRECHARGE");
-            snprintf(v[7], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_AIRP_CHECK");
-            snprintf(v[8], string_size, "CAN_PRIMARY_TSACSTATUS_MAINBOARDSTATUS_TS_ON");
-            return 0;
-        case 13:
-            if (6 > fields_size)
-                return 1;
-            snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD1STATUS_INIT");
-            snprintf(v[1], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD1STATUS_IDLE");
-            snprintf(v[2], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD1STATUS_ERROR");
-            snprintf(v[3], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD1STATUS_FLASH");
-            snprintf(v[4], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD1STATUS_DISCHARGE");
-            snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD1STATUS_COOLDOWN");
-            return 0;
-        case 14:
-            if (6 > fields_size)
-                return 1;
-            snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD2STATUS_INIT");
-            snprintf(v[1], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD2STATUS_IDLE");
-            snprintf(v[2], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD2STATUS_ERROR");
-            snprintf(v[3], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD2STATUS_FLASH");
-            snprintf(v[4], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD2STATUS_DISCHARGE");
-            snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD2STATUS_COOLDOWN");
-            return 0;
-        case 15:
-            if (6 > fields_size)
-                return 1;
-            snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD3STATUS_INIT");
-            snprintf(v[1], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD3STATUS_IDLE");
-            snprintf(v[2], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD3STATUS_ERROR");
-            snprintf(v[3], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD3STATUS_FLASH");
-            snprintf(v[4], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD3STATUS_DISCHARGE");
-            snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD3STATUS_COOLDOWN");
-            return 0;
-        case 16:
-            if (6 > fields_size)
-                return 1;
-            snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD4STATUS_INIT");
-            snprintf(v[1], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD4STATUS_IDLE");
-            snprintf(v[2], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD4STATUS_ERROR");
-            snprintf(v[3], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD4STATUS_FLASH");
-            snprintf(v[4], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD4STATUS_DISCHARGE");
-            snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD4STATUS_COOLDOWN");
-            return 0;
-        case 17:
-            if (6 > fields_size)
-                return 1;
-            snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD5STATUS_INIT");
-            snprintf(v[1], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD5STATUS_IDLE");
-            snprintf(v[2], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD5STATUS_ERROR");
-            snprintf(v[3], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD5STATUS_FLASH");
-            snprintf(v[4], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD5STATUS_DISCHARGE");
-            snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD5STATUS_COOLDOWN");
-            return 0;
-        case 18:
-            if (6 > fields_size)
-                return 1;
-            snprintf(v[0], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD6STATUS_INIT");
-            snprintf(v[1], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD6STATUS_IDLE");
-            snprintf(v[2], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD6STATUS_ERROR");
-            snprintf(v[3], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD6STATUS_FLASH");
-            snprintf(v[4], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD6STATUS_DISCHARGE");
-            snprintf(v[5], string_size, "CAN_PRIMARY_TSACSTATUS_CELLBOARD6STATUS_COOLDOWN");
-            return 0;
-
-        case 19:
-            if (7 > fields_size)
-                return 1;
-            snprintf(v[0], string_size, "CAN_PRIMARY_TSACMAINBOARDIMD_STATUS_SHORT_CIRCUIT");
-            snprintf(v[1], string_size, "CAN_PRIMARY_TSACMAINBOARDIMD_STATUS_NORMAL");
-            snprintf(v[2], string_size, "CAN_PRIMARY_TSACMAINBOARDIMD_STATUS_UNDERVOLTAGE");
-            snprintf(v[3], string_size, "CAN_PRIMARY_TSACMAINBOARDIMD_STATUS_START_MEASURE");
-            snprintf(v[4], string_size, "CAN_PRIMARY_TSACMAINBOARDIMD_STATUS_DEVICE_ERROR");
-            snprintf(v[5], string_size, "CAN_PRIMARY_TSACMAINBOARDIMD_STATUS_EARTH_FAULT");
-            snprintf(v[6], string_size, "CAN_PRIMARY_TSACMAINBOARDIMD_STATUS_INVALID");
-            return 0;
-        case 20:
-            if (7 > fields_size)
-                return 1;
-            snprintf(v[0], string_size, "CAN_PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_SHORT_CIRCUIT");
-            snprintf(v[1], string_size, "CAN_PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_NORMAL");
-            snprintf(v[2], string_size, "CAN_PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_UNDERVOLTAGE");
-            snprintf(v[3], string_size, "CAN_PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_START_MEASURE");
-            snprintf(v[4], string_size, "CAN_PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_DEVICE_ERROR");
-            snprintf(v[5], string_size, "CAN_PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_EARTH_FAULT");
-            snprintf(v[6], string_size, "CAN_PRIMARY_TSACMAINBOARDSHUTDOWN_IMDSTATUS_INVALID");
             return 0;
         default:
             break;
@@ -2523,7 +2578,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
             *size = (size_t)can_primary_byte_size_imuacceleration;
             return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_IMUACCELERATION, &tmp, data);
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM: {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM: {
             union CanPrimaryMessages tmp;
             uint8_t r_status;
 
@@ -2531,12 +2586,12 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    "%" SCNu8 ",",
                    &r_status);
 
-            tmp.dasrearfsm.status =
+            tmp.coolingfsm.status =
                 (uint8_t)r_status;
-            *size = (size_t)can_primary_byte_size_dasrearfsm;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFSM, &tmp, data);
+            *size = (size_t)can_primary_byte_size_coolingfsm;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFSM, &tmp, data);
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION: {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION: {
             union CanPrimaryMessages tmp;
             uint16_t r_major;
             uint16_t r_minor;
@@ -2550,16 +2605,16 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    &r_minor,
                    &r_patch);
 
-            tmp.dasrearversion.major =
+            tmp.coolingversion.major =
                 (uint16_t)r_major;
-            tmp.dasrearversion.minor =
+            tmp.coolingversion.minor =
                 (uint16_t)r_minor;
-            tmp.dasrearversion.patch =
+            tmp.coolingversion.patch =
                 (uint16_t)r_patch;
-            *size = (size_t)can_primary_byte_size_dasrearversion;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARVERSION, &tmp, data);
+            *size = (size_t)can_primary_byte_size_coolingversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGVERSION, &tmp, data);
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO: {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO: {
             union CanPrimaryMessages tmp;
             uint32_t r_buildtime;
             uint32_t r_commithash;
@@ -2573,16 +2628,16 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    &r_commithash,
                    &r_dirty);
 
-            tmp.dasrearversioninfo.buildtime =
+            tmp.coolingversioninfo.buildtime =
                 (uint32_t)r_buildtime;
-            tmp.dasrearversioninfo.commithash =
+            tmp.coolingversioninfo.commithash =
                 (uint32_t)r_commithash;
-            tmp.dasrearversioninfo.dirty =
+            tmp.coolingversioninfo.dirty =
                 (uint8_t)r_dirty;
-            *size = (size_t)can_primary_byte_size_dasrearversioninfo;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARVERSIONINFO, &tmp, data);
+            *size = (size_t)can_primary_byte_size_coolingversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGVERSIONINFO, &tmp, data);
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION: {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION: {
             union CanPrimaryMessages tmp;
             uint16_t r_major;
             uint16_t r_minor;
@@ -2596,16 +2651,16 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    &r_minor,
                    &r_patch);
 
-            tmp.dasrearlibcanversion.major =
+            tmp.coolinglibcanversion.major =
                 (uint16_t)r_major;
-            tmp.dasrearlibcanversion.minor =
+            tmp.coolinglibcanversion.minor =
                 (uint16_t)r_minor;
-            tmp.dasrearlibcanversion.patch =
+            tmp.coolinglibcanversion.patch =
                 (uint16_t)r_patch;
-            *size = (size_t)can_primary_byte_size_dasrearlibcanversion;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARLIBCANVERSION, &tmp, data);
+            *size = (size_t)can_primary_byte_size_coolinglibcanversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGLIBCANVERSION, &tmp, data);
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO: {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO: {
             union CanPrimaryMessages tmp;
             uint32_t r_generationtime;
             uint32_t r_commithash;
@@ -2619,50 +2674,513 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    &r_commithash,
                    &r_dirty);
 
-            tmp.dasrearlibcanversioninfo.generationtime =
+            tmp.coolinglibcanversioninfo.generationtime =
                 (uint32_t)r_generationtime;
-            tmp.dasrearlibcanversioninfo.commithash =
+            tmp.coolinglibcanversioninfo.commithash =
                 (uint32_t)r_commithash;
-            tmp.dasrearlibcanversioninfo.dirty =
+            tmp.coolinglibcanversioninfo.dirty =
                 (uint8_t)r_dirty;
-            *size = (size_t)can_primary_byte_size_dasrearlibcanversioninfo;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARLIBCANVERSIONINFO, &tmp, data);
+            *size = (size_t)can_primary_byte_size_coolinglibcanversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGLIBCANVERSIONINFO, &tmp, data);
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR: {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE: {
             union CanPrimaryMessages tmp;
-            uint8_t r_rearright;
-            uint8_t r_rearleft;
+            float r_frontleft;
+            float r_frontright;
+            float r_rearleft;
+            float r_rearright;
 
             sscanf(s,
-                   "%" SCNu8 ","
-                   "%" SCNu8 ",",
-                   &r_rearright,
-                   &r_rearleft);
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_frontleft,
+                   &r_frontright,
+                   &r_rearleft,
+                   &r_rearright);
 
-            tmp.tyretemperaturerear.rearright =
-                (uint8_t)r_rearright;
-            tmp.tyretemperaturerear.rearleft =
-                (uint8_t)r_rearleft;
-            *size = (size_t)can_primary_byte_size_tyretemperaturerear;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TYRETEMPERATUREREAR, &tmp, data);
+            tmp.coolingmotortemperature.frontleft =
+                (float)r_frontleft;
+            tmp.coolingmotortemperature.frontright =
+                (float)r_frontright;
+            tmp.coolingmotortemperature.rearleft =
+                (float)r_rearleft;
+            tmp.coolingmotortemperature.rearright =
+                (float)r_rearright;
+            *size = (size_t)can_primary_byte_size_coolingmotortemperature;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGMOTORTEMPERATURE, &tmp, data);
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR: {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE: {
             union CanPrimaryMessages tmp;
-            float r_heave;
-            float r_roll;
+            float r_radiatorleft;
+            float r_radiatorright;
+            float r_pumpleft;
+            float r_pumpright;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_radiatorleft,
+                   &r_radiatorright,
+                   &r_pumpleft,
+                   &r_pumpright);
+
+            tmp.coolingcircuittemperature.radiatorleft =
+                (float)r_radiatorleft;
+            tmp.coolingcircuittemperature.radiatorright =
+                (float)r_radiatorright;
+            tmp.coolingcircuittemperature.pumpleft =
+                (float)r_pumpleft;
+            tmp.coolingcircuittemperature.pumpright =
+                (float)r_pumpright;
+            *size = (size_t)can_primary_byte_size_coolingcircuittemperature;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCIRCUITTEMPERATURE, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE: {
+            union CanPrimaryMessages tmp;
+            float r_tsacin;
+            float r_tsacout;
+            float r_invertersout;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_tsacin,
+                   &r_tsacout,
+                   &r_invertersout);
+
+            tmp.coolingpowertemperature.tsacin =
+                (float)r_tsacin;
+            tmp.coolingpowertemperature.tsacout =
+                (float)r_tsacout;
+            tmp.coolingpowertemperature.invertersout =
+                (float)r_invertersout;
+            *size = (size_t)can_primary_byte_size_coolingpowertemperature;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGPOWERTEMPERATURE, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT: {
+            union CanPrimaryMessages tmp;
+            float r_pumpleft;
+            float r_pumpright;
+            float r_fanleft;
+            float r_fanright;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_pumpleft,
+                   &r_pumpright,
+                   &r_fanleft,
+                   &r_fanright);
+
+            tmp.coolingout.pumpleft =
+                (float)r_pumpleft;
+            tmp.coolingout.pumpright =
+                (float)r_pumpright;
+            tmp.coolingout.fanleft =
+                (float)r_fanleft;
+            tmp.coolingout.fanright =
+                (float)r_fanright;
+            *size = (size_t)can_primary_byte_size_coolingout;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGOUT, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM: {
+            union CanPrimaryMessages tmp;
+            uint8_t r_status;
+
+            sscanf(s,
+                   "%" SCNu8 ",",
+                   &r_status);
+
+            tmp.telemetryfsm.status =
+                (uint8_t)r_status;
+            *size = (size_t)can_primary_byte_size_telemetryfsm;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYFSM, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION: {
+            union CanPrimaryMessages tmp;
+            uint16_t r_major;
+            uint16_t r_minor;
+            uint16_t r_patch;
+
+            sscanf(s,
+                   "%" SCNu16 ","
+                   "%" SCNu16 ","
+                   "%" SCNu16 ",",
+                   &r_major,
+                   &r_minor,
+                   &r_patch);
+
+            tmp.telemetryversion.major =
+                (uint16_t)r_major;
+            tmp.telemetryversion.minor =
+                (uint16_t)r_minor;
+            tmp.telemetryversion.patch =
+                (uint16_t)r_patch;
+            *size = (size_t)can_primary_byte_size_telemetryversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYVERSION, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO: {
+            union CanPrimaryMessages tmp;
+            uint32_t r_buildtime;
+            uint32_t r_commithash;
+            uint8_t r_dirty;
+
+            sscanf(s,
+                   "%" SCNu32 ","
+                   "%" SCNu32 ","
+                   "%" SCNu8 ",",
+                   &r_buildtime,
+                   &r_commithash,
+                   &r_dirty);
+
+            tmp.telemetryversioninfo.buildtime =
+                (uint32_t)r_buildtime;
+            tmp.telemetryversioninfo.commithash =
+                (uint32_t)r_commithash;
+            tmp.telemetryversioninfo.dirty =
+                (uint8_t)r_dirty;
+            *size = (size_t)can_primary_byte_size_telemetryversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYVERSIONINFO, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION: {
+            union CanPrimaryMessages tmp;
+            uint16_t r_major;
+            uint16_t r_minor;
+            uint16_t r_patch;
+
+            sscanf(s,
+                   "%" SCNu16 ","
+                   "%" SCNu16 ","
+                   "%" SCNu16 ",",
+                   &r_major,
+                   &r_minor,
+                   &r_patch);
+
+            tmp.telemetrylibcanversion.major =
+                (uint16_t)r_major;
+            tmp.telemetrylibcanversion.minor =
+                (uint16_t)r_minor;
+            tmp.telemetrylibcanversion.patch =
+                (uint16_t)r_patch;
+            *size = (size_t)can_primary_byte_size_telemetrylibcanversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYLIBCANVERSION, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO: {
+            union CanPrimaryMessages tmp;
+            uint32_t r_generationtime;
+            uint32_t r_commithash;
+            uint8_t r_dirty;
+
+            sscanf(s,
+                   "%" SCNu32 ","
+                   "%" SCNu32 ","
+                   "%" SCNu8 ",",
+                   &r_generationtime,
+                   &r_commithash,
+                   &r_dirty);
+
+            tmp.telemetrylibcanversioninfo.generationtime =
+                (uint32_t)r_generationtime;
+            tmp.telemetrylibcanversioninfo.commithash =
+                (uint32_t)r_commithash;
+            tmp.telemetrylibcanversioninfo.dirty =
+                (uint8_t)r_dirty;
+            *size = (size_t)can_primary_byte_size_telemetrylibcanversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYLIBCANVERSIONINFO, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION: {
+            union CanPrimaryMessages tmp;
+            float r_x;
+            float r_y;
+            float r_psi;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_x,
+                   &r_y,
+                   &r_psi);
+
+            tmp.estimatedvehicleposition.x =
+                (float)r_x;
+            tmp.estimatedvehicleposition.y =
+                (float)r_y;
+            tmp.estimatedvehicleposition.psi =
+                (float)r_psi;
+            *size = (size_t)can_primary_byte_size_estimatedvehicleposition;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ESTIMATEDVEHICLEPOSITION, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY: {
+            union CanPrimaryMessages tmp;
+            float r_u;
+            float r_v;
 
             sscanf(s,
                    "%f,"
                    "%f,",
-                   &r_heave,
-                   &r_roll);
+                   &r_u,
+                   &r_v);
 
-            tmp.suspensionrear.heave =
-                (float)r_heave;
-            tmp.suspensionrear.roll =
-                (float)r_roll;
-            *size = (size_t)can_primary_byte_size_suspensionrear;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_SUSPENSIONREAR, &tmp, data);
+            tmp.estimatedvehiclevelocity.u =
+                (float)r_u;
+            tmp.estimatedvehiclevelocity.v =
+                (float)r_v;
+            *size = (size_t)can_primary_byte_size_estimatedvehiclevelocity;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ESTIMATEDVEHICLEVELOCITY, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP: {
+            union CanPrimaryMessages tmp;
+            uint8_t r_number;
+            float r_deltabestlap;
+
+            sscanf(s,
+                   "%" SCNu8 ","
+                   "%f,",
+                   &r_number,
+                   &r_deltabestlap);
+
+            tmp.currentlap.number =
+                (uint8_t)r_number;
+            tmp.currentlap.deltabestlap =
+                (float)r_deltabestlap;
+            *size = (size_t)can_primary_byte_size_currentlap;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CURRENTLAP, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP: {
+            union CanPrimaryMessages tmp;
+            uint8_t r_number;
+            float r_time;
+
+            sscanf(s,
+                   "%" SCNu8 ","
+                   "%f,",
+                   &r_number,
+                   &r_time);
+
+            tmp.bestlap.number =
+                (uint8_t)r_number;
+            tmp.bestlap.time =
+                (float)r_time;
+            *size = (size_t)can_primary_byte_size_bestlap;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BESTLAP, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP: {
+            union CanPrimaryMessages tmp;
+            float r_time;
+
+            sscanf(s,
+                   "%f,",
+                   &r_time);
+
+            tmp.lastlap.time =
+                (float)r_time;
+            *size = (size_t)can_primary_byte_size_lastlap;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LASTLAP, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS: {
+            union CanPrimaryMessages tmp;
+            uint8_t r_totalnumber;
+            uint16_t r_totaltime;
+
+            sscanf(s,
+                   "%" SCNu8 ","
+                   "%" SCNu16 ",",
+                   &r_totalnumber,
+                   &r_totaltime);
+
+            tmp.laps.totalnumber =
+                (uint8_t)r_totalnumber;
+            tmp.laps.totaltime =
+                (uint16_t)r_totaltime;
+            *size = (size_t)can_primary_byte_size_laps;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LAPS, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES: {
+            union CanPrimaryMessages tmp;
+            float r_s;
+            float r_n;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,",
+                   &r_s,
+                   &r_n);
+
+            tmp.curvilinearcoordinates.s =
+                (float)r_s;
+            tmp.curvilinearcoordinates.n =
+                (float)r_n;
+            *size = (size_t)can_primary_byte_size_curvilinearcoordinates;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CURVILINEARCOORDINATES, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET: {
+            union CanPrimaryMessages tmp;
+            uint8_t r_start;
+            float r_threshold;
+
+            sscanf(s,
+                   "%" SCNu8 ","
+                   "%f,",
+                   &r_start,
+                   &r_threshold);
+
+            tmp.raspberrytsacbalancingset.start =
+                (uint8_t)r_start;
+            tmp.raspberrytsacbalancingset.threshold =
+                (float)r_threshold;
+            *size = (size_t)can_primary_byte_size_raspberrytsacbalancingset;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYTSACBALANCINGSET, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET: {
+            union CanPrimaryMessages tmp;
+            uint8_t r_start;
+            float r_threshold;
+
+            sscanf(s,
+                   "%" SCNu8 ","
+                   "%f,",
+                   &r_start,
+                   &r_threshold);
+
+            tmp.raspberrylvacbalancingset.start =
+                (uint8_t)r_start;
+            tmp.raspberrylvacbalancingset.threshold =
+                (float)r_threshold;
+            *size = (size_t)can_primary_byte_size_raspberrylvacbalancingset;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYLVACBALANCINGSET, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION: {
+            union CanPrimaryMessages tmp;
+            uint16_t r_major;
+            uint16_t r_minor;
+            uint16_t r_patch;
+
+            sscanf(s,
+                   "%" SCNu16 ","
+                   "%" SCNu16 ","
+                   "%" SCNu16 ",",
+                   &r_major,
+                   &r_minor,
+                   &r_patch);
+
+            tmp.controlsversion.major =
+                (uint16_t)r_major;
+            tmp.controlsversion.minor =
+                (uint16_t)r_minor;
+            tmp.controlsversion.patch =
+                (uint16_t)r_patch;
+            *size = (size_t)can_primary_byte_size_controlsversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO: {
+            union CanPrimaryMessages tmp;
+            uint32_t r_buildtime;
+            uint32_t r_commithash;
+            uint8_t r_dirty;
+
+            sscanf(s,
+                   "%" SCNu32 ","
+                   "%" SCNu32 ","
+                   "%" SCNu8 ",",
+                   &r_buildtime,
+                   &r_commithash,
+                   &r_dirty);
+
+            tmp.controlsversioninfo.buildtime =
+                (uint32_t)r_buildtime;
+            tmp.controlsversioninfo.commithash =
+                (uint32_t)r_commithash;
+            tmp.controlsversioninfo.dirty =
+                (uint8_t)r_dirty;
+            *size = (size_t)can_primary_byte_size_controlsversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION: {
+            union CanPrimaryMessages tmp;
+            uint16_t r_major;
+            uint16_t r_minor;
+            uint16_t r_patch;
+
+            sscanf(s,
+                   "%" SCNu16 ","
+                   "%" SCNu16 ","
+                   "%" SCNu16 ",",
+                   &r_major,
+                   &r_minor,
+                   &r_patch);
+
+            tmp.controlslibcanversion.major =
+                (uint16_t)r_major;
+            tmp.controlslibcanversion.minor =
+                (uint16_t)r_minor;
+            tmp.controlslibcanversion.patch =
+                (uint16_t)r_patch;
+            *size = (size_t)can_primary_byte_size_controlslibcanversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO: {
+            union CanPrimaryMessages tmp;
+            uint32_t r_generationtime;
+            uint32_t r_commithash;
+            uint8_t r_dirty;
+
+            sscanf(s,
+                   "%" SCNu32 ","
+                   "%" SCNu32 ","
+                   "%" SCNu8 ",",
+                   &r_generationtime,
+                   &r_commithash,
+                   &r_dirty);
+
+            tmp.controlslibcanversioninfo.generationtime =
+                (uint32_t)r_generationtime;
+            tmp.controlslibcanversioninfo.commithash =
+                (uint32_t)r_commithash;
+            tmp.controlslibcanversioninfo.dirty =
+                (uint8_t)r_dirty;
+            *size = (size_t)can_primary_byte_size_controlslibcanversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET: {
+            union CanPrimaryMessages tmp;
+            uint8_t r_modeauto;
+            float r_fanright;
+            float r_fanleft;
+            float r_pumpright;
+            float r_pumpleft;
+
+            sscanf(s,
+                   "%" SCNu8 ","
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_modeauto,
+                   &r_fanright,
+                   &r_fanleft,
+                   &r_pumpright,
+                   &r_pumpleft);
+
+            tmp.coolingraspberryset.modeauto =
+                (uint8_t)r_modeauto;
+            tmp.coolingraspberryset.fanright =
+                (float)r_fanright;
+            tmp.coolingraspberryset.fanleft =
+                (float)r_fanleft;
+            tmp.coolingraspberryset.pumpright =
+                (float)r_pumpright;
+            tmp.coolingraspberryset.pumpleft =
+                (float)r_pumpleft;
+            *size = (size_t)can_primary_byte_size_coolingraspberryset;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET, &tmp, data);
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFSM: {
             union CanPrimaryMessages tmp;
@@ -3262,7 +3780,7 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
             *size = (size_t)can_primary_byte_size_lvactemperature;
             return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LVACTEMPERATURE, &tmp, data);
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM: {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM: {
             union CanPrimaryMessages tmp;
             uint8_t r_status;
 
@@ -3270,12 +3788,12 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    "%" SCNu8 ",",
                    &r_status);
 
-            tmp.steeringwheelfsm.status =
+            tmp.dasrearfsm.status =
                 (uint8_t)r_status;
-            *size = (size_t)can_primary_byte_size_steeringwheelfsm;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFSM, &tmp, data);
+            *size = (size_t)can_primary_byte_size_dasrearfsm;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARFSM, &tmp, data);
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION: {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION: {
             union CanPrimaryMessages tmp;
             uint16_t r_major;
             uint16_t r_minor;
@@ -3289,16 +3807,16 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    &r_minor,
                    &r_patch);
 
-            tmp.steeringwheelversion.major =
+            tmp.dasrearversion.major =
                 (uint16_t)r_major;
-            tmp.steeringwheelversion.minor =
+            tmp.dasrearversion.minor =
                 (uint16_t)r_minor;
-            tmp.steeringwheelversion.patch =
+            tmp.dasrearversion.patch =
                 (uint16_t)r_patch;
-            *size = (size_t)can_primary_byte_size_steeringwheelversion;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELVERSION, &tmp, data);
+            *size = (size_t)can_primary_byte_size_dasrearversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARVERSION, &tmp, data);
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO: {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO: {
             union CanPrimaryMessages tmp;
             uint32_t r_buildtime;
             uint32_t r_commithash;
@@ -3312,16 +3830,16 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    &r_commithash,
                    &r_dirty);
 
-            tmp.steeringwheelversioninfo.buildtime =
+            tmp.dasrearversioninfo.buildtime =
                 (uint32_t)r_buildtime;
-            tmp.steeringwheelversioninfo.commithash =
+            tmp.dasrearversioninfo.commithash =
                 (uint32_t)r_commithash;
-            tmp.steeringwheelversioninfo.dirty =
+            tmp.dasrearversioninfo.dirty =
                 (uint8_t)r_dirty;
-            *size = (size_t)can_primary_byte_size_steeringwheelversioninfo;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELVERSIONINFO, &tmp, data);
+            *size = (size_t)can_primary_byte_size_dasrearversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARVERSIONINFO, &tmp, data);
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION: {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION: {
             union CanPrimaryMessages tmp;
             uint16_t r_major;
             uint16_t r_minor;
@@ -3335,16 +3853,16 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    &r_minor,
                    &r_patch);
 
-            tmp.steeringwheellibcanversion.major =
+            tmp.dasrearlibcanversion.major =
                 (uint16_t)r_major;
-            tmp.steeringwheellibcanversion.minor =
+            tmp.dasrearlibcanversion.minor =
                 (uint16_t)r_minor;
-            tmp.steeringwheellibcanversion.patch =
+            tmp.dasrearlibcanversion.patch =
                 (uint16_t)r_patch;
-            *size = (size_t)can_primary_byte_size_steeringwheellibcanversion;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELLIBCANVERSION, &tmp, data);
+            *size = (size_t)can_primary_byte_size_dasrearlibcanversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARLIBCANVERSION, &tmp, data);
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO: {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO: {
             union CanPrimaryMessages tmp;
             uint32_t r_generationtime;
             uint32_t r_commithash;
@@ -3358,451 +3876,50 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                    &r_commithash,
                    &r_dirty);
 
-            tmp.steeringwheellibcanversioninfo.generationtime =
+            tmp.dasrearlibcanversioninfo.generationtime =
                 (uint32_t)r_generationtime;
-            tmp.steeringwheellibcanversioninfo.commithash =
+            tmp.dasrearlibcanversioninfo.commithash =
                 (uint32_t)r_commithash;
-            tmp.steeringwheellibcanversioninfo.dirty =
+            tmp.dasrearlibcanversioninfo.dirty =
                 (uint8_t)r_dirty;
-            *size = (size_t)can_primary_byte_size_steeringwheellibcanversioninfo;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELLIBCANVERSIONINFO, &tmp, data);
+            *size = (size_t)can_primary_byte_size_dasrearlibcanversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASREARLIBCANVERSIONINFO, &tmp, data);
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET: {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR: {
             union CanPrimaryMessages tmp;
-            float r_power;
-            float r_torquevectoring;
-            float r_regen;
-            uint8_t r_launchcontrol;
-
-            sscanf(s,
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%" SCNu8 ",",
-                   &r_power,
-                   &r_torquevectoring,
-                   &r_regen,
-                   &r_launchcontrol);
-
-            tmp.controlmapsset.power =
-                (float)r_power;
-            tmp.controlmapsset.torquevectoring =
-                (float)r_torquevectoring;
-            tmp.controlmapsset.regen =
-                (float)r_regen;
-            tmp.controlmapsset.launchcontrol =
-                (uint8_t)r_launchcontrol;
-            *size = (size_t)can_primary_byte_size_controlmapsset;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLMAPSSET, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION: {
-            union CanPrimaryMessages tmp;
-            uint8_t r_log;
-            uint8_t r_marker;
-            uint8_t r_ok;
-            uint8_t r_repeat;
-
-            sscanf(s,
-                   "%" SCNu8 ","
-                   "%" SCNu8 ","
-                   "%" SCNu8 ","
-                   "%" SCNu8 ",",
-                   &r_log,
-                   &r_marker,
-                   &r_ok,
-                   &r_repeat);
-
-            tmp.driveraction.log =
-                (uint8_t)r_log;
-            tmp.driveraction.marker =
-                (uint8_t)r_marker;
-            tmp.driveraction.ok =
-                (uint8_t)r_ok;
-            tmp.driveraction.repeat =
-                (uint8_t)r_repeat;
-            *size = (size_t)can_primary_byte_size_driveraction;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DRIVERACTION, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS: {
-            union CanPrimaryMessages tmp;
-            uint8_t r_tson;
-            uint8_t r_ptt;
+            uint8_t r_rearright;
+            uint8_t r_rearleft;
 
             sscanf(s,
                    "%" SCNu8 ","
                    "%" SCNu8 ",",
-                   &r_tson,
-                   &r_ptt);
+                   &r_rearright,
+                   &r_rearleft);
 
-            tmp.steeringwheelbuttonstatus.tson =
-                (uint8_t)r_tson;
-            tmp.steeringwheelbuttonstatus.ptt =
-                (uint8_t)r_ptt;
-            *size = (size_t)can_primary_byte_size_steeringwheelbuttonstatus;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELBUTTONSTATUS, &tmp, data);
+            tmp.tyretemperaturerear.rearright =
+                (uint8_t)r_rearright;
+            tmp.tyretemperaturerear.rearleft =
+                (uint8_t)r_rearleft;
+            *size = (size_t)can_primary_byte_size_tyretemperaturerear;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TYRETEMPERATUREREAR, &tmp, data);
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET: {
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR: {
             union CanPrimaryMessages tmp;
-            uint8_t r_modeauto;
-            float r_fanright;
-            float r_fanleft;
-            float r_pumpright;
-            float r_pumpleft;
+            float r_heave;
+            float r_roll;
 
             sscanf(s,
-                   "%" SCNu8 ","
-                   "%f,"
-                   "%f,"
                    "%f,"
                    "%f,",
-                   &r_modeauto,
-                   &r_fanright,
-                   &r_fanleft,
-                   &r_pumpright,
-                   &r_pumpleft);
+                   &r_heave,
+                   &r_roll);
 
-            tmp.coolingsteeringwheelset.modeauto =
-                (uint8_t)r_modeauto;
-            tmp.coolingsteeringwheelset.fanright =
-                (float)r_fanright;
-            tmp.coolingsteeringwheelset.fanleft =
-                (float)r_fanleft;
-            tmp.coolingsteeringwheelset.pumpright =
-                (float)r_pumpright;
-            tmp.coolingsteeringwheelset.pumpleft =
-                (float)r_pumpleft;
-            *size = (size_t)can_primary_byte_size_coolingsteeringwheelset;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGSTEERINGWHEELSET, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM: {
-            union CanPrimaryMessages tmp;
-            uint8_t r_status;
-
-            sscanf(s,
-                   "%" SCNu8 ",",
-                   &r_status);
-
-            tmp.coolingfsm.status =
-                (uint8_t)r_status;
-            *size = (size_t)can_primary_byte_size_coolingfsm;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGFSM, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION: {
-            union CanPrimaryMessages tmp;
-            uint16_t r_major;
-            uint16_t r_minor;
-            uint16_t r_patch;
-
-            sscanf(s,
-                   "%" SCNu16 ","
-                   "%" SCNu16 ","
-                   "%" SCNu16 ",",
-                   &r_major,
-                   &r_minor,
-                   &r_patch);
-
-            tmp.coolingversion.major =
-                (uint16_t)r_major;
-            tmp.coolingversion.minor =
-                (uint16_t)r_minor;
-            tmp.coolingversion.patch =
-                (uint16_t)r_patch;
-            *size = (size_t)can_primary_byte_size_coolingversion;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGVERSION, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO: {
-            union CanPrimaryMessages tmp;
-            uint32_t r_buildtime;
-            uint32_t r_commithash;
-            uint8_t r_dirty;
-
-            sscanf(s,
-                   "%" SCNu32 ","
-                   "%" SCNu32 ","
-                   "%" SCNu8 ",",
-                   &r_buildtime,
-                   &r_commithash,
-                   &r_dirty);
-
-            tmp.coolingversioninfo.buildtime =
-                (uint32_t)r_buildtime;
-            tmp.coolingversioninfo.commithash =
-                (uint32_t)r_commithash;
-            tmp.coolingversioninfo.dirty =
-                (uint8_t)r_dirty;
-            *size = (size_t)can_primary_byte_size_coolingversioninfo;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGVERSIONINFO, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION: {
-            union CanPrimaryMessages tmp;
-            uint16_t r_major;
-            uint16_t r_minor;
-            uint16_t r_patch;
-
-            sscanf(s,
-                   "%" SCNu16 ","
-                   "%" SCNu16 ","
-                   "%" SCNu16 ",",
-                   &r_major,
-                   &r_minor,
-                   &r_patch);
-
-            tmp.coolinglibcanversion.major =
-                (uint16_t)r_major;
-            tmp.coolinglibcanversion.minor =
-                (uint16_t)r_minor;
-            tmp.coolinglibcanversion.patch =
-                (uint16_t)r_patch;
-            *size = (size_t)can_primary_byte_size_coolinglibcanversion;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGLIBCANVERSION, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO: {
-            union CanPrimaryMessages tmp;
-            uint32_t r_generationtime;
-            uint32_t r_commithash;
-            uint8_t r_dirty;
-
-            sscanf(s,
-                   "%" SCNu32 ","
-                   "%" SCNu32 ","
-                   "%" SCNu8 ",",
-                   &r_generationtime,
-                   &r_commithash,
-                   &r_dirty);
-
-            tmp.coolinglibcanversioninfo.generationtime =
-                (uint32_t)r_generationtime;
-            tmp.coolinglibcanversioninfo.commithash =
-                (uint32_t)r_commithash;
-            tmp.coolinglibcanversioninfo.dirty =
-                (uint8_t)r_dirty;
-            *size = (size_t)can_primary_byte_size_coolinglibcanversioninfo;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGLIBCANVERSIONINFO, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE: {
-            union CanPrimaryMessages tmp;
-            float r_frontleft;
-            float r_frontright;
-            float r_rearleft;
-            float r_rearright;
-
-            sscanf(s,
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,",
-                   &r_frontleft,
-                   &r_frontright,
-                   &r_rearleft,
-                   &r_rearright);
-
-            tmp.coolingmotortemperature.frontleft =
-                (float)r_frontleft;
-            tmp.coolingmotortemperature.frontright =
-                (float)r_frontright;
-            tmp.coolingmotortemperature.rearleft =
-                (float)r_rearleft;
-            tmp.coolingmotortemperature.rearright =
-                (float)r_rearright;
-            *size = (size_t)can_primary_byte_size_coolingmotortemperature;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGMOTORTEMPERATURE, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE: {
-            union CanPrimaryMessages tmp;
-            float r_radiatorleft;
-            float r_radiatorright;
-            float r_pumpleft;
-            float r_pumpright;
-
-            sscanf(s,
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,",
-                   &r_radiatorleft,
-                   &r_radiatorright,
-                   &r_pumpleft,
-                   &r_pumpright);
-
-            tmp.coolingcircuittemperature.radiatorleft =
-                (float)r_radiatorleft;
-            tmp.coolingcircuittemperature.radiatorright =
-                (float)r_radiatorright;
-            tmp.coolingcircuittemperature.pumpleft =
-                (float)r_pumpleft;
-            tmp.coolingcircuittemperature.pumpright =
-                (float)r_pumpright;
-            *size = (size_t)can_primary_byte_size_coolingcircuittemperature;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGCIRCUITTEMPERATURE, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE: {
-            union CanPrimaryMessages tmp;
-            float r_tsacin;
-            float r_tsacout;
-            float r_invertersout;
-
-            sscanf(s,
-                   "%f,"
-                   "%f,"
-                   "%f,",
-                   &r_tsacin,
-                   &r_tsacout,
-                   &r_invertersout);
-
-            tmp.coolingpowertemperature.tsacin =
-                (float)r_tsacin;
-            tmp.coolingpowertemperature.tsacout =
-                (float)r_tsacout;
-            tmp.coolingpowertemperature.invertersout =
-                (float)r_invertersout;
-            *size = (size_t)can_primary_byte_size_coolingpowertemperature;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGPOWERTEMPERATURE, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT: {
-            union CanPrimaryMessages tmp;
-            float r_pumpleft;
-            float r_pumpright;
-            float r_fanleft;
-            float r_fanright;
-
-            sscanf(s,
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,",
-                   &r_pumpleft,
-                   &r_pumpright,
-                   &r_fanleft,
-                   &r_fanright);
-
-            tmp.coolingout.pumpleft =
-                (float)r_pumpleft;
-            tmp.coolingout.pumpright =
-                (float)r_pumpright;
-            tmp.coolingout.fanleft =
-                (float)r_fanleft;
-            tmp.coolingout.fanright =
-                (float)r_fanright;
-            *size = (size_t)can_primary_byte_size_coolingout;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGOUT, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM: {
-            union CanPrimaryMessages tmp;
-            uint8_t r_status;
-
-            sscanf(s,
-                   "%" SCNu8 ",",
-                   &r_status);
-
-            tmp.steeringfsm.status =
-                (uint8_t)r_status;
-            *size = (size_t)can_primary_byte_size_steeringfsm;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION: {
-            union CanPrimaryMessages tmp;
-            uint16_t r_major;
-            uint16_t r_minor;
-            uint16_t r_patch;
-
-            sscanf(s,
-                   "%" SCNu16 ","
-                   "%" SCNu16 ","
-                   "%" SCNu16 ",",
-                   &r_major,
-                   &r_minor,
-                   &r_patch);
-
-            tmp.steeringversion.major =
-                (uint16_t)r_major;
-            tmp.steeringversion.minor =
-                (uint16_t)r_minor;
-            tmp.steeringversion.patch =
-                (uint16_t)r_patch;
-            *size = (size_t)can_primary_byte_size_steeringversion;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSION, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO: {
-            union CanPrimaryMessages tmp;
-            uint32_t r_buildtime;
-            uint32_t r_commithash;
-            uint8_t r_dirty;
-
-            sscanf(s,
-                   "%" SCNu32 ","
-                   "%" SCNu32 ","
-                   "%" SCNu8 ",",
-                   &r_buildtime,
-                   &r_commithash,
-                   &r_dirty);
-
-            tmp.steeringversioninfo.buildtime =
-                (uint32_t)r_buildtime;
-            tmp.steeringversioninfo.commithash =
-                (uint32_t)r_commithash;
-            tmp.steeringversioninfo.dirty =
-                (uint8_t)r_dirty;
-            *size = (size_t)can_primary_byte_size_steeringversioninfo;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSIONINFO, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION: {
-            union CanPrimaryMessages tmp;
-            uint16_t r_major;
-            uint16_t r_minor;
-            uint16_t r_patch;
-
-            sscanf(s,
-                   "%" SCNu16 ","
-                   "%" SCNu16 ","
-                   "%" SCNu16 ",",
-                   &r_major,
-                   &r_minor,
-                   &r_patch);
-
-            tmp.steeringlibcanversion.major =
-                (uint16_t)r_major;
-            tmp.steeringlibcanversion.minor =
-                (uint16_t)r_minor;
-            tmp.steeringlibcanversion.patch =
-                (uint16_t)r_patch;
-            *size = (size_t)can_primary_byte_size_steeringlibcanversion;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSION, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO: {
-            union CanPrimaryMessages tmp;
-            uint32_t r_generationtime;
-            uint32_t r_commithash;
-            uint8_t r_dirty;
-
-            sscanf(s,
-                   "%" SCNu32 ","
-                   "%" SCNu32 ","
-                   "%" SCNu8 ",",
-                   &r_generationtime,
-                   &r_commithash,
-                   &r_dirty);
-
-            tmp.steeringlibcanversioninfo.generationtime =
-                (uint32_t)r_generationtime;
-            tmp.steeringlibcanversioninfo.commithash =
-                (uint32_t)r_commithash;
-            tmp.steeringlibcanversioninfo.dirty =
-                (uint8_t)r_dirty;
-            *size = (size_t)can_primary_byte_size_steeringlibcanversioninfo;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER: {
-            union CanPrimaryMessages tmp;
-            float r_angle;
-
-            sscanf(s,
-                   "%f,",
-                   &r_angle);
-
-            tmp.steeringencoder.angle =
-                (float)r_angle;
-            *size = (size_t)can_primary_byte_size_steeringencoder;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER, &tmp, data);
+            tmp.suspensionrear.heave =
+                (float)r_heave;
+            tmp.suspensionrear.roll =
+                (float)r_roll;
+            *size = (size_t)can_primary_byte_size_suspensionrear;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_SUSPENSIONREAR, &tmp, data);
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM: {
             union CanPrimaryMessages tmp;
@@ -3972,888 +4089,6 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
                 (float)r_inertia;
             *size = (size_t)can_primary_byte_size_dasshutdown;
             return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DASSHUTDOWN, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM: {
-            union CanPrimaryMessages tmp;
-            uint8_t r_vehiclestatus;
-            uint8_t r_krakenstatus;
-
-            sscanf(s,
-                   "%" SCNu8 ","
-                   "%" SCNu8 ",",
-                   &r_vehiclestatus,
-                   &r_krakenstatus);
-
-            tmp.ecufsm.vehiclestatus =
-                (uint8_t)r_vehiclestatus;
-            tmp.ecufsm.krakenstatus =
-                (uint8_t)r_krakenstatus;
-            *size = (size_t)can_primary_byte_size_ecufsm;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFSM, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION: {
-            union CanPrimaryMessages tmp;
-            uint16_t r_major;
-            uint16_t r_minor;
-            uint16_t r_patch;
-
-            sscanf(s,
-                   "%" SCNu16 ","
-                   "%" SCNu16 ","
-                   "%" SCNu16 ",",
-                   &r_major,
-                   &r_minor,
-                   &r_patch);
-
-            tmp.ecuversion.major =
-                (uint16_t)r_major;
-            tmp.ecuversion.minor =
-                (uint16_t)r_minor;
-            tmp.ecuversion.patch =
-                (uint16_t)r_patch;
-            *size = (size_t)can_primary_byte_size_ecuversion;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUVERSION, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO: {
-            union CanPrimaryMessages tmp;
-            uint32_t r_buildtime;
-            uint32_t r_commithash;
-            uint8_t r_dirty;
-
-            sscanf(s,
-                   "%" SCNu32 ","
-                   "%" SCNu32 ","
-                   "%" SCNu8 ",",
-                   &r_buildtime,
-                   &r_commithash,
-                   &r_dirty);
-
-            tmp.ecuversioninfo.buildtime =
-                (uint32_t)r_buildtime;
-            tmp.ecuversioninfo.commithash =
-                (uint32_t)r_commithash;
-            tmp.ecuversioninfo.dirty =
-                (uint8_t)r_dirty;
-            *size = (size_t)can_primary_byte_size_ecuversioninfo;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUVERSIONINFO, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION: {
-            union CanPrimaryMessages tmp;
-            uint16_t r_major;
-            uint16_t r_minor;
-            uint16_t r_patch;
-
-            sscanf(s,
-                   "%" SCNu16 ","
-                   "%" SCNu16 ","
-                   "%" SCNu16 ",",
-                   &r_major,
-                   &r_minor,
-                   &r_patch);
-
-            tmp.eculibcanversion.major =
-                (uint16_t)r_major;
-            tmp.eculibcanversion.minor =
-                (uint16_t)r_minor;
-            tmp.eculibcanversion.patch =
-                (uint16_t)r_patch;
-            *size = (size_t)can_primary_byte_size_eculibcanversion;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECULIBCANVERSION, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO: {
-            union CanPrimaryMessages tmp;
-            uint32_t r_generationtime;
-            uint32_t r_commithash;
-            uint8_t r_dirty;
-
-            sscanf(s,
-                   "%" SCNu32 ","
-                   "%" SCNu32 ","
-                   "%" SCNu8 ",",
-                   &r_generationtime,
-                   &r_commithash,
-                   &r_dirty);
-
-            tmp.eculibcanversioninfo.generationtime =
-                (uint32_t)r_generationtime;
-            tmp.eculibcanversioninfo.commithash =
-                (uint32_t)r_commithash;
-            tmp.eculibcanversioninfo.dirty =
-                (uint8_t)r_dirty;
-            *size = (size_t)can_primary_byte_size_eculibcanversioninfo;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECULIBCANVERSIONINFO, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET: {
-            union CanPrimaryMessages tmp;
-            uint8_t r_status;
-
-            sscanf(s,
-                   "%" SCNu8 ",",
-                   &r_status);
-
-            tmp.bmsset.status =
-                (uint8_t)r_status;
-            *size = (size_t)can_primary_byte_size_bmsset;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BMSSET, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE: {
-            union CanPrimaryMessages tmp;
-            float r_voltagein;
-            float r_voltageout;
-
-            sscanf(s,
-                   "%f,"
-                   "%f,",
-                   &r_voltagein,
-                   &r_voltageout);
-
-            tmp.shutdownstate.voltagein =
-                (float)r_voltagein;
-            tmp.shutdownstate.voltageout =
-                (float)r_voltageout;
-            *size = (size_t)can_primary_byte_size_shutdownstate;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_SHUTDOWNSTATE, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT: {
-            union CanPrimaryMessages tmp;
-            uint8_t r_status;
-
-            sscanf(s,
-                   "%" SCNu8 ",",
-                   &r_status);
-
-            tmp.ptt.status =
-                (uint8_t)r_status;
-            *size = (size_t)can_primary_byte_size_ptt;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PTT, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE: {
-            union CanPrimaryMessages tmp;
-            float r_temperaturefl;
-            float r_temperaturefr;
-            float r_temperaturerl;
-            float r_temperaturerr;
-
-            sscanf(s,
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,",
-                   &r_temperaturefl,
-                   &r_temperaturefr,
-                   &r_temperaturerl,
-                   &r_temperaturerr);
-
-            tmp.invertertemperature.temperaturefl =
-                (float)r_temperaturefl;
-            tmp.invertertemperature.temperaturefr =
-                (float)r_temperaturefr;
-            tmp.invertertemperature.temperaturerl =
-                (float)r_temperaturerl;
-            tmp.invertertemperature.temperaturerr =
-                (float)r_temperaturerr;
-            *size = (size_t)can_primary_byte_size_invertertemperature;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_INVERTERTEMPERATURE, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE: {
-            union CanPrimaryMessages tmp;
-            float r_temperaturefl;
-            float r_temperaturefr;
-            float r_temperaturerl;
-            float r_temperaturerr;
-
-            sscanf(s,
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,",
-                   &r_temperaturefl,
-                   &r_temperaturefr,
-                   &r_temperaturerl,
-                   &r_temperaturerr);
-
-            tmp.motortemperature.temperaturefl =
-                (float)r_temperaturefl;
-            tmp.motortemperature.temperaturefr =
-                (float)r_temperaturefr;
-            tmp.motortemperature.temperaturerl =
-                (float)r_temperaturerl;
-            tmp.motortemperature.temperaturerr =
-                (float)r_temperaturerr;
-            *size = (size_t)can_primary_byte_size_motortemperature;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_MOTORTEMPERATURE, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE: {
-            union CanPrimaryMessages tmp;
-            float r_torquefl;
-            float r_torquefr;
-            float r_torquerl;
-            float r_torquerr;
-
-            sscanf(s,
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,",
-                   &r_torquefl,
-                   &r_torquefr,
-                   &r_torquerl,
-                   &r_torquerr);
-
-            tmp.motortorque.torquefl =
-                (float)r_torquefl;
-            tmp.motortorque.torquefr =
-                (float)r_torquefr;
-            tmp.motortorque.torquerl =
-                (float)r_torquerl;
-            tmp.motortorque.torquerr =
-                (float)r_torquerr;
-            *size = (size_t)can_primary_byte_size_motortorque;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_MOTORTORQUE, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET: {
-            union CanPrimaryMessages tmp;
-            uint8_t r_modeauto;
-            float r_fanright;
-            float r_fanleft;
-            float r_pumpright;
-            float r_pumpleft;
-
-            sscanf(s,
-                   "%" SCNu8 ","
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,",
-                   &r_modeauto,
-                   &r_fanright,
-                   &r_fanleft,
-                   &r_pumpright,
-                   &r_pumpleft);
-
-            tmp.coolingecuset.modeauto =
-                (uint8_t)r_modeauto;
-            tmp.coolingecuset.fanright =
-                (float)r_fanright;
-            tmp.coolingecuset.fanleft =
-                (float)r_fanleft;
-            tmp.coolingecuset.pumpright =
-                (float)r_pumpright;
-            tmp.coolingecuset.pumpleft =
-                (float)r_pumpleft;
-            *size = (size_t)can_primary_byte_size_coolingecuset;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM: {
-            union CanPrimaryMessages tmp;
-            uint8_t r_status;
-
-            sscanf(s,
-                   "%" SCNu8 ",",
-                   &r_status);
-
-            tmp.telemetryfsm.status =
-                (uint8_t)r_status;
-            *size = (size_t)can_primary_byte_size_telemetryfsm;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYFSM, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION: {
-            union CanPrimaryMessages tmp;
-            uint16_t r_major;
-            uint16_t r_minor;
-            uint16_t r_patch;
-
-            sscanf(s,
-                   "%" SCNu16 ","
-                   "%" SCNu16 ","
-                   "%" SCNu16 ",",
-                   &r_major,
-                   &r_minor,
-                   &r_patch);
-
-            tmp.telemetryversion.major =
-                (uint16_t)r_major;
-            tmp.telemetryversion.minor =
-                (uint16_t)r_minor;
-            tmp.telemetryversion.patch =
-                (uint16_t)r_patch;
-            *size = (size_t)can_primary_byte_size_telemetryversion;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYVERSION, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO: {
-            union CanPrimaryMessages tmp;
-            uint32_t r_buildtime;
-            uint32_t r_commithash;
-            uint8_t r_dirty;
-
-            sscanf(s,
-                   "%" SCNu32 ","
-                   "%" SCNu32 ","
-                   "%" SCNu8 ",",
-                   &r_buildtime,
-                   &r_commithash,
-                   &r_dirty);
-
-            tmp.telemetryversioninfo.buildtime =
-                (uint32_t)r_buildtime;
-            tmp.telemetryversioninfo.commithash =
-                (uint32_t)r_commithash;
-            tmp.telemetryversioninfo.dirty =
-                (uint8_t)r_dirty;
-            *size = (size_t)can_primary_byte_size_telemetryversioninfo;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYVERSIONINFO, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION: {
-            union CanPrimaryMessages tmp;
-            uint16_t r_major;
-            uint16_t r_minor;
-            uint16_t r_patch;
-
-            sscanf(s,
-                   "%" SCNu16 ","
-                   "%" SCNu16 ","
-                   "%" SCNu16 ",",
-                   &r_major,
-                   &r_minor,
-                   &r_patch);
-
-            tmp.telemetrylibcanversion.major =
-                (uint16_t)r_major;
-            tmp.telemetrylibcanversion.minor =
-                (uint16_t)r_minor;
-            tmp.telemetrylibcanversion.patch =
-                (uint16_t)r_patch;
-            *size = (size_t)can_primary_byte_size_telemetrylibcanversion;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYLIBCANVERSION, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO: {
-            union CanPrimaryMessages tmp;
-            uint32_t r_generationtime;
-            uint32_t r_commithash;
-            uint8_t r_dirty;
-
-            sscanf(s,
-                   "%" SCNu32 ","
-                   "%" SCNu32 ","
-                   "%" SCNu8 ",",
-                   &r_generationtime,
-                   &r_commithash,
-                   &r_dirty);
-
-            tmp.telemetrylibcanversioninfo.generationtime =
-                (uint32_t)r_generationtime;
-            tmp.telemetrylibcanversioninfo.commithash =
-                (uint32_t)r_commithash;
-            tmp.telemetrylibcanversioninfo.dirty =
-                (uint8_t)r_dirty;
-            *size = (size_t)can_primary_byte_size_telemetrylibcanversioninfo;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TELEMETRYLIBCANVERSIONINFO, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION: {
-            union CanPrimaryMessages tmp;
-            float r_x;
-            float r_y;
-            float r_psi;
-
-            sscanf(s,
-                   "%f,"
-                   "%f,"
-                   "%f,",
-                   &r_x,
-                   &r_y,
-                   &r_psi);
-
-            tmp.estimatedvehicleposition.x =
-                (float)r_x;
-            tmp.estimatedvehicleposition.y =
-                (float)r_y;
-            tmp.estimatedvehicleposition.psi =
-                (float)r_psi;
-            *size = (size_t)can_primary_byte_size_estimatedvehicleposition;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ESTIMATEDVEHICLEPOSITION, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY: {
-            union CanPrimaryMessages tmp;
-            float r_u;
-            float r_v;
-
-            sscanf(s,
-                   "%f,"
-                   "%f,",
-                   &r_u,
-                   &r_v);
-
-            tmp.estimatedvehiclevelocity.u =
-                (float)r_u;
-            tmp.estimatedvehiclevelocity.v =
-                (float)r_v;
-            *size = (size_t)can_primary_byte_size_estimatedvehiclevelocity;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ESTIMATEDVEHICLEVELOCITY, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP: {
-            union CanPrimaryMessages tmp;
-            uint8_t r_number;
-            float r_deltabestlap;
-
-            sscanf(s,
-                   "%" SCNu8 ","
-                   "%f,",
-                   &r_number,
-                   &r_deltabestlap);
-
-            tmp.currentlap.number =
-                (uint8_t)r_number;
-            tmp.currentlap.deltabestlap =
-                (float)r_deltabestlap;
-            *size = (size_t)can_primary_byte_size_currentlap;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CURRENTLAP, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP: {
-            union CanPrimaryMessages tmp;
-            uint8_t r_number;
-            float r_time;
-
-            sscanf(s,
-                   "%" SCNu8 ","
-                   "%f,",
-                   &r_number,
-                   &r_time);
-
-            tmp.bestlap.number =
-                (uint8_t)r_number;
-            tmp.bestlap.time =
-                (float)r_time;
-            *size = (size_t)can_primary_byte_size_bestlap;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BESTLAP, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP: {
-            union CanPrimaryMessages tmp;
-            float r_time;
-
-            sscanf(s,
-                   "%f,",
-                   &r_time);
-
-            tmp.lastlap.time =
-                (float)r_time;
-            *size = (size_t)can_primary_byte_size_lastlap;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LASTLAP, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS: {
-            union CanPrimaryMessages tmp;
-            uint8_t r_totalnumber;
-            uint16_t r_totaltime;
-
-            sscanf(s,
-                   "%" SCNu8 ","
-                   "%" SCNu16 ",",
-                   &r_totalnumber,
-                   &r_totaltime);
-
-            tmp.laps.totalnumber =
-                (uint8_t)r_totalnumber;
-            tmp.laps.totaltime =
-                (uint16_t)r_totaltime;
-            *size = (size_t)can_primary_byte_size_laps;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_LAPS, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES: {
-            union CanPrimaryMessages tmp;
-            float r_s;
-            float r_n;
-
-            sscanf(s,
-                   "%f,"
-                   "%f,",
-                   &r_s,
-                   &r_n);
-
-            tmp.curvilinearcoordinates.s =
-                (float)r_s;
-            tmp.curvilinearcoordinates.n =
-                (float)r_n;
-            *size = (size_t)can_primary_byte_size_curvilinearcoordinates;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CURVILINEARCOORDINATES, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET: {
-            union CanPrimaryMessages tmp;
-            uint8_t r_start;
-            float r_threshold;
-
-            sscanf(s,
-                   "%" SCNu8 ","
-                   "%f,",
-                   &r_start,
-                   &r_threshold);
-
-            tmp.raspberrytsacbalancingset.start =
-                (uint8_t)r_start;
-            tmp.raspberrytsacbalancingset.threshold =
-                (float)r_threshold;
-            *size = (size_t)can_primary_byte_size_raspberrytsacbalancingset;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYTSACBALANCINGSET, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET: {
-            union CanPrimaryMessages tmp;
-            uint8_t r_start;
-            float r_threshold;
-
-            sscanf(s,
-                   "%" SCNu8 ","
-                   "%f,",
-                   &r_start,
-                   &r_threshold);
-
-            tmp.raspberrylvacbalancingset.start =
-                (uint8_t)r_start;
-            tmp.raspberrylvacbalancingset.threshold =
-                (float)r_threshold;
-            *size = (size_t)can_primary_byte_size_raspberrylvacbalancingset;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_RASPBERRYLVACBALANCINGSET, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION: {
-            union CanPrimaryMessages tmp;
-            uint16_t r_major;
-            uint16_t r_minor;
-            uint16_t r_patch;
-
-            sscanf(s,
-                   "%" SCNu16 ","
-                   "%" SCNu16 ","
-                   "%" SCNu16 ",",
-                   &r_major,
-                   &r_minor,
-                   &r_patch);
-
-            tmp.controlsversion.major =
-                (uint16_t)r_major;
-            tmp.controlsversion.minor =
-                (uint16_t)r_minor;
-            tmp.controlsversion.patch =
-                (uint16_t)r_patch;
-            *size = (size_t)can_primary_byte_size_controlsversion;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSION, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO: {
-            union CanPrimaryMessages tmp;
-            uint32_t r_buildtime;
-            uint32_t r_commithash;
-            uint8_t r_dirty;
-
-            sscanf(s,
-                   "%" SCNu32 ","
-                   "%" SCNu32 ","
-                   "%" SCNu8 ",",
-                   &r_buildtime,
-                   &r_commithash,
-                   &r_dirty);
-
-            tmp.controlsversioninfo.buildtime =
-                (uint32_t)r_buildtime;
-            tmp.controlsversioninfo.commithash =
-                (uint32_t)r_commithash;
-            tmp.controlsversioninfo.dirty =
-                (uint8_t)r_dirty;
-            *size = (size_t)can_primary_byte_size_controlsversioninfo;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSVERSIONINFO, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION: {
-            union CanPrimaryMessages tmp;
-            uint16_t r_major;
-            uint16_t r_minor;
-            uint16_t r_patch;
-
-            sscanf(s,
-                   "%" SCNu16 ","
-                   "%" SCNu16 ","
-                   "%" SCNu16 ",",
-                   &r_major,
-                   &r_minor,
-                   &r_patch);
-
-            tmp.controlslibcanversion.major =
-                (uint16_t)r_major;
-            tmp.controlslibcanversion.minor =
-                (uint16_t)r_minor;
-            tmp.controlslibcanversion.patch =
-                (uint16_t)r_patch;
-            *size = (size_t)can_primary_byte_size_controlslibcanversion;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSION, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO: {
-            union CanPrimaryMessages tmp;
-            uint32_t r_generationtime;
-            uint32_t r_commithash;
-            uint8_t r_dirty;
-
-            sscanf(s,
-                   "%" SCNu32 ","
-                   "%" SCNu32 ","
-                   "%" SCNu8 ",",
-                   &r_generationtime,
-                   &r_commithash,
-                   &r_dirty);
-
-            tmp.controlslibcanversioninfo.generationtime =
-                (uint32_t)r_generationtime;
-            tmp.controlslibcanversioninfo.commithash =
-                (uint32_t)r_commithash;
-            tmp.controlslibcanversioninfo.dirty =
-                (uint8_t)r_dirty;
-            *size = (size_t)can_primary_byte_size_controlslibcanversioninfo;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLSLIBCANVERSIONINFO, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET: {
-            union CanPrimaryMessages tmp;
-            uint8_t r_modeauto;
-            float r_fanright;
-            float r_fanleft;
-            float r_pumpright;
-            float r_pumpleft;
-
-            sscanf(s,
-                   "%" SCNu8 ","
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,",
-                   &r_modeauto,
-                   &r_fanright,
-                   &r_fanleft,
-                   &r_pumpright,
-                   &r_pumpleft);
-
-            tmp.coolingraspberryset.modeauto =
-                (uint8_t)r_modeauto;
-            tmp.coolingraspberryset.fanright =
-                (float)r_fanright;
-            tmp.coolingraspberryset.fanleft =
-                (float)r_fanleft;
-            tmp.coolingraspberryset.pumpright =
-                (float)r_pumpright;
-            tmp.coolingraspberryset.pumpleft =
-                (float)r_pumpleft;
-            *size = (size_t)can_primary_byte_size_coolingraspberryset;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGRASPBERRYSET, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM: {
-            union CanPrimaryMessages tmp;
-            uint8_t r_status;
-
-            sscanf(s,
-                   "%" SCNu8 ",",
-                   &r_status);
-
-            tmp.pedalsfsm.status =
-                (uint8_t)r_status;
-            *size = (size_t)can_primary_byte_size_pedalsfsm;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFSM, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION: {
-            union CanPrimaryMessages tmp;
-            uint16_t r_major;
-            uint16_t r_minor;
-            uint16_t r_patch;
-
-            sscanf(s,
-                   "%" SCNu16 ","
-                   "%" SCNu16 ","
-                   "%" SCNu16 ",",
-                   &r_major,
-                   &r_minor,
-                   &r_patch);
-
-            tmp.pedalsversion.major =
-                (uint16_t)r_major;
-            tmp.pedalsversion.minor =
-                (uint16_t)r_minor;
-            tmp.pedalsversion.patch =
-                (uint16_t)r_patch;
-            *size = (size_t)can_primary_byte_size_pedalsversion;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSVERSION, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO: {
-            union CanPrimaryMessages tmp;
-            uint32_t r_buildtime;
-            uint32_t r_commithash;
-            uint8_t r_dirty;
-
-            sscanf(s,
-                   "%" SCNu32 ","
-                   "%" SCNu32 ","
-                   "%" SCNu8 ",",
-                   &r_buildtime,
-                   &r_commithash,
-                   &r_dirty);
-
-            tmp.pedalsversioninfo.buildtime =
-                (uint32_t)r_buildtime;
-            tmp.pedalsversioninfo.commithash =
-                (uint32_t)r_commithash;
-            tmp.pedalsversioninfo.dirty =
-                (uint8_t)r_dirty;
-            *size = (size_t)can_primary_byte_size_pedalsversioninfo;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSVERSIONINFO, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION: {
-            union CanPrimaryMessages tmp;
-            uint16_t r_major;
-            uint16_t r_minor;
-            uint16_t r_patch;
-
-            sscanf(s,
-                   "%" SCNu16 ","
-                   "%" SCNu16 ","
-                   "%" SCNu16 ",",
-                   &r_major,
-                   &r_minor,
-                   &r_patch);
-
-            tmp.pedalslibcanversion.major =
-                (uint16_t)r_major;
-            tmp.pedalslibcanversion.minor =
-                (uint16_t)r_minor;
-            tmp.pedalslibcanversion.patch =
-                (uint16_t)r_patch;
-            *size = (size_t)can_primary_byte_size_pedalslibcanversion;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSLIBCANVERSION, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO: {
-            union CanPrimaryMessages tmp;
-            uint32_t r_generationtime;
-            uint32_t r_commithash;
-            uint8_t r_dirty;
-
-            sscanf(s,
-                   "%" SCNu32 ","
-                   "%" SCNu32 ","
-                   "%" SCNu8 ",",
-                   &r_generationtime,
-                   &r_commithash,
-                   &r_dirty);
-
-            tmp.pedalslibcanversioninfo.generationtime =
-                (uint32_t)r_generationtime;
-            tmp.pedalslibcanversioninfo.commithash =
-                (uint32_t)r_commithash;
-            tmp.pedalslibcanversioninfo.dirty =
-                (uint8_t)r_dirty;
-            *size = (size_t)can_primary_byte_size_pedalslibcanversioninfo;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSLIBCANVERSIONINFO, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE: {
-            union CanPrimaryMessages tmp;
-            float r_apps1;
-            float r_apps2;
-            float r_apps3;
-            float r_travel;
-            uint8_t r_plausibility;
-
-            sscanf(s,
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%" SCNu8 ",",
-                   &r_apps1,
-                   &r_apps2,
-                   &r_apps3,
-                   &r_travel,
-                   &r_plausibility);
-
-            tmp.pedalsthrottle.apps1 =
-                (float)r_apps1;
-            tmp.pedalsthrottle.apps2 =
-                (float)r_apps2;
-            tmp.pedalsthrottle.apps3 =
-                (float)r_apps3;
-            tmp.pedalsthrottle.travel =
-                (float)r_travel;
-            tmp.pedalsthrottle.plausibility =
-                (uint8_t)r_plausibility;
-            *size = (size_t)can_primary_byte_size_pedalsthrottle;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSTHROTTLE, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE: {
-            union CanPrimaryMessages tmp;
-            float r_pressurefl;
-            float r_pressurefr;
-            float r_pressurerl;
-            float r_pressurerr;
-            float r_travel;
-            float r_botsvoltage;
-
-            sscanf(s,
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,",
-                   &r_pressurefl,
-                   &r_pressurefr,
-                   &r_pressurerl,
-                   &r_pressurerr,
-                   &r_travel,
-                   &r_botsvoltage);
-
-            tmp.pedalsbrake.pressurefl =
-                (float)r_pressurefl;
-            tmp.pedalsbrake.pressurefr =
-                (float)r_pressurefr;
-            tmp.pedalsbrake.pressurerl =
-                (float)r_pressurerl;
-            tmp.pedalsbrake.pressurerr =
-                (float)r_pressurerr;
-            tmp.pedalsbrake.travel =
-                (float)r_travel;
-            tmp.pedalsbrake.botsvoltage =
-                (float)r_botsvoltage;
-            *size = (size_t)can_primary_byte_size_pedalsbrake;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSBRAKE, &tmp, data);
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS: {
-            union CanPrimaryMessages tmp;
-            float r_pressuretank1;
-            float r_pressuretank2;
-            float r_pressureline1;
-            float r_pressureline2;
-            uint16_t r_loadline1;
-            uint16_t r_loadline2;
-            float r_shutdownvoltage;
-
-            sscanf(s,
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%" SCNu16 ","
-                   "%" SCNu16 ","
-                   "%f,",
-                   &r_pressuretank1,
-                   &r_pressuretank2,
-                   &r_pressureline1,
-                   &r_pressureline2,
-                   &r_loadline1,
-                   &r_loadline2,
-                   &r_shutdownvoltage);
-
-            tmp.brakesebs.pressuretank1 =
-                (float)r_pressuretank1;
-            tmp.brakesebs.pressuretank2 =
-                (float)r_pressuretank2;
-            tmp.brakesebs.pressureline1 =
-                (float)r_pressureline1;
-            tmp.brakesebs.pressureline2 =
-                (float)r_pressureline2;
-            tmp.brakesebs.loadline1 =
-                (uint16_t)r_loadline1;
-            tmp.brakesebs.loadline2 =
-                (uint16_t)r_loadline2;
-            tmp.brakesebs.shutdownvoltage =
-                (float)r_shutdownvoltage;
-            *size = (size_t)can_primary_byte_size_brakesebs;
-            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BRAKESEBS, &tmp, data);
         }
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACSTATUS: {
             union CanPrimaryMessages tmp;
@@ -10058,6 +9293,826 @@ int primary_serialize_from_string(enum CanPrimaryMessageFrameId id, char *s, uin
             *size = (size_t)can_primary_byte_size_tsaccellboarderrorc;
             return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_TSACCELLBOARDERRORC, &tmp, data);
         }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM: {
+            union CanPrimaryMessages tmp;
+            uint8_t r_status;
+
+            sscanf(s,
+                   "%" SCNu8 ",",
+                   &r_status);
+
+            tmp.steeringfsm.status =
+                (uint8_t)r_status;
+            *size = (size_t)can_primary_byte_size_steeringfsm;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGFSM, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION: {
+            union CanPrimaryMessages tmp;
+            uint16_t r_major;
+            uint16_t r_minor;
+            uint16_t r_patch;
+
+            sscanf(s,
+                   "%" SCNu16 ","
+                   "%" SCNu16 ","
+                   "%" SCNu16 ",",
+                   &r_major,
+                   &r_minor,
+                   &r_patch);
+
+            tmp.steeringversion.major =
+                (uint16_t)r_major;
+            tmp.steeringversion.minor =
+                (uint16_t)r_minor;
+            tmp.steeringversion.patch =
+                (uint16_t)r_patch;
+            *size = (size_t)can_primary_byte_size_steeringversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSION, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO: {
+            union CanPrimaryMessages tmp;
+            uint32_t r_buildtime;
+            uint32_t r_commithash;
+            uint8_t r_dirty;
+
+            sscanf(s,
+                   "%" SCNu32 ","
+                   "%" SCNu32 ","
+                   "%" SCNu8 ",",
+                   &r_buildtime,
+                   &r_commithash,
+                   &r_dirty);
+
+            tmp.steeringversioninfo.buildtime =
+                (uint32_t)r_buildtime;
+            tmp.steeringversioninfo.commithash =
+                (uint32_t)r_commithash;
+            tmp.steeringversioninfo.dirty =
+                (uint8_t)r_dirty;
+            *size = (size_t)can_primary_byte_size_steeringversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGVERSIONINFO, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION: {
+            union CanPrimaryMessages tmp;
+            uint16_t r_major;
+            uint16_t r_minor;
+            uint16_t r_patch;
+
+            sscanf(s,
+                   "%" SCNu16 ","
+                   "%" SCNu16 ","
+                   "%" SCNu16 ",",
+                   &r_major,
+                   &r_minor,
+                   &r_patch);
+
+            tmp.steeringlibcanversion.major =
+                (uint16_t)r_major;
+            tmp.steeringlibcanversion.minor =
+                (uint16_t)r_minor;
+            tmp.steeringlibcanversion.patch =
+                (uint16_t)r_patch;
+            *size = (size_t)can_primary_byte_size_steeringlibcanversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSION, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO: {
+            union CanPrimaryMessages tmp;
+            uint32_t r_generationtime;
+            uint32_t r_commithash;
+            uint8_t r_dirty;
+
+            sscanf(s,
+                   "%" SCNu32 ","
+                   "%" SCNu32 ","
+                   "%" SCNu8 ",",
+                   &r_generationtime,
+                   &r_commithash,
+                   &r_dirty);
+
+            tmp.steeringlibcanversioninfo.generationtime =
+                (uint32_t)r_generationtime;
+            tmp.steeringlibcanversioninfo.commithash =
+                (uint32_t)r_commithash;
+            tmp.steeringlibcanversioninfo.dirty =
+                (uint8_t)r_dirty;
+            *size = (size_t)can_primary_byte_size_steeringlibcanversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGLIBCANVERSIONINFO, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER: {
+            union CanPrimaryMessages tmp;
+            float r_angle;
+
+            sscanf(s,
+                   "%f,",
+                   &r_angle);
+
+            tmp.steeringencoder.angle =
+                (float)r_angle;
+            *size = (size_t)can_primary_byte_size_steeringencoder;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGENCODER, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM: {
+            union CanPrimaryMessages tmp;
+            uint8_t r_status;
+
+            sscanf(s,
+                   "%" SCNu8 ",",
+                   &r_status);
+
+            tmp.steeringwheelfsm.status =
+                (uint8_t)r_status;
+            *size = (size_t)can_primary_byte_size_steeringwheelfsm;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELFSM, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION: {
+            union CanPrimaryMessages tmp;
+            uint16_t r_major;
+            uint16_t r_minor;
+            uint16_t r_patch;
+
+            sscanf(s,
+                   "%" SCNu16 ","
+                   "%" SCNu16 ","
+                   "%" SCNu16 ",",
+                   &r_major,
+                   &r_minor,
+                   &r_patch);
+
+            tmp.steeringwheelversion.major =
+                (uint16_t)r_major;
+            tmp.steeringwheelversion.minor =
+                (uint16_t)r_minor;
+            tmp.steeringwheelversion.patch =
+                (uint16_t)r_patch;
+            *size = (size_t)can_primary_byte_size_steeringwheelversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELVERSION, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO: {
+            union CanPrimaryMessages tmp;
+            uint32_t r_buildtime;
+            uint32_t r_commithash;
+            uint8_t r_dirty;
+
+            sscanf(s,
+                   "%" SCNu32 ","
+                   "%" SCNu32 ","
+                   "%" SCNu8 ",",
+                   &r_buildtime,
+                   &r_commithash,
+                   &r_dirty);
+
+            tmp.steeringwheelversioninfo.buildtime =
+                (uint32_t)r_buildtime;
+            tmp.steeringwheelversioninfo.commithash =
+                (uint32_t)r_commithash;
+            tmp.steeringwheelversioninfo.dirty =
+                (uint8_t)r_dirty;
+            *size = (size_t)can_primary_byte_size_steeringwheelversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELVERSIONINFO, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION: {
+            union CanPrimaryMessages tmp;
+            uint16_t r_major;
+            uint16_t r_minor;
+            uint16_t r_patch;
+
+            sscanf(s,
+                   "%" SCNu16 ","
+                   "%" SCNu16 ","
+                   "%" SCNu16 ",",
+                   &r_major,
+                   &r_minor,
+                   &r_patch);
+
+            tmp.steeringwheellibcanversion.major =
+                (uint16_t)r_major;
+            tmp.steeringwheellibcanversion.minor =
+                (uint16_t)r_minor;
+            tmp.steeringwheellibcanversion.patch =
+                (uint16_t)r_patch;
+            *size = (size_t)can_primary_byte_size_steeringwheellibcanversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELLIBCANVERSION, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO: {
+            union CanPrimaryMessages tmp;
+            uint32_t r_generationtime;
+            uint32_t r_commithash;
+            uint8_t r_dirty;
+
+            sscanf(s,
+                   "%" SCNu32 ","
+                   "%" SCNu32 ","
+                   "%" SCNu8 ",",
+                   &r_generationtime,
+                   &r_commithash,
+                   &r_dirty);
+
+            tmp.steeringwheellibcanversioninfo.generationtime =
+                (uint32_t)r_generationtime;
+            tmp.steeringwheellibcanversioninfo.commithash =
+                (uint32_t)r_commithash;
+            tmp.steeringwheellibcanversioninfo.dirty =
+                (uint8_t)r_dirty;
+            *size = (size_t)can_primary_byte_size_steeringwheellibcanversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELLIBCANVERSIONINFO, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET: {
+            union CanPrimaryMessages tmp;
+            float r_power;
+            float r_torquevectoring;
+            float r_regen;
+            uint8_t r_launchcontrol;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%" SCNu8 ",",
+                   &r_power,
+                   &r_torquevectoring,
+                   &r_regen,
+                   &r_launchcontrol);
+
+            tmp.controlmapsset.power =
+                (float)r_power;
+            tmp.controlmapsset.torquevectoring =
+                (float)r_torquevectoring;
+            tmp.controlmapsset.regen =
+                (float)r_regen;
+            tmp.controlmapsset.launchcontrol =
+                (uint8_t)r_launchcontrol;
+            *size = (size_t)can_primary_byte_size_controlmapsset;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_CONTROLMAPSSET, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION: {
+            union CanPrimaryMessages tmp;
+            uint8_t r_log;
+            uint8_t r_marker;
+            uint8_t r_ok;
+            uint8_t r_repeat;
+
+            sscanf(s,
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ","
+                   "%" SCNu8 ",",
+                   &r_log,
+                   &r_marker,
+                   &r_ok,
+                   &r_repeat);
+
+            tmp.driveraction.log =
+                (uint8_t)r_log;
+            tmp.driveraction.marker =
+                (uint8_t)r_marker;
+            tmp.driveraction.ok =
+                (uint8_t)r_ok;
+            tmp.driveraction.repeat =
+                (uint8_t)r_repeat;
+            *size = (size_t)can_primary_byte_size_driveraction;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_DRIVERACTION, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS: {
+            union CanPrimaryMessages tmp;
+            uint8_t r_tson;
+            uint8_t r_ptt;
+
+            sscanf(s,
+                   "%" SCNu8 ","
+                   "%" SCNu8 ",",
+                   &r_tson,
+                   &r_ptt);
+
+            tmp.steeringwheelbuttonstatus.tson =
+                (uint8_t)r_tson;
+            tmp.steeringwheelbuttonstatus.ptt =
+                (uint8_t)r_ptt;
+            *size = (size_t)can_primary_byte_size_steeringwheelbuttonstatus;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_STEERINGWHEELBUTTONSTATUS, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET: {
+            union CanPrimaryMessages tmp;
+            uint8_t r_modeauto;
+            float r_fanright;
+            float r_fanleft;
+            float r_pumpright;
+            float r_pumpleft;
+
+            sscanf(s,
+                   "%" SCNu8 ","
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_modeauto,
+                   &r_fanright,
+                   &r_fanleft,
+                   &r_pumpright,
+                   &r_pumpleft);
+
+            tmp.coolingsteeringwheelset.modeauto =
+                (uint8_t)r_modeauto;
+            tmp.coolingsteeringwheelset.fanright =
+                (float)r_fanright;
+            tmp.coolingsteeringwheelset.fanleft =
+                (float)r_fanleft;
+            tmp.coolingsteeringwheelset.pumpright =
+                (float)r_pumpright;
+            tmp.coolingsteeringwheelset.pumpleft =
+                (float)r_pumpleft;
+            *size = (size_t)can_primary_byte_size_coolingsteeringwheelset;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGSTEERINGWHEELSET, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM: {
+            union CanPrimaryMessages tmp;
+            uint8_t r_status;
+
+            sscanf(s,
+                   "%" SCNu8 ",",
+                   &r_status);
+
+            tmp.pedalsfsm.status =
+                (uint8_t)r_status;
+            *size = (size_t)can_primary_byte_size_pedalsfsm;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSFSM, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION: {
+            union CanPrimaryMessages tmp;
+            uint16_t r_major;
+            uint16_t r_minor;
+            uint16_t r_patch;
+
+            sscanf(s,
+                   "%" SCNu16 ","
+                   "%" SCNu16 ","
+                   "%" SCNu16 ",",
+                   &r_major,
+                   &r_minor,
+                   &r_patch);
+
+            tmp.pedalsversion.major =
+                (uint16_t)r_major;
+            tmp.pedalsversion.minor =
+                (uint16_t)r_minor;
+            tmp.pedalsversion.patch =
+                (uint16_t)r_patch;
+            *size = (size_t)can_primary_byte_size_pedalsversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSVERSION, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO: {
+            union CanPrimaryMessages tmp;
+            uint32_t r_buildtime;
+            uint32_t r_commithash;
+            uint8_t r_dirty;
+
+            sscanf(s,
+                   "%" SCNu32 ","
+                   "%" SCNu32 ","
+                   "%" SCNu8 ",",
+                   &r_buildtime,
+                   &r_commithash,
+                   &r_dirty);
+
+            tmp.pedalsversioninfo.buildtime =
+                (uint32_t)r_buildtime;
+            tmp.pedalsversioninfo.commithash =
+                (uint32_t)r_commithash;
+            tmp.pedalsversioninfo.dirty =
+                (uint8_t)r_dirty;
+            *size = (size_t)can_primary_byte_size_pedalsversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSVERSIONINFO, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION: {
+            union CanPrimaryMessages tmp;
+            uint16_t r_major;
+            uint16_t r_minor;
+            uint16_t r_patch;
+
+            sscanf(s,
+                   "%" SCNu16 ","
+                   "%" SCNu16 ","
+                   "%" SCNu16 ",",
+                   &r_major,
+                   &r_minor,
+                   &r_patch);
+
+            tmp.pedalslibcanversion.major =
+                (uint16_t)r_major;
+            tmp.pedalslibcanversion.minor =
+                (uint16_t)r_minor;
+            tmp.pedalslibcanversion.patch =
+                (uint16_t)r_patch;
+            *size = (size_t)can_primary_byte_size_pedalslibcanversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSLIBCANVERSION, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO: {
+            union CanPrimaryMessages tmp;
+            uint32_t r_generationtime;
+            uint32_t r_commithash;
+            uint8_t r_dirty;
+
+            sscanf(s,
+                   "%" SCNu32 ","
+                   "%" SCNu32 ","
+                   "%" SCNu8 ",",
+                   &r_generationtime,
+                   &r_commithash,
+                   &r_dirty);
+
+            tmp.pedalslibcanversioninfo.generationtime =
+                (uint32_t)r_generationtime;
+            tmp.pedalslibcanversioninfo.commithash =
+                (uint32_t)r_commithash;
+            tmp.pedalslibcanversioninfo.dirty =
+                (uint8_t)r_dirty;
+            *size = (size_t)can_primary_byte_size_pedalslibcanversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSLIBCANVERSIONINFO, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE: {
+            union CanPrimaryMessages tmp;
+            float r_apps1;
+            float r_apps2;
+            float r_apps3;
+            float r_travel;
+            uint8_t r_plausibility;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%" SCNu8 ",",
+                   &r_apps1,
+                   &r_apps2,
+                   &r_apps3,
+                   &r_travel,
+                   &r_plausibility);
+
+            tmp.pedalsthrottle.apps1 =
+                (float)r_apps1;
+            tmp.pedalsthrottle.apps2 =
+                (float)r_apps2;
+            tmp.pedalsthrottle.apps3 =
+                (float)r_apps3;
+            tmp.pedalsthrottle.travel =
+                (float)r_travel;
+            tmp.pedalsthrottle.plausibility =
+                (uint8_t)r_plausibility;
+            *size = (size_t)can_primary_byte_size_pedalsthrottle;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSTHROTTLE, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE: {
+            union CanPrimaryMessages tmp;
+            float r_pressurefl;
+            float r_pressurefr;
+            float r_pressurerl;
+            float r_pressurerr;
+            float r_travel;
+            float r_botsvoltage;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_pressurefl,
+                   &r_pressurefr,
+                   &r_pressurerl,
+                   &r_pressurerr,
+                   &r_travel,
+                   &r_botsvoltage);
+
+            tmp.pedalsbrake.pressurefl =
+                (float)r_pressurefl;
+            tmp.pedalsbrake.pressurefr =
+                (float)r_pressurefr;
+            tmp.pedalsbrake.pressurerl =
+                (float)r_pressurerl;
+            tmp.pedalsbrake.pressurerr =
+                (float)r_pressurerr;
+            tmp.pedalsbrake.travel =
+                (float)r_travel;
+            tmp.pedalsbrake.botsvoltage =
+                (float)r_botsvoltage;
+            *size = (size_t)can_primary_byte_size_pedalsbrake;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PEDALSBRAKE, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS: {
+            union CanPrimaryMessages tmp;
+            float r_pressuretank1;
+            float r_pressuretank2;
+            float r_pressureline1;
+            float r_pressureline2;
+            uint16_t r_loadline1;
+            uint16_t r_loadline2;
+            float r_shutdownvoltage;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%" SCNu16 ","
+                   "%" SCNu16 ","
+                   "%f,",
+                   &r_pressuretank1,
+                   &r_pressuretank2,
+                   &r_pressureline1,
+                   &r_pressureline2,
+                   &r_loadline1,
+                   &r_loadline2,
+                   &r_shutdownvoltage);
+
+            tmp.brakesebs.pressuretank1 =
+                (float)r_pressuretank1;
+            tmp.brakesebs.pressuretank2 =
+                (float)r_pressuretank2;
+            tmp.brakesebs.pressureline1 =
+                (float)r_pressureline1;
+            tmp.brakesebs.pressureline2 =
+                (float)r_pressureline2;
+            tmp.brakesebs.loadline1 =
+                (uint16_t)r_loadline1;
+            tmp.brakesebs.loadline2 =
+                (uint16_t)r_loadline2;
+            tmp.brakesebs.shutdownvoltage =
+                (float)r_shutdownvoltage;
+            *size = (size_t)can_primary_byte_size_brakesebs;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BRAKESEBS, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM: {
+            union CanPrimaryMessages tmp;
+            uint8_t r_vehiclestatus;
+            uint8_t r_krakenstatus;
+
+            sscanf(s,
+                   "%" SCNu8 ","
+                   "%" SCNu8 ",",
+                   &r_vehiclestatus,
+                   &r_krakenstatus);
+
+            tmp.ecufsm.vehiclestatus =
+                (uint8_t)r_vehiclestatus;
+            tmp.ecufsm.krakenstatus =
+                (uint8_t)r_krakenstatus;
+            *size = (size_t)can_primary_byte_size_ecufsm;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUFSM, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION: {
+            union CanPrimaryMessages tmp;
+            uint16_t r_major;
+            uint16_t r_minor;
+            uint16_t r_patch;
+
+            sscanf(s,
+                   "%" SCNu16 ","
+                   "%" SCNu16 ","
+                   "%" SCNu16 ",",
+                   &r_major,
+                   &r_minor,
+                   &r_patch);
+
+            tmp.ecuversion.major =
+                (uint16_t)r_major;
+            tmp.ecuversion.minor =
+                (uint16_t)r_minor;
+            tmp.ecuversion.patch =
+                (uint16_t)r_patch;
+            *size = (size_t)can_primary_byte_size_ecuversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUVERSION, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO: {
+            union CanPrimaryMessages tmp;
+            uint32_t r_buildtime;
+            uint32_t r_commithash;
+            uint8_t r_dirty;
+
+            sscanf(s,
+                   "%" SCNu32 ","
+                   "%" SCNu32 ","
+                   "%" SCNu8 ",",
+                   &r_buildtime,
+                   &r_commithash,
+                   &r_dirty);
+
+            tmp.ecuversioninfo.buildtime =
+                (uint32_t)r_buildtime;
+            tmp.ecuversioninfo.commithash =
+                (uint32_t)r_commithash;
+            tmp.ecuversioninfo.dirty =
+                (uint8_t)r_dirty;
+            *size = (size_t)can_primary_byte_size_ecuversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECUVERSIONINFO, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION: {
+            union CanPrimaryMessages tmp;
+            uint16_t r_major;
+            uint16_t r_minor;
+            uint16_t r_patch;
+
+            sscanf(s,
+                   "%" SCNu16 ","
+                   "%" SCNu16 ","
+                   "%" SCNu16 ",",
+                   &r_major,
+                   &r_minor,
+                   &r_patch);
+
+            tmp.eculibcanversion.major =
+                (uint16_t)r_major;
+            tmp.eculibcanversion.minor =
+                (uint16_t)r_minor;
+            tmp.eculibcanversion.patch =
+                (uint16_t)r_patch;
+            *size = (size_t)can_primary_byte_size_eculibcanversion;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECULIBCANVERSION, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO: {
+            union CanPrimaryMessages tmp;
+            uint32_t r_generationtime;
+            uint32_t r_commithash;
+            uint8_t r_dirty;
+
+            sscanf(s,
+                   "%" SCNu32 ","
+                   "%" SCNu32 ","
+                   "%" SCNu8 ",",
+                   &r_generationtime,
+                   &r_commithash,
+                   &r_dirty);
+
+            tmp.eculibcanversioninfo.generationtime =
+                (uint32_t)r_generationtime;
+            tmp.eculibcanversioninfo.commithash =
+                (uint32_t)r_commithash;
+            tmp.eculibcanversioninfo.dirty =
+                (uint8_t)r_dirty;
+            *size = (size_t)can_primary_byte_size_eculibcanversioninfo;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_ECULIBCANVERSIONINFO, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET: {
+            union CanPrimaryMessages tmp;
+            uint8_t r_status;
+
+            sscanf(s,
+                   "%" SCNu8 ",",
+                   &r_status);
+
+            tmp.bmsset.status =
+                (uint8_t)r_status;
+            *size = (size_t)can_primary_byte_size_bmsset;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_BMSSET, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE: {
+            union CanPrimaryMessages tmp;
+            float r_voltagein;
+            float r_voltageout;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,",
+                   &r_voltagein,
+                   &r_voltageout);
+
+            tmp.shutdownstate.voltagein =
+                (float)r_voltagein;
+            tmp.shutdownstate.voltageout =
+                (float)r_voltageout;
+            *size = (size_t)can_primary_byte_size_shutdownstate;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_SHUTDOWNSTATE, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT: {
+            union CanPrimaryMessages tmp;
+            uint8_t r_status;
+
+            sscanf(s,
+                   "%" SCNu8 ",",
+                   &r_status);
+
+            tmp.ptt.status =
+                (uint8_t)r_status;
+            *size = (size_t)can_primary_byte_size_ptt;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_PTT, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE: {
+            union CanPrimaryMessages tmp;
+            float r_temperaturefl;
+            float r_temperaturefr;
+            float r_temperaturerl;
+            float r_temperaturerr;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_temperaturefl,
+                   &r_temperaturefr,
+                   &r_temperaturerl,
+                   &r_temperaturerr);
+
+            tmp.invertertemperature.temperaturefl =
+                (float)r_temperaturefl;
+            tmp.invertertemperature.temperaturefr =
+                (float)r_temperaturefr;
+            tmp.invertertemperature.temperaturerl =
+                (float)r_temperaturerl;
+            tmp.invertertemperature.temperaturerr =
+                (float)r_temperaturerr;
+            *size = (size_t)can_primary_byte_size_invertertemperature;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_INVERTERTEMPERATURE, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE: {
+            union CanPrimaryMessages tmp;
+            float r_temperaturefl;
+            float r_temperaturefr;
+            float r_temperaturerl;
+            float r_temperaturerr;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_temperaturefl,
+                   &r_temperaturefr,
+                   &r_temperaturerl,
+                   &r_temperaturerr);
+
+            tmp.motortemperature.temperaturefl =
+                (float)r_temperaturefl;
+            tmp.motortemperature.temperaturefr =
+                (float)r_temperaturefr;
+            tmp.motortemperature.temperaturerl =
+                (float)r_temperaturerl;
+            tmp.motortemperature.temperaturerr =
+                (float)r_temperaturerr;
+            *size = (size_t)can_primary_byte_size_motortemperature;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_MOTORTEMPERATURE, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE: {
+            union CanPrimaryMessages tmp;
+            float r_torquefl;
+            float r_torquefr;
+            float r_torquerl;
+            float r_torquerr;
+
+            sscanf(s,
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_torquefl,
+                   &r_torquefr,
+                   &r_torquerl,
+                   &r_torquerr);
+
+            tmp.motortorque.torquefl =
+                (float)r_torquefl;
+            tmp.motortorque.torquefr =
+                (float)r_torquefr;
+            tmp.motortorque.torquerl =
+                (float)r_torquerl;
+            tmp.motortorque.torquerr =
+                (float)r_torquerr;
+            *size = (size_t)can_primary_byte_size_motortorque;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_MOTORTORQUE, &tmp, data);
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET: {
+            union CanPrimaryMessages tmp;
+            uint8_t r_modeauto;
+            float r_fanright;
+            float r_fanleft;
+            float r_pumpright;
+            float r_pumpleft;
+
+            sscanf(s,
+                   "%" SCNu8 ","
+                   "%f,"
+                   "%f,"
+                   "%f,"
+                   "%f,",
+                   &r_modeauto,
+                   &r_fanright,
+                   &r_fanleft,
+                   &r_pumpright,
+                   &r_pumpleft);
+
+            tmp.coolingecuset.modeauto =
+                (uint8_t)r_modeauto;
+            tmp.coolingecuset.fanright =
+                (float)r_fanright;
+            tmp.coolingecuset.fanleft =
+                (float)r_fanleft;
+            tmp.coolingecuset.pumpright =
+                (float)r_pumpright;
+            tmp.coolingecuset.pumpleft =
+                (float)r_pumpleft;
+            *size = (size_t)can_primary_byte_size_coolingecuset;
+            return can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_COOLINGECUSET, &tmp, data);
+        }
         default:
             break;
     }
@@ -10071,20 +10126,62 @@ int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id) {
             return 3;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
             return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
             return 1;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
             return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
             return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
             return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
             return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
+            return 4;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
+            return 4;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
+            return 4;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
+            return 1;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY:
             return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP:
             return 2;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP:
+            return 2;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP:
+            return 1;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
+            return 2;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
+            return 2;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
+            return 2;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
+            return 2;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
+            return 5;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFSM:
             return 1;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOVERSION:
@@ -10127,122 +10224,20 @@ int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id) {
             return 3;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE:
             return 13;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
             return 1;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
             return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
             return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION:
             return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO:
             return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
-            return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
-            return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR:
             return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
-            return 5;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
-            return 1;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
-            return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
-            return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
-            return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
-            return 1;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
-            return 1;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX:
-            return 0;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX:
-            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR:
+            return 2;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             return 1;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
@@ -10259,84 +10254,6 @@ int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id) {
             return 2;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASSHUTDOWN:
             return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM:
-            return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET:
-            return 1;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE:
-            return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT:
-            return 1;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE:
-            return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE:
-            return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
-            return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
-            return 5;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
-            return 1;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY:
-            return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP:
-            return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP:
-            return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP:
-            return 1;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
-            return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
-            return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
-            return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
-            return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
-            return 5;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
-            return 1;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO:
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE:
-            return 5;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE:
-            return 6;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS:
-            return 7;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACSTATUS:
             return 7;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDVERSION:
@@ -10473,6 +10390,166 @@ int primary_n_fields_from_id(enum CanPrimaryMessageFrameId id) {
             return 46;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORC:
             return 46;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+            return 1;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
+            return 1;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER256:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER272:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER288:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER304:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER320:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER344:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER352:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER368:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER416:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER432:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER448:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM:
+            return 1;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
+            return 4;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
+            return 4;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
+            return 2;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
+            return 5;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
+            return 1;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE:
+            return 5;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE:
+            return 6;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS:
+            return 7;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX:
+            return 0;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM:
+            return 2;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO:
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET:
+            return 1;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE:
+            return 2;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT:
+            return 1;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE:
+            return 4;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE:
+            return 4;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
+            return 4;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
+            return 5;
         default:
             break;
     }
@@ -10496,51 +10573,194 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[2] = e_primary_float;
             fields_types[3] = e_primary_int16_t;
             return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
             if (fields_types_size < 1)
                 return 0;
-            fields_types[0] = e_primary_dasrearfsm_status;
+            fields_types[0] = e_primary_coolingfsm_status;
             return 1;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
             if (fields_types_size < 3)
                 return 0;
             fields_types[0] = e_primary_uint16_t;
             fields_types[1] = e_primary_uint16_t;
             fields_types[2] = e_primary_uint16_t;
             return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
             if (fields_types_size < 3)
                 return 0;
             fields_types[0] = e_primary_uint32_t;
             fields_types[1] = e_primary_uint32_t;
             fields_types[2] = e_primary_uint8_t;
             return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
             if (fields_types_size < 3)
                 return 0;
             fields_types[0] = e_primary_uint16_t;
             fields_types[1] = e_primary_uint16_t;
             fields_types[2] = e_primary_uint16_t;
             return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
             if (fields_types_size < 3)
                 return 0;
             fields_types[0] = e_primary_uint32_t;
             fields_types[1] = e_primary_uint32_t;
             fields_types[2] = e_primary_uint8_t;
             return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR:
-            if (fields_types_size < 2)
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
+            if (fields_types_size < 4)
                 return 0;
-            fields_types[0] = e_primary_uint8_t;
-            fields_types[1] = e_primary_uint8_t;
-            return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR:
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            fields_types[3] = e_primary_float;
+            return 4;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
+            if (fields_types_size < 4)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            fields_types[3] = e_primary_float;
+            return 4;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
+            if (fields_types_size < 4)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            fields_types[3] = e_primary_float;
+            return 4;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
+            if (fields_types_size < 1)
+                return 0;
+            fields_types[0] = e_primary_telemetryfsm_status;
+            return 1;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint16_t;
+            fields_types[1] = e_primary_uint16_t;
+            fields_types[2] = e_primary_uint16_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint32_t;
+            fields_types[1] = e_primary_uint32_t;
+            fields_types[2] = e_primary_uint8_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint16_t;
+            fields_types[1] = e_primary_uint16_t;
+            fields_types[2] = e_primary_uint16_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint32_t;
+            fields_types[1] = e_primary_uint32_t;
+            fields_types[2] = e_primary_uint8_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY:
             if (fields_types_size < 2)
                 return 0;
             fields_types[0] = e_primary_float;
             fields_types[1] = e_primary_float;
             return 2;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP:
+            if (fields_types_size < 2)
+                return 0;
+            fields_types[0] = e_primary_uint8_t;
+            fields_types[1] = e_primary_float;
+            return 2;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP:
+            if (fields_types_size < 2)
+                return 0;
+            fields_types[0] = e_primary_uint8_t;
+            fields_types[1] = e_primary_float;
+            return 2;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP:
+            if (fields_types_size < 1)
+                return 0;
+            fields_types[0] = e_primary_float;
+            return 1;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
+            if (fields_types_size < 2)
+                return 0;
+            fields_types[0] = e_primary_uint8_t;
+            fields_types[1] = e_primary_uint16_t;
+            return 2;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
+            if (fields_types_size < 2)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            return 2;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
+            if (fields_types_size < 2)
+                return 0;
+            fields_types[0] = e_primary_uint8_t;
+            fields_types[1] = e_primary_float;
+            return 2;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
+            if (fields_types_size < 2)
+                return 0;
+            fields_types[0] = e_primary_uint8_t;
+            fields_types[1] = e_primary_float;
+            return 2;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint16_t;
+            fields_types[1] = e_primary_uint16_t;
+            fields_types[2] = e_primary_uint16_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint32_t;
+            fields_types[1] = e_primary_uint32_t;
+            fields_types[2] = e_primary_uint8_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint16_t;
+            fields_types[1] = e_primary_uint16_t;
+            fields_types[2] = e_primary_uint16_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint32_t;
+            fields_types[1] = e_primary_uint32_t;
+            fields_types[2] = e_primary_uint8_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
+            if (fields_types_size < 5)
+                return 0;
+            fields_types[0] = e_primary_uint8_t;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            fields_types[3] = e_primary_float;
+            fields_types[4] = e_primary_float;
+            return 5;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFSM:
             if (fields_types_size < 1)
                 return 0;
@@ -10708,172 +10928,51 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[11] = e_primary_float;
             fields_types[12] = e_primary_uint8_t;
             return 13;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
             if (fields_types_size < 1)
                 return 0;
-            fields_types[0] = e_primary_steeringwheelfsm_status;
+            fields_types[0] = e_primary_dasrearfsm_status;
             return 1;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
             if (fields_types_size < 3)
                 return 0;
             fields_types[0] = e_primary_uint16_t;
             fields_types[1] = e_primary_uint16_t;
             fields_types[2] = e_primary_uint16_t;
             return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
             if (fields_types_size < 3)
                 return 0;
             fields_types[0] = e_primary_uint32_t;
             fields_types[1] = e_primary_uint32_t;
             fields_types[2] = e_primary_uint8_t;
             return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION:
             if (fields_types_size < 3)
                 return 0;
             fields_types[0] = e_primary_uint16_t;
             fields_types[1] = e_primary_uint16_t;
             fields_types[2] = e_primary_uint16_t;
             return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO:
             if (fields_types_size < 3)
                 return 0;
             fields_types[0] = e_primary_uint32_t;
             fields_types[1] = e_primary_uint32_t;
             fields_types[2] = e_primary_uint8_t;
             return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
-            if (fields_types_size < 4)
-                return 0;
-            fields_types[0] = e_primary_float;
-            fields_types[1] = e_primary_float;
-            fields_types[2] = e_primary_float;
-            fields_types[3] = e_primary_uint8_t;
-            return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
-            if (fields_types_size < 4)
-                return 0;
-            fields_types[0] = e_primary_uint8_t;
-            fields_types[1] = e_primary_uint8_t;
-            fields_types[2] = e_primary_uint8_t;
-            fields_types[3] = e_primary_uint8_t;
-            return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR:
             if (fields_types_size < 2)
                 return 0;
             fields_types[0] = e_primary_uint8_t;
             fields_types[1] = e_primary_uint8_t;
             return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
-            if (fields_types_size < 5)
-                return 0;
-            fields_types[0] = e_primary_uint8_t;
-            fields_types[1] = e_primary_float;
-            fields_types[2] = e_primary_float;
-            fields_types[3] = e_primary_float;
-            fields_types[4] = e_primary_float;
-            return 5;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
-            if (fields_types_size < 1)
-                return 0;
-            fields_types[0] = e_primary_coolingfsm_status;
-            return 1;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint16_t;
-            fields_types[1] = e_primary_uint16_t;
-            fields_types[2] = e_primary_uint16_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint32_t;
-            fields_types[1] = e_primary_uint32_t;
-            fields_types[2] = e_primary_uint8_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint16_t;
-            fields_types[1] = e_primary_uint16_t;
-            fields_types[2] = e_primary_uint16_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint32_t;
-            fields_types[1] = e_primary_uint32_t;
-            fields_types[2] = e_primary_uint8_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
-            if (fields_types_size < 4)
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR:
+            if (fields_types_size < 2)
                 return 0;
             fields_types[0] = e_primary_float;
             fields_types[1] = e_primary_float;
-            fields_types[2] = e_primary_float;
-            fields_types[3] = e_primary_float;
-            return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
-            if (fields_types_size < 4)
-                return 0;
-            fields_types[0] = e_primary_float;
-            fields_types[1] = e_primary_float;
-            fields_types[2] = e_primary_float;
-            fields_types[3] = e_primary_float;
-            return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_float;
-            fields_types[1] = e_primary_float;
-            fields_types[2] = e_primary_float;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
-            if (fields_types_size < 4)
-                return 0;
-            fields_types[0] = e_primary_float;
-            fields_types[1] = e_primary_float;
-            fields_types[2] = e_primary_float;
-            fields_types[3] = e_primary_float;
-            return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
-            if (fields_types_size < 1)
-                return 0;
-            fields_types[0] = e_primary_steeringfsm_status;
-            return 1;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint16_t;
-            fields_types[1] = e_primary_uint16_t;
-            fields_types[2] = e_primary_uint16_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint32_t;
-            fields_types[1] = e_primary_uint32_t;
-            fields_types[2] = e_primary_uint8_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint16_t;
-            fields_types[1] = e_primary_uint16_t;
-            fields_types[2] = e_primary_uint16_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint32_t;
-            fields_types[1] = e_primary_uint32_t;
-            fields_types[2] = e_primary_uint8_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
-            if (fields_types_size < 1)
-                return 0;
-            fields_types[0] = e_primary_float;
-            return 1;
+            return 2;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             if (fields_types_size < 1)
                 return 0;
@@ -10927,276 +11026,6 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[2] = e_primary_float;
             fields_types[3] = e_primary_float;
             return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM:
-            if (fields_types_size < 2)
-                return 0;
-            fields_types[0] = e_primary_ecufsm_vehiclestatus;
-            fields_types[1] = e_primary_ecufsm_krakenstatus;
-            return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint16_t;
-            fields_types[1] = e_primary_uint16_t;
-            fields_types[2] = e_primary_uint16_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint32_t;
-            fields_types[1] = e_primary_uint32_t;
-            fields_types[2] = e_primary_uint8_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint16_t;
-            fields_types[1] = e_primary_uint16_t;
-            fields_types[2] = e_primary_uint16_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint32_t;
-            fields_types[1] = e_primary_uint32_t;
-            fields_types[2] = e_primary_uint8_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET:
-            if (fields_types_size < 1)
-                return 0;
-            fields_types[0] = e_primary_uint8_t;
-            return 1;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE:
-            if (fields_types_size < 2)
-                return 0;
-            fields_types[0] = e_primary_float;
-            fields_types[1] = e_primary_float;
-            return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT:
-            if (fields_types_size < 1)
-                return 0;
-            fields_types[0] = e_primary_uint8_t;
-            return 1;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE:
-            if (fields_types_size < 4)
-                return 0;
-            fields_types[0] = e_primary_float;
-            fields_types[1] = e_primary_float;
-            fields_types[2] = e_primary_float;
-            fields_types[3] = e_primary_float;
-            return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE:
-            if (fields_types_size < 4)
-                return 0;
-            fields_types[0] = e_primary_float;
-            fields_types[1] = e_primary_float;
-            fields_types[2] = e_primary_float;
-            fields_types[3] = e_primary_float;
-            return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
-            if (fields_types_size < 4)
-                return 0;
-            fields_types[0] = e_primary_float;
-            fields_types[1] = e_primary_float;
-            fields_types[2] = e_primary_float;
-            fields_types[3] = e_primary_float;
-            return 4;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
-            if (fields_types_size < 5)
-                return 0;
-            fields_types[0] = e_primary_uint8_t;
-            fields_types[1] = e_primary_float;
-            fields_types[2] = e_primary_float;
-            fields_types[3] = e_primary_float;
-            fields_types[4] = e_primary_float;
-            return 5;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
-            if (fields_types_size < 1)
-                return 0;
-            fields_types[0] = e_primary_telemetryfsm_status;
-            return 1;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint16_t;
-            fields_types[1] = e_primary_uint16_t;
-            fields_types[2] = e_primary_uint16_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint32_t;
-            fields_types[1] = e_primary_uint32_t;
-            fields_types[2] = e_primary_uint8_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint16_t;
-            fields_types[1] = e_primary_uint16_t;
-            fields_types[2] = e_primary_uint16_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint32_t;
-            fields_types[1] = e_primary_uint32_t;
-            fields_types[2] = e_primary_uint8_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_float;
-            fields_types[1] = e_primary_float;
-            fields_types[2] = e_primary_float;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY:
-            if (fields_types_size < 2)
-                return 0;
-            fields_types[0] = e_primary_float;
-            fields_types[1] = e_primary_float;
-            return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP:
-            if (fields_types_size < 2)
-                return 0;
-            fields_types[0] = e_primary_uint8_t;
-            fields_types[1] = e_primary_float;
-            return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP:
-            if (fields_types_size < 2)
-                return 0;
-            fields_types[0] = e_primary_uint8_t;
-            fields_types[1] = e_primary_float;
-            return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP:
-            if (fields_types_size < 1)
-                return 0;
-            fields_types[0] = e_primary_float;
-            return 1;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
-            if (fields_types_size < 2)
-                return 0;
-            fields_types[0] = e_primary_uint8_t;
-            fields_types[1] = e_primary_uint16_t;
-            return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
-            if (fields_types_size < 2)
-                return 0;
-            fields_types[0] = e_primary_float;
-            fields_types[1] = e_primary_float;
-            return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
-            if (fields_types_size < 2)
-                return 0;
-            fields_types[0] = e_primary_uint8_t;
-            fields_types[1] = e_primary_float;
-            return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
-            if (fields_types_size < 2)
-                return 0;
-            fields_types[0] = e_primary_uint8_t;
-            fields_types[1] = e_primary_float;
-            return 2;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint16_t;
-            fields_types[1] = e_primary_uint16_t;
-            fields_types[2] = e_primary_uint16_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint32_t;
-            fields_types[1] = e_primary_uint32_t;
-            fields_types[2] = e_primary_uint8_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint16_t;
-            fields_types[1] = e_primary_uint16_t;
-            fields_types[2] = e_primary_uint16_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint32_t;
-            fields_types[1] = e_primary_uint32_t;
-            fields_types[2] = e_primary_uint8_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
-            if (fields_types_size < 5)
-                return 0;
-            fields_types[0] = e_primary_uint8_t;
-            fields_types[1] = e_primary_float;
-            fields_types[2] = e_primary_float;
-            fields_types[3] = e_primary_float;
-            fields_types[4] = e_primary_float;
-            return 5;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
-            if (fields_types_size < 1)
-                return 0;
-            fields_types[0] = e_primary_pedalsfsm_status;
-            return 1;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint16_t;
-            fields_types[1] = e_primary_uint16_t;
-            fields_types[2] = e_primary_uint16_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint32_t;
-            fields_types[1] = e_primary_uint32_t;
-            fields_types[2] = e_primary_uint8_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint16_t;
-            fields_types[1] = e_primary_uint16_t;
-            fields_types[2] = e_primary_uint16_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO:
-            if (fields_types_size < 3)
-                return 0;
-            fields_types[0] = e_primary_uint32_t;
-            fields_types[1] = e_primary_uint32_t;
-            fields_types[2] = e_primary_uint8_t;
-            return 3;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE:
-            if (fields_types_size < 5)
-                return 0;
-            fields_types[0] = e_primary_float;
-            fields_types[1] = e_primary_float;
-            fields_types[2] = e_primary_float;
-            fields_types[3] = e_primary_float;
-            fields_types[4] = e_primary_pedalsthrottle_plausibility;
-            return 5;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE:
-            if (fields_types_size < 6)
-                return 0;
-            fields_types[0] = e_primary_float;
-            fields_types[1] = e_primary_float;
-            fields_types[2] = e_primary_float;
-            fields_types[3] = e_primary_float;
-            fields_types[4] = e_primary_float;
-            fields_types[5] = e_primary_float;
-            return 6;
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS:
-            if (fields_types_size < 7)
-                return 0;
-            fields_types[0] = e_primary_float;
-            fields_types[1] = e_primary_float;
-            fields_types[2] = e_primary_float;
-            fields_types[3] = e_primary_float;
-            fields_types[4] = e_primary_uint16_t;
-            fields_types[5] = e_primary_uint16_t;
-            fields_types[6] = e_primary_float;
-            return 7;
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACSTATUS:
             if (fields_types_size < 7)
                 return 0;
@@ -12384,6 +12213,254 @@ int primary_fields_types_from_id(enum CanPrimaryMessageFrameId id, int *fields_t
             fields_types[44] = e_primary_uint8_t;
             fields_types[45] = e_primary_uint8_t;
             return 46;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+            if (fields_types_size < 1)
+                return 0;
+            fields_types[0] = e_primary_steeringfsm_status;
+            return 1;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint16_t;
+            fields_types[1] = e_primary_uint16_t;
+            fields_types[2] = e_primary_uint16_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint32_t;
+            fields_types[1] = e_primary_uint32_t;
+            fields_types[2] = e_primary_uint8_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint16_t;
+            fields_types[1] = e_primary_uint16_t;
+            fields_types[2] = e_primary_uint16_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint32_t;
+            fields_types[1] = e_primary_uint32_t;
+            fields_types[2] = e_primary_uint8_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
+            if (fields_types_size < 1)
+                return 0;
+            fields_types[0] = e_primary_float;
+            return 1;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM:
+            if (fields_types_size < 1)
+                return 0;
+            fields_types[0] = e_primary_steeringwheelfsm_status;
+            return 1;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint16_t;
+            fields_types[1] = e_primary_uint16_t;
+            fields_types[2] = e_primary_uint16_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint32_t;
+            fields_types[1] = e_primary_uint32_t;
+            fields_types[2] = e_primary_uint8_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint16_t;
+            fields_types[1] = e_primary_uint16_t;
+            fields_types[2] = e_primary_uint16_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint32_t;
+            fields_types[1] = e_primary_uint32_t;
+            fields_types[2] = e_primary_uint8_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
+            if (fields_types_size < 4)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            fields_types[3] = e_primary_uint8_t;
+            return 4;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
+            if (fields_types_size < 4)
+                return 0;
+            fields_types[0] = e_primary_uint8_t;
+            fields_types[1] = e_primary_uint8_t;
+            fields_types[2] = e_primary_uint8_t;
+            fields_types[3] = e_primary_uint8_t;
+            return 4;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
+            if (fields_types_size < 2)
+                return 0;
+            fields_types[0] = e_primary_uint8_t;
+            fields_types[1] = e_primary_uint8_t;
+            return 2;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
+            if (fields_types_size < 5)
+                return 0;
+            fields_types[0] = e_primary_uint8_t;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            fields_types[3] = e_primary_float;
+            fields_types[4] = e_primary_float;
+            return 5;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
+            if (fields_types_size < 1)
+                return 0;
+            fields_types[0] = e_primary_pedalsfsm_status;
+            return 1;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint16_t;
+            fields_types[1] = e_primary_uint16_t;
+            fields_types[2] = e_primary_uint16_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint32_t;
+            fields_types[1] = e_primary_uint32_t;
+            fields_types[2] = e_primary_uint8_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint16_t;
+            fields_types[1] = e_primary_uint16_t;
+            fields_types[2] = e_primary_uint16_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint32_t;
+            fields_types[1] = e_primary_uint32_t;
+            fields_types[2] = e_primary_uint8_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE:
+            if (fields_types_size < 5)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            fields_types[3] = e_primary_float;
+            fields_types[4] = e_primary_pedalsthrottle_plausibility;
+            return 5;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE:
+            if (fields_types_size < 6)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            fields_types[3] = e_primary_float;
+            fields_types[4] = e_primary_float;
+            fields_types[5] = e_primary_float;
+            return 6;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS:
+            if (fields_types_size < 7)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            fields_types[3] = e_primary_float;
+            fields_types[4] = e_primary_uint16_t;
+            fields_types[5] = e_primary_uint16_t;
+            fields_types[6] = e_primary_float;
+            return 7;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM:
+            if (fields_types_size < 2)
+                return 0;
+            fields_types[0] = e_primary_ecufsm_vehiclestatus;
+            fields_types[1] = e_primary_ecufsm_krakenstatus;
+            return 2;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint16_t;
+            fields_types[1] = e_primary_uint16_t;
+            fields_types[2] = e_primary_uint16_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint32_t;
+            fields_types[1] = e_primary_uint32_t;
+            fields_types[2] = e_primary_uint8_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint16_t;
+            fields_types[1] = e_primary_uint16_t;
+            fields_types[2] = e_primary_uint16_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO:
+            if (fields_types_size < 3)
+                return 0;
+            fields_types[0] = e_primary_uint32_t;
+            fields_types[1] = e_primary_uint32_t;
+            fields_types[2] = e_primary_uint8_t;
+            return 3;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET:
+            if (fields_types_size < 1)
+                return 0;
+            fields_types[0] = e_primary_uint8_t;
+            return 1;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE:
+            if (fields_types_size < 2)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            return 2;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT:
+            if (fields_types_size < 1)
+                return 0;
+            fields_types[0] = e_primary_uint8_t;
+            return 1;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE:
+            if (fields_types_size < 4)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            fields_types[3] = e_primary_float;
+            return 4;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE:
+            if (fields_types_size < 4)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            fields_types[3] = e_primary_float;
+            return 4;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
+            if (fields_types_size < 4)
+                return 0;
+            fields_types[0] = e_primary_float;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            fields_types[3] = e_primary_float;
+            return 4;
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
+            if (fields_types_size < 5)
+                return 0;
+            fields_types[0] = e_primary_uint8_t;
+            fields_types[1] = e_primary_float;
+            fields_types[2] = e_primary_float;
+            fields_types[3] = e_primary_float;
+            fields_types[4] = e_primary_float;
+            return 5;
         default:
             break;
     }
@@ -12393,13 +12470,34 @@ bool primary_id_is_message(enum CanPrimaryMessageFrameId id) {
     switch (id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFSM:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOVERSIONINFO:
@@ -12421,64 +12519,13 @@ bool primary_id_is_message(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACCELLVOLTAGE:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATUREINFO:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSIONINFO:
@@ -12487,45 +12534,6 @@ bool primary_id_is_message(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREFRONT:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONFRONT:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASSHUTDOWN:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE:
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACSTATUS:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDVERSION:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDVERSIONINFO:
@@ -12594,6 +12602,86 @@ bool primary_id_is_message(enum CanPrimaryMessageFrameId id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORA:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORB:
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORC:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER256:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER272:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER288:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER304:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER320:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER344:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER352:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER368:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER416:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER432:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER448:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
             return true;
         default:
             return false;
@@ -12792,7 +12880,7 @@ int primary_imuacceleration_fields_file(FILE *buffer) {
     );
 }
 
-int primary_dasrearfsm_to_string(struct CanPrimaryDasrearfsm message, char *buffer) {
+int primary_coolingfsm_to_string(struct CanPrimaryCoolingfsm message, char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -12810,7 +12898,7 @@ int primary_dasrearfsm_to_string(struct CanPrimaryDasrearfsm message, char *buff
     );
 }
 
-int primary_dasrearfsm_to_string_file(struct CanPrimaryDasrearfsm message, FILE *buffer) {
+int primary_coolingfsm_to_string_file(struct CanPrimaryCoolingfsm message, FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -12829,7 +12917,7 @@ int primary_dasrearfsm_to_string_file(struct CanPrimaryDasrearfsm message, FILE 
     );
 }
 
-int primary_dasrearfsm_fields(char *buffer) {
+int primary_coolingfsm_fields(char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -12843,7 +12931,7 @@ int primary_dasrearfsm_fields(char *buffer) {
     );
 }
 
-int primary_dasrearfsm_fields_file(FILE *buffer) {
+int primary_coolingfsm_fields_file(FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -12857,7 +12945,7 @@ int primary_dasrearfsm_fields_file(FILE *buffer) {
     );
 }
 
-int primary_dasrearversion_to_string(struct CanPrimaryDasrearversion message, char *buffer) {
+int primary_coolingversion_to_string(struct CanPrimaryCoolingversion message, char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -12881,7 +12969,7 @@ int primary_dasrearversion_to_string(struct CanPrimaryDasrearversion message, ch
     );
 }
 
-int primary_dasrearversion_to_string_file(struct CanPrimaryDasrearversion message, FILE *buffer) {
+int primary_coolingversion_to_string_file(struct CanPrimaryCoolingversion message, FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -12906,7 +12994,7 @@ int primary_dasrearversion_to_string_file(struct CanPrimaryDasrearversion messag
     );
 }
 
-int primary_dasrearversion_fields(char *buffer) {
+int primary_coolingversion_fields(char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -12924,7 +13012,7 @@ int primary_dasrearversion_fields(char *buffer) {
     );
 }
 
-int primary_dasrearversion_fields_file(FILE *buffer) {
+int primary_coolingversion_fields_file(FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -12942,7 +13030,7 @@ int primary_dasrearversion_fields_file(FILE *buffer) {
     );
 }
 
-int primary_dasrearversioninfo_to_string(struct CanPrimaryDasrearversioninfo message, char *buffer) {
+int primary_coolingversioninfo_to_string(struct CanPrimaryCoolingversioninfo message, char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -12966,7 +13054,7 @@ int primary_dasrearversioninfo_to_string(struct CanPrimaryDasrearversioninfo mes
     );
 }
 
-int primary_dasrearversioninfo_to_string_file(struct CanPrimaryDasrearversioninfo message, FILE *buffer) {
+int primary_coolingversioninfo_to_string_file(struct CanPrimaryCoolingversioninfo message, FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -12991,7 +13079,7 @@ int primary_dasrearversioninfo_to_string_file(struct CanPrimaryDasrearversioninf
     );
 }
 
-int primary_dasrearversioninfo_fields(char *buffer) {
+int primary_coolingversioninfo_fields(char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -13009,7 +13097,7 @@ int primary_dasrearversioninfo_fields(char *buffer) {
     );
 }
 
-int primary_dasrearversioninfo_fields_file(FILE *buffer) {
+int primary_coolingversioninfo_fields_file(FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -13027,7 +13115,7 @@ int primary_dasrearversioninfo_fields_file(FILE *buffer) {
     );
 }
 
-int primary_dasrearlibcanversion_to_string(struct CanPrimaryDasrearlibcanversion message, char *buffer) {
+int primary_coolinglibcanversion_to_string(struct CanPrimaryCoolinglibcanversion message, char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -13051,7 +13139,7 @@ int primary_dasrearlibcanversion_to_string(struct CanPrimaryDasrearlibcanversion
     );
 }
 
-int primary_dasrearlibcanversion_to_string_file(struct CanPrimaryDasrearlibcanversion message, FILE *buffer) {
+int primary_coolinglibcanversion_to_string_file(struct CanPrimaryCoolinglibcanversion message, FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -13076,7 +13164,7 @@ int primary_dasrearlibcanversion_to_string_file(struct CanPrimaryDasrearlibcanve
     );
 }
 
-int primary_dasrearlibcanversion_fields(char *buffer) {
+int primary_coolinglibcanversion_fields(char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -13094,7 +13182,7 @@ int primary_dasrearlibcanversion_fields(char *buffer) {
     );
 }
 
-int primary_dasrearlibcanversion_fields_file(FILE *buffer) {
+int primary_coolinglibcanversion_fields_file(FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -13112,7 +13200,7 @@ int primary_dasrearlibcanversion_fields_file(FILE *buffer) {
     );
 }
 
-int primary_dasrearlibcanversioninfo_to_string(struct CanPrimaryDasrearlibcanversioninfo message, char *buffer) {
+int primary_coolinglibcanversioninfo_to_string(struct CanPrimaryCoolinglibcanversioninfo message, char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -13136,7 +13224,7 @@ int primary_dasrearlibcanversioninfo_to_string(struct CanPrimaryDasrearlibcanver
     );
 }
 
-int primary_dasrearlibcanversioninfo_to_string_file(struct CanPrimaryDasrearlibcanversioninfo message, FILE *buffer) {
+int primary_coolinglibcanversioninfo_to_string_file(struct CanPrimaryCoolinglibcanversioninfo message, FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -13161,7 +13249,7 @@ int primary_dasrearlibcanversioninfo_to_string_file(struct CanPrimaryDasrearlibc
     );
 }
 
-int primary_dasrearlibcanversioninfo_fields(char *buffer) {
+int primary_coolinglibcanversioninfo_fields(char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -13179,7 +13267,7 @@ int primary_dasrearlibcanversioninfo_fields(char *buffer) {
     );
 }
 
-int primary_dasrearlibcanversioninfo_fields_file(FILE *buffer) {
+int primary_coolinglibcanversioninfo_fields_file(FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -13197,28 +13285,38 @@ int primary_dasrearlibcanversioninfo_fields_file(FILE *buffer) {
     );
 }
 
-int primary_tyretemperaturerear_to_string(struct CanPrimaryTyretemperaturerear message, char *buffer) {
+int primary_coolingmotortemperature_to_string(struct CanPrimaryCoolingmotortemperature message, char *buffer) {
     return sprintf(
         buffer,
         ""
 #ifdef LIBCAN_TIMESTAMP
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 "",
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.rearright,
-        message.rearleft
+        message.frontleft,
+        message.frontright,
+        message.rearleft,
+        message.rearright
 
     );
 }
 
-int primary_tyretemperaturerear_to_string_file(struct CanPrimaryTyretemperaturerear message, FILE *buffer) {
+int primary_coolingmotortemperature_to_string_file(struct CanPrimaryCoolingmotortemperature message, FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -13226,21 +13324,31 @@ int primary_tyretemperaturerear_to_string_file(struct CanPrimaryTyretemperaturer
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
-        "%" PRIu8 ""
+        "%f"
+        ""
         ","
-        "%" PRIu8 "",
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.rearright,
-        message.rearleft
+        message.frontleft,
+        message.frontright,
+        message.rearleft,
+        message.rearright
 
     );
 }
 
-int primary_tyretemperaturerear_fields(char *buffer) {
+int primary_coolingmotortemperature_fields(char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -13249,14 +13357,18 @@ int primary_tyretemperaturerear_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "rearright"
+        "frontleft"
+        ","
+        "frontright"
         ","
         "rearleft"
+        ","
+        "rearright"
 
     );
 }
 
-int primary_tyretemperaturerear_fields_file(FILE *buffer) {
+int primary_coolingmotortemperature_fields_file(FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -13265,14 +13377,811 @@ int primary_tyretemperaturerear_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "rearright"
+        "frontleft"
+        ","
+        "frontright"
         ","
         "rearleft"
+        ","
+        "rearright"
 
     );
 }
 
-int primary_suspensionrear_to_string(struct CanPrimarySuspensionrear message, char *buffer) {
+int primary_coolingcircuittemperature_to_string(struct CanPrimaryCoolingcircuittemperature message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.radiatorleft,
+        message.radiatorright,
+        message.pumpleft,
+        message.pumpright
+
+    );
+}
+
+int primary_coolingcircuittemperature_to_string_file(struct CanPrimaryCoolingcircuittemperature message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.radiatorleft,
+        message.radiatorright,
+        message.pumpleft,
+        message.pumpright
+
+    );
+}
+
+int primary_coolingcircuittemperature_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "radiatorleft"
+        ","
+        "radiatorright"
+        ","
+        "pumpleft"
+        ","
+        "pumpright"
+
+    );
+}
+
+int primary_coolingcircuittemperature_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "radiatorleft"
+        ","
+        "radiatorright"
+        ","
+        "pumpleft"
+        ","
+        "pumpright"
+
+    );
+}
+
+int primary_coolingpowertemperature_to_string(struct CanPrimaryCoolingpowertemperature message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.tsacin,
+        message.tsacout,
+        message.invertersout
+
+    );
+}
+
+int primary_coolingpowertemperature_to_string_file(struct CanPrimaryCoolingpowertemperature message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.tsacin,
+        message.tsacout,
+        message.invertersout
+
+    );
+}
+
+int primary_coolingpowertemperature_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "tsacin"
+        ","
+        "tsacout"
+        ","
+        "invertersout"
+
+    );
+}
+
+int primary_coolingpowertemperature_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "tsacin"
+        ","
+        "tsacout"
+        ","
+        "invertersout"
+
+    );
+}
+
+int primary_coolingout_to_string(struct CanPrimaryCoolingout message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.pumpleft,
+        message.pumpright,
+        message.fanleft,
+        message.fanright
+
+    );
+}
+
+int primary_coolingout_to_string_file(struct CanPrimaryCoolingout message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.pumpleft,
+        message.pumpright,
+        message.fanleft,
+        message.fanright
+
+    );
+}
+
+int primary_coolingout_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "pumpleft"
+        ","
+        "pumpright"
+        ","
+        "fanleft"
+        ","
+        "fanright"
+
+    );
+}
+
+int primary_coolingout_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "pumpleft"
+        ","
+        "pumpright"
+        ","
+        "fanleft"
+        ","
+        "fanright"
+
+    );
+}
+
+int primary_telemetryfsm_to_string(struct CanPrimaryTelemetryfsm message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.status
+
+    );
+}
+
+int primary_telemetryfsm_to_string_file(struct CanPrimaryTelemetryfsm message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.status
+
+    );
+}
+
+int primary_telemetryfsm_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "status"
+
+    );
+}
+
+int primary_telemetryfsm_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "status"
+
+    );
+}
+
+int primary_telemetryversion_to_string(struct CanPrimaryTelemetryversion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_telemetryversion_to_string_file(struct CanPrimaryTelemetryversion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_telemetryversion_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_telemetryversion_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_telemetryversioninfo_to_string(struct CanPrimaryTelemetryversioninfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_telemetryversioninfo_to_string_file(struct CanPrimaryTelemetryversioninfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_telemetryversioninfo_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_telemetryversioninfo_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_telemetrylibcanversion_to_string(struct CanPrimaryTelemetrylibcanversion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_telemetrylibcanversion_to_string_file(struct CanPrimaryTelemetrylibcanversion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_telemetrylibcanversion_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_telemetrylibcanversion_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_telemetrylibcanversioninfo_to_string(struct CanPrimaryTelemetrylibcanversioninfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.generationtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_telemetrylibcanversioninfo_to_string_file(struct CanPrimaryTelemetrylibcanversioninfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.generationtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_telemetrylibcanversioninfo_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "generationtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_telemetrylibcanversioninfo_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "generationtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_estimatedvehicleposition_to_string(struct CanPrimaryEstimatedvehicleposition message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.x,
+        message.y,
+        message.psi
+
+    );
+}
+
+int primary_estimatedvehicleposition_to_string_file(struct CanPrimaryEstimatedvehicleposition message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.x,
+        message.y,
+        message.psi
+
+    );
+}
+
+int primary_estimatedvehicleposition_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "x"
+        ","
+        "y"
+        ","
+        "psi"
+
+    );
+}
+
+int primary_estimatedvehicleposition_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "x"
+        ","
+        "y"
+        ","
+        "psi"
+
+    );
+}
+
+int primary_estimatedvehiclevelocity_to_string(struct CanPrimaryEstimatedvehiclevelocity message, char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -13289,13 +14198,13 @@ int primary_suspensionrear_to_string(struct CanPrimarySuspensionrear message, ch
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.heave,
-        message.roll
+        message.u,
+        message.v
 
     );
 }
 
-int primary_suspensionrear_to_string_file(struct CanPrimarySuspensionrear message, FILE *buffer) {
+int primary_estimatedvehiclevelocity_to_string_file(struct CanPrimaryEstimatedvehiclevelocity message, FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -13313,13 +14222,13 @@ int primary_suspensionrear_to_string_file(struct CanPrimarySuspensionrear messag
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.heave,
-        message.roll
+        message.u,
+        message.v
 
     );
 }
 
-int primary_suspensionrear_fields(char *buffer) {
+int primary_estimatedvehiclevelocity_fields(char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -13328,14 +14237,14 @@ int primary_suspensionrear_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "heave"
+        "u"
         ","
-        "roll"
+        "v"
 
     );
 }
 
-int primary_suspensionrear_fields_file(FILE *buffer) {
+int primary_estimatedvehiclevelocity_fields_file(FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -13344,9 +14253,991 @@ int primary_suspensionrear_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "heave"
+        "u"
         ","
-        "roll"
+        "v"
+
+    );
+}
+
+int primary_currentlap_to_string(struct CanPrimaryCurrentlap message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.number,
+        message.deltabestlap
+
+    );
+}
+
+int primary_currentlap_to_string_file(struct CanPrimaryCurrentlap message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.number,
+        message.deltabestlap
+
+    );
+}
+
+int primary_currentlap_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "number"
+        ","
+        "deltabestlap"
+
+    );
+}
+
+int primary_currentlap_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "number"
+        ","
+        "deltabestlap"
+
+    );
+}
+
+int primary_bestlap_to_string(struct CanPrimaryBestlap message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.number,
+        message.time
+
+    );
+}
+
+int primary_bestlap_to_string_file(struct CanPrimaryBestlap message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.number,
+        message.time
+
+    );
+}
+
+int primary_bestlap_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "number"
+        ","
+        "time"
+
+    );
+}
+
+int primary_bestlap_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "number"
+        ","
+        "time"
+
+    );
+}
+
+int primary_lastlap_to_string(struct CanPrimaryLastlap message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.time
+
+    );
+}
+
+int primary_lastlap_to_string_file(struct CanPrimaryLastlap message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.time
+
+    );
+}
+
+int primary_lastlap_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "time"
+
+    );
+}
+
+int primary_lastlap_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "time"
+
+    );
+}
+
+int primary_laps_to_string(struct CanPrimaryLaps message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.totalnumber,
+        message.totaltime
+
+    );
+}
+
+int primary_laps_to_string_file(struct CanPrimaryLaps message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.totalnumber,
+        message.totaltime
+
+    );
+}
+
+int primary_laps_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "totalnumber"
+        ","
+        "totaltime"
+
+    );
+}
+
+int primary_laps_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "totalnumber"
+        ","
+        "totaltime"
+
+    );
+}
+
+int primary_curvilinearcoordinates_to_string(struct CanPrimaryCurvilinearcoordinates message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.s,
+        message.n
+
+    );
+}
+
+int primary_curvilinearcoordinates_to_string_file(struct CanPrimaryCurvilinearcoordinates message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.s,
+        message.n
+
+    );
+}
+
+int primary_curvilinearcoordinates_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "s"
+        ","
+        "n"
+
+    );
+}
+
+int primary_curvilinearcoordinates_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "s"
+        ","
+        "n"
+
+    );
+}
+
+int primary_raspberrytsacbalancingset_to_string(struct CanPrimaryRaspberrytsacbalancingset message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.start,
+        message.threshold
+
+    );
+}
+
+int primary_raspberrytsacbalancingset_to_string_file(struct CanPrimaryRaspberrytsacbalancingset message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.start,
+        message.threshold
+
+    );
+}
+
+int primary_raspberrytsacbalancingset_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "start"
+        ","
+        "threshold"
+
+    );
+}
+
+int primary_raspberrytsacbalancingset_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "start"
+        ","
+        "threshold"
+
+    );
+}
+
+int primary_raspberrylvacbalancingset_to_string(struct CanPrimaryRaspberrylvacbalancingset message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.start,
+        message.threshold
+
+    );
+}
+
+int primary_raspberrylvacbalancingset_to_string_file(struct CanPrimaryRaspberrylvacbalancingset message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.start,
+        message.threshold
+
+    );
+}
+
+int primary_raspberrylvacbalancingset_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "start"
+        ","
+        "threshold"
+
+    );
+}
+
+int primary_raspberrylvacbalancingset_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "start"
+        ","
+        "threshold"
+
+    );
+}
+
+int primary_controlsversion_to_string(struct CanPrimaryControlsversion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_controlsversion_to_string_file(struct CanPrimaryControlsversion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_controlsversion_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_controlsversion_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_controlsversioninfo_to_string(struct CanPrimaryControlsversioninfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_controlsversioninfo_to_string_file(struct CanPrimaryControlsversioninfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_controlsversioninfo_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_controlsversioninfo_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_controlslibcanversion_to_string(struct CanPrimaryControlslibcanversion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_controlslibcanversion_to_string_file(struct CanPrimaryControlslibcanversion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_controlslibcanversion_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_controlslibcanversion_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_controlslibcanversioninfo_to_string(struct CanPrimaryControlslibcanversioninfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.generationtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_controlslibcanversioninfo_to_string_file(struct CanPrimaryControlslibcanversioninfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.generationtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_controlslibcanversioninfo_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "generationtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_controlslibcanversioninfo_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "generationtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_coolingraspberryset_to_string(struct CanPrimaryCoolingraspberryset message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.modeauto,
+        message.fanright,
+        message.fanleft,
+        message.pumpright,
+        message.pumpleft
+
+    );
+}
+
+int primary_coolingraspberryset_to_string_file(struct CanPrimaryCoolingraspberryset message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.modeauto,
+        message.fanright,
+        message.fanleft,
+        message.pumpright,
+        message.pumpleft
+
+    );
+}
+
+int primary_coolingraspberryset_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "modeauto"
+        ","
+        "fanright"
+        ","
+        "fanleft"
+        ","
+        "pumpright"
+        ","
+        "pumpleft"
+
+    );
+}
+
+int primary_coolingraspberryset_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "modeauto"
+        ","
+        "fanright"
+        ","
+        "fanleft"
+        ","
+        "pumpright"
+        ","
+        "pumpleft"
 
     );
 }
@@ -15417,7 +17308,7 @@ int primary_lvactemperature_fields_file(FILE *buffer) {
     );
 }
 
-int primary_steeringwheelfsm_to_string(struct CanPrimarySteeringwheelfsm message, char *buffer) {
+int primary_dasrearfsm_to_string(struct CanPrimaryDasrearfsm message, char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -15435,7 +17326,7 @@ int primary_steeringwheelfsm_to_string(struct CanPrimarySteeringwheelfsm message
     );
 }
 
-int primary_steeringwheelfsm_to_string_file(struct CanPrimarySteeringwheelfsm message, FILE *buffer) {
+int primary_dasrearfsm_to_string_file(struct CanPrimaryDasrearfsm message, FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -15454,7 +17345,7 @@ int primary_steeringwheelfsm_to_string_file(struct CanPrimarySteeringwheelfsm me
     );
 }
 
-int primary_steeringwheelfsm_fields(char *buffer) {
+int primary_dasrearfsm_fields(char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -15468,7 +17359,7 @@ int primary_steeringwheelfsm_fields(char *buffer) {
     );
 }
 
-int primary_steeringwheelfsm_fields_file(FILE *buffer) {
+int primary_dasrearfsm_fields_file(FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -15482,7 +17373,7 @@ int primary_steeringwheelfsm_fields_file(FILE *buffer) {
     );
 }
 
-int primary_steeringwheelversion_to_string(struct CanPrimarySteeringwheelversion message, char *buffer) {
+int primary_dasrearversion_to_string(struct CanPrimaryDasrearversion message, char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -15506,7 +17397,7 @@ int primary_steeringwheelversion_to_string(struct CanPrimarySteeringwheelversion
     );
 }
 
-int primary_steeringwheelversion_to_string_file(struct CanPrimarySteeringwheelversion message, FILE *buffer) {
+int primary_dasrearversion_to_string_file(struct CanPrimaryDasrearversion message, FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -15531,7 +17422,7 @@ int primary_steeringwheelversion_to_string_file(struct CanPrimarySteeringwheelve
     );
 }
 
-int primary_steeringwheelversion_fields(char *buffer) {
+int primary_dasrearversion_fields(char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -15549,7 +17440,7 @@ int primary_steeringwheelversion_fields(char *buffer) {
     );
 }
 
-int primary_steeringwheelversion_fields_file(FILE *buffer) {
+int primary_dasrearversion_fields_file(FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -15567,7 +17458,7 @@ int primary_steeringwheelversion_fields_file(FILE *buffer) {
     );
 }
 
-int primary_steeringwheelversioninfo_to_string(struct CanPrimarySteeringwheelversioninfo message, char *buffer) {
+int primary_dasrearversioninfo_to_string(struct CanPrimaryDasrearversioninfo message, char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -15591,796 +17482,7 @@ int primary_steeringwheelversioninfo_to_string(struct CanPrimarySteeringwheelver
     );
 }
 
-int primary_steeringwheelversioninfo_to_string_file(struct CanPrimarySteeringwheelversioninfo message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.buildtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_steeringwheelversioninfo_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "buildtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_steeringwheelversioninfo_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "buildtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_steeringwheellibcanversion_to_string(struct CanPrimarySteeringwheellibcanversion message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_steeringwheellibcanversion_to_string_file(struct CanPrimarySteeringwheellibcanversion message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_steeringwheellibcanversion_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_steeringwheellibcanversion_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_steeringwheellibcanversioninfo_to_string(struct CanPrimarySteeringwheellibcanversioninfo message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.generationtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_steeringwheellibcanversioninfo_to_string_file(struct CanPrimarySteeringwheellibcanversioninfo message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.generationtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_steeringwheellibcanversioninfo_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "generationtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_steeringwheellibcanversioninfo_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "generationtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_controlmapsset_to_string(struct CanPrimaryControlmapsset message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.power,
-        message.torquevectoring,
-        message.regen,
-        message.launchcontrol
-
-    );
-}
-
-int primary_controlmapsset_to_string_file(struct CanPrimaryControlmapsset message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.power,
-        message.torquevectoring,
-        message.regen,
-        message.launchcontrol
-
-    );
-}
-
-int primary_controlmapsset_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "power"
-        ","
-        "torquevectoring"
-        ","
-        "regen"
-        ","
-        "launchcontrol"
-
-    );
-}
-
-int primary_controlmapsset_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "power"
-        ","
-        "torquevectoring"
-        ","
-        "regen"
-        ","
-        "launchcontrol"
-
-    );
-}
-
-int primary_driveraction_to_string(struct CanPrimaryDriveraction message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 ""
-        ","
-        "%" PRIu8 ""
-        ","
-        "%" PRIu8 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.log,
-        message.marker,
-        message.ok,
-        message.repeat
-
-    );
-}
-
-int primary_driveraction_to_string_file(struct CanPrimaryDriveraction message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu8 ""
-        ","
-        "%" PRIu8 ""
-        ","
-        "%" PRIu8 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.log,
-        message.marker,
-        message.ok,
-        message.repeat
-
-    );
-}
-
-int primary_driveraction_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "log"
-        ","
-        "marker"
-        ","
-        "ok"
-        ","
-        "repeat"
-
-    );
-}
-
-int primary_driveraction_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "log"
-        ","
-        "marker"
-        ","
-        "ok"
-        ","
-        "repeat"
-
-    );
-}
-
-int primary_steeringwheelbuttonstatus_to_string(struct CanPrimarySteeringwheelbuttonstatus message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.tson,
-        message.ptt
-
-    );
-}
-
-int primary_steeringwheelbuttonstatus_to_string_file(struct CanPrimarySteeringwheelbuttonstatus message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu8 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.tson,
-        message.ptt
-
-    );
-}
-
-int primary_steeringwheelbuttonstatus_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "tson"
-        ","
-        "ptt"
-
-    );
-}
-
-int primary_steeringwheelbuttonstatus_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "tson"
-        ","
-        "ptt"
-
-    );
-}
-
-int primary_coolingsteeringwheelset_to_string(struct CanPrimaryCoolingsteeringwheelset message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.modeauto,
-        message.fanright,
-        message.fanleft,
-        message.pumpright,
-        message.pumpleft
-
-    );
-}
-
-int primary_coolingsteeringwheelset_to_string_file(struct CanPrimaryCoolingsteeringwheelset message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu8 ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.modeauto,
-        message.fanright,
-        message.fanleft,
-        message.pumpright,
-        message.pumpleft
-
-    );
-}
-
-int primary_coolingsteeringwheelset_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "modeauto"
-        ","
-        "fanright"
-        ","
-        "fanleft"
-        ","
-        "pumpright"
-        ","
-        "pumpleft"
-
-    );
-}
-
-int primary_coolingsteeringwheelset_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "modeauto"
-        ","
-        "fanright"
-        ","
-        "fanleft"
-        ","
-        "pumpright"
-        ","
-        "pumpleft"
-
-    );
-}
-
-int primary_coolingfsm_to_string(struct CanPrimaryCoolingfsm message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.status
-
-    );
-}
-
-int primary_coolingfsm_to_string_file(struct CanPrimaryCoolingfsm message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.status
-
-    );
-}
-
-int primary_coolingfsm_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "status"
-
-    );
-}
-
-int primary_coolingfsm_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "status"
-
-    );
-}
-
-int primary_coolingversion_to_string(struct CanPrimaryCoolingversion message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_coolingversion_to_string_file(struct CanPrimaryCoolingversion message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_coolingversion_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_coolingversion_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_coolingversioninfo_to_string(struct CanPrimaryCoolingversioninfo message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.buildtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_coolingversioninfo_to_string_file(struct CanPrimaryCoolingversioninfo message, FILE *buffer) {
+int primary_dasrearversioninfo_to_string_file(struct CanPrimaryDasrearversioninfo message, FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -16405,7 +17507,7 @@ int primary_coolingversioninfo_to_string_file(struct CanPrimaryCoolingversioninf
     );
 }
 
-int primary_coolingversioninfo_fields(char *buffer) {
+int primary_dasrearversioninfo_fields(char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -16423,7 +17525,7 @@ int primary_coolingversioninfo_fields(char *buffer) {
     );
 }
 
-int primary_coolingversioninfo_fields_file(FILE *buffer) {
+int primary_dasrearversioninfo_fields_file(FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -16441,7 +17543,7 @@ int primary_coolingversioninfo_fields_file(FILE *buffer) {
     );
 }
 
-int primary_coolinglibcanversion_to_string(struct CanPrimaryCoolinglibcanversion message, char *buffer) {
+int primary_dasrearlibcanversion_to_string(struct CanPrimaryDasrearlibcanversion message, char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -16465,7 +17567,7 @@ int primary_coolinglibcanversion_to_string(struct CanPrimaryCoolinglibcanversion
     );
 }
 
-int primary_coolinglibcanversion_to_string_file(struct CanPrimaryCoolinglibcanversion message, FILE *buffer) {
+int primary_dasrearlibcanversion_to_string_file(struct CanPrimaryDasrearlibcanversion message, FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -16490,7 +17592,7 @@ int primary_coolinglibcanversion_to_string_file(struct CanPrimaryCoolinglibcanve
     );
 }
 
-int primary_coolinglibcanversion_fields(char *buffer) {
+int primary_dasrearlibcanversion_fields(char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -16508,7 +17610,7 @@ int primary_coolinglibcanversion_fields(char *buffer) {
     );
 }
 
-int primary_coolinglibcanversion_fields_file(FILE *buffer) {
+int primary_dasrearlibcanversion_fields_file(FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -16526,7 +17628,7 @@ int primary_coolinglibcanversion_fields_file(FILE *buffer) {
     );
 }
 
-int primary_coolinglibcanversioninfo_to_string(struct CanPrimaryCoolinglibcanversioninfo message, char *buffer) {
+int primary_dasrearlibcanversioninfo_to_string(struct CanPrimaryDasrearlibcanversioninfo message, char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -16550,7 +17652,7 @@ int primary_coolinglibcanversioninfo_to_string(struct CanPrimaryCoolinglibcanver
     );
 }
 
-int primary_coolinglibcanversioninfo_to_string_file(struct CanPrimaryCoolinglibcanversioninfo message, FILE *buffer) {
+int primary_dasrearlibcanversioninfo_to_string_file(struct CanPrimaryDasrearlibcanversioninfo message, FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -16575,7 +17677,7 @@ int primary_coolinglibcanversioninfo_to_string_file(struct CanPrimaryCoolinglibc
     );
 }
 
-int primary_coolinglibcanversioninfo_fields(char *buffer) {
+int primary_dasrearlibcanversioninfo_fields(char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -16593,7 +17695,7 @@ int primary_coolinglibcanversioninfo_fields(char *buffer) {
     );
 }
 
-int primary_coolinglibcanversioninfo_fields_file(FILE *buffer) {
+int primary_dasrearlibcanversioninfo_fields_file(FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -16611,38 +17713,28 @@ int primary_coolinglibcanversioninfo_fields_file(FILE *buffer) {
     );
 }
 
-int primary_coolingmotortemperature_to_string(struct CanPrimaryCoolingmotortemperature message, char *buffer) {
+int primary_tyretemperaturerear_to_string(struct CanPrimaryTyretemperaturerear message, char *buffer) {
     return sprintf(
         buffer,
         ""
 #ifdef LIBCAN_TIMESTAMP
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
-        "%f"
-        ""
+        "%" PRIu8 ""
         ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
+        "%" PRIu8 "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.frontleft,
-        message.frontright,
-        message.rearleft,
-        message.rearright
+        message.rearright,
+        message.rearleft
 
     );
 }
 
-int primary_coolingmotortemperature_to_string_file(struct CanPrimaryCoolingmotortemperature message, FILE *buffer) {
+int primary_tyretemperaturerear_to_string_file(struct CanPrimaryTyretemperaturerear message, FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -16650,31 +17742,21 @@ int primary_coolingmotortemperature_to_string_file(struct CanPrimaryCoolingmotor
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
-        "%f"
-        ""
+        "%" PRIu8 ""
         ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
+        "%" PRIu8 "",
 
 #ifdef LIBCAN_TIMESTAMP
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.frontleft,
-        message.frontright,
-        message.rearleft,
-        message.rearright
+        message.rearright,
+        message.rearleft
 
     );
 }
 
-int primary_coolingmotortemperature_fields(char *buffer) {
+int primary_tyretemperaturerear_fields(char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -16683,18 +17765,14 @@ int primary_coolingmotortemperature_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "frontleft"
-        ","
-        "frontright"
+        "rearright"
         ","
         "rearleft"
-        ","
-        "rearright"
 
     );
 }
 
-int primary_coolingmotortemperature_fields_file(FILE *buffer) {
+int primary_tyretemperaturerear_fields_file(FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -16703,30 +17781,20 @@ int primary_coolingmotortemperature_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "frontleft"
-        ","
-        "frontright"
+        "rearright"
         ","
         "rearleft"
-        ","
-        "rearright"
 
     );
 }
 
-int primary_coolingcircuittemperature_to_string(struct CanPrimaryCoolingcircuittemperature message, char *buffer) {
+int primary_suspensionrear_to_string(struct CanPrimarySuspensionrear message, char *buffer) {
     return sprintf(
         buffer,
         ""
 #ifdef LIBCAN_TIMESTAMP
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
         "%f"
         ""
         ","
@@ -16737,15 +17805,13 @@ int primary_coolingcircuittemperature_to_string(struct CanPrimaryCoolingcircuitt
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.radiatorleft,
-        message.radiatorright,
-        message.pumpleft,
-        message.pumpright
+        message.heave,
+        message.roll
 
     );
 }
 
-int primary_coolingcircuittemperature_to_string_file(struct CanPrimaryCoolingcircuittemperature message, FILE *buffer) {
+int primary_suspensionrear_to_string_file(struct CanPrimarySuspensionrear message, FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -16753,12 +17819,6 @@ int primary_coolingcircuittemperature_to_string_file(struct CanPrimaryCoolingcir
         "%" PRIu64 ","
 #endif // LIBCAN_TIMESTAMP
 
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
         "%f"
         ""
         ","
@@ -16769,15 +17829,13 @@ int primary_coolingcircuittemperature_to_string_file(struct CanPrimaryCoolingcir
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.radiatorleft,
-        message.radiatorright,
-        message.pumpleft,
-        message.pumpright
+        message.heave,
+        message.roll
 
     );
 }
 
-int primary_coolingcircuittemperature_fields(char *buffer) {
+int primary_suspensionrear_fields(char *buffer) {
     return sprintf(
         buffer,
         ""
@@ -16786,18 +17844,14 @@ int primary_coolingcircuittemperature_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "radiatorleft"
+        "heave"
         ","
-        "radiatorright"
-        ","
-        "pumpleft"
-        ","
-        "pumpright"
+        "roll"
 
     );
 }
 
-int primary_coolingcircuittemperature_fields_file(FILE *buffer) {
+int primary_suspensionrear_fields_file(FILE *buffer) {
     return fprintf(
         buffer,
         ""
@@ -16806,679 +17860,9 @@ int primary_coolingcircuittemperature_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "radiatorleft"
+        "heave"
         ","
-        "radiatorright"
-        ","
-        "pumpleft"
-        ","
-        "pumpright"
-
-    );
-}
-
-int primary_coolingpowertemperature_to_string(struct CanPrimaryCoolingpowertemperature message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.tsacin,
-        message.tsacout,
-        message.invertersout
-
-    );
-}
-
-int primary_coolingpowertemperature_to_string_file(struct CanPrimaryCoolingpowertemperature message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.tsacin,
-        message.tsacout,
-        message.invertersout
-
-    );
-}
-
-int primary_coolingpowertemperature_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "tsacin"
-        ","
-        "tsacout"
-        ","
-        "invertersout"
-
-    );
-}
-
-int primary_coolingpowertemperature_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "tsacin"
-        ","
-        "tsacout"
-        ","
-        "invertersout"
-
-    );
-}
-
-int primary_coolingout_to_string(struct CanPrimaryCoolingout message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.pumpleft,
-        message.pumpright,
-        message.fanleft,
-        message.fanright
-
-    );
-}
-
-int primary_coolingout_to_string_file(struct CanPrimaryCoolingout message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.pumpleft,
-        message.pumpright,
-        message.fanleft,
-        message.fanright
-
-    );
-}
-
-int primary_coolingout_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "pumpleft"
-        ","
-        "pumpright"
-        ","
-        "fanleft"
-        ","
-        "fanright"
-
-    );
-}
-
-int primary_coolingout_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "pumpleft"
-        ","
-        "pumpright"
-        ","
-        "fanleft"
-        ","
-        "fanright"
-
-    );
-}
-
-int primary_steeringfsm_to_string(struct CanPrimarySteeringfsm message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.status
-
-    );
-}
-
-int primary_steeringfsm_to_string_file(struct CanPrimarySteeringfsm message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.status
-
-    );
-}
-
-int primary_steeringfsm_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "status"
-
-    );
-}
-
-int primary_steeringfsm_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "status"
-
-    );
-}
-
-int primary_steeringversion_to_string(struct CanPrimarySteeringversion message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_steeringversion_to_string_file(struct CanPrimarySteeringversion message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_steeringversion_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_steeringversion_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_steeringversioninfo_to_string(struct CanPrimarySteeringversioninfo message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.buildtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_steeringversioninfo_to_string_file(struct CanPrimarySteeringversioninfo message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.buildtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_steeringversioninfo_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "buildtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_steeringversioninfo_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "buildtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_steeringlibcanversion_to_string(struct CanPrimarySteeringlibcanversion message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_steeringlibcanversion_to_string_file(struct CanPrimarySteeringlibcanversion message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_steeringlibcanversion_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_steeringlibcanversion_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_steeringlibcanversioninfo_to_string(struct CanPrimarySteeringlibcanversioninfo message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.generationtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_steeringlibcanversioninfo_to_string_file(struct CanPrimarySteeringlibcanversioninfo message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.generationtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_steeringlibcanversioninfo_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "generationtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_steeringlibcanversioninfo_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "generationtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_steeringencoder_to_string(struct CanPrimarySteeringencoder message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.angle
-
-    );
-}
-
-int primary_steeringencoder_to_string_file(struct CanPrimarySteeringencoder message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.angle
-
-    );
-}
-
-int primary_steeringencoder_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "angle"
-
-    );
-}
-
-int primary_steeringencoder_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "angle"
+        "roll"
 
     );
 }
@@ -18141,3389 +18525,6 @@ int primary_dasshutdown_fields_file(FILE *buffer) {
         "mushroomcockpit"
         ","
         "inertia"
-
-    );
-}
-
-int primary_ecufsm_to_string(struct CanPrimaryEcufsm message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.vehiclestatus,
-        message.krakenstatus
-
-    );
-}
-
-int primary_ecufsm_to_string_file(struct CanPrimaryEcufsm message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu8 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.vehiclestatus,
-        message.krakenstatus
-
-    );
-}
-
-int primary_ecufsm_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "vehiclestatus"
-        ","
-        "krakenstatus"
-
-    );
-}
-
-int primary_ecufsm_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "vehiclestatus"
-        ","
-        "krakenstatus"
-
-    );
-}
-
-int primary_ecuversion_to_string(struct CanPrimaryEcuversion message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_ecuversion_to_string_file(struct CanPrimaryEcuversion message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_ecuversion_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_ecuversion_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_ecuversioninfo_to_string(struct CanPrimaryEcuversioninfo message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.buildtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_ecuversioninfo_to_string_file(struct CanPrimaryEcuversioninfo message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.buildtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_ecuversioninfo_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "buildtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_ecuversioninfo_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "buildtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_eculibcanversion_to_string(struct CanPrimaryEculibcanversion message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_eculibcanversion_to_string_file(struct CanPrimaryEculibcanversion message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_eculibcanversion_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_eculibcanversion_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_eculibcanversioninfo_to_string(struct CanPrimaryEculibcanversioninfo message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.generationtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_eculibcanversioninfo_to_string_file(struct CanPrimaryEculibcanversioninfo message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.generationtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_eculibcanversioninfo_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "generationtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_eculibcanversioninfo_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "generationtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_bmsset_to_string(struct CanPrimaryBmsset message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.status
-
-    );
-}
-
-int primary_bmsset_to_string_file(struct CanPrimaryBmsset message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.status
-
-    );
-}
-
-int primary_bmsset_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "status"
-
-    );
-}
-
-int primary_bmsset_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "status"
-
-    );
-}
-
-int primary_shutdownstate_to_string(struct CanPrimaryShutdownstate message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.voltagein,
-        message.voltageout
-
-    );
-}
-
-int primary_shutdownstate_to_string_file(struct CanPrimaryShutdownstate message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.voltagein,
-        message.voltageout
-
-    );
-}
-
-int primary_shutdownstate_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "voltagein"
-        ","
-        "voltageout"
-
-    );
-}
-
-int primary_shutdownstate_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "voltagein"
-        ","
-        "voltageout"
-
-    );
-}
-
-int primary_ptt_to_string(struct CanPrimaryPtt message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.status
-
-    );
-}
-
-int primary_ptt_to_string_file(struct CanPrimaryPtt message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.status
-
-    );
-}
-
-int primary_ptt_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "status"
-
-    );
-}
-
-int primary_ptt_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "status"
-
-    );
-}
-
-int primary_invertertemperature_to_string(struct CanPrimaryInvertertemperature message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.temperaturefl,
-        message.temperaturefr,
-        message.temperaturerl,
-        message.temperaturerr
-
-    );
-}
-
-int primary_invertertemperature_to_string_file(struct CanPrimaryInvertertemperature message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.temperaturefl,
-        message.temperaturefr,
-        message.temperaturerl,
-        message.temperaturerr
-
-    );
-}
-
-int primary_invertertemperature_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "temperaturefl"
-        ","
-        "temperaturefr"
-        ","
-        "temperaturerl"
-        ","
-        "temperaturerr"
-
-    );
-}
-
-int primary_invertertemperature_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "temperaturefl"
-        ","
-        "temperaturefr"
-        ","
-        "temperaturerl"
-        ","
-        "temperaturerr"
-
-    );
-}
-
-int primary_motortemperature_to_string(struct CanPrimaryMotortemperature message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.temperaturefl,
-        message.temperaturefr,
-        message.temperaturerl,
-        message.temperaturerr
-
-    );
-}
-
-int primary_motortemperature_to_string_file(struct CanPrimaryMotortemperature message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.temperaturefl,
-        message.temperaturefr,
-        message.temperaturerl,
-        message.temperaturerr
-
-    );
-}
-
-int primary_motortemperature_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "temperaturefl"
-        ","
-        "temperaturefr"
-        ","
-        "temperaturerl"
-        ","
-        "temperaturerr"
-
-    );
-}
-
-int primary_motortemperature_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "temperaturefl"
-        ","
-        "temperaturefr"
-        ","
-        "temperaturerl"
-        ","
-        "temperaturerr"
-
-    );
-}
-
-int primary_motortorque_to_string(struct CanPrimaryMotortorque message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.torquefl,
-        message.torquefr,
-        message.torquerl,
-        message.torquerr
-
-    );
-}
-
-int primary_motortorque_to_string_file(struct CanPrimaryMotortorque message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.torquefl,
-        message.torquefr,
-        message.torquerl,
-        message.torquerr
-
-    );
-}
-
-int primary_motortorque_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "torquefl"
-        ","
-        "torquefr"
-        ","
-        "torquerl"
-        ","
-        "torquerr"
-
-    );
-}
-
-int primary_motortorque_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "torquefl"
-        ","
-        "torquefr"
-        ","
-        "torquerl"
-        ","
-        "torquerr"
-
-    );
-}
-
-int primary_coolingecuset_to_string(struct CanPrimaryCoolingecuset message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.modeauto,
-        message.fanright,
-        message.fanleft,
-        message.pumpright,
-        message.pumpleft
-
-    );
-}
-
-int primary_coolingecuset_to_string_file(struct CanPrimaryCoolingecuset message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu8 ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.modeauto,
-        message.fanright,
-        message.fanleft,
-        message.pumpright,
-        message.pumpleft
-
-    );
-}
-
-int primary_coolingecuset_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "modeauto"
-        ","
-        "fanright"
-        ","
-        "fanleft"
-        ","
-        "pumpright"
-        ","
-        "pumpleft"
-
-    );
-}
-
-int primary_coolingecuset_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "modeauto"
-        ","
-        "fanright"
-        ","
-        "fanleft"
-        ","
-        "pumpright"
-        ","
-        "pumpleft"
-
-    );
-}
-
-int primary_telemetryfsm_to_string(struct CanPrimaryTelemetryfsm message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.status
-
-    );
-}
-
-int primary_telemetryfsm_to_string_file(struct CanPrimaryTelemetryfsm message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.status
-
-    );
-}
-
-int primary_telemetryfsm_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "status"
-
-    );
-}
-
-int primary_telemetryfsm_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "status"
-
-    );
-}
-
-int primary_telemetryversion_to_string(struct CanPrimaryTelemetryversion message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_telemetryversion_to_string_file(struct CanPrimaryTelemetryversion message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_telemetryversion_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_telemetryversion_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_telemetryversioninfo_to_string(struct CanPrimaryTelemetryversioninfo message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.buildtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_telemetryversioninfo_to_string_file(struct CanPrimaryTelemetryversioninfo message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.buildtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_telemetryversioninfo_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "buildtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_telemetryversioninfo_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "buildtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_telemetrylibcanversion_to_string(struct CanPrimaryTelemetrylibcanversion message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_telemetrylibcanversion_to_string_file(struct CanPrimaryTelemetrylibcanversion message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_telemetrylibcanversion_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_telemetrylibcanversion_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_telemetrylibcanversioninfo_to_string(struct CanPrimaryTelemetrylibcanversioninfo message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.generationtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_telemetrylibcanversioninfo_to_string_file(struct CanPrimaryTelemetrylibcanversioninfo message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.generationtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_telemetrylibcanversioninfo_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "generationtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_telemetrylibcanversioninfo_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "generationtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_estimatedvehicleposition_to_string(struct CanPrimaryEstimatedvehicleposition message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.x,
-        message.y,
-        message.psi
-
-    );
-}
-
-int primary_estimatedvehicleposition_to_string_file(struct CanPrimaryEstimatedvehicleposition message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.x,
-        message.y,
-        message.psi
-
-    );
-}
-
-int primary_estimatedvehicleposition_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "x"
-        ","
-        "y"
-        ","
-        "psi"
-
-    );
-}
-
-int primary_estimatedvehicleposition_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "x"
-        ","
-        "y"
-        ","
-        "psi"
-
-    );
-}
-
-int primary_estimatedvehiclevelocity_to_string(struct CanPrimaryEstimatedvehiclevelocity message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.u,
-        message.v
-
-    );
-}
-
-int primary_estimatedvehiclevelocity_to_string_file(struct CanPrimaryEstimatedvehiclevelocity message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.u,
-        message.v
-
-    );
-}
-
-int primary_estimatedvehiclevelocity_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "u"
-        ","
-        "v"
-
-    );
-}
-
-int primary_estimatedvehiclevelocity_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "u"
-        ","
-        "v"
-
-    );
-}
-
-int primary_currentlap_to_string(struct CanPrimaryCurrentlap message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.number,
-        message.deltabestlap
-
-    );
-}
-
-int primary_currentlap_to_string_file(struct CanPrimaryCurrentlap message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu8 ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.number,
-        message.deltabestlap
-
-    );
-}
-
-int primary_currentlap_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "number"
-        ","
-        "deltabestlap"
-
-    );
-}
-
-int primary_currentlap_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "number"
-        ","
-        "deltabestlap"
-
-    );
-}
-
-int primary_bestlap_to_string(struct CanPrimaryBestlap message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.number,
-        message.time
-
-    );
-}
-
-int primary_bestlap_to_string_file(struct CanPrimaryBestlap message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu8 ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.number,
-        message.time
-
-    );
-}
-
-int primary_bestlap_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "number"
-        ","
-        "time"
-
-    );
-}
-
-int primary_bestlap_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "number"
-        ","
-        "time"
-
-    );
-}
-
-int primary_lastlap_to_string(struct CanPrimaryLastlap message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.time
-
-    );
-}
-
-int primary_lastlap_to_string_file(struct CanPrimaryLastlap message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.time
-
-    );
-}
-
-int primary_lastlap_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "time"
-
-    );
-}
-
-int primary_lastlap_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "time"
-
-    );
-}
-
-int primary_laps_to_string(struct CanPrimaryLaps message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.totalnumber,
-        message.totaltime
-
-    );
-}
-
-int primary_laps_to_string_file(struct CanPrimaryLaps message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu8 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.totalnumber,
-        message.totaltime
-
-    );
-}
-
-int primary_laps_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "totalnumber"
-        ","
-        "totaltime"
-
-    );
-}
-
-int primary_laps_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "totalnumber"
-        ","
-        "totaltime"
-
-    );
-}
-
-int primary_curvilinearcoordinates_to_string(struct CanPrimaryCurvilinearcoordinates message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.s,
-        message.n
-
-    );
-}
-
-int primary_curvilinearcoordinates_to_string_file(struct CanPrimaryCurvilinearcoordinates message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.s,
-        message.n
-
-    );
-}
-
-int primary_curvilinearcoordinates_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "s"
-        ","
-        "n"
-
-    );
-}
-
-int primary_curvilinearcoordinates_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "s"
-        ","
-        "n"
-
-    );
-}
-
-int primary_raspberrytsacbalancingset_to_string(struct CanPrimaryRaspberrytsacbalancingset message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.start,
-        message.threshold
-
-    );
-}
-
-int primary_raspberrytsacbalancingset_to_string_file(struct CanPrimaryRaspberrytsacbalancingset message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu8 ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.start,
-        message.threshold
-
-    );
-}
-
-int primary_raspberrytsacbalancingset_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "start"
-        ","
-        "threshold"
-
-    );
-}
-
-int primary_raspberrytsacbalancingset_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "start"
-        ","
-        "threshold"
-
-    );
-}
-
-int primary_raspberrylvacbalancingset_to_string(struct CanPrimaryRaspberrylvacbalancingset message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.start,
-        message.threshold
-
-    );
-}
-
-int primary_raspberrylvacbalancingset_to_string_file(struct CanPrimaryRaspberrylvacbalancingset message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu8 ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.start,
-        message.threshold
-
-    );
-}
-
-int primary_raspberrylvacbalancingset_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "start"
-        ","
-        "threshold"
-
-    );
-}
-
-int primary_raspberrylvacbalancingset_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "start"
-        ","
-        "threshold"
-
-    );
-}
-
-int primary_controlsversion_to_string(struct CanPrimaryControlsversion message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_controlsversion_to_string_file(struct CanPrimaryControlsversion message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_controlsversion_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_controlsversion_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_controlsversioninfo_to_string(struct CanPrimaryControlsversioninfo message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.buildtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_controlsversioninfo_to_string_file(struct CanPrimaryControlsversioninfo message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.buildtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_controlsversioninfo_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "buildtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_controlsversioninfo_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "buildtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_controlslibcanversion_to_string(struct CanPrimaryControlslibcanversion message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_controlslibcanversion_to_string_file(struct CanPrimaryControlslibcanversion message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_controlslibcanversion_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_controlslibcanversion_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_controlslibcanversioninfo_to_string(struct CanPrimaryControlslibcanversioninfo message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.generationtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_controlslibcanversioninfo_to_string_file(struct CanPrimaryControlslibcanversioninfo message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.generationtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_controlslibcanversioninfo_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "generationtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_controlslibcanversioninfo_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "generationtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_coolingraspberryset_to_string(struct CanPrimaryCoolingraspberryset message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.modeauto,
-        message.fanright,
-        message.fanleft,
-        message.pumpright,
-        message.pumpleft
-
-    );
-}
-
-int primary_coolingraspberryset_to_string_file(struct CanPrimaryCoolingraspberryset message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu8 ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.modeauto,
-        message.fanright,
-        message.fanleft,
-        message.pumpright,
-        message.pumpleft
-
-    );
-}
-
-int primary_coolingraspberryset_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "modeauto"
-        ","
-        "fanright"
-        ","
-        "fanleft"
-        ","
-        "pumpright"
-        ","
-        "pumpleft"
-
-    );
-}
-
-int primary_coolingraspberryset_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "modeauto"
-        ","
-        "fanright"
-        ","
-        "fanleft"
-        ","
-        "pumpright"
-        ","
-        "pumpleft"
-
-    );
-}
-
-int primary_pedalsfsm_to_string(struct CanPrimaryPedalsfsm message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.status
-
-    );
-}
-
-int primary_pedalsfsm_to_string_file(struct CanPrimaryPedalsfsm message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.status
-
-    );
-}
-
-int primary_pedalsfsm_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "status"
-
-    );
-}
-
-int primary_pedalsfsm_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "status"
-
-    );
-}
-
-int primary_pedalsversion_to_string(struct CanPrimaryPedalsversion message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_pedalsversion_to_string_file(struct CanPrimaryPedalsversion message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_pedalsversion_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_pedalsversion_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_pedalsversioninfo_to_string(struct CanPrimaryPedalsversioninfo message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.buildtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_pedalsversioninfo_to_string_file(struct CanPrimaryPedalsversioninfo message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.buildtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_pedalsversioninfo_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "buildtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_pedalsversioninfo_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "buildtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_pedalslibcanversion_to_string(struct CanPrimaryPedalslibcanversion message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_pedalslibcanversion_to_string_file(struct CanPrimaryPedalslibcanversion message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.major,
-        message.minor,
-        message.patch
-
-    );
-}
-
-int primary_pedalslibcanversion_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_pedalslibcanversion_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "major"
-        ","
-        "minor"
-        ","
-        "patch"
-
-    );
-}
-
-int primary_pedalslibcanversioninfo_to_string(struct CanPrimaryPedalslibcanversioninfo message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.generationtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_pedalslibcanversioninfo_to_string_file(struct CanPrimaryPedalslibcanversioninfo message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%" PRIu32 ""
-        ","
-        "%" PRIu32 ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.generationtime,
-        message.commithash,
-        message.dirty
-
-    );
-}
-
-int primary_pedalslibcanversioninfo_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "generationtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_pedalslibcanversioninfo_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "generationtime"
-        ","
-        "commithash"
-        ","
-        "dirty"
-
-    );
-}
-
-int primary_pedalsthrottle_to_string(struct CanPrimaryPedalsthrottle message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.apps1,
-        message.apps2,
-        message.apps3,
-        message.travel,
-        message.plausibility
-
-    );
-}
-
-int primary_pedalsthrottle_to_string_file(struct CanPrimaryPedalsthrottle message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%" PRIu8 "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.apps1,
-        message.apps2,
-        message.apps3,
-        message.travel,
-        message.plausibility
-
-    );
-}
-
-int primary_pedalsthrottle_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "apps1"
-        ","
-        "apps2"
-        ","
-        "apps3"
-        ","
-        "travel"
-        ","
-        "plausibility"
-
-    );
-}
-
-int primary_pedalsthrottle_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "apps1"
-        ","
-        "apps2"
-        ","
-        "apps3"
-        ","
-        "travel"
-        ","
-        "plausibility"
-
-    );
-}
-
-int primary_pedalsbrake_to_string(struct CanPrimaryPedalsbrake message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.pressurefl,
-        message.pressurefr,
-        message.pressurerl,
-        message.pressurerr,
-        message.travel,
-        message.botsvoltage
-
-    );
-}
-
-int primary_pedalsbrake_to_string_file(struct CanPrimaryPedalsbrake message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.pressurefl,
-        message.pressurefr,
-        message.pressurerl,
-        message.pressurerr,
-        message.travel,
-        message.botsvoltage
-
-    );
-}
-
-int primary_pedalsbrake_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "pressurefl"
-        ","
-        "pressurefr"
-        ","
-        "pressurerl"
-        ","
-        "pressurerr"
-        ","
-        "travel"
-        ","
-        "botsvoltage"
-
-    );
-}
-
-int primary_pedalsbrake_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "pressurefl"
-        ","
-        "pressurefr"
-        ","
-        "pressurerl"
-        ","
-        "pressurerr"
-        ","
-        "travel"
-        ","
-        "botsvoltage"
-
-    );
-}
-
-int primary_brakesebs_to_string(struct CanPrimaryBrakesebs message, char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.pressuretank1,
-        message.pressuretank2,
-        message.pressureline1,
-        message.pressureline2,
-        message.loadline1,
-        message.loadline2,
-        message.shutdownvoltage
-
-    );
-}
-
-int primary_brakesebs_to_string_file(struct CanPrimaryBrakesebs message, FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "%" PRIu64 ","
-#endif // LIBCAN_TIMESTAMP
-
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%f"
-        ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%" PRIu16 ""
-        ","
-        "%f"
-        "",
-
-#ifdef LIBCAN_TIMESTAMP
-        message.timestamp,
-#endif // LIBCAN_TIMESTAMP
-
-        message.pressuretank1,
-        message.pressuretank2,
-        message.pressureline1,
-        message.pressureline2,
-        message.loadline1,
-        message.loadline2,
-        message.shutdownvoltage
-
-    );
-}
-
-int primary_brakesebs_fields(char *buffer) {
-    return sprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "pressuretank1"
-        ","
-        "pressuretank2"
-        ","
-        "pressureline1"
-        ","
-        "pressureline2"
-        ","
-        "loadline1"
-        ","
-        "loadline2"
-        ","
-        "shutdownvoltage"
-
-    );
-}
-
-int primary_brakesebs_fields_file(FILE *buffer) {
-    return fprintf(
-        buffer,
-        ""
-#ifdef LIBCAN_TIMESTAMP
-        "timestamp"
-        ","
-#endif // LIBCAN_TIMESTAMP
-
-        "pressuretank1"
-        ","
-        "pressuretank2"
-        ","
-        "pressureline1"
-        ","
-        "pressureline2"
-        ","
-        "loadline1"
-        ","
-        "loadline2"
-        ","
-        "shutdownvoltage"
 
     );
 }
@@ -34474,26 +31475,3155 @@ int primary_tsaccellboarderrorc_fields_file(FILE *buffer) {
     );
 }
 
+int primary_steeringfsm_to_string(struct CanPrimarySteeringfsm message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.status
+
+    );
+}
+
+int primary_steeringfsm_to_string_file(struct CanPrimarySteeringfsm message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.status
+
+    );
+}
+
+int primary_steeringfsm_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "status"
+
+    );
+}
+
+int primary_steeringfsm_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "status"
+
+    );
+}
+
+int primary_steeringversion_to_string(struct CanPrimarySteeringversion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_steeringversion_to_string_file(struct CanPrimarySteeringversion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_steeringversion_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_steeringversion_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_steeringversioninfo_to_string(struct CanPrimarySteeringversioninfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_steeringversioninfo_to_string_file(struct CanPrimarySteeringversioninfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_steeringversioninfo_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_steeringversioninfo_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_steeringlibcanversion_to_string(struct CanPrimarySteeringlibcanversion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_steeringlibcanversion_to_string_file(struct CanPrimarySteeringlibcanversion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_steeringlibcanversion_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_steeringlibcanversion_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_steeringlibcanversioninfo_to_string(struct CanPrimarySteeringlibcanversioninfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.generationtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_steeringlibcanversioninfo_to_string_file(struct CanPrimarySteeringlibcanversioninfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.generationtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_steeringlibcanversioninfo_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "generationtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_steeringlibcanversioninfo_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "generationtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_steeringencoder_to_string(struct CanPrimarySteeringencoder message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.angle
+
+    );
+}
+
+int primary_steeringencoder_to_string_file(struct CanPrimarySteeringencoder message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.angle
+
+    );
+}
+
+int primary_steeringencoder_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "angle"
+
+    );
+}
+
+int primary_steeringencoder_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "angle"
+
+    );
+}
+
+int primary_steeringwheelfsm_to_string(struct CanPrimarySteeringwheelfsm message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.status
+
+    );
+}
+
+int primary_steeringwheelfsm_to_string_file(struct CanPrimarySteeringwheelfsm message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.status
+
+    );
+}
+
+int primary_steeringwheelfsm_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "status"
+
+    );
+}
+
+int primary_steeringwheelfsm_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "status"
+
+    );
+}
+
+int primary_steeringwheelversion_to_string(struct CanPrimarySteeringwheelversion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_steeringwheelversion_to_string_file(struct CanPrimarySteeringwheelversion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_steeringwheelversion_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_steeringwheelversion_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_steeringwheelversioninfo_to_string(struct CanPrimarySteeringwheelversioninfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_steeringwheelversioninfo_to_string_file(struct CanPrimarySteeringwheelversioninfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_steeringwheelversioninfo_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_steeringwheelversioninfo_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_steeringwheellibcanversion_to_string(struct CanPrimarySteeringwheellibcanversion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_steeringwheellibcanversion_to_string_file(struct CanPrimarySteeringwheellibcanversion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_steeringwheellibcanversion_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_steeringwheellibcanversion_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_steeringwheellibcanversioninfo_to_string(struct CanPrimarySteeringwheellibcanversioninfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.generationtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_steeringwheellibcanversioninfo_to_string_file(struct CanPrimarySteeringwheellibcanversioninfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.generationtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_steeringwheellibcanversioninfo_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "generationtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_steeringwheellibcanversioninfo_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "generationtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_controlmapsset_to_string(struct CanPrimaryControlmapsset message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.power,
+        message.torquevectoring,
+        message.regen,
+        message.launchcontrol
+
+    );
+}
+
+int primary_controlmapsset_to_string_file(struct CanPrimaryControlmapsset message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.power,
+        message.torquevectoring,
+        message.regen,
+        message.launchcontrol
+
+    );
+}
+
+int primary_controlmapsset_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "power"
+        ","
+        "torquevectoring"
+        ","
+        "regen"
+        ","
+        "launchcontrol"
+
+    );
+}
+
+int primary_controlmapsset_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "power"
+        ","
+        "torquevectoring"
+        ","
+        "regen"
+        ","
+        "launchcontrol"
+
+    );
+}
+
+int primary_driveraction_to_string(struct CanPrimaryDriveraction message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.log,
+        message.marker,
+        message.ok,
+        message.repeat
+
+    );
+}
+
+int primary_driveraction_to_string_file(struct CanPrimaryDriveraction message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.log,
+        message.marker,
+        message.ok,
+        message.repeat
+
+    );
+}
+
+int primary_driveraction_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "log"
+        ","
+        "marker"
+        ","
+        "ok"
+        ","
+        "repeat"
+
+    );
+}
+
+int primary_driveraction_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "log"
+        ","
+        "marker"
+        ","
+        "ok"
+        ","
+        "repeat"
+
+    );
+}
+
+int primary_steeringwheelbuttonstatus_to_string(struct CanPrimarySteeringwheelbuttonstatus message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.tson,
+        message.ptt
+
+    );
+}
+
+int primary_steeringwheelbuttonstatus_to_string_file(struct CanPrimarySteeringwheelbuttonstatus message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.tson,
+        message.ptt
+
+    );
+}
+
+int primary_steeringwheelbuttonstatus_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "tson"
+        ","
+        "ptt"
+
+    );
+}
+
+int primary_steeringwheelbuttonstatus_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "tson"
+        ","
+        "ptt"
+
+    );
+}
+
+int primary_coolingsteeringwheelset_to_string(struct CanPrimaryCoolingsteeringwheelset message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.modeauto,
+        message.fanright,
+        message.fanleft,
+        message.pumpright,
+        message.pumpleft
+
+    );
+}
+
+int primary_coolingsteeringwheelset_to_string_file(struct CanPrimaryCoolingsteeringwheelset message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.modeauto,
+        message.fanright,
+        message.fanleft,
+        message.pumpright,
+        message.pumpleft
+
+    );
+}
+
+int primary_coolingsteeringwheelset_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "modeauto"
+        ","
+        "fanright"
+        ","
+        "fanleft"
+        ","
+        "pumpright"
+        ","
+        "pumpleft"
+
+    );
+}
+
+int primary_coolingsteeringwheelset_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "modeauto"
+        ","
+        "fanright"
+        ","
+        "fanleft"
+        ","
+        "pumpright"
+        ","
+        "pumpleft"
+
+    );
+}
+
+int primary_pedalsfsm_to_string(struct CanPrimaryPedalsfsm message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.status
+
+    );
+}
+
+int primary_pedalsfsm_to_string_file(struct CanPrimaryPedalsfsm message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.status
+
+    );
+}
+
+int primary_pedalsfsm_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "status"
+
+    );
+}
+
+int primary_pedalsfsm_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "status"
+
+    );
+}
+
+int primary_pedalsversion_to_string(struct CanPrimaryPedalsversion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_pedalsversion_to_string_file(struct CanPrimaryPedalsversion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_pedalsversion_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_pedalsversion_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_pedalsversioninfo_to_string(struct CanPrimaryPedalsversioninfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_pedalsversioninfo_to_string_file(struct CanPrimaryPedalsversioninfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_pedalsversioninfo_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_pedalsversioninfo_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_pedalslibcanversion_to_string(struct CanPrimaryPedalslibcanversion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_pedalslibcanversion_to_string_file(struct CanPrimaryPedalslibcanversion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_pedalslibcanversion_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_pedalslibcanversion_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_pedalslibcanversioninfo_to_string(struct CanPrimaryPedalslibcanversioninfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.generationtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_pedalslibcanversioninfo_to_string_file(struct CanPrimaryPedalslibcanversioninfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.generationtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_pedalslibcanversioninfo_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "generationtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_pedalslibcanversioninfo_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "generationtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_pedalsthrottle_to_string(struct CanPrimaryPedalsthrottle message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.apps1,
+        message.apps2,
+        message.apps3,
+        message.travel,
+        message.plausibility
+
+    );
+}
+
+int primary_pedalsthrottle_to_string_file(struct CanPrimaryPedalsthrottle message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.apps1,
+        message.apps2,
+        message.apps3,
+        message.travel,
+        message.plausibility
+
+    );
+}
+
+int primary_pedalsthrottle_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "apps1"
+        ","
+        "apps2"
+        ","
+        "apps3"
+        ","
+        "travel"
+        ","
+        "plausibility"
+
+    );
+}
+
+int primary_pedalsthrottle_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "apps1"
+        ","
+        "apps2"
+        ","
+        "apps3"
+        ","
+        "travel"
+        ","
+        "plausibility"
+
+    );
+}
+
+int primary_pedalsbrake_to_string(struct CanPrimaryPedalsbrake message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.pressurefl,
+        message.pressurefr,
+        message.pressurerl,
+        message.pressurerr,
+        message.travel,
+        message.botsvoltage
+
+    );
+}
+
+int primary_pedalsbrake_to_string_file(struct CanPrimaryPedalsbrake message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.pressurefl,
+        message.pressurefr,
+        message.pressurerl,
+        message.pressurerr,
+        message.travel,
+        message.botsvoltage
+
+    );
+}
+
+int primary_pedalsbrake_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "pressurefl"
+        ","
+        "pressurefr"
+        ","
+        "pressurerl"
+        ","
+        "pressurerr"
+        ","
+        "travel"
+        ","
+        "botsvoltage"
+
+    );
+}
+
+int primary_pedalsbrake_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "pressurefl"
+        ","
+        "pressurefr"
+        ","
+        "pressurerl"
+        ","
+        "pressurerr"
+        ","
+        "travel"
+        ","
+        "botsvoltage"
+
+    );
+}
+
+int primary_brakesebs_to_string(struct CanPrimaryBrakesebs message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.pressuretank1,
+        message.pressuretank2,
+        message.pressureline1,
+        message.pressureline2,
+        message.loadline1,
+        message.loadline2,
+        message.shutdownvoltage
+
+    );
+}
+
+int primary_brakesebs_to_string_file(struct CanPrimaryBrakesebs message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.pressuretank1,
+        message.pressuretank2,
+        message.pressureline1,
+        message.pressureline2,
+        message.loadline1,
+        message.loadline2,
+        message.shutdownvoltage
+
+    );
+}
+
+int primary_brakesebs_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "pressuretank1"
+        ","
+        "pressuretank2"
+        ","
+        "pressureline1"
+        ","
+        "pressureline2"
+        ","
+        "loadline1"
+        ","
+        "loadline2"
+        ","
+        "shutdownvoltage"
+
+    );
+}
+
+int primary_brakesebs_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "pressuretank1"
+        ","
+        "pressuretank2"
+        ","
+        "pressureline1"
+        ","
+        "pressureline2"
+        ","
+        "loadline1"
+        ","
+        "loadline2"
+        ","
+        "shutdownvoltage"
+
+    );
+}
+
+int primary_ecufsm_to_string(struct CanPrimaryEcufsm message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.vehiclestatus,
+        message.krakenstatus
+
+    );
+}
+
+int primary_ecufsm_to_string_file(struct CanPrimaryEcufsm message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.vehiclestatus,
+        message.krakenstatus
+
+    );
+}
+
+int primary_ecufsm_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "vehiclestatus"
+        ","
+        "krakenstatus"
+
+    );
+}
+
+int primary_ecufsm_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "vehiclestatus"
+        ","
+        "krakenstatus"
+
+    );
+}
+
+int primary_ecuversion_to_string(struct CanPrimaryEcuversion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_ecuversion_to_string_file(struct CanPrimaryEcuversion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_ecuversion_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_ecuversion_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_ecuversioninfo_to_string(struct CanPrimaryEcuversioninfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_ecuversioninfo_to_string_file(struct CanPrimaryEcuversioninfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.buildtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_ecuversioninfo_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_ecuversioninfo_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "buildtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_eculibcanversion_to_string(struct CanPrimaryEculibcanversion message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_eculibcanversion_to_string_file(struct CanPrimaryEculibcanversion message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 ""
+        ","
+        "%" PRIu16 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.major,
+        message.minor,
+        message.patch
+
+    );
+}
+
+int primary_eculibcanversion_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_eculibcanversion_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "major"
+        ","
+        "minor"
+        ","
+        "patch"
+
+    );
+}
+
+int primary_eculibcanversioninfo_to_string(struct CanPrimaryEculibcanversioninfo message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.generationtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_eculibcanversioninfo_to_string_file(struct CanPrimaryEculibcanversioninfo message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu32 ""
+        ","
+        "%" PRIu32 ""
+        ","
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.generationtime,
+        message.commithash,
+        message.dirty
+
+    );
+}
+
+int primary_eculibcanversioninfo_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "generationtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_eculibcanversioninfo_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "generationtime"
+        ","
+        "commithash"
+        ","
+        "dirty"
+
+    );
+}
+
+int primary_bmsset_to_string(struct CanPrimaryBmsset message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.status
+
+    );
+}
+
+int primary_bmsset_to_string_file(struct CanPrimaryBmsset message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.status
+
+    );
+}
+
+int primary_bmsset_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "status"
+
+    );
+}
+
+int primary_bmsset_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "status"
+
+    );
+}
+
+int primary_shutdownstate_to_string(struct CanPrimaryShutdownstate message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.voltagein,
+        message.voltageout
+
+    );
+}
+
+int primary_shutdownstate_to_string_file(struct CanPrimaryShutdownstate message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.voltagein,
+        message.voltageout
+
+    );
+}
+
+int primary_shutdownstate_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "voltagein"
+        ","
+        "voltageout"
+
+    );
+}
+
+int primary_shutdownstate_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "voltagein"
+        ","
+        "voltageout"
+
+    );
+}
+
+int primary_ptt_to_string(struct CanPrimaryPtt message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.status
+
+    );
+}
+
+int primary_ptt_to_string_file(struct CanPrimaryPtt message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.status
+
+    );
+}
+
+int primary_ptt_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "status"
+
+    );
+}
+
+int primary_ptt_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "status"
+
+    );
+}
+
+int primary_invertertemperature_to_string(struct CanPrimaryInvertertemperature message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.temperaturefl,
+        message.temperaturefr,
+        message.temperaturerl,
+        message.temperaturerr
+
+    );
+}
+
+int primary_invertertemperature_to_string_file(struct CanPrimaryInvertertemperature message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.temperaturefl,
+        message.temperaturefr,
+        message.temperaturerl,
+        message.temperaturerr
+
+    );
+}
+
+int primary_invertertemperature_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "temperaturefl"
+        ","
+        "temperaturefr"
+        ","
+        "temperaturerl"
+        ","
+        "temperaturerr"
+
+    );
+}
+
+int primary_invertertemperature_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "temperaturefl"
+        ","
+        "temperaturefr"
+        ","
+        "temperaturerl"
+        ","
+        "temperaturerr"
+
+    );
+}
+
+int primary_motortemperature_to_string(struct CanPrimaryMotortemperature message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.temperaturefl,
+        message.temperaturefr,
+        message.temperaturerl,
+        message.temperaturerr
+
+    );
+}
+
+int primary_motortemperature_to_string_file(struct CanPrimaryMotortemperature message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.temperaturefl,
+        message.temperaturefr,
+        message.temperaturerl,
+        message.temperaturerr
+
+    );
+}
+
+int primary_motortemperature_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "temperaturefl"
+        ","
+        "temperaturefr"
+        ","
+        "temperaturerl"
+        ","
+        "temperaturerr"
+
+    );
+}
+
+int primary_motortemperature_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "temperaturefl"
+        ","
+        "temperaturefr"
+        ","
+        "temperaturerl"
+        ","
+        "temperaturerr"
+
+    );
+}
+
+int primary_motortorque_to_string(struct CanPrimaryMotortorque message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.torquefl,
+        message.torquefr,
+        message.torquerl,
+        message.torquerr
+
+    );
+}
+
+int primary_motortorque_to_string_file(struct CanPrimaryMotortorque message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.torquefl,
+        message.torquefr,
+        message.torquerl,
+        message.torquerr
+
+    );
+}
+
+int primary_motortorque_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "torquefl"
+        ","
+        "torquefr"
+        ","
+        "torquerl"
+        ","
+        "torquerr"
+
+    );
+}
+
+int primary_motortorque_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "torquefl"
+        ","
+        "torquefr"
+        ","
+        "torquerl"
+        ","
+        "torquerr"
+
+    );
+}
+
+int primary_coolingecuset_to_string(struct CanPrimaryCoolingecuset message, char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+        "%" PRIu8 ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.modeauto,
+        message.fanright,
+        message.fanleft,
+        message.pumpright,
+        message.pumpleft
+
+    );
+}
+
+int primary_coolingecuset_to_string_file(struct CanPrimaryCoolingecuset message, FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "%" PRIu64 ","
+#endif // LIBCAN_TIMESTAMP
+
+        "%" PRIu8 ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        ""
+        ","
+        "%f"
+        "",
+
+#ifdef LIBCAN_TIMESTAMP
+        message.timestamp,
+#endif // LIBCAN_TIMESTAMP
+
+        message.modeauto,
+        message.fanright,
+        message.fanleft,
+        message.pumpright,
+        message.pumpleft
+
+    );
+}
+
+int primary_coolingecuset_fields(char *buffer) {
+    return sprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "modeauto"
+        ","
+        "fanright"
+        ","
+        "fanleft"
+        ","
+        "pumpright"
+        ","
+        "pumpleft"
+
+    );
+}
+
+int primary_coolingecuset_fields_file(FILE *buffer) {
+    return fprintf(
+        buffer,
+        ""
+#ifdef LIBCAN_TIMESTAMP
+        "timestamp"
+        ","
+#endif // LIBCAN_TIMESTAMP
+
+        "modeauto"
+        ","
+        "fanright"
+        ","
+        "fanleft"
+        ","
+        "pumpright"
+        ","
+        "pumpleft"
+
+    );
+}
+
 int primary_to_string_from_id(enum CanPrimaryMessageFrameId message_id, union CanPrimaryMessages *messages, char *buffer) {
     switch (message_id) {
         case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUANGULARRATE:
             return primary_imuangularrate_to_string(messages->imuangularrate, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
             return primary_imuacceleration_to_string(messages->imuacceleration, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
-            return primary_dasrearfsm_to_string(messages->dasrearfsm, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
-            return primary_dasrearversion_to_string(messages->dasrearversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
-            return primary_dasrearversioninfo_to_string(messages->dasrearversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION:
-            return primary_dasrearlibcanversion_to_string(messages->dasrearlibcanversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO:
-            return primary_dasrearlibcanversioninfo_to_string(messages->dasrearlibcanversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR:
-            return primary_tyretemperaturerear_to_string(messages->tyretemperaturerear, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR:
-            return primary_suspensionrear_to_string(messages->suspensionrear, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
+            return primary_coolingfsm_to_string(messages->coolingfsm, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
+            return primary_coolingversion_to_string(messages->coolingversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
+            return primary_coolingversioninfo_to_string(messages->coolingversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
+            return primary_coolinglibcanversion_to_string(messages->coolinglibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
+            return primary_coolinglibcanversioninfo_to_string(messages->coolinglibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
+            return primary_coolingmotortemperature_to_string(messages->coolingmotortemperature, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
+            return primary_coolingcircuittemperature_to_string(messages->coolingcircuittemperature, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
+            return primary_coolingpowertemperature_to_string(messages->coolingpowertemperature, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
+            return primary_coolingout_to_string(messages->coolingout, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
+            return primary_telemetryfsm_to_string(messages->telemetryfsm, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
+            return primary_telemetryversion_to_string(messages->telemetryversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO:
+            return primary_telemetryversioninfo_to_string(messages->telemetryversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION:
+            return primary_telemetrylibcanversion_to_string(messages->telemetrylibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO:
+            return primary_telemetrylibcanversioninfo_to_string(messages->telemetrylibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION:
+            return primary_estimatedvehicleposition_to_string(messages->estimatedvehicleposition, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY:
+            return primary_estimatedvehiclevelocity_to_string(messages->estimatedvehiclevelocity, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP:
+            return primary_currentlap_to_string(messages->currentlap, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP:
+            return primary_bestlap_to_string(messages->bestlap, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP:
+            return primary_lastlap_to_string(messages->lastlap, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
+            return primary_laps_to_string(messages->laps, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
+            return primary_curvilinearcoordinates_to_string(messages->curvilinearcoordinates, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
+            return primary_raspberrytsacbalancingset_to_string(messages->raspberrytsacbalancingset, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
+            return primary_raspberrylvacbalancingset_to_string(messages->raspberrylvacbalancingset, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
+            return primary_controlsversion_to_string(messages->controlsversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
+            return primary_controlsversioninfo_to_string(messages->controlsversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
+            return primary_controlslibcanversion_to_string(messages->controlslibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
+            return primary_controlslibcanversioninfo_to_string(messages->controlslibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
+            return primary_coolingraspberryset_to_string(messages->coolingraspberryset, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFSM:
             return primary_pipofsm_to_string(messages->pipofsm, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOVERSION:
@@ -34536,54 +34666,20 @@ int primary_to_string_from_id(enum CanPrimaryMessageFrameId message_id, union Ca
             return primary_lvactemperatureinfo_to_string(messages->lvactemperatureinfo, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE:
             return primary_lvactemperature_to_string(messages->lvactemperature, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM:
-            return primary_steeringwheelfsm_to_string(messages->steeringwheelfsm, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION:
-            return primary_steeringwheelversion_to_string(messages->steeringwheelversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO:
-            return primary_steeringwheelversioninfo_to_string(messages->steeringwheelversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION:
-            return primary_steeringwheellibcanversion_to_string(messages->steeringwheellibcanversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO:
-            return primary_steeringwheellibcanversioninfo_to_string(messages->steeringwheellibcanversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
-            return primary_controlmapsset_to_string(messages->controlmapsset, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
-            return primary_driveraction_to_string(messages->driveraction, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
-            return primary_steeringwheelbuttonstatus_to_string(messages->steeringwheelbuttonstatus, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
-            return primary_coolingsteeringwheelset_to_string(messages->coolingsteeringwheelset, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
-            return primary_coolingfsm_to_string(messages->coolingfsm, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
-            return primary_coolingversion_to_string(messages->coolingversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
-            return primary_coolingversioninfo_to_string(messages->coolingversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
-            return primary_coolinglibcanversion_to_string(messages->coolinglibcanversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
-            return primary_coolinglibcanversioninfo_to_string(messages->coolinglibcanversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
-            return primary_coolingmotortemperature_to_string(messages->coolingmotortemperature, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
-            return primary_coolingcircuittemperature_to_string(messages->coolingcircuittemperature, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
-            return primary_coolingpowertemperature_to_string(messages->coolingpowertemperature, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
-            return primary_coolingout_to_string(messages->coolingout, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
-            return primary_steeringfsm_to_string(messages->steeringfsm, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
-            return primary_steeringversion_to_string(messages->steeringversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
-            return primary_steeringversioninfo_to_string(messages->steeringversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
-            return primary_steeringlibcanversion_to_string(messages->steeringlibcanversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
-            return primary_steeringlibcanversioninfo_to_string(messages->steeringlibcanversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
-            return primary_steeringencoder_to_string(messages->steeringencoder, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
+            return primary_dasrearfsm_to_string(messages->dasrearfsm, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
+            return primary_dasrearversion_to_string(messages->dasrearversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
+            return primary_dasrearversioninfo_to_string(messages->dasrearversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION:
+            return primary_dasrearlibcanversion_to_string(messages->dasrearlibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO:
+            return primary_dasrearlibcanversioninfo_to_string(messages->dasrearlibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR:
+            return primary_tyretemperaturerear_to_string(messages->tyretemperaturerear, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR:
+            return primary_suspensionrear_to_string(messages->suspensionrear, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             return primary_dasfrontfsm_to_string(messages->dasfrontfsm, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
@@ -34600,84 +34696,6 @@ int primary_to_string_from_id(enum CanPrimaryMessageFrameId message_id, union Ca
             return primary_suspensionfront_to_string(messages->suspensionfront, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASSHUTDOWN:
             return primary_dasshutdown_to_string(messages->dasshutdown, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM:
-            return primary_ecufsm_to_string(messages->ecufsm, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION:
-            return primary_ecuversion_to_string(messages->ecuversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO:
-            return primary_ecuversioninfo_to_string(messages->ecuversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION:
-            return primary_eculibcanversion_to_string(messages->eculibcanversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO:
-            return primary_eculibcanversioninfo_to_string(messages->eculibcanversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET:
-            return primary_bmsset_to_string(messages->bmsset, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE:
-            return primary_shutdownstate_to_string(messages->shutdownstate, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT:
-            return primary_ptt_to_string(messages->ptt, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE:
-            return primary_invertertemperature_to_string(messages->invertertemperature, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE:
-            return primary_motortemperature_to_string(messages->motortemperature, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
-            return primary_motortorque_to_string(messages->motortorque, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
-            return primary_coolingecuset_to_string(messages->coolingecuset, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
-            return primary_telemetryfsm_to_string(messages->telemetryfsm, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
-            return primary_telemetryversion_to_string(messages->telemetryversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO:
-            return primary_telemetryversioninfo_to_string(messages->telemetryversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION:
-            return primary_telemetrylibcanversion_to_string(messages->telemetrylibcanversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO:
-            return primary_telemetrylibcanversioninfo_to_string(messages->telemetrylibcanversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION:
-            return primary_estimatedvehicleposition_to_string(messages->estimatedvehicleposition, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY:
-            return primary_estimatedvehiclevelocity_to_string(messages->estimatedvehiclevelocity, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP:
-            return primary_currentlap_to_string(messages->currentlap, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP:
-            return primary_bestlap_to_string(messages->bestlap, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP:
-            return primary_lastlap_to_string(messages->lastlap, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
-            return primary_laps_to_string(messages->laps, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
-            return primary_curvilinearcoordinates_to_string(messages->curvilinearcoordinates, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
-            return primary_raspberrytsacbalancingset_to_string(messages->raspberrytsacbalancingset, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
-            return primary_raspberrylvacbalancingset_to_string(messages->raspberrylvacbalancingset, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
-            return primary_controlsversion_to_string(messages->controlsversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
-            return primary_controlsversioninfo_to_string(messages->controlsversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
-            return primary_controlslibcanversion_to_string(messages->controlslibcanversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
-            return primary_controlslibcanversioninfo_to_string(messages->controlslibcanversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
-            return primary_coolingraspberryset_to_string(messages->coolingraspberryset, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
-            return primary_pedalsfsm_to_string(messages->pedalsfsm, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
-            return primary_pedalsversion_to_string(messages->pedalsversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
-            return primary_pedalsversioninfo_to_string(messages->pedalsversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION:
-            return primary_pedalslibcanversion_to_string(messages->pedalslibcanversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO:
-            return primary_pedalslibcanversioninfo_to_string(messages->pedalslibcanversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE:
-            return primary_pedalsthrottle_to_string(messages->pedalsthrottle, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE:
-            return primary_pedalsbrake_to_string(messages->pedalsbrake, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS:
-            return primary_brakesebs_to_string(messages->brakesebs, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACSTATUS:
             return primary_tsacstatus_to_string(messages->tsacstatus, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDVERSION:
@@ -34814,6 +34832,76 @@ int primary_to_string_from_id(enum CanPrimaryMessageFrameId message_id, union Ca
             return primary_tsaccellboarderrorb_to_string(messages->tsaccellboarderrorb, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORC:
             return primary_tsaccellboarderrorc_to_string(messages->tsaccellboarderrorc, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+            return primary_steeringfsm_to_string(messages->steeringfsm, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+            return primary_steeringversion_to_string(messages->steeringversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+            return primary_steeringversioninfo_to_string(messages->steeringversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+            return primary_steeringlibcanversion_to_string(messages->steeringlibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+            return primary_steeringlibcanversioninfo_to_string(messages->steeringlibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
+            return primary_steeringencoder_to_string(messages->steeringencoder, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM:
+            return primary_steeringwheelfsm_to_string(messages->steeringwheelfsm, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION:
+            return primary_steeringwheelversion_to_string(messages->steeringwheelversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO:
+            return primary_steeringwheelversioninfo_to_string(messages->steeringwheelversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION:
+            return primary_steeringwheellibcanversion_to_string(messages->steeringwheellibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO:
+            return primary_steeringwheellibcanversioninfo_to_string(messages->steeringwheellibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
+            return primary_controlmapsset_to_string(messages->controlmapsset, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
+            return primary_driveraction_to_string(messages->driveraction, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
+            return primary_steeringwheelbuttonstatus_to_string(messages->steeringwheelbuttonstatus, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
+            return primary_coolingsteeringwheelset_to_string(messages->coolingsteeringwheelset, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
+            return primary_pedalsfsm_to_string(messages->pedalsfsm, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
+            return primary_pedalsversion_to_string(messages->pedalsversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
+            return primary_pedalsversioninfo_to_string(messages->pedalsversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION:
+            return primary_pedalslibcanversion_to_string(messages->pedalslibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO:
+            return primary_pedalslibcanversioninfo_to_string(messages->pedalslibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE:
+            return primary_pedalsthrottle_to_string(messages->pedalsthrottle, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE:
+            return primary_pedalsbrake_to_string(messages->pedalsbrake, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS:
+            return primary_brakesebs_to_string(messages->brakesebs, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM:
+            return primary_ecufsm_to_string(messages->ecufsm, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION:
+            return primary_ecuversion_to_string(messages->ecuversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO:
+            return primary_ecuversioninfo_to_string(messages->ecuversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION:
+            return primary_eculibcanversion_to_string(messages->eculibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO:
+            return primary_eculibcanversioninfo_to_string(messages->eculibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET:
+            return primary_bmsset_to_string(messages->bmsset, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE:
+            return primary_shutdownstate_to_string(messages->shutdownstate, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT:
+            return primary_ptt_to_string(messages->ptt, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE:
+            return primary_invertertemperature_to_string(messages->invertertemperature, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE:
+            return primary_motortemperature_to_string(messages->motortemperature, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
+            return primary_motortorque_to_string(messages->motortorque, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
+            return primary_coolingecuset_to_string(messages->coolingecuset, buffer);
         default:
             break;
     }
@@ -34826,20 +34914,62 @@ int primary_to_string_file_from_id(enum CanPrimaryMessageFrameId message_id, uni
             return primary_imuangularrate_to_string_file(messages->imuangularrate, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
             return primary_imuacceleration_to_string_file(messages->imuacceleration, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
-            return primary_dasrearfsm_to_string_file(messages->dasrearfsm, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
-            return primary_dasrearversion_to_string_file(messages->dasrearversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
-            return primary_dasrearversioninfo_to_string_file(messages->dasrearversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION:
-            return primary_dasrearlibcanversion_to_string_file(messages->dasrearlibcanversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO:
-            return primary_dasrearlibcanversioninfo_to_string_file(messages->dasrearlibcanversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR:
-            return primary_tyretemperaturerear_to_string_file(messages->tyretemperaturerear, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR:
-            return primary_suspensionrear_to_string_file(messages->suspensionrear, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
+            return primary_coolingfsm_to_string_file(messages->coolingfsm, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
+            return primary_coolingversion_to_string_file(messages->coolingversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
+            return primary_coolingversioninfo_to_string_file(messages->coolingversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
+            return primary_coolinglibcanversion_to_string_file(messages->coolinglibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
+            return primary_coolinglibcanversioninfo_to_string_file(messages->coolinglibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
+            return primary_coolingmotortemperature_to_string_file(messages->coolingmotortemperature, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
+            return primary_coolingcircuittemperature_to_string_file(messages->coolingcircuittemperature, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
+            return primary_coolingpowertemperature_to_string_file(messages->coolingpowertemperature, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
+            return primary_coolingout_to_string_file(messages->coolingout, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
+            return primary_telemetryfsm_to_string_file(messages->telemetryfsm, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
+            return primary_telemetryversion_to_string_file(messages->telemetryversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO:
+            return primary_telemetryversioninfo_to_string_file(messages->telemetryversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION:
+            return primary_telemetrylibcanversion_to_string_file(messages->telemetrylibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO:
+            return primary_telemetrylibcanversioninfo_to_string_file(messages->telemetrylibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION:
+            return primary_estimatedvehicleposition_to_string_file(messages->estimatedvehicleposition, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY:
+            return primary_estimatedvehiclevelocity_to_string_file(messages->estimatedvehiclevelocity, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP:
+            return primary_currentlap_to_string_file(messages->currentlap, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP:
+            return primary_bestlap_to_string_file(messages->bestlap, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP:
+            return primary_lastlap_to_string_file(messages->lastlap, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
+            return primary_laps_to_string_file(messages->laps, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
+            return primary_curvilinearcoordinates_to_string_file(messages->curvilinearcoordinates, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
+            return primary_raspberrytsacbalancingset_to_string_file(messages->raspberrytsacbalancingset, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
+            return primary_raspberrylvacbalancingset_to_string_file(messages->raspberrylvacbalancingset, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
+            return primary_controlsversion_to_string_file(messages->controlsversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
+            return primary_controlsversioninfo_to_string_file(messages->controlsversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
+            return primary_controlslibcanversion_to_string_file(messages->controlslibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
+            return primary_controlslibcanversioninfo_to_string_file(messages->controlslibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
+            return primary_coolingraspberryset_to_string_file(messages->coolingraspberryset, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFSM:
             return primary_pipofsm_to_string_file(messages->pipofsm, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOVERSION:
@@ -34882,54 +35012,20 @@ int primary_to_string_file_from_id(enum CanPrimaryMessageFrameId message_id, uni
             return primary_lvactemperatureinfo_to_string_file(messages->lvactemperatureinfo, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE:
             return primary_lvactemperature_to_string_file(messages->lvactemperature, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM:
-            return primary_steeringwheelfsm_to_string_file(messages->steeringwheelfsm, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION:
-            return primary_steeringwheelversion_to_string_file(messages->steeringwheelversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO:
-            return primary_steeringwheelversioninfo_to_string_file(messages->steeringwheelversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION:
-            return primary_steeringwheellibcanversion_to_string_file(messages->steeringwheellibcanversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO:
-            return primary_steeringwheellibcanversioninfo_to_string_file(messages->steeringwheellibcanversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
-            return primary_controlmapsset_to_string_file(messages->controlmapsset, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
-            return primary_driveraction_to_string_file(messages->driveraction, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
-            return primary_steeringwheelbuttonstatus_to_string_file(messages->steeringwheelbuttonstatus, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
-            return primary_coolingsteeringwheelset_to_string_file(messages->coolingsteeringwheelset, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
-            return primary_coolingfsm_to_string_file(messages->coolingfsm, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
-            return primary_coolingversion_to_string_file(messages->coolingversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
-            return primary_coolingversioninfo_to_string_file(messages->coolingversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
-            return primary_coolinglibcanversion_to_string_file(messages->coolinglibcanversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
-            return primary_coolinglibcanversioninfo_to_string_file(messages->coolinglibcanversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
-            return primary_coolingmotortemperature_to_string_file(messages->coolingmotortemperature, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
-            return primary_coolingcircuittemperature_to_string_file(messages->coolingcircuittemperature, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
-            return primary_coolingpowertemperature_to_string_file(messages->coolingpowertemperature, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
-            return primary_coolingout_to_string_file(messages->coolingout, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
-            return primary_steeringfsm_to_string_file(messages->steeringfsm, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
-            return primary_steeringversion_to_string_file(messages->steeringversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
-            return primary_steeringversioninfo_to_string_file(messages->steeringversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
-            return primary_steeringlibcanversion_to_string_file(messages->steeringlibcanversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
-            return primary_steeringlibcanversioninfo_to_string_file(messages->steeringlibcanversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
-            return primary_steeringencoder_to_string_file(messages->steeringencoder, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
+            return primary_dasrearfsm_to_string_file(messages->dasrearfsm, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
+            return primary_dasrearversion_to_string_file(messages->dasrearversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
+            return primary_dasrearversioninfo_to_string_file(messages->dasrearversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION:
+            return primary_dasrearlibcanversion_to_string_file(messages->dasrearlibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO:
+            return primary_dasrearlibcanversioninfo_to_string_file(messages->dasrearlibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR:
+            return primary_tyretemperaturerear_to_string_file(messages->tyretemperaturerear, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR:
+            return primary_suspensionrear_to_string_file(messages->suspensionrear, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             return primary_dasfrontfsm_to_string_file(messages->dasfrontfsm, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
@@ -34946,84 +35042,6 @@ int primary_to_string_file_from_id(enum CanPrimaryMessageFrameId message_id, uni
             return primary_suspensionfront_to_string_file(messages->suspensionfront, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASSHUTDOWN:
             return primary_dasshutdown_to_string_file(messages->dasshutdown, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM:
-            return primary_ecufsm_to_string_file(messages->ecufsm, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION:
-            return primary_ecuversion_to_string_file(messages->ecuversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO:
-            return primary_ecuversioninfo_to_string_file(messages->ecuversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION:
-            return primary_eculibcanversion_to_string_file(messages->eculibcanversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO:
-            return primary_eculibcanversioninfo_to_string_file(messages->eculibcanversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET:
-            return primary_bmsset_to_string_file(messages->bmsset, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE:
-            return primary_shutdownstate_to_string_file(messages->shutdownstate, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT:
-            return primary_ptt_to_string_file(messages->ptt, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE:
-            return primary_invertertemperature_to_string_file(messages->invertertemperature, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE:
-            return primary_motortemperature_to_string_file(messages->motortemperature, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
-            return primary_motortorque_to_string_file(messages->motortorque, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
-            return primary_coolingecuset_to_string_file(messages->coolingecuset, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
-            return primary_telemetryfsm_to_string_file(messages->telemetryfsm, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
-            return primary_telemetryversion_to_string_file(messages->telemetryversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO:
-            return primary_telemetryversioninfo_to_string_file(messages->telemetryversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION:
-            return primary_telemetrylibcanversion_to_string_file(messages->telemetrylibcanversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO:
-            return primary_telemetrylibcanversioninfo_to_string_file(messages->telemetrylibcanversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION:
-            return primary_estimatedvehicleposition_to_string_file(messages->estimatedvehicleposition, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY:
-            return primary_estimatedvehiclevelocity_to_string_file(messages->estimatedvehiclevelocity, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP:
-            return primary_currentlap_to_string_file(messages->currentlap, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP:
-            return primary_bestlap_to_string_file(messages->bestlap, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP:
-            return primary_lastlap_to_string_file(messages->lastlap, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
-            return primary_laps_to_string_file(messages->laps, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
-            return primary_curvilinearcoordinates_to_string_file(messages->curvilinearcoordinates, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
-            return primary_raspberrytsacbalancingset_to_string_file(messages->raspberrytsacbalancingset, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
-            return primary_raspberrylvacbalancingset_to_string_file(messages->raspberrylvacbalancingset, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
-            return primary_controlsversion_to_string_file(messages->controlsversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
-            return primary_controlsversioninfo_to_string_file(messages->controlsversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
-            return primary_controlslibcanversion_to_string_file(messages->controlslibcanversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
-            return primary_controlslibcanversioninfo_to_string_file(messages->controlslibcanversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
-            return primary_coolingraspberryset_to_string_file(messages->coolingraspberryset, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
-            return primary_pedalsfsm_to_string_file(messages->pedalsfsm, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
-            return primary_pedalsversion_to_string_file(messages->pedalsversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
-            return primary_pedalsversioninfo_to_string_file(messages->pedalsversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION:
-            return primary_pedalslibcanversion_to_string_file(messages->pedalslibcanversion, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO:
-            return primary_pedalslibcanversioninfo_to_string_file(messages->pedalslibcanversioninfo, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE:
-            return primary_pedalsthrottle_to_string_file(messages->pedalsthrottle, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE:
-            return primary_pedalsbrake_to_string_file(messages->pedalsbrake, buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS:
-            return primary_brakesebs_to_string_file(messages->brakesebs, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACSTATUS:
             return primary_tsacstatus_to_string_file(messages->tsacstatus, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDVERSION:
@@ -35160,6 +35178,76 @@ int primary_to_string_file_from_id(enum CanPrimaryMessageFrameId message_id, uni
             return primary_tsaccellboarderrorb_to_string_file(messages->tsaccellboarderrorb, buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORC:
             return primary_tsaccellboarderrorc_to_string_file(messages->tsaccellboarderrorc, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+            return primary_steeringfsm_to_string_file(messages->steeringfsm, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+            return primary_steeringversion_to_string_file(messages->steeringversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+            return primary_steeringversioninfo_to_string_file(messages->steeringversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+            return primary_steeringlibcanversion_to_string_file(messages->steeringlibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+            return primary_steeringlibcanversioninfo_to_string_file(messages->steeringlibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
+            return primary_steeringencoder_to_string_file(messages->steeringencoder, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM:
+            return primary_steeringwheelfsm_to_string_file(messages->steeringwheelfsm, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION:
+            return primary_steeringwheelversion_to_string_file(messages->steeringwheelversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO:
+            return primary_steeringwheelversioninfo_to_string_file(messages->steeringwheelversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION:
+            return primary_steeringwheellibcanversion_to_string_file(messages->steeringwheellibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO:
+            return primary_steeringwheellibcanversioninfo_to_string_file(messages->steeringwheellibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
+            return primary_controlmapsset_to_string_file(messages->controlmapsset, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
+            return primary_driveraction_to_string_file(messages->driveraction, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
+            return primary_steeringwheelbuttonstatus_to_string_file(messages->steeringwheelbuttonstatus, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
+            return primary_coolingsteeringwheelset_to_string_file(messages->coolingsteeringwheelset, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
+            return primary_pedalsfsm_to_string_file(messages->pedalsfsm, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
+            return primary_pedalsversion_to_string_file(messages->pedalsversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
+            return primary_pedalsversioninfo_to_string_file(messages->pedalsversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION:
+            return primary_pedalslibcanversion_to_string_file(messages->pedalslibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO:
+            return primary_pedalslibcanversioninfo_to_string_file(messages->pedalslibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE:
+            return primary_pedalsthrottle_to_string_file(messages->pedalsthrottle, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE:
+            return primary_pedalsbrake_to_string_file(messages->pedalsbrake, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS:
+            return primary_brakesebs_to_string_file(messages->brakesebs, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM:
+            return primary_ecufsm_to_string_file(messages->ecufsm, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION:
+            return primary_ecuversion_to_string_file(messages->ecuversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO:
+            return primary_ecuversioninfo_to_string_file(messages->ecuversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION:
+            return primary_eculibcanversion_to_string_file(messages->eculibcanversion, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO:
+            return primary_eculibcanversioninfo_to_string_file(messages->eculibcanversioninfo, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET:
+            return primary_bmsset_to_string_file(messages->bmsset, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE:
+            return primary_shutdownstate_to_string_file(messages->shutdownstate, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT:
+            return primary_ptt_to_string_file(messages->ptt, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE:
+            return primary_invertertemperature_to_string_file(messages->invertertemperature, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE:
+            return primary_motortemperature_to_string_file(messages->motortemperature, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
+            return primary_motortorque_to_string_file(messages->motortorque, buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
+            return primary_coolingecuset_to_string_file(messages->coolingecuset, buffer);
         default:
             break;
     }
@@ -35172,20 +35260,62 @@ int primary_fields_file_from_id(enum CanPrimaryMessageFrameId message_id, FILE *
             return primary_imuangularrate_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
             return primary_imuacceleration_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
-            return primary_dasrearfsm_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
-            return primary_dasrearversion_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
-            return primary_dasrearversioninfo_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION:
-            return primary_dasrearlibcanversion_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO:
-            return primary_dasrearlibcanversioninfo_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR:
-            return primary_tyretemperaturerear_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR:
-            return primary_suspensionrear_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
+            return primary_coolingfsm_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
+            return primary_coolingversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
+            return primary_coolingversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
+            return primary_coolinglibcanversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
+            return primary_coolinglibcanversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
+            return primary_coolingmotortemperature_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
+            return primary_coolingcircuittemperature_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
+            return primary_coolingpowertemperature_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
+            return primary_coolingout_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
+            return primary_telemetryfsm_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
+            return primary_telemetryversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO:
+            return primary_telemetryversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION:
+            return primary_telemetrylibcanversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO:
+            return primary_telemetrylibcanversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION:
+            return primary_estimatedvehicleposition_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY:
+            return primary_estimatedvehiclevelocity_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP:
+            return primary_currentlap_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP:
+            return primary_bestlap_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP:
+            return primary_lastlap_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
+            return primary_laps_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
+            return primary_curvilinearcoordinates_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
+            return primary_raspberrytsacbalancingset_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
+            return primary_raspberrylvacbalancingset_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
+            return primary_controlsversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
+            return primary_controlsversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
+            return primary_controlslibcanversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
+            return primary_controlslibcanversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
+            return primary_coolingraspberryset_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFSM:
             return primary_pipofsm_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOVERSION:
@@ -35228,54 +35358,20 @@ int primary_fields_file_from_id(enum CanPrimaryMessageFrameId message_id, FILE *
             return primary_lvactemperatureinfo_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE:
             return primary_lvactemperature_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM:
-            return primary_steeringwheelfsm_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION:
-            return primary_steeringwheelversion_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO:
-            return primary_steeringwheelversioninfo_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION:
-            return primary_steeringwheellibcanversion_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO:
-            return primary_steeringwheellibcanversioninfo_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
-            return primary_controlmapsset_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
-            return primary_driveraction_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
-            return primary_steeringwheelbuttonstatus_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
-            return primary_coolingsteeringwheelset_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
-            return primary_coolingfsm_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
-            return primary_coolingversion_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
-            return primary_coolingversioninfo_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
-            return primary_coolinglibcanversion_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
-            return primary_coolinglibcanversioninfo_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
-            return primary_coolingmotortemperature_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
-            return primary_coolingcircuittemperature_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
-            return primary_coolingpowertemperature_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
-            return primary_coolingout_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
-            return primary_steeringfsm_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
-            return primary_steeringversion_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
-            return primary_steeringversioninfo_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
-            return primary_steeringlibcanversion_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
-            return primary_steeringlibcanversioninfo_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
-            return primary_steeringencoder_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
+            return primary_dasrearfsm_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
+            return primary_dasrearversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
+            return primary_dasrearversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION:
+            return primary_dasrearlibcanversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO:
+            return primary_dasrearlibcanversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR:
+            return primary_tyretemperaturerear_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR:
+            return primary_suspensionrear_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             return primary_dasfrontfsm_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
@@ -35292,84 +35388,6 @@ int primary_fields_file_from_id(enum CanPrimaryMessageFrameId message_id, FILE *
             return primary_suspensionfront_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASSHUTDOWN:
             return primary_dasshutdown_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM:
-            return primary_ecufsm_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION:
-            return primary_ecuversion_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO:
-            return primary_ecuversioninfo_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION:
-            return primary_eculibcanversion_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO:
-            return primary_eculibcanversioninfo_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET:
-            return primary_bmsset_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE:
-            return primary_shutdownstate_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT:
-            return primary_ptt_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE:
-            return primary_invertertemperature_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE:
-            return primary_motortemperature_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
-            return primary_motortorque_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
-            return primary_coolingecuset_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
-            return primary_telemetryfsm_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
-            return primary_telemetryversion_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO:
-            return primary_telemetryversioninfo_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION:
-            return primary_telemetrylibcanversion_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO:
-            return primary_telemetrylibcanversioninfo_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION:
-            return primary_estimatedvehicleposition_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY:
-            return primary_estimatedvehiclevelocity_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP:
-            return primary_currentlap_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP:
-            return primary_bestlap_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP:
-            return primary_lastlap_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
-            return primary_laps_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
-            return primary_curvilinearcoordinates_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
-            return primary_raspberrytsacbalancingset_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
-            return primary_raspberrylvacbalancingset_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
-            return primary_controlsversion_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
-            return primary_controlsversioninfo_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
-            return primary_controlslibcanversion_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
-            return primary_controlslibcanversioninfo_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
-            return primary_coolingraspberryset_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
-            return primary_pedalsfsm_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
-            return primary_pedalsversion_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
-            return primary_pedalsversioninfo_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION:
-            return primary_pedalslibcanversion_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO:
-            return primary_pedalslibcanversioninfo_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE:
-            return primary_pedalsthrottle_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE:
-            return primary_pedalsbrake_fields_file(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS:
-            return primary_brakesebs_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACSTATUS:
             return primary_tsacstatus_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDVERSION:
@@ -35506,6 +35524,76 @@ int primary_fields_file_from_id(enum CanPrimaryMessageFrameId message_id, FILE *
             return primary_tsaccellboarderrorb_fields_file(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORC:
             return primary_tsaccellboarderrorc_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+            return primary_steeringfsm_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+            return primary_steeringversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+            return primary_steeringversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+            return primary_steeringlibcanversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+            return primary_steeringlibcanversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
+            return primary_steeringencoder_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM:
+            return primary_steeringwheelfsm_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION:
+            return primary_steeringwheelversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO:
+            return primary_steeringwheelversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION:
+            return primary_steeringwheellibcanversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO:
+            return primary_steeringwheellibcanversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
+            return primary_controlmapsset_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
+            return primary_driveraction_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
+            return primary_steeringwheelbuttonstatus_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
+            return primary_coolingsteeringwheelset_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
+            return primary_pedalsfsm_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
+            return primary_pedalsversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
+            return primary_pedalsversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION:
+            return primary_pedalslibcanversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO:
+            return primary_pedalslibcanversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE:
+            return primary_pedalsthrottle_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE:
+            return primary_pedalsbrake_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS:
+            return primary_brakesebs_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM:
+            return primary_ecufsm_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION:
+            return primary_ecuversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO:
+            return primary_ecuversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION:
+            return primary_eculibcanversion_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO:
+            return primary_eculibcanversioninfo_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET:
+            return primary_bmsset_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE:
+            return primary_shutdownstate_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT:
+            return primary_ptt_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE:
+            return primary_invertertemperature_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE:
+            return primary_motortemperature_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
+            return primary_motortorque_fields_file(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
+            return primary_coolingecuset_fields_file(buffer);
         default:
             break;
     }
@@ -35518,20 +35606,62 @@ int primary_fields_from_id(enum CanPrimaryMessageFrameId message_id, char *buffe
             return primary_imuangularrate_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
             return primary_imuacceleration_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
-            return primary_dasrearfsm_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
-            return primary_dasrearversion_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
-            return primary_dasrearversioninfo_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION:
-            return primary_dasrearlibcanversion_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO:
-            return primary_dasrearlibcanversioninfo_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR:
-            return primary_tyretemperaturerear_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR:
-            return primary_suspensionrear_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
+            return primary_coolingfsm_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
+            return primary_coolingversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
+            return primary_coolingversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
+            return primary_coolinglibcanversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
+            return primary_coolinglibcanversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
+            return primary_coolingmotortemperature_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
+            return primary_coolingcircuittemperature_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
+            return primary_coolingpowertemperature_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
+            return primary_coolingout_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
+            return primary_telemetryfsm_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
+            return primary_telemetryversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO:
+            return primary_telemetryversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION:
+            return primary_telemetrylibcanversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO:
+            return primary_telemetrylibcanversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION:
+            return primary_estimatedvehicleposition_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY:
+            return primary_estimatedvehiclevelocity_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP:
+            return primary_currentlap_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP:
+            return primary_bestlap_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP:
+            return primary_lastlap_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
+            return primary_laps_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
+            return primary_curvilinearcoordinates_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
+            return primary_raspberrytsacbalancingset_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
+            return primary_raspberrylvacbalancingset_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
+            return primary_controlsversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
+            return primary_controlsversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
+            return primary_controlslibcanversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
+            return primary_controlslibcanversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
+            return primary_coolingraspberryset_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFSM:
             return primary_pipofsm_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOVERSION:
@@ -35574,54 +35704,20 @@ int primary_fields_from_id(enum CanPrimaryMessageFrameId message_id, char *buffe
             return primary_lvactemperatureinfo_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE:
             return primary_lvactemperature_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM:
-            return primary_steeringwheelfsm_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION:
-            return primary_steeringwheelversion_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO:
-            return primary_steeringwheelversioninfo_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION:
-            return primary_steeringwheellibcanversion_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO:
-            return primary_steeringwheellibcanversioninfo_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
-            return primary_controlmapsset_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
-            return primary_driveraction_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
-            return primary_steeringwheelbuttonstatus_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
-            return primary_coolingsteeringwheelset_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
-            return primary_coolingfsm_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
-            return primary_coolingversion_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
-            return primary_coolingversioninfo_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
-            return primary_coolinglibcanversion_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
-            return primary_coolinglibcanversioninfo_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
-            return primary_coolingmotortemperature_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
-            return primary_coolingcircuittemperature_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
-            return primary_coolingpowertemperature_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
-            return primary_coolingout_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
-            return primary_steeringfsm_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
-            return primary_steeringversion_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
-            return primary_steeringversioninfo_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
-            return primary_steeringlibcanversion_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
-            return primary_steeringlibcanversioninfo_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
-            return primary_steeringencoder_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
+            return primary_dasrearfsm_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
+            return primary_dasrearversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
+            return primary_dasrearversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION:
+            return primary_dasrearlibcanversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO:
+            return primary_dasrearlibcanversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR:
+            return primary_tyretemperaturerear_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR:
+            return primary_suspensionrear_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             return primary_dasfrontfsm_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
@@ -35638,84 +35734,6 @@ int primary_fields_from_id(enum CanPrimaryMessageFrameId message_id, char *buffe
             return primary_suspensionfront_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASSHUTDOWN:
             return primary_dasshutdown_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM:
-            return primary_ecufsm_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION:
-            return primary_ecuversion_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO:
-            return primary_ecuversioninfo_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION:
-            return primary_eculibcanversion_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO:
-            return primary_eculibcanversioninfo_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET:
-            return primary_bmsset_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE:
-            return primary_shutdownstate_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT:
-            return primary_ptt_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE:
-            return primary_invertertemperature_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE:
-            return primary_motortemperature_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
-            return primary_motortorque_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
-            return primary_coolingecuset_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
-            return primary_telemetryfsm_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
-            return primary_telemetryversion_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO:
-            return primary_telemetryversioninfo_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION:
-            return primary_telemetrylibcanversion_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO:
-            return primary_telemetrylibcanversioninfo_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION:
-            return primary_estimatedvehicleposition_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY:
-            return primary_estimatedvehiclevelocity_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP:
-            return primary_currentlap_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP:
-            return primary_bestlap_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP:
-            return primary_lastlap_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
-            return primary_laps_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
-            return primary_curvilinearcoordinates_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
-            return primary_raspberrytsacbalancingset_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
-            return primary_raspberrylvacbalancingset_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
-            return primary_controlsversion_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
-            return primary_controlsversioninfo_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
-            return primary_controlslibcanversion_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
-            return primary_controlslibcanversioninfo_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
-            return primary_coolingraspberryset_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
-            return primary_pedalsfsm_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
-            return primary_pedalsversion_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
-            return primary_pedalsversioninfo_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION:
-            return primary_pedalslibcanversion_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO:
-            return primary_pedalslibcanversioninfo_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE:
-            return primary_pedalsthrottle_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE:
-            return primary_pedalsbrake_fields(buffer);
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS:
-            return primary_brakesebs_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACSTATUS:
             return primary_tsacstatus_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDVERSION:
@@ -35852,6 +35870,76 @@ int primary_fields_from_id(enum CanPrimaryMessageFrameId message_id, char *buffe
             return primary_tsaccellboarderrorb_fields(buffer);
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORC:
             return primary_tsaccellboarderrorc_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+            return primary_steeringfsm_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+            return primary_steeringversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+            return primary_steeringversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+            return primary_steeringlibcanversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+            return primary_steeringlibcanversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
+            return primary_steeringencoder_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM:
+            return primary_steeringwheelfsm_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION:
+            return primary_steeringwheelversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO:
+            return primary_steeringwheelversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION:
+            return primary_steeringwheellibcanversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO:
+            return primary_steeringwheellibcanversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
+            return primary_controlmapsset_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
+            return primary_driveraction_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
+            return primary_steeringwheelbuttonstatus_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
+            return primary_coolingsteeringwheelset_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
+            return primary_pedalsfsm_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
+            return primary_pedalsversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
+            return primary_pedalsversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION:
+            return primary_pedalslibcanversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO:
+            return primary_pedalslibcanversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE:
+            return primary_pedalsthrottle_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE:
+            return primary_pedalsbrake_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS:
+            return primary_brakesebs_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM:
+            return primary_ecufsm_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION:
+            return primary_ecuversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO:
+            return primary_ecuversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION:
+            return primary_eculibcanversion_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO:
+            return primary_eculibcanversioninfo_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET:
+            return primary_bmsset_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE:
+            return primary_shutdownstate_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT:
+            return primary_ptt_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE:
+            return primary_invertertemperature_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE:
+            return primary_motortemperature_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
+            return primary_motortorque_fields(buffer);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
+            return primary_coolingecuset_fields(buffer);
         default:
             break;
     }
@@ -35864,20 +35952,62 @@ int primary_message_name_from_id(enum CanPrimaryMessageFrameId message_id, char 
             return sprintf(buffer, "%s", "imuangularrate");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_IMUACCELERATION:
             return sprintf(buffer, "%s", "imuacceleration");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
-            return sprintf(buffer, "%s", "dasrearfsm");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
-            return sprintf(buffer, "%s", "dasrearversion");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
-            return sprintf(buffer, "%s", "dasrearversioninfo");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION:
-            return sprintf(buffer, "%s", "dasrearlibcanversion");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO:
-            return sprintf(buffer, "%s", "dasrearlibcanversioninfo");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR:
-            return sprintf(buffer, "%s", "tyretemperaturerear");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR:
-            return sprintf(buffer, "%s", "suspensionrear");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
+            return sprintf(buffer, "%s", "coolingfsm");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
+            return sprintf(buffer, "%s", "coolingversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
+            return sprintf(buffer, "%s", "coolingversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
+            return sprintf(buffer, "%s", "coolinglibcanversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
+            return sprintf(buffer, "%s", "coolinglibcanversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
+            return sprintf(buffer, "%s", "coolingmotortemperature");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
+            return sprintf(buffer, "%s", "coolingcircuittemperature");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
+            return sprintf(buffer, "%s", "coolingpowertemperature");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
+            return sprintf(buffer, "%s", "coolingout");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
+            return sprintf(buffer, "%s", "telemetryfsm");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
+            return sprintf(buffer, "%s", "telemetryversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO:
+            return sprintf(buffer, "%s", "telemetryversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION:
+            return sprintf(buffer, "%s", "telemetrylibcanversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO:
+            return sprintf(buffer, "%s", "telemetrylibcanversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION:
+            return sprintf(buffer, "%s", "estimatedvehicleposition");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY:
+            return sprintf(buffer, "%s", "estimatedvehiclevelocity");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP:
+            return sprintf(buffer, "%s", "currentlap");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP:
+            return sprintf(buffer, "%s", "bestlap");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP:
+            return sprintf(buffer, "%s", "lastlap");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
+            return sprintf(buffer, "%s", "laps");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
+            return sprintf(buffer, "%s", "curvilinearcoordinates");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
+            return sprintf(buffer, "%s", "raspberrytsacbalancingset");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
+            return sprintf(buffer, "%s", "raspberrylvacbalancingset");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
+            return sprintf(buffer, "%s", "controlsversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
+            return sprintf(buffer, "%s", "controlsversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
+            return sprintf(buffer, "%s", "controlslibcanversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
+            return sprintf(buffer, "%s", "controlslibcanversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
+            return sprintf(buffer, "%s", "coolingraspberryset");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFSM:
             return sprintf(buffer, "%s", "pipofsm");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOVERSION:
@@ -35920,122 +36050,20 @@ int primary_message_name_from_id(enum CanPrimaryMessageFrameId message_id, char 
             return sprintf(buffer, "%s", "lvactemperatureinfo");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACTEMPERATURE:
             return sprintf(buffer, "%s", "lvactemperature");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM:
-            return sprintf(buffer, "%s", "steeringwheelfsm");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION:
-            return sprintf(buffer, "%s", "steeringwheelversion");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO:
-            return sprintf(buffer, "%s", "steeringwheelversioninfo");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION:
-            return sprintf(buffer, "%s", "steeringwheellibcanversion");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO:
-            return sprintf(buffer, "%s", "steeringwheellibcanversioninfo");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
-            return sprintf(buffer, "%s", "controlmapsset");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
-            return sprintf(buffer, "%s", "driveraction");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
-            return sprintf(buffer, "%s", "steeringwheelbuttonstatus");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
-            return sprintf(buffer, "%s", "coolingsteeringwheelset");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM:
-            return sprintf(buffer, "%s", "coolingfsm");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION:
-            return sprintf(buffer, "%s", "coolingversion");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO:
-            return sprintf(buffer, "%s", "coolingversioninfo");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION:
-            return sprintf(buffer, "%s", "coolinglibcanversion");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO:
-            return sprintf(buffer, "%s", "coolinglibcanversioninfo");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE:
-            return sprintf(buffer, "%s", "coolingmotortemperature");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE:
-            return sprintf(buffer, "%s", "coolingcircuittemperature");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE:
-            return sprintf(buffer, "%s", "coolingpowertemperature");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT:
-            return sprintf(buffer, "%s", "coolingout");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
-            return sprintf(buffer, "%s", "steeringfsm");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
-            return sprintf(buffer, "%s", "steeringversion");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
-            return sprintf(buffer, "%s", "steeringversioninfo");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
-            return sprintf(buffer, "%s", "steeringlibcanversion");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
-            return sprintf(buffer, "%s", "steeringlibcanversioninfo");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
-            return sprintf(buffer, "%s", "steeringencoder");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX:
-            return sprintf(buffer, "%s", "ecuflashingtx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX:
-            return sprintf(buffer, "%s", "ecuflashingrx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX:
-            return sprintf(buffer, "%s", "pedalsflashingtx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX:
-            return sprintf(buffer, "%s", "pedalsflashingrx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX:
-            return sprintf(buffer, "%s", "coolingflashingtx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX:
-            return sprintf(buffer, "%s", "coolingflashingrx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX:
-            return sprintf(buffer, "%s", "lvacflashingtx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX:
-            return sprintf(buffer, "%s", "lvacflashingrx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX:
-            return sprintf(buffer, "%s", "pipoflashingtx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX:
-            return sprintf(buffer, "%s", "pipoflashingrx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX:
-            return sprintf(buffer, "%s", "steeringwheelflashingtx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX:
-            return sprintf(buffer, "%s", "steeringwheelflashingrx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX:
-            return sprintf(buffer, "%s", "batteryflashingtx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX:
-            return sprintf(buffer, "%s", "batteryflashingrx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX:
-            return sprintf(buffer, "%s", "dasfrontflashingtx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX:
-            return sprintf(buffer, "%s", "dasfrontflashingrx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX:
-            return sprintf(buffer, "%s", "dasrearflashingtx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX:
-            return sprintf(buffer, "%s", "dasrearflashingrx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX:
-            return sprintf(buffer, "%s", "tsacmainboardflashingtx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX:
-            return sprintf(buffer, "%s", "tsacmainboardflashingrx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX:
-            return sprintf(buffer, "%s", "tsaccellboard1flashingtx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX:
-            return sprintf(buffer, "%s", "tsaccellboard1flashingrx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX:
-            return sprintf(buffer, "%s", "tsaccellboard2flashingtx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX:
-            return sprintf(buffer, "%s", "tsaccellboard2flashingrx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX:
-            return sprintf(buffer, "%s", "tsaccellboard3flashingtx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX:
-            return sprintf(buffer, "%s", "tsaccellboard3flashingrx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX:
-            return sprintf(buffer, "%s", "tsaccellboard4flashingtx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX:
-            return sprintf(buffer, "%s", "tsaccellboard4flashingrx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX:
-            return sprintf(buffer, "%s", "tsaccellboard5flashingtx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX:
-            return sprintf(buffer, "%s", "tsaccellboard5flashingrx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX:
-            return sprintf(buffer, "%s", "tsaccellboard6flashingtx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX:
-            return sprintf(buffer, "%s", "tsaccellboard6flashingrx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX:
-            return sprintf(buffer, "%s", "steeringboardflashingtx");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX:
-            return sprintf(buffer, "%s", "steeringboardflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM:
+            return sprintf(buffer, "%s", "dasrearfsm");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION:
+            return sprintf(buffer, "%s", "dasrearversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO:
+            return sprintf(buffer, "%s", "dasrearversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION:
+            return sprintf(buffer, "%s", "dasrearlibcanversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO:
+            return sprintf(buffer, "%s", "dasrearlibcanversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR:
+            return sprintf(buffer, "%s", "tyretemperaturerear");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR:
+            return sprintf(buffer, "%s", "suspensionrear");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFSM:
             return sprintf(buffer, "%s", "dasfrontfsm");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTVERSION:
@@ -36052,84 +36080,6 @@ int primary_message_name_from_id(enum CanPrimaryMessageFrameId message_id, char 
             return sprintf(buffer, "%s", "suspensionfront");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_DASSHUTDOWN:
             return sprintf(buffer, "%s", "dasshutdown");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM:
-            return sprintf(buffer, "%s", "ecufsm");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION:
-            return sprintf(buffer, "%s", "ecuversion");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO:
-            return sprintf(buffer, "%s", "ecuversioninfo");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION:
-            return sprintf(buffer, "%s", "eculibcanversion");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO:
-            return sprintf(buffer, "%s", "eculibcanversioninfo");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET:
-            return sprintf(buffer, "%s", "bmsset");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE:
-            return sprintf(buffer, "%s", "shutdownstate");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT:
-            return sprintf(buffer, "%s", "ptt");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE:
-            return sprintf(buffer, "%s", "invertertemperature");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE:
-            return sprintf(buffer, "%s", "motortemperature");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
-            return sprintf(buffer, "%s", "motortorque");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
-            return sprintf(buffer, "%s", "coolingecuset");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM:
-            return sprintf(buffer, "%s", "telemetryfsm");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION:
-            return sprintf(buffer, "%s", "telemetryversion");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO:
-            return sprintf(buffer, "%s", "telemetryversioninfo");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION:
-            return sprintf(buffer, "%s", "telemetrylibcanversion");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO:
-            return sprintf(buffer, "%s", "telemetrylibcanversioninfo");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION:
-            return sprintf(buffer, "%s", "estimatedvehicleposition");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY:
-            return sprintf(buffer, "%s", "estimatedvehiclevelocity");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP:
-            return sprintf(buffer, "%s", "currentlap");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP:
-            return sprintf(buffer, "%s", "bestlap");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP:
-            return sprintf(buffer, "%s", "lastlap");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS:
-            return sprintf(buffer, "%s", "laps");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES:
-            return sprintf(buffer, "%s", "curvilinearcoordinates");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET:
-            return sprintf(buffer, "%s", "raspberrytsacbalancingset");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET:
-            return sprintf(buffer, "%s", "raspberrylvacbalancingset");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION:
-            return sprintf(buffer, "%s", "controlsversion");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO:
-            return sprintf(buffer, "%s", "controlsversioninfo");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION:
-            return sprintf(buffer, "%s", "controlslibcanversion");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO:
-            return sprintf(buffer, "%s", "controlslibcanversioninfo");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET:
-            return sprintf(buffer, "%s", "coolingraspberryset");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
-            return sprintf(buffer, "%s", "pedalsfsm");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
-            return sprintf(buffer, "%s", "pedalsversion");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
-            return sprintf(buffer, "%s", "pedalsversioninfo");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION:
-            return sprintf(buffer, "%s", "pedalslibcanversion");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO:
-            return sprintf(buffer, "%s", "pedalslibcanversioninfo");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE:
-            return sprintf(buffer, "%s", "pedalsthrottle");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE:
-            return sprintf(buffer, "%s", "pedalsbrake");
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS:
-            return sprintf(buffer, "%s", "brakesebs");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACSTATUS:
             return sprintf(buffer, "%s", "tsacstatus");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDVERSION:
@@ -36266,6 +36216,166 @@ int primary_message_name_from_id(enum CanPrimaryMessageFrameId message_id, char 
             return sprintf(buffer, "%s", "tsaccellboarderrorb");
         case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARDERRORC:
             return sprintf(buffer, "%s", "tsaccellboarderrorc");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM:
+            return sprintf(buffer, "%s", "steeringfsm");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION:
+            return sprintf(buffer, "%s", "steeringversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO:
+            return sprintf(buffer, "%s", "steeringversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION:
+            return sprintf(buffer, "%s", "steeringlibcanversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO:
+            return sprintf(buffer, "%s", "steeringlibcanversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER:
+            return sprintf(buffer, "%s", "steeringencoder");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER256:
+            return sprintf(buffer, "%s", "charger256");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER272:
+            return sprintf(buffer, "%s", "charger272");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER288:
+            return sprintf(buffer, "%s", "charger288");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER304:
+            return sprintf(buffer, "%s", "charger304");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER320:
+            return sprintf(buffer, "%s", "charger320");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER344:
+            return sprintf(buffer, "%s", "charger344");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER352:
+            return sprintf(buffer, "%s", "charger352");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER368:
+            return sprintf(buffer, "%s", "charger368");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER416:
+            return sprintf(buffer, "%s", "charger416");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER432:
+            return sprintf(buffer, "%s", "charger432");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER448:
+            return sprintf(buffer, "%s", "charger448");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM:
+            return sprintf(buffer, "%s", "steeringwheelfsm");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION:
+            return sprintf(buffer, "%s", "steeringwheelversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO:
+            return sprintf(buffer, "%s", "steeringwheelversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION:
+            return sprintf(buffer, "%s", "steeringwheellibcanversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO:
+            return sprintf(buffer, "%s", "steeringwheellibcanversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET:
+            return sprintf(buffer, "%s", "controlmapsset");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION:
+            return sprintf(buffer, "%s", "driveraction");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS:
+            return sprintf(buffer, "%s", "steeringwheelbuttonstatus");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET:
+            return sprintf(buffer, "%s", "coolingsteeringwheelset");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM:
+            return sprintf(buffer, "%s", "pedalsfsm");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION:
+            return sprintf(buffer, "%s", "pedalsversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO:
+            return sprintf(buffer, "%s", "pedalsversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION:
+            return sprintf(buffer, "%s", "pedalslibcanversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO:
+            return sprintf(buffer, "%s", "pedalslibcanversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE:
+            return sprintf(buffer, "%s", "pedalsthrottle");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE:
+            return sprintf(buffer, "%s", "pedalsbrake");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS:
+            return sprintf(buffer, "%s", "brakesebs");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX:
+            return sprintf(buffer, "%s", "ecuflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX:
+            return sprintf(buffer, "%s", "ecuflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX:
+            return sprintf(buffer, "%s", "pedalsflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX:
+            return sprintf(buffer, "%s", "pedalsflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX:
+            return sprintf(buffer, "%s", "coolingflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX:
+            return sprintf(buffer, "%s", "coolingflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX:
+            return sprintf(buffer, "%s", "lvacflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX:
+            return sprintf(buffer, "%s", "lvacflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX:
+            return sprintf(buffer, "%s", "pipoflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX:
+            return sprintf(buffer, "%s", "pipoflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX:
+            return sprintf(buffer, "%s", "steeringwheelflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX:
+            return sprintf(buffer, "%s", "steeringwheelflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX:
+            return sprintf(buffer, "%s", "batteryflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX:
+            return sprintf(buffer, "%s", "batteryflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX:
+            return sprintf(buffer, "%s", "dasfrontflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX:
+            return sprintf(buffer, "%s", "dasfrontflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX:
+            return sprintf(buffer, "%s", "dasrearflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX:
+            return sprintf(buffer, "%s", "dasrearflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX:
+            return sprintf(buffer, "%s", "tsacmainboardflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX:
+            return sprintf(buffer, "%s", "tsacmainboardflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX:
+            return sprintf(buffer, "%s", "tsaccellboard1flashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX:
+            return sprintf(buffer, "%s", "tsaccellboard1flashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX:
+            return sprintf(buffer, "%s", "tsaccellboard2flashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX:
+            return sprintf(buffer, "%s", "tsaccellboard2flashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX:
+            return sprintf(buffer, "%s", "tsaccellboard3flashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX:
+            return sprintf(buffer, "%s", "tsaccellboard3flashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX:
+            return sprintf(buffer, "%s", "tsaccellboard4flashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX:
+            return sprintf(buffer, "%s", "tsaccellboard4flashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX:
+            return sprintf(buffer, "%s", "tsaccellboard5flashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX:
+            return sprintf(buffer, "%s", "tsaccellboard5flashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX:
+            return sprintf(buffer, "%s", "tsaccellboard6flashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX:
+            return sprintf(buffer, "%s", "tsaccellboard6flashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX:
+            return sprintf(buffer, "%s", "steeringboardflashingtx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX:
+            return sprintf(buffer, "%s", "steeringboardflashingrx");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM:
+            return sprintf(buffer, "%s", "ecufsm");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION:
+            return sprintf(buffer, "%s", "ecuversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO:
+            return sprintf(buffer, "%s", "ecuversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION:
+            return sprintf(buffer, "%s", "eculibcanversion");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO:
+            return sprintf(buffer, "%s", "eculibcanversioninfo");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET:
+            return sprintf(buffer, "%s", "bmsset");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE:
+            return sprintf(buffer, "%s", "shutdownstate");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT:
+            return sprintf(buffer, "%s", "ptt");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE:
+            return sprintf(buffer, "%s", "invertertemperature");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE:
+            return sprintf(buffer, "%s", "motortemperature");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE:
+            return sprintf(buffer, "%s", "motortorque");
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET:
+            return sprintf(buffer, "%s", "coolingecuset");
         default:
             break;
     }

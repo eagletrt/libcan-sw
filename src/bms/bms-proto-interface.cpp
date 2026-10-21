@@ -2,1279 +2,322 @@
 
 void bms_proto_interface_serialize_from_id(CanBmsMessageFrameId id, bms::Pack *pack, union CanBmsMessages *messages) {
     switch (id) {
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASH: {
-            bms::bms_tsaccellboard1flash *proto_msg = pack->add_tsaccellboard1flash();
-            proto_msg->set_mainboardtx(messages->tsaccellboard1flash.mainboardtx);
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASH: {
+            bms::bms_tsaccellboard5flash *proto_msg = pack->add_tsaccellboard5flash();
+            proto_msg->set_mainboardtx(messages->tsaccellboard5flash.mainboardtx);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard1flash.timestamp);
+            proto_msg->set_inner_timestamp(messages->tsaccellboard5flash.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1VERSION: {
-            bms::bms_tsaccellboard1version *proto_msg = pack->add_tsaccellboard1version();
-            proto_msg->set_major(messages->tsaccellboard1version.major);
-            proto_msg->set_minor(messages->tsaccellboard1version.minor);
-            proto_msg->set_patch(messages->tsaccellboard1version.patch);
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5VERSION: {
+            bms::bms_tsaccellboard5version *proto_msg = pack->add_tsaccellboard5version();
+            proto_msg->set_major(messages->tsaccellboard5version.major);
+            proto_msg->set_minor(messages->tsaccellboard5version.minor);
+            proto_msg->set_patch(messages->tsaccellboard5version.patch);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard1version.timestamp);
+            proto_msg->set_inner_timestamp(messages->tsaccellboard5version.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1VERSIONINFO: {
-            bms::bms_tsaccellboard1versioninfo *proto_msg = pack->add_tsaccellboard1versioninfo();
-            proto_msg->set_buildtime(messages->tsaccellboard1versioninfo.buildtime);
-            proto_msg->set_commithash(messages->tsaccellboard1versioninfo.commithash);
-            proto_msg->set_dirty(messages->tsaccellboard1versioninfo.dirty);
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5VERSIONINFO: {
+            bms::bms_tsaccellboard5versioninfo *proto_msg = pack->add_tsaccellboard5versioninfo();
+            proto_msg->set_buildtime(messages->tsaccellboard5versioninfo.buildtime);
+            proto_msg->set_commithash(messages->tsaccellboard5versioninfo.commithash);
+            proto_msg->set_dirty(messages->tsaccellboard5versioninfo.dirty);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard1versioninfo.timestamp);
+            proto_msg->set_inner_timestamp(messages->tsaccellboard5versioninfo.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1LIBCANVERSION: {
-            bms::bms_tsaccellboard1libcanversion *proto_msg = pack->add_tsaccellboard1libcanversion();
-            proto_msg->set_major(messages->tsaccellboard1libcanversion.major);
-            proto_msg->set_minor(messages->tsaccellboard1libcanversion.minor);
-            proto_msg->set_patch(messages->tsaccellboard1libcanversion.patch);
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5LIBCANVERSION: {
+            bms::bms_tsaccellboard5libcanversion *proto_msg = pack->add_tsaccellboard5libcanversion();
+            proto_msg->set_major(messages->tsaccellboard5libcanversion.major);
+            proto_msg->set_minor(messages->tsaccellboard5libcanversion.minor);
+            proto_msg->set_patch(messages->tsaccellboard5libcanversion.patch);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard1libcanversion.timestamp);
+            proto_msg->set_inner_timestamp(messages->tsaccellboard5libcanversion.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1LIBCANVERSIONINFO: {
-            bms::bms_tsaccellboard1libcanversioninfo *proto_msg = pack->add_tsaccellboard1libcanversioninfo();
-            proto_msg->set_generationtime(messages->tsaccellboard1libcanversioninfo.generationtime);
-            proto_msg->set_commithash(messages->tsaccellboard1libcanversioninfo.commithash);
-            proto_msg->set_dirty(messages->tsaccellboard1libcanversioninfo.dirty);
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5LIBCANVERSIONINFO: {
+            bms::bms_tsaccellboard5libcanversioninfo *proto_msg = pack->add_tsaccellboard5libcanversioninfo();
+            proto_msg->set_generationtime(messages->tsaccellboard5libcanversioninfo.generationtime);
+            proto_msg->set_commithash(messages->tsaccellboard5libcanversioninfo.commithash);
+            proto_msg->set_dirty(messages->tsaccellboard5libcanversioninfo.dirty);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard1libcanversioninfo.timestamp);
+            proto_msg->set_inner_timestamp(messages->tsaccellboard5libcanversioninfo.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1BALANCINGTEMPERATURE: {
-            bms::bms_tsaccellboard1balancingtemperature *proto_msg = pack->add_tsaccellboard1balancingtemperature();
-            proto_msg->set_dischargeresistor1(messages->tsaccellboard1balancingtemperature.dischargeresistor1);
-            proto_msg->set_dischargeresistor2(messages->tsaccellboard1balancingtemperature.dischargeresistor2);
-            proto_msg->set_dischargeresistor3(messages->tsaccellboard1balancingtemperature.dischargeresistor3);
-            proto_msg->set_dischargeresistor4(messages->tsaccellboard1balancingtemperature.dischargeresistor4);
-            proto_msg->set_dischargeresistor5(messages->tsaccellboard1balancingtemperature.dischargeresistor5);
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5BALANCINGTEMPERATURE: {
+            bms::bms_tsaccellboard5balancingtemperature *proto_msg = pack->add_tsaccellboard5balancingtemperature();
+            proto_msg->set_dischargeresistor1(messages->tsaccellboard5balancingtemperature.dischargeresistor1);
+            proto_msg->set_dischargeresistor2(messages->tsaccellboard5balancingtemperature.dischargeresistor2);
+            proto_msg->set_dischargeresistor3(messages->tsaccellboard5balancingtemperature.dischargeresistor3);
+            proto_msg->set_dischargeresistor4(messages->tsaccellboard5balancingtemperature.dischargeresistor4);
+            proto_msg->set_dischargeresistor5(messages->tsaccellboard5balancingtemperature.dischargeresistor5);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard1balancingtemperature.timestamp);
+            proto_msg->set_inner_timestamp(messages->tsaccellboard5balancingtemperature.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1BALANCING: {
-            bms::bms_tsaccellboard1balancing *proto_msg = pack->add_tsaccellboard1balancing();
-            proto_msg->set_cell1(messages->tsaccellboard1balancing.cell1);
-            proto_msg->set_cell2(messages->tsaccellboard1balancing.cell2);
-            proto_msg->set_cell3(messages->tsaccellboard1balancing.cell3);
-            proto_msg->set_cell4(messages->tsaccellboard1balancing.cell4);
-            proto_msg->set_cell5(messages->tsaccellboard1balancing.cell5);
-            proto_msg->set_cell6(messages->tsaccellboard1balancing.cell6);
-            proto_msg->set_cell7(messages->tsaccellboard1balancing.cell7);
-            proto_msg->set_cell8(messages->tsaccellboard1balancing.cell8);
-            proto_msg->set_cell9(messages->tsaccellboard1balancing.cell9);
-            proto_msg->set_cell10(messages->tsaccellboard1balancing.cell10);
-            proto_msg->set_cell11(messages->tsaccellboard1balancing.cell11);
-            proto_msg->set_cell12(messages->tsaccellboard1balancing.cell12);
-            proto_msg->set_cell13(messages->tsaccellboard1balancing.cell13);
-            proto_msg->set_cell14(messages->tsaccellboard1balancing.cell14);
-            proto_msg->set_cell15(messages->tsaccellboard1balancing.cell15);
-            proto_msg->set_cell16(messages->tsaccellboard1balancing.cell16);
-            proto_msg->set_cell17(messages->tsaccellboard1balancing.cell17);
-            proto_msg->set_cell18(messages->tsaccellboard1balancing.cell18);
-            proto_msg->set_cell19(messages->tsaccellboard1balancing.cell19);
-            proto_msg->set_cell20(messages->tsaccellboard1balancing.cell20);
-            proto_msg->set_cell21(messages->tsaccellboard1balancing.cell21);
-            proto_msg->set_cell22(messages->tsaccellboard1balancing.cell22);
-            proto_msg->set_cell23(messages->tsaccellboard1balancing.cell23);
-            proto_msg->set_cell24(messages->tsaccellboard1balancing.cell24);
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5BALANCING: {
+            bms::bms_tsaccellboard5balancing *proto_msg = pack->add_tsaccellboard5balancing();
+            proto_msg->set_cell1(messages->tsaccellboard5balancing.cell1);
+            proto_msg->set_cell2(messages->tsaccellboard5balancing.cell2);
+            proto_msg->set_cell3(messages->tsaccellboard5balancing.cell3);
+            proto_msg->set_cell4(messages->tsaccellboard5balancing.cell4);
+            proto_msg->set_cell5(messages->tsaccellboard5balancing.cell5);
+            proto_msg->set_cell6(messages->tsaccellboard5balancing.cell6);
+            proto_msg->set_cell7(messages->tsaccellboard5balancing.cell7);
+            proto_msg->set_cell8(messages->tsaccellboard5balancing.cell8);
+            proto_msg->set_cell9(messages->tsaccellboard5balancing.cell9);
+            proto_msg->set_cell10(messages->tsaccellboard5balancing.cell10);
+            proto_msg->set_cell11(messages->tsaccellboard5balancing.cell11);
+            proto_msg->set_cell12(messages->tsaccellboard5balancing.cell12);
+            proto_msg->set_cell13(messages->tsaccellboard5balancing.cell13);
+            proto_msg->set_cell14(messages->tsaccellboard5balancing.cell14);
+            proto_msg->set_cell15(messages->tsaccellboard5balancing.cell15);
+            proto_msg->set_cell16(messages->tsaccellboard5balancing.cell16);
+            proto_msg->set_cell17(messages->tsaccellboard5balancing.cell17);
+            proto_msg->set_cell18(messages->tsaccellboard5balancing.cell18);
+            proto_msg->set_cell19(messages->tsaccellboard5balancing.cell19);
+            proto_msg->set_cell20(messages->tsaccellboard5balancing.cell20);
+            proto_msg->set_cell21(messages->tsaccellboard5balancing.cell21);
+            proto_msg->set_cell22(messages->tsaccellboard5balancing.cell22);
+            proto_msg->set_cell23(messages->tsaccellboard5balancing.cell23);
+            proto_msg->set_cell24(messages->tsaccellboard5balancing.cell24);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard1balancing.timestamp);
+            proto_msg->set_inner_timestamp(messages->tsaccellboard5balancing.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1ERROR: {
-            bms::bms_tsaccellboard1error *proto_msg = pack->add_tsaccellboard1error();
-            proto_msg->set_post(messages->tsaccellboard1error.post);
-            proto_msg->set_cellundervoltage(messages->tsaccellboard1error.cellundervoltage);
-            proto_msg->set_cellovervoltage(messages->tsaccellboard1error.cellovervoltage);
-            proto_msg->set_cellundertemperature(messages->tsaccellboard1error.cellundertemperature);
-            proto_msg->set_cellovertemperature(messages->tsaccellboard1error.cellovertemperature);
-            proto_msg->set_dischargeresistorundertemperature(messages->tsaccellboard1error.dischargeresistorundertemperature);
-            proto_msg->set_dischargeresistorovertemperature(messages->tsaccellboard1error.dischargeresistorovertemperature);
-            proto_msg->set_cancommunication(messages->tsaccellboard1error.cancommunication);
-            proto_msg->set_flash(messages->tsaccellboard1error.flash);
-            proto_msg->set_bmsmonitorcommunication(messages->tsaccellboard1error.bmsmonitorcommunication);
-            proto_msg->set_openwire1(messages->tsaccellboard1error.openwire1);
-            proto_msg->set_openwire2(messages->tsaccellboard1error.openwire2);
-            proto_msg->set_openwire3(messages->tsaccellboard1error.openwire3);
-            proto_msg->set_openwire4(messages->tsaccellboard1error.openwire4);
-            proto_msg->set_openwire5(messages->tsaccellboard1error.openwire5);
-            proto_msg->set_openwire6(messages->tsaccellboard1error.openwire6);
-            proto_msg->set_openwire7(messages->tsaccellboard1error.openwire7);
-            proto_msg->set_openwire8(messages->tsaccellboard1error.openwire8);
-            proto_msg->set_openwire9(messages->tsaccellboard1error.openwire9);
-            proto_msg->set_openwire10(messages->tsaccellboard1error.openwire10);
-            proto_msg->set_openwire11(messages->tsaccellboard1error.openwire11);
-            proto_msg->set_openwire12(messages->tsaccellboard1error.openwire12);
-            proto_msg->set_openwire13(messages->tsaccellboard1error.openwire13);
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5ERROR: {
+            bms::bms_tsaccellboard5error *proto_msg = pack->add_tsaccellboard5error();
+            proto_msg->set_post(messages->tsaccellboard5error.post);
+            proto_msg->set_cellundervoltage(messages->tsaccellboard5error.cellundervoltage);
+            proto_msg->set_cellovervoltage(messages->tsaccellboard5error.cellovervoltage);
+            proto_msg->set_cellundertemperature(messages->tsaccellboard5error.cellundertemperature);
+            proto_msg->set_cellovertemperature(messages->tsaccellboard5error.cellovertemperature);
+            proto_msg->set_dischargeresistorundertemperature(messages->tsaccellboard5error.dischargeresistorundertemperature);
+            proto_msg->set_dischargeresistorovertemperature(messages->tsaccellboard5error.dischargeresistorovertemperature);
+            proto_msg->set_cancommunication(messages->tsaccellboard5error.cancommunication);
+            proto_msg->set_flash(messages->tsaccellboard5error.flash);
+            proto_msg->set_bmsmonitorcommunication(messages->tsaccellboard5error.bmsmonitorcommunication);
+            proto_msg->set_openwire1(messages->tsaccellboard5error.openwire1);
+            proto_msg->set_openwire2(messages->tsaccellboard5error.openwire2);
+            proto_msg->set_openwire3(messages->tsaccellboard5error.openwire3);
+            proto_msg->set_openwire4(messages->tsaccellboard5error.openwire4);
+            proto_msg->set_openwire5(messages->tsaccellboard5error.openwire5);
+            proto_msg->set_openwire6(messages->tsaccellboard5error.openwire6);
+            proto_msg->set_openwire7(messages->tsaccellboard5error.openwire7);
+            proto_msg->set_openwire8(messages->tsaccellboard5error.openwire8);
+            proto_msg->set_openwire9(messages->tsaccellboard5error.openwire9);
+            proto_msg->set_openwire10(messages->tsaccellboard5error.openwire10);
+            proto_msg->set_openwire11(messages->tsaccellboard5error.openwire11);
+            proto_msg->set_openwire12(messages->tsaccellboard5error.openwire12);
+            proto_msg->set_openwire13(messages->tsaccellboard5error.openwire13);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard1error.timestamp);
+            proto_msg->set_inner_timestamp(messages->tsaccellboard5error.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1FSM: {
-            bms::bms_tsaccellboard1fsm *proto_msg = pack->add_tsaccellboard1fsm();
-            proto_msg->set_status((bms::bms_tsaccellboard1fsm_status)messages->tsaccellboard1fsm.status);
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5FSM: {
+            bms::bms_tsaccellboard5fsm *proto_msg = pack->add_tsaccellboard5fsm();
+            proto_msg->set_status((bms::bms_tsaccellboard5fsm_status)messages->tsaccellboard5fsm.status);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard1fsm.timestamp);
+            proto_msg->set_inner_timestamp(messages->tsaccellboard5fsm.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1VOLTAGE: {
-            bms::bms_tsaccellboard1voltage *proto_msg = pack->add_tsaccellboard1voltage();
-            switch (messages->tsaccellboard1voltage.group) {
-                case TSACCELLBOARD1VOLTAGE_MUX_ID_0: {
-                    bms::bms_tsaccellboard1voltage_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
-                    mux_submessage->set_cell1((messages->tsaccellboard1voltage.group_payload).mux_0.cell1);
-                    mux_submessage->set_cell2((messages->tsaccellboard1voltage.group_payload).mux_0.cell2);
-                    mux_submessage->set_cell3((messages->tsaccellboard1voltage.group_payload).mux_0.cell3);
-                    mux_submessage->set_cell4((messages->tsaccellboard1voltage.group_payload).mux_0.cell4);
-                    mux_submessage->set_cell5((messages->tsaccellboard1voltage.group_payload).mux_0.cell5);
-                    mux_submessage->set_cell6((messages->tsaccellboard1voltage.group_payload).mux_0.cell6);
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5VOLTAGE: {
+            bms::bms_tsaccellboard5voltage *proto_msg = pack->add_tsaccellboard5voltage();
+            switch (messages->tsaccellboard5voltage.group) {
+                case TSACCELLBOARD5VOLTAGE_MUX_ID_0: {
+                    bms::bms_tsaccellboard5voltage_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
+                    mux_submessage->set_cell1((messages->tsaccellboard5voltage.group_payload).mux_0.cell1);
+                    mux_submessage->set_cell2((messages->tsaccellboard5voltage.group_payload).mux_0.cell2);
+                    mux_submessage->set_cell3((messages->tsaccellboard5voltage.group_payload).mux_0.cell3);
+                    mux_submessage->set_cell4((messages->tsaccellboard5voltage.group_payload).mux_0.cell4);
+                    mux_submessage->set_cell5((messages->tsaccellboard5voltage.group_payload).mux_0.cell5);
+                    mux_submessage->set_cell6((messages->tsaccellboard5voltage.group_payload).mux_0.cell6);
                     break;
                 }
-                case TSACCELLBOARD1VOLTAGE_MUX_ID_1: {
-                    bms::bms_tsaccellboard1voltage_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
-                    mux_submessage->set_cell7((messages->tsaccellboard1voltage.group_payload).mux_1.cell7);
-                    mux_submessage->set_cell8((messages->tsaccellboard1voltage.group_payload).mux_1.cell8);
-                    mux_submessage->set_cell9((messages->tsaccellboard1voltage.group_payload).mux_1.cell9);
-                    mux_submessage->set_cell10((messages->tsaccellboard1voltage.group_payload).mux_1.cell10);
-                    mux_submessage->set_cell11((messages->tsaccellboard1voltage.group_payload).mux_1.cell11);
-                    mux_submessage->set_cell12((messages->tsaccellboard1voltage.group_payload).mux_1.cell12);
+                case TSACCELLBOARD5VOLTAGE_MUX_ID_1: {
+                    bms::bms_tsaccellboard5voltage_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
+                    mux_submessage->set_cell7((messages->tsaccellboard5voltage.group_payload).mux_1.cell7);
+                    mux_submessage->set_cell8((messages->tsaccellboard5voltage.group_payload).mux_1.cell8);
+                    mux_submessage->set_cell9((messages->tsaccellboard5voltage.group_payload).mux_1.cell9);
+                    mux_submessage->set_cell10((messages->tsaccellboard5voltage.group_payload).mux_1.cell10);
+                    mux_submessage->set_cell11((messages->tsaccellboard5voltage.group_payload).mux_1.cell11);
+                    mux_submessage->set_cell12((messages->tsaccellboard5voltage.group_payload).mux_1.cell12);
                     break;
                 }
-                case TSACCELLBOARD1VOLTAGE_MUX_ID_2: {
-                    bms::bms_tsaccellboard1voltage_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
-                    mux_submessage->set_cell13((messages->tsaccellboard1voltage.group_payload).mux_2.cell13);
-                    mux_submessage->set_cell14((messages->tsaccellboard1voltage.group_payload).mux_2.cell14);
-                    mux_submessage->set_cell15((messages->tsaccellboard1voltage.group_payload).mux_2.cell15);
-                    mux_submessage->set_cell16((messages->tsaccellboard1voltage.group_payload).mux_2.cell16);
-                    mux_submessage->set_cell17((messages->tsaccellboard1voltage.group_payload).mux_2.cell17);
-                    mux_submessage->set_cell18((messages->tsaccellboard1voltage.group_payload).mux_2.cell18);
+                case TSACCELLBOARD5VOLTAGE_MUX_ID_2: {
+                    bms::bms_tsaccellboard5voltage_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
+                    mux_submessage->set_cell13((messages->tsaccellboard5voltage.group_payload).mux_2.cell13);
+                    mux_submessage->set_cell14((messages->tsaccellboard5voltage.group_payload).mux_2.cell14);
+                    mux_submessage->set_cell15((messages->tsaccellboard5voltage.group_payload).mux_2.cell15);
+                    mux_submessage->set_cell16((messages->tsaccellboard5voltage.group_payload).mux_2.cell16);
+                    mux_submessage->set_cell17((messages->tsaccellboard5voltage.group_payload).mux_2.cell17);
+                    mux_submessage->set_cell18((messages->tsaccellboard5voltage.group_payload).mux_2.cell18);
                     break;
                 }
-                case TSACCELLBOARD1VOLTAGE_MUX_ID_3: {
-                    bms::bms_tsaccellboard1voltage_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
-                    mux_submessage->set_cell19((messages->tsaccellboard1voltage.group_payload).mux_3.cell19);
-                    mux_submessage->set_cell20((messages->tsaccellboard1voltage.group_payload).mux_3.cell20);
-                    mux_submessage->set_cell21((messages->tsaccellboard1voltage.group_payload).mux_3.cell21);
-                    mux_submessage->set_cell22((messages->tsaccellboard1voltage.group_payload).mux_3.cell22);
-                    mux_submessage->set_cell23((messages->tsaccellboard1voltage.group_payload).mux_3.cell23);
-                    mux_submessage->set_cell24((messages->tsaccellboard1voltage.group_payload).mux_3.cell24);
+                case TSACCELLBOARD5VOLTAGE_MUX_ID_3: {
+                    bms::bms_tsaccellboard5voltage_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
+                    mux_submessage->set_cell19((messages->tsaccellboard5voltage.group_payload).mux_3.cell19);
+                    mux_submessage->set_cell20((messages->tsaccellboard5voltage.group_payload).mux_3.cell20);
+                    mux_submessage->set_cell21((messages->tsaccellboard5voltage.group_payload).mux_3.cell21);
+                    mux_submessage->set_cell22((messages->tsaccellboard5voltage.group_payload).mux_3.cell22);
+                    mux_submessage->set_cell23((messages->tsaccellboard5voltage.group_payload).mux_3.cell23);
+                    mux_submessage->set_cell24((messages->tsaccellboard5voltage.group_payload).mux_3.cell24);
                     break;
                 }
                 default: {
-                    pack->mutable_tsaccellboard1voltage()->RemoveLast();
+                    pack->mutable_tsaccellboard5voltage()->RemoveLast();
                     return;
                 }
             }
-            proto_msg->set_group(messages->tsaccellboard1voltage.group);
+            proto_msg->set_group(messages->tsaccellboard5voltage.group);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard1voltage.timestamp);
+            proto_msg->set_inner_timestamp(messages->tsaccellboard5voltage.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1TEMPERATUREINFO: {
-            bms::bms_tsaccellboard1temperatureinfo *proto_msg = pack->add_tsaccellboard1temperatureinfo();
-            proto_msg->set_min(messages->tsaccellboard1temperatureinfo.min);
-            proto_msg->set_max(messages->tsaccellboard1temperatureinfo.max);
-            proto_msg->set_average(messages->tsaccellboard1temperatureinfo.average);
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5TEMPERATUREINFO: {
+            bms::bms_tsaccellboard5temperatureinfo *proto_msg = pack->add_tsaccellboard5temperatureinfo();
+            proto_msg->set_min(messages->tsaccellboard5temperatureinfo.min);
+            proto_msg->set_max(messages->tsaccellboard5temperatureinfo.max);
+            proto_msg->set_average(messages->tsaccellboard5temperatureinfo.average);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard1temperatureinfo.timestamp);
+            proto_msg->set_inner_timestamp(messages->tsaccellboard5temperatureinfo.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1TEMPERATURE: {
-            bms::bms_tsaccellboard1temperature *proto_msg = pack->add_tsaccellboard1temperature();
-            switch (messages->tsaccellboard1temperature.group) {
-                case TSACCELLBOARD1TEMPERATURE_MUX_ID_0: {
-                    bms::bms_tsaccellboard1temperature_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
-                    mux_submessage->set_cell1((messages->tsaccellboard1temperature.group_payload).mux_0.cell1);
-                    mux_submessage->set_cell2((messages->tsaccellboard1temperature.group_payload).mux_0.cell2);
-                    mux_submessage->set_cell3((messages->tsaccellboard1temperature.group_payload).mux_0.cell3);
-                    mux_submessage->set_cell4((messages->tsaccellboard1temperature.group_payload).mux_0.cell4);
-                    mux_submessage->set_cell5((messages->tsaccellboard1temperature.group_payload).mux_0.cell5);
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5TEMPERATURE: {
+            bms::bms_tsaccellboard5temperature *proto_msg = pack->add_tsaccellboard5temperature();
+            switch (messages->tsaccellboard5temperature.group) {
+                case TSACCELLBOARD5TEMPERATURE_MUX_ID_0: {
+                    bms::bms_tsaccellboard5temperature_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
+                    mux_submessage->set_cell1((messages->tsaccellboard5temperature.group_payload).mux_0.cell1);
+                    mux_submessage->set_cell2((messages->tsaccellboard5temperature.group_payload).mux_0.cell2);
+                    mux_submessage->set_cell3((messages->tsaccellboard5temperature.group_payload).mux_0.cell3);
+                    mux_submessage->set_cell4((messages->tsaccellboard5temperature.group_payload).mux_0.cell4);
+                    mux_submessage->set_cell5((messages->tsaccellboard5temperature.group_payload).mux_0.cell5);
                     break;
                 }
-                case TSACCELLBOARD1TEMPERATURE_MUX_ID_1: {
-                    bms::bms_tsaccellboard1temperature_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
-                    mux_submessage->set_cell6((messages->tsaccellboard1temperature.group_payload).mux_1.cell6);
-                    mux_submessage->set_cell7((messages->tsaccellboard1temperature.group_payload).mux_1.cell7);
-                    mux_submessage->set_cell8((messages->tsaccellboard1temperature.group_payload).mux_1.cell8);
-                    mux_submessage->set_cell9((messages->tsaccellboard1temperature.group_payload).mux_1.cell9);
-                    mux_submessage->set_cell10((messages->tsaccellboard1temperature.group_payload).mux_1.cell10);
+                case TSACCELLBOARD5TEMPERATURE_MUX_ID_1: {
+                    bms::bms_tsaccellboard5temperature_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
+                    mux_submessage->set_cell6((messages->tsaccellboard5temperature.group_payload).mux_1.cell6);
+                    mux_submessage->set_cell7((messages->tsaccellboard5temperature.group_payload).mux_1.cell7);
+                    mux_submessage->set_cell8((messages->tsaccellboard5temperature.group_payload).mux_1.cell8);
+                    mux_submessage->set_cell9((messages->tsaccellboard5temperature.group_payload).mux_1.cell9);
+                    mux_submessage->set_cell10((messages->tsaccellboard5temperature.group_payload).mux_1.cell10);
                     break;
                 }
-                case TSACCELLBOARD1TEMPERATURE_MUX_ID_2: {
-                    bms::bms_tsaccellboard1temperature_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
-                    mux_submessage->set_cell11((messages->tsaccellboard1temperature.group_payload).mux_2.cell11);
-                    mux_submessage->set_cell12((messages->tsaccellboard1temperature.group_payload).mux_2.cell12);
-                    mux_submessage->set_cell13((messages->tsaccellboard1temperature.group_payload).mux_2.cell13);
-                    mux_submessage->set_cell14((messages->tsaccellboard1temperature.group_payload).mux_2.cell14);
-                    mux_submessage->set_cell15((messages->tsaccellboard1temperature.group_payload).mux_2.cell15);
+                case TSACCELLBOARD5TEMPERATURE_MUX_ID_2: {
+                    bms::bms_tsaccellboard5temperature_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
+                    mux_submessage->set_cell11((messages->tsaccellboard5temperature.group_payload).mux_2.cell11);
+                    mux_submessage->set_cell12((messages->tsaccellboard5temperature.group_payload).mux_2.cell12);
+                    mux_submessage->set_cell13((messages->tsaccellboard5temperature.group_payload).mux_2.cell13);
+                    mux_submessage->set_cell14((messages->tsaccellboard5temperature.group_payload).mux_2.cell14);
+                    mux_submessage->set_cell15((messages->tsaccellboard5temperature.group_payload).mux_2.cell15);
                     break;
                 }
-                case TSACCELLBOARD1TEMPERATURE_MUX_ID_3: {
-                    bms::bms_tsaccellboard1temperature_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
-                    mux_submessage->set_cell16((messages->tsaccellboard1temperature.group_payload).mux_3.cell16);
-                    mux_submessage->set_cell17((messages->tsaccellboard1temperature.group_payload).mux_3.cell17);
-                    mux_submessage->set_cell18((messages->tsaccellboard1temperature.group_payload).mux_3.cell18);
-                    mux_submessage->set_cell19((messages->tsaccellboard1temperature.group_payload).mux_3.cell19);
-                    mux_submessage->set_cell20((messages->tsaccellboard1temperature.group_payload).mux_3.cell20);
+                case TSACCELLBOARD5TEMPERATURE_MUX_ID_3: {
+                    bms::bms_tsaccellboard5temperature_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
+                    mux_submessage->set_cell16((messages->tsaccellboard5temperature.group_payload).mux_3.cell16);
+                    mux_submessage->set_cell17((messages->tsaccellboard5temperature.group_payload).mux_3.cell17);
+                    mux_submessage->set_cell18((messages->tsaccellboard5temperature.group_payload).mux_3.cell18);
+                    mux_submessage->set_cell19((messages->tsaccellboard5temperature.group_payload).mux_3.cell19);
+                    mux_submessage->set_cell20((messages->tsaccellboard5temperature.group_payload).mux_3.cell20);
                     break;
                 }
-                case TSACCELLBOARD1TEMPERATURE_MUX_ID_4: {
-                    bms::bms_tsaccellboard1temperature_group_mux_4 *mux_submessage = proto_msg->mutable_group_mux4();
-                    mux_submessage->set_cell21((messages->tsaccellboard1temperature.group_payload).mux_4.cell21);
-                    mux_submessage->set_cell22((messages->tsaccellboard1temperature.group_payload).mux_4.cell22);
-                    mux_submessage->set_cell23((messages->tsaccellboard1temperature.group_payload).mux_4.cell23);
-                    mux_submessage->set_cell24((messages->tsaccellboard1temperature.group_payload).mux_4.cell24);
-                    mux_submessage->set_cell25((messages->tsaccellboard1temperature.group_payload).mux_4.cell25);
+                case TSACCELLBOARD5TEMPERATURE_MUX_ID_4: {
+                    bms::bms_tsaccellboard5temperature_group_mux_4 *mux_submessage = proto_msg->mutable_group_mux4();
+                    mux_submessage->set_cell21((messages->tsaccellboard5temperature.group_payload).mux_4.cell21);
+                    mux_submessage->set_cell22((messages->tsaccellboard5temperature.group_payload).mux_4.cell22);
+                    mux_submessage->set_cell23((messages->tsaccellboard5temperature.group_payload).mux_4.cell23);
+                    mux_submessage->set_cell24((messages->tsaccellboard5temperature.group_payload).mux_4.cell24);
+                    mux_submessage->set_cell25((messages->tsaccellboard5temperature.group_payload).mux_4.cell25);
                     break;
                 }
-                case TSACCELLBOARD1TEMPERATURE_MUX_ID_5: {
-                    bms::bms_tsaccellboard1temperature_group_mux_5 *mux_submessage = proto_msg->mutable_group_mux5();
-                    mux_submessage->set_cell26((messages->tsaccellboard1temperature.group_payload).mux_5.cell26);
-                    mux_submessage->set_cell27((messages->tsaccellboard1temperature.group_payload).mux_5.cell27);
-                    mux_submessage->set_cell28((messages->tsaccellboard1temperature.group_payload).mux_5.cell28);
-                    mux_submessage->set_cell29((messages->tsaccellboard1temperature.group_payload).mux_5.cell29);
-                    mux_submessage->set_cell30((messages->tsaccellboard1temperature.group_payload).mux_5.cell30);
+                case TSACCELLBOARD5TEMPERATURE_MUX_ID_5: {
+                    bms::bms_tsaccellboard5temperature_group_mux_5 *mux_submessage = proto_msg->mutable_group_mux5();
+                    mux_submessage->set_cell26((messages->tsaccellboard5temperature.group_payload).mux_5.cell26);
+                    mux_submessage->set_cell27((messages->tsaccellboard5temperature.group_payload).mux_5.cell27);
+                    mux_submessage->set_cell28((messages->tsaccellboard5temperature.group_payload).mux_5.cell28);
+                    mux_submessage->set_cell29((messages->tsaccellboard5temperature.group_payload).mux_5.cell29);
+                    mux_submessage->set_cell30((messages->tsaccellboard5temperature.group_payload).mux_5.cell30);
                     break;
                 }
-                case TSACCELLBOARD1TEMPERATURE_MUX_ID_6: {
-                    bms::bms_tsaccellboard1temperature_group_mux_6 *mux_submessage = proto_msg->mutable_group_mux6();
-                    mux_submessage->set_cell31((messages->tsaccellboard1temperature.group_payload).mux_6.cell31);
-                    mux_submessage->set_cell32((messages->tsaccellboard1temperature.group_payload).mux_6.cell32);
-                    mux_submessage->set_cell33((messages->tsaccellboard1temperature.group_payload).mux_6.cell33);
-                    mux_submessage->set_cell34((messages->tsaccellboard1temperature.group_payload).mux_6.cell34);
-                    mux_submessage->set_cell35((messages->tsaccellboard1temperature.group_payload).mux_6.cell35);
+                case TSACCELLBOARD5TEMPERATURE_MUX_ID_6: {
+                    bms::bms_tsaccellboard5temperature_group_mux_6 *mux_submessage = proto_msg->mutable_group_mux6();
+                    mux_submessage->set_cell31((messages->tsaccellboard5temperature.group_payload).mux_6.cell31);
+                    mux_submessage->set_cell32((messages->tsaccellboard5temperature.group_payload).mux_6.cell32);
+                    mux_submessage->set_cell33((messages->tsaccellboard5temperature.group_payload).mux_6.cell33);
+                    mux_submessage->set_cell34((messages->tsaccellboard5temperature.group_payload).mux_6.cell34);
+                    mux_submessage->set_cell35((messages->tsaccellboard5temperature.group_payload).mux_6.cell35);
                     break;
                 }
-                case TSACCELLBOARD1TEMPERATURE_MUX_ID_7: {
-                    bms::bms_tsaccellboard1temperature_group_mux_7 *mux_submessage = proto_msg->mutable_group_mux7();
-                    mux_submessage->set_cell36((messages->tsaccellboard1temperature.group_payload).mux_7.cell36);
-                    mux_submessage->set_cell37((messages->tsaccellboard1temperature.group_payload).mux_7.cell37);
-                    mux_submessage->set_cell38((messages->tsaccellboard1temperature.group_payload).mux_7.cell38);
-                    mux_submessage->set_cell39((messages->tsaccellboard1temperature.group_payload).mux_7.cell39);
-                    mux_submessage->set_cell40((messages->tsaccellboard1temperature.group_payload).mux_7.cell40);
+                case TSACCELLBOARD5TEMPERATURE_MUX_ID_7: {
+                    bms::bms_tsaccellboard5temperature_group_mux_7 *mux_submessage = proto_msg->mutable_group_mux7();
+                    mux_submessage->set_cell36((messages->tsaccellboard5temperature.group_payload).mux_7.cell36);
+                    mux_submessage->set_cell37((messages->tsaccellboard5temperature.group_payload).mux_7.cell37);
+                    mux_submessage->set_cell38((messages->tsaccellboard5temperature.group_payload).mux_7.cell38);
+                    mux_submessage->set_cell39((messages->tsaccellboard5temperature.group_payload).mux_7.cell39);
+                    mux_submessage->set_cell40((messages->tsaccellboard5temperature.group_payload).mux_7.cell40);
                     break;
                 }
-                case TSACCELLBOARD1TEMPERATURE_MUX_ID_8: {
-                    bms::bms_tsaccellboard1temperature_group_mux_8 *mux_submessage = proto_msg->mutable_group_mux8();
-                    mux_submessage->set_cell41((messages->tsaccellboard1temperature.group_payload).mux_8.cell41);
-                    mux_submessage->set_cell42((messages->tsaccellboard1temperature.group_payload).mux_8.cell42);
-                    mux_submessage->set_cell43((messages->tsaccellboard1temperature.group_payload).mux_8.cell43);
-                    mux_submessage->set_cell44((messages->tsaccellboard1temperature.group_payload).mux_8.cell44);
-                    mux_submessage->set_cell45((messages->tsaccellboard1temperature.group_payload).mux_8.cell45);
+                case TSACCELLBOARD5TEMPERATURE_MUX_ID_8: {
+                    bms::bms_tsaccellboard5temperature_group_mux_8 *mux_submessage = proto_msg->mutable_group_mux8();
+                    mux_submessage->set_cell41((messages->tsaccellboard5temperature.group_payload).mux_8.cell41);
+                    mux_submessage->set_cell42((messages->tsaccellboard5temperature.group_payload).mux_8.cell42);
+                    mux_submessage->set_cell43((messages->tsaccellboard5temperature.group_payload).mux_8.cell43);
+                    mux_submessage->set_cell44((messages->tsaccellboard5temperature.group_payload).mux_8.cell44);
+                    mux_submessage->set_cell45((messages->tsaccellboard5temperature.group_payload).mux_8.cell45);
                     break;
                 }
-                case TSACCELLBOARD1TEMPERATURE_MUX_ID_9: {
-                    bms::bms_tsaccellboard1temperature_group_mux_9 *mux_submessage = proto_msg->mutable_group_mux9();
-                    mux_submessage->set_cell46((messages->tsaccellboard1temperature.group_payload).mux_9.cell46);
-                    mux_submessage->set_cell47((messages->tsaccellboard1temperature.group_payload).mux_9.cell47);
-                    mux_submessage->set_cell48((messages->tsaccellboard1temperature.group_payload).mux_9.cell48);
+                case TSACCELLBOARD5TEMPERATURE_MUX_ID_9: {
+                    bms::bms_tsaccellboard5temperature_group_mux_9 *mux_submessage = proto_msg->mutable_group_mux9();
+                    mux_submessage->set_cell46((messages->tsaccellboard5temperature.group_payload).mux_9.cell46);
+                    mux_submessage->set_cell47((messages->tsaccellboard5temperature.group_payload).mux_9.cell47);
+                    mux_submessage->set_cell48((messages->tsaccellboard5temperature.group_payload).mux_9.cell48);
                     break;
                 }
                 default: {
-                    pack->mutable_tsaccellboard1temperature()->RemoveLast();
+                    pack->mutable_tsaccellboard5temperature()->RemoveLast();
                     return;
                 }
             }
-            proto_msg->set_group(messages->tsaccellboard1temperature.group);
+            proto_msg->set_group(messages->tsaccellboard5temperature.group);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard1temperature.timestamp);
+            proto_msg->set_inner_timestamp(messages->tsaccellboard5temperature.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1VOLTAGEINFO: {
-            bms::bms_tsaccellboard1voltageinfo *proto_msg = pack->add_tsaccellboard1voltageinfo();
-            proto_msg->set_total(messages->tsaccellboard1voltageinfo.total);
-            proto_msg->set_average(messages->tsaccellboard1voltageinfo.average);
-            proto_msg->set_min(messages->tsaccellboard1voltageinfo.min);
-            proto_msg->set_max(messages->tsaccellboard1voltageinfo.max);
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5VOLTAGEINFO: {
+            bms::bms_tsaccellboard5voltageinfo *proto_msg = pack->add_tsaccellboard5voltageinfo();
+            proto_msg->set_total(messages->tsaccellboard5voltageinfo.total);
+            proto_msg->set_average(messages->tsaccellboard5voltageinfo.average);
+            proto_msg->set_min(messages->tsaccellboard5voltageinfo.min);
+            proto_msg->set_max(messages->tsaccellboard5voltageinfo.max);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard1voltageinfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASH: {
-            bms::bms_tsaccellboard6flash *proto_msg = pack->add_tsaccellboard6flash();
-            proto_msg->set_mainboardtx(messages->tsaccellboard6flash.mainboardtx);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard6flash.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6VERSION: {
-            bms::bms_tsaccellboard6version *proto_msg = pack->add_tsaccellboard6version();
-            proto_msg->set_major(messages->tsaccellboard6version.major);
-            proto_msg->set_minor(messages->tsaccellboard6version.minor);
-            proto_msg->set_patch(messages->tsaccellboard6version.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard6version.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6VERSIONINFO: {
-            bms::bms_tsaccellboard6versioninfo *proto_msg = pack->add_tsaccellboard6versioninfo();
-            proto_msg->set_buildtime(messages->tsaccellboard6versioninfo.buildtime);
-            proto_msg->set_commithash(messages->tsaccellboard6versioninfo.commithash);
-            proto_msg->set_dirty(messages->tsaccellboard6versioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard6versioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSION: {
-            bms::bms_tsaccellboard6libcanversion *proto_msg = pack->add_tsaccellboard6libcanversion();
-            proto_msg->set_major(messages->tsaccellboard6libcanversion.major);
-            proto_msg->set_minor(messages->tsaccellboard6libcanversion.minor);
-            proto_msg->set_patch(messages->tsaccellboard6libcanversion.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard6libcanversion.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSIONINFO: {
-            bms::bms_tsaccellboard6libcanversioninfo *proto_msg = pack->add_tsaccellboard6libcanversioninfo();
-            proto_msg->set_generationtime(messages->tsaccellboard6libcanversioninfo.generationtime);
-            proto_msg->set_commithash(messages->tsaccellboard6libcanversioninfo.commithash);
-            proto_msg->set_dirty(messages->tsaccellboard6libcanversioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard6libcanversioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6BALANCINGTEMPERATURE: {
-            bms::bms_tsaccellboard6balancingtemperature *proto_msg = pack->add_tsaccellboard6balancingtemperature();
-            proto_msg->set_dischargeresistor1(messages->tsaccellboard6balancingtemperature.dischargeresistor1);
-            proto_msg->set_dischargeresistor2(messages->tsaccellboard6balancingtemperature.dischargeresistor2);
-            proto_msg->set_dischargeresistor3(messages->tsaccellboard6balancingtemperature.dischargeresistor3);
-            proto_msg->set_dischargeresistor4(messages->tsaccellboard6balancingtemperature.dischargeresistor4);
-            proto_msg->set_dischargeresistor5(messages->tsaccellboard6balancingtemperature.dischargeresistor5);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard6balancingtemperature.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6BALANCING: {
-            bms::bms_tsaccellboard6balancing *proto_msg = pack->add_tsaccellboard6balancing();
-            proto_msg->set_cell1(messages->tsaccellboard6balancing.cell1);
-            proto_msg->set_cell2(messages->tsaccellboard6balancing.cell2);
-            proto_msg->set_cell3(messages->tsaccellboard6balancing.cell3);
-            proto_msg->set_cell4(messages->tsaccellboard6balancing.cell4);
-            proto_msg->set_cell5(messages->tsaccellboard6balancing.cell5);
-            proto_msg->set_cell6(messages->tsaccellboard6balancing.cell6);
-            proto_msg->set_cell7(messages->tsaccellboard6balancing.cell7);
-            proto_msg->set_cell8(messages->tsaccellboard6balancing.cell8);
-            proto_msg->set_cell9(messages->tsaccellboard6balancing.cell9);
-            proto_msg->set_cell10(messages->tsaccellboard6balancing.cell10);
-            proto_msg->set_cell11(messages->tsaccellboard6balancing.cell11);
-            proto_msg->set_cell12(messages->tsaccellboard6balancing.cell12);
-            proto_msg->set_cell13(messages->tsaccellboard6balancing.cell13);
-            proto_msg->set_cell14(messages->tsaccellboard6balancing.cell14);
-            proto_msg->set_cell15(messages->tsaccellboard6balancing.cell15);
-            proto_msg->set_cell16(messages->tsaccellboard6balancing.cell16);
-            proto_msg->set_cell17(messages->tsaccellboard6balancing.cell17);
-            proto_msg->set_cell18(messages->tsaccellboard6balancing.cell18);
-            proto_msg->set_cell19(messages->tsaccellboard6balancing.cell19);
-            proto_msg->set_cell20(messages->tsaccellboard6balancing.cell20);
-            proto_msg->set_cell21(messages->tsaccellboard6balancing.cell21);
-            proto_msg->set_cell22(messages->tsaccellboard6balancing.cell22);
-            proto_msg->set_cell23(messages->tsaccellboard6balancing.cell23);
-            proto_msg->set_cell24(messages->tsaccellboard6balancing.cell24);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard6balancing.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6ERROR: {
-            bms::bms_tsaccellboard6error *proto_msg = pack->add_tsaccellboard6error();
-            proto_msg->set_post(messages->tsaccellboard6error.post);
-            proto_msg->set_cellundervoltage(messages->tsaccellboard6error.cellundervoltage);
-            proto_msg->set_cellovervoltage(messages->tsaccellboard6error.cellovervoltage);
-            proto_msg->set_cellundertemperature(messages->tsaccellboard6error.cellundertemperature);
-            proto_msg->set_cellovertemperature(messages->tsaccellboard6error.cellovertemperature);
-            proto_msg->set_dischargeresistorundertemperature(messages->tsaccellboard6error.dischargeresistorundertemperature);
-            proto_msg->set_dischargeresistorovertemperature(messages->tsaccellboard6error.dischargeresistorovertemperature);
-            proto_msg->set_cancommunication(messages->tsaccellboard6error.cancommunication);
-            proto_msg->set_flash(messages->tsaccellboard6error.flash);
-            proto_msg->set_bmsmonitorcommunication(messages->tsaccellboard6error.bmsmonitorcommunication);
-            proto_msg->set_openwire1(messages->tsaccellboard6error.openwire1);
-            proto_msg->set_openwire2(messages->tsaccellboard6error.openwire2);
-            proto_msg->set_openwire3(messages->tsaccellboard6error.openwire3);
-            proto_msg->set_openwire4(messages->tsaccellboard6error.openwire4);
-            proto_msg->set_openwire5(messages->tsaccellboard6error.openwire5);
-            proto_msg->set_openwire6(messages->tsaccellboard6error.openwire6);
-            proto_msg->set_openwire7(messages->tsaccellboard6error.openwire7);
-            proto_msg->set_openwire8(messages->tsaccellboard6error.openwire8);
-            proto_msg->set_openwire9(messages->tsaccellboard6error.openwire9);
-            proto_msg->set_openwire10(messages->tsaccellboard6error.openwire10);
-            proto_msg->set_openwire11(messages->tsaccellboard6error.openwire11);
-            proto_msg->set_openwire12(messages->tsaccellboard6error.openwire12);
-            proto_msg->set_openwire13(messages->tsaccellboard6error.openwire13);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard6error.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6FSM: {
-            bms::bms_tsaccellboard6fsm *proto_msg = pack->add_tsaccellboard6fsm();
-            proto_msg->set_status((bms::bms_tsaccellboard6fsm_status)messages->tsaccellboard6fsm.status);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard6fsm.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6VOLTAGE: {
-            bms::bms_tsaccellboard6voltage *proto_msg = pack->add_tsaccellboard6voltage();
-            switch (messages->tsaccellboard6voltage.group) {
-                case TSACCELLBOARD6VOLTAGE_MUX_ID_0: {
-                    bms::bms_tsaccellboard6voltage_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
-                    mux_submessage->set_cell1((messages->tsaccellboard6voltage.group_payload).mux_0.cell1);
-                    mux_submessage->set_cell2((messages->tsaccellboard6voltage.group_payload).mux_0.cell2);
-                    mux_submessage->set_cell3((messages->tsaccellboard6voltage.group_payload).mux_0.cell3);
-                    mux_submessage->set_cell4((messages->tsaccellboard6voltage.group_payload).mux_0.cell4);
-                    mux_submessage->set_cell5((messages->tsaccellboard6voltage.group_payload).mux_0.cell5);
-                    mux_submessage->set_cell6((messages->tsaccellboard6voltage.group_payload).mux_0.cell6);
-                    break;
-                }
-                case TSACCELLBOARD6VOLTAGE_MUX_ID_1: {
-                    bms::bms_tsaccellboard6voltage_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
-                    mux_submessage->set_cell7((messages->tsaccellboard6voltage.group_payload).mux_1.cell7);
-                    mux_submessage->set_cell8((messages->tsaccellboard6voltage.group_payload).mux_1.cell8);
-                    mux_submessage->set_cell9((messages->tsaccellboard6voltage.group_payload).mux_1.cell9);
-                    mux_submessage->set_cell10((messages->tsaccellboard6voltage.group_payload).mux_1.cell10);
-                    mux_submessage->set_cell11((messages->tsaccellboard6voltage.group_payload).mux_1.cell11);
-                    mux_submessage->set_cell12((messages->tsaccellboard6voltage.group_payload).mux_1.cell12);
-                    break;
-                }
-                case TSACCELLBOARD6VOLTAGE_MUX_ID_2: {
-                    bms::bms_tsaccellboard6voltage_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
-                    mux_submessage->set_cell13((messages->tsaccellboard6voltage.group_payload).mux_2.cell13);
-                    mux_submessage->set_cell14((messages->tsaccellboard6voltage.group_payload).mux_2.cell14);
-                    mux_submessage->set_cell15((messages->tsaccellboard6voltage.group_payload).mux_2.cell15);
-                    mux_submessage->set_cell16((messages->tsaccellboard6voltage.group_payload).mux_2.cell16);
-                    mux_submessage->set_cell17((messages->tsaccellboard6voltage.group_payload).mux_2.cell17);
-                    mux_submessage->set_cell18((messages->tsaccellboard6voltage.group_payload).mux_2.cell18);
-                    break;
-                }
-                case TSACCELLBOARD6VOLTAGE_MUX_ID_3: {
-                    bms::bms_tsaccellboard6voltage_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
-                    mux_submessage->set_cell19((messages->tsaccellboard6voltage.group_payload).mux_3.cell19);
-                    mux_submessage->set_cell20((messages->tsaccellboard6voltage.group_payload).mux_3.cell20);
-                    mux_submessage->set_cell21((messages->tsaccellboard6voltage.group_payload).mux_3.cell21);
-                    mux_submessage->set_cell22((messages->tsaccellboard6voltage.group_payload).mux_3.cell22);
-                    mux_submessage->set_cell23((messages->tsaccellboard6voltage.group_payload).mux_3.cell23);
-                    mux_submessage->set_cell24((messages->tsaccellboard6voltage.group_payload).mux_3.cell24);
-                    break;
-                }
-                default: {
-                    pack->mutable_tsaccellboard6voltage()->RemoveLast();
-                    return;
-                }
-            }
-            proto_msg->set_group(messages->tsaccellboard6voltage.group);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard6voltage.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6TEMPERATUREINFO: {
-            bms::bms_tsaccellboard6temperatureinfo *proto_msg = pack->add_tsaccellboard6temperatureinfo();
-            proto_msg->set_min(messages->tsaccellboard6temperatureinfo.min);
-            proto_msg->set_max(messages->tsaccellboard6temperatureinfo.max);
-            proto_msg->set_average(messages->tsaccellboard6temperatureinfo.average);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard6temperatureinfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6TEMPERATURE: {
-            bms::bms_tsaccellboard6temperature *proto_msg = pack->add_tsaccellboard6temperature();
-            switch (messages->tsaccellboard6temperature.group) {
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_0: {
-                    bms::bms_tsaccellboard6temperature_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
-                    mux_submessage->set_cell1((messages->tsaccellboard6temperature.group_payload).mux_0.cell1);
-                    mux_submessage->set_cell2((messages->tsaccellboard6temperature.group_payload).mux_0.cell2);
-                    mux_submessage->set_cell3((messages->tsaccellboard6temperature.group_payload).mux_0.cell3);
-                    mux_submessage->set_cell4((messages->tsaccellboard6temperature.group_payload).mux_0.cell4);
-                    mux_submessage->set_cell5((messages->tsaccellboard6temperature.group_payload).mux_0.cell5);
-                    break;
-                }
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_1: {
-                    bms::bms_tsaccellboard6temperature_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
-                    mux_submessage->set_cell6((messages->tsaccellboard6temperature.group_payload).mux_1.cell6);
-                    mux_submessage->set_cell7((messages->tsaccellboard6temperature.group_payload).mux_1.cell7);
-                    mux_submessage->set_cell8((messages->tsaccellboard6temperature.group_payload).mux_1.cell8);
-                    mux_submessage->set_cell9((messages->tsaccellboard6temperature.group_payload).mux_1.cell9);
-                    mux_submessage->set_cell10((messages->tsaccellboard6temperature.group_payload).mux_1.cell10);
-                    break;
-                }
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_2: {
-                    bms::bms_tsaccellboard6temperature_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
-                    mux_submessage->set_cell11((messages->tsaccellboard6temperature.group_payload).mux_2.cell11);
-                    mux_submessage->set_cell12((messages->tsaccellboard6temperature.group_payload).mux_2.cell12);
-                    mux_submessage->set_cell13((messages->tsaccellboard6temperature.group_payload).mux_2.cell13);
-                    mux_submessage->set_cell14((messages->tsaccellboard6temperature.group_payload).mux_2.cell14);
-                    mux_submessage->set_cell15((messages->tsaccellboard6temperature.group_payload).mux_2.cell15);
-                    break;
-                }
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_3: {
-                    bms::bms_tsaccellboard6temperature_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
-                    mux_submessage->set_cell16((messages->tsaccellboard6temperature.group_payload).mux_3.cell16);
-                    mux_submessage->set_cell17((messages->tsaccellboard6temperature.group_payload).mux_3.cell17);
-                    mux_submessage->set_cell18((messages->tsaccellboard6temperature.group_payload).mux_3.cell18);
-                    mux_submessage->set_cell19((messages->tsaccellboard6temperature.group_payload).mux_3.cell19);
-                    mux_submessage->set_cell20((messages->tsaccellboard6temperature.group_payload).mux_3.cell20);
-                    break;
-                }
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_4: {
-                    bms::bms_tsaccellboard6temperature_group_mux_4 *mux_submessage = proto_msg->mutable_group_mux4();
-                    mux_submessage->set_cell21((messages->tsaccellboard6temperature.group_payload).mux_4.cell21);
-                    mux_submessage->set_cell22((messages->tsaccellboard6temperature.group_payload).mux_4.cell22);
-                    mux_submessage->set_cell23((messages->tsaccellboard6temperature.group_payload).mux_4.cell23);
-                    mux_submessage->set_cell24((messages->tsaccellboard6temperature.group_payload).mux_4.cell24);
-                    mux_submessage->set_cell25((messages->tsaccellboard6temperature.group_payload).mux_4.cell25);
-                    break;
-                }
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_5: {
-                    bms::bms_tsaccellboard6temperature_group_mux_5 *mux_submessage = proto_msg->mutable_group_mux5();
-                    mux_submessage->set_cell26((messages->tsaccellboard6temperature.group_payload).mux_5.cell26);
-                    mux_submessage->set_cell27((messages->tsaccellboard6temperature.group_payload).mux_5.cell27);
-                    mux_submessage->set_cell28((messages->tsaccellboard6temperature.group_payload).mux_5.cell28);
-                    mux_submessage->set_cell29((messages->tsaccellboard6temperature.group_payload).mux_5.cell29);
-                    mux_submessage->set_cell30((messages->tsaccellboard6temperature.group_payload).mux_5.cell30);
-                    break;
-                }
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_6: {
-                    bms::bms_tsaccellboard6temperature_group_mux_6 *mux_submessage = proto_msg->mutable_group_mux6();
-                    mux_submessage->set_cell31((messages->tsaccellboard6temperature.group_payload).mux_6.cell31);
-                    mux_submessage->set_cell32((messages->tsaccellboard6temperature.group_payload).mux_6.cell32);
-                    mux_submessage->set_cell33((messages->tsaccellboard6temperature.group_payload).mux_6.cell33);
-                    mux_submessage->set_cell34((messages->tsaccellboard6temperature.group_payload).mux_6.cell34);
-                    mux_submessage->set_cell35((messages->tsaccellboard6temperature.group_payload).mux_6.cell35);
-                    break;
-                }
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_7: {
-                    bms::bms_tsaccellboard6temperature_group_mux_7 *mux_submessage = proto_msg->mutable_group_mux7();
-                    mux_submessage->set_cell36((messages->tsaccellboard6temperature.group_payload).mux_7.cell36);
-                    mux_submessage->set_cell37((messages->tsaccellboard6temperature.group_payload).mux_7.cell37);
-                    mux_submessage->set_cell38((messages->tsaccellboard6temperature.group_payload).mux_7.cell38);
-                    mux_submessage->set_cell39((messages->tsaccellboard6temperature.group_payload).mux_7.cell39);
-                    mux_submessage->set_cell40((messages->tsaccellboard6temperature.group_payload).mux_7.cell40);
-                    break;
-                }
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_8: {
-                    bms::bms_tsaccellboard6temperature_group_mux_8 *mux_submessage = proto_msg->mutable_group_mux8();
-                    mux_submessage->set_cell41((messages->tsaccellboard6temperature.group_payload).mux_8.cell41);
-                    mux_submessage->set_cell42((messages->tsaccellboard6temperature.group_payload).mux_8.cell42);
-                    mux_submessage->set_cell43((messages->tsaccellboard6temperature.group_payload).mux_8.cell43);
-                    mux_submessage->set_cell44((messages->tsaccellboard6temperature.group_payload).mux_8.cell44);
-                    mux_submessage->set_cell45((messages->tsaccellboard6temperature.group_payload).mux_8.cell45);
-                    break;
-                }
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_9: {
-                    bms::bms_tsaccellboard6temperature_group_mux_9 *mux_submessage = proto_msg->mutable_group_mux9();
-                    mux_submessage->set_cell46((messages->tsaccellboard6temperature.group_payload).mux_9.cell46);
-                    mux_submessage->set_cell47((messages->tsaccellboard6temperature.group_payload).mux_9.cell47);
-                    mux_submessage->set_cell48((messages->tsaccellboard6temperature.group_payload).mux_9.cell48);
-                    break;
-                }
-                default: {
-                    pack->mutable_tsaccellboard6temperature()->RemoveLast();
-                    return;
-                }
-            }
-            proto_msg->set_group(messages->tsaccellboard6temperature.group);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard6temperature.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6VOLTAGEINFO: {
-            bms::bms_tsaccellboard6voltageinfo *proto_msg = pack->add_tsaccellboard6voltageinfo();
-            proto_msg->set_total(messages->tsaccellboard6voltageinfo.total);
-            proto_msg->set_average(messages->tsaccellboard6voltageinfo.average);
-            proto_msg->set_min(messages->tsaccellboard6voltageinfo.min);
-            proto_msg->set_max(messages->tsaccellboard6voltageinfo.max);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard6voltageinfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASH: {
-            bms::bms_tsaccellboard2flash *proto_msg = pack->add_tsaccellboard2flash();
-            proto_msg->set_mainboardtx(messages->tsaccellboard2flash.mainboardtx);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard2flash.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2VERSION: {
-            bms::bms_tsaccellboard2version *proto_msg = pack->add_tsaccellboard2version();
-            proto_msg->set_major(messages->tsaccellboard2version.major);
-            proto_msg->set_minor(messages->tsaccellboard2version.minor);
-            proto_msg->set_patch(messages->tsaccellboard2version.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard2version.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2VERSIONINFO: {
-            bms::bms_tsaccellboard2versioninfo *proto_msg = pack->add_tsaccellboard2versioninfo();
-            proto_msg->set_buildtime(messages->tsaccellboard2versioninfo.buildtime);
-            proto_msg->set_commithash(messages->tsaccellboard2versioninfo.commithash);
-            proto_msg->set_dirty(messages->tsaccellboard2versioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard2versioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2LIBCANVERSION: {
-            bms::bms_tsaccellboard2libcanversion *proto_msg = pack->add_tsaccellboard2libcanversion();
-            proto_msg->set_major(messages->tsaccellboard2libcanversion.major);
-            proto_msg->set_minor(messages->tsaccellboard2libcanversion.minor);
-            proto_msg->set_patch(messages->tsaccellboard2libcanversion.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard2libcanversion.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2LIBCANVERSIONINFO: {
-            bms::bms_tsaccellboard2libcanversioninfo *proto_msg = pack->add_tsaccellboard2libcanversioninfo();
-            proto_msg->set_generationtime(messages->tsaccellboard2libcanversioninfo.generationtime);
-            proto_msg->set_commithash(messages->tsaccellboard2libcanversioninfo.commithash);
-            proto_msg->set_dirty(messages->tsaccellboard2libcanversioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard2libcanversioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2BALANCINGTEMPERATURE: {
-            bms::bms_tsaccellboard2balancingtemperature *proto_msg = pack->add_tsaccellboard2balancingtemperature();
-            proto_msg->set_dischargeresistor1(messages->tsaccellboard2balancingtemperature.dischargeresistor1);
-            proto_msg->set_dischargeresistor2(messages->tsaccellboard2balancingtemperature.dischargeresistor2);
-            proto_msg->set_dischargeresistor3(messages->tsaccellboard2balancingtemperature.dischargeresistor3);
-            proto_msg->set_dischargeresistor4(messages->tsaccellboard2balancingtemperature.dischargeresistor4);
-            proto_msg->set_dischargeresistor5(messages->tsaccellboard2balancingtemperature.dischargeresistor5);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard2balancingtemperature.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2BALANCING: {
-            bms::bms_tsaccellboard2balancing *proto_msg = pack->add_tsaccellboard2balancing();
-            proto_msg->set_cell1(messages->tsaccellboard2balancing.cell1);
-            proto_msg->set_cell2(messages->tsaccellboard2balancing.cell2);
-            proto_msg->set_cell3(messages->tsaccellboard2balancing.cell3);
-            proto_msg->set_cell4(messages->tsaccellboard2balancing.cell4);
-            proto_msg->set_cell5(messages->tsaccellboard2balancing.cell5);
-            proto_msg->set_cell6(messages->tsaccellboard2balancing.cell6);
-            proto_msg->set_cell7(messages->tsaccellboard2balancing.cell7);
-            proto_msg->set_cell8(messages->tsaccellboard2balancing.cell8);
-            proto_msg->set_cell9(messages->tsaccellboard2balancing.cell9);
-            proto_msg->set_cell10(messages->tsaccellboard2balancing.cell10);
-            proto_msg->set_cell11(messages->tsaccellboard2balancing.cell11);
-            proto_msg->set_cell12(messages->tsaccellboard2balancing.cell12);
-            proto_msg->set_cell13(messages->tsaccellboard2balancing.cell13);
-            proto_msg->set_cell14(messages->tsaccellboard2balancing.cell14);
-            proto_msg->set_cell15(messages->tsaccellboard2balancing.cell15);
-            proto_msg->set_cell16(messages->tsaccellboard2balancing.cell16);
-            proto_msg->set_cell17(messages->tsaccellboard2balancing.cell17);
-            proto_msg->set_cell18(messages->tsaccellboard2balancing.cell18);
-            proto_msg->set_cell19(messages->tsaccellboard2balancing.cell19);
-            proto_msg->set_cell20(messages->tsaccellboard2balancing.cell20);
-            proto_msg->set_cell21(messages->tsaccellboard2balancing.cell21);
-            proto_msg->set_cell22(messages->tsaccellboard2balancing.cell22);
-            proto_msg->set_cell23(messages->tsaccellboard2balancing.cell23);
-            proto_msg->set_cell24(messages->tsaccellboard2balancing.cell24);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard2balancing.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2ERROR: {
-            bms::bms_tsaccellboard2error *proto_msg = pack->add_tsaccellboard2error();
-            proto_msg->set_post(messages->tsaccellboard2error.post);
-            proto_msg->set_cellundervoltage(messages->tsaccellboard2error.cellundervoltage);
-            proto_msg->set_cellovervoltage(messages->tsaccellboard2error.cellovervoltage);
-            proto_msg->set_cellundertemperature(messages->tsaccellboard2error.cellundertemperature);
-            proto_msg->set_cellovertemperature(messages->tsaccellboard2error.cellovertemperature);
-            proto_msg->set_dischargeresistorundertemperature(messages->tsaccellboard2error.dischargeresistorundertemperature);
-            proto_msg->set_dischargeresistorovertemperature(messages->tsaccellboard2error.dischargeresistorovertemperature);
-            proto_msg->set_cancommunication(messages->tsaccellboard2error.cancommunication);
-            proto_msg->set_flash(messages->tsaccellboard2error.flash);
-            proto_msg->set_bmsmonitorcommunication(messages->tsaccellboard2error.bmsmonitorcommunication);
-            proto_msg->set_openwire1(messages->tsaccellboard2error.openwire1);
-            proto_msg->set_openwire2(messages->tsaccellboard2error.openwire2);
-            proto_msg->set_openwire3(messages->tsaccellboard2error.openwire3);
-            proto_msg->set_openwire4(messages->tsaccellboard2error.openwire4);
-            proto_msg->set_openwire5(messages->tsaccellboard2error.openwire5);
-            proto_msg->set_openwire6(messages->tsaccellboard2error.openwire6);
-            proto_msg->set_openwire7(messages->tsaccellboard2error.openwire7);
-            proto_msg->set_openwire8(messages->tsaccellboard2error.openwire8);
-            proto_msg->set_openwire9(messages->tsaccellboard2error.openwire9);
-            proto_msg->set_openwire10(messages->tsaccellboard2error.openwire10);
-            proto_msg->set_openwire11(messages->tsaccellboard2error.openwire11);
-            proto_msg->set_openwire12(messages->tsaccellboard2error.openwire12);
-            proto_msg->set_openwire13(messages->tsaccellboard2error.openwire13);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard2error.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2FSM: {
-            bms::bms_tsaccellboard2fsm *proto_msg = pack->add_tsaccellboard2fsm();
-            proto_msg->set_status((bms::bms_tsaccellboard2fsm_status)messages->tsaccellboard2fsm.status);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard2fsm.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2VOLTAGE: {
-            bms::bms_tsaccellboard2voltage *proto_msg = pack->add_tsaccellboard2voltage();
-            switch (messages->tsaccellboard2voltage.group) {
-                case TSACCELLBOARD2VOLTAGE_MUX_ID_0: {
-                    bms::bms_tsaccellboard2voltage_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
-                    mux_submessage->set_cell1((messages->tsaccellboard2voltage.group_payload).mux_0.cell1);
-                    mux_submessage->set_cell2((messages->tsaccellboard2voltage.group_payload).mux_0.cell2);
-                    mux_submessage->set_cell3((messages->tsaccellboard2voltage.group_payload).mux_0.cell3);
-                    mux_submessage->set_cell4((messages->tsaccellboard2voltage.group_payload).mux_0.cell4);
-                    mux_submessage->set_cell5((messages->tsaccellboard2voltage.group_payload).mux_0.cell5);
-                    mux_submessage->set_cell6((messages->tsaccellboard2voltage.group_payload).mux_0.cell6);
-                    break;
-                }
-                case TSACCELLBOARD2VOLTAGE_MUX_ID_1: {
-                    bms::bms_tsaccellboard2voltage_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
-                    mux_submessage->set_cell7((messages->tsaccellboard2voltage.group_payload).mux_1.cell7);
-                    mux_submessage->set_cell8((messages->tsaccellboard2voltage.group_payload).mux_1.cell8);
-                    mux_submessage->set_cell9((messages->tsaccellboard2voltage.group_payload).mux_1.cell9);
-                    mux_submessage->set_cell10((messages->tsaccellboard2voltage.group_payload).mux_1.cell10);
-                    mux_submessage->set_cell11((messages->tsaccellboard2voltage.group_payload).mux_1.cell11);
-                    mux_submessage->set_cell12((messages->tsaccellboard2voltage.group_payload).mux_1.cell12);
-                    break;
-                }
-                case TSACCELLBOARD2VOLTAGE_MUX_ID_2: {
-                    bms::bms_tsaccellboard2voltage_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
-                    mux_submessage->set_cell13((messages->tsaccellboard2voltage.group_payload).mux_2.cell13);
-                    mux_submessage->set_cell14((messages->tsaccellboard2voltage.group_payload).mux_2.cell14);
-                    mux_submessage->set_cell15((messages->tsaccellboard2voltage.group_payload).mux_2.cell15);
-                    mux_submessage->set_cell16((messages->tsaccellboard2voltage.group_payload).mux_2.cell16);
-                    mux_submessage->set_cell17((messages->tsaccellboard2voltage.group_payload).mux_2.cell17);
-                    mux_submessage->set_cell18((messages->tsaccellboard2voltage.group_payload).mux_2.cell18);
-                    break;
-                }
-                case TSACCELLBOARD2VOLTAGE_MUX_ID_3: {
-                    bms::bms_tsaccellboard2voltage_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
-                    mux_submessage->set_cell19((messages->tsaccellboard2voltage.group_payload).mux_3.cell19);
-                    mux_submessage->set_cell20((messages->tsaccellboard2voltage.group_payload).mux_3.cell20);
-                    mux_submessage->set_cell21((messages->tsaccellboard2voltage.group_payload).mux_3.cell21);
-                    mux_submessage->set_cell22((messages->tsaccellboard2voltage.group_payload).mux_3.cell22);
-                    mux_submessage->set_cell23((messages->tsaccellboard2voltage.group_payload).mux_3.cell23);
-                    mux_submessage->set_cell24((messages->tsaccellboard2voltage.group_payload).mux_3.cell24);
-                    break;
-                }
-                default: {
-                    pack->mutable_tsaccellboard2voltage()->RemoveLast();
-                    return;
-                }
-            }
-            proto_msg->set_group(messages->tsaccellboard2voltage.group);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard2voltage.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2TEMPERATUREINFO: {
-            bms::bms_tsaccellboard2temperatureinfo *proto_msg = pack->add_tsaccellboard2temperatureinfo();
-            proto_msg->set_min(messages->tsaccellboard2temperatureinfo.min);
-            proto_msg->set_max(messages->tsaccellboard2temperatureinfo.max);
-            proto_msg->set_average(messages->tsaccellboard2temperatureinfo.average);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard2temperatureinfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2TEMPERATURE: {
-            bms::bms_tsaccellboard2temperature *proto_msg = pack->add_tsaccellboard2temperature();
-            switch (messages->tsaccellboard2temperature.group) {
-                case TSACCELLBOARD2TEMPERATURE_MUX_ID_0: {
-                    bms::bms_tsaccellboard2temperature_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
-                    mux_submessage->set_cell1((messages->tsaccellboard2temperature.group_payload).mux_0.cell1);
-                    mux_submessage->set_cell2((messages->tsaccellboard2temperature.group_payload).mux_0.cell2);
-                    mux_submessage->set_cell3((messages->tsaccellboard2temperature.group_payload).mux_0.cell3);
-                    mux_submessage->set_cell4((messages->tsaccellboard2temperature.group_payload).mux_0.cell4);
-                    mux_submessage->set_cell5((messages->tsaccellboard2temperature.group_payload).mux_0.cell5);
-                    break;
-                }
-                case TSACCELLBOARD2TEMPERATURE_MUX_ID_1: {
-                    bms::bms_tsaccellboard2temperature_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
-                    mux_submessage->set_cell6((messages->tsaccellboard2temperature.group_payload).mux_1.cell6);
-                    mux_submessage->set_cell7((messages->tsaccellboard2temperature.group_payload).mux_1.cell7);
-                    mux_submessage->set_cell8((messages->tsaccellboard2temperature.group_payload).mux_1.cell8);
-                    mux_submessage->set_cell9((messages->tsaccellboard2temperature.group_payload).mux_1.cell9);
-                    mux_submessage->set_cell10((messages->tsaccellboard2temperature.group_payload).mux_1.cell10);
-                    break;
-                }
-                case TSACCELLBOARD2TEMPERATURE_MUX_ID_2: {
-                    bms::bms_tsaccellboard2temperature_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
-                    mux_submessage->set_cell11((messages->tsaccellboard2temperature.group_payload).mux_2.cell11);
-                    mux_submessage->set_cell12((messages->tsaccellboard2temperature.group_payload).mux_2.cell12);
-                    mux_submessage->set_cell13((messages->tsaccellboard2temperature.group_payload).mux_2.cell13);
-                    mux_submessage->set_cell14((messages->tsaccellboard2temperature.group_payload).mux_2.cell14);
-                    mux_submessage->set_cell15((messages->tsaccellboard2temperature.group_payload).mux_2.cell15);
-                    break;
-                }
-                case TSACCELLBOARD2TEMPERATURE_MUX_ID_3: {
-                    bms::bms_tsaccellboard2temperature_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
-                    mux_submessage->set_cell16((messages->tsaccellboard2temperature.group_payload).mux_3.cell16);
-                    mux_submessage->set_cell17((messages->tsaccellboard2temperature.group_payload).mux_3.cell17);
-                    mux_submessage->set_cell18((messages->tsaccellboard2temperature.group_payload).mux_3.cell18);
-                    mux_submessage->set_cell19((messages->tsaccellboard2temperature.group_payload).mux_3.cell19);
-                    mux_submessage->set_cell20((messages->tsaccellboard2temperature.group_payload).mux_3.cell20);
-                    break;
-                }
-                case TSACCELLBOARD2TEMPERATURE_MUX_ID_4: {
-                    bms::bms_tsaccellboard2temperature_group_mux_4 *mux_submessage = proto_msg->mutable_group_mux4();
-                    mux_submessage->set_cell21((messages->tsaccellboard2temperature.group_payload).mux_4.cell21);
-                    mux_submessage->set_cell22((messages->tsaccellboard2temperature.group_payload).mux_4.cell22);
-                    mux_submessage->set_cell23((messages->tsaccellboard2temperature.group_payload).mux_4.cell23);
-                    mux_submessage->set_cell24((messages->tsaccellboard2temperature.group_payload).mux_4.cell24);
-                    mux_submessage->set_cell25((messages->tsaccellboard2temperature.group_payload).mux_4.cell25);
-                    break;
-                }
-                case TSACCELLBOARD2TEMPERATURE_MUX_ID_5: {
-                    bms::bms_tsaccellboard2temperature_group_mux_5 *mux_submessage = proto_msg->mutable_group_mux5();
-                    mux_submessage->set_cell26((messages->tsaccellboard2temperature.group_payload).mux_5.cell26);
-                    mux_submessage->set_cell27((messages->tsaccellboard2temperature.group_payload).mux_5.cell27);
-                    mux_submessage->set_cell28((messages->tsaccellboard2temperature.group_payload).mux_5.cell28);
-                    mux_submessage->set_cell29((messages->tsaccellboard2temperature.group_payload).mux_5.cell29);
-                    mux_submessage->set_cell30((messages->tsaccellboard2temperature.group_payload).mux_5.cell30);
-                    break;
-                }
-                case TSACCELLBOARD2TEMPERATURE_MUX_ID_6: {
-                    bms::bms_tsaccellboard2temperature_group_mux_6 *mux_submessage = proto_msg->mutable_group_mux6();
-                    mux_submessage->set_cell31((messages->tsaccellboard2temperature.group_payload).mux_6.cell31);
-                    mux_submessage->set_cell32((messages->tsaccellboard2temperature.group_payload).mux_6.cell32);
-                    mux_submessage->set_cell33((messages->tsaccellboard2temperature.group_payload).mux_6.cell33);
-                    mux_submessage->set_cell34((messages->tsaccellboard2temperature.group_payload).mux_6.cell34);
-                    mux_submessage->set_cell35((messages->tsaccellboard2temperature.group_payload).mux_6.cell35);
-                    break;
-                }
-                case TSACCELLBOARD2TEMPERATURE_MUX_ID_7: {
-                    bms::bms_tsaccellboard2temperature_group_mux_7 *mux_submessage = proto_msg->mutable_group_mux7();
-                    mux_submessage->set_cell36((messages->tsaccellboard2temperature.group_payload).mux_7.cell36);
-                    mux_submessage->set_cell37((messages->tsaccellboard2temperature.group_payload).mux_7.cell37);
-                    mux_submessage->set_cell38((messages->tsaccellboard2temperature.group_payload).mux_7.cell38);
-                    mux_submessage->set_cell39((messages->tsaccellboard2temperature.group_payload).mux_7.cell39);
-                    mux_submessage->set_cell40((messages->tsaccellboard2temperature.group_payload).mux_7.cell40);
-                    break;
-                }
-                case TSACCELLBOARD2TEMPERATURE_MUX_ID_8: {
-                    bms::bms_tsaccellboard2temperature_group_mux_8 *mux_submessage = proto_msg->mutable_group_mux8();
-                    mux_submessage->set_cell41((messages->tsaccellboard2temperature.group_payload).mux_8.cell41);
-                    mux_submessage->set_cell42((messages->tsaccellboard2temperature.group_payload).mux_8.cell42);
-                    mux_submessage->set_cell43((messages->tsaccellboard2temperature.group_payload).mux_8.cell43);
-                    mux_submessage->set_cell44((messages->tsaccellboard2temperature.group_payload).mux_8.cell44);
-                    mux_submessage->set_cell45((messages->tsaccellboard2temperature.group_payload).mux_8.cell45);
-                    break;
-                }
-                case TSACCELLBOARD2TEMPERATURE_MUX_ID_9: {
-                    bms::bms_tsaccellboard2temperature_group_mux_9 *mux_submessage = proto_msg->mutable_group_mux9();
-                    mux_submessage->set_cell46((messages->tsaccellboard2temperature.group_payload).mux_9.cell46);
-                    mux_submessage->set_cell47((messages->tsaccellboard2temperature.group_payload).mux_9.cell47);
-                    mux_submessage->set_cell48((messages->tsaccellboard2temperature.group_payload).mux_9.cell48);
-                    break;
-                }
-                default: {
-                    pack->mutable_tsaccellboard2temperature()->RemoveLast();
-                    return;
-                }
-            }
-            proto_msg->set_group(messages->tsaccellboard2temperature.group);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard2temperature.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2VOLTAGEINFO: {
-            bms::bms_tsaccellboard2voltageinfo *proto_msg = pack->add_tsaccellboard2voltageinfo();
-            proto_msg->set_total(messages->tsaccellboard2voltageinfo.total);
-            proto_msg->set_average(messages->tsaccellboard2voltageinfo.average);
-            proto_msg->set_min(messages->tsaccellboard2voltageinfo.min);
-            proto_msg->set_max(messages->tsaccellboard2voltageinfo.max);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard2voltageinfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASH: {
-            bms::bms_tsaccellboard3flash *proto_msg = pack->add_tsaccellboard3flash();
-            proto_msg->set_mainboardtx(messages->tsaccellboard3flash.mainboardtx);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard3flash.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3VERSION: {
-            bms::bms_tsaccellboard3version *proto_msg = pack->add_tsaccellboard3version();
-            proto_msg->set_major(messages->tsaccellboard3version.major);
-            proto_msg->set_minor(messages->tsaccellboard3version.minor);
-            proto_msg->set_patch(messages->tsaccellboard3version.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard3version.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3VERSIONINFO: {
-            bms::bms_tsaccellboard3versioninfo *proto_msg = pack->add_tsaccellboard3versioninfo();
-            proto_msg->set_buildtime(messages->tsaccellboard3versioninfo.buildtime);
-            proto_msg->set_commithash(messages->tsaccellboard3versioninfo.commithash);
-            proto_msg->set_dirty(messages->tsaccellboard3versioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard3versioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3LIBCANVERSION: {
-            bms::bms_tsaccellboard3libcanversion *proto_msg = pack->add_tsaccellboard3libcanversion();
-            proto_msg->set_major(messages->tsaccellboard3libcanversion.major);
-            proto_msg->set_minor(messages->tsaccellboard3libcanversion.minor);
-            proto_msg->set_patch(messages->tsaccellboard3libcanversion.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard3libcanversion.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3LIBCANVERSIONINFO: {
-            bms::bms_tsaccellboard3libcanversioninfo *proto_msg = pack->add_tsaccellboard3libcanversioninfo();
-            proto_msg->set_generationtime(messages->tsaccellboard3libcanversioninfo.generationtime);
-            proto_msg->set_commithash(messages->tsaccellboard3libcanversioninfo.commithash);
-            proto_msg->set_dirty(messages->tsaccellboard3libcanversioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard3libcanversioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3BALANCINGTEMPERATURE: {
-            bms::bms_tsaccellboard3balancingtemperature *proto_msg = pack->add_tsaccellboard3balancingtemperature();
-            proto_msg->set_dischargeresistor1(messages->tsaccellboard3balancingtemperature.dischargeresistor1);
-            proto_msg->set_dischargeresistor2(messages->tsaccellboard3balancingtemperature.dischargeresistor2);
-            proto_msg->set_dischargeresistor3(messages->tsaccellboard3balancingtemperature.dischargeresistor3);
-            proto_msg->set_dischargeresistor4(messages->tsaccellboard3balancingtemperature.dischargeresistor4);
-            proto_msg->set_dischargeresistor5(messages->tsaccellboard3balancingtemperature.dischargeresistor5);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard3balancingtemperature.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3BALANCING: {
-            bms::bms_tsaccellboard3balancing *proto_msg = pack->add_tsaccellboard3balancing();
-            proto_msg->set_cell1(messages->tsaccellboard3balancing.cell1);
-            proto_msg->set_cell2(messages->tsaccellboard3balancing.cell2);
-            proto_msg->set_cell3(messages->tsaccellboard3balancing.cell3);
-            proto_msg->set_cell4(messages->tsaccellboard3balancing.cell4);
-            proto_msg->set_cell5(messages->tsaccellboard3balancing.cell5);
-            proto_msg->set_cell6(messages->tsaccellboard3balancing.cell6);
-            proto_msg->set_cell7(messages->tsaccellboard3balancing.cell7);
-            proto_msg->set_cell8(messages->tsaccellboard3balancing.cell8);
-            proto_msg->set_cell9(messages->tsaccellboard3balancing.cell9);
-            proto_msg->set_cell10(messages->tsaccellboard3balancing.cell10);
-            proto_msg->set_cell11(messages->tsaccellboard3balancing.cell11);
-            proto_msg->set_cell12(messages->tsaccellboard3balancing.cell12);
-            proto_msg->set_cell13(messages->tsaccellboard3balancing.cell13);
-            proto_msg->set_cell14(messages->tsaccellboard3balancing.cell14);
-            proto_msg->set_cell15(messages->tsaccellboard3balancing.cell15);
-            proto_msg->set_cell16(messages->tsaccellboard3balancing.cell16);
-            proto_msg->set_cell17(messages->tsaccellboard3balancing.cell17);
-            proto_msg->set_cell18(messages->tsaccellboard3balancing.cell18);
-            proto_msg->set_cell19(messages->tsaccellboard3balancing.cell19);
-            proto_msg->set_cell20(messages->tsaccellboard3balancing.cell20);
-            proto_msg->set_cell21(messages->tsaccellboard3balancing.cell21);
-            proto_msg->set_cell22(messages->tsaccellboard3balancing.cell22);
-            proto_msg->set_cell23(messages->tsaccellboard3balancing.cell23);
-            proto_msg->set_cell24(messages->tsaccellboard3balancing.cell24);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard3balancing.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3ERROR: {
-            bms::bms_tsaccellboard3error *proto_msg = pack->add_tsaccellboard3error();
-            proto_msg->set_post(messages->tsaccellboard3error.post);
-            proto_msg->set_cellundervoltage(messages->tsaccellboard3error.cellundervoltage);
-            proto_msg->set_cellovervoltage(messages->tsaccellboard3error.cellovervoltage);
-            proto_msg->set_cellundertemperature(messages->tsaccellboard3error.cellundertemperature);
-            proto_msg->set_cellovertemperature(messages->tsaccellboard3error.cellovertemperature);
-            proto_msg->set_dischargeresistorundertemperature(messages->tsaccellboard3error.dischargeresistorundertemperature);
-            proto_msg->set_dischargeresistorovertemperature(messages->tsaccellboard3error.dischargeresistorovertemperature);
-            proto_msg->set_cancommunication(messages->tsaccellboard3error.cancommunication);
-            proto_msg->set_flash(messages->tsaccellboard3error.flash);
-            proto_msg->set_bmsmonitorcommunication(messages->tsaccellboard3error.bmsmonitorcommunication);
-            proto_msg->set_openwire1(messages->tsaccellboard3error.openwire1);
-            proto_msg->set_openwire2(messages->tsaccellboard3error.openwire2);
-            proto_msg->set_openwire3(messages->tsaccellboard3error.openwire3);
-            proto_msg->set_openwire4(messages->tsaccellboard3error.openwire4);
-            proto_msg->set_openwire5(messages->tsaccellboard3error.openwire5);
-            proto_msg->set_openwire6(messages->tsaccellboard3error.openwire6);
-            proto_msg->set_openwire7(messages->tsaccellboard3error.openwire7);
-            proto_msg->set_openwire8(messages->tsaccellboard3error.openwire8);
-            proto_msg->set_openwire9(messages->tsaccellboard3error.openwire9);
-            proto_msg->set_openwire10(messages->tsaccellboard3error.openwire10);
-            proto_msg->set_openwire11(messages->tsaccellboard3error.openwire11);
-            proto_msg->set_openwire12(messages->tsaccellboard3error.openwire12);
-            proto_msg->set_openwire13(messages->tsaccellboard3error.openwire13);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard3error.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3FSM: {
-            bms::bms_tsaccellboard3fsm *proto_msg = pack->add_tsaccellboard3fsm();
-            proto_msg->set_status((bms::bms_tsaccellboard3fsm_status)messages->tsaccellboard3fsm.status);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard3fsm.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3VOLTAGE: {
-            bms::bms_tsaccellboard3voltage *proto_msg = pack->add_tsaccellboard3voltage();
-            switch (messages->tsaccellboard3voltage.group) {
-                case TSACCELLBOARD3VOLTAGE_MUX_ID_0: {
-                    bms::bms_tsaccellboard3voltage_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
-                    mux_submessage->set_cell1((messages->tsaccellboard3voltage.group_payload).mux_0.cell1);
-                    mux_submessage->set_cell2((messages->tsaccellboard3voltage.group_payload).mux_0.cell2);
-                    mux_submessage->set_cell3((messages->tsaccellboard3voltage.group_payload).mux_0.cell3);
-                    mux_submessage->set_cell4((messages->tsaccellboard3voltage.group_payload).mux_0.cell4);
-                    mux_submessage->set_cell5((messages->tsaccellboard3voltage.group_payload).mux_0.cell5);
-                    mux_submessage->set_cell6((messages->tsaccellboard3voltage.group_payload).mux_0.cell6);
-                    break;
-                }
-                case TSACCELLBOARD3VOLTAGE_MUX_ID_1: {
-                    bms::bms_tsaccellboard3voltage_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
-                    mux_submessage->set_cell7((messages->tsaccellboard3voltage.group_payload).mux_1.cell7);
-                    mux_submessage->set_cell8((messages->tsaccellboard3voltage.group_payload).mux_1.cell8);
-                    mux_submessage->set_cell9((messages->tsaccellboard3voltage.group_payload).mux_1.cell9);
-                    mux_submessage->set_cell10((messages->tsaccellboard3voltage.group_payload).mux_1.cell10);
-                    mux_submessage->set_cell11((messages->tsaccellboard3voltage.group_payload).mux_1.cell11);
-                    mux_submessage->set_cell12((messages->tsaccellboard3voltage.group_payload).mux_1.cell12);
-                    break;
-                }
-                case TSACCELLBOARD3VOLTAGE_MUX_ID_2: {
-                    bms::bms_tsaccellboard3voltage_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
-                    mux_submessage->set_cell13((messages->tsaccellboard3voltage.group_payload).mux_2.cell13);
-                    mux_submessage->set_cell14((messages->tsaccellboard3voltage.group_payload).mux_2.cell14);
-                    mux_submessage->set_cell15((messages->tsaccellboard3voltage.group_payload).mux_2.cell15);
-                    mux_submessage->set_cell16((messages->tsaccellboard3voltage.group_payload).mux_2.cell16);
-                    mux_submessage->set_cell17((messages->tsaccellboard3voltage.group_payload).mux_2.cell17);
-                    mux_submessage->set_cell18((messages->tsaccellboard3voltage.group_payload).mux_2.cell18);
-                    break;
-                }
-                case TSACCELLBOARD3VOLTAGE_MUX_ID_3: {
-                    bms::bms_tsaccellboard3voltage_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
-                    mux_submessage->set_cell19((messages->tsaccellboard3voltage.group_payload).mux_3.cell19);
-                    mux_submessage->set_cell20((messages->tsaccellboard3voltage.group_payload).mux_3.cell20);
-                    mux_submessage->set_cell21((messages->tsaccellboard3voltage.group_payload).mux_3.cell21);
-                    mux_submessage->set_cell22((messages->tsaccellboard3voltage.group_payload).mux_3.cell22);
-                    mux_submessage->set_cell23((messages->tsaccellboard3voltage.group_payload).mux_3.cell23);
-                    mux_submessage->set_cell24((messages->tsaccellboard3voltage.group_payload).mux_3.cell24);
-                    break;
-                }
-                default: {
-                    pack->mutable_tsaccellboard3voltage()->RemoveLast();
-                    return;
-                }
-            }
-            proto_msg->set_group(messages->tsaccellboard3voltage.group);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard3voltage.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3TEMPERATUREINFO: {
-            bms::bms_tsaccellboard3temperatureinfo *proto_msg = pack->add_tsaccellboard3temperatureinfo();
-            proto_msg->set_min(messages->tsaccellboard3temperatureinfo.min);
-            proto_msg->set_max(messages->tsaccellboard3temperatureinfo.max);
-            proto_msg->set_average(messages->tsaccellboard3temperatureinfo.average);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard3temperatureinfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3TEMPERATURE: {
-            bms::bms_tsaccellboard3temperature *proto_msg = pack->add_tsaccellboard3temperature();
-            switch (messages->tsaccellboard3temperature.group) {
-                case TSACCELLBOARD3TEMPERATURE_MUX_ID_0: {
-                    bms::bms_tsaccellboard3temperature_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
-                    mux_submessage->set_cell1((messages->tsaccellboard3temperature.group_payload).mux_0.cell1);
-                    mux_submessage->set_cell2((messages->tsaccellboard3temperature.group_payload).mux_0.cell2);
-                    mux_submessage->set_cell3((messages->tsaccellboard3temperature.group_payload).mux_0.cell3);
-                    mux_submessage->set_cell4((messages->tsaccellboard3temperature.group_payload).mux_0.cell4);
-                    mux_submessage->set_cell5((messages->tsaccellboard3temperature.group_payload).mux_0.cell5);
-                    break;
-                }
-                case TSACCELLBOARD3TEMPERATURE_MUX_ID_1: {
-                    bms::bms_tsaccellboard3temperature_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
-                    mux_submessage->set_cell6((messages->tsaccellboard3temperature.group_payload).mux_1.cell6);
-                    mux_submessage->set_cell7((messages->tsaccellboard3temperature.group_payload).mux_1.cell7);
-                    mux_submessage->set_cell8((messages->tsaccellboard3temperature.group_payload).mux_1.cell8);
-                    mux_submessage->set_cell9((messages->tsaccellboard3temperature.group_payload).mux_1.cell9);
-                    mux_submessage->set_cell10((messages->tsaccellboard3temperature.group_payload).mux_1.cell10);
-                    break;
-                }
-                case TSACCELLBOARD3TEMPERATURE_MUX_ID_2: {
-                    bms::bms_tsaccellboard3temperature_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
-                    mux_submessage->set_cell11((messages->tsaccellboard3temperature.group_payload).mux_2.cell11);
-                    mux_submessage->set_cell12((messages->tsaccellboard3temperature.group_payload).mux_2.cell12);
-                    mux_submessage->set_cell13((messages->tsaccellboard3temperature.group_payload).mux_2.cell13);
-                    mux_submessage->set_cell14((messages->tsaccellboard3temperature.group_payload).mux_2.cell14);
-                    mux_submessage->set_cell15((messages->tsaccellboard3temperature.group_payload).mux_2.cell15);
-                    break;
-                }
-                case TSACCELLBOARD3TEMPERATURE_MUX_ID_3: {
-                    bms::bms_tsaccellboard3temperature_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
-                    mux_submessage->set_cell16((messages->tsaccellboard3temperature.group_payload).mux_3.cell16);
-                    mux_submessage->set_cell17((messages->tsaccellboard3temperature.group_payload).mux_3.cell17);
-                    mux_submessage->set_cell18((messages->tsaccellboard3temperature.group_payload).mux_3.cell18);
-                    mux_submessage->set_cell19((messages->tsaccellboard3temperature.group_payload).mux_3.cell19);
-                    mux_submessage->set_cell20((messages->tsaccellboard3temperature.group_payload).mux_3.cell20);
-                    break;
-                }
-                case TSACCELLBOARD3TEMPERATURE_MUX_ID_4: {
-                    bms::bms_tsaccellboard3temperature_group_mux_4 *mux_submessage = proto_msg->mutable_group_mux4();
-                    mux_submessage->set_cell21((messages->tsaccellboard3temperature.group_payload).mux_4.cell21);
-                    mux_submessage->set_cell22((messages->tsaccellboard3temperature.group_payload).mux_4.cell22);
-                    mux_submessage->set_cell23((messages->tsaccellboard3temperature.group_payload).mux_4.cell23);
-                    mux_submessage->set_cell24((messages->tsaccellboard3temperature.group_payload).mux_4.cell24);
-                    mux_submessage->set_cell25((messages->tsaccellboard3temperature.group_payload).mux_4.cell25);
-                    break;
-                }
-                case TSACCELLBOARD3TEMPERATURE_MUX_ID_5: {
-                    bms::bms_tsaccellboard3temperature_group_mux_5 *mux_submessage = proto_msg->mutable_group_mux5();
-                    mux_submessage->set_cell26((messages->tsaccellboard3temperature.group_payload).mux_5.cell26);
-                    mux_submessage->set_cell27((messages->tsaccellboard3temperature.group_payload).mux_5.cell27);
-                    mux_submessage->set_cell28((messages->tsaccellboard3temperature.group_payload).mux_5.cell28);
-                    mux_submessage->set_cell29((messages->tsaccellboard3temperature.group_payload).mux_5.cell29);
-                    mux_submessage->set_cell30((messages->tsaccellboard3temperature.group_payload).mux_5.cell30);
-                    break;
-                }
-                case TSACCELLBOARD3TEMPERATURE_MUX_ID_6: {
-                    bms::bms_tsaccellboard3temperature_group_mux_6 *mux_submessage = proto_msg->mutable_group_mux6();
-                    mux_submessage->set_cell31((messages->tsaccellboard3temperature.group_payload).mux_6.cell31);
-                    mux_submessage->set_cell32((messages->tsaccellboard3temperature.group_payload).mux_6.cell32);
-                    mux_submessage->set_cell33((messages->tsaccellboard3temperature.group_payload).mux_6.cell33);
-                    mux_submessage->set_cell34((messages->tsaccellboard3temperature.group_payload).mux_6.cell34);
-                    mux_submessage->set_cell35((messages->tsaccellboard3temperature.group_payload).mux_6.cell35);
-                    break;
-                }
-                case TSACCELLBOARD3TEMPERATURE_MUX_ID_7: {
-                    bms::bms_tsaccellboard3temperature_group_mux_7 *mux_submessage = proto_msg->mutable_group_mux7();
-                    mux_submessage->set_cell36((messages->tsaccellboard3temperature.group_payload).mux_7.cell36);
-                    mux_submessage->set_cell37((messages->tsaccellboard3temperature.group_payload).mux_7.cell37);
-                    mux_submessage->set_cell38((messages->tsaccellboard3temperature.group_payload).mux_7.cell38);
-                    mux_submessage->set_cell39((messages->tsaccellboard3temperature.group_payload).mux_7.cell39);
-                    mux_submessage->set_cell40((messages->tsaccellboard3temperature.group_payload).mux_7.cell40);
-                    break;
-                }
-                case TSACCELLBOARD3TEMPERATURE_MUX_ID_8: {
-                    bms::bms_tsaccellboard3temperature_group_mux_8 *mux_submessage = proto_msg->mutable_group_mux8();
-                    mux_submessage->set_cell41((messages->tsaccellboard3temperature.group_payload).mux_8.cell41);
-                    mux_submessage->set_cell42((messages->tsaccellboard3temperature.group_payload).mux_8.cell42);
-                    mux_submessage->set_cell43((messages->tsaccellboard3temperature.group_payload).mux_8.cell43);
-                    mux_submessage->set_cell44((messages->tsaccellboard3temperature.group_payload).mux_8.cell44);
-                    mux_submessage->set_cell45((messages->tsaccellboard3temperature.group_payload).mux_8.cell45);
-                    break;
-                }
-                case TSACCELLBOARD3TEMPERATURE_MUX_ID_9: {
-                    bms::bms_tsaccellboard3temperature_group_mux_9 *mux_submessage = proto_msg->mutable_group_mux9();
-                    mux_submessage->set_cell46((messages->tsaccellboard3temperature.group_payload).mux_9.cell46);
-                    mux_submessage->set_cell47((messages->tsaccellboard3temperature.group_payload).mux_9.cell47);
-                    mux_submessage->set_cell48((messages->tsaccellboard3temperature.group_payload).mux_9.cell48);
-                    break;
-                }
-                default: {
-                    pack->mutable_tsaccellboard3temperature()->RemoveLast();
-                    return;
-                }
-            }
-            proto_msg->set_group(messages->tsaccellboard3temperature.group);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard3temperature.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3VOLTAGEINFO: {
-            bms::bms_tsaccellboard3voltageinfo *proto_msg = pack->add_tsaccellboard3voltageinfo();
-            proto_msg->set_total(messages->tsaccellboard3voltageinfo.total);
-            proto_msg->set_average(messages->tsaccellboard3voltageinfo.average);
-            proto_msg->set_min(messages->tsaccellboard3voltageinfo.min);
-            proto_msg->set_max(messages->tsaccellboard3voltageinfo.max);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard3voltageinfo.timestamp);
+            proto_msg->set_inner_timestamp(messages->tsaccellboard5voltageinfo.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
@@ -1647,6 +690,325 @@ void bms_proto_interface_serialize_from_id(CanBmsMessageFrameId id, bms::Pack *p
 #endif // LIBCAN_TIMESTAMP
             break;
         }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASH: {
+            bms::bms_tsaccellboard1flash *proto_msg = pack->add_tsaccellboard1flash();
+            proto_msg->set_mainboardtx(messages->tsaccellboard1flash.mainboardtx);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard1flash.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1VERSION: {
+            bms::bms_tsaccellboard1version *proto_msg = pack->add_tsaccellboard1version();
+            proto_msg->set_major(messages->tsaccellboard1version.major);
+            proto_msg->set_minor(messages->tsaccellboard1version.minor);
+            proto_msg->set_patch(messages->tsaccellboard1version.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard1version.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1VERSIONINFO: {
+            bms::bms_tsaccellboard1versioninfo *proto_msg = pack->add_tsaccellboard1versioninfo();
+            proto_msg->set_buildtime(messages->tsaccellboard1versioninfo.buildtime);
+            proto_msg->set_commithash(messages->tsaccellboard1versioninfo.commithash);
+            proto_msg->set_dirty(messages->tsaccellboard1versioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard1versioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1LIBCANVERSION: {
+            bms::bms_tsaccellboard1libcanversion *proto_msg = pack->add_tsaccellboard1libcanversion();
+            proto_msg->set_major(messages->tsaccellboard1libcanversion.major);
+            proto_msg->set_minor(messages->tsaccellboard1libcanversion.minor);
+            proto_msg->set_patch(messages->tsaccellboard1libcanversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard1libcanversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1LIBCANVERSIONINFO: {
+            bms::bms_tsaccellboard1libcanversioninfo *proto_msg = pack->add_tsaccellboard1libcanversioninfo();
+            proto_msg->set_generationtime(messages->tsaccellboard1libcanversioninfo.generationtime);
+            proto_msg->set_commithash(messages->tsaccellboard1libcanversioninfo.commithash);
+            proto_msg->set_dirty(messages->tsaccellboard1libcanversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard1libcanversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1BALANCINGTEMPERATURE: {
+            bms::bms_tsaccellboard1balancingtemperature *proto_msg = pack->add_tsaccellboard1balancingtemperature();
+            proto_msg->set_dischargeresistor1(messages->tsaccellboard1balancingtemperature.dischargeresistor1);
+            proto_msg->set_dischargeresistor2(messages->tsaccellboard1balancingtemperature.dischargeresistor2);
+            proto_msg->set_dischargeresistor3(messages->tsaccellboard1balancingtemperature.dischargeresistor3);
+            proto_msg->set_dischargeresistor4(messages->tsaccellboard1balancingtemperature.dischargeresistor4);
+            proto_msg->set_dischargeresistor5(messages->tsaccellboard1balancingtemperature.dischargeresistor5);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard1balancingtemperature.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1BALANCING: {
+            bms::bms_tsaccellboard1balancing *proto_msg = pack->add_tsaccellboard1balancing();
+            proto_msg->set_cell1(messages->tsaccellboard1balancing.cell1);
+            proto_msg->set_cell2(messages->tsaccellboard1balancing.cell2);
+            proto_msg->set_cell3(messages->tsaccellboard1balancing.cell3);
+            proto_msg->set_cell4(messages->tsaccellboard1balancing.cell4);
+            proto_msg->set_cell5(messages->tsaccellboard1balancing.cell5);
+            proto_msg->set_cell6(messages->tsaccellboard1balancing.cell6);
+            proto_msg->set_cell7(messages->tsaccellboard1balancing.cell7);
+            proto_msg->set_cell8(messages->tsaccellboard1balancing.cell8);
+            proto_msg->set_cell9(messages->tsaccellboard1balancing.cell9);
+            proto_msg->set_cell10(messages->tsaccellboard1balancing.cell10);
+            proto_msg->set_cell11(messages->tsaccellboard1balancing.cell11);
+            proto_msg->set_cell12(messages->tsaccellboard1balancing.cell12);
+            proto_msg->set_cell13(messages->tsaccellboard1balancing.cell13);
+            proto_msg->set_cell14(messages->tsaccellboard1balancing.cell14);
+            proto_msg->set_cell15(messages->tsaccellboard1balancing.cell15);
+            proto_msg->set_cell16(messages->tsaccellboard1balancing.cell16);
+            proto_msg->set_cell17(messages->tsaccellboard1balancing.cell17);
+            proto_msg->set_cell18(messages->tsaccellboard1balancing.cell18);
+            proto_msg->set_cell19(messages->tsaccellboard1balancing.cell19);
+            proto_msg->set_cell20(messages->tsaccellboard1balancing.cell20);
+            proto_msg->set_cell21(messages->tsaccellboard1balancing.cell21);
+            proto_msg->set_cell22(messages->tsaccellboard1balancing.cell22);
+            proto_msg->set_cell23(messages->tsaccellboard1balancing.cell23);
+            proto_msg->set_cell24(messages->tsaccellboard1balancing.cell24);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard1balancing.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1ERROR: {
+            bms::bms_tsaccellboard1error *proto_msg = pack->add_tsaccellboard1error();
+            proto_msg->set_post(messages->tsaccellboard1error.post);
+            proto_msg->set_cellundervoltage(messages->tsaccellboard1error.cellundervoltage);
+            proto_msg->set_cellovervoltage(messages->tsaccellboard1error.cellovervoltage);
+            proto_msg->set_cellundertemperature(messages->tsaccellboard1error.cellundertemperature);
+            proto_msg->set_cellovertemperature(messages->tsaccellboard1error.cellovertemperature);
+            proto_msg->set_dischargeresistorundertemperature(messages->tsaccellboard1error.dischargeresistorundertemperature);
+            proto_msg->set_dischargeresistorovertemperature(messages->tsaccellboard1error.dischargeresistorovertemperature);
+            proto_msg->set_cancommunication(messages->tsaccellboard1error.cancommunication);
+            proto_msg->set_flash(messages->tsaccellboard1error.flash);
+            proto_msg->set_bmsmonitorcommunication(messages->tsaccellboard1error.bmsmonitorcommunication);
+            proto_msg->set_openwire1(messages->tsaccellboard1error.openwire1);
+            proto_msg->set_openwire2(messages->tsaccellboard1error.openwire2);
+            proto_msg->set_openwire3(messages->tsaccellboard1error.openwire3);
+            proto_msg->set_openwire4(messages->tsaccellboard1error.openwire4);
+            proto_msg->set_openwire5(messages->tsaccellboard1error.openwire5);
+            proto_msg->set_openwire6(messages->tsaccellboard1error.openwire6);
+            proto_msg->set_openwire7(messages->tsaccellboard1error.openwire7);
+            proto_msg->set_openwire8(messages->tsaccellboard1error.openwire8);
+            proto_msg->set_openwire9(messages->tsaccellboard1error.openwire9);
+            proto_msg->set_openwire10(messages->tsaccellboard1error.openwire10);
+            proto_msg->set_openwire11(messages->tsaccellboard1error.openwire11);
+            proto_msg->set_openwire12(messages->tsaccellboard1error.openwire12);
+            proto_msg->set_openwire13(messages->tsaccellboard1error.openwire13);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard1error.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1FSM: {
+            bms::bms_tsaccellboard1fsm *proto_msg = pack->add_tsaccellboard1fsm();
+            proto_msg->set_status((bms::bms_tsaccellboard1fsm_status)messages->tsaccellboard1fsm.status);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard1fsm.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1VOLTAGE: {
+            bms::bms_tsaccellboard1voltage *proto_msg = pack->add_tsaccellboard1voltage();
+            switch (messages->tsaccellboard1voltage.group) {
+                case TSACCELLBOARD1VOLTAGE_MUX_ID_0: {
+                    bms::bms_tsaccellboard1voltage_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
+                    mux_submessage->set_cell1((messages->tsaccellboard1voltage.group_payload).mux_0.cell1);
+                    mux_submessage->set_cell2((messages->tsaccellboard1voltage.group_payload).mux_0.cell2);
+                    mux_submessage->set_cell3((messages->tsaccellboard1voltage.group_payload).mux_0.cell3);
+                    mux_submessage->set_cell4((messages->tsaccellboard1voltage.group_payload).mux_0.cell4);
+                    mux_submessage->set_cell5((messages->tsaccellboard1voltage.group_payload).mux_0.cell5);
+                    mux_submessage->set_cell6((messages->tsaccellboard1voltage.group_payload).mux_0.cell6);
+                    break;
+                }
+                case TSACCELLBOARD1VOLTAGE_MUX_ID_1: {
+                    bms::bms_tsaccellboard1voltage_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
+                    mux_submessage->set_cell7((messages->tsaccellboard1voltage.group_payload).mux_1.cell7);
+                    mux_submessage->set_cell8((messages->tsaccellboard1voltage.group_payload).mux_1.cell8);
+                    mux_submessage->set_cell9((messages->tsaccellboard1voltage.group_payload).mux_1.cell9);
+                    mux_submessage->set_cell10((messages->tsaccellboard1voltage.group_payload).mux_1.cell10);
+                    mux_submessage->set_cell11((messages->tsaccellboard1voltage.group_payload).mux_1.cell11);
+                    mux_submessage->set_cell12((messages->tsaccellboard1voltage.group_payload).mux_1.cell12);
+                    break;
+                }
+                case TSACCELLBOARD1VOLTAGE_MUX_ID_2: {
+                    bms::bms_tsaccellboard1voltage_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
+                    mux_submessage->set_cell13((messages->tsaccellboard1voltage.group_payload).mux_2.cell13);
+                    mux_submessage->set_cell14((messages->tsaccellboard1voltage.group_payload).mux_2.cell14);
+                    mux_submessage->set_cell15((messages->tsaccellboard1voltage.group_payload).mux_2.cell15);
+                    mux_submessage->set_cell16((messages->tsaccellboard1voltage.group_payload).mux_2.cell16);
+                    mux_submessage->set_cell17((messages->tsaccellboard1voltage.group_payload).mux_2.cell17);
+                    mux_submessage->set_cell18((messages->tsaccellboard1voltage.group_payload).mux_2.cell18);
+                    break;
+                }
+                case TSACCELLBOARD1VOLTAGE_MUX_ID_3: {
+                    bms::bms_tsaccellboard1voltage_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
+                    mux_submessage->set_cell19((messages->tsaccellboard1voltage.group_payload).mux_3.cell19);
+                    mux_submessage->set_cell20((messages->tsaccellboard1voltage.group_payload).mux_3.cell20);
+                    mux_submessage->set_cell21((messages->tsaccellboard1voltage.group_payload).mux_3.cell21);
+                    mux_submessage->set_cell22((messages->tsaccellboard1voltage.group_payload).mux_3.cell22);
+                    mux_submessage->set_cell23((messages->tsaccellboard1voltage.group_payload).mux_3.cell23);
+                    mux_submessage->set_cell24((messages->tsaccellboard1voltage.group_payload).mux_3.cell24);
+                    break;
+                }
+                default: {
+                    pack->mutable_tsaccellboard1voltage()->RemoveLast();
+                    return;
+                }
+            }
+            proto_msg->set_group(messages->tsaccellboard1voltage.group);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard1voltage.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1TEMPERATUREINFO: {
+            bms::bms_tsaccellboard1temperatureinfo *proto_msg = pack->add_tsaccellboard1temperatureinfo();
+            proto_msg->set_min(messages->tsaccellboard1temperatureinfo.min);
+            proto_msg->set_max(messages->tsaccellboard1temperatureinfo.max);
+            proto_msg->set_average(messages->tsaccellboard1temperatureinfo.average);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard1temperatureinfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1TEMPERATURE: {
+            bms::bms_tsaccellboard1temperature *proto_msg = pack->add_tsaccellboard1temperature();
+            switch (messages->tsaccellboard1temperature.group) {
+                case TSACCELLBOARD1TEMPERATURE_MUX_ID_0: {
+                    bms::bms_tsaccellboard1temperature_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
+                    mux_submessage->set_cell1((messages->tsaccellboard1temperature.group_payload).mux_0.cell1);
+                    mux_submessage->set_cell2((messages->tsaccellboard1temperature.group_payload).mux_0.cell2);
+                    mux_submessage->set_cell3((messages->tsaccellboard1temperature.group_payload).mux_0.cell3);
+                    mux_submessage->set_cell4((messages->tsaccellboard1temperature.group_payload).mux_0.cell4);
+                    mux_submessage->set_cell5((messages->tsaccellboard1temperature.group_payload).mux_0.cell5);
+                    break;
+                }
+                case TSACCELLBOARD1TEMPERATURE_MUX_ID_1: {
+                    bms::bms_tsaccellboard1temperature_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
+                    mux_submessage->set_cell6((messages->tsaccellboard1temperature.group_payload).mux_1.cell6);
+                    mux_submessage->set_cell7((messages->tsaccellboard1temperature.group_payload).mux_1.cell7);
+                    mux_submessage->set_cell8((messages->tsaccellboard1temperature.group_payload).mux_1.cell8);
+                    mux_submessage->set_cell9((messages->tsaccellboard1temperature.group_payload).mux_1.cell9);
+                    mux_submessage->set_cell10((messages->tsaccellboard1temperature.group_payload).mux_1.cell10);
+                    break;
+                }
+                case TSACCELLBOARD1TEMPERATURE_MUX_ID_2: {
+                    bms::bms_tsaccellboard1temperature_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
+                    mux_submessage->set_cell11((messages->tsaccellboard1temperature.group_payload).mux_2.cell11);
+                    mux_submessage->set_cell12((messages->tsaccellboard1temperature.group_payload).mux_2.cell12);
+                    mux_submessage->set_cell13((messages->tsaccellboard1temperature.group_payload).mux_2.cell13);
+                    mux_submessage->set_cell14((messages->tsaccellboard1temperature.group_payload).mux_2.cell14);
+                    mux_submessage->set_cell15((messages->tsaccellboard1temperature.group_payload).mux_2.cell15);
+                    break;
+                }
+                case TSACCELLBOARD1TEMPERATURE_MUX_ID_3: {
+                    bms::bms_tsaccellboard1temperature_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
+                    mux_submessage->set_cell16((messages->tsaccellboard1temperature.group_payload).mux_3.cell16);
+                    mux_submessage->set_cell17((messages->tsaccellboard1temperature.group_payload).mux_3.cell17);
+                    mux_submessage->set_cell18((messages->tsaccellboard1temperature.group_payload).mux_3.cell18);
+                    mux_submessage->set_cell19((messages->tsaccellboard1temperature.group_payload).mux_3.cell19);
+                    mux_submessage->set_cell20((messages->tsaccellboard1temperature.group_payload).mux_3.cell20);
+                    break;
+                }
+                case TSACCELLBOARD1TEMPERATURE_MUX_ID_4: {
+                    bms::bms_tsaccellboard1temperature_group_mux_4 *mux_submessage = proto_msg->mutable_group_mux4();
+                    mux_submessage->set_cell21((messages->tsaccellboard1temperature.group_payload).mux_4.cell21);
+                    mux_submessage->set_cell22((messages->tsaccellboard1temperature.group_payload).mux_4.cell22);
+                    mux_submessage->set_cell23((messages->tsaccellboard1temperature.group_payload).mux_4.cell23);
+                    mux_submessage->set_cell24((messages->tsaccellboard1temperature.group_payload).mux_4.cell24);
+                    mux_submessage->set_cell25((messages->tsaccellboard1temperature.group_payload).mux_4.cell25);
+                    break;
+                }
+                case TSACCELLBOARD1TEMPERATURE_MUX_ID_5: {
+                    bms::bms_tsaccellboard1temperature_group_mux_5 *mux_submessage = proto_msg->mutable_group_mux5();
+                    mux_submessage->set_cell26((messages->tsaccellboard1temperature.group_payload).mux_5.cell26);
+                    mux_submessage->set_cell27((messages->tsaccellboard1temperature.group_payload).mux_5.cell27);
+                    mux_submessage->set_cell28((messages->tsaccellboard1temperature.group_payload).mux_5.cell28);
+                    mux_submessage->set_cell29((messages->tsaccellboard1temperature.group_payload).mux_5.cell29);
+                    mux_submessage->set_cell30((messages->tsaccellboard1temperature.group_payload).mux_5.cell30);
+                    break;
+                }
+                case TSACCELLBOARD1TEMPERATURE_MUX_ID_6: {
+                    bms::bms_tsaccellboard1temperature_group_mux_6 *mux_submessage = proto_msg->mutable_group_mux6();
+                    mux_submessage->set_cell31((messages->tsaccellboard1temperature.group_payload).mux_6.cell31);
+                    mux_submessage->set_cell32((messages->tsaccellboard1temperature.group_payload).mux_6.cell32);
+                    mux_submessage->set_cell33((messages->tsaccellboard1temperature.group_payload).mux_6.cell33);
+                    mux_submessage->set_cell34((messages->tsaccellboard1temperature.group_payload).mux_6.cell34);
+                    mux_submessage->set_cell35((messages->tsaccellboard1temperature.group_payload).mux_6.cell35);
+                    break;
+                }
+                case TSACCELLBOARD1TEMPERATURE_MUX_ID_7: {
+                    bms::bms_tsaccellboard1temperature_group_mux_7 *mux_submessage = proto_msg->mutable_group_mux7();
+                    mux_submessage->set_cell36((messages->tsaccellboard1temperature.group_payload).mux_7.cell36);
+                    mux_submessage->set_cell37((messages->tsaccellboard1temperature.group_payload).mux_7.cell37);
+                    mux_submessage->set_cell38((messages->tsaccellboard1temperature.group_payload).mux_7.cell38);
+                    mux_submessage->set_cell39((messages->tsaccellboard1temperature.group_payload).mux_7.cell39);
+                    mux_submessage->set_cell40((messages->tsaccellboard1temperature.group_payload).mux_7.cell40);
+                    break;
+                }
+                case TSACCELLBOARD1TEMPERATURE_MUX_ID_8: {
+                    bms::bms_tsaccellboard1temperature_group_mux_8 *mux_submessage = proto_msg->mutable_group_mux8();
+                    mux_submessage->set_cell41((messages->tsaccellboard1temperature.group_payload).mux_8.cell41);
+                    mux_submessage->set_cell42((messages->tsaccellboard1temperature.group_payload).mux_8.cell42);
+                    mux_submessage->set_cell43((messages->tsaccellboard1temperature.group_payload).mux_8.cell43);
+                    mux_submessage->set_cell44((messages->tsaccellboard1temperature.group_payload).mux_8.cell44);
+                    mux_submessage->set_cell45((messages->tsaccellboard1temperature.group_payload).mux_8.cell45);
+                    break;
+                }
+                case TSACCELLBOARD1TEMPERATURE_MUX_ID_9: {
+                    bms::bms_tsaccellboard1temperature_group_mux_9 *mux_submessage = proto_msg->mutable_group_mux9();
+                    mux_submessage->set_cell46((messages->tsaccellboard1temperature.group_payload).mux_9.cell46);
+                    mux_submessage->set_cell47((messages->tsaccellboard1temperature.group_payload).mux_9.cell47);
+                    mux_submessage->set_cell48((messages->tsaccellboard1temperature.group_payload).mux_9.cell48);
+                    break;
+                }
+                default: {
+                    pack->mutable_tsaccellboard1temperature()->RemoveLast();
+                    return;
+                }
+            }
+            proto_msg->set_group(messages->tsaccellboard1temperature.group);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard1temperature.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1VOLTAGEINFO: {
+            bms::bms_tsaccellboard1voltageinfo *proto_msg = pack->add_tsaccellboard1voltageinfo();
+            proto_msg->set_total(messages->tsaccellboard1voltageinfo.total);
+            proto_msg->set_average(messages->tsaccellboard1voltageinfo.average);
+            proto_msg->set_min(messages->tsaccellboard1voltageinfo.min);
+            proto_msg->set_max(messages->tsaccellboard1voltageinfo.max);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard1voltageinfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
         case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASH: {
             bms::bms_tsaccellboard4flash *proto_msg = pack->add_tsaccellboard4flash();
             proto_msg->set_mainboardtx(messages->tsaccellboard4flash.mainboardtx);
@@ -1966,6 +1328,963 @@ void bms_proto_interface_serialize_from_id(CanBmsMessageFrameId id, bms::Pack *p
 #endif // LIBCAN_TIMESTAMP
             break;
         }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASH: {
+            bms::bms_tsaccellboard3flash *proto_msg = pack->add_tsaccellboard3flash();
+            proto_msg->set_mainboardtx(messages->tsaccellboard3flash.mainboardtx);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard3flash.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3VERSION: {
+            bms::bms_tsaccellboard3version *proto_msg = pack->add_tsaccellboard3version();
+            proto_msg->set_major(messages->tsaccellboard3version.major);
+            proto_msg->set_minor(messages->tsaccellboard3version.minor);
+            proto_msg->set_patch(messages->tsaccellboard3version.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard3version.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3VERSIONINFO: {
+            bms::bms_tsaccellboard3versioninfo *proto_msg = pack->add_tsaccellboard3versioninfo();
+            proto_msg->set_buildtime(messages->tsaccellboard3versioninfo.buildtime);
+            proto_msg->set_commithash(messages->tsaccellboard3versioninfo.commithash);
+            proto_msg->set_dirty(messages->tsaccellboard3versioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard3versioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3LIBCANVERSION: {
+            bms::bms_tsaccellboard3libcanversion *proto_msg = pack->add_tsaccellboard3libcanversion();
+            proto_msg->set_major(messages->tsaccellboard3libcanversion.major);
+            proto_msg->set_minor(messages->tsaccellboard3libcanversion.minor);
+            proto_msg->set_patch(messages->tsaccellboard3libcanversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard3libcanversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3LIBCANVERSIONINFO: {
+            bms::bms_tsaccellboard3libcanversioninfo *proto_msg = pack->add_tsaccellboard3libcanversioninfo();
+            proto_msg->set_generationtime(messages->tsaccellboard3libcanversioninfo.generationtime);
+            proto_msg->set_commithash(messages->tsaccellboard3libcanversioninfo.commithash);
+            proto_msg->set_dirty(messages->tsaccellboard3libcanversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard3libcanversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3BALANCINGTEMPERATURE: {
+            bms::bms_tsaccellboard3balancingtemperature *proto_msg = pack->add_tsaccellboard3balancingtemperature();
+            proto_msg->set_dischargeresistor1(messages->tsaccellboard3balancingtemperature.dischargeresistor1);
+            proto_msg->set_dischargeresistor2(messages->tsaccellboard3balancingtemperature.dischargeresistor2);
+            proto_msg->set_dischargeresistor3(messages->tsaccellboard3balancingtemperature.dischargeresistor3);
+            proto_msg->set_dischargeresistor4(messages->tsaccellboard3balancingtemperature.dischargeresistor4);
+            proto_msg->set_dischargeresistor5(messages->tsaccellboard3balancingtemperature.dischargeresistor5);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard3balancingtemperature.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3BALANCING: {
+            bms::bms_tsaccellboard3balancing *proto_msg = pack->add_tsaccellboard3balancing();
+            proto_msg->set_cell1(messages->tsaccellboard3balancing.cell1);
+            proto_msg->set_cell2(messages->tsaccellboard3balancing.cell2);
+            proto_msg->set_cell3(messages->tsaccellboard3balancing.cell3);
+            proto_msg->set_cell4(messages->tsaccellboard3balancing.cell4);
+            proto_msg->set_cell5(messages->tsaccellboard3balancing.cell5);
+            proto_msg->set_cell6(messages->tsaccellboard3balancing.cell6);
+            proto_msg->set_cell7(messages->tsaccellboard3balancing.cell7);
+            proto_msg->set_cell8(messages->tsaccellboard3balancing.cell8);
+            proto_msg->set_cell9(messages->tsaccellboard3balancing.cell9);
+            proto_msg->set_cell10(messages->tsaccellboard3balancing.cell10);
+            proto_msg->set_cell11(messages->tsaccellboard3balancing.cell11);
+            proto_msg->set_cell12(messages->tsaccellboard3balancing.cell12);
+            proto_msg->set_cell13(messages->tsaccellboard3balancing.cell13);
+            proto_msg->set_cell14(messages->tsaccellboard3balancing.cell14);
+            proto_msg->set_cell15(messages->tsaccellboard3balancing.cell15);
+            proto_msg->set_cell16(messages->tsaccellboard3balancing.cell16);
+            proto_msg->set_cell17(messages->tsaccellboard3balancing.cell17);
+            proto_msg->set_cell18(messages->tsaccellboard3balancing.cell18);
+            proto_msg->set_cell19(messages->tsaccellboard3balancing.cell19);
+            proto_msg->set_cell20(messages->tsaccellboard3balancing.cell20);
+            proto_msg->set_cell21(messages->tsaccellboard3balancing.cell21);
+            proto_msg->set_cell22(messages->tsaccellboard3balancing.cell22);
+            proto_msg->set_cell23(messages->tsaccellboard3balancing.cell23);
+            proto_msg->set_cell24(messages->tsaccellboard3balancing.cell24);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard3balancing.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3ERROR: {
+            bms::bms_tsaccellboard3error *proto_msg = pack->add_tsaccellboard3error();
+            proto_msg->set_post(messages->tsaccellboard3error.post);
+            proto_msg->set_cellundervoltage(messages->tsaccellboard3error.cellundervoltage);
+            proto_msg->set_cellovervoltage(messages->tsaccellboard3error.cellovervoltage);
+            proto_msg->set_cellundertemperature(messages->tsaccellboard3error.cellundertemperature);
+            proto_msg->set_cellovertemperature(messages->tsaccellboard3error.cellovertemperature);
+            proto_msg->set_dischargeresistorundertemperature(messages->tsaccellboard3error.dischargeresistorundertemperature);
+            proto_msg->set_dischargeresistorovertemperature(messages->tsaccellboard3error.dischargeresistorovertemperature);
+            proto_msg->set_cancommunication(messages->tsaccellboard3error.cancommunication);
+            proto_msg->set_flash(messages->tsaccellboard3error.flash);
+            proto_msg->set_bmsmonitorcommunication(messages->tsaccellboard3error.bmsmonitorcommunication);
+            proto_msg->set_openwire1(messages->tsaccellboard3error.openwire1);
+            proto_msg->set_openwire2(messages->tsaccellboard3error.openwire2);
+            proto_msg->set_openwire3(messages->tsaccellboard3error.openwire3);
+            proto_msg->set_openwire4(messages->tsaccellboard3error.openwire4);
+            proto_msg->set_openwire5(messages->tsaccellboard3error.openwire5);
+            proto_msg->set_openwire6(messages->tsaccellboard3error.openwire6);
+            proto_msg->set_openwire7(messages->tsaccellboard3error.openwire7);
+            proto_msg->set_openwire8(messages->tsaccellboard3error.openwire8);
+            proto_msg->set_openwire9(messages->tsaccellboard3error.openwire9);
+            proto_msg->set_openwire10(messages->tsaccellboard3error.openwire10);
+            proto_msg->set_openwire11(messages->tsaccellboard3error.openwire11);
+            proto_msg->set_openwire12(messages->tsaccellboard3error.openwire12);
+            proto_msg->set_openwire13(messages->tsaccellboard3error.openwire13);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard3error.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3FSM: {
+            bms::bms_tsaccellboard3fsm *proto_msg = pack->add_tsaccellboard3fsm();
+            proto_msg->set_status((bms::bms_tsaccellboard3fsm_status)messages->tsaccellboard3fsm.status);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard3fsm.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3VOLTAGE: {
+            bms::bms_tsaccellboard3voltage *proto_msg = pack->add_tsaccellboard3voltage();
+            switch (messages->tsaccellboard3voltage.group) {
+                case TSACCELLBOARD3VOLTAGE_MUX_ID_0: {
+                    bms::bms_tsaccellboard3voltage_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
+                    mux_submessage->set_cell1((messages->tsaccellboard3voltage.group_payload).mux_0.cell1);
+                    mux_submessage->set_cell2((messages->tsaccellboard3voltage.group_payload).mux_0.cell2);
+                    mux_submessage->set_cell3((messages->tsaccellboard3voltage.group_payload).mux_0.cell3);
+                    mux_submessage->set_cell4((messages->tsaccellboard3voltage.group_payload).mux_0.cell4);
+                    mux_submessage->set_cell5((messages->tsaccellboard3voltage.group_payload).mux_0.cell5);
+                    mux_submessage->set_cell6((messages->tsaccellboard3voltage.group_payload).mux_0.cell6);
+                    break;
+                }
+                case TSACCELLBOARD3VOLTAGE_MUX_ID_1: {
+                    bms::bms_tsaccellboard3voltage_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
+                    mux_submessage->set_cell7((messages->tsaccellboard3voltage.group_payload).mux_1.cell7);
+                    mux_submessage->set_cell8((messages->tsaccellboard3voltage.group_payload).mux_1.cell8);
+                    mux_submessage->set_cell9((messages->tsaccellboard3voltage.group_payload).mux_1.cell9);
+                    mux_submessage->set_cell10((messages->tsaccellboard3voltage.group_payload).mux_1.cell10);
+                    mux_submessage->set_cell11((messages->tsaccellboard3voltage.group_payload).mux_1.cell11);
+                    mux_submessage->set_cell12((messages->tsaccellboard3voltage.group_payload).mux_1.cell12);
+                    break;
+                }
+                case TSACCELLBOARD3VOLTAGE_MUX_ID_2: {
+                    bms::bms_tsaccellboard3voltage_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
+                    mux_submessage->set_cell13((messages->tsaccellboard3voltage.group_payload).mux_2.cell13);
+                    mux_submessage->set_cell14((messages->tsaccellboard3voltage.group_payload).mux_2.cell14);
+                    mux_submessage->set_cell15((messages->tsaccellboard3voltage.group_payload).mux_2.cell15);
+                    mux_submessage->set_cell16((messages->tsaccellboard3voltage.group_payload).mux_2.cell16);
+                    mux_submessage->set_cell17((messages->tsaccellboard3voltage.group_payload).mux_2.cell17);
+                    mux_submessage->set_cell18((messages->tsaccellboard3voltage.group_payload).mux_2.cell18);
+                    break;
+                }
+                case TSACCELLBOARD3VOLTAGE_MUX_ID_3: {
+                    bms::bms_tsaccellboard3voltage_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
+                    mux_submessage->set_cell19((messages->tsaccellboard3voltage.group_payload).mux_3.cell19);
+                    mux_submessage->set_cell20((messages->tsaccellboard3voltage.group_payload).mux_3.cell20);
+                    mux_submessage->set_cell21((messages->tsaccellboard3voltage.group_payload).mux_3.cell21);
+                    mux_submessage->set_cell22((messages->tsaccellboard3voltage.group_payload).mux_3.cell22);
+                    mux_submessage->set_cell23((messages->tsaccellboard3voltage.group_payload).mux_3.cell23);
+                    mux_submessage->set_cell24((messages->tsaccellboard3voltage.group_payload).mux_3.cell24);
+                    break;
+                }
+                default: {
+                    pack->mutable_tsaccellboard3voltage()->RemoveLast();
+                    return;
+                }
+            }
+            proto_msg->set_group(messages->tsaccellboard3voltage.group);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard3voltage.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3TEMPERATUREINFO: {
+            bms::bms_tsaccellboard3temperatureinfo *proto_msg = pack->add_tsaccellboard3temperatureinfo();
+            proto_msg->set_min(messages->tsaccellboard3temperatureinfo.min);
+            proto_msg->set_max(messages->tsaccellboard3temperatureinfo.max);
+            proto_msg->set_average(messages->tsaccellboard3temperatureinfo.average);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard3temperatureinfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3TEMPERATURE: {
+            bms::bms_tsaccellboard3temperature *proto_msg = pack->add_tsaccellboard3temperature();
+            switch (messages->tsaccellboard3temperature.group) {
+                case TSACCELLBOARD3TEMPERATURE_MUX_ID_0: {
+                    bms::bms_tsaccellboard3temperature_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
+                    mux_submessage->set_cell1((messages->tsaccellboard3temperature.group_payload).mux_0.cell1);
+                    mux_submessage->set_cell2((messages->tsaccellboard3temperature.group_payload).mux_0.cell2);
+                    mux_submessage->set_cell3((messages->tsaccellboard3temperature.group_payload).mux_0.cell3);
+                    mux_submessage->set_cell4((messages->tsaccellboard3temperature.group_payload).mux_0.cell4);
+                    mux_submessage->set_cell5((messages->tsaccellboard3temperature.group_payload).mux_0.cell5);
+                    break;
+                }
+                case TSACCELLBOARD3TEMPERATURE_MUX_ID_1: {
+                    bms::bms_tsaccellboard3temperature_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
+                    mux_submessage->set_cell6((messages->tsaccellboard3temperature.group_payload).mux_1.cell6);
+                    mux_submessage->set_cell7((messages->tsaccellboard3temperature.group_payload).mux_1.cell7);
+                    mux_submessage->set_cell8((messages->tsaccellboard3temperature.group_payload).mux_1.cell8);
+                    mux_submessage->set_cell9((messages->tsaccellboard3temperature.group_payload).mux_1.cell9);
+                    mux_submessage->set_cell10((messages->tsaccellboard3temperature.group_payload).mux_1.cell10);
+                    break;
+                }
+                case TSACCELLBOARD3TEMPERATURE_MUX_ID_2: {
+                    bms::bms_tsaccellboard3temperature_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
+                    mux_submessage->set_cell11((messages->tsaccellboard3temperature.group_payload).mux_2.cell11);
+                    mux_submessage->set_cell12((messages->tsaccellboard3temperature.group_payload).mux_2.cell12);
+                    mux_submessage->set_cell13((messages->tsaccellboard3temperature.group_payload).mux_2.cell13);
+                    mux_submessage->set_cell14((messages->tsaccellboard3temperature.group_payload).mux_2.cell14);
+                    mux_submessage->set_cell15((messages->tsaccellboard3temperature.group_payload).mux_2.cell15);
+                    break;
+                }
+                case TSACCELLBOARD3TEMPERATURE_MUX_ID_3: {
+                    bms::bms_tsaccellboard3temperature_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
+                    mux_submessage->set_cell16((messages->tsaccellboard3temperature.group_payload).mux_3.cell16);
+                    mux_submessage->set_cell17((messages->tsaccellboard3temperature.group_payload).mux_3.cell17);
+                    mux_submessage->set_cell18((messages->tsaccellboard3temperature.group_payload).mux_3.cell18);
+                    mux_submessage->set_cell19((messages->tsaccellboard3temperature.group_payload).mux_3.cell19);
+                    mux_submessage->set_cell20((messages->tsaccellboard3temperature.group_payload).mux_3.cell20);
+                    break;
+                }
+                case TSACCELLBOARD3TEMPERATURE_MUX_ID_4: {
+                    bms::bms_tsaccellboard3temperature_group_mux_4 *mux_submessage = proto_msg->mutable_group_mux4();
+                    mux_submessage->set_cell21((messages->tsaccellboard3temperature.group_payload).mux_4.cell21);
+                    mux_submessage->set_cell22((messages->tsaccellboard3temperature.group_payload).mux_4.cell22);
+                    mux_submessage->set_cell23((messages->tsaccellboard3temperature.group_payload).mux_4.cell23);
+                    mux_submessage->set_cell24((messages->tsaccellboard3temperature.group_payload).mux_4.cell24);
+                    mux_submessage->set_cell25((messages->tsaccellboard3temperature.group_payload).mux_4.cell25);
+                    break;
+                }
+                case TSACCELLBOARD3TEMPERATURE_MUX_ID_5: {
+                    bms::bms_tsaccellboard3temperature_group_mux_5 *mux_submessage = proto_msg->mutable_group_mux5();
+                    mux_submessage->set_cell26((messages->tsaccellboard3temperature.group_payload).mux_5.cell26);
+                    mux_submessage->set_cell27((messages->tsaccellboard3temperature.group_payload).mux_5.cell27);
+                    mux_submessage->set_cell28((messages->tsaccellboard3temperature.group_payload).mux_5.cell28);
+                    mux_submessage->set_cell29((messages->tsaccellboard3temperature.group_payload).mux_5.cell29);
+                    mux_submessage->set_cell30((messages->tsaccellboard3temperature.group_payload).mux_5.cell30);
+                    break;
+                }
+                case TSACCELLBOARD3TEMPERATURE_MUX_ID_6: {
+                    bms::bms_tsaccellboard3temperature_group_mux_6 *mux_submessage = proto_msg->mutable_group_mux6();
+                    mux_submessage->set_cell31((messages->tsaccellboard3temperature.group_payload).mux_6.cell31);
+                    mux_submessage->set_cell32((messages->tsaccellboard3temperature.group_payload).mux_6.cell32);
+                    mux_submessage->set_cell33((messages->tsaccellboard3temperature.group_payload).mux_6.cell33);
+                    mux_submessage->set_cell34((messages->tsaccellboard3temperature.group_payload).mux_6.cell34);
+                    mux_submessage->set_cell35((messages->tsaccellboard3temperature.group_payload).mux_6.cell35);
+                    break;
+                }
+                case TSACCELLBOARD3TEMPERATURE_MUX_ID_7: {
+                    bms::bms_tsaccellboard3temperature_group_mux_7 *mux_submessage = proto_msg->mutable_group_mux7();
+                    mux_submessage->set_cell36((messages->tsaccellboard3temperature.group_payload).mux_7.cell36);
+                    mux_submessage->set_cell37((messages->tsaccellboard3temperature.group_payload).mux_7.cell37);
+                    mux_submessage->set_cell38((messages->tsaccellboard3temperature.group_payload).mux_7.cell38);
+                    mux_submessage->set_cell39((messages->tsaccellboard3temperature.group_payload).mux_7.cell39);
+                    mux_submessage->set_cell40((messages->tsaccellboard3temperature.group_payload).mux_7.cell40);
+                    break;
+                }
+                case TSACCELLBOARD3TEMPERATURE_MUX_ID_8: {
+                    bms::bms_tsaccellboard3temperature_group_mux_8 *mux_submessage = proto_msg->mutable_group_mux8();
+                    mux_submessage->set_cell41((messages->tsaccellboard3temperature.group_payload).mux_8.cell41);
+                    mux_submessage->set_cell42((messages->tsaccellboard3temperature.group_payload).mux_8.cell42);
+                    mux_submessage->set_cell43((messages->tsaccellboard3temperature.group_payload).mux_8.cell43);
+                    mux_submessage->set_cell44((messages->tsaccellboard3temperature.group_payload).mux_8.cell44);
+                    mux_submessage->set_cell45((messages->tsaccellboard3temperature.group_payload).mux_8.cell45);
+                    break;
+                }
+                case TSACCELLBOARD3TEMPERATURE_MUX_ID_9: {
+                    bms::bms_tsaccellboard3temperature_group_mux_9 *mux_submessage = proto_msg->mutable_group_mux9();
+                    mux_submessage->set_cell46((messages->tsaccellboard3temperature.group_payload).mux_9.cell46);
+                    mux_submessage->set_cell47((messages->tsaccellboard3temperature.group_payload).mux_9.cell47);
+                    mux_submessage->set_cell48((messages->tsaccellboard3temperature.group_payload).mux_9.cell48);
+                    break;
+                }
+                default: {
+                    pack->mutable_tsaccellboard3temperature()->RemoveLast();
+                    return;
+                }
+            }
+            proto_msg->set_group(messages->tsaccellboard3temperature.group);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard3temperature.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3VOLTAGEINFO: {
+            bms::bms_tsaccellboard3voltageinfo *proto_msg = pack->add_tsaccellboard3voltageinfo();
+            proto_msg->set_total(messages->tsaccellboard3voltageinfo.total);
+            proto_msg->set_average(messages->tsaccellboard3voltageinfo.average);
+            proto_msg->set_min(messages->tsaccellboard3voltageinfo.min);
+            proto_msg->set_max(messages->tsaccellboard3voltageinfo.max);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard3voltageinfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASH: {
+            bms::bms_tsaccellboard2flash *proto_msg = pack->add_tsaccellboard2flash();
+            proto_msg->set_mainboardtx(messages->tsaccellboard2flash.mainboardtx);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard2flash.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2VERSION: {
+            bms::bms_tsaccellboard2version *proto_msg = pack->add_tsaccellboard2version();
+            proto_msg->set_major(messages->tsaccellboard2version.major);
+            proto_msg->set_minor(messages->tsaccellboard2version.minor);
+            proto_msg->set_patch(messages->tsaccellboard2version.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard2version.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2VERSIONINFO: {
+            bms::bms_tsaccellboard2versioninfo *proto_msg = pack->add_tsaccellboard2versioninfo();
+            proto_msg->set_buildtime(messages->tsaccellboard2versioninfo.buildtime);
+            proto_msg->set_commithash(messages->tsaccellboard2versioninfo.commithash);
+            proto_msg->set_dirty(messages->tsaccellboard2versioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard2versioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2LIBCANVERSION: {
+            bms::bms_tsaccellboard2libcanversion *proto_msg = pack->add_tsaccellboard2libcanversion();
+            proto_msg->set_major(messages->tsaccellboard2libcanversion.major);
+            proto_msg->set_minor(messages->tsaccellboard2libcanversion.minor);
+            proto_msg->set_patch(messages->tsaccellboard2libcanversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard2libcanversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2LIBCANVERSIONINFO: {
+            bms::bms_tsaccellboard2libcanversioninfo *proto_msg = pack->add_tsaccellboard2libcanversioninfo();
+            proto_msg->set_generationtime(messages->tsaccellboard2libcanversioninfo.generationtime);
+            proto_msg->set_commithash(messages->tsaccellboard2libcanversioninfo.commithash);
+            proto_msg->set_dirty(messages->tsaccellboard2libcanversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard2libcanversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2BALANCINGTEMPERATURE: {
+            bms::bms_tsaccellboard2balancingtemperature *proto_msg = pack->add_tsaccellboard2balancingtemperature();
+            proto_msg->set_dischargeresistor1(messages->tsaccellboard2balancingtemperature.dischargeresistor1);
+            proto_msg->set_dischargeresistor2(messages->tsaccellboard2balancingtemperature.dischargeresistor2);
+            proto_msg->set_dischargeresistor3(messages->tsaccellboard2balancingtemperature.dischargeresistor3);
+            proto_msg->set_dischargeresistor4(messages->tsaccellboard2balancingtemperature.dischargeresistor4);
+            proto_msg->set_dischargeresistor5(messages->tsaccellboard2balancingtemperature.dischargeresistor5);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard2balancingtemperature.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2BALANCING: {
+            bms::bms_tsaccellboard2balancing *proto_msg = pack->add_tsaccellboard2balancing();
+            proto_msg->set_cell1(messages->tsaccellboard2balancing.cell1);
+            proto_msg->set_cell2(messages->tsaccellboard2balancing.cell2);
+            proto_msg->set_cell3(messages->tsaccellboard2balancing.cell3);
+            proto_msg->set_cell4(messages->tsaccellboard2balancing.cell4);
+            proto_msg->set_cell5(messages->tsaccellboard2balancing.cell5);
+            proto_msg->set_cell6(messages->tsaccellboard2balancing.cell6);
+            proto_msg->set_cell7(messages->tsaccellboard2balancing.cell7);
+            proto_msg->set_cell8(messages->tsaccellboard2balancing.cell8);
+            proto_msg->set_cell9(messages->tsaccellboard2balancing.cell9);
+            proto_msg->set_cell10(messages->tsaccellboard2balancing.cell10);
+            proto_msg->set_cell11(messages->tsaccellboard2balancing.cell11);
+            proto_msg->set_cell12(messages->tsaccellboard2balancing.cell12);
+            proto_msg->set_cell13(messages->tsaccellboard2balancing.cell13);
+            proto_msg->set_cell14(messages->tsaccellboard2balancing.cell14);
+            proto_msg->set_cell15(messages->tsaccellboard2balancing.cell15);
+            proto_msg->set_cell16(messages->tsaccellboard2balancing.cell16);
+            proto_msg->set_cell17(messages->tsaccellboard2balancing.cell17);
+            proto_msg->set_cell18(messages->tsaccellboard2balancing.cell18);
+            proto_msg->set_cell19(messages->tsaccellboard2balancing.cell19);
+            proto_msg->set_cell20(messages->tsaccellboard2balancing.cell20);
+            proto_msg->set_cell21(messages->tsaccellboard2balancing.cell21);
+            proto_msg->set_cell22(messages->tsaccellboard2balancing.cell22);
+            proto_msg->set_cell23(messages->tsaccellboard2balancing.cell23);
+            proto_msg->set_cell24(messages->tsaccellboard2balancing.cell24);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard2balancing.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2ERROR: {
+            bms::bms_tsaccellboard2error *proto_msg = pack->add_tsaccellboard2error();
+            proto_msg->set_post(messages->tsaccellboard2error.post);
+            proto_msg->set_cellundervoltage(messages->tsaccellboard2error.cellundervoltage);
+            proto_msg->set_cellovervoltage(messages->tsaccellboard2error.cellovervoltage);
+            proto_msg->set_cellundertemperature(messages->tsaccellboard2error.cellundertemperature);
+            proto_msg->set_cellovertemperature(messages->tsaccellboard2error.cellovertemperature);
+            proto_msg->set_dischargeresistorundertemperature(messages->tsaccellboard2error.dischargeresistorundertemperature);
+            proto_msg->set_dischargeresistorovertemperature(messages->tsaccellboard2error.dischargeresistorovertemperature);
+            proto_msg->set_cancommunication(messages->tsaccellboard2error.cancommunication);
+            proto_msg->set_flash(messages->tsaccellboard2error.flash);
+            proto_msg->set_bmsmonitorcommunication(messages->tsaccellboard2error.bmsmonitorcommunication);
+            proto_msg->set_openwire1(messages->tsaccellboard2error.openwire1);
+            proto_msg->set_openwire2(messages->tsaccellboard2error.openwire2);
+            proto_msg->set_openwire3(messages->tsaccellboard2error.openwire3);
+            proto_msg->set_openwire4(messages->tsaccellboard2error.openwire4);
+            proto_msg->set_openwire5(messages->tsaccellboard2error.openwire5);
+            proto_msg->set_openwire6(messages->tsaccellboard2error.openwire6);
+            proto_msg->set_openwire7(messages->tsaccellboard2error.openwire7);
+            proto_msg->set_openwire8(messages->tsaccellboard2error.openwire8);
+            proto_msg->set_openwire9(messages->tsaccellboard2error.openwire9);
+            proto_msg->set_openwire10(messages->tsaccellboard2error.openwire10);
+            proto_msg->set_openwire11(messages->tsaccellboard2error.openwire11);
+            proto_msg->set_openwire12(messages->tsaccellboard2error.openwire12);
+            proto_msg->set_openwire13(messages->tsaccellboard2error.openwire13);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard2error.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2FSM: {
+            bms::bms_tsaccellboard2fsm *proto_msg = pack->add_tsaccellboard2fsm();
+            proto_msg->set_status((bms::bms_tsaccellboard2fsm_status)messages->tsaccellboard2fsm.status);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard2fsm.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2VOLTAGE: {
+            bms::bms_tsaccellboard2voltage *proto_msg = pack->add_tsaccellboard2voltage();
+            switch (messages->tsaccellboard2voltage.group) {
+                case TSACCELLBOARD2VOLTAGE_MUX_ID_0: {
+                    bms::bms_tsaccellboard2voltage_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
+                    mux_submessage->set_cell1((messages->tsaccellboard2voltage.group_payload).mux_0.cell1);
+                    mux_submessage->set_cell2((messages->tsaccellboard2voltage.group_payload).mux_0.cell2);
+                    mux_submessage->set_cell3((messages->tsaccellboard2voltage.group_payload).mux_0.cell3);
+                    mux_submessage->set_cell4((messages->tsaccellboard2voltage.group_payload).mux_0.cell4);
+                    mux_submessage->set_cell5((messages->tsaccellboard2voltage.group_payload).mux_0.cell5);
+                    mux_submessage->set_cell6((messages->tsaccellboard2voltage.group_payload).mux_0.cell6);
+                    break;
+                }
+                case TSACCELLBOARD2VOLTAGE_MUX_ID_1: {
+                    bms::bms_tsaccellboard2voltage_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
+                    mux_submessage->set_cell7((messages->tsaccellboard2voltage.group_payload).mux_1.cell7);
+                    mux_submessage->set_cell8((messages->tsaccellboard2voltage.group_payload).mux_1.cell8);
+                    mux_submessage->set_cell9((messages->tsaccellboard2voltage.group_payload).mux_1.cell9);
+                    mux_submessage->set_cell10((messages->tsaccellboard2voltage.group_payload).mux_1.cell10);
+                    mux_submessage->set_cell11((messages->tsaccellboard2voltage.group_payload).mux_1.cell11);
+                    mux_submessage->set_cell12((messages->tsaccellboard2voltage.group_payload).mux_1.cell12);
+                    break;
+                }
+                case TSACCELLBOARD2VOLTAGE_MUX_ID_2: {
+                    bms::bms_tsaccellboard2voltage_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
+                    mux_submessage->set_cell13((messages->tsaccellboard2voltage.group_payload).mux_2.cell13);
+                    mux_submessage->set_cell14((messages->tsaccellboard2voltage.group_payload).mux_2.cell14);
+                    mux_submessage->set_cell15((messages->tsaccellboard2voltage.group_payload).mux_2.cell15);
+                    mux_submessage->set_cell16((messages->tsaccellboard2voltage.group_payload).mux_2.cell16);
+                    mux_submessage->set_cell17((messages->tsaccellboard2voltage.group_payload).mux_2.cell17);
+                    mux_submessage->set_cell18((messages->tsaccellboard2voltage.group_payload).mux_2.cell18);
+                    break;
+                }
+                case TSACCELLBOARD2VOLTAGE_MUX_ID_3: {
+                    bms::bms_tsaccellboard2voltage_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
+                    mux_submessage->set_cell19((messages->tsaccellboard2voltage.group_payload).mux_3.cell19);
+                    mux_submessage->set_cell20((messages->tsaccellboard2voltage.group_payload).mux_3.cell20);
+                    mux_submessage->set_cell21((messages->tsaccellboard2voltage.group_payload).mux_3.cell21);
+                    mux_submessage->set_cell22((messages->tsaccellboard2voltage.group_payload).mux_3.cell22);
+                    mux_submessage->set_cell23((messages->tsaccellboard2voltage.group_payload).mux_3.cell23);
+                    mux_submessage->set_cell24((messages->tsaccellboard2voltage.group_payload).mux_3.cell24);
+                    break;
+                }
+                default: {
+                    pack->mutable_tsaccellboard2voltage()->RemoveLast();
+                    return;
+                }
+            }
+            proto_msg->set_group(messages->tsaccellboard2voltage.group);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard2voltage.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2TEMPERATUREINFO: {
+            bms::bms_tsaccellboard2temperatureinfo *proto_msg = pack->add_tsaccellboard2temperatureinfo();
+            proto_msg->set_min(messages->tsaccellboard2temperatureinfo.min);
+            proto_msg->set_max(messages->tsaccellboard2temperatureinfo.max);
+            proto_msg->set_average(messages->tsaccellboard2temperatureinfo.average);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard2temperatureinfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2TEMPERATURE: {
+            bms::bms_tsaccellboard2temperature *proto_msg = pack->add_tsaccellboard2temperature();
+            switch (messages->tsaccellboard2temperature.group) {
+                case TSACCELLBOARD2TEMPERATURE_MUX_ID_0: {
+                    bms::bms_tsaccellboard2temperature_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
+                    mux_submessage->set_cell1((messages->tsaccellboard2temperature.group_payload).mux_0.cell1);
+                    mux_submessage->set_cell2((messages->tsaccellboard2temperature.group_payload).mux_0.cell2);
+                    mux_submessage->set_cell3((messages->tsaccellboard2temperature.group_payload).mux_0.cell3);
+                    mux_submessage->set_cell4((messages->tsaccellboard2temperature.group_payload).mux_0.cell4);
+                    mux_submessage->set_cell5((messages->tsaccellboard2temperature.group_payload).mux_0.cell5);
+                    break;
+                }
+                case TSACCELLBOARD2TEMPERATURE_MUX_ID_1: {
+                    bms::bms_tsaccellboard2temperature_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
+                    mux_submessage->set_cell6((messages->tsaccellboard2temperature.group_payload).mux_1.cell6);
+                    mux_submessage->set_cell7((messages->tsaccellboard2temperature.group_payload).mux_1.cell7);
+                    mux_submessage->set_cell8((messages->tsaccellboard2temperature.group_payload).mux_1.cell8);
+                    mux_submessage->set_cell9((messages->tsaccellboard2temperature.group_payload).mux_1.cell9);
+                    mux_submessage->set_cell10((messages->tsaccellboard2temperature.group_payload).mux_1.cell10);
+                    break;
+                }
+                case TSACCELLBOARD2TEMPERATURE_MUX_ID_2: {
+                    bms::bms_tsaccellboard2temperature_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
+                    mux_submessage->set_cell11((messages->tsaccellboard2temperature.group_payload).mux_2.cell11);
+                    mux_submessage->set_cell12((messages->tsaccellboard2temperature.group_payload).mux_2.cell12);
+                    mux_submessage->set_cell13((messages->tsaccellboard2temperature.group_payload).mux_2.cell13);
+                    mux_submessage->set_cell14((messages->tsaccellboard2temperature.group_payload).mux_2.cell14);
+                    mux_submessage->set_cell15((messages->tsaccellboard2temperature.group_payload).mux_2.cell15);
+                    break;
+                }
+                case TSACCELLBOARD2TEMPERATURE_MUX_ID_3: {
+                    bms::bms_tsaccellboard2temperature_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
+                    mux_submessage->set_cell16((messages->tsaccellboard2temperature.group_payload).mux_3.cell16);
+                    mux_submessage->set_cell17((messages->tsaccellboard2temperature.group_payload).mux_3.cell17);
+                    mux_submessage->set_cell18((messages->tsaccellboard2temperature.group_payload).mux_3.cell18);
+                    mux_submessage->set_cell19((messages->tsaccellboard2temperature.group_payload).mux_3.cell19);
+                    mux_submessage->set_cell20((messages->tsaccellboard2temperature.group_payload).mux_3.cell20);
+                    break;
+                }
+                case TSACCELLBOARD2TEMPERATURE_MUX_ID_4: {
+                    bms::bms_tsaccellboard2temperature_group_mux_4 *mux_submessage = proto_msg->mutable_group_mux4();
+                    mux_submessage->set_cell21((messages->tsaccellboard2temperature.group_payload).mux_4.cell21);
+                    mux_submessage->set_cell22((messages->tsaccellboard2temperature.group_payload).mux_4.cell22);
+                    mux_submessage->set_cell23((messages->tsaccellboard2temperature.group_payload).mux_4.cell23);
+                    mux_submessage->set_cell24((messages->tsaccellboard2temperature.group_payload).mux_4.cell24);
+                    mux_submessage->set_cell25((messages->tsaccellboard2temperature.group_payload).mux_4.cell25);
+                    break;
+                }
+                case TSACCELLBOARD2TEMPERATURE_MUX_ID_5: {
+                    bms::bms_tsaccellboard2temperature_group_mux_5 *mux_submessage = proto_msg->mutable_group_mux5();
+                    mux_submessage->set_cell26((messages->tsaccellboard2temperature.group_payload).mux_5.cell26);
+                    mux_submessage->set_cell27((messages->tsaccellboard2temperature.group_payload).mux_5.cell27);
+                    mux_submessage->set_cell28((messages->tsaccellboard2temperature.group_payload).mux_5.cell28);
+                    mux_submessage->set_cell29((messages->tsaccellboard2temperature.group_payload).mux_5.cell29);
+                    mux_submessage->set_cell30((messages->tsaccellboard2temperature.group_payload).mux_5.cell30);
+                    break;
+                }
+                case TSACCELLBOARD2TEMPERATURE_MUX_ID_6: {
+                    bms::bms_tsaccellboard2temperature_group_mux_6 *mux_submessage = proto_msg->mutable_group_mux6();
+                    mux_submessage->set_cell31((messages->tsaccellboard2temperature.group_payload).mux_6.cell31);
+                    mux_submessage->set_cell32((messages->tsaccellboard2temperature.group_payload).mux_6.cell32);
+                    mux_submessage->set_cell33((messages->tsaccellboard2temperature.group_payload).mux_6.cell33);
+                    mux_submessage->set_cell34((messages->tsaccellboard2temperature.group_payload).mux_6.cell34);
+                    mux_submessage->set_cell35((messages->tsaccellboard2temperature.group_payload).mux_6.cell35);
+                    break;
+                }
+                case TSACCELLBOARD2TEMPERATURE_MUX_ID_7: {
+                    bms::bms_tsaccellboard2temperature_group_mux_7 *mux_submessage = proto_msg->mutable_group_mux7();
+                    mux_submessage->set_cell36((messages->tsaccellboard2temperature.group_payload).mux_7.cell36);
+                    mux_submessage->set_cell37((messages->tsaccellboard2temperature.group_payload).mux_7.cell37);
+                    mux_submessage->set_cell38((messages->tsaccellboard2temperature.group_payload).mux_7.cell38);
+                    mux_submessage->set_cell39((messages->tsaccellboard2temperature.group_payload).mux_7.cell39);
+                    mux_submessage->set_cell40((messages->tsaccellboard2temperature.group_payload).mux_7.cell40);
+                    break;
+                }
+                case TSACCELLBOARD2TEMPERATURE_MUX_ID_8: {
+                    bms::bms_tsaccellboard2temperature_group_mux_8 *mux_submessage = proto_msg->mutable_group_mux8();
+                    mux_submessage->set_cell41((messages->tsaccellboard2temperature.group_payload).mux_8.cell41);
+                    mux_submessage->set_cell42((messages->tsaccellboard2temperature.group_payload).mux_8.cell42);
+                    mux_submessage->set_cell43((messages->tsaccellboard2temperature.group_payload).mux_8.cell43);
+                    mux_submessage->set_cell44((messages->tsaccellboard2temperature.group_payload).mux_8.cell44);
+                    mux_submessage->set_cell45((messages->tsaccellboard2temperature.group_payload).mux_8.cell45);
+                    break;
+                }
+                case TSACCELLBOARD2TEMPERATURE_MUX_ID_9: {
+                    bms::bms_tsaccellboard2temperature_group_mux_9 *mux_submessage = proto_msg->mutable_group_mux9();
+                    mux_submessage->set_cell46((messages->tsaccellboard2temperature.group_payload).mux_9.cell46);
+                    mux_submessage->set_cell47((messages->tsaccellboard2temperature.group_payload).mux_9.cell47);
+                    mux_submessage->set_cell48((messages->tsaccellboard2temperature.group_payload).mux_9.cell48);
+                    break;
+                }
+                default: {
+                    pack->mutable_tsaccellboard2temperature()->RemoveLast();
+                    return;
+                }
+            }
+            proto_msg->set_group(messages->tsaccellboard2temperature.group);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard2temperature.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2VOLTAGEINFO: {
+            bms::bms_tsaccellboard2voltageinfo *proto_msg = pack->add_tsaccellboard2voltageinfo();
+            proto_msg->set_total(messages->tsaccellboard2voltageinfo.total);
+            proto_msg->set_average(messages->tsaccellboard2voltageinfo.average);
+            proto_msg->set_min(messages->tsaccellboard2voltageinfo.min);
+            proto_msg->set_max(messages->tsaccellboard2voltageinfo.max);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard2voltageinfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASH: {
+            bms::bms_tsaccellboard6flash *proto_msg = pack->add_tsaccellboard6flash();
+            proto_msg->set_mainboardtx(messages->tsaccellboard6flash.mainboardtx);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard6flash.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6VERSION: {
+            bms::bms_tsaccellboard6version *proto_msg = pack->add_tsaccellboard6version();
+            proto_msg->set_major(messages->tsaccellboard6version.major);
+            proto_msg->set_minor(messages->tsaccellboard6version.minor);
+            proto_msg->set_patch(messages->tsaccellboard6version.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard6version.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6VERSIONINFO: {
+            bms::bms_tsaccellboard6versioninfo *proto_msg = pack->add_tsaccellboard6versioninfo();
+            proto_msg->set_buildtime(messages->tsaccellboard6versioninfo.buildtime);
+            proto_msg->set_commithash(messages->tsaccellboard6versioninfo.commithash);
+            proto_msg->set_dirty(messages->tsaccellboard6versioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard6versioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSION: {
+            bms::bms_tsaccellboard6libcanversion *proto_msg = pack->add_tsaccellboard6libcanversion();
+            proto_msg->set_major(messages->tsaccellboard6libcanversion.major);
+            proto_msg->set_minor(messages->tsaccellboard6libcanversion.minor);
+            proto_msg->set_patch(messages->tsaccellboard6libcanversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard6libcanversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSIONINFO: {
+            bms::bms_tsaccellboard6libcanversioninfo *proto_msg = pack->add_tsaccellboard6libcanversioninfo();
+            proto_msg->set_generationtime(messages->tsaccellboard6libcanversioninfo.generationtime);
+            proto_msg->set_commithash(messages->tsaccellboard6libcanversioninfo.commithash);
+            proto_msg->set_dirty(messages->tsaccellboard6libcanversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard6libcanversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6BALANCINGTEMPERATURE: {
+            bms::bms_tsaccellboard6balancingtemperature *proto_msg = pack->add_tsaccellboard6balancingtemperature();
+            proto_msg->set_dischargeresistor1(messages->tsaccellboard6balancingtemperature.dischargeresistor1);
+            proto_msg->set_dischargeresistor2(messages->tsaccellboard6balancingtemperature.dischargeresistor2);
+            proto_msg->set_dischargeresistor3(messages->tsaccellboard6balancingtemperature.dischargeresistor3);
+            proto_msg->set_dischargeresistor4(messages->tsaccellboard6balancingtemperature.dischargeresistor4);
+            proto_msg->set_dischargeresistor5(messages->tsaccellboard6balancingtemperature.dischargeresistor5);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard6balancingtemperature.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6BALANCING: {
+            bms::bms_tsaccellboard6balancing *proto_msg = pack->add_tsaccellboard6balancing();
+            proto_msg->set_cell1(messages->tsaccellboard6balancing.cell1);
+            proto_msg->set_cell2(messages->tsaccellboard6balancing.cell2);
+            proto_msg->set_cell3(messages->tsaccellboard6balancing.cell3);
+            proto_msg->set_cell4(messages->tsaccellboard6balancing.cell4);
+            proto_msg->set_cell5(messages->tsaccellboard6balancing.cell5);
+            proto_msg->set_cell6(messages->tsaccellboard6balancing.cell6);
+            proto_msg->set_cell7(messages->tsaccellboard6balancing.cell7);
+            proto_msg->set_cell8(messages->tsaccellboard6balancing.cell8);
+            proto_msg->set_cell9(messages->tsaccellboard6balancing.cell9);
+            proto_msg->set_cell10(messages->tsaccellboard6balancing.cell10);
+            proto_msg->set_cell11(messages->tsaccellboard6balancing.cell11);
+            proto_msg->set_cell12(messages->tsaccellboard6balancing.cell12);
+            proto_msg->set_cell13(messages->tsaccellboard6balancing.cell13);
+            proto_msg->set_cell14(messages->tsaccellboard6balancing.cell14);
+            proto_msg->set_cell15(messages->tsaccellboard6balancing.cell15);
+            proto_msg->set_cell16(messages->tsaccellboard6balancing.cell16);
+            proto_msg->set_cell17(messages->tsaccellboard6balancing.cell17);
+            proto_msg->set_cell18(messages->tsaccellboard6balancing.cell18);
+            proto_msg->set_cell19(messages->tsaccellboard6balancing.cell19);
+            proto_msg->set_cell20(messages->tsaccellboard6balancing.cell20);
+            proto_msg->set_cell21(messages->tsaccellboard6balancing.cell21);
+            proto_msg->set_cell22(messages->tsaccellboard6balancing.cell22);
+            proto_msg->set_cell23(messages->tsaccellboard6balancing.cell23);
+            proto_msg->set_cell24(messages->tsaccellboard6balancing.cell24);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard6balancing.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6ERROR: {
+            bms::bms_tsaccellboard6error *proto_msg = pack->add_tsaccellboard6error();
+            proto_msg->set_post(messages->tsaccellboard6error.post);
+            proto_msg->set_cellundervoltage(messages->tsaccellboard6error.cellundervoltage);
+            proto_msg->set_cellovervoltage(messages->tsaccellboard6error.cellovervoltage);
+            proto_msg->set_cellundertemperature(messages->tsaccellboard6error.cellundertemperature);
+            proto_msg->set_cellovertemperature(messages->tsaccellboard6error.cellovertemperature);
+            proto_msg->set_dischargeresistorundertemperature(messages->tsaccellboard6error.dischargeresistorundertemperature);
+            proto_msg->set_dischargeresistorovertemperature(messages->tsaccellboard6error.dischargeresistorovertemperature);
+            proto_msg->set_cancommunication(messages->tsaccellboard6error.cancommunication);
+            proto_msg->set_flash(messages->tsaccellboard6error.flash);
+            proto_msg->set_bmsmonitorcommunication(messages->tsaccellboard6error.bmsmonitorcommunication);
+            proto_msg->set_openwire1(messages->tsaccellboard6error.openwire1);
+            proto_msg->set_openwire2(messages->tsaccellboard6error.openwire2);
+            proto_msg->set_openwire3(messages->tsaccellboard6error.openwire3);
+            proto_msg->set_openwire4(messages->tsaccellboard6error.openwire4);
+            proto_msg->set_openwire5(messages->tsaccellboard6error.openwire5);
+            proto_msg->set_openwire6(messages->tsaccellboard6error.openwire6);
+            proto_msg->set_openwire7(messages->tsaccellboard6error.openwire7);
+            proto_msg->set_openwire8(messages->tsaccellboard6error.openwire8);
+            proto_msg->set_openwire9(messages->tsaccellboard6error.openwire9);
+            proto_msg->set_openwire10(messages->tsaccellboard6error.openwire10);
+            proto_msg->set_openwire11(messages->tsaccellboard6error.openwire11);
+            proto_msg->set_openwire12(messages->tsaccellboard6error.openwire12);
+            proto_msg->set_openwire13(messages->tsaccellboard6error.openwire13);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard6error.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6FSM: {
+            bms::bms_tsaccellboard6fsm *proto_msg = pack->add_tsaccellboard6fsm();
+            proto_msg->set_status((bms::bms_tsaccellboard6fsm_status)messages->tsaccellboard6fsm.status);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard6fsm.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6VOLTAGE: {
+            bms::bms_tsaccellboard6voltage *proto_msg = pack->add_tsaccellboard6voltage();
+            switch (messages->tsaccellboard6voltage.group) {
+                case TSACCELLBOARD6VOLTAGE_MUX_ID_0: {
+                    bms::bms_tsaccellboard6voltage_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
+                    mux_submessage->set_cell1((messages->tsaccellboard6voltage.group_payload).mux_0.cell1);
+                    mux_submessage->set_cell2((messages->tsaccellboard6voltage.group_payload).mux_0.cell2);
+                    mux_submessage->set_cell3((messages->tsaccellboard6voltage.group_payload).mux_0.cell3);
+                    mux_submessage->set_cell4((messages->tsaccellboard6voltage.group_payload).mux_0.cell4);
+                    mux_submessage->set_cell5((messages->tsaccellboard6voltage.group_payload).mux_0.cell5);
+                    mux_submessage->set_cell6((messages->tsaccellboard6voltage.group_payload).mux_0.cell6);
+                    break;
+                }
+                case TSACCELLBOARD6VOLTAGE_MUX_ID_1: {
+                    bms::bms_tsaccellboard6voltage_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
+                    mux_submessage->set_cell7((messages->tsaccellboard6voltage.group_payload).mux_1.cell7);
+                    mux_submessage->set_cell8((messages->tsaccellboard6voltage.group_payload).mux_1.cell8);
+                    mux_submessage->set_cell9((messages->tsaccellboard6voltage.group_payload).mux_1.cell9);
+                    mux_submessage->set_cell10((messages->tsaccellboard6voltage.group_payload).mux_1.cell10);
+                    mux_submessage->set_cell11((messages->tsaccellboard6voltage.group_payload).mux_1.cell11);
+                    mux_submessage->set_cell12((messages->tsaccellboard6voltage.group_payload).mux_1.cell12);
+                    break;
+                }
+                case TSACCELLBOARD6VOLTAGE_MUX_ID_2: {
+                    bms::bms_tsaccellboard6voltage_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
+                    mux_submessage->set_cell13((messages->tsaccellboard6voltage.group_payload).mux_2.cell13);
+                    mux_submessage->set_cell14((messages->tsaccellboard6voltage.group_payload).mux_2.cell14);
+                    mux_submessage->set_cell15((messages->tsaccellboard6voltage.group_payload).mux_2.cell15);
+                    mux_submessage->set_cell16((messages->tsaccellboard6voltage.group_payload).mux_2.cell16);
+                    mux_submessage->set_cell17((messages->tsaccellboard6voltage.group_payload).mux_2.cell17);
+                    mux_submessage->set_cell18((messages->tsaccellboard6voltage.group_payload).mux_2.cell18);
+                    break;
+                }
+                case TSACCELLBOARD6VOLTAGE_MUX_ID_3: {
+                    bms::bms_tsaccellboard6voltage_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
+                    mux_submessage->set_cell19((messages->tsaccellboard6voltage.group_payload).mux_3.cell19);
+                    mux_submessage->set_cell20((messages->tsaccellboard6voltage.group_payload).mux_3.cell20);
+                    mux_submessage->set_cell21((messages->tsaccellboard6voltage.group_payload).mux_3.cell21);
+                    mux_submessage->set_cell22((messages->tsaccellboard6voltage.group_payload).mux_3.cell22);
+                    mux_submessage->set_cell23((messages->tsaccellboard6voltage.group_payload).mux_3.cell23);
+                    mux_submessage->set_cell24((messages->tsaccellboard6voltage.group_payload).mux_3.cell24);
+                    break;
+                }
+                default: {
+                    pack->mutable_tsaccellboard6voltage()->RemoveLast();
+                    return;
+                }
+            }
+            proto_msg->set_group(messages->tsaccellboard6voltage.group);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard6voltage.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6TEMPERATUREINFO: {
+            bms::bms_tsaccellboard6temperatureinfo *proto_msg = pack->add_tsaccellboard6temperatureinfo();
+            proto_msg->set_min(messages->tsaccellboard6temperatureinfo.min);
+            proto_msg->set_max(messages->tsaccellboard6temperatureinfo.max);
+            proto_msg->set_average(messages->tsaccellboard6temperatureinfo.average);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard6temperatureinfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6TEMPERATURE: {
+            bms::bms_tsaccellboard6temperature *proto_msg = pack->add_tsaccellboard6temperature();
+            switch (messages->tsaccellboard6temperature.group) {
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_0: {
+                    bms::bms_tsaccellboard6temperature_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
+                    mux_submessage->set_cell1((messages->tsaccellboard6temperature.group_payload).mux_0.cell1);
+                    mux_submessage->set_cell2((messages->tsaccellboard6temperature.group_payload).mux_0.cell2);
+                    mux_submessage->set_cell3((messages->tsaccellboard6temperature.group_payload).mux_0.cell3);
+                    mux_submessage->set_cell4((messages->tsaccellboard6temperature.group_payload).mux_0.cell4);
+                    mux_submessage->set_cell5((messages->tsaccellboard6temperature.group_payload).mux_0.cell5);
+                    break;
+                }
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_1: {
+                    bms::bms_tsaccellboard6temperature_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
+                    mux_submessage->set_cell6((messages->tsaccellboard6temperature.group_payload).mux_1.cell6);
+                    mux_submessage->set_cell7((messages->tsaccellboard6temperature.group_payload).mux_1.cell7);
+                    mux_submessage->set_cell8((messages->tsaccellboard6temperature.group_payload).mux_1.cell8);
+                    mux_submessage->set_cell9((messages->tsaccellboard6temperature.group_payload).mux_1.cell9);
+                    mux_submessage->set_cell10((messages->tsaccellboard6temperature.group_payload).mux_1.cell10);
+                    break;
+                }
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_2: {
+                    bms::bms_tsaccellboard6temperature_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
+                    mux_submessage->set_cell11((messages->tsaccellboard6temperature.group_payload).mux_2.cell11);
+                    mux_submessage->set_cell12((messages->tsaccellboard6temperature.group_payload).mux_2.cell12);
+                    mux_submessage->set_cell13((messages->tsaccellboard6temperature.group_payload).mux_2.cell13);
+                    mux_submessage->set_cell14((messages->tsaccellboard6temperature.group_payload).mux_2.cell14);
+                    mux_submessage->set_cell15((messages->tsaccellboard6temperature.group_payload).mux_2.cell15);
+                    break;
+                }
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_3: {
+                    bms::bms_tsaccellboard6temperature_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
+                    mux_submessage->set_cell16((messages->tsaccellboard6temperature.group_payload).mux_3.cell16);
+                    mux_submessage->set_cell17((messages->tsaccellboard6temperature.group_payload).mux_3.cell17);
+                    mux_submessage->set_cell18((messages->tsaccellboard6temperature.group_payload).mux_3.cell18);
+                    mux_submessage->set_cell19((messages->tsaccellboard6temperature.group_payload).mux_3.cell19);
+                    mux_submessage->set_cell20((messages->tsaccellboard6temperature.group_payload).mux_3.cell20);
+                    break;
+                }
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_4: {
+                    bms::bms_tsaccellboard6temperature_group_mux_4 *mux_submessage = proto_msg->mutable_group_mux4();
+                    mux_submessage->set_cell21((messages->tsaccellboard6temperature.group_payload).mux_4.cell21);
+                    mux_submessage->set_cell22((messages->tsaccellboard6temperature.group_payload).mux_4.cell22);
+                    mux_submessage->set_cell23((messages->tsaccellboard6temperature.group_payload).mux_4.cell23);
+                    mux_submessage->set_cell24((messages->tsaccellboard6temperature.group_payload).mux_4.cell24);
+                    mux_submessage->set_cell25((messages->tsaccellboard6temperature.group_payload).mux_4.cell25);
+                    break;
+                }
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_5: {
+                    bms::bms_tsaccellboard6temperature_group_mux_5 *mux_submessage = proto_msg->mutable_group_mux5();
+                    mux_submessage->set_cell26((messages->tsaccellboard6temperature.group_payload).mux_5.cell26);
+                    mux_submessage->set_cell27((messages->tsaccellboard6temperature.group_payload).mux_5.cell27);
+                    mux_submessage->set_cell28((messages->tsaccellboard6temperature.group_payload).mux_5.cell28);
+                    mux_submessage->set_cell29((messages->tsaccellboard6temperature.group_payload).mux_5.cell29);
+                    mux_submessage->set_cell30((messages->tsaccellboard6temperature.group_payload).mux_5.cell30);
+                    break;
+                }
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_6: {
+                    bms::bms_tsaccellboard6temperature_group_mux_6 *mux_submessage = proto_msg->mutable_group_mux6();
+                    mux_submessage->set_cell31((messages->tsaccellboard6temperature.group_payload).mux_6.cell31);
+                    mux_submessage->set_cell32((messages->tsaccellboard6temperature.group_payload).mux_6.cell32);
+                    mux_submessage->set_cell33((messages->tsaccellboard6temperature.group_payload).mux_6.cell33);
+                    mux_submessage->set_cell34((messages->tsaccellboard6temperature.group_payload).mux_6.cell34);
+                    mux_submessage->set_cell35((messages->tsaccellboard6temperature.group_payload).mux_6.cell35);
+                    break;
+                }
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_7: {
+                    bms::bms_tsaccellboard6temperature_group_mux_7 *mux_submessage = proto_msg->mutable_group_mux7();
+                    mux_submessage->set_cell36((messages->tsaccellboard6temperature.group_payload).mux_7.cell36);
+                    mux_submessage->set_cell37((messages->tsaccellboard6temperature.group_payload).mux_7.cell37);
+                    mux_submessage->set_cell38((messages->tsaccellboard6temperature.group_payload).mux_7.cell38);
+                    mux_submessage->set_cell39((messages->tsaccellboard6temperature.group_payload).mux_7.cell39);
+                    mux_submessage->set_cell40((messages->tsaccellboard6temperature.group_payload).mux_7.cell40);
+                    break;
+                }
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_8: {
+                    bms::bms_tsaccellboard6temperature_group_mux_8 *mux_submessage = proto_msg->mutable_group_mux8();
+                    mux_submessage->set_cell41((messages->tsaccellboard6temperature.group_payload).mux_8.cell41);
+                    mux_submessage->set_cell42((messages->tsaccellboard6temperature.group_payload).mux_8.cell42);
+                    mux_submessage->set_cell43((messages->tsaccellboard6temperature.group_payload).mux_8.cell43);
+                    mux_submessage->set_cell44((messages->tsaccellboard6temperature.group_payload).mux_8.cell44);
+                    mux_submessage->set_cell45((messages->tsaccellboard6temperature.group_payload).mux_8.cell45);
+                    break;
+                }
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_9: {
+                    bms::bms_tsaccellboard6temperature_group_mux_9 *mux_submessage = proto_msg->mutable_group_mux9();
+                    mux_submessage->set_cell46((messages->tsaccellboard6temperature.group_payload).mux_9.cell46);
+                    mux_submessage->set_cell47((messages->tsaccellboard6temperature.group_payload).mux_9.cell47);
+                    mux_submessage->set_cell48((messages->tsaccellboard6temperature.group_payload).mux_9.cell48);
+                    break;
+                }
+                default: {
+                    pack->mutable_tsaccellboard6temperature()->RemoveLast();
+                    return;
+                }
+            }
+            proto_msg->set_group(messages->tsaccellboard6temperature.group);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard6temperature.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6VOLTAGEINFO: {
+            bms::bms_tsaccellboard6voltageinfo *proto_msg = pack->add_tsaccellboard6voltageinfo();
+            proto_msg->set_total(messages->tsaccellboard6voltageinfo.total);
+            proto_msg->set_average(messages->tsaccellboard6voltageinfo.average);
+            proto_msg->set_min(messages->tsaccellboard6voltageinfo.min);
+            proto_msg->set_max(messages->tsaccellboard6voltageinfo.max);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard6voltageinfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
         case CAN_BMS_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHSET: {
             bms::bms_tsacmainboardflashset *proto_msg = pack->add_tsacmainboardflashset();
             proto_msg->set_start(messages->tsacmainboardflashset.start);
@@ -2037,325 +2356,6 @@ void bms_proto_interface_serialize_from_id(CanBmsMessageFrameId id, bms::Pack *p
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->tsacmainboardbalancingset.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASH: {
-            bms::bms_tsaccellboard5flash *proto_msg = pack->add_tsaccellboard5flash();
-            proto_msg->set_mainboardtx(messages->tsaccellboard5flash.mainboardtx);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard5flash.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5VERSION: {
-            bms::bms_tsaccellboard5version *proto_msg = pack->add_tsaccellboard5version();
-            proto_msg->set_major(messages->tsaccellboard5version.major);
-            proto_msg->set_minor(messages->tsaccellboard5version.minor);
-            proto_msg->set_patch(messages->tsaccellboard5version.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard5version.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5VERSIONINFO: {
-            bms::bms_tsaccellboard5versioninfo *proto_msg = pack->add_tsaccellboard5versioninfo();
-            proto_msg->set_buildtime(messages->tsaccellboard5versioninfo.buildtime);
-            proto_msg->set_commithash(messages->tsaccellboard5versioninfo.commithash);
-            proto_msg->set_dirty(messages->tsaccellboard5versioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard5versioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5LIBCANVERSION: {
-            bms::bms_tsaccellboard5libcanversion *proto_msg = pack->add_tsaccellboard5libcanversion();
-            proto_msg->set_major(messages->tsaccellboard5libcanversion.major);
-            proto_msg->set_minor(messages->tsaccellboard5libcanversion.minor);
-            proto_msg->set_patch(messages->tsaccellboard5libcanversion.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard5libcanversion.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5LIBCANVERSIONINFO: {
-            bms::bms_tsaccellboard5libcanversioninfo *proto_msg = pack->add_tsaccellboard5libcanversioninfo();
-            proto_msg->set_generationtime(messages->tsaccellboard5libcanversioninfo.generationtime);
-            proto_msg->set_commithash(messages->tsaccellboard5libcanversioninfo.commithash);
-            proto_msg->set_dirty(messages->tsaccellboard5libcanversioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard5libcanversioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5BALANCINGTEMPERATURE: {
-            bms::bms_tsaccellboard5balancingtemperature *proto_msg = pack->add_tsaccellboard5balancingtemperature();
-            proto_msg->set_dischargeresistor1(messages->tsaccellboard5balancingtemperature.dischargeresistor1);
-            proto_msg->set_dischargeresistor2(messages->tsaccellboard5balancingtemperature.dischargeresistor2);
-            proto_msg->set_dischargeresistor3(messages->tsaccellboard5balancingtemperature.dischargeresistor3);
-            proto_msg->set_dischargeresistor4(messages->tsaccellboard5balancingtemperature.dischargeresistor4);
-            proto_msg->set_dischargeresistor5(messages->tsaccellboard5balancingtemperature.dischargeresistor5);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard5balancingtemperature.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5BALANCING: {
-            bms::bms_tsaccellboard5balancing *proto_msg = pack->add_tsaccellboard5balancing();
-            proto_msg->set_cell1(messages->tsaccellboard5balancing.cell1);
-            proto_msg->set_cell2(messages->tsaccellboard5balancing.cell2);
-            proto_msg->set_cell3(messages->tsaccellboard5balancing.cell3);
-            proto_msg->set_cell4(messages->tsaccellboard5balancing.cell4);
-            proto_msg->set_cell5(messages->tsaccellboard5balancing.cell5);
-            proto_msg->set_cell6(messages->tsaccellboard5balancing.cell6);
-            proto_msg->set_cell7(messages->tsaccellboard5balancing.cell7);
-            proto_msg->set_cell8(messages->tsaccellboard5balancing.cell8);
-            proto_msg->set_cell9(messages->tsaccellboard5balancing.cell9);
-            proto_msg->set_cell10(messages->tsaccellboard5balancing.cell10);
-            proto_msg->set_cell11(messages->tsaccellboard5balancing.cell11);
-            proto_msg->set_cell12(messages->tsaccellboard5balancing.cell12);
-            proto_msg->set_cell13(messages->tsaccellboard5balancing.cell13);
-            proto_msg->set_cell14(messages->tsaccellboard5balancing.cell14);
-            proto_msg->set_cell15(messages->tsaccellboard5balancing.cell15);
-            proto_msg->set_cell16(messages->tsaccellboard5balancing.cell16);
-            proto_msg->set_cell17(messages->tsaccellboard5balancing.cell17);
-            proto_msg->set_cell18(messages->tsaccellboard5balancing.cell18);
-            proto_msg->set_cell19(messages->tsaccellboard5balancing.cell19);
-            proto_msg->set_cell20(messages->tsaccellboard5balancing.cell20);
-            proto_msg->set_cell21(messages->tsaccellboard5balancing.cell21);
-            proto_msg->set_cell22(messages->tsaccellboard5balancing.cell22);
-            proto_msg->set_cell23(messages->tsaccellboard5balancing.cell23);
-            proto_msg->set_cell24(messages->tsaccellboard5balancing.cell24);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard5balancing.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5ERROR: {
-            bms::bms_tsaccellboard5error *proto_msg = pack->add_tsaccellboard5error();
-            proto_msg->set_post(messages->tsaccellboard5error.post);
-            proto_msg->set_cellundervoltage(messages->tsaccellboard5error.cellundervoltage);
-            proto_msg->set_cellovervoltage(messages->tsaccellboard5error.cellovervoltage);
-            proto_msg->set_cellundertemperature(messages->tsaccellboard5error.cellundertemperature);
-            proto_msg->set_cellovertemperature(messages->tsaccellboard5error.cellovertemperature);
-            proto_msg->set_dischargeresistorundertemperature(messages->tsaccellboard5error.dischargeresistorundertemperature);
-            proto_msg->set_dischargeresistorovertemperature(messages->tsaccellboard5error.dischargeresistorovertemperature);
-            proto_msg->set_cancommunication(messages->tsaccellboard5error.cancommunication);
-            proto_msg->set_flash(messages->tsaccellboard5error.flash);
-            proto_msg->set_bmsmonitorcommunication(messages->tsaccellboard5error.bmsmonitorcommunication);
-            proto_msg->set_openwire1(messages->tsaccellboard5error.openwire1);
-            proto_msg->set_openwire2(messages->tsaccellboard5error.openwire2);
-            proto_msg->set_openwire3(messages->tsaccellboard5error.openwire3);
-            proto_msg->set_openwire4(messages->tsaccellboard5error.openwire4);
-            proto_msg->set_openwire5(messages->tsaccellboard5error.openwire5);
-            proto_msg->set_openwire6(messages->tsaccellboard5error.openwire6);
-            proto_msg->set_openwire7(messages->tsaccellboard5error.openwire7);
-            proto_msg->set_openwire8(messages->tsaccellboard5error.openwire8);
-            proto_msg->set_openwire9(messages->tsaccellboard5error.openwire9);
-            proto_msg->set_openwire10(messages->tsaccellboard5error.openwire10);
-            proto_msg->set_openwire11(messages->tsaccellboard5error.openwire11);
-            proto_msg->set_openwire12(messages->tsaccellboard5error.openwire12);
-            proto_msg->set_openwire13(messages->tsaccellboard5error.openwire13);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard5error.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5FSM: {
-            bms::bms_tsaccellboard5fsm *proto_msg = pack->add_tsaccellboard5fsm();
-            proto_msg->set_status((bms::bms_tsaccellboard5fsm_status)messages->tsaccellboard5fsm.status);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard5fsm.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5VOLTAGE: {
-            bms::bms_tsaccellboard5voltage *proto_msg = pack->add_tsaccellboard5voltage();
-            switch (messages->tsaccellboard5voltage.group) {
-                case TSACCELLBOARD5VOLTAGE_MUX_ID_0: {
-                    bms::bms_tsaccellboard5voltage_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
-                    mux_submessage->set_cell1((messages->tsaccellboard5voltage.group_payload).mux_0.cell1);
-                    mux_submessage->set_cell2((messages->tsaccellboard5voltage.group_payload).mux_0.cell2);
-                    mux_submessage->set_cell3((messages->tsaccellboard5voltage.group_payload).mux_0.cell3);
-                    mux_submessage->set_cell4((messages->tsaccellboard5voltage.group_payload).mux_0.cell4);
-                    mux_submessage->set_cell5((messages->tsaccellboard5voltage.group_payload).mux_0.cell5);
-                    mux_submessage->set_cell6((messages->tsaccellboard5voltage.group_payload).mux_0.cell6);
-                    break;
-                }
-                case TSACCELLBOARD5VOLTAGE_MUX_ID_1: {
-                    bms::bms_tsaccellboard5voltage_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
-                    mux_submessage->set_cell7((messages->tsaccellboard5voltage.group_payload).mux_1.cell7);
-                    mux_submessage->set_cell8((messages->tsaccellboard5voltage.group_payload).mux_1.cell8);
-                    mux_submessage->set_cell9((messages->tsaccellboard5voltage.group_payload).mux_1.cell9);
-                    mux_submessage->set_cell10((messages->tsaccellboard5voltage.group_payload).mux_1.cell10);
-                    mux_submessage->set_cell11((messages->tsaccellboard5voltage.group_payload).mux_1.cell11);
-                    mux_submessage->set_cell12((messages->tsaccellboard5voltage.group_payload).mux_1.cell12);
-                    break;
-                }
-                case TSACCELLBOARD5VOLTAGE_MUX_ID_2: {
-                    bms::bms_tsaccellboard5voltage_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
-                    mux_submessage->set_cell13((messages->tsaccellboard5voltage.group_payload).mux_2.cell13);
-                    mux_submessage->set_cell14((messages->tsaccellboard5voltage.group_payload).mux_2.cell14);
-                    mux_submessage->set_cell15((messages->tsaccellboard5voltage.group_payload).mux_2.cell15);
-                    mux_submessage->set_cell16((messages->tsaccellboard5voltage.group_payload).mux_2.cell16);
-                    mux_submessage->set_cell17((messages->tsaccellboard5voltage.group_payload).mux_2.cell17);
-                    mux_submessage->set_cell18((messages->tsaccellboard5voltage.group_payload).mux_2.cell18);
-                    break;
-                }
-                case TSACCELLBOARD5VOLTAGE_MUX_ID_3: {
-                    bms::bms_tsaccellboard5voltage_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
-                    mux_submessage->set_cell19((messages->tsaccellboard5voltage.group_payload).mux_3.cell19);
-                    mux_submessage->set_cell20((messages->tsaccellboard5voltage.group_payload).mux_3.cell20);
-                    mux_submessage->set_cell21((messages->tsaccellboard5voltage.group_payload).mux_3.cell21);
-                    mux_submessage->set_cell22((messages->tsaccellboard5voltage.group_payload).mux_3.cell22);
-                    mux_submessage->set_cell23((messages->tsaccellboard5voltage.group_payload).mux_3.cell23);
-                    mux_submessage->set_cell24((messages->tsaccellboard5voltage.group_payload).mux_3.cell24);
-                    break;
-                }
-                default: {
-                    pack->mutable_tsaccellboard5voltage()->RemoveLast();
-                    return;
-                }
-            }
-            proto_msg->set_group(messages->tsaccellboard5voltage.group);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard5voltage.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5TEMPERATUREINFO: {
-            bms::bms_tsaccellboard5temperatureinfo *proto_msg = pack->add_tsaccellboard5temperatureinfo();
-            proto_msg->set_min(messages->tsaccellboard5temperatureinfo.min);
-            proto_msg->set_max(messages->tsaccellboard5temperatureinfo.max);
-            proto_msg->set_average(messages->tsaccellboard5temperatureinfo.average);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard5temperatureinfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5TEMPERATURE: {
-            bms::bms_tsaccellboard5temperature *proto_msg = pack->add_tsaccellboard5temperature();
-            switch (messages->tsaccellboard5temperature.group) {
-                case TSACCELLBOARD5TEMPERATURE_MUX_ID_0: {
-                    bms::bms_tsaccellboard5temperature_group_mux_0 *mux_submessage = proto_msg->mutable_group_mux0();
-                    mux_submessage->set_cell1((messages->tsaccellboard5temperature.group_payload).mux_0.cell1);
-                    mux_submessage->set_cell2((messages->tsaccellboard5temperature.group_payload).mux_0.cell2);
-                    mux_submessage->set_cell3((messages->tsaccellboard5temperature.group_payload).mux_0.cell3);
-                    mux_submessage->set_cell4((messages->tsaccellboard5temperature.group_payload).mux_0.cell4);
-                    mux_submessage->set_cell5((messages->tsaccellboard5temperature.group_payload).mux_0.cell5);
-                    break;
-                }
-                case TSACCELLBOARD5TEMPERATURE_MUX_ID_1: {
-                    bms::bms_tsaccellboard5temperature_group_mux_1 *mux_submessage = proto_msg->mutable_group_mux1();
-                    mux_submessage->set_cell6((messages->tsaccellboard5temperature.group_payload).mux_1.cell6);
-                    mux_submessage->set_cell7((messages->tsaccellboard5temperature.group_payload).mux_1.cell7);
-                    mux_submessage->set_cell8((messages->tsaccellboard5temperature.group_payload).mux_1.cell8);
-                    mux_submessage->set_cell9((messages->tsaccellboard5temperature.group_payload).mux_1.cell9);
-                    mux_submessage->set_cell10((messages->tsaccellboard5temperature.group_payload).mux_1.cell10);
-                    break;
-                }
-                case TSACCELLBOARD5TEMPERATURE_MUX_ID_2: {
-                    bms::bms_tsaccellboard5temperature_group_mux_2 *mux_submessage = proto_msg->mutable_group_mux2();
-                    mux_submessage->set_cell11((messages->tsaccellboard5temperature.group_payload).mux_2.cell11);
-                    mux_submessage->set_cell12((messages->tsaccellboard5temperature.group_payload).mux_2.cell12);
-                    mux_submessage->set_cell13((messages->tsaccellboard5temperature.group_payload).mux_2.cell13);
-                    mux_submessage->set_cell14((messages->tsaccellboard5temperature.group_payload).mux_2.cell14);
-                    mux_submessage->set_cell15((messages->tsaccellboard5temperature.group_payload).mux_2.cell15);
-                    break;
-                }
-                case TSACCELLBOARD5TEMPERATURE_MUX_ID_3: {
-                    bms::bms_tsaccellboard5temperature_group_mux_3 *mux_submessage = proto_msg->mutable_group_mux3();
-                    mux_submessage->set_cell16((messages->tsaccellboard5temperature.group_payload).mux_3.cell16);
-                    mux_submessage->set_cell17((messages->tsaccellboard5temperature.group_payload).mux_3.cell17);
-                    mux_submessage->set_cell18((messages->tsaccellboard5temperature.group_payload).mux_3.cell18);
-                    mux_submessage->set_cell19((messages->tsaccellboard5temperature.group_payload).mux_3.cell19);
-                    mux_submessage->set_cell20((messages->tsaccellboard5temperature.group_payload).mux_3.cell20);
-                    break;
-                }
-                case TSACCELLBOARD5TEMPERATURE_MUX_ID_4: {
-                    bms::bms_tsaccellboard5temperature_group_mux_4 *mux_submessage = proto_msg->mutable_group_mux4();
-                    mux_submessage->set_cell21((messages->tsaccellboard5temperature.group_payload).mux_4.cell21);
-                    mux_submessage->set_cell22((messages->tsaccellboard5temperature.group_payload).mux_4.cell22);
-                    mux_submessage->set_cell23((messages->tsaccellboard5temperature.group_payload).mux_4.cell23);
-                    mux_submessage->set_cell24((messages->tsaccellboard5temperature.group_payload).mux_4.cell24);
-                    mux_submessage->set_cell25((messages->tsaccellboard5temperature.group_payload).mux_4.cell25);
-                    break;
-                }
-                case TSACCELLBOARD5TEMPERATURE_MUX_ID_5: {
-                    bms::bms_tsaccellboard5temperature_group_mux_5 *mux_submessage = proto_msg->mutable_group_mux5();
-                    mux_submessage->set_cell26((messages->tsaccellboard5temperature.group_payload).mux_5.cell26);
-                    mux_submessage->set_cell27((messages->tsaccellboard5temperature.group_payload).mux_5.cell27);
-                    mux_submessage->set_cell28((messages->tsaccellboard5temperature.group_payload).mux_5.cell28);
-                    mux_submessage->set_cell29((messages->tsaccellboard5temperature.group_payload).mux_5.cell29);
-                    mux_submessage->set_cell30((messages->tsaccellboard5temperature.group_payload).mux_5.cell30);
-                    break;
-                }
-                case TSACCELLBOARD5TEMPERATURE_MUX_ID_6: {
-                    bms::bms_tsaccellboard5temperature_group_mux_6 *mux_submessage = proto_msg->mutable_group_mux6();
-                    mux_submessage->set_cell31((messages->tsaccellboard5temperature.group_payload).mux_6.cell31);
-                    mux_submessage->set_cell32((messages->tsaccellboard5temperature.group_payload).mux_6.cell32);
-                    mux_submessage->set_cell33((messages->tsaccellboard5temperature.group_payload).mux_6.cell33);
-                    mux_submessage->set_cell34((messages->tsaccellboard5temperature.group_payload).mux_6.cell34);
-                    mux_submessage->set_cell35((messages->tsaccellboard5temperature.group_payload).mux_6.cell35);
-                    break;
-                }
-                case TSACCELLBOARD5TEMPERATURE_MUX_ID_7: {
-                    bms::bms_tsaccellboard5temperature_group_mux_7 *mux_submessage = proto_msg->mutable_group_mux7();
-                    mux_submessage->set_cell36((messages->tsaccellboard5temperature.group_payload).mux_7.cell36);
-                    mux_submessage->set_cell37((messages->tsaccellboard5temperature.group_payload).mux_7.cell37);
-                    mux_submessage->set_cell38((messages->tsaccellboard5temperature.group_payload).mux_7.cell38);
-                    mux_submessage->set_cell39((messages->tsaccellboard5temperature.group_payload).mux_7.cell39);
-                    mux_submessage->set_cell40((messages->tsaccellboard5temperature.group_payload).mux_7.cell40);
-                    break;
-                }
-                case TSACCELLBOARD5TEMPERATURE_MUX_ID_8: {
-                    bms::bms_tsaccellboard5temperature_group_mux_8 *mux_submessage = proto_msg->mutable_group_mux8();
-                    mux_submessage->set_cell41((messages->tsaccellboard5temperature.group_payload).mux_8.cell41);
-                    mux_submessage->set_cell42((messages->tsaccellboard5temperature.group_payload).mux_8.cell42);
-                    mux_submessage->set_cell43((messages->tsaccellboard5temperature.group_payload).mux_8.cell43);
-                    mux_submessage->set_cell44((messages->tsaccellboard5temperature.group_payload).mux_8.cell44);
-                    mux_submessage->set_cell45((messages->tsaccellboard5temperature.group_payload).mux_8.cell45);
-                    break;
-                }
-                case TSACCELLBOARD5TEMPERATURE_MUX_ID_9: {
-                    bms::bms_tsaccellboard5temperature_group_mux_9 *mux_submessage = proto_msg->mutable_group_mux9();
-                    mux_submessage->set_cell46((messages->tsaccellboard5temperature.group_payload).mux_9.cell46);
-                    mux_submessage->set_cell47((messages->tsaccellboard5temperature.group_payload).mux_9.cell47);
-                    mux_submessage->set_cell48((messages->tsaccellboard5temperature.group_payload).mux_9.cell48);
-                    break;
-                }
-                default: {
-                    pack->mutable_tsaccellboard5temperature()->RemoveLast();
-                    return;
-                }
-            }
-            proto_msg->set_group(messages->tsaccellboard5temperature.group);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard5temperature.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5VOLTAGEINFO: {
-            bms::bms_tsaccellboard5voltageinfo *proto_msg = pack->add_tsaccellboard5voltageinfo();
-            proto_msg->set_total(messages->tsaccellboard5voltageinfo.total);
-            proto_msg->set_average(messages->tsaccellboard5voltageinfo.average);
-            proto_msg->set_min(messages->tsaccellboard5voltageinfo.min);
-            proto_msg->set_max(messages->tsaccellboard5voltageinfo.max);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard5voltageinfo.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
