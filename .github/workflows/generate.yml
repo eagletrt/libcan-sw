@@ -24,9 +24,7 @@ permissions:
 
 jobs:
   generate-library:
-    runs-on:
-      group: ci-runners
-      labels: Linux
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout generator branch
