@@ -28,8 +28,8 @@
   "frameworks": "*",
   "platforms": "*",
   "headers": [
-    "include/primary/can-primary-api.h",
     "include/inverters/can-inverters-api.h",
+    "include/primary/can-primary-api.h",
     "include/bms/can-bms-api.h"
     ],
   "examples": [],
@@ -41,8 +41,8 @@
   },
   "build": {
     "flags": [
-      "-I include/primary",
       "-I include/inverters",
+      "-I include/primary",
       "-I include/bms",
       "-std=c23"
     ],

@@ -25,303 +25,76 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM: {
-            primary::primary_coolingfsm *proto_msg = pack->add_coolingfsm();
-            proto_msg->set_status((primary::primary_coolingfsm_status)messages->coolingfsm.status);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM: {
+            primary::primary_dasrearfsm *proto_msg = pack->add_dasrearfsm();
+            proto_msg->set_status((primary::primary_dasrearfsm_status)messages->dasrearfsm.status);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->coolingfsm.timestamp);
+            proto_msg->set_inner_timestamp(messages->dasrearfsm.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION: {
-            primary::primary_coolingversion *proto_msg = pack->add_coolingversion();
-            proto_msg->set_major(messages->coolingversion.major);
-            proto_msg->set_minor(messages->coolingversion.minor);
-            proto_msg->set_patch(messages->coolingversion.patch);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION: {
+            primary::primary_dasrearversion *proto_msg = pack->add_dasrearversion();
+            proto_msg->set_major(messages->dasrearversion.major);
+            proto_msg->set_minor(messages->dasrearversion.minor);
+            proto_msg->set_patch(messages->dasrearversion.patch);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->coolingversion.timestamp);
+            proto_msg->set_inner_timestamp(messages->dasrearversion.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO: {
-            primary::primary_coolingversioninfo *proto_msg = pack->add_coolingversioninfo();
-            proto_msg->set_buildtime(messages->coolingversioninfo.buildtime);
-            proto_msg->set_commithash(messages->coolingversioninfo.commithash);
-            proto_msg->set_dirty(messages->coolingversioninfo.dirty);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO: {
+            primary::primary_dasrearversioninfo *proto_msg = pack->add_dasrearversioninfo();
+            proto_msg->set_buildtime(messages->dasrearversioninfo.buildtime);
+            proto_msg->set_commithash(messages->dasrearversioninfo.commithash);
+            proto_msg->set_dirty(messages->dasrearversioninfo.dirty);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->coolingversioninfo.timestamp);
+            proto_msg->set_inner_timestamp(messages->dasrearversioninfo.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION: {
-            primary::primary_coolinglibcanversion *proto_msg = pack->add_coolinglibcanversion();
-            proto_msg->set_major(messages->coolinglibcanversion.major);
-            proto_msg->set_minor(messages->coolinglibcanversion.minor);
-            proto_msg->set_patch(messages->coolinglibcanversion.patch);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION: {
+            primary::primary_dasrearlibcanversion *proto_msg = pack->add_dasrearlibcanversion();
+            proto_msg->set_major(messages->dasrearlibcanversion.major);
+            proto_msg->set_minor(messages->dasrearlibcanversion.minor);
+            proto_msg->set_patch(messages->dasrearlibcanversion.patch);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->coolinglibcanversion.timestamp);
+            proto_msg->set_inner_timestamp(messages->dasrearlibcanversion.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO: {
-            primary::primary_coolinglibcanversioninfo *proto_msg = pack->add_coolinglibcanversioninfo();
-            proto_msg->set_generationtime(messages->coolinglibcanversioninfo.generationtime);
-            proto_msg->set_commithash(messages->coolinglibcanversioninfo.commithash);
-            proto_msg->set_dirty(messages->coolinglibcanversioninfo.dirty);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO: {
+            primary::primary_dasrearlibcanversioninfo *proto_msg = pack->add_dasrearlibcanversioninfo();
+            proto_msg->set_generationtime(messages->dasrearlibcanversioninfo.generationtime);
+            proto_msg->set_commithash(messages->dasrearlibcanversioninfo.commithash);
+            proto_msg->set_dirty(messages->dasrearlibcanversioninfo.dirty);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->coolinglibcanversioninfo.timestamp);
+            proto_msg->set_inner_timestamp(messages->dasrearlibcanversioninfo.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE: {
-            primary::primary_coolingmotortemperature *proto_msg = pack->add_coolingmotortemperature();
-            proto_msg->set_frontleft(messages->coolingmotortemperature.frontleft);
-            proto_msg->set_frontright(messages->coolingmotortemperature.frontright);
-            proto_msg->set_rearleft(messages->coolingmotortemperature.rearleft);
-            proto_msg->set_rearright(messages->coolingmotortemperature.rearright);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR: {
+            primary::primary_tyretemperaturerear *proto_msg = pack->add_tyretemperaturerear();
+            proto_msg->set_rearright(messages->tyretemperaturerear.rearright);
+            proto_msg->set_rearleft(messages->tyretemperaturerear.rearleft);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->coolingmotortemperature.timestamp);
+            proto_msg->set_inner_timestamp(messages->tyretemperaturerear.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE: {
-            primary::primary_coolingcircuittemperature *proto_msg = pack->add_coolingcircuittemperature();
-            proto_msg->set_radiatorleft(messages->coolingcircuittemperature.radiatorleft);
-            proto_msg->set_radiatorright(messages->coolingcircuittemperature.radiatorright);
-            proto_msg->set_pumpleft(messages->coolingcircuittemperature.pumpleft);
-            proto_msg->set_pumpright(messages->coolingcircuittemperature.pumpright);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR: {
+            primary::primary_suspensionrear *proto_msg = pack->add_suspensionrear();
+            proto_msg->set_heave(messages->suspensionrear.heave);
+            proto_msg->set_roll(messages->suspensionrear.roll);
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->coolingcircuittemperature.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE: {
-            primary::primary_coolingpowertemperature *proto_msg = pack->add_coolingpowertemperature();
-            proto_msg->set_tsacin(messages->coolingpowertemperature.tsacin);
-            proto_msg->set_tsacout(messages->coolingpowertemperature.tsacout);
-            proto_msg->set_invertersout(messages->coolingpowertemperature.invertersout);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->coolingpowertemperature.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT: {
-            primary::primary_coolingout *proto_msg = pack->add_coolingout();
-            proto_msg->set_pumpleft(messages->coolingout.pumpleft);
-            proto_msg->set_pumpright(messages->coolingout.pumpright);
-            proto_msg->set_fanleft(messages->coolingout.fanleft);
-            proto_msg->set_fanright(messages->coolingout.fanright);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->coolingout.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM: {
-            primary::primary_telemetryfsm *proto_msg = pack->add_telemetryfsm();
-            proto_msg->set_status((primary::primary_telemetryfsm_status)messages->telemetryfsm.status);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->telemetryfsm.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION: {
-            primary::primary_telemetryversion *proto_msg = pack->add_telemetryversion();
-            proto_msg->set_major(messages->telemetryversion.major);
-            proto_msg->set_minor(messages->telemetryversion.minor);
-            proto_msg->set_patch(messages->telemetryversion.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->telemetryversion.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO: {
-            primary::primary_telemetryversioninfo *proto_msg = pack->add_telemetryversioninfo();
-            proto_msg->set_buildtime(messages->telemetryversioninfo.buildtime);
-            proto_msg->set_commithash(messages->telemetryversioninfo.commithash);
-            proto_msg->set_dirty(messages->telemetryversioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->telemetryversioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION: {
-            primary::primary_telemetrylibcanversion *proto_msg = pack->add_telemetrylibcanversion();
-            proto_msg->set_major(messages->telemetrylibcanversion.major);
-            proto_msg->set_minor(messages->telemetrylibcanversion.minor);
-            proto_msg->set_patch(messages->telemetrylibcanversion.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->telemetrylibcanversion.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO: {
-            primary::primary_telemetrylibcanversioninfo *proto_msg = pack->add_telemetrylibcanversioninfo();
-            proto_msg->set_generationtime(messages->telemetrylibcanversioninfo.generationtime);
-            proto_msg->set_commithash(messages->telemetrylibcanversioninfo.commithash);
-            proto_msg->set_dirty(messages->telemetrylibcanversioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->telemetrylibcanversioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION: {
-            primary::primary_estimatedvehicleposition *proto_msg = pack->add_estimatedvehicleposition();
-            proto_msg->set_x(messages->estimatedvehicleposition.x);
-            proto_msg->set_y(messages->estimatedvehicleposition.y);
-            proto_msg->set_psi(messages->estimatedvehicleposition.psi);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->estimatedvehicleposition.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY: {
-            primary::primary_estimatedvehiclevelocity *proto_msg = pack->add_estimatedvehiclevelocity();
-            proto_msg->set_u(messages->estimatedvehiclevelocity.u);
-            proto_msg->set_v(messages->estimatedvehiclevelocity.v);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->estimatedvehiclevelocity.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP: {
-            primary::primary_currentlap *proto_msg = pack->add_currentlap();
-            proto_msg->set_number(messages->currentlap.number);
-            proto_msg->set_deltabestlap(messages->currentlap.deltabestlap);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->currentlap.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP: {
-            primary::primary_bestlap *proto_msg = pack->add_bestlap();
-            proto_msg->set_number(messages->bestlap.number);
-            proto_msg->set_time(messages->bestlap.time);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->bestlap.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP: {
-            primary::primary_lastlap *proto_msg = pack->add_lastlap();
-            proto_msg->set_time(messages->lastlap.time);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->lastlap.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS: {
-            primary::primary_laps *proto_msg = pack->add_laps();
-            proto_msg->set_totalnumber(messages->laps.totalnumber);
-            proto_msg->set_totaltime(messages->laps.totaltime);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->laps.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES: {
-            primary::primary_curvilinearcoordinates *proto_msg = pack->add_curvilinearcoordinates();
-            proto_msg->set_s(messages->curvilinearcoordinates.s);
-            proto_msg->set_n(messages->curvilinearcoordinates.n);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->curvilinearcoordinates.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET: {
-            primary::primary_raspberrytsacbalancingset *proto_msg = pack->add_raspberrytsacbalancingset();
-            proto_msg->set_start(messages->raspberrytsacbalancingset.start);
-            proto_msg->set_threshold(messages->raspberrytsacbalancingset.threshold);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->raspberrytsacbalancingset.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET: {
-            primary::primary_raspberrylvacbalancingset *proto_msg = pack->add_raspberrylvacbalancingset();
-            proto_msg->set_start(messages->raspberrylvacbalancingset.start);
-            proto_msg->set_threshold(messages->raspberrylvacbalancingset.threshold);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->raspberrylvacbalancingset.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION: {
-            primary::primary_controlsversion *proto_msg = pack->add_controlsversion();
-            proto_msg->set_major(messages->controlsversion.major);
-            proto_msg->set_minor(messages->controlsversion.minor);
-            proto_msg->set_patch(messages->controlsversion.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->controlsversion.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO: {
-            primary::primary_controlsversioninfo *proto_msg = pack->add_controlsversioninfo();
-            proto_msg->set_buildtime(messages->controlsversioninfo.buildtime);
-            proto_msg->set_commithash(messages->controlsversioninfo.commithash);
-            proto_msg->set_dirty(messages->controlsversioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->controlsversioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION: {
-            primary::primary_controlslibcanversion *proto_msg = pack->add_controlslibcanversion();
-            proto_msg->set_major(messages->controlslibcanversion.major);
-            proto_msg->set_minor(messages->controlslibcanversion.minor);
-            proto_msg->set_patch(messages->controlslibcanversion.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->controlslibcanversion.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO: {
-            primary::primary_controlslibcanversioninfo *proto_msg = pack->add_controlslibcanversioninfo();
-            proto_msg->set_generationtime(messages->controlslibcanversioninfo.generationtime);
-            proto_msg->set_commithash(messages->controlslibcanversioninfo.commithash);
-            proto_msg->set_dirty(messages->controlslibcanversioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->controlslibcanversioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET: {
-            primary::primary_coolingraspberryset *proto_msg = pack->add_coolingraspberryset();
-            proto_msg->set_modeauto(messages->coolingraspberryset.modeauto);
-            proto_msg->set_fanright(messages->coolingraspberryset.fanright);
-            proto_msg->set_fanleft(messages->coolingraspberryset.fanleft);
-            proto_msg->set_pumpright(messages->coolingraspberryset.pumpright);
-            proto_msg->set_pumpleft(messages->coolingraspberryset.pumpleft);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->coolingraspberryset.timestamp);
+            proto_msg->set_inner_timestamp(messages->suspensionrear.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
@@ -594,76 +367,625 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFSM: {
-            primary::primary_dasrearfsm *proto_msg = pack->add_dasrearfsm();
-            proto_msg->set_status((primary::primary_dasrearfsm_status)messages->dasrearfsm.status);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER256: {
+            primary::primary_charger256 *proto_msg = pack->add_charger256();
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->dasrearfsm.timestamp);
+            proto_msg->set_inner_timestamp(messages->charger256.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSION: {
-            primary::primary_dasrearversion *proto_msg = pack->add_dasrearversion();
-            proto_msg->set_major(messages->dasrearversion.major);
-            proto_msg->set_minor(messages->dasrearversion.minor);
-            proto_msg->set_patch(messages->dasrearversion.patch);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER272: {
+            primary::primary_charger272 *proto_msg = pack->add_charger272();
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->dasrearversion.timestamp);
+            proto_msg->set_inner_timestamp(messages->charger272.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARVERSIONINFO: {
-            primary::primary_dasrearversioninfo *proto_msg = pack->add_dasrearversioninfo();
-            proto_msg->set_buildtime(messages->dasrearversioninfo.buildtime);
-            proto_msg->set_commithash(messages->dasrearversioninfo.commithash);
-            proto_msg->set_dirty(messages->dasrearversioninfo.dirty);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER288: {
+            primary::primary_charger288 *proto_msg = pack->add_charger288();
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->dasrearversioninfo.timestamp);
+            proto_msg->set_inner_timestamp(messages->charger288.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSION: {
-            primary::primary_dasrearlibcanversion *proto_msg = pack->add_dasrearlibcanversion();
-            proto_msg->set_major(messages->dasrearlibcanversion.major);
-            proto_msg->set_minor(messages->dasrearlibcanversion.minor);
-            proto_msg->set_patch(messages->dasrearlibcanversion.patch);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER304: {
+            primary::primary_charger304 *proto_msg = pack->add_charger304();
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->dasrearlibcanversion.timestamp);
+            proto_msg->set_inner_timestamp(messages->charger304.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARLIBCANVERSIONINFO: {
-            primary::primary_dasrearlibcanversioninfo *proto_msg = pack->add_dasrearlibcanversioninfo();
-            proto_msg->set_generationtime(messages->dasrearlibcanversioninfo.generationtime);
-            proto_msg->set_commithash(messages->dasrearlibcanversioninfo.commithash);
-            proto_msg->set_dirty(messages->dasrearlibcanversioninfo.dirty);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER320: {
+            primary::primary_charger320 *proto_msg = pack->add_charger320();
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->dasrearlibcanversioninfo.timestamp);
+            proto_msg->set_inner_timestamp(messages->charger320.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TYRETEMPERATUREREAR: {
-            primary::primary_tyretemperaturerear *proto_msg = pack->add_tyretemperaturerear();
-            proto_msg->set_rearright(messages->tyretemperaturerear.rearright);
-            proto_msg->set_rearleft(messages->tyretemperaturerear.rearleft);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER344: {
+            primary::primary_charger344 *proto_msg = pack->add_charger344();
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tyretemperaturerear.timestamp);
+            proto_msg->set_inner_timestamp(messages->charger344.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SUSPENSIONREAR: {
-            primary::primary_suspensionrear *proto_msg = pack->add_suspensionrear();
-            proto_msg->set_heave(messages->suspensionrear.heave);
-            proto_msg->set_roll(messages->suspensionrear.roll);
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER352: {
+            primary::primary_charger352 *proto_msg = pack->add_charger352();
 
 #ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->suspensionrear.timestamp);
+            proto_msg->set_inner_timestamp(messages->charger352.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER368: {
+            primary::primary_charger368 *proto_msg = pack->add_charger368();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->charger368.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER416: {
+            primary::primary_charger416 *proto_msg = pack->add_charger416();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->charger416.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER432: {
+            primary::primary_charger432 *proto_msg = pack->add_charger432();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->charger432.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER448: {
+            primary::primary_charger448 *proto_msg = pack->add_charger448();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->charger448.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM: {
+            primary::primary_steeringwheelfsm *proto_msg = pack->add_steeringwheelfsm();
+            proto_msg->set_status((primary::primary_steeringwheelfsm_status)messages->steeringwheelfsm.status);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringwheelfsm.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION: {
+            primary::primary_steeringwheelversion *proto_msg = pack->add_steeringwheelversion();
+            proto_msg->set_major(messages->steeringwheelversion.major);
+            proto_msg->set_minor(messages->steeringwheelversion.minor);
+            proto_msg->set_patch(messages->steeringwheelversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringwheelversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO: {
+            primary::primary_steeringwheelversioninfo *proto_msg = pack->add_steeringwheelversioninfo();
+            proto_msg->set_buildtime(messages->steeringwheelversioninfo.buildtime);
+            proto_msg->set_commithash(messages->steeringwheelversioninfo.commithash);
+            proto_msg->set_dirty(messages->steeringwheelversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringwheelversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION: {
+            primary::primary_steeringwheellibcanversion *proto_msg = pack->add_steeringwheellibcanversion();
+            proto_msg->set_major(messages->steeringwheellibcanversion.major);
+            proto_msg->set_minor(messages->steeringwheellibcanversion.minor);
+            proto_msg->set_patch(messages->steeringwheellibcanversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringwheellibcanversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO: {
+            primary::primary_steeringwheellibcanversioninfo *proto_msg = pack->add_steeringwheellibcanversioninfo();
+            proto_msg->set_generationtime(messages->steeringwheellibcanversioninfo.generationtime);
+            proto_msg->set_commithash(messages->steeringwheellibcanversioninfo.commithash);
+            proto_msg->set_dirty(messages->steeringwheellibcanversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringwheellibcanversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET: {
+            primary::primary_controlmapsset *proto_msg = pack->add_controlmapsset();
+            proto_msg->set_power(messages->controlmapsset.power);
+            proto_msg->set_torquevectoring(messages->controlmapsset.torquevectoring);
+            proto_msg->set_regen(messages->controlmapsset.regen);
+            proto_msg->set_launchcontrol(messages->controlmapsset.launchcontrol);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->controlmapsset.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION: {
+            primary::primary_driveraction *proto_msg = pack->add_driveraction();
+            proto_msg->set_log(messages->driveraction.log);
+            proto_msg->set_marker(messages->driveraction.marker);
+            proto_msg->set_ok(messages->driveraction.ok);
+            proto_msg->set_repeat(messages->driveraction.repeat);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->driveraction.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS: {
+            primary::primary_steeringwheelbuttonstatus *proto_msg = pack->add_steeringwheelbuttonstatus();
+            proto_msg->set_tson(messages->steeringwheelbuttonstatus.tson);
+            proto_msg->set_ptt(messages->steeringwheelbuttonstatus.ptt);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringwheelbuttonstatus.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET: {
+            primary::primary_coolingsteeringwheelset *proto_msg = pack->add_coolingsteeringwheelset();
+            proto_msg->set_modeauto(messages->coolingsteeringwheelset.modeauto);
+            proto_msg->set_fanright(messages->coolingsteeringwheelset.fanright);
+            proto_msg->set_fanleft(messages->coolingsteeringwheelset.fanleft);
+            proto_msg->set_pumpright(messages->coolingsteeringwheelset.pumpright);
+            proto_msg->set_pumpleft(messages->coolingsteeringwheelset.pumpleft);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingsteeringwheelset.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFSM: {
+            primary::primary_coolingfsm *proto_msg = pack->add_coolingfsm();
+            proto_msg->set_status((primary::primary_coolingfsm_status)messages->coolingfsm.status);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingfsm.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSION: {
+            primary::primary_coolingversion *proto_msg = pack->add_coolingversion();
+            proto_msg->set_major(messages->coolingversion.major);
+            proto_msg->set_minor(messages->coolingversion.minor);
+            proto_msg->set_patch(messages->coolingversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGVERSIONINFO: {
+            primary::primary_coolingversioninfo *proto_msg = pack->add_coolingversioninfo();
+            proto_msg->set_buildtime(messages->coolingversioninfo.buildtime);
+            proto_msg->set_commithash(messages->coolingversioninfo.commithash);
+            proto_msg->set_dirty(messages->coolingversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSION: {
+            primary::primary_coolinglibcanversion *proto_msg = pack->add_coolinglibcanversion();
+            proto_msg->set_major(messages->coolinglibcanversion.major);
+            proto_msg->set_minor(messages->coolinglibcanversion.minor);
+            proto_msg->set_patch(messages->coolinglibcanversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolinglibcanversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGLIBCANVERSIONINFO: {
+            primary::primary_coolinglibcanversioninfo *proto_msg = pack->add_coolinglibcanversioninfo();
+            proto_msg->set_generationtime(messages->coolinglibcanversioninfo.generationtime);
+            proto_msg->set_commithash(messages->coolinglibcanversioninfo.commithash);
+            proto_msg->set_dirty(messages->coolinglibcanversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolinglibcanversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGMOTORTEMPERATURE: {
+            primary::primary_coolingmotortemperature *proto_msg = pack->add_coolingmotortemperature();
+            proto_msg->set_frontleft(messages->coolingmotortemperature.frontleft);
+            proto_msg->set_frontright(messages->coolingmotortemperature.frontright);
+            proto_msg->set_rearleft(messages->coolingmotortemperature.rearleft);
+            proto_msg->set_rearright(messages->coolingmotortemperature.rearright);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingmotortemperature.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGCIRCUITTEMPERATURE: {
+            primary::primary_coolingcircuittemperature *proto_msg = pack->add_coolingcircuittemperature();
+            proto_msg->set_radiatorleft(messages->coolingcircuittemperature.radiatorleft);
+            proto_msg->set_radiatorright(messages->coolingcircuittemperature.radiatorright);
+            proto_msg->set_pumpleft(messages->coolingcircuittemperature.pumpleft);
+            proto_msg->set_pumpright(messages->coolingcircuittemperature.pumpright);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingcircuittemperature.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGPOWERTEMPERATURE: {
+            primary::primary_coolingpowertemperature *proto_msg = pack->add_coolingpowertemperature();
+            proto_msg->set_tsacin(messages->coolingpowertemperature.tsacin);
+            proto_msg->set_tsacout(messages->coolingpowertemperature.tsacout);
+            proto_msg->set_invertersout(messages->coolingpowertemperature.invertersout);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingpowertemperature.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGOUT: {
+            primary::primary_coolingout *proto_msg = pack->add_coolingout();
+            proto_msg->set_pumpleft(messages->coolingout.pumpleft);
+            proto_msg->set_pumpright(messages->coolingout.pumpright);
+            proto_msg->set_fanleft(messages->coolingout.fanleft);
+            proto_msg->set_fanright(messages->coolingout.fanright);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingout.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM: {
+            primary::primary_steeringfsm *proto_msg = pack->add_steeringfsm();
+            proto_msg->set_status((primary::primary_steeringfsm_status)messages->steeringfsm.status);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringfsm.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION: {
+            primary::primary_steeringversion *proto_msg = pack->add_steeringversion();
+            proto_msg->set_major(messages->steeringversion.major);
+            proto_msg->set_minor(messages->steeringversion.minor);
+            proto_msg->set_patch(messages->steeringversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO: {
+            primary::primary_steeringversioninfo *proto_msg = pack->add_steeringversioninfo();
+            proto_msg->set_buildtime(messages->steeringversioninfo.buildtime);
+            proto_msg->set_commithash(messages->steeringversioninfo.commithash);
+            proto_msg->set_dirty(messages->steeringversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION: {
+            primary::primary_steeringlibcanversion *proto_msg = pack->add_steeringlibcanversion();
+            proto_msg->set_major(messages->steeringlibcanversion.major);
+            proto_msg->set_minor(messages->steeringlibcanversion.minor);
+            proto_msg->set_patch(messages->steeringlibcanversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringlibcanversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO: {
+            primary::primary_steeringlibcanversioninfo *proto_msg = pack->add_steeringlibcanversioninfo();
+            proto_msg->set_generationtime(messages->steeringlibcanversioninfo.generationtime);
+            proto_msg->set_commithash(messages->steeringlibcanversioninfo.commithash);
+            proto_msg->set_dirty(messages->steeringlibcanversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringlibcanversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER: {
+            primary::primary_steeringencoder *proto_msg = pack->add_steeringencoder();
+            proto_msg->set_angle(messages->steeringencoder.angle);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringencoder.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX: {
+            primary::primary_ecuflashingtx *proto_msg = pack->add_ecuflashingtx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->ecuflashingtx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX: {
+            primary::primary_ecuflashingrx *proto_msg = pack->add_ecuflashingrx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->ecuflashingrx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX: {
+            primary::primary_pedalsflashingtx *proto_msg = pack->add_pedalsflashingtx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->pedalsflashingtx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX: {
+            primary::primary_pedalsflashingrx *proto_msg = pack->add_pedalsflashingrx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->pedalsflashingrx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX: {
+            primary::primary_coolingflashingtx *proto_msg = pack->add_coolingflashingtx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingflashingtx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX: {
+            primary::primary_coolingflashingrx *proto_msg = pack->add_coolingflashingrx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingflashingrx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX: {
+            primary::primary_lvacflashingtx *proto_msg = pack->add_lvacflashingtx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->lvacflashingtx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX: {
+            primary::primary_lvacflashingrx *proto_msg = pack->add_lvacflashingrx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->lvacflashingrx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX: {
+            primary::primary_pipoflashingtx *proto_msg = pack->add_pipoflashingtx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->pipoflashingtx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX: {
+            primary::primary_pipoflashingrx *proto_msg = pack->add_pipoflashingrx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->pipoflashingrx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX: {
+            primary::primary_steeringwheelflashingtx *proto_msg = pack->add_steeringwheelflashingtx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringwheelflashingtx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX: {
+            primary::primary_steeringwheelflashingrx *proto_msg = pack->add_steeringwheelflashingrx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringwheelflashingrx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX: {
+            primary::primary_batteryflashingtx *proto_msg = pack->add_batteryflashingtx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->batteryflashingtx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX: {
+            primary::primary_batteryflashingrx *proto_msg = pack->add_batteryflashingrx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->batteryflashingrx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX: {
+            primary::primary_dasfrontflashingtx *proto_msg = pack->add_dasfrontflashingtx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->dasfrontflashingtx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX: {
+            primary::primary_dasfrontflashingrx *proto_msg = pack->add_dasfrontflashingrx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->dasfrontflashingrx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX: {
+            primary::primary_dasrearflashingtx *proto_msg = pack->add_dasrearflashingtx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->dasrearflashingtx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX: {
+            primary::primary_dasrearflashingrx *proto_msg = pack->add_dasrearflashingrx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->dasrearflashingrx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX: {
+            primary::primary_tsacmainboardflashingtx *proto_msg = pack->add_tsacmainboardflashingtx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsacmainboardflashingtx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX: {
+            primary::primary_tsacmainboardflashingrx *proto_msg = pack->add_tsacmainboardflashingrx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsacmainboardflashingrx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX: {
+            primary::primary_tsaccellboard1flashingtx *proto_msg = pack->add_tsaccellboard1flashingtx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard1flashingtx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX: {
+            primary::primary_tsaccellboard1flashingrx *proto_msg = pack->add_tsaccellboard1flashingrx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard1flashingrx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX: {
+            primary::primary_tsaccellboard2flashingtx *proto_msg = pack->add_tsaccellboard2flashingtx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard2flashingtx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX: {
+            primary::primary_tsaccellboard2flashingrx *proto_msg = pack->add_tsaccellboard2flashingrx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard2flashingrx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX: {
+            primary::primary_tsaccellboard3flashingtx *proto_msg = pack->add_tsaccellboard3flashingtx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard3flashingtx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX: {
+            primary::primary_tsaccellboard3flashingrx *proto_msg = pack->add_tsaccellboard3flashingrx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard3flashingrx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX: {
+            primary::primary_tsaccellboard4flashingtx *proto_msg = pack->add_tsaccellboard4flashingtx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard4flashingtx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX: {
+            primary::primary_tsaccellboard4flashingrx *proto_msg = pack->add_tsaccellboard4flashingrx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard4flashingrx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX: {
+            primary::primary_tsaccellboard5flashingtx *proto_msg = pack->add_tsaccellboard5flashingtx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard5flashingtx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX: {
+            primary::primary_tsaccellboard5flashingrx *proto_msg = pack->add_tsaccellboard5flashingrx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard5flashingrx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX: {
+            primary::primary_tsaccellboard6flashingtx *proto_msg = pack->add_tsaccellboard6flashingtx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard6flashingtx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX: {
+            primary::primary_tsaccellboard6flashingrx *proto_msg = pack->add_tsaccellboard6flashingrx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->tsaccellboard6flashingrx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX: {
+            primary::primary_steeringboardflashingtx *proto_msg = pack->add_steeringboardflashingtx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringboardflashingtx.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX: {
+            primary::primary_steeringboardflashingrx *proto_msg = pack->add_steeringboardflashingrx();
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->steeringboardflashingrx.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
@@ -749,6 +1071,432 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->dasshutdown.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM: {
+            primary::primary_ecufsm *proto_msg = pack->add_ecufsm();
+            proto_msg->set_vehiclestatus((primary::primary_ecufsm_vehiclestatus)messages->ecufsm.vehiclestatus);
+            proto_msg->set_krakenstatus((primary::primary_ecufsm_krakenstatus)messages->ecufsm.krakenstatus);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->ecufsm.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION: {
+            primary::primary_ecuversion *proto_msg = pack->add_ecuversion();
+            proto_msg->set_major(messages->ecuversion.major);
+            proto_msg->set_minor(messages->ecuversion.minor);
+            proto_msg->set_patch(messages->ecuversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->ecuversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO: {
+            primary::primary_ecuversioninfo *proto_msg = pack->add_ecuversioninfo();
+            proto_msg->set_buildtime(messages->ecuversioninfo.buildtime);
+            proto_msg->set_commithash(messages->ecuversioninfo.commithash);
+            proto_msg->set_dirty(messages->ecuversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->ecuversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION: {
+            primary::primary_eculibcanversion *proto_msg = pack->add_eculibcanversion();
+            proto_msg->set_major(messages->eculibcanversion.major);
+            proto_msg->set_minor(messages->eculibcanversion.minor);
+            proto_msg->set_patch(messages->eculibcanversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->eculibcanversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO: {
+            primary::primary_eculibcanversioninfo *proto_msg = pack->add_eculibcanversioninfo();
+            proto_msg->set_generationtime(messages->eculibcanversioninfo.generationtime);
+            proto_msg->set_commithash(messages->eculibcanversioninfo.commithash);
+            proto_msg->set_dirty(messages->eculibcanversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->eculibcanversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET: {
+            primary::primary_bmsset *proto_msg = pack->add_bmsset();
+            proto_msg->set_status(messages->bmsset.status);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->bmsset.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE: {
+            primary::primary_shutdownstate *proto_msg = pack->add_shutdownstate();
+            proto_msg->set_voltagein(messages->shutdownstate.voltagein);
+            proto_msg->set_voltageout(messages->shutdownstate.voltageout);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->shutdownstate.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT: {
+            primary::primary_ptt *proto_msg = pack->add_ptt();
+            proto_msg->set_status(messages->ptt.status);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->ptt.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE: {
+            primary::primary_invertertemperature *proto_msg = pack->add_invertertemperature();
+            proto_msg->set_temperaturefl(messages->invertertemperature.temperaturefl);
+            proto_msg->set_temperaturefr(messages->invertertemperature.temperaturefr);
+            proto_msg->set_temperaturerl(messages->invertertemperature.temperaturerl);
+            proto_msg->set_temperaturerr(messages->invertertemperature.temperaturerr);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->invertertemperature.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE: {
+            primary::primary_motortemperature *proto_msg = pack->add_motortemperature();
+            proto_msg->set_temperaturefl(messages->motortemperature.temperaturefl);
+            proto_msg->set_temperaturefr(messages->motortemperature.temperaturefr);
+            proto_msg->set_temperaturerl(messages->motortemperature.temperaturerl);
+            proto_msg->set_temperaturerr(messages->motortemperature.temperaturerr);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->motortemperature.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE: {
+            primary::primary_motortorque *proto_msg = pack->add_motortorque();
+            proto_msg->set_torquefl(messages->motortorque.torquefl);
+            proto_msg->set_torquefr(messages->motortorque.torquefr);
+            proto_msg->set_torquerl(messages->motortorque.torquerl);
+            proto_msg->set_torquerr(messages->motortorque.torquerr);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->motortorque.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET: {
+            primary::primary_coolingecuset *proto_msg = pack->add_coolingecuset();
+            proto_msg->set_modeauto(messages->coolingecuset.modeauto);
+            proto_msg->set_fanright(messages->coolingecuset.fanright);
+            proto_msg->set_fanleft(messages->coolingecuset.fanleft);
+            proto_msg->set_pumpright(messages->coolingecuset.pumpright);
+            proto_msg->set_pumpleft(messages->coolingecuset.pumpleft);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingecuset.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYFSM: {
+            primary::primary_telemetryfsm *proto_msg = pack->add_telemetryfsm();
+            proto_msg->set_status((primary::primary_telemetryfsm_status)messages->telemetryfsm.status);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->telemetryfsm.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSION: {
+            primary::primary_telemetryversion *proto_msg = pack->add_telemetryversion();
+            proto_msg->set_major(messages->telemetryversion.major);
+            proto_msg->set_minor(messages->telemetryversion.minor);
+            proto_msg->set_patch(messages->telemetryversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->telemetryversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYVERSIONINFO: {
+            primary::primary_telemetryversioninfo *proto_msg = pack->add_telemetryversioninfo();
+            proto_msg->set_buildtime(messages->telemetryversioninfo.buildtime);
+            proto_msg->set_commithash(messages->telemetryversioninfo.commithash);
+            proto_msg->set_dirty(messages->telemetryversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->telemetryversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSION: {
+            primary::primary_telemetrylibcanversion *proto_msg = pack->add_telemetrylibcanversion();
+            proto_msg->set_major(messages->telemetrylibcanversion.major);
+            proto_msg->set_minor(messages->telemetrylibcanversion.minor);
+            proto_msg->set_patch(messages->telemetrylibcanversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->telemetrylibcanversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_TELEMETRYLIBCANVERSIONINFO: {
+            primary::primary_telemetrylibcanversioninfo *proto_msg = pack->add_telemetrylibcanversioninfo();
+            proto_msg->set_generationtime(messages->telemetrylibcanversioninfo.generationtime);
+            proto_msg->set_commithash(messages->telemetrylibcanversioninfo.commithash);
+            proto_msg->set_dirty(messages->telemetrylibcanversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->telemetrylibcanversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEPOSITION: {
+            primary::primary_estimatedvehicleposition *proto_msg = pack->add_estimatedvehicleposition();
+            proto_msg->set_x(messages->estimatedvehicleposition.x);
+            proto_msg->set_y(messages->estimatedvehicleposition.y);
+            proto_msg->set_psi(messages->estimatedvehicleposition.psi);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->estimatedvehicleposition.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_ESTIMATEDVEHICLEVELOCITY: {
+            primary::primary_estimatedvehiclevelocity *proto_msg = pack->add_estimatedvehiclevelocity();
+            proto_msg->set_u(messages->estimatedvehiclevelocity.u);
+            proto_msg->set_v(messages->estimatedvehiclevelocity.v);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->estimatedvehiclevelocity.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURRENTLAP: {
+            primary::primary_currentlap *proto_msg = pack->add_currentlap();
+            proto_msg->set_number(messages->currentlap.number);
+            proto_msg->set_deltabestlap(messages->currentlap.deltabestlap);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->currentlap.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BESTLAP: {
+            primary::primary_bestlap *proto_msg = pack->add_bestlap();
+            proto_msg->set_number(messages->bestlap.number);
+            proto_msg->set_time(messages->bestlap.time);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->bestlap.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LASTLAP: {
+            primary::primary_lastlap *proto_msg = pack->add_lastlap();
+            proto_msg->set_time(messages->lastlap.time);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->lastlap.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_LAPS: {
+            primary::primary_laps *proto_msg = pack->add_laps();
+            proto_msg->set_totalnumber(messages->laps.totalnumber);
+            proto_msg->set_totaltime(messages->laps.totaltime);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->laps.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CURVILINEARCOORDINATES: {
+            primary::primary_curvilinearcoordinates *proto_msg = pack->add_curvilinearcoordinates();
+            proto_msg->set_s(messages->curvilinearcoordinates.s);
+            proto_msg->set_n(messages->curvilinearcoordinates.n);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->curvilinearcoordinates.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYTSACBALANCINGSET: {
+            primary::primary_raspberrytsacbalancingset *proto_msg = pack->add_raspberrytsacbalancingset();
+            proto_msg->set_start(messages->raspberrytsacbalancingset.start);
+            proto_msg->set_threshold(messages->raspberrytsacbalancingset.threshold);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->raspberrytsacbalancingset.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_RASPBERRYLVACBALANCINGSET: {
+            primary::primary_raspberrylvacbalancingset *proto_msg = pack->add_raspberrylvacbalancingset();
+            proto_msg->set_start(messages->raspberrylvacbalancingset.start);
+            proto_msg->set_threshold(messages->raspberrylvacbalancingset.threshold);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->raspberrylvacbalancingset.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSION: {
+            primary::primary_controlsversion *proto_msg = pack->add_controlsversion();
+            proto_msg->set_major(messages->controlsversion.major);
+            proto_msg->set_minor(messages->controlsversion.minor);
+            proto_msg->set_patch(messages->controlsversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->controlsversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSVERSIONINFO: {
+            primary::primary_controlsversioninfo *proto_msg = pack->add_controlsversioninfo();
+            proto_msg->set_buildtime(messages->controlsversioninfo.buildtime);
+            proto_msg->set_commithash(messages->controlsversioninfo.commithash);
+            proto_msg->set_dirty(messages->controlsversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->controlsversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSION: {
+            primary::primary_controlslibcanversion *proto_msg = pack->add_controlslibcanversion();
+            proto_msg->set_major(messages->controlslibcanversion.major);
+            proto_msg->set_minor(messages->controlslibcanversion.minor);
+            proto_msg->set_patch(messages->controlslibcanversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->controlslibcanversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLSLIBCANVERSIONINFO: {
+            primary::primary_controlslibcanversioninfo *proto_msg = pack->add_controlslibcanversioninfo();
+            proto_msg->set_generationtime(messages->controlslibcanversioninfo.generationtime);
+            proto_msg->set_commithash(messages->controlslibcanversioninfo.commithash);
+            proto_msg->set_dirty(messages->controlslibcanversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->controlslibcanversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGRASPBERRYSET: {
+            primary::primary_coolingraspberryset *proto_msg = pack->add_coolingraspberryset();
+            proto_msg->set_modeauto(messages->coolingraspberryset.modeauto);
+            proto_msg->set_fanright(messages->coolingraspberryset.fanright);
+            proto_msg->set_fanleft(messages->coolingraspberryset.fanleft);
+            proto_msg->set_pumpright(messages->coolingraspberryset.pumpright);
+            proto_msg->set_pumpleft(messages->coolingraspberryset.pumpleft);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->coolingraspberryset.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM: {
+            primary::primary_pedalsfsm *proto_msg = pack->add_pedalsfsm();
+            proto_msg->set_status((primary::primary_pedalsfsm_status)messages->pedalsfsm.status);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->pedalsfsm.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION: {
+            primary::primary_pedalsversion *proto_msg = pack->add_pedalsversion();
+            proto_msg->set_major(messages->pedalsversion.major);
+            proto_msg->set_minor(messages->pedalsversion.minor);
+            proto_msg->set_patch(messages->pedalsversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->pedalsversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO: {
+            primary::primary_pedalsversioninfo *proto_msg = pack->add_pedalsversioninfo();
+            proto_msg->set_buildtime(messages->pedalsversioninfo.buildtime);
+            proto_msg->set_commithash(messages->pedalsversioninfo.commithash);
+            proto_msg->set_dirty(messages->pedalsversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->pedalsversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION: {
+            primary::primary_pedalslibcanversion *proto_msg = pack->add_pedalslibcanversion();
+            proto_msg->set_major(messages->pedalslibcanversion.major);
+            proto_msg->set_minor(messages->pedalslibcanversion.minor);
+            proto_msg->set_patch(messages->pedalslibcanversion.patch);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->pedalslibcanversion.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO: {
+            primary::primary_pedalslibcanversioninfo *proto_msg = pack->add_pedalslibcanversioninfo();
+            proto_msg->set_generationtime(messages->pedalslibcanversioninfo.generationtime);
+            proto_msg->set_commithash(messages->pedalslibcanversioninfo.commithash);
+            proto_msg->set_dirty(messages->pedalslibcanversioninfo.dirty);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->pedalslibcanversioninfo.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE: {
+            primary::primary_pedalsthrottle *proto_msg = pack->add_pedalsthrottle();
+            proto_msg->set_apps1(messages->pedalsthrottle.apps1);
+            proto_msg->set_apps2(messages->pedalsthrottle.apps2);
+            proto_msg->set_apps3(messages->pedalsthrottle.apps3);
+            proto_msg->set_travel(messages->pedalsthrottle.travel);
+            proto_msg->set_plausibility((primary::primary_pedalsthrottle_plausibility)messages->pedalsthrottle.plausibility);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->pedalsthrottle.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE: {
+            primary::primary_pedalsbrake *proto_msg = pack->add_pedalsbrake();
+            proto_msg->set_pressurefl(messages->pedalsbrake.pressurefl);
+            proto_msg->set_pressurefr(messages->pedalsbrake.pressurefr);
+            proto_msg->set_pressurerl(messages->pedalsbrake.pressurerl);
+            proto_msg->set_pressurerr(messages->pedalsbrake.pressurerr);
+            proto_msg->set_travel(messages->pedalsbrake.travel);
+            proto_msg->set_botsvoltage(messages->pedalsbrake.botsvoltage);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->pedalsbrake.timestamp);
+#endif // LIBCAN_TIMESTAMP
+            break;
+        }
+        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS: {
+            primary::primary_brakesebs *proto_msg = pack->add_brakesebs();
+            proto_msg->set_pressuretank1(messages->brakesebs.pressuretank1);
+            proto_msg->set_pressuretank2(messages->brakesebs.pressuretank2);
+            proto_msg->set_pressureline1(messages->brakesebs.pressureline1);
+            proto_msg->set_pressureline2(messages->brakesebs.pressureline2);
+            proto_msg->set_loadline1(messages->brakesebs.loadline1);
+            proto_msg->set_loadline2(messages->brakesebs.loadline2);
+            proto_msg->set_shutdownvoltage(messages->brakesebs.shutdownvoltage);
+
+#ifdef LIBCAN_TIMESTAMP
+            proto_msg->set_inner_timestamp(messages->brakesebs.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }
@@ -2616,754 +3364,6 @@ void primary_proto_interface_serialize_from_id(CanPrimaryMessageFrameId id, prim
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->tsaccellboarderrorc.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGFSM: {
-            primary::primary_steeringfsm *proto_msg = pack->add_steeringfsm();
-            proto_msg->set_status((primary::primary_steeringfsm_status)messages->steeringfsm.status);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->steeringfsm.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSION: {
-            primary::primary_steeringversion *proto_msg = pack->add_steeringversion();
-            proto_msg->set_major(messages->steeringversion.major);
-            proto_msg->set_minor(messages->steeringversion.minor);
-            proto_msg->set_patch(messages->steeringversion.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->steeringversion.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGVERSIONINFO: {
-            primary::primary_steeringversioninfo *proto_msg = pack->add_steeringversioninfo();
-            proto_msg->set_buildtime(messages->steeringversioninfo.buildtime);
-            proto_msg->set_commithash(messages->steeringversioninfo.commithash);
-            proto_msg->set_dirty(messages->steeringversioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->steeringversioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSION: {
-            primary::primary_steeringlibcanversion *proto_msg = pack->add_steeringlibcanversion();
-            proto_msg->set_major(messages->steeringlibcanversion.major);
-            proto_msg->set_minor(messages->steeringlibcanversion.minor);
-            proto_msg->set_patch(messages->steeringlibcanversion.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->steeringlibcanversion.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGLIBCANVERSIONINFO: {
-            primary::primary_steeringlibcanversioninfo *proto_msg = pack->add_steeringlibcanversioninfo();
-            proto_msg->set_generationtime(messages->steeringlibcanversioninfo.generationtime);
-            proto_msg->set_commithash(messages->steeringlibcanversioninfo.commithash);
-            proto_msg->set_dirty(messages->steeringlibcanversioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->steeringlibcanversioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGENCODER: {
-            primary::primary_steeringencoder *proto_msg = pack->add_steeringencoder();
-            proto_msg->set_angle(messages->steeringencoder.angle);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->steeringencoder.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER256: {
-            primary::primary_charger256 *proto_msg = pack->add_charger256();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->charger256.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER272: {
-            primary::primary_charger272 *proto_msg = pack->add_charger272();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->charger272.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER288: {
-            primary::primary_charger288 *proto_msg = pack->add_charger288();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->charger288.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER304: {
-            primary::primary_charger304 *proto_msg = pack->add_charger304();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->charger304.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER320: {
-            primary::primary_charger320 *proto_msg = pack->add_charger320();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->charger320.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER344: {
-            primary::primary_charger344 *proto_msg = pack->add_charger344();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->charger344.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER352: {
-            primary::primary_charger352 *proto_msg = pack->add_charger352();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->charger352.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER368: {
-            primary::primary_charger368 *proto_msg = pack->add_charger368();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->charger368.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER416: {
-            primary::primary_charger416 *proto_msg = pack->add_charger416();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->charger416.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER432: {
-            primary::primary_charger432 *proto_msg = pack->add_charger432();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->charger432.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CHARGER448: {
-            primary::primary_charger448 *proto_msg = pack->add_charger448();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->charger448.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFSM: {
-            primary::primary_steeringwheelfsm *proto_msg = pack->add_steeringwheelfsm();
-            proto_msg->set_status((primary::primary_steeringwheelfsm_status)messages->steeringwheelfsm.status);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->steeringwheelfsm.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSION: {
-            primary::primary_steeringwheelversion *proto_msg = pack->add_steeringwheelversion();
-            proto_msg->set_major(messages->steeringwheelversion.major);
-            proto_msg->set_minor(messages->steeringwheelversion.minor);
-            proto_msg->set_patch(messages->steeringwheelversion.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->steeringwheelversion.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELVERSIONINFO: {
-            primary::primary_steeringwheelversioninfo *proto_msg = pack->add_steeringwheelversioninfo();
-            proto_msg->set_buildtime(messages->steeringwheelversioninfo.buildtime);
-            proto_msg->set_commithash(messages->steeringwheelversioninfo.commithash);
-            proto_msg->set_dirty(messages->steeringwheelversioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->steeringwheelversioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSION: {
-            primary::primary_steeringwheellibcanversion *proto_msg = pack->add_steeringwheellibcanversion();
-            proto_msg->set_major(messages->steeringwheellibcanversion.major);
-            proto_msg->set_minor(messages->steeringwheellibcanversion.minor);
-            proto_msg->set_patch(messages->steeringwheellibcanversion.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->steeringwheellibcanversion.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELLIBCANVERSIONINFO: {
-            primary::primary_steeringwheellibcanversioninfo *proto_msg = pack->add_steeringwheellibcanversioninfo();
-            proto_msg->set_generationtime(messages->steeringwheellibcanversioninfo.generationtime);
-            proto_msg->set_commithash(messages->steeringwheellibcanversioninfo.commithash);
-            proto_msg->set_dirty(messages->steeringwheellibcanversioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->steeringwheellibcanversioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_CONTROLMAPSSET: {
-            primary::primary_controlmapsset *proto_msg = pack->add_controlmapsset();
-            proto_msg->set_power(messages->controlmapsset.power);
-            proto_msg->set_torquevectoring(messages->controlmapsset.torquevectoring);
-            proto_msg->set_regen(messages->controlmapsset.regen);
-            proto_msg->set_launchcontrol(messages->controlmapsset.launchcontrol);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->controlmapsset.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DRIVERACTION: {
-            primary::primary_driveraction *proto_msg = pack->add_driveraction();
-            proto_msg->set_log(messages->driveraction.log);
-            proto_msg->set_marker(messages->driveraction.marker);
-            proto_msg->set_ok(messages->driveraction.ok);
-            proto_msg->set_repeat(messages->driveraction.repeat);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->driveraction.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELBUTTONSTATUS: {
-            primary::primary_steeringwheelbuttonstatus *proto_msg = pack->add_steeringwheelbuttonstatus();
-            proto_msg->set_tson(messages->steeringwheelbuttonstatus.tson);
-            proto_msg->set_ptt(messages->steeringwheelbuttonstatus.ptt);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->steeringwheelbuttonstatus.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGSTEERINGWHEELSET: {
-            primary::primary_coolingsteeringwheelset *proto_msg = pack->add_coolingsteeringwheelset();
-            proto_msg->set_modeauto(messages->coolingsteeringwheelset.modeauto);
-            proto_msg->set_fanright(messages->coolingsteeringwheelset.fanright);
-            proto_msg->set_fanleft(messages->coolingsteeringwheelset.fanleft);
-            proto_msg->set_pumpright(messages->coolingsteeringwheelset.pumpright);
-            proto_msg->set_pumpleft(messages->coolingsteeringwheelset.pumpleft);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->coolingsteeringwheelset.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFSM: {
-            primary::primary_pedalsfsm *proto_msg = pack->add_pedalsfsm();
-            proto_msg->set_status((primary::primary_pedalsfsm_status)messages->pedalsfsm.status);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->pedalsfsm.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSION: {
-            primary::primary_pedalsversion *proto_msg = pack->add_pedalsversion();
-            proto_msg->set_major(messages->pedalsversion.major);
-            proto_msg->set_minor(messages->pedalsversion.minor);
-            proto_msg->set_patch(messages->pedalsversion.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->pedalsversion.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSVERSIONINFO: {
-            primary::primary_pedalsversioninfo *proto_msg = pack->add_pedalsversioninfo();
-            proto_msg->set_buildtime(messages->pedalsversioninfo.buildtime);
-            proto_msg->set_commithash(messages->pedalsversioninfo.commithash);
-            proto_msg->set_dirty(messages->pedalsversioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->pedalsversioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSION: {
-            primary::primary_pedalslibcanversion *proto_msg = pack->add_pedalslibcanversion();
-            proto_msg->set_major(messages->pedalslibcanversion.major);
-            proto_msg->set_minor(messages->pedalslibcanversion.minor);
-            proto_msg->set_patch(messages->pedalslibcanversion.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->pedalslibcanversion.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSLIBCANVERSIONINFO: {
-            primary::primary_pedalslibcanversioninfo *proto_msg = pack->add_pedalslibcanversioninfo();
-            proto_msg->set_generationtime(messages->pedalslibcanversioninfo.generationtime);
-            proto_msg->set_commithash(messages->pedalslibcanversioninfo.commithash);
-            proto_msg->set_dirty(messages->pedalslibcanversioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->pedalslibcanversioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSTHROTTLE: {
-            primary::primary_pedalsthrottle *proto_msg = pack->add_pedalsthrottle();
-            proto_msg->set_apps1(messages->pedalsthrottle.apps1);
-            proto_msg->set_apps2(messages->pedalsthrottle.apps2);
-            proto_msg->set_apps3(messages->pedalsthrottle.apps3);
-            proto_msg->set_travel(messages->pedalsthrottle.travel);
-            proto_msg->set_plausibility((primary::primary_pedalsthrottle_plausibility)messages->pedalsthrottle.plausibility);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->pedalsthrottle.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSBRAKE: {
-            primary::primary_pedalsbrake *proto_msg = pack->add_pedalsbrake();
-            proto_msg->set_pressurefl(messages->pedalsbrake.pressurefl);
-            proto_msg->set_pressurefr(messages->pedalsbrake.pressurefr);
-            proto_msg->set_pressurerl(messages->pedalsbrake.pressurerl);
-            proto_msg->set_pressurerr(messages->pedalsbrake.pressurerr);
-            proto_msg->set_travel(messages->pedalsbrake.travel);
-            proto_msg->set_botsvoltage(messages->pedalsbrake.botsvoltage);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->pedalsbrake.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BRAKESEBS: {
-            primary::primary_brakesebs *proto_msg = pack->add_brakesebs();
-            proto_msg->set_pressuretank1(messages->brakesebs.pressuretank1);
-            proto_msg->set_pressuretank2(messages->brakesebs.pressuretank2);
-            proto_msg->set_pressureline1(messages->brakesebs.pressureline1);
-            proto_msg->set_pressureline2(messages->brakesebs.pressureline2);
-            proto_msg->set_loadline1(messages->brakesebs.loadline1);
-            proto_msg->set_loadline2(messages->brakesebs.loadline2);
-            proto_msg->set_shutdownvoltage(messages->brakesebs.shutdownvoltage);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->brakesebs.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGTX: {
-            primary::primary_ecuflashingtx *proto_msg = pack->add_ecuflashingtx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->ecuflashingtx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFLASHINGRX: {
-            primary::primary_ecuflashingrx *proto_msg = pack->add_ecuflashingrx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->ecuflashingrx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGTX: {
-            primary::primary_pedalsflashingtx *proto_msg = pack->add_pedalsflashingtx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->pedalsflashingtx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PEDALSFLASHINGRX: {
-            primary::primary_pedalsflashingrx *proto_msg = pack->add_pedalsflashingrx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->pedalsflashingrx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGTX: {
-            primary::primary_coolingflashingtx *proto_msg = pack->add_coolingflashingtx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->coolingflashingtx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGFLASHINGRX: {
-            primary::primary_coolingflashingrx *proto_msg = pack->add_coolingflashingrx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->coolingflashingrx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGTX: {
-            primary::primary_lvacflashingtx *proto_msg = pack->add_lvacflashingtx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->lvacflashingtx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_LVACFLASHINGRX: {
-            primary::primary_lvacflashingrx *proto_msg = pack->add_lvacflashingrx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->lvacflashingrx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGTX: {
-            primary::primary_pipoflashingtx *proto_msg = pack->add_pipoflashingtx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->pipoflashingtx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PIPOFLASHINGRX: {
-            primary::primary_pipoflashingrx *proto_msg = pack->add_pipoflashingrx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->pipoflashingrx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGTX: {
-            primary::primary_steeringwheelflashingtx *proto_msg = pack->add_steeringwheelflashingtx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->steeringwheelflashingtx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGWHEELFLASHINGRX: {
-            primary::primary_steeringwheelflashingrx *proto_msg = pack->add_steeringwheelflashingrx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->steeringwheelflashingrx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGTX: {
-            primary::primary_batteryflashingtx *proto_msg = pack->add_batteryflashingtx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->batteryflashingtx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BATTERYFLASHINGRX: {
-            primary::primary_batteryflashingrx *proto_msg = pack->add_batteryflashingrx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->batteryflashingrx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGTX: {
-            primary::primary_dasfrontflashingtx *proto_msg = pack->add_dasfrontflashingtx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->dasfrontflashingtx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASFRONTFLASHINGRX: {
-            primary::primary_dasfrontflashingrx *proto_msg = pack->add_dasfrontflashingrx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->dasfrontflashingrx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGTX: {
-            primary::primary_dasrearflashingtx *proto_msg = pack->add_dasrearflashingtx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->dasrearflashingtx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_DASREARFLASHINGRX: {
-            primary::primary_dasrearflashingrx *proto_msg = pack->add_dasrearflashingrx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->dasrearflashingrx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGTX: {
-            primary::primary_tsacmainboardflashingtx *proto_msg = pack->add_tsacmainboardflashingtx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsacmainboardflashingtx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHINGRX: {
-            primary::primary_tsacmainboardflashingrx *proto_msg = pack->add_tsacmainboardflashingrx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsacmainboardflashingrx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX: {
-            primary::primary_tsaccellboard1flashingtx *proto_msg = pack->add_tsaccellboard1flashingtx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard1flashingtx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX: {
-            primary::primary_tsaccellboard1flashingrx *proto_msg = pack->add_tsaccellboard1flashingrx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard1flashingrx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX: {
-            primary::primary_tsaccellboard2flashingtx *proto_msg = pack->add_tsaccellboard2flashingtx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard2flashingtx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX: {
-            primary::primary_tsaccellboard2flashingrx *proto_msg = pack->add_tsaccellboard2flashingrx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard2flashingrx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX: {
-            primary::primary_tsaccellboard3flashingtx *proto_msg = pack->add_tsaccellboard3flashingtx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard3flashingtx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX: {
-            primary::primary_tsaccellboard3flashingrx *proto_msg = pack->add_tsaccellboard3flashingrx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard3flashingrx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX: {
-            primary::primary_tsaccellboard4flashingtx *proto_msg = pack->add_tsaccellboard4flashingtx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard4flashingtx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX: {
-            primary::primary_tsaccellboard4flashingrx *proto_msg = pack->add_tsaccellboard4flashingrx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard4flashingrx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX: {
-            primary::primary_tsaccellboard5flashingtx *proto_msg = pack->add_tsaccellboard5flashingtx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard5flashingtx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX: {
-            primary::primary_tsaccellboard5flashingrx *proto_msg = pack->add_tsaccellboard5flashingrx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard5flashingrx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX: {
-            primary::primary_tsaccellboard6flashingtx *proto_msg = pack->add_tsaccellboard6flashingtx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard6flashingtx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX: {
-            primary::primary_tsaccellboard6flashingrx *proto_msg = pack->add_tsaccellboard6flashingrx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->tsaccellboard6flashingrx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGTX: {
-            primary::primary_steeringboardflashingtx *proto_msg = pack->add_steeringboardflashingtx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->steeringboardflashingtx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_STEERINGBOARDFLASHINGRX: {
-            primary::primary_steeringboardflashingrx *proto_msg = pack->add_steeringboardflashingrx();
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->steeringboardflashingrx.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUFSM: {
-            primary::primary_ecufsm *proto_msg = pack->add_ecufsm();
-            proto_msg->set_vehiclestatus((primary::primary_ecufsm_vehiclestatus)messages->ecufsm.vehiclestatus);
-            proto_msg->set_krakenstatus((primary::primary_ecufsm_krakenstatus)messages->ecufsm.krakenstatus);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->ecufsm.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSION: {
-            primary::primary_ecuversion *proto_msg = pack->add_ecuversion();
-            proto_msg->set_major(messages->ecuversion.major);
-            proto_msg->set_minor(messages->ecuversion.minor);
-            proto_msg->set_patch(messages->ecuversion.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->ecuversion.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECUVERSIONINFO: {
-            primary::primary_ecuversioninfo *proto_msg = pack->add_ecuversioninfo();
-            proto_msg->set_buildtime(messages->ecuversioninfo.buildtime);
-            proto_msg->set_commithash(messages->ecuversioninfo.commithash);
-            proto_msg->set_dirty(messages->ecuversioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->ecuversioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSION: {
-            primary::primary_eculibcanversion *proto_msg = pack->add_eculibcanversion();
-            proto_msg->set_major(messages->eculibcanversion.major);
-            proto_msg->set_minor(messages->eculibcanversion.minor);
-            proto_msg->set_patch(messages->eculibcanversion.patch);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->eculibcanversion.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_ECULIBCANVERSIONINFO: {
-            primary::primary_eculibcanversioninfo *proto_msg = pack->add_eculibcanversioninfo();
-            proto_msg->set_generationtime(messages->eculibcanversioninfo.generationtime);
-            proto_msg->set_commithash(messages->eculibcanversioninfo.commithash);
-            proto_msg->set_dirty(messages->eculibcanversioninfo.dirty);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->eculibcanversioninfo.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_BMSSET: {
-            primary::primary_bmsset *proto_msg = pack->add_bmsset();
-            proto_msg->set_status(messages->bmsset.status);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->bmsset.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_SHUTDOWNSTATE: {
-            primary::primary_shutdownstate *proto_msg = pack->add_shutdownstate();
-            proto_msg->set_voltagein(messages->shutdownstate.voltagein);
-            proto_msg->set_voltageout(messages->shutdownstate.voltageout);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->shutdownstate.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_PTT: {
-            primary::primary_ptt *proto_msg = pack->add_ptt();
-            proto_msg->set_status(messages->ptt.status);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->ptt.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_INVERTERTEMPERATURE: {
-            primary::primary_invertertemperature *proto_msg = pack->add_invertertemperature();
-            proto_msg->set_temperaturefl(messages->invertertemperature.temperaturefl);
-            proto_msg->set_temperaturefr(messages->invertertemperature.temperaturefr);
-            proto_msg->set_temperaturerl(messages->invertertemperature.temperaturerl);
-            proto_msg->set_temperaturerr(messages->invertertemperature.temperaturerr);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->invertertemperature.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTEMPERATURE: {
-            primary::primary_motortemperature *proto_msg = pack->add_motortemperature();
-            proto_msg->set_temperaturefl(messages->motortemperature.temperaturefl);
-            proto_msg->set_temperaturefr(messages->motortemperature.temperaturefr);
-            proto_msg->set_temperaturerl(messages->motortemperature.temperaturerl);
-            proto_msg->set_temperaturerr(messages->motortemperature.temperaturerr);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->motortemperature.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_MOTORTORQUE: {
-            primary::primary_motortorque *proto_msg = pack->add_motortorque();
-            proto_msg->set_torquefl(messages->motortorque.torquefl);
-            proto_msg->set_torquefr(messages->motortorque.torquefr);
-            proto_msg->set_torquerl(messages->motortorque.torquerl);
-            proto_msg->set_torquerr(messages->motortorque.torquerr);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->motortorque.timestamp);
-#endif // LIBCAN_TIMESTAMP
-            break;
-        }
-        case CAN_PRIMARY_MESSAGE_FRAME_ID_COOLINGECUSET: {
-            primary::primary_coolingecuset *proto_msg = pack->add_coolingecuset();
-            proto_msg->set_modeauto(messages->coolingecuset.modeauto);
-            proto_msg->set_fanright(messages->coolingecuset.fanright);
-            proto_msg->set_fanleft(messages->coolingecuset.fanleft);
-            proto_msg->set_pumpright(messages->coolingecuset.pumpright);
-            proto_msg->set_pumpleft(messages->coolingecuset.pumpleft);
-
-#ifdef LIBCAN_TIMESTAMP
-            proto_msg->set_inner_timestamp(messages->coolingecuset.timestamp);
 #endif // LIBCAN_TIMESTAMP
             break;
         }

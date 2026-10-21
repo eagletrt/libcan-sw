@@ -53,10 +53,10 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->coolingfsm_size() != 0) {
+    if (pack->dasrearfsm_size() != 0) {
 
-        for (int i = 0; i < pack->coolingfsm_size(); i++) {
-            const primary::primary_coolingfsm &currentMessage = pack->coolingfsm(i);
+        for (int i = 0; i < pack->dasrearfsm_size(); i++) {
+            const primary::primary_dasrearfsm &currentMessage = pack->dasrearfsm(i);
 #ifdef LIBCAN_TIMESTAMP
             static uint64_t last_timestamp = 0;
             if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
@@ -65,19 +65,19 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(COOLINGFSM, COOLINGFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            primary_coolingfsm_status_enum_to_string((CanPrimaryCoolingfsmStatus)currentMessage.status(), buffer);
-            parseFunc(COOLINGFSM, COOLINGFSM_STATUS, static_cast<std::string>(buffer));
+            parseFunc(DASREARFSM, DASREARFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
+            primary_dasrearfsm_status_enum_to_string((CanPrimaryDasrearfsmStatus)currentMessage.status(), buffer);
+            parseFunc(DASREARFSM, DASREARFSM_STATUS, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
-            parseFunc(COOLINGFSM, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+            parseFunc(DASREARFSM, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->coolingversion_size() != 0) {
+    if (pack->dasrearversion_size() != 0) {
 
-        for (int i = 0; i < pack->coolingversion_size(); i++) {
-            const primary::primary_coolingversion &currentMessage = pack->coolingversion(i);
+        for (int i = 0; i < pack->dasrearversion_size(); i++) {
+            const primary::primary_dasrearversion &currentMessage = pack->dasrearversion(i);
 #ifdef LIBCAN_TIMESTAMP
             static uint64_t last_timestamp = 0;
             if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
@@ -86,19 +86,19 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(COOLINGVERSION, COOLINGVERSION_MAJOR, static_cast<double>(currentMessage.major()));
-            parseFunc(COOLINGVERSION, COOLINGVERSION_MINOR, static_cast<double>(currentMessage.minor()));
-            parseFunc(COOLINGVERSION, COOLINGVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+            parseFunc(DASREARVERSION, DASREARVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(DASREARVERSION, DASREARVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(DASREARVERSION, DASREARVERSION_PATCH, static_cast<double>(currentMessage.patch()));
 
 #ifdef LIBCAN_TIMESTAMP
-            parseFunc(COOLINGVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+            parseFunc(DASREARVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->coolingversioninfo_size() != 0) {
+    if (pack->dasrearversioninfo_size() != 0) {
 
-        for (int i = 0; i < pack->coolingversioninfo_size(); i++) {
-            const primary::primary_coolingversioninfo &currentMessage = pack->coolingversioninfo(i);
+        for (int i = 0; i < pack->dasrearversioninfo_size(); i++) {
+            const primary::primary_dasrearversioninfo &currentMessage = pack->dasrearversioninfo(i);
 #ifdef LIBCAN_TIMESTAMP
             static uint64_t last_timestamp = 0;
             if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
@@ -107,19 +107,19 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(COOLINGVERSIONINFO, COOLINGVERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
-            parseFunc(COOLINGVERSIONINFO, COOLINGVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
-            parseFunc(COOLINGVERSIONINFO, COOLINGVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+            parseFunc(DASREARVERSIONINFO, DASREARVERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
+            parseFunc(DASREARVERSIONINFO, DASREARVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(DASREARVERSIONINFO, DASREARVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
 
 #ifdef LIBCAN_TIMESTAMP
-            parseFunc(COOLINGVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+            parseFunc(DASREARVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->coolinglibcanversion_size() != 0) {
+    if (pack->dasrearlibcanversion_size() != 0) {
 
-        for (int i = 0; i < pack->coolinglibcanversion_size(); i++) {
-            const primary::primary_coolinglibcanversion &currentMessage = pack->coolinglibcanversion(i);
+        for (int i = 0; i < pack->dasrearlibcanversion_size(); i++) {
+            const primary::primary_dasrearlibcanversion &currentMessage = pack->dasrearlibcanversion(i);
 #ifdef LIBCAN_TIMESTAMP
             static uint64_t last_timestamp = 0;
             if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
@@ -128,19 +128,19 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(COOLINGLIBCANVERSION, COOLINGLIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
-            parseFunc(COOLINGLIBCANVERSION, COOLINGLIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
-            parseFunc(COOLINGLIBCANVERSION, COOLINGLIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+            parseFunc(DASREARLIBCANVERSION, DASREARLIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(DASREARLIBCANVERSION, DASREARLIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(DASREARLIBCANVERSION, DASREARLIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
 
 #ifdef LIBCAN_TIMESTAMP
-            parseFunc(COOLINGLIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+            parseFunc(DASREARLIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->coolinglibcanversioninfo_size() != 0) {
+    if (pack->dasrearlibcanversioninfo_size() != 0) {
 
-        for (int i = 0; i < pack->coolinglibcanversioninfo_size(); i++) {
-            const primary::primary_coolinglibcanversioninfo &currentMessage = pack->coolinglibcanversioninfo(i);
+        for (int i = 0; i < pack->dasrearlibcanversioninfo_size(); i++) {
+            const primary::primary_dasrearlibcanversioninfo &currentMessage = pack->dasrearlibcanversioninfo(i);
 #ifdef LIBCAN_TIMESTAMP
             static uint64_t last_timestamp = 0;
             if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
@@ -149,19 +149,19 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(COOLINGLIBCANVERSIONINFO, COOLINGLIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
-            parseFunc(COOLINGLIBCANVERSIONINFO, COOLINGLIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
-            parseFunc(COOLINGLIBCANVERSIONINFO, COOLINGLIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+            parseFunc(DASREARLIBCANVERSIONINFO, DASREARLIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
+            parseFunc(DASREARLIBCANVERSIONINFO, DASREARLIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(DASREARLIBCANVERSIONINFO, DASREARLIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
 
 #ifdef LIBCAN_TIMESTAMP
-            parseFunc(COOLINGLIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+            parseFunc(DASREARLIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->coolingmotortemperature_size() != 0) {
+    if (pack->tyretemperaturerear_size() != 0) {
 
-        for (int i = 0; i < pack->coolingmotortemperature_size(); i++) {
-            const primary::primary_coolingmotortemperature &currentMessage = pack->coolingmotortemperature(i);
+        for (int i = 0; i < pack->tyretemperaturerear_size(); i++) {
+            const primary::primary_tyretemperaturerear &currentMessage = pack->tyretemperaturerear(i);
 #ifdef LIBCAN_TIMESTAMP
             static uint64_t last_timestamp = 0;
             if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
@@ -170,20 +170,18 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(COOLINGMOTORTEMPERATURE, COOLINGMOTORTEMPERATURE_FRONTLEFT, static_cast<double>(currentMessage.frontleft()));
-            parseFunc(COOLINGMOTORTEMPERATURE, COOLINGMOTORTEMPERATURE_FRONTRIGHT, static_cast<double>(currentMessage.frontright()));
-            parseFunc(COOLINGMOTORTEMPERATURE, COOLINGMOTORTEMPERATURE_REARLEFT, static_cast<double>(currentMessage.rearleft()));
-            parseFunc(COOLINGMOTORTEMPERATURE, COOLINGMOTORTEMPERATURE_REARRIGHT, static_cast<double>(currentMessage.rearright()));
+            parseFunc(TYRETEMPERATUREREAR, TYRETEMPERATUREREAR_REARRIGHT, static_cast<double>(currentMessage.rearright()));
+            parseFunc(TYRETEMPERATUREREAR, TYRETEMPERATUREREAR_REARLEFT, static_cast<double>(currentMessage.rearleft()));
 
 #ifdef LIBCAN_TIMESTAMP
-            parseFunc(COOLINGMOTORTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+            parseFunc(TYRETEMPERATUREREAR, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->coolingcircuittemperature_size() != 0) {
+    if (pack->suspensionrear_size() != 0) {
 
-        for (int i = 0; i < pack->coolingcircuittemperature_size(); i++) {
-            const primary::primary_coolingcircuittemperature &currentMessage = pack->coolingcircuittemperature(i);
+        for (int i = 0; i < pack->suspensionrear_size(); i++) {
+            const primary::primary_suspensionrear &currentMessage = pack->suspensionrear(i);
 #ifdef LIBCAN_TIMESTAMP
             static uint64_t last_timestamp = 0;
             if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
@@ -192,448 +190,11 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(COOLINGCIRCUITTEMPERATURE, COOLINGCIRCUITTEMPERATURE_RADIATORLEFT, static_cast<double>(currentMessage.radiatorleft()));
-            parseFunc(COOLINGCIRCUITTEMPERATURE, COOLINGCIRCUITTEMPERATURE_RADIATORRIGHT, static_cast<double>(currentMessage.radiatorright()));
-            parseFunc(COOLINGCIRCUITTEMPERATURE, COOLINGCIRCUITTEMPERATURE_PUMPLEFT, static_cast<double>(currentMessage.pumpleft()));
-            parseFunc(COOLINGCIRCUITTEMPERATURE, COOLINGCIRCUITTEMPERATURE_PUMPRIGHT, static_cast<double>(currentMessage.pumpright()));
+            parseFunc(SUSPENSIONREAR, SUSPENSIONREAR_HEAVE, static_cast<double>(currentMessage.heave()));
+            parseFunc(SUSPENSIONREAR, SUSPENSIONREAR_ROLL, static_cast<double>(currentMessage.roll()));
 
 #ifdef LIBCAN_TIMESTAMP
-            parseFunc(COOLINGCIRCUITTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->coolingpowertemperature_size() != 0) {
-
-        for (int i = 0; i < pack->coolingpowertemperature_size(); i++) {
-            const primary::primary_coolingpowertemperature &currentMessage = pack->coolingpowertemperature(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(COOLINGPOWERTEMPERATURE, COOLINGPOWERTEMPERATURE_TSACIN, static_cast<double>(currentMessage.tsacin()));
-            parseFunc(COOLINGPOWERTEMPERATURE, COOLINGPOWERTEMPERATURE_TSACOUT, static_cast<double>(currentMessage.tsacout()));
-            parseFunc(COOLINGPOWERTEMPERATURE, COOLINGPOWERTEMPERATURE_INVERTERSOUT, static_cast<double>(currentMessage.invertersout()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(COOLINGPOWERTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->coolingout_size() != 0) {
-
-        for (int i = 0; i < pack->coolingout_size(); i++) {
-            const primary::primary_coolingout &currentMessage = pack->coolingout(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(COOLINGOUT, COOLINGOUT_PUMPLEFT, static_cast<double>(currentMessage.pumpleft()));
-            parseFunc(COOLINGOUT, COOLINGOUT_PUMPRIGHT, static_cast<double>(currentMessage.pumpright()));
-            parseFunc(COOLINGOUT, COOLINGOUT_FANLEFT, static_cast<double>(currentMessage.fanleft()));
-            parseFunc(COOLINGOUT, COOLINGOUT_FANRIGHT, static_cast<double>(currentMessage.fanright()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(COOLINGOUT, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->telemetryfsm_size() != 0) {
-
-        for (int i = 0; i < pack->telemetryfsm_size(); i++) {
-            const primary::primary_telemetryfsm &currentMessage = pack->telemetryfsm(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TELEMETRYFSM, TELEMETRYFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            primary_telemetryfsm_status_enum_to_string((CanPrimaryTelemetryfsmStatus)currentMessage.status(), buffer);
-            parseFunc(TELEMETRYFSM, TELEMETRYFSM_STATUS, static_cast<std::string>(buffer));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TELEMETRYFSM, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->telemetryversion_size() != 0) {
-
-        for (int i = 0; i < pack->telemetryversion_size(); i++) {
-            const primary::primary_telemetryversion &currentMessage = pack->telemetryversion(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TELEMETRYVERSION, TELEMETRYVERSION_MAJOR, static_cast<double>(currentMessage.major()));
-            parseFunc(TELEMETRYVERSION, TELEMETRYVERSION_MINOR, static_cast<double>(currentMessage.minor()));
-            parseFunc(TELEMETRYVERSION, TELEMETRYVERSION_PATCH, static_cast<double>(currentMessage.patch()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TELEMETRYVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->telemetryversioninfo_size() != 0) {
-
-        for (int i = 0; i < pack->telemetryversioninfo_size(); i++) {
-            const primary::primary_telemetryversioninfo &currentMessage = pack->telemetryversioninfo(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TELEMETRYVERSIONINFO, TELEMETRYVERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
-            parseFunc(TELEMETRYVERSIONINFO, TELEMETRYVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
-            parseFunc(TELEMETRYVERSIONINFO, TELEMETRYVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TELEMETRYVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->telemetrylibcanversion_size() != 0) {
-
-        for (int i = 0; i < pack->telemetrylibcanversion_size(); i++) {
-            const primary::primary_telemetrylibcanversion &currentMessage = pack->telemetrylibcanversion(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TELEMETRYLIBCANVERSION, TELEMETRYLIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
-            parseFunc(TELEMETRYLIBCANVERSION, TELEMETRYLIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
-            parseFunc(TELEMETRYLIBCANVERSION, TELEMETRYLIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TELEMETRYLIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->telemetrylibcanversioninfo_size() != 0) {
-
-        for (int i = 0; i < pack->telemetrylibcanversioninfo_size(); i++) {
-            const primary::primary_telemetrylibcanversioninfo &currentMessage = pack->telemetrylibcanversioninfo(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TELEMETRYLIBCANVERSIONINFO, TELEMETRYLIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
-            parseFunc(TELEMETRYLIBCANVERSIONINFO, TELEMETRYLIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
-            parseFunc(TELEMETRYLIBCANVERSIONINFO, TELEMETRYLIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TELEMETRYLIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->estimatedvehicleposition_size() != 0) {
-
-        for (int i = 0; i < pack->estimatedvehicleposition_size(); i++) {
-            const primary::primary_estimatedvehicleposition &currentMessage = pack->estimatedvehicleposition(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(ESTIMATEDVEHICLEPOSITION, ESTIMATEDVEHICLEPOSITION_X, static_cast<double>(currentMessage.x()));
-            parseFunc(ESTIMATEDVEHICLEPOSITION, ESTIMATEDVEHICLEPOSITION_Y, static_cast<double>(currentMessage.y()));
-            parseFunc(ESTIMATEDVEHICLEPOSITION, ESTIMATEDVEHICLEPOSITION_PSI, static_cast<double>(currentMessage.psi()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(ESTIMATEDVEHICLEPOSITION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->estimatedvehiclevelocity_size() != 0) {
-
-        for (int i = 0; i < pack->estimatedvehiclevelocity_size(); i++) {
-            const primary::primary_estimatedvehiclevelocity &currentMessage = pack->estimatedvehiclevelocity(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(ESTIMATEDVEHICLEVELOCITY, ESTIMATEDVEHICLEVELOCITY_U, static_cast<double>(currentMessage.u()));
-            parseFunc(ESTIMATEDVEHICLEVELOCITY, ESTIMATEDVEHICLEVELOCITY_V, static_cast<double>(currentMessage.v()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(ESTIMATEDVEHICLEVELOCITY, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->currentlap_size() != 0) {
-
-        for (int i = 0; i < pack->currentlap_size(); i++) {
-            const primary::primary_currentlap &currentMessage = pack->currentlap(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(CURRENTLAP, CURRENTLAP_NUMBER, static_cast<double>(currentMessage.number()));
-            parseFunc(CURRENTLAP, CURRENTLAP_DELTABESTLAP, static_cast<double>(currentMessage.deltabestlap()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(CURRENTLAP, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->bestlap_size() != 0) {
-
-        for (int i = 0; i < pack->bestlap_size(); i++) {
-            const primary::primary_bestlap &currentMessage = pack->bestlap(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(BESTLAP, BESTLAP_NUMBER, static_cast<double>(currentMessage.number()));
-            parseFunc(BESTLAP, BESTLAP_TIME, static_cast<double>(currentMessage.time()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(BESTLAP, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->lastlap_size() != 0) {
-
-        for (int i = 0; i < pack->lastlap_size(); i++) {
-            const primary::primary_lastlap &currentMessage = pack->lastlap(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(LASTLAP, LASTLAP_TIME, static_cast<double>(currentMessage.time()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(LASTLAP, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->laps_size() != 0) {
-
-        for (int i = 0; i < pack->laps_size(); i++) {
-            const primary::primary_laps &currentMessage = pack->laps(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(LAPS, LAPS_TOTALNUMBER, static_cast<double>(currentMessage.totalnumber()));
-            parseFunc(LAPS, LAPS_TOTALTIME, static_cast<double>(currentMessage.totaltime()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(LAPS, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->curvilinearcoordinates_size() != 0) {
-
-        for (int i = 0; i < pack->curvilinearcoordinates_size(); i++) {
-            const primary::primary_curvilinearcoordinates &currentMessage = pack->curvilinearcoordinates(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(CURVILINEARCOORDINATES, CURVILINEARCOORDINATES_S, static_cast<double>(currentMessage.s()));
-            parseFunc(CURVILINEARCOORDINATES, CURVILINEARCOORDINATES_N, static_cast<double>(currentMessage.n()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(CURVILINEARCOORDINATES, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->raspberrytsacbalancingset_size() != 0) {
-
-        for (int i = 0; i < pack->raspberrytsacbalancingset_size(); i++) {
-            const primary::primary_raspberrytsacbalancingset &currentMessage = pack->raspberrytsacbalancingset(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(RASPBERRYTSACBALANCINGSET, RASPBERRYTSACBALANCINGSET_START, static_cast<double>(currentMessage.start()));
-            parseFunc(RASPBERRYTSACBALANCINGSET, RASPBERRYTSACBALANCINGSET_THRESHOLD, static_cast<double>(currentMessage.threshold()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(RASPBERRYTSACBALANCINGSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->raspberrylvacbalancingset_size() != 0) {
-
-        for (int i = 0; i < pack->raspberrylvacbalancingset_size(); i++) {
-            const primary::primary_raspberrylvacbalancingset &currentMessage = pack->raspberrylvacbalancingset(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(RASPBERRYLVACBALANCINGSET, RASPBERRYLVACBALANCINGSET_START, static_cast<double>(currentMessage.start()));
-            parseFunc(RASPBERRYLVACBALANCINGSET, RASPBERRYLVACBALANCINGSET_THRESHOLD, static_cast<double>(currentMessage.threshold()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(RASPBERRYLVACBALANCINGSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->controlsversion_size() != 0) {
-
-        for (int i = 0; i < pack->controlsversion_size(); i++) {
-            const primary::primary_controlsversion &currentMessage = pack->controlsversion(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(CONTROLSVERSION, CONTROLSVERSION_MAJOR, static_cast<double>(currentMessage.major()));
-            parseFunc(CONTROLSVERSION, CONTROLSVERSION_MINOR, static_cast<double>(currentMessage.minor()));
-            parseFunc(CONTROLSVERSION, CONTROLSVERSION_PATCH, static_cast<double>(currentMessage.patch()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(CONTROLSVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->controlsversioninfo_size() != 0) {
-
-        for (int i = 0; i < pack->controlsversioninfo_size(); i++) {
-            const primary::primary_controlsversioninfo &currentMessage = pack->controlsversioninfo(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(CONTROLSVERSIONINFO, CONTROLSVERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
-            parseFunc(CONTROLSVERSIONINFO, CONTROLSVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
-            parseFunc(CONTROLSVERSIONINFO, CONTROLSVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(CONTROLSVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->controlslibcanversion_size() != 0) {
-
-        for (int i = 0; i < pack->controlslibcanversion_size(); i++) {
-            const primary::primary_controlslibcanversion &currentMessage = pack->controlslibcanversion(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(CONTROLSLIBCANVERSION, CONTROLSLIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
-            parseFunc(CONTROLSLIBCANVERSION, CONTROLSLIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
-            parseFunc(CONTROLSLIBCANVERSION, CONTROLSLIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(CONTROLSLIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->controlslibcanversioninfo_size() != 0) {
-
-        for (int i = 0; i < pack->controlslibcanversioninfo_size(); i++) {
-            const primary::primary_controlslibcanversioninfo &currentMessage = pack->controlslibcanversioninfo(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(CONTROLSLIBCANVERSIONINFO, CONTROLSLIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
-            parseFunc(CONTROLSLIBCANVERSIONINFO, CONTROLSLIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
-            parseFunc(CONTROLSLIBCANVERSIONINFO, CONTROLSLIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(CONTROLSLIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->coolingraspberryset_size() != 0) {
-
-        for (int i = 0; i < pack->coolingraspberryset_size(); i++) {
-            const primary::primary_coolingraspberryset &currentMessage = pack->coolingraspberryset(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(COOLINGRASPBERRYSET, COOLINGRASPBERRYSET_MODEAUTO, static_cast<double>(currentMessage.modeauto()));
-            parseFunc(COOLINGRASPBERRYSET, COOLINGRASPBERRYSET_FANRIGHT, static_cast<double>(currentMessage.fanright()));
-            parseFunc(COOLINGRASPBERRYSET, COOLINGRASPBERRYSET_FANLEFT, static_cast<double>(currentMessage.fanleft()));
-            parseFunc(COOLINGRASPBERRYSET, COOLINGRASPBERRYSET_PUMPRIGHT, static_cast<double>(currentMessage.pumpright()));
-            parseFunc(COOLINGRASPBERRYSET, COOLINGRASPBERRYSET_PUMPLEFT, static_cast<double>(currentMessage.pumpleft()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(COOLINGRASPBERRYSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+            parseFunc(SUSPENSIONREAR, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }
@@ -1117,10 +678,10 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->dasrearfsm_size() != 0) {
+    if (pack->charger256_size() != 0) {
 
-        for (int i = 0; i < pack->dasrearfsm_size(); i++) {
-            const primary::primary_dasrearfsm &currentMessage = pack->dasrearfsm(i);
+        for (int i = 0; i < pack->charger256_size(); i++) {
+            const primary::primary_charger256 &currentMessage = pack->charger256(i);
 #ifdef LIBCAN_TIMESTAMP
             static uint64_t last_timestamp = 0;
             if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
@@ -1129,19 +690,15 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(DASREARFSM, DASREARFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            primary_dasrearfsm_status_enum_to_string((CanPrimaryDasrearfsmStatus)currentMessage.status(), buffer);
-            parseFunc(DASREARFSM, DASREARFSM_STATUS, static_cast<std::string>(buffer));
-
 #ifdef LIBCAN_TIMESTAMP
-            parseFunc(DASREARFSM, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+            parseFunc(CHARGER256, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->dasrearversion_size() != 0) {
+    if (pack->charger272_size() != 0) {
 
-        for (int i = 0; i < pack->dasrearversion_size(); i++) {
-            const primary::primary_dasrearversion &currentMessage = pack->dasrearversion(i);
+        for (int i = 0; i < pack->charger272_size(); i++) {
+            const primary::primary_charger272 &currentMessage = pack->charger272(i);
 #ifdef LIBCAN_TIMESTAMP
             static uint64_t last_timestamp = 0;
             if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
@@ -1150,19 +707,15 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(DASREARVERSION, DASREARVERSION_MAJOR, static_cast<double>(currentMessage.major()));
-            parseFunc(DASREARVERSION, DASREARVERSION_MINOR, static_cast<double>(currentMessage.minor()));
-            parseFunc(DASREARVERSION, DASREARVERSION_PATCH, static_cast<double>(currentMessage.patch()));
-
 #ifdef LIBCAN_TIMESTAMP
-            parseFunc(DASREARVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+            parseFunc(CHARGER272, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->dasrearversioninfo_size() != 0) {
+    if (pack->charger288_size() != 0) {
 
-        for (int i = 0; i < pack->dasrearversioninfo_size(); i++) {
-            const primary::primary_dasrearversioninfo &currentMessage = pack->dasrearversioninfo(i);
+        for (int i = 0; i < pack->charger288_size(); i++) {
+            const primary::primary_charger288 &currentMessage = pack->charger288(i);
 #ifdef LIBCAN_TIMESTAMP
             static uint64_t last_timestamp = 0;
             if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
@@ -1171,19 +724,15 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(DASREARVERSIONINFO, DASREARVERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
-            parseFunc(DASREARVERSIONINFO, DASREARVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
-            parseFunc(DASREARVERSIONINFO, DASREARVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
-
 #ifdef LIBCAN_TIMESTAMP
-            parseFunc(DASREARVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+            parseFunc(CHARGER288, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->dasrearlibcanversion_size() != 0) {
+    if (pack->charger304_size() != 0) {
 
-        for (int i = 0; i < pack->dasrearlibcanversion_size(); i++) {
-            const primary::primary_dasrearlibcanversion &currentMessage = pack->dasrearlibcanversion(i);
+        for (int i = 0; i < pack->charger304_size(); i++) {
+            const primary::primary_charger304 &currentMessage = pack->charger304(i);
 #ifdef LIBCAN_TIMESTAMP
             static uint64_t last_timestamp = 0;
             if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
@@ -1192,19 +741,15 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(DASREARLIBCANVERSION, DASREARLIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
-            parseFunc(DASREARLIBCANVERSION, DASREARLIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
-            parseFunc(DASREARLIBCANVERSION, DASREARLIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
-
 #ifdef LIBCAN_TIMESTAMP
-            parseFunc(DASREARLIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+            parseFunc(CHARGER304, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->dasrearlibcanversioninfo_size() != 0) {
+    if (pack->charger320_size() != 0) {
 
-        for (int i = 0; i < pack->dasrearlibcanversioninfo_size(); i++) {
-            const primary::primary_dasrearlibcanversioninfo &currentMessage = pack->dasrearlibcanversioninfo(i);
+        for (int i = 0; i < pack->charger320_size(); i++) {
+            const primary::primary_charger320 &currentMessage = pack->charger320(i);
 #ifdef LIBCAN_TIMESTAMP
             static uint64_t last_timestamp = 0;
             if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
@@ -1213,19 +758,15 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(DASREARLIBCANVERSIONINFO, DASREARLIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
-            parseFunc(DASREARLIBCANVERSIONINFO, DASREARLIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
-            parseFunc(DASREARLIBCANVERSIONINFO, DASREARLIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
-
 #ifdef LIBCAN_TIMESTAMP
-            parseFunc(DASREARLIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+            parseFunc(CHARGER320, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->tyretemperaturerear_size() != 0) {
+    if (pack->charger344_size() != 0) {
 
-        for (int i = 0; i < pack->tyretemperaturerear_size(); i++) {
-            const primary::primary_tyretemperaturerear &currentMessage = pack->tyretemperaturerear(i);
+        for (int i = 0; i < pack->charger344_size(); i++) {
+            const primary::primary_charger344 &currentMessage = pack->charger344(i);
 #ifdef LIBCAN_TIMESTAMP
             static uint64_t last_timestamp = 0;
             if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
@@ -1234,18 +775,15 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(TYRETEMPERATUREREAR, TYRETEMPERATUREREAR_REARRIGHT, static_cast<double>(currentMessage.rearright()));
-            parseFunc(TYRETEMPERATUREREAR, TYRETEMPERATUREREAR_REARLEFT, static_cast<double>(currentMessage.rearleft()));
-
 #ifdef LIBCAN_TIMESTAMP
-            parseFunc(TYRETEMPERATUREREAR, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+            parseFunc(CHARGER344, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->suspensionrear_size() != 0) {
+    if (pack->charger352_size() != 0) {
 
-        for (int i = 0; i < pack->suspensionrear_size(); i++) {
-            const primary::primary_suspensionrear &currentMessage = pack->suspensionrear(i);
+        for (int i = 0; i < pack->charger352_size(); i++) {
+            const primary::primary_charger352 &currentMessage = pack->charger352(i);
 #ifdef LIBCAN_TIMESTAMP
             static uint64_t last_timestamp = 0;
             if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
@@ -1254,11 +792,1162 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(SUSPENSIONREAR, SUSPENSIONREAR_HEAVE, static_cast<double>(currentMessage.heave()));
-            parseFunc(SUSPENSIONREAR, SUSPENSIONREAR_ROLL, static_cast<double>(currentMessage.roll()));
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(CHARGER352, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->charger368_size() != 0) {
+
+        for (int i = 0; i < pack->charger368_size(); i++) {
+            const primary::primary_charger368 &currentMessage = pack->charger368(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
 
 #ifdef LIBCAN_TIMESTAMP
-            parseFunc(SUSPENSIONREAR, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+            parseFunc(CHARGER368, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->charger416_size() != 0) {
+
+        for (int i = 0; i < pack->charger416_size(); i++) {
+            const primary::primary_charger416 &currentMessage = pack->charger416(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(CHARGER416, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->charger432_size() != 0) {
+
+        for (int i = 0; i < pack->charger432_size(); i++) {
+            const primary::primary_charger432 &currentMessage = pack->charger432(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(CHARGER432, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->charger448_size() != 0) {
+
+        for (int i = 0; i < pack->charger448_size(); i++) {
+            const primary::primary_charger448 &currentMessage = pack->charger448(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(CHARGER448, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringwheelfsm_size() != 0) {
+
+        for (int i = 0; i < pack->steeringwheelfsm_size(); i++) {
+            const primary::primary_steeringwheelfsm &currentMessage = pack->steeringwheelfsm(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(STEERINGWHEELFSM, STEERINGWHEELFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
+            primary_steeringwheelfsm_status_enum_to_string((CanPrimarySteeringwheelfsmStatus)currentMessage.status(), buffer);
+            parseFunc(STEERINGWHEELFSM, STEERINGWHEELFSM_STATUS, static_cast<std::string>(buffer));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGWHEELFSM, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringwheelversion_size() != 0) {
+
+        for (int i = 0; i < pack->steeringwheelversion_size(); i++) {
+            const primary::primary_steeringwheelversion &currentMessage = pack->steeringwheelversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(STEERINGWHEELVERSION, STEERINGWHEELVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(STEERINGWHEELVERSION, STEERINGWHEELVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(STEERINGWHEELVERSION, STEERINGWHEELVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGWHEELVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringwheelversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->steeringwheelversioninfo_size(); i++) {
+            const primary::primary_steeringwheelversioninfo &currentMessage = pack->steeringwheelversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(STEERINGWHEELVERSIONINFO, STEERINGWHEELVERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
+            parseFunc(STEERINGWHEELVERSIONINFO, STEERINGWHEELVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(STEERINGWHEELVERSIONINFO, STEERINGWHEELVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGWHEELVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringwheellibcanversion_size() != 0) {
+
+        for (int i = 0; i < pack->steeringwheellibcanversion_size(); i++) {
+            const primary::primary_steeringwheellibcanversion &currentMessage = pack->steeringwheellibcanversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(STEERINGWHEELLIBCANVERSION, STEERINGWHEELLIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(STEERINGWHEELLIBCANVERSION, STEERINGWHEELLIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(STEERINGWHEELLIBCANVERSION, STEERINGWHEELLIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGWHEELLIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringwheellibcanversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->steeringwheellibcanversioninfo_size(); i++) {
+            const primary::primary_steeringwheellibcanversioninfo &currentMessage = pack->steeringwheellibcanversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(STEERINGWHEELLIBCANVERSIONINFO, STEERINGWHEELLIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
+            parseFunc(STEERINGWHEELLIBCANVERSIONINFO, STEERINGWHEELLIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(STEERINGWHEELLIBCANVERSIONINFO, STEERINGWHEELLIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGWHEELLIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->controlmapsset_size() != 0) {
+
+        for (int i = 0; i < pack->controlmapsset_size(); i++) {
+            const primary::primary_controlmapsset &currentMessage = pack->controlmapsset(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(CONTROLMAPSSET, CONTROLMAPSSET_POWER, static_cast<double>(currentMessage.power()));
+            parseFunc(CONTROLMAPSSET, CONTROLMAPSSET_TORQUEVECTORING, static_cast<double>(currentMessage.torquevectoring()));
+            parseFunc(CONTROLMAPSSET, CONTROLMAPSSET_REGEN, static_cast<double>(currentMessage.regen()));
+            parseFunc(CONTROLMAPSSET, CONTROLMAPSSET_LAUNCHCONTROL, static_cast<double>(currentMessage.launchcontrol()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(CONTROLMAPSSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->driveraction_size() != 0) {
+
+        for (int i = 0; i < pack->driveraction_size(); i++) {
+            const primary::primary_driveraction &currentMessage = pack->driveraction(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(DRIVERACTION, DRIVERACTION_LOG, static_cast<double>(currentMessage.log()));
+            parseFunc(DRIVERACTION, DRIVERACTION_MARKER, static_cast<double>(currentMessage.marker()));
+            parseFunc(DRIVERACTION, DRIVERACTION_OK, static_cast<double>(currentMessage.ok()));
+            parseFunc(DRIVERACTION, DRIVERACTION_REPEAT, static_cast<double>(currentMessage.repeat()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(DRIVERACTION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringwheelbuttonstatus_size() != 0) {
+
+        for (int i = 0; i < pack->steeringwheelbuttonstatus_size(); i++) {
+            const primary::primary_steeringwheelbuttonstatus &currentMessage = pack->steeringwheelbuttonstatus(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(STEERINGWHEELBUTTONSTATUS, STEERINGWHEELBUTTONSTATUS_TSON, static_cast<double>(currentMessage.tson()));
+            parseFunc(STEERINGWHEELBUTTONSTATUS, STEERINGWHEELBUTTONSTATUS_PTT, static_cast<double>(currentMessage.ptt()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGWHEELBUTTONSTATUS, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingsteeringwheelset_size() != 0) {
+
+        for (int i = 0; i < pack->coolingsteeringwheelset_size(); i++) {
+            const primary::primary_coolingsteeringwheelset &currentMessage = pack->coolingsteeringwheelset(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGSTEERINGWHEELSET, COOLINGSTEERINGWHEELSET_MODEAUTO, static_cast<double>(currentMessage.modeauto()));
+            parseFunc(COOLINGSTEERINGWHEELSET, COOLINGSTEERINGWHEELSET_FANRIGHT, static_cast<double>(currentMessage.fanright()));
+            parseFunc(COOLINGSTEERINGWHEELSET, COOLINGSTEERINGWHEELSET_FANLEFT, static_cast<double>(currentMessage.fanleft()));
+            parseFunc(COOLINGSTEERINGWHEELSET, COOLINGSTEERINGWHEELSET_PUMPRIGHT, static_cast<double>(currentMessage.pumpright()));
+            parseFunc(COOLINGSTEERINGWHEELSET, COOLINGSTEERINGWHEELSET_PUMPLEFT, static_cast<double>(currentMessage.pumpleft()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGSTEERINGWHEELSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingfsm_size() != 0) {
+
+        for (int i = 0; i < pack->coolingfsm_size(); i++) {
+            const primary::primary_coolingfsm &currentMessage = pack->coolingfsm(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGFSM, COOLINGFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
+            primary_coolingfsm_status_enum_to_string((CanPrimaryCoolingfsmStatus)currentMessage.status(), buffer);
+            parseFunc(COOLINGFSM, COOLINGFSM_STATUS, static_cast<std::string>(buffer));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGFSM, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingversion_size() != 0) {
+
+        for (int i = 0; i < pack->coolingversion_size(); i++) {
+            const primary::primary_coolingversion &currentMessage = pack->coolingversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGVERSION, COOLINGVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(COOLINGVERSION, COOLINGVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(COOLINGVERSION, COOLINGVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->coolingversioninfo_size(); i++) {
+            const primary::primary_coolingversioninfo &currentMessage = pack->coolingversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGVERSIONINFO, COOLINGVERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
+            parseFunc(COOLINGVERSIONINFO, COOLINGVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(COOLINGVERSIONINFO, COOLINGVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolinglibcanversion_size() != 0) {
+
+        for (int i = 0; i < pack->coolinglibcanversion_size(); i++) {
+            const primary::primary_coolinglibcanversion &currentMessage = pack->coolinglibcanversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGLIBCANVERSION, COOLINGLIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(COOLINGLIBCANVERSION, COOLINGLIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(COOLINGLIBCANVERSION, COOLINGLIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGLIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolinglibcanversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->coolinglibcanversioninfo_size(); i++) {
+            const primary::primary_coolinglibcanversioninfo &currentMessage = pack->coolinglibcanversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGLIBCANVERSIONINFO, COOLINGLIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
+            parseFunc(COOLINGLIBCANVERSIONINFO, COOLINGLIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(COOLINGLIBCANVERSIONINFO, COOLINGLIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGLIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingmotortemperature_size() != 0) {
+
+        for (int i = 0; i < pack->coolingmotortemperature_size(); i++) {
+            const primary::primary_coolingmotortemperature &currentMessage = pack->coolingmotortemperature(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGMOTORTEMPERATURE, COOLINGMOTORTEMPERATURE_FRONTLEFT, static_cast<double>(currentMessage.frontleft()));
+            parseFunc(COOLINGMOTORTEMPERATURE, COOLINGMOTORTEMPERATURE_FRONTRIGHT, static_cast<double>(currentMessage.frontright()));
+            parseFunc(COOLINGMOTORTEMPERATURE, COOLINGMOTORTEMPERATURE_REARLEFT, static_cast<double>(currentMessage.rearleft()));
+            parseFunc(COOLINGMOTORTEMPERATURE, COOLINGMOTORTEMPERATURE_REARRIGHT, static_cast<double>(currentMessage.rearright()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGMOTORTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingcircuittemperature_size() != 0) {
+
+        for (int i = 0; i < pack->coolingcircuittemperature_size(); i++) {
+            const primary::primary_coolingcircuittemperature &currentMessage = pack->coolingcircuittemperature(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGCIRCUITTEMPERATURE, COOLINGCIRCUITTEMPERATURE_RADIATORLEFT, static_cast<double>(currentMessage.radiatorleft()));
+            parseFunc(COOLINGCIRCUITTEMPERATURE, COOLINGCIRCUITTEMPERATURE_RADIATORRIGHT, static_cast<double>(currentMessage.radiatorright()));
+            parseFunc(COOLINGCIRCUITTEMPERATURE, COOLINGCIRCUITTEMPERATURE_PUMPLEFT, static_cast<double>(currentMessage.pumpleft()));
+            parseFunc(COOLINGCIRCUITTEMPERATURE, COOLINGCIRCUITTEMPERATURE_PUMPRIGHT, static_cast<double>(currentMessage.pumpright()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGCIRCUITTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingpowertemperature_size() != 0) {
+
+        for (int i = 0; i < pack->coolingpowertemperature_size(); i++) {
+            const primary::primary_coolingpowertemperature &currentMessage = pack->coolingpowertemperature(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGPOWERTEMPERATURE, COOLINGPOWERTEMPERATURE_TSACIN, static_cast<double>(currentMessage.tsacin()));
+            parseFunc(COOLINGPOWERTEMPERATURE, COOLINGPOWERTEMPERATURE_TSACOUT, static_cast<double>(currentMessage.tsacout()));
+            parseFunc(COOLINGPOWERTEMPERATURE, COOLINGPOWERTEMPERATURE_INVERTERSOUT, static_cast<double>(currentMessage.invertersout()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGPOWERTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingout_size() != 0) {
+
+        for (int i = 0; i < pack->coolingout_size(); i++) {
+            const primary::primary_coolingout &currentMessage = pack->coolingout(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGOUT, COOLINGOUT_PUMPLEFT, static_cast<double>(currentMessage.pumpleft()));
+            parseFunc(COOLINGOUT, COOLINGOUT_PUMPRIGHT, static_cast<double>(currentMessage.pumpright()));
+            parseFunc(COOLINGOUT, COOLINGOUT_FANLEFT, static_cast<double>(currentMessage.fanleft()));
+            parseFunc(COOLINGOUT, COOLINGOUT_FANRIGHT, static_cast<double>(currentMessage.fanright()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGOUT, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringfsm_size() != 0) {
+
+        for (int i = 0; i < pack->steeringfsm_size(); i++) {
+            const primary::primary_steeringfsm &currentMessage = pack->steeringfsm(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(STEERINGFSM, STEERINGFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
+            primary_steeringfsm_status_enum_to_string((CanPrimarySteeringfsmStatus)currentMessage.status(), buffer);
+            parseFunc(STEERINGFSM, STEERINGFSM_STATUS, static_cast<std::string>(buffer));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGFSM, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringversion_size() != 0) {
+
+        for (int i = 0; i < pack->steeringversion_size(); i++) {
+            const primary::primary_steeringversion &currentMessage = pack->steeringversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(STEERINGVERSION, STEERINGVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(STEERINGVERSION, STEERINGVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(STEERINGVERSION, STEERINGVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->steeringversioninfo_size(); i++) {
+            const primary::primary_steeringversioninfo &currentMessage = pack->steeringversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(STEERINGVERSIONINFO, STEERINGVERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
+            parseFunc(STEERINGVERSIONINFO, STEERINGVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(STEERINGVERSIONINFO, STEERINGVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringlibcanversion_size() != 0) {
+
+        for (int i = 0; i < pack->steeringlibcanversion_size(); i++) {
+            const primary::primary_steeringlibcanversion &currentMessage = pack->steeringlibcanversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(STEERINGLIBCANVERSION, STEERINGLIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(STEERINGLIBCANVERSION, STEERINGLIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(STEERINGLIBCANVERSION, STEERINGLIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGLIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringlibcanversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->steeringlibcanversioninfo_size(); i++) {
+            const primary::primary_steeringlibcanversioninfo &currentMessage = pack->steeringlibcanversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(STEERINGLIBCANVERSIONINFO, STEERINGLIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
+            parseFunc(STEERINGLIBCANVERSIONINFO, STEERINGLIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(STEERINGLIBCANVERSIONINFO, STEERINGLIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGLIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringencoder_size() != 0) {
+
+        for (int i = 0; i < pack->steeringencoder_size(); i++) {
+            const primary::primary_steeringencoder &currentMessage = pack->steeringencoder(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(STEERINGENCODER, STEERINGENCODER_ANGLE, static_cast<double>(currentMessage.angle()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGENCODER, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->ecuflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->ecuflashingtx_size(); i++) {
+            const primary::primary_ecuflashingtx &currentMessage = pack->ecuflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(ECUFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->ecuflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->ecuflashingrx_size(); i++) {
+            const primary::primary_ecuflashingrx &currentMessage = pack->ecuflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(ECUFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->pedalsflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->pedalsflashingtx_size(); i++) {
+            const primary::primary_pedalsflashingtx &currentMessage = pack->pedalsflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(PEDALSFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->pedalsflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->pedalsflashingrx_size(); i++) {
+            const primary::primary_pedalsflashingrx &currentMessage = pack->pedalsflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(PEDALSFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->coolingflashingtx_size(); i++) {
+            const primary::primary_coolingflashingtx &currentMessage = pack->coolingflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->coolingflashingrx_size(); i++) {
+            const primary::primary_coolingflashingrx &currentMessage = pack->coolingflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->lvacflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->lvacflashingtx_size(); i++) {
+            const primary::primary_lvacflashingtx &currentMessage = pack->lvacflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(LVACFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->lvacflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->lvacflashingrx_size(); i++) {
+            const primary::primary_lvacflashingrx &currentMessage = pack->lvacflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(LVACFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->pipoflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->pipoflashingtx_size(); i++) {
+            const primary::primary_pipoflashingtx &currentMessage = pack->pipoflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(PIPOFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->pipoflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->pipoflashingrx_size(); i++) {
+            const primary::primary_pipoflashingrx &currentMessage = pack->pipoflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(PIPOFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringwheelflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->steeringwheelflashingtx_size(); i++) {
+            const primary::primary_steeringwheelflashingtx &currentMessage = pack->steeringwheelflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGWHEELFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringwheelflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->steeringwheelflashingrx_size(); i++) {
+            const primary::primary_steeringwheelflashingrx &currentMessage = pack->steeringwheelflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGWHEELFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->batteryflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->batteryflashingtx_size(); i++) {
+            const primary::primary_batteryflashingtx &currentMessage = pack->batteryflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(BATTERYFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->batteryflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->batteryflashingrx_size(); i++) {
+            const primary::primary_batteryflashingrx &currentMessage = pack->batteryflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(BATTERYFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->dasfrontflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->dasfrontflashingtx_size(); i++) {
+            const primary::primary_dasfrontflashingtx &currentMessage = pack->dasfrontflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(DASFRONTFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->dasfrontflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->dasfrontflashingrx_size(); i++) {
+            const primary::primary_dasfrontflashingrx &currentMessage = pack->dasfrontflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(DASFRONTFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->dasrearflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->dasrearflashingtx_size(); i++) {
+            const primary::primary_dasrearflashingtx &currentMessage = pack->dasrearflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(DASREARFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->dasrearflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->dasrearflashingrx_size(); i++) {
+            const primary::primary_dasrearflashingrx &currentMessage = pack->dasrearflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(DASREARFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsacmainboardflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsacmainboardflashingtx_size(); i++) {
+            const primary::primary_tsacmainboardflashingtx &currentMessage = pack->tsacmainboardflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACMAINBOARDFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsacmainboardflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsacmainboardflashingrx_size(); i++) {
+            const primary::primary_tsacmainboardflashingrx &currentMessage = pack->tsacmainboardflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACMAINBOARDFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard1flashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard1flashingtx_size(); i++) {
+            const primary::primary_tsaccellboard1flashingtx &currentMessage = pack->tsaccellboard1flashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD1FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard1flashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard1flashingrx_size(); i++) {
+            const primary::primary_tsaccellboard1flashingrx &currentMessage = pack->tsaccellboard1flashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD1FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard2flashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard2flashingtx_size(); i++) {
+            const primary::primary_tsaccellboard2flashingtx &currentMessage = pack->tsaccellboard2flashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD2FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard2flashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard2flashingrx_size(); i++) {
+            const primary::primary_tsaccellboard2flashingrx &currentMessage = pack->tsaccellboard2flashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD2FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard3flashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard3flashingtx_size(); i++) {
+            const primary::primary_tsaccellboard3flashingtx &currentMessage = pack->tsaccellboard3flashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD3FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard3flashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard3flashingrx_size(); i++) {
+            const primary::primary_tsaccellboard3flashingrx &currentMessage = pack->tsaccellboard3flashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD3FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard4flashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard4flashingtx_size(); i++) {
+            const primary::primary_tsaccellboard4flashingtx &currentMessage = pack->tsaccellboard4flashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD4FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard4flashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard4flashingrx_size(); i++) {
+            const primary::primary_tsaccellboard4flashingrx &currentMessage = pack->tsaccellboard4flashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD4FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard5flashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard5flashingtx_size(); i++) {
+            const primary::primary_tsaccellboard5flashingtx &currentMessage = pack->tsaccellboard5flashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD5FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard5flashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard5flashingrx_size(); i++) {
+            const primary::primary_tsaccellboard5flashingrx &currentMessage = pack->tsaccellboard5flashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD5FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard6flashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard6flashingtx_size(); i++) {
+            const primary::primary_tsaccellboard6flashingtx &currentMessage = pack->tsaccellboard6flashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD6FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard6flashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard6flashingrx_size(); i++) {
+            const primary::primary_tsaccellboard6flashingrx &currentMessage = pack->tsaccellboard6flashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD6FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringboardflashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->steeringboardflashingtx_size(); i++) {
+            const primary::primary_steeringboardflashingtx &currentMessage = pack->steeringboardflashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGBOARDFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->steeringboardflashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->steeringboardflashingrx_size(); i++) {
+            const primary::primary_steeringboardflashingrx &currentMessage = pack->steeringboardflashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(STEERINGBOARDFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }
@@ -1426,6 +2115,832 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(DASSHUTDOWN, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->ecufsm_size() != 0) {
+
+        for (int i = 0; i < pack->ecufsm_size(); i++) {
+            const primary::primary_ecufsm &currentMessage = pack->ecufsm(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(ECUFSM, ECUFSM_VEHICLESTATUS, static_cast<uint64_t>(currentMessage.vehiclestatus()));
+            primary_ecufsm_vehiclestatus_enum_to_string((CanPrimaryEcufsmVehiclestatus)currentMessage.vehiclestatus(), buffer);
+            parseFunc(ECUFSM, ECUFSM_VEHICLESTATUS, static_cast<std::string>(buffer));
+            parseFunc(ECUFSM, ECUFSM_KRAKENSTATUS, static_cast<uint64_t>(currentMessage.krakenstatus()));
+            primary_ecufsm_krakenstatus_enum_to_string((CanPrimaryEcufsmKrakenstatus)currentMessage.krakenstatus(), buffer);
+            parseFunc(ECUFSM, ECUFSM_KRAKENSTATUS, static_cast<std::string>(buffer));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(ECUFSM, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->ecuversion_size() != 0) {
+
+        for (int i = 0; i < pack->ecuversion_size(); i++) {
+            const primary::primary_ecuversion &currentMessage = pack->ecuversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(ECUVERSION, ECUVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(ECUVERSION, ECUVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(ECUVERSION, ECUVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(ECUVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->ecuversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->ecuversioninfo_size(); i++) {
+            const primary::primary_ecuversioninfo &currentMessage = pack->ecuversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(ECUVERSIONINFO, ECUVERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
+            parseFunc(ECUVERSIONINFO, ECUVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(ECUVERSIONINFO, ECUVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(ECUVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->eculibcanversion_size() != 0) {
+
+        for (int i = 0; i < pack->eculibcanversion_size(); i++) {
+            const primary::primary_eculibcanversion &currentMessage = pack->eculibcanversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(ECULIBCANVERSION, ECULIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(ECULIBCANVERSION, ECULIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(ECULIBCANVERSION, ECULIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(ECULIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->eculibcanversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->eculibcanversioninfo_size(); i++) {
+            const primary::primary_eculibcanversioninfo &currentMessage = pack->eculibcanversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(ECULIBCANVERSIONINFO, ECULIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
+            parseFunc(ECULIBCANVERSIONINFO, ECULIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(ECULIBCANVERSIONINFO, ECULIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(ECULIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->bmsset_size() != 0) {
+
+        for (int i = 0; i < pack->bmsset_size(); i++) {
+            const primary::primary_bmsset &currentMessage = pack->bmsset(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(BMSSET, BMSSET_STATUS, static_cast<double>(currentMessage.status()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(BMSSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->shutdownstate_size() != 0) {
+
+        for (int i = 0; i < pack->shutdownstate_size(); i++) {
+            const primary::primary_shutdownstate &currentMessage = pack->shutdownstate(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(SHUTDOWNSTATE, SHUTDOWNSTATE_VOLTAGEIN, static_cast<double>(currentMessage.voltagein()));
+            parseFunc(SHUTDOWNSTATE, SHUTDOWNSTATE_VOLTAGEOUT, static_cast<double>(currentMessage.voltageout()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(SHUTDOWNSTATE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->ptt_size() != 0) {
+
+        for (int i = 0; i < pack->ptt_size(); i++) {
+            const primary::primary_ptt &currentMessage = pack->ptt(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(PTT, PTT_STATUS, static_cast<double>(currentMessage.status()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(PTT, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->invertertemperature_size() != 0) {
+
+        for (int i = 0; i < pack->invertertemperature_size(); i++) {
+            const primary::primary_invertertemperature &currentMessage = pack->invertertemperature(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(INVERTERTEMPERATURE, INVERTERTEMPERATURE_TEMPERATUREFL, static_cast<double>(currentMessage.temperaturefl()));
+            parseFunc(INVERTERTEMPERATURE, INVERTERTEMPERATURE_TEMPERATUREFR, static_cast<double>(currentMessage.temperaturefr()));
+            parseFunc(INVERTERTEMPERATURE, INVERTERTEMPERATURE_TEMPERATURERL, static_cast<double>(currentMessage.temperaturerl()));
+            parseFunc(INVERTERTEMPERATURE, INVERTERTEMPERATURE_TEMPERATURERR, static_cast<double>(currentMessage.temperaturerr()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(INVERTERTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->motortemperature_size() != 0) {
+
+        for (int i = 0; i < pack->motortemperature_size(); i++) {
+            const primary::primary_motortemperature &currentMessage = pack->motortemperature(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(MOTORTEMPERATURE, MOTORTEMPERATURE_TEMPERATUREFL, static_cast<double>(currentMessage.temperaturefl()));
+            parseFunc(MOTORTEMPERATURE, MOTORTEMPERATURE_TEMPERATUREFR, static_cast<double>(currentMessage.temperaturefr()));
+            parseFunc(MOTORTEMPERATURE, MOTORTEMPERATURE_TEMPERATURERL, static_cast<double>(currentMessage.temperaturerl()));
+            parseFunc(MOTORTEMPERATURE, MOTORTEMPERATURE_TEMPERATURERR, static_cast<double>(currentMessage.temperaturerr()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(MOTORTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->motortorque_size() != 0) {
+
+        for (int i = 0; i < pack->motortorque_size(); i++) {
+            const primary::primary_motortorque &currentMessage = pack->motortorque(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(MOTORTORQUE, MOTORTORQUE_TORQUEFL, static_cast<double>(currentMessage.torquefl()));
+            parseFunc(MOTORTORQUE, MOTORTORQUE_TORQUEFR, static_cast<double>(currentMessage.torquefr()));
+            parseFunc(MOTORTORQUE, MOTORTORQUE_TORQUERL, static_cast<double>(currentMessage.torquerl()));
+            parseFunc(MOTORTORQUE, MOTORTORQUE_TORQUERR, static_cast<double>(currentMessage.torquerr()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(MOTORTORQUE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingecuset_size() != 0) {
+
+        for (int i = 0; i < pack->coolingecuset_size(); i++) {
+            const primary::primary_coolingecuset &currentMessage = pack->coolingecuset(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGECUSET, COOLINGECUSET_MODEAUTO, static_cast<double>(currentMessage.modeauto()));
+            parseFunc(COOLINGECUSET, COOLINGECUSET_FANRIGHT, static_cast<double>(currentMessage.fanright()));
+            parseFunc(COOLINGECUSET, COOLINGECUSET_FANLEFT, static_cast<double>(currentMessage.fanleft()));
+            parseFunc(COOLINGECUSET, COOLINGECUSET_PUMPRIGHT, static_cast<double>(currentMessage.pumpright()));
+            parseFunc(COOLINGECUSET, COOLINGECUSET_PUMPLEFT, static_cast<double>(currentMessage.pumpleft()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGECUSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->telemetryfsm_size() != 0) {
+
+        for (int i = 0; i < pack->telemetryfsm_size(); i++) {
+            const primary::primary_telemetryfsm &currentMessage = pack->telemetryfsm(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(TELEMETRYFSM, TELEMETRYFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
+            primary_telemetryfsm_status_enum_to_string((CanPrimaryTelemetryfsmStatus)currentMessage.status(), buffer);
+            parseFunc(TELEMETRYFSM, TELEMETRYFSM_STATUS, static_cast<std::string>(buffer));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TELEMETRYFSM, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->telemetryversion_size() != 0) {
+
+        for (int i = 0; i < pack->telemetryversion_size(); i++) {
+            const primary::primary_telemetryversion &currentMessage = pack->telemetryversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(TELEMETRYVERSION, TELEMETRYVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(TELEMETRYVERSION, TELEMETRYVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(TELEMETRYVERSION, TELEMETRYVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TELEMETRYVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->telemetryversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->telemetryversioninfo_size(); i++) {
+            const primary::primary_telemetryversioninfo &currentMessage = pack->telemetryversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(TELEMETRYVERSIONINFO, TELEMETRYVERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
+            parseFunc(TELEMETRYVERSIONINFO, TELEMETRYVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(TELEMETRYVERSIONINFO, TELEMETRYVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TELEMETRYVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->telemetrylibcanversion_size() != 0) {
+
+        for (int i = 0; i < pack->telemetrylibcanversion_size(); i++) {
+            const primary::primary_telemetrylibcanversion &currentMessage = pack->telemetrylibcanversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(TELEMETRYLIBCANVERSION, TELEMETRYLIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(TELEMETRYLIBCANVERSION, TELEMETRYLIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(TELEMETRYLIBCANVERSION, TELEMETRYLIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TELEMETRYLIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->telemetrylibcanversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->telemetrylibcanversioninfo_size(); i++) {
+            const primary::primary_telemetrylibcanversioninfo &currentMessage = pack->telemetrylibcanversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(TELEMETRYLIBCANVERSIONINFO, TELEMETRYLIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
+            parseFunc(TELEMETRYLIBCANVERSIONINFO, TELEMETRYLIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(TELEMETRYLIBCANVERSIONINFO, TELEMETRYLIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TELEMETRYLIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->estimatedvehicleposition_size() != 0) {
+
+        for (int i = 0; i < pack->estimatedvehicleposition_size(); i++) {
+            const primary::primary_estimatedvehicleposition &currentMessage = pack->estimatedvehicleposition(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(ESTIMATEDVEHICLEPOSITION, ESTIMATEDVEHICLEPOSITION_X, static_cast<double>(currentMessage.x()));
+            parseFunc(ESTIMATEDVEHICLEPOSITION, ESTIMATEDVEHICLEPOSITION_Y, static_cast<double>(currentMessage.y()));
+            parseFunc(ESTIMATEDVEHICLEPOSITION, ESTIMATEDVEHICLEPOSITION_PSI, static_cast<double>(currentMessage.psi()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(ESTIMATEDVEHICLEPOSITION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->estimatedvehiclevelocity_size() != 0) {
+
+        for (int i = 0; i < pack->estimatedvehiclevelocity_size(); i++) {
+            const primary::primary_estimatedvehiclevelocity &currentMessage = pack->estimatedvehiclevelocity(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(ESTIMATEDVEHICLEVELOCITY, ESTIMATEDVEHICLEVELOCITY_U, static_cast<double>(currentMessage.u()));
+            parseFunc(ESTIMATEDVEHICLEVELOCITY, ESTIMATEDVEHICLEVELOCITY_V, static_cast<double>(currentMessage.v()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(ESTIMATEDVEHICLEVELOCITY, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->currentlap_size() != 0) {
+
+        for (int i = 0; i < pack->currentlap_size(); i++) {
+            const primary::primary_currentlap &currentMessage = pack->currentlap(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(CURRENTLAP, CURRENTLAP_NUMBER, static_cast<double>(currentMessage.number()));
+            parseFunc(CURRENTLAP, CURRENTLAP_DELTABESTLAP, static_cast<double>(currentMessage.deltabestlap()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(CURRENTLAP, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->bestlap_size() != 0) {
+
+        for (int i = 0; i < pack->bestlap_size(); i++) {
+            const primary::primary_bestlap &currentMessage = pack->bestlap(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(BESTLAP, BESTLAP_NUMBER, static_cast<double>(currentMessage.number()));
+            parseFunc(BESTLAP, BESTLAP_TIME, static_cast<double>(currentMessage.time()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(BESTLAP, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->lastlap_size() != 0) {
+
+        for (int i = 0; i < pack->lastlap_size(); i++) {
+            const primary::primary_lastlap &currentMessage = pack->lastlap(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(LASTLAP, LASTLAP_TIME, static_cast<double>(currentMessage.time()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(LASTLAP, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->laps_size() != 0) {
+
+        for (int i = 0; i < pack->laps_size(); i++) {
+            const primary::primary_laps &currentMessage = pack->laps(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(LAPS, LAPS_TOTALNUMBER, static_cast<double>(currentMessage.totalnumber()));
+            parseFunc(LAPS, LAPS_TOTALTIME, static_cast<double>(currentMessage.totaltime()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(LAPS, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->curvilinearcoordinates_size() != 0) {
+
+        for (int i = 0; i < pack->curvilinearcoordinates_size(); i++) {
+            const primary::primary_curvilinearcoordinates &currentMessage = pack->curvilinearcoordinates(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(CURVILINEARCOORDINATES, CURVILINEARCOORDINATES_S, static_cast<double>(currentMessage.s()));
+            parseFunc(CURVILINEARCOORDINATES, CURVILINEARCOORDINATES_N, static_cast<double>(currentMessage.n()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(CURVILINEARCOORDINATES, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->raspberrytsacbalancingset_size() != 0) {
+
+        for (int i = 0; i < pack->raspberrytsacbalancingset_size(); i++) {
+            const primary::primary_raspberrytsacbalancingset &currentMessage = pack->raspberrytsacbalancingset(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(RASPBERRYTSACBALANCINGSET, RASPBERRYTSACBALANCINGSET_START, static_cast<double>(currentMessage.start()));
+            parseFunc(RASPBERRYTSACBALANCINGSET, RASPBERRYTSACBALANCINGSET_THRESHOLD, static_cast<double>(currentMessage.threshold()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(RASPBERRYTSACBALANCINGSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->raspberrylvacbalancingset_size() != 0) {
+
+        for (int i = 0; i < pack->raspberrylvacbalancingset_size(); i++) {
+            const primary::primary_raspberrylvacbalancingset &currentMessage = pack->raspberrylvacbalancingset(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(RASPBERRYLVACBALANCINGSET, RASPBERRYLVACBALANCINGSET_START, static_cast<double>(currentMessage.start()));
+            parseFunc(RASPBERRYLVACBALANCINGSET, RASPBERRYLVACBALANCINGSET_THRESHOLD, static_cast<double>(currentMessage.threshold()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(RASPBERRYLVACBALANCINGSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->controlsversion_size() != 0) {
+
+        for (int i = 0; i < pack->controlsversion_size(); i++) {
+            const primary::primary_controlsversion &currentMessage = pack->controlsversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(CONTROLSVERSION, CONTROLSVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(CONTROLSVERSION, CONTROLSVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(CONTROLSVERSION, CONTROLSVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(CONTROLSVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->controlsversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->controlsversioninfo_size(); i++) {
+            const primary::primary_controlsversioninfo &currentMessage = pack->controlsversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(CONTROLSVERSIONINFO, CONTROLSVERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
+            parseFunc(CONTROLSVERSIONINFO, CONTROLSVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(CONTROLSVERSIONINFO, CONTROLSVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(CONTROLSVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->controlslibcanversion_size() != 0) {
+
+        for (int i = 0; i < pack->controlslibcanversion_size(); i++) {
+            const primary::primary_controlslibcanversion &currentMessage = pack->controlslibcanversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(CONTROLSLIBCANVERSION, CONTROLSLIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(CONTROLSLIBCANVERSION, CONTROLSLIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(CONTROLSLIBCANVERSION, CONTROLSLIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(CONTROLSLIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->controlslibcanversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->controlslibcanversioninfo_size(); i++) {
+            const primary::primary_controlslibcanversioninfo &currentMessage = pack->controlslibcanversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(CONTROLSLIBCANVERSIONINFO, CONTROLSLIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
+            parseFunc(CONTROLSLIBCANVERSIONINFO, CONTROLSLIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(CONTROLSLIBCANVERSIONINFO, CONTROLSLIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(CONTROLSLIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->coolingraspberryset_size() != 0) {
+
+        for (int i = 0; i < pack->coolingraspberryset_size(); i++) {
+            const primary::primary_coolingraspberryset &currentMessage = pack->coolingraspberryset(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(COOLINGRASPBERRYSET, COOLINGRASPBERRYSET_MODEAUTO, static_cast<double>(currentMessage.modeauto()));
+            parseFunc(COOLINGRASPBERRYSET, COOLINGRASPBERRYSET_FANRIGHT, static_cast<double>(currentMessage.fanright()));
+            parseFunc(COOLINGRASPBERRYSET, COOLINGRASPBERRYSET_FANLEFT, static_cast<double>(currentMessage.fanleft()));
+            parseFunc(COOLINGRASPBERRYSET, COOLINGRASPBERRYSET_PUMPRIGHT, static_cast<double>(currentMessage.pumpright()));
+            parseFunc(COOLINGRASPBERRYSET, COOLINGRASPBERRYSET_PUMPLEFT, static_cast<double>(currentMessage.pumpleft()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(COOLINGRASPBERRYSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->pedalsfsm_size() != 0) {
+
+        for (int i = 0; i < pack->pedalsfsm_size(); i++) {
+            const primary::primary_pedalsfsm &currentMessage = pack->pedalsfsm(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(PEDALSFSM, PEDALSFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
+            primary_pedalsfsm_status_enum_to_string((CanPrimaryPedalsfsmStatus)currentMessage.status(), buffer);
+            parseFunc(PEDALSFSM, PEDALSFSM_STATUS, static_cast<std::string>(buffer));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(PEDALSFSM, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->pedalsversion_size() != 0) {
+
+        for (int i = 0; i < pack->pedalsversion_size(); i++) {
+            const primary::primary_pedalsversion &currentMessage = pack->pedalsversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(PEDALSVERSION, PEDALSVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(PEDALSVERSION, PEDALSVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(PEDALSVERSION, PEDALSVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(PEDALSVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->pedalsversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->pedalsversioninfo_size(); i++) {
+            const primary::primary_pedalsversioninfo &currentMessage = pack->pedalsversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(PEDALSVERSIONINFO, PEDALSVERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
+            parseFunc(PEDALSVERSIONINFO, PEDALSVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(PEDALSVERSIONINFO, PEDALSVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(PEDALSVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->pedalslibcanversion_size() != 0) {
+
+        for (int i = 0; i < pack->pedalslibcanversion_size(); i++) {
+            const primary::primary_pedalslibcanversion &currentMessage = pack->pedalslibcanversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(PEDALSLIBCANVERSION, PEDALSLIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(PEDALSLIBCANVERSION, PEDALSLIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(PEDALSLIBCANVERSION, PEDALSLIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(PEDALSLIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->pedalslibcanversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->pedalslibcanversioninfo_size(); i++) {
+            const primary::primary_pedalslibcanversioninfo &currentMessage = pack->pedalslibcanversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(PEDALSLIBCANVERSIONINFO, PEDALSLIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
+            parseFunc(PEDALSLIBCANVERSIONINFO, PEDALSLIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(PEDALSLIBCANVERSIONINFO, PEDALSLIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(PEDALSLIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->pedalsthrottle_size() != 0) {
+
+        for (int i = 0; i < pack->pedalsthrottle_size(); i++) {
+            const primary::primary_pedalsthrottle &currentMessage = pack->pedalsthrottle(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(PEDALSTHROTTLE, PEDALSTHROTTLE_APPS1, static_cast<double>(currentMessage.apps1()));
+            parseFunc(PEDALSTHROTTLE, PEDALSTHROTTLE_APPS2, static_cast<double>(currentMessage.apps2()));
+            parseFunc(PEDALSTHROTTLE, PEDALSTHROTTLE_APPS3, static_cast<double>(currentMessage.apps3()));
+            parseFunc(PEDALSTHROTTLE, PEDALSTHROTTLE_TRAVEL, static_cast<double>(currentMessage.travel()));
+            parseFunc(PEDALSTHROTTLE, PEDALSTHROTTLE_PLAUSIBILITY, static_cast<uint64_t>(currentMessage.plausibility()));
+            primary_pedalsthrottle_plausibility_enum_to_string((CanPrimaryPedalsthrottlePlausibility)currentMessage.plausibility(), buffer);
+            parseFunc(PEDALSTHROTTLE, PEDALSTHROTTLE_PLAUSIBILITY, static_cast<std::string>(buffer));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(PEDALSTHROTTLE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->pedalsbrake_size() != 0) {
+
+        for (int i = 0; i < pack->pedalsbrake_size(); i++) {
+            const primary::primary_pedalsbrake &currentMessage = pack->pedalsbrake(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(PEDALSBRAKE, PEDALSBRAKE_PRESSUREFL, static_cast<double>(currentMessage.pressurefl()));
+            parseFunc(PEDALSBRAKE, PEDALSBRAKE_PRESSUREFR, static_cast<double>(currentMessage.pressurefr()));
+            parseFunc(PEDALSBRAKE, PEDALSBRAKE_PRESSURERL, static_cast<double>(currentMessage.pressurerl()));
+            parseFunc(PEDALSBRAKE, PEDALSBRAKE_PRESSURERR, static_cast<double>(currentMessage.pressurerr()));
+            parseFunc(PEDALSBRAKE, PEDALSBRAKE_TRAVEL, static_cast<double>(currentMessage.travel()));
+            parseFunc(PEDALSBRAKE, PEDALSBRAKE_BOTSVOLTAGE, static_cast<double>(currentMessage.botsvoltage()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(PEDALSBRAKE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->brakesebs_size() != 0) {
+
+        for (int i = 0; i < pack->brakesebs_size(); i++) {
+            const primary::primary_brakesebs &currentMessage = pack->brakesebs(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(BRAKESEBS, BRAKESEBS_PRESSURETANK1, static_cast<double>(currentMessage.pressuretank1()));
+            parseFunc(BRAKESEBS, BRAKESEBS_PRESSURETANK2, static_cast<double>(currentMessage.pressuretank2()));
+            parseFunc(BRAKESEBS, BRAKESEBS_PRESSURELINE1, static_cast<double>(currentMessage.pressureline1()));
+            parseFunc(BRAKESEBS, BRAKESEBS_PRESSURELINE2, static_cast<double>(currentMessage.pressureline2()));
+            parseFunc(BRAKESEBS, BRAKESEBS_LOADLINE1, static_cast<double>(currentMessage.loadline1()));
+            parseFunc(BRAKESEBS, BRAKESEBS_LOADLINE2, static_cast<double>(currentMessage.loadline2()));
+            parseFunc(BRAKESEBS, BRAKESEBS_SHUTDOWNVOLTAGE, static_cast<double>(currentMessage.shutdownvoltage()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(BRAKESEBS, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }
@@ -3955,1521 +5470,6 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(TSACCELLBOARDERRORC, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->steeringfsm_size() != 0) {
-
-        for (int i = 0; i < pack->steeringfsm_size(); i++) {
-            const primary::primary_steeringfsm &currentMessage = pack->steeringfsm(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(STEERINGFSM, STEERINGFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            primary_steeringfsm_status_enum_to_string((CanPrimarySteeringfsmStatus)currentMessage.status(), buffer);
-            parseFunc(STEERINGFSM, STEERINGFSM_STATUS, static_cast<std::string>(buffer));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(STEERINGFSM, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->steeringversion_size() != 0) {
-
-        for (int i = 0; i < pack->steeringversion_size(); i++) {
-            const primary::primary_steeringversion &currentMessage = pack->steeringversion(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(STEERINGVERSION, STEERINGVERSION_MAJOR, static_cast<double>(currentMessage.major()));
-            parseFunc(STEERINGVERSION, STEERINGVERSION_MINOR, static_cast<double>(currentMessage.minor()));
-            parseFunc(STEERINGVERSION, STEERINGVERSION_PATCH, static_cast<double>(currentMessage.patch()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(STEERINGVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->steeringversioninfo_size() != 0) {
-
-        for (int i = 0; i < pack->steeringversioninfo_size(); i++) {
-            const primary::primary_steeringversioninfo &currentMessage = pack->steeringversioninfo(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(STEERINGVERSIONINFO, STEERINGVERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
-            parseFunc(STEERINGVERSIONINFO, STEERINGVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
-            parseFunc(STEERINGVERSIONINFO, STEERINGVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(STEERINGVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->steeringlibcanversion_size() != 0) {
-
-        for (int i = 0; i < pack->steeringlibcanversion_size(); i++) {
-            const primary::primary_steeringlibcanversion &currentMessage = pack->steeringlibcanversion(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(STEERINGLIBCANVERSION, STEERINGLIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
-            parseFunc(STEERINGLIBCANVERSION, STEERINGLIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
-            parseFunc(STEERINGLIBCANVERSION, STEERINGLIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(STEERINGLIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->steeringlibcanversioninfo_size() != 0) {
-
-        for (int i = 0; i < pack->steeringlibcanversioninfo_size(); i++) {
-            const primary::primary_steeringlibcanversioninfo &currentMessage = pack->steeringlibcanversioninfo(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(STEERINGLIBCANVERSIONINFO, STEERINGLIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
-            parseFunc(STEERINGLIBCANVERSIONINFO, STEERINGLIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
-            parseFunc(STEERINGLIBCANVERSIONINFO, STEERINGLIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(STEERINGLIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->steeringencoder_size() != 0) {
-
-        for (int i = 0; i < pack->steeringencoder_size(); i++) {
-            const primary::primary_steeringencoder &currentMessage = pack->steeringencoder(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(STEERINGENCODER, STEERINGENCODER_ANGLE, static_cast<double>(currentMessage.angle()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(STEERINGENCODER, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->charger256_size() != 0) {
-
-        for (int i = 0; i < pack->charger256_size(); i++) {
-            const primary::primary_charger256 &currentMessage = pack->charger256(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(CHARGER256, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->charger272_size() != 0) {
-
-        for (int i = 0; i < pack->charger272_size(); i++) {
-            const primary::primary_charger272 &currentMessage = pack->charger272(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(CHARGER272, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->charger288_size() != 0) {
-
-        for (int i = 0; i < pack->charger288_size(); i++) {
-            const primary::primary_charger288 &currentMessage = pack->charger288(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(CHARGER288, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->charger304_size() != 0) {
-
-        for (int i = 0; i < pack->charger304_size(); i++) {
-            const primary::primary_charger304 &currentMessage = pack->charger304(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(CHARGER304, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->charger320_size() != 0) {
-
-        for (int i = 0; i < pack->charger320_size(); i++) {
-            const primary::primary_charger320 &currentMessage = pack->charger320(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(CHARGER320, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->charger344_size() != 0) {
-
-        for (int i = 0; i < pack->charger344_size(); i++) {
-            const primary::primary_charger344 &currentMessage = pack->charger344(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(CHARGER344, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->charger352_size() != 0) {
-
-        for (int i = 0; i < pack->charger352_size(); i++) {
-            const primary::primary_charger352 &currentMessage = pack->charger352(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(CHARGER352, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->charger368_size() != 0) {
-
-        for (int i = 0; i < pack->charger368_size(); i++) {
-            const primary::primary_charger368 &currentMessage = pack->charger368(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(CHARGER368, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->charger416_size() != 0) {
-
-        for (int i = 0; i < pack->charger416_size(); i++) {
-            const primary::primary_charger416 &currentMessage = pack->charger416(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(CHARGER416, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->charger432_size() != 0) {
-
-        for (int i = 0; i < pack->charger432_size(); i++) {
-            const primary::primary_charger432 &currentMessage = pack->charger432(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(CHARGER432, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->charger448_size() != 0) {
-
-        for (int i = 0; i < pack->charger448_size(); i++) {
-            const primary::primary_charger448 &currentMessage = pack->charger448(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(CHARGER448, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->steeringwheelfsm_size() != 0) {
-
-        for (int i = 0; i < pack->steeringwheelfsm_size(); i++) {
-            const primary::primary_steeringwheelfsm &currentMessage = pack->steeringwheelfsm(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(STEERINGWHEELFSM, STEERINGWHEELFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            primary_steeringwheelfsm_status_enum_to_string((CanPrimarySteeringwheelfsmStatus)currentMessage.status(), buffer);
-            parseFunc(STEERINGWHEELFSM, STEERINGWHEELFSM_STATUS, static_cast<std::string>(buffer));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(STEERINGWHEELFSM, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->steeringwheelversion_size() != 0) {
-
-        for (int i = 0; i < pack->steeringwheelversion_size(); i++) {
-            const primary::primary_steeringwheelversion &currentMessage = pack->steeringwheelversion(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(STEERINGWHEELVERSION, STEERINGWHEELVERSION_MAJOR, static_cast<double>(currentMessage.major()));
-            parseFunc(STEERINGWHEELVERSION, STEERINGWHEELVERSION_MINOR, static_cast<double>(currentMessage.minor()));
-            parseFunc(STEERINGWHEELVERSION, STEERINGWHEELVERSION_PATCH, static_cast<double>(currentMessage.patch()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(STEERINGWHEELVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->steeringwheelversioninfo_size() != 0) {
-
-        for (int i = 0; i < pack->steeringwheelversioninfo_size(); i++) {
-            const primary::primary_steeringwheelversioninfo &currentMessage = pack->steeringwheelversioninfo(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(STEERINGWHEELVERSIONINFO, STEERINGWHEELVERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
-            parseFunc(STEERINGWHEELVERSIONINFO, STEERINGWHEELVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
-            parseFunc(STEERINGWHEELVERSIONINFO, STEERINGWHEELVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(STEERINGWHEELVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->steeringwheellibcanversion_size() != 0) {
-
-        for (int i = 0; i < pack->steeringwheellibcanversion_size(); i++) {
-            const primary::primary_steeringwheellibcanversion &currentMessage = pack->steeringwheellibcanversion(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(STEERINGWHEELLIBCANVERSION, STEERINGWHEELLIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
-            parseFunc(STEERINGWHEELLIBCANVERSION, STEERINGWHEELLIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
-            parseFunc(STEERINGWHEELLIBCANVERSION, STEERINGWHEELLIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(STEERINGWHEELLIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->steeringwheellibcanversioninfo_size() != 0) {
-
-        for (int i = 0; i < pack->steeringwheellibcanversioninfo_size(); i++) {
-            const primary::primary_steeringwheellibcanversioninfo &currentMessage = pack->steeringwheellibcanversioninfo(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(STEERINGWHEELLIBCANVERSIONINFO, STEERINGWHEELLIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
-            parseFunc(STEERINGWHEELLIBCANVERSIONINFO, STEERINGWHEELLIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
-            parseFunc(STEERINGWHEELLIBCANVERSIONINFO, STEERINGWHEELLIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(STEERINGWHEELLIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->controlmapsset_size() != 0) {
-
-        for (int i = 0; i < pack->controlmapsset_size(); i++) {
-            const primary::primary_controlmapsset &currentMessage = pack->controlmapsset(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(CONTROLMAPSSET, CONTROLMAPSSET_POWER, static_cast<double>(currentMessage.power()));
-            parseFunc(CONTROLMAPSSET, CONTROLMAPSSET_TORQUEVECTORING, static_cast<double>(currentMessage.torquevectoring()));
-            parseFunc(CONTROLMAPSSET, CONTROLMAPSSET_REGEN, static_cast<double>(currentMessage.regen()));
-            parseFunc(CONTROLMAPSSET, CONTROLMAPSSET_LAUNCHCONTROL, static_cast<double>(currentMessage.launchcontrol()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(CONTROLMAPSSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->driveraction_size() != 0) {
-
-        for (int i = 0; i < pack->driveraction_size(); i++) {
-            const primary::primary_driveraction &currentMessage = pack->driveraction(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(DRIVERACTION, DRIVERACTION_LOG, static_cast<double>(currentMessage.log()));
-            parseFunc(DRIVERACTION, DRIVERACTION_MARKER, static_cast<double>(currentMessage.marker()));
-            parseFunc(DRIVERACTION, DRIVERACTION_OK, static_cast<double>(currentMessage.ok()));
-            parseFunc(DRIVERACTION, DRIVERACTION_REPEAT, static_cast<double>(currentMessage.repeat()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(DRIVERACTION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->steeringwheelbuttonstatus_size() != 0) {
-
-        for (int i = 0; i < pack->steeringwheelbuttonstatus_size(); i++) {
-            const primary::primary_steeringwheelbuttonstatus &currentMessage = pack->steeringwheelbuttonstatus(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(STEERINGWHEELBUTTONSTATUS, STEERINGWHEELBUTTONSTATUS_TSON, static_cast<double>(currentMessage.tson()));
-            parseFunc(STEERINGWHEELBUTTONSTATUS, STEERINGWHEELBUTTONSTATUS_PTT, static_cast<double>(currentMessage.ptt()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(STEERINGWHEELBUTTONSTATUS, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->coolingsteeringwheelset_size() != 0) {
-
-        for (int i = 0; i < pack->coolingsteeringwheelset_size(); i++) {
-            const primary::primary_coolingsteeringwheelset &currentMessage = pack->coolingsteeringwheelset(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(COOLINGSTEERINGWHEELSET, COOLINGSTEERINGWHEELSET_MODEAUTO, static_cast<double>(currentMessage.modeauto()));
-            parseFunc(COOLINGSTEERINGWHEELSET, COOLINGSTEERINGWHEELSET_FANRIGHT, static_cast<double>(currentMessage.fanright()));
-            parseFunc(COOLINGSTEERINGWHEELSET, COOLINGSTEERINGWHEELSET_FANLEFT, static_cast<double>(currentMessage.fanleft()));
-            parseFunc(COOLINGSTEERINGWHEELSET, COOLINGSTEERINGWHEELSET_PUMPRIGHT, static_cast<double>(currentMessage.pumpright()));
-            parseFunc(COOLINGSTEERINGWHEELSET, COOLINGSTEERINGWHEELSET_PUMPLEFT, static_cast<double>(currentMessage.pumpleft()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(COOLINGSTEERINGWHEELSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->pedalsfsm_size() != 0) {
-
-        for (int i = 0; i < pack->pedalsfsm_size(); i++) {
-            const primary::primary_pedalsfsm &currentMessage = pack->pedalsfsm(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(PEDALSFSM, PEDALSFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            primary_pedalsfsm_status_enum_to_string((CanPrimaryPedalsfsmStatus)currentMessage.status(), buffer);
-            parseFunc(PEDALSFSM, PEDALSFSM_STATUS, static_cast<std::string>(buffer));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(PEDALSFSM, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->pedalsversion_size() != 0) {
-
-        for (int i = 0; i < pack->pedalsversion_size(); i++) {
-            const primary::primary_pedalsversion &currentMessage = pack->pedalsversion(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(PEDALSVERSION, PEDALSVERSION_MAJOR, static_cast<double>(currentMessage.major()));
-            parseFunc(PEDALSVERSION, PEDALSVERSION_MINOR, static_cast<double>(currentMessage.minor()));
-            parseFunc(PEDALSVERSION, PEDALSVERSION_PATCH, static_cast<double>(currentMessage.patch()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(PEDALSVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->pedalsversioninfo_size() != 0) {
-
-        for (int i = 0; i < pack->pedalsversioninfo_size(); i++) {
-            const primary::primary_pedalsversioninfo &currentMessage = pack->pedalsversioninfo(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(PEDALSVERSIONINFO, PEDALSVERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
-            parseFunc(PEDALSVERSIONINFO, PEDALSVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
-            parseFunc(PEDALSVERSIONINFO, PEDALSVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(PEDALSVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->pedalslibcanversion_size() != 0) {
-
-        for (int i = 0; i < pack->pedalslibcanversion_size(); i++) {
-            const primary::primary_pedalslibcanversion &currentMessage = pack->pedalslibcanversion(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(PEDALSLIBCANVERSION, PEDALSLIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
-            parseFunc(PEDALSLIBCANVERSION, PEDALSLIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
-            parseFunc(PEDALSLIBCANVERSION, PEDALSLIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(PEDALSLIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->pedalslibcanversioninfo_size() != 0) {
-
-        for (int i = 0; i < pack->pedalslibcanversioninfo_size(); i++) {
-            const primary::primary_pedalslibcanversioninfo &currentMessage = pack->pedalslibcanversioninfo(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(PEDALSLIBCANVERSIONINFO, PEDALSLIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
-            parseFunc(PEDALSLIBCANVERSIONINFO, PEDALSLIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
-            parseFunc(PEDALSLIBCANVERSIONINFO, PEDALSLIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(PEDALSLIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->pedalsthrottle_size() != 0) {
-
-        for (int i = 0; i < pack->pedalsthrottle_size(); i++) {
-            const primary::primary_pedalsthrottle &currentMessage = pack->pedalsthrottle(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(PEDALSTHROTTLE, PEDALSTHROTTLE_APPS1, static_cast<double>(currentMessage.apps1()));
-            parseFunc(PEDALSTHROTTLE, PEDALSTHROTTLE_APPS2, static_cast<double>(currentMessage.apps2()));
-            parseFunc(PEDALSTHROTTLE, PEDALSTHROTTLE_APPS3, static_cast<double>(currentMessage.apps3()));
-            parseFunc(PEDALSTHROTTLE, PEDALSTHROTTLE_TRAVEL, static_cast<double>(currentMessage.travel()));
-            parseFunc(PEDALSTHROTTLE, PEDALSTHROTTLE_PLAUSIBILITY, static_cast<uint64_t>(currentMessage.plausibility()));
-            primary_pedalsthrottle_plausibility_enum_to_string((CanPrimaryPedalsthrottlePlausibility)currentMessage.plausibility(), buffer);
-            parseFunc(PEDALSTHROTTLE, PEDALSTHROTTLE_PLAUSIBILITY, static_cast<std::string>(buffer));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(PEDALSTHROTTLE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->pedalsbrake_size() != 0) {
-
-        for (int i = 0; i < pack->pedalsbrake_size(); i++) {
-            const primary::primary_pedalsbrake &currentMessage = pack->pedalsbrake(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(PEDALSBRAKE, PEDALSBRAKE_PRESSUREFL, static_cast<double>(currentMessage.pressurefl()));
-            parseFunc(PEDALSBRAKE, PEDALSBRAKE_PRESSUREFR, static_cast<double>(currentMessage.pressurefr()));
-            parseFunc(PEDALSBRAKE, PEDALSBRAKE_PRESSURERL, static_cast<double>(currentMessage.pressurerl()));
-            parseFunc(PEDALSBRAKE, PEDALSBRAKE_PRESSURERR, static_cast<double>(currentMessage.pressurerr()));
-            parseFunc(PEDALSBRAKE, PEDALSBRAKE_TRAVEL, static_cast<double>(currentMessage.travel()));
-            parseFunc(PEDALSBRAKE, PEDALSBRAKE_BOTSVOLTAGE, static_cast<double>(currentMessage.botsvoltage()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(PEDALSBRAKE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->brakesebs_size() != 0) {
-
-        for (int i = 0; i < pack->brakesebs_size(); i++) {
-            const primary::primary_brakesebs &currentMessage = pack->brakesebs(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(BRAKESEBS, BRAKESEBS_PRESSURETANK1, static_cast<double>(currentMessage.pressuretank1()));
-            parseFunc(BRAKESEBS, BRAKESEBS_PRESSURETANK2, static_cast<double>(currentMessage.pressuretank2()));
-            parseFunc(BRAKESEBS, BRAKESEBS_PRESSURELINE1, static_cast<double>(currentMessage.pressureline1()));
-            parseFunc(BRAKESEBS, BRAKESEBS_PRESSURELINE2, static_cast<double>(currentMessage.pressureline2()));
-            parseFunc(BRAKESEBS, BRAKESEBS_LOADLINE1, static_cast<double>(currentMessage.loadline1()));
-            parseFunc(BRAKESEBS, BRAKESEBS_LOADLINE2, static_cast<double>(currentMessage.loadline2()));
-            parseFunc(BRAKESEBS, BRAKESEBS_SHUTDOWNVOLTAGE, static_cast<double>(currentMessage.shutdownvoltage()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(BRAKESEBS, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->ecuflashingtx_size() != 0) {
-
-        for (int i = 0; i < pack->ecuflashingtx_size(); i++) {
-            const primary::primary_ecuflashingtx &currentMessage = pack->ecuflashingtx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(ECUFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->ecuflashingrx_size() != 0) {
-
-        for (int i = 0; i < pack->ecuflashingrx_size(); i++) {
-            const primary::primary_ecuflashingrx &currentMessage = pack->ecuflashingrx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(ECUFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->pedalsflashingtx_size() != 0) {
-
-        for (int i = 0; i < pack->pedalsflashingtx_size(); i++) {
-            const primary::primary_pedalsflashingtx &currentMessage = pack->pedalsflashingtx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(PEDALSFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->pedalsflashingrx_size() != 0) {
-
-        for (int i = 0; i < pack->pedalsflashingrx_size(); i++) {
-            const primary::primary_pedalsflashingrx &currentMessage = pack->pedalsflashingrx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(PEDALSFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->coolingflashingtx_size() != 0) {
-
-        for (int i = 0; i < pack->coolingflashingtx_size(); i++) {
-            const primary::primary_coolingflashingtx &currentMessage = pack->coolingflashingtx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(COOLINGFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->coolingflashingrx_size() != 0) {
-
-        for (int i = 0; i < pack->coolingflashingrx_size(); i++) {
-            const primary::primary_coolingflashingrx &currentMessage = pack->coolingflashingrx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(COOLINGFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->lvacflashingtx_size() != 0) {
-
-        for (int i = 0; i < pack->lvacflashingtx_size(); i++) {
-            const primary::primary_lvacflashingtx &currentMessage = pack->lvacflashingtx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(LVACFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->lvacflashingrx_size() != 0) {
-
-        for (int i = 0; i < pack->lvacflashingrx_size(); i++) {
-            const primary::primary_lvacflashingrx &currentMessage = pack->lvacflashingrx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(LVACFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->pipoflashingtx_size() != 0) {
-
-        for (int i = 0; i < pack->pipoflashingtx_size(); i++) {
-            const primary::primary_pipoflashingtx &currentMessage = pack->pipoflashingtx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(PIPOFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->pipoflashingrx_size() != 0) {
-
-        for (int i = 0; i < pack->pipoflashingrx_size(); i++) {
-            const primary::primary_pipoflashingrx &currentMessage = pack->pipoflashingrx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(PIPOFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->steeringwheelflashingtx_size() != 0) {
-
-        for (int i = 0; i < pack->steeringwheelflashingtx_size(); i++) {
-            const primary::primary_steeringwheelflashingtx &currentMessage = pack->steeringwheelflashingtx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(STEERINGWHEELFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->steeringwheelflashingrx_size() != 0) {
-
-        for (int i = 0; i < pack->steeringwheelflashingrx_size(); i++) {
-            const primary::primary_steeringwheelflashingrx &currentMessage = pack->steeringwheelflashingrx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(STEERINGWHEELFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->batteryflashingtx_size() != 0) {
-
-        for (int i = 0; i < pack->batteryflashingtx_size(); i++) {
-            const primary::primary_batteryflashingtx &currentMessage = pack->batteryflashingtx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(BATTERYFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->batteryflashingrx_size() != 0) {
-
-        for (int i = 0; i < pack->batteryflashingrx_size(); i++) {
-            const primary::primary_batteryflashingrx &currentMessage = pack->batteryflashingrx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(BATTERYFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->dasfrontflashingtx_size() != 0) {
-
-        for (int i = 0; i < pack->dasfrontflashingtx_size(); i++) {
-            const primary::primary_dasfrontflashingtx &currentMessage = pack->dasfrontflashingtx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(DASFRONTFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->dasfrontflashingrx_size() != 0) {
-
-        for (int i = 0; i < pack->dasfrontflashingrx_size(); i++) {
-            const primary::primary_dasfrontflashingrx &currentMessage = pack->dasfrontflashingrx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(DASFRONTFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->dasrearflashingtx_size() != 0) {
-
-        for (int i = 0; i < pack->dasrearflashingtx_size(); i++) {
-            const primary::primary_dasrearflashingtx &currentMessage = pack->dasrearflashingtx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(DASREARFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->dasrearflashingrx_size() != 0) {
-
-        for (int i = 0; i < pack->dasrearflashingrx_size(); i++) {
-            const primary::primary_dasrearflashingrx &currentMessage = pack->dasrearflashingrx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(DASREARFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsacmainboardflashingtx_size() != 0) {
-
-        for (int i = 0; i < pack->tsacmainboardflashingtx_size(); i++) {
-            const primary::primary_tsacmainboardflashingtx &currentMessage = pack->tsacmainboardflashingtx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACMAINBOARDFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsacmainboardflashingrx_size() != 0) {
-
-        for (int i = 0; i < pack->tsacmainboardflashingrx_size(); i++) {
-            const primary::primary_tsacmainboardflashingrx &currentMessage = pack->tsacmainboardflashingrx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACMAINBOARDFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard1flashingtx_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard1flashingtx_size(); i++) {
-            const primary::primary_tsaccellboard1flashingtx &currentMessage = pack->tsaccellboard1flashingtx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD1FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard1flashingrx_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard1flashingrx_size(); i++) {
-            const primary::primary_tsaccellboard1flashingrx &currentMessage = pack->tsaccellboard1flashingrx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD1FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard2flashingtx_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard2flashingtx_size(); i++) {
-            const primary::primary_tsaccellboard2flashingtx &currentMessage = pack->tsaccellboard2flashingtx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD2FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard2flashingrx_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard2flashingrx_size(); i++) {
-            const primary::primary_tsaccellboard2flashingrx &currentMessage = pack->tsaccellboard2flashingrx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD2FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard3flashingtx_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard3flashingtx_size(); i++) {
-            const primary::primary_tsaccellboard3flashingtx &currentMessage = pack->tsaccellboard3flashingtx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD3FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard3flashingrx_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard3flashingrx_size(); i++) {
-            const primary::primary_tsaccellboard3flashingrx &currentMessage = pack->tsaccellboard3flashingrx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD3FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard4flashingtx_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard4flashingtx_size(); i++) {
-            const primary::primary_tsaccellboard4flashingtx &currentMessage = pack->tsaccellboard4flashingtx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD4FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard4flashingrx_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard4flashingrx_size(); i++) {
-            const primary::primary_tsaccellboard4flashingrx &currentMessage = pack->tsaccellboard4flashingrx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD4FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard5flashingtx_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard5flashingtx_size(); i++) {
-            const primary::primary_tsaccellboard5flashingtx &currentMessage = pack->tsaccellboard5flashingtx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD5FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard5flashingrx_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard5flashingrx_size(); i++) {
-            const primary::primary_tsaccellboard5flashingrx &currentMessage = pack->tsaccellboard5flashingrx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD5FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard6flashingtx_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard6flashingtx_size(); i++) {
-            const primary::primary_tsaccellboard6flashingtx &currentMessage = pack->tsaccellboard6flashingtx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD6FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard6flashingrx_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard6flashingrx_size(); i++) {
-            const primary::primary_tsaccellboard6flashingrx &currentMessage = pack->tsaccellboard6flashingrx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD6FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->steeringboardflashingtx_size() != 0) {
-
-        for (int i = 0; i < pack->steeringboardflashingtx_size(); i++) {
-            const primary::primary_steeringboardflashingtx &currentMessage = pack->steeringboardflashingtx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(STEERINGBOARDFLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->steeringboardflashingrx_size() != 0) {
-
-        for (int i = 0; i < pack->steeringboardflashingrx_size(); i++) {
-            const primary::primary_steeringboardflashingrx &currentMessage = pack->steeringboardflashingrx(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(STEERINGBOARDFLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->ecufsm_size() != 0) {
-
-        for (int i = 0; i < pack->ecufsm_size(); i++) {
-            const primary::primary_ecufsm &currentMessage = pack->ecufsm(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(ECUFSM, ECUFSM_VEHICLESTATUS, static_cast<uint64_t>(currentMessage.vehiclestatus()));
-            primary_ecufsm_vehiclestatus_enum_to_string((CanPrimaryEcufsmVehiclestatus)currentMessage.vehiclestatus(), buffer);
-            parseFunc(ECUFSM, ECUFSM_VEHICLESTATUS, static_cast<std::string>(buffer));
-            parseFunc(ECUFSM, ECUFSM_KRAKENSTATUS, static_cast<uint64_t>(currentMessage.krakenstatus()));
-            primary_ecufsm_krakenstatus_enum_to_string((CanPrimaryEcufsmKrakenstatus)currentMessage.krakenstatus(), buffer);
-            parseFunc(ECUFSM, ECUFSM_KRAKENSTATUS, static_cast<std::string>(buffer));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(ECUFSM, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->ecuversion_size() != 0) {
-
-        for (int i = 0; i < pack->ecuversion_size(); i++) {
-            const primary::primary_ecuversion &currentMessage = pack->ecuversion(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(ECUVERSION, ECUVERSION_MAJOR, static_cast<double>(currentMessage.major()));
-            parseFunc(ECUVERSION, ECUVERSION_MINOR, static_cast<double>(currentMessage.minor()));
-            parseFunc(ECUVERSION, ECUVERSION_PATCH, static_cast<double>(currentMessage.patch()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(ECUVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->ecuversioninfo_size() != 0) {
-
-        for (int i = 0; i < pack->ecuversioninfo_size(); i++) {
-            const primary::primary_ecuversioninfo &currentMessage = pack->ecuversioninfo(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(ECUVERSIONINFO, ECUVERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
-            parseFunc(ECUVERSIONINFO, ECUVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
-            parseFunc(ECUVERSIONINFO, ECUVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(ECUVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->eculibcanversion_size() != 0) {
-
-        for (int i = 0; i < pack->eculibcanversion_size(); i++) {
-            const primary::primary_eculibcanversion &currentMessage = pack->eculibcanversion(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(ECULIBCANVERSION, ECULIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
-            parseFunc(ECULIBCANVERSION, ECULIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
-            parseFunc(ECULIBCANVERSION, ECULIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(ECULIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->eculibcanversioninfo_size() != 0) {
-
-        for (int i = 0; i < pack->eculibcanversioninfo_size(); i++) {
-            const primary::primary_eculibcanversioninfo &currentMessage = pack->eculibcanversioninfo(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(ECULIBCANVERSIONINFO, ECULIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
-            parseFunc(ECULIBCANVERSIONINFO, ECULIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
-            parseFunc(ECULIBCANVERSIONINFO, ECULIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(ECULIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->bmsset_size() != 0) {
-
-        for (int i = 0; i < pack->bmsset_size(); i++) {
-            const primary::primary_bmsset &currentMessage = pack->bmsset(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(BMSSET, BMSSET_STATUS, static_cast<double>(currentMessage.status()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(BMSSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->shutdownstate_size() != 0) {
-
-        for (int i = 0; i < pack->shutdownstate_size(); i++) {
-            const primary::primary_shutdownstate &currentMessage = pack->shutdownstate(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(SHUTDOWNSTATE, SHUTDOWNSTATE_VOLTAGEIN, static_cast<double>(currentMessage.voltagein()));
-            parseFunc(SHUTDOWNSTATE, SHUTDOWNSTATE_VOLTAGEOUT, static_cast<double>(currentMessage.voltageout()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(SHUTDOWNSTATE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->ptt_size() != 0) {
-
-        for (int i = 0; i < pack->ptt_size(); i++) {
-            const primary::primary_ptt &currentMessage = pack->ptt(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(PTT, PTT_STATUS, static_cast<double>(currentMessage.status()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(PTT, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->invertertemperature_size() != 0) {
-
-        for (int i = 0; i < pack->invertertemperature_size(); i++) {
-            const primary::primary_invertertemperature &currentMessage = pack->invertertemperature(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(INVERTERTEMPERATURE, INVERTERTEMPERATURE_TEMPERATUREFL, static_cast<double>(currentMessage.temperaturefl()));
-            parseFunc(INVERTERTEMPERATURE, INVERTERTEMPERATURE_TEMPERATUREFR, static_cast<double>(currentMessage.temperaturefr()));
-            parseFunc(INVERTERTEMPERATURE, INVERTERTEMPERATURE_TEMPERATURERL, static_cast<double>(currentMessage.temperaturerl()));
-            parseFunc(INVERTERTEMPERATURE, INVERTERTEMPERATURE_TEMPERATURERR, static_cast<double>(currentMessage.temperaturerr()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(INVERTERTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->motortemperature_size() != 0) {
-
-        for (int i = 0; i < pack->motortemperature_size(); i++) {
-            const primary::primary_motortemperature &currentMessage = pack->motortemperature(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(MOTORTEMPERATURE, MOTORTEMPERATURE_TEMPERATUREFL, static_cast<double>(currentMessage.temperaturefl()));
-            parseFunc(MOTORTEMPERATURE, MOTORTEMPERATURE_TEMPERATUREFR, static_cast<double>(currentMessage.temperaturefr()));
-            parseFunc(MOTORTEMPERATURE, MOTORTEMPERATURE_TEMPERATURERL, static_cast<double>(currentMessage.temperaturerl()));
-            parseFunc(MOTORTEMPERATURE, MOTORTEMPERATURE_TEMPERATURERR, static_cast<double>(currentMessage.temperaturerr()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(MOTORTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->motortorque_size() != 0) {
-
-        for (int i = 0; i < pack->motortorque_size(); i++) {
-            const primary::primary_motortorque &currentMessage = pack->motortorque(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(MOTORTORQUE, MOTORTORQUE_TORQUEFL, static_cast<double>(currentMessage.torquefl()));
-            parseFunc(MOTORTORQUE, MOTORTORQUE_TORQUEFR, static_cast<double>(currentMessage.torquefr()));
-            parseFunc(MOTORTORQUE, MOTORTORQUE_TORQUERL, static_cast<double>(currentMessage.torquerl()));
-            parseFunc(MOTORTORQUE, MOTORTORQUE_TORQUERR, static_cast<double>(currentMessage.torquerr()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(MOTORTORQUE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->coolingecuset_size() != 0) {
-
-        for (int i = 0; i < pack->coolingecuset_size(); i++) {
-            const primary::primary_coolingecuset &currentMessage = pack->coolingecuset(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(COOLINGECUSET, COOLINGECUSET_MODEAUTO, static_cast<double>(currentMessage.modeauto()));
-            parseFunc(COOLINGECUSET, COOLINGECUSET_FANRIGHT, static_cast<double>(currentMessage.fanright()));
-            parseFunc(COOLINGECUSET, COOLINGECUSET_FANLEFT, static_cast<double>(currentMessage.fanleft()));
-            parseFunc(COOLINGECUSET, COOLINGECUSET_PUMPRIGHT, static_cast<double>(currentMessage.pumpright()));
-            parseFunc(COOLINGECUSET, COOLINGECUSET_PUMPLEFT, static_cast<double>(currentMessage.pumpleft()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(COOLINGECUSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
 #endif // LIBCAN_TIMESTAMP
         }
     }

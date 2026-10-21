@@ -9,8 +9,8 @@
 extern "C" {
 #endif // __cplusplus
 
-#include "primary/can-primary-api.h"
 #include "inverters/can-inverters-api.h"
+#include "primary/can-primary-api.h"
 #include "bms/can-bms-api.h"
 
 /*!

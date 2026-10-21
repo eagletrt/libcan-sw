@@ -4,10 +4,10 @@
 
 int can_networks_api_serialize(enum CanNetworkName network_name, uint16_t message_id, union CanNetworkMessage *data, uint8_t *dst_p) {
     switch (network_name) {
-        case CAN_NETWORK_NAME_PRIMARY:
-            return can_primary_api_serialize_from_id((enum CanPrimaryMessageFrameId)message_id, &(data->can_primary_message), dst_p);
         case CAN_NETWORK_NAME_INVERTERS:
             return can_inverters_api_serialize_from_id((enum CanInvertersMessageFrameId)message_id, &(data->can_inverters_message), dst_p);
+        case CAN_NETWORK_NAME_PRIMARY:
+            return can_primary_api_serialize_from_id((enum CanPrimaryMessageFrameId)message_id, &(data->can_primary_message), dst_p);
         case CAN_NETWORK_NAME_BMS:
             return can_bms_api_serialize_from_id((enum CanBmsMessageFrameId)message_id, &(data->can_bms_message), dst_p);
         default:
@@ -22,18 +22,18 @@ int can_networks_api_deserialize(enum CanNetworkName network_name, uint16_t mess
 #endif // LIBCAN_TIMESTAMP
 ) {
     switch (network_name) {
-        case CAN_NETWORK_NAME_PRIMARY:
-            return can_primary_api_deserialize_from_id((enum CanPrimaryMessageFrameId)message_id, data, &(dst_p->can_primary_message)
-#ifdef LIBCAN_TIMESTAMP
-                                                                                                            ,
-                                                       timestamp
-#endif // LIBCAN_TIMESTAMP
-            );
         case CAN_NETWORK_NAME_INVERTERS:
             return can_inverters_api_deserialize_from_id((enum CanInvertersMessageFrameId)message_id, data, &(dst_p->can_inverters_message)
 #ifdef LIBCAN_TIMESTAMP
                                                                                                                 ,
                                                          timestamp
+#endif // LIBCAN_TIMESTAMP
+            );
+        case CAN_NETWORK_NAME_PRIMARY:
+            return can_primary_api_deserialize_from_id((enum CanPrimaryMessageFrameId)message_id, data, &(dst_p->can_primary_message)
+#ifdef LIBCAN_TIMESTAMP
+                                                                                                            ,
+                                                       timestamp
 #endif // LIBCAN_TIMESTAMP
             );
         case CAN_NETWORK_NAME_BMS:
