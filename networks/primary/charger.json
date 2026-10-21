@@ -1,0 +1,77 @@
+{
+  "version": 0.1,
+  "nodes": [
+    {
+      "name": "Charger",
+      "comment": "Reserved CAN IDs."
+    }
+  ],
+  "messages": [
+    {
+      "name": "Charger256",
+      "can_id": 256,
+      "sender": "Charger",
+      "length": 8
+    },
+    {
+      "name": "Charger272",
+      "can_id": 272,
+      "sender": "Charger",
+      "length": 8
+    },
+    {
+      "name": "Charger288",
+      "can_id": 288,
+      "sender": "Charger",
+      "length": 8
+    },
+    {
+      "name": "Charger304",
+      "can_id": 304,
+      "sender": "Charger",
+      "length": 8
+    },
+    {
+      "name": "Charger320",
+      "can_id": 320,
+      "sender": "Charger",
+      "length": 8
+    },
+    {
+      "name": "Charger344",
+      "can_id": 344,
+      "sender": "Charger",
+      "length": 8
+    },
+    {
+      "name": "Charger352",
+      "can_id": 352,
+      "sender": "Charger",
+      "length": 8
+    },
+    {
+      "name": "Charger368",
+      "can_id": 368,
+      "sender": "Charger",
+      "length": 8
+    },
+    {
+      "name": "Charger416",
+      "can_id": 416,
+      "sender": "Charger",
+      "length": 8
+    },
+    {
+      "name": "Charger432",
+      "can_id": 432,
+      "sender": "Charger",
+      "length": 8
+    },
+    {
+      "name": "Charger448",
+      "can_id": 448,
+      "sender": "Charger",
+      "length": 8
+    }
+  ]
+}
