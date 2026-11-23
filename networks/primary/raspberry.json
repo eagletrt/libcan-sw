@@ -23,7 +23,7 @@
           "name": "RUN"
         },
         {
-          "name": "ERROR"
+          "name": "FATAL"
         }
       ]
     }
@@ -123,7 +123,7 @@
       ],
       "signals": [
         {
-          "name": "buildTime",
+          "name": "build_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -137,7 +137,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -233,7 +233,7 @@
       ],
       "signals": [
         {
-          "name": "generationTime",
+          "name": "generation_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -247,7 +247,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -406,7 +406,7 @@
           ]
         },
         {
-          "name": "deltaBestLap",
+          "name": "delta_best_lap",
           "min": -128,
           "offset": -128,
           "max": 127,
@@ -504,7 +504,7 @@
       ],
       "signals": [
         {
-          "name": "totalNumber",
+          "name": "total_number",
           "min": 0,
           "max": 127,
           "scale": 1,
@@ -520,7 +520,7 @@
           ]
         },
         {
-          "name": "totalTime",
+          "name": "total_time",
           "min": 0,
           "max": 8191,
           "scale": 1,
@@ -717,7 +717,7 @@
       ],
       "signals": [
         {
-          "name": "buildTime",
+          "name": "build_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -731,7 +731,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -827,7 +827,7 @@
       ],
       "signals": [
         {
-          "name": "generationTime",
+          "name": "generation_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -841,7 +841,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -882,7 +882,7 @@
       ],
       "signals": [
         {
-          "name": "modeAuto",
+          "name": "mode_auto",
           "min": 0,
           "max": 1,
           "scale": 1,
@@ -891,7 +891,7 @@
           "attributes": []
         },
         {
-          "name": "fanRight",
+          "name": "fan_right",
           "min": 0,
           "max": 1,
           "scale": 0.01,
@@ -899,7 +899,7 @@
           "attributes": []
         },
         {
-          "name": "fanLeft",
+          "name": "fan_left",
           "min": 0,
           "max": 1,
           "scale": 0.01,
@@ -907,7 +907,7 @@
           "attributes": []
         },
         {
-          "name": "pumpRight",
+          "name": "pump_right",
           "min": 0,
           "max": 1,
           "scale": 0.01,
@@ -915,7 +915,7 @@
           "attributes": []
         },
         {
-          "name": "pumpLeft",
+          "name": "pump_left",
           "min": 0,
           "max": 1,
           "scale": 0.01,

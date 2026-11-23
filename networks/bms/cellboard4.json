@@ -17,7 +17,7 @@
           "name": "IDLE"
         },
         {
-          "name": "ERROR"
+          "name": "FATAL"
         },
         {
           "name": "FLASH"
@@ -32,25 +32,6 @@
     }
   },
   "messages": [
-    {
-      "name": "TsacCellboard4Flash",
-      "priority": "action",
-      "sender": "Cellboard4",
-      "length": 8,
-      "signals": [
-        {
-          "name": "mainboardTx",
-          "type": "uint64",
-          "unit": "U",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_TsacCellboard4Flash_mainboardTx_U"
-            }
-          ]
-        }
-      ]
-    },
     {
       "name": "TsacCellboard4Version",
       "priority": "debug",
@@ -118,7 +99,7 @@
       ],
       "signals": [
         {
-          "name": "buildTime",
+          "name": "build_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -132,7 +113,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -228,7 +209,7 @@
       ],
       "signals": [
         {
-          "name": "generationTime",
+          "name": "generation_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -242,7 +223,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -283,7 +264,7 @@
       ],
       "signals": [
         {
-          "name": "dischargeResistor1",
+          "name": "discharge_resistor1",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -297,7 +278,7 @@
           ]
         },
         {
-          "name": "dischargeResistor2",
+          "name": "discharge_resistor2",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -311,7 +292,7 @@
           ]
         },
         {
-          "name": "dischargeResistor3",
+          "name": "discharge_resistor3",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -325,7 +306,7 @@
           ]
         },
         {
-          "name": "dischargeResistor4",
+          "name": "discharge_resistor4",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -339,7 +320,7 @@
           ]
         },
         {
-          "name": "dischargeResistor5",
+          "name": "discharge_resistor5",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -754,7 +735,7 @@
           ]
         },
         {
-          "name": "cellUndervoltage",
+          "name": "cell_undervoltage",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -769,7 +750,7 @@
           ]
         },
         {
-          "name": "cellOvervoltage",
+          "name": "cell_overvoltage",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -784,7 +765,7 @@
           ]
         },
         {
-          "name": "cellUndertemperature",
+          "name": "cell_undertemperature",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -799,7 +780,7 @@
           ]
         },
         {
-          "name": "cellOvertemperature",
+          "name": "cell_overtemperature",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -814,7 +795,7 @@
           ]
         },
         {
-          "name": "dischargeResistorUndertemperature",
+          "name": "discharge_resistor_undertemperature",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -829,7 +810,7 @@
           ]
         },
         {
-          "name": "dischargeResistorOvertemperature",
+          "name": "discharge_resistor_overtemperature",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -844,7 +825,7 @@
           ]
         },
         {
-          "name": "canCommunication",
+          "name": "can_communication",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -874,7 +855,7 @@
           ]
         },
         {
-          "name": "bmsMonitorCommunication",
+          "name": "bms_monitor_communication",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -889,7 +870,7 @@
           ]
         },
         {
-          "name": "openWire1",
+          "name": "open_wire1",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -904,7 +885,7 @@
           ]
         },
         {
-          "name": "openWire2",
+          "name": "open_wire2",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -919,7 +900,7 @@
           ]
         },
         {
-          "name": "openWire3",
+          "name": "open_wire3",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -934,7 +915,7 @@
           ]
         },
         {
-          "name": "openWire4",
+          "name": "open_wire4",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -949,7 +930,7 @@
           ]
         },
         {
-          "name": "openWire5",
+          "name": "open_wire5",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -964,7 +945,7 @@
           ]
         },
         {
-          "name": "openWire6",
+          "name": "open_wire6",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -979,7 +960,7 @@
           ]
         },
         {
-          "name": "openWire7",
+          "name": "open_wire7",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -994,7 +975,7 @@
           ]
         },
         {
-          "name": "openWire8",
+          "name": "open_wire8",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -1009,7 +990,7 @@
           ]
         },
         {
-          "name": "openWire9",
+          "name": "open_wire9",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -1024,7 +1005,7 @@
           ]
         },
         {
-          "name": "openWire10",
+          "name": "open_wire10",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -1039,7 +1020,7 @@
           ]
         },
         {
-          "name": "openWire11",
+          "name": "open_wire11",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -1054,7 +1035,7 @@
           ]
         },
         {
-          "name": "openWire12",
+          "name": "open_wire12",
           "type": "bool",
           "scale": 1,
           "min": 0,
@@ -1069,7 +1050,7 @@
           ]
         },
         {
-          "name": "openWire13",
+          "name": "open_wire13",
           "type": "bool",
           "scale": 1,
           "min": 0,

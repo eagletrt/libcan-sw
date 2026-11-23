@@ -17,7 +17,7 @@
           "name": "IDLE"
         },
         {
-          "name": "ERROR"
+          "name": "FATAL"
         },
         {
           "name": "FLASH"
@@ -117,7 +117,7 @@
       ],
       "signals": [
         {
-          "name": "buildTime",
+          "name": "build_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -131,7 +131,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -227,7 +227,7 @@
       ],
       "signals": [
         {
-          "name": "generationTime",
+          "name": "generation_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -241,7 +241,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -271,88 +271,6 @@
       ]
     },
     {
-      "name": "TyreTemperatureFront",
-      "priority": "monitoring",
-      "sender": "DasFront",
-      "attributes": [
-        {
-          "name": "GenMsgCycleTime",
-          "value": 100
-        }
-      ],
-      "signals": [
-        {
-          "name": "frontRight",
-          "min": -20,
-          "offset": -20,
-          "max": 150,
-          "scale": 1,
-          "unit": "degC",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Powertrain_TyreFR_temperature_degC"
-            }
-          ]
-        },
-        {
-          "name": "frontLeft",
-          "min": -20,
-          "offset": -20,
-          "max": 150,
-          "scale": 1,
-          "unit": "degC",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Powertrain_TyreFL_temperature_degC"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "SuspensionFront",
-      "priority": "monitoring",
-      "sender": "DasFront",
-      "attributes": [
-        {
-          "name": "GenMsgCycleTime",
-          "value": 3
-        }
-      ],
-      "signals": [
-        {
-          "name": "heave",
-          "min": 0,
-          "max": 50,
-          "scale": 0.01,
-          "unit": "mm",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Suspensions_HeaveF_travel_mm"
-            }
-          ]
-        },
-        {
-
-          "name": "roll",
-          "min": -50,
-          "offset": -50,
-          "max": 50,
-          "scale": 0.01,
-          "unit": "mm",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Suspensions_RollF_travel_mm"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "DasShutdown",
       "priority": "safety_monitoring",
       "sender": "Das",
@@ -364,7 +282,7 @@
       ],
       "signals": [
         {
-          "name": "mushroomRight",
+          "name": "mushroom_right",
           "min": 0,
           "max": 27,
           "scale": 0.03,
@@ -377,7 +295,7 @@
           ]
         },
         {
-          "name": "mushroomLeft",
+          "name": "mushroom_left",
           "min": 0,
           "max": 27,
           "scale": 0.03,
@@ -390,7 +308,7 @@
           ]
         },
         {
-          "name": "mushroomCockpit",
+          "name": "mushroom_cockpit",
           "min": 0,
           "max": 27,
           "scale": 0.03,

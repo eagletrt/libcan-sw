@@ -17,7 +17,7 @@
           "name": "IDLE"
         },
         {
-          "name": "ERROR"
+          "name": "FATAL"
         },
         {
           "name": "FLASH"
@@ -117,7 +117,7 @@
       ],
       "signals": [
         {
-          "name": "buildTime",
+          "name": "build_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -131,7 +131,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -227,7 +227,7 @@
       ],
       "signals": [
         {
-          "name": "generationTime",
+          "name": "generation_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -241,7 +241,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -282,7 +282,7 @@
       ],
       "signals": [
         {
-          "name": "frontLeft",
+          "name": "front_left",
           "min": -50,
           "offset": -50,
           "max": 125,
@@ -296,7 +296,7 @@
           ]
         },
         {
-          "name": "frontRight",
+          "name": "front_right",
           "min": -50,
           "offset": -50,
           "max": 125,
@@ -310,7 +310,7 @@
           ]
         },
         {
-          "name": "rearLeft",
+          "name": "rear_left",
           "min": -50,
           "offset": -50,
           "max": 125,
@@ -324,7 +324,7 @@
           ]
         },
         {
-          "name": "rearRight",
+          "name": "rear_right",
           "min": -50,
           "offset": -50,
           "max": 125,
@@ -351,7 +351,7 @@
       ],
       "signals": [
         {
-          "name": "radiatorLeft",
+          "name": "radiator_left",
           "min": -50,
           "offset": -50,
           "max": 125,
@@ -365,7 +365,7 @@
           ]
         },
         {
-          "name": "radiatorRight",
+          "name": "radiator_right",
           "min": -50,
           "offset": -50,
           "max": 125,
@@ -379,7 +379,7 @@
           ]
         },
         {
-          "name": "pumpLeft",
+          "name": "pump_left",
           "min": -50,
           "offset": -50,
           "max": 125,
@@ -393,7 +393,7 @@
           ]
         },
         {
-          "name": "pumpRight",
+          "name": "pump_right",
           "min": -50,
           "offset": -50,
           "max": 125,
@@ -420,7 +420,7 @@
       ],
       "signals": [
         {
-          "name": "tsacIn",
+          "name": "tsac_in",
           "min": -50,
           "offset": -50,
           "max": 125,
@@ -434,7 +434,7 @@
           ]
         },
         {
-          "name": "tsacOut",
+          "name": "tsac_out",
           "min": -50,
           "offset": -50,
           "max": 125,
@@ -448,7 +448,7 @@
           ]
         },
         {
-          "name": "invertersOut",
+          "name": "inverters_out",
           "min": -50,
           "offset": -50,
           "max": 125,
@@ -475,7 +475,7 @@
       ],
       "signals": [
         {
-          "name": "pumpLeft",
+          "name": "pump_left",
           "min": 0,
           "max": 1,
           "scale": 0.01,
@@ -488,7 +488,7 @@
           ]
         },
         {
-          "name": "pumpRight",
+          "name": "pump_right",
           "min": 0,
           "max": 1,
           "scale": 0.01,
@@ -501,7 +501,7 @@
           ]
         },
         {
-          "name": "fanLeft",
+          "name": "fan_left",
           "min": 0,
           "max": 1,
           "scale": 0.01,
@@ -514,7 +514,7 @@
           ]
         },
         {
-          "name": "fanRight",
+          "name": "fan_right",
           "min": 0,
           "max": 1,
           "scale": 0.01,

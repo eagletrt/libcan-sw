@@ -1,0 +1,92 @@
+{
+  "version": 0.1,
+  "nodes": [
+    {
+      "name": "DasRear",
+      "comment": "Rear Das is a board that receives data from multiple sources and sends it resampled to the main network."
+    }
+  ],
+  "messages": [
+    {
+      "name": "TyreTemperatureRear",
+      "priority": "monitoring",
+      "sender": "DasRear",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 100
+        }
+      ],
+      "signals": [
+        {
+          "name": "rear_right",
+          "min": -20,
+          "offset": -20,
+          "max": 150,
+          "scale": 1,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_TyreRR_temperature_degC"
+            }
+          ]
+        },
+        {
+          "name": "rear_left",
+          "min": -20,
+          "offset": -20,
+          "max": 150,
+          "scale": 1,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_TyreRL_temperature_degC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SuspensionRear",
+      "priority": "monitoring",
+      "sender": "DasRear",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 3
+        }
+      ],
+      "signals": [
+        {
+          "name": "heave",
+          "min": 0,
+          "max": 50,
+          "scale": 0.01,
+          "unit": "mm",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Suspensions_HeaveR_travel_mm"
+            }
+          ]
+        },
+        {
+          "name": "roll",
+          "min": -50,
+          "offset": -50,
+          "max": 50,
+          "scale": 0.01,
+          "unit": "mm",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Suspensions_RollR_travel_mm"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

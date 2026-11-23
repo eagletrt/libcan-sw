@@ -17,13 +17,22 @@
           "name": "IDLE"
         },
         {
-          "name": "ERROR"
+          "name": "MENU"
+        },
+        {
+          "name": "CALIBRATION"
+        },
+        {
+          "name": "SCREEN_SAVER"
+        },
+        {
+          "name": "DEBUG"
+        },
+        {
+          "name": "FATAL"
         },
         {
           "name": "FLASH"
-        },
-        {
-          "name": "AUTONOMOUS"
         }
       ]
     }
@@ -120,7 +129,7 @@
       ],
       "signals": [
         {
-          "name": "buildTime",
+          "name": "build_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -134,7 +143,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -149,9 +158,6 @@
         },
         {
           "name": "dirty",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "type": "bool",
           "unit": "bool",
           "attributes": [
@@ -230,7 +236,7 @@
       ],
       "signals": [
         {
-          "name": "generationTime",
+          "name": "generation_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -244,7 +250,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -259,9 +265,6 @@
         },
         {
           "name": "dirty",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "type": "bool",
           "unit": "bool",
           "attributes": [
@@ -280,7 +283,7 @@
       "attributes": [
         {
           "name": "GenMsgCycleTime",
-          "value": 20
+          "value": 100
         }
       ],
       "signals": [
@@ -298,7 +301,7 @@
           ]
         },
         {
-          "name": "torqueVectoring",
+          "name": "torque_vectoring",
           "min": 0,
           "max": 1,
           "scale": 0.1,
@@ -324,16 +327,13 @@
           ]
         },
         {
-          "name": "launchControl",
-          "min": 0,
-          "max": 1,
-          "scale": 1,
+          "name": "slip",
           "type": "bool",
           "unit": "bool",
           "attributes": [
             {
               "name": "StandardName",
-              "value": "VehicleState_ControlMapsSet_launchControl_bool"
+              "value": "VehicleState_ControlMapsSet_slip_bool"
             }
           ]
         }
@@ -346,9 +346,6 @@
       "signals": [
         {
           "name": "log",
-          "min": 0,
-          "max": 1,
-          "scale": 1,
           "type": "bool",
           "unit": "bool",
           "attributes": [
@@ -360,9 +357,6 @@
         },
         {
           "name": "marker",
-          "min": 0,
-          "max": 1,
-          "scale": 1,
           "type": "bool",
           "unit": "bool",
           "attributes": [
@@ -374,9 +368,6 @@
         },
         {
           "name": "ok",
-          "min": 0,
-          "max": 1,
-          "scale": 1,
           "type": "bool",
           "unit": "bool",
           "attributes": [
@@ -388,9 +379,6 @@
         },
         {
           "name": "repeat",
-          "min": 0,
-          "max": 1,
-          "scale": 1,
           "type": "bool",
           "unit": "bool",
           "attributes": [
@@ -415,9 +403,6 @@
       "signals": [
         {
           "name": "tson",
-          "min": 0,
-          "max": 1,
-          "scale": 1,
           "type": "bool",
           "unit": "bool",
           "attributes": [
@@ -429,9 +414,6 @@
         },
         {
           "name": "ptt",
-          "min": 0,
-          "max": 1,
-          "scale": 1,
           "type": "bool",
           "unit": "bool",
           "attributes": [
@@ -455,45 +437,67 @@
       ],
       "signals": [
         {
-          "name": "modeAuto",
-          "min": 0,
-          "max": 1,
-          "scale": 1,
+          "name": "mode_auto",
           "unit": "bool",
           "type": "bool",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Cooling_SteeringWheelSet_modeAuto_bool"
+            }
+          ]
         },
         {
-          "name": "fanRight",
+          "name": "fan_right",
           "min": 0,
           "max": 1,
           "scale": 0.01,
           "unit": "U",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Cooling_SteeringWheelSet_fanRight_U"
+            }
+          ]
         },
         {
-          "name": "fanLeft",
+          "name": "fan_left",
           "min": 0,
           "max": 1,
           "scale": 0.01,
           "unit": "U",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Cooling_SteeringWheelSet_fanLeft_U"
+            }
+          ]
         },
         {
-          "name": "pumpRight",
+          "name": "pump_right",
           "min": 0,
           "max": 1,
           "scale": 0.01,
           "unit": "U",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Cooling_SteeringWheelSet_pumpRight_U"
+            }
+          ]
         },
         {
-          "name": "pumpLeft",
+          "name": "pump_left",
           "min": 0,
           "max": 1,
           "scale": 0.01,
           "unit": "U",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Cooling_SteeringWheelSet_pumpLeft_U"
+            }
+          ]
         }
       ]
     }

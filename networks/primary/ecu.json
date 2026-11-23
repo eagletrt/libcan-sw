@@ -35,7 +35,7 @@
           "name": "AS_DRIVING"
         },
         {
-          "name": "ERROR"
+          "name": "FATAL"
         },
         {
           "name": "R2D"
@@ -130,6 +130,20 @@
           "name": "AS_EMERGENCY_WAIT_TS_DISCHARGE"
         }
       ]
+    },
+    "BmsSetStatus": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "OFF"
+        },
+        {
+          "name": "ON"
+        },
+        {
+          "name": "KEEP"
+        }
+      ]
     }
   },
   "messages": [
@@ -145,7 +159,7 @@
       ],
       "signals": [
         {
-          "name": "vehicleStatus",
+          "name": "vehicle_status",
           "type": "VehicleStatus",
           "unit": "enum",
           "attributes": [
@@ -156,7 +170,7 @@
           ]
         },
         {
-          "name": "krakenStatus",
+          "name": "kraken_status",
           "type": "KrakenStatus",
           "unit": "enum",
           "attributes": [
@@ -235,7 +249,7 @@
       ],
       "signals": [
         {
-          "name": "buildTime",
+          "name": "build_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -249,7 +263,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -264,9 +278,6 @@
         },
         {
           "name": "dirty",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "type": "bool",
           "unit": "bool",
           "attributes": [
@@ -345,7 +356,7 @@
       ],
       "signals": [
         {
-          "name": "generationTime",
+          "name": "generation_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -359,7 +370,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -374,9 +385,6 @@
         },
         {
           "name": "dirty",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "type": "bool",
           "unit": "bool",
           "attributes": [
@@ -401,22 +409,19 @@
       "signals": [
         {
           "name": "status",
-          "min": 0,
-          "max": 1,
-          "scale": 1,
-          "type": "bool",
-          "unit": "bool",
+          "type": "BmsSetStatus",
+          "unit": "enum",
           "attributes": [
             {
               "name": "StandardName",
-              "value": "Powertrain_BmsSet_status_bool"
+              "value": "Powertrain_BmsSet_status_enum"
             }
           ]
         }
       ]
     },
     {
-      "name": "ShutdownState",
+      "name": "ShutdownEcu",
       "priority": "safety_monitoring",
       "sender": "Ecu",
       "attributes": [
@@ -427,7 +432,7 @@
       ],
       "signals": [
         {
-          "name": "voltageIn",
+          "name": "voltage_in",
           "min": 0,
           "max": 27,
           "scale": 0.03,
@@ -440,7 +445,7 @@
           ]
         },
         {
-          "name": "voltageOut",
+          "name": "voltage_out",
           "min": 0,
           "max": 27,
           "scale": 0.03,
@@ -455,27 +460,63 @@
       ]
     },
     {
-      "name": "Ptt",
-      "priority": "monitoring",
-      "sender": "Ecu",
+      "name": "ControlMaps",
+      "priority": "action",
+      "sender": "SteeringWheel",
       "attributes": [
         {
           "name": "GenMsgCycleTime",
-          "value": 200
+          "value": 100
         }
       ],
       "signals": [
         {
-          "name": "status",
+          "name": "power",
           "min": 0,
           "max": 1,
-          "scale": 1,
+          "scale": 0.1,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_ControlMapsSet_power_U"
+            }
+          ]
+        },
+        {
+          "name": "torque_vectoring",
+          "min": 0,
+          "max": 1,
+          "scale": 0.1,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_ControlMapsSet_torqueVectoring_U"
+            }
+          ]
+        },
+        {
+          "name": "regen",
+          "min": 0,
+          "max": 1,
+          "scale": 0.1,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_ControlMapsSet_regen_U"
+            }
+          ]
+        },
+        {
+          "name": "slip",
           "type": "bool",
           "unit": "bool",
           "attributes": [
             {
               "name": "StandardName",
-              "value": "VehicleState_Ptt_status_bool"
+              "value": "VehicleState_ControlMapsSet_slip_bool"
             }
           ]
         }
@@ -493,7 +534,7 @@
       ],
       "signals": [
         {
-          "name": "temperatureFL",
+          "name": "temperature_fl",
           "min": 0,
           "max": 255.9375,
           "scale": 0.0625,
@@ -506,7 +547,7 @@
           ]
         },
         {
-          "name": "temperatureFR",
+          "name": "temperature_fr",
           "min": 0,
           "max": 255.9375,
           "scale": 0.0625,
@@ -519,7 +560,7 @@
           ]
         },
         {
-          "name": "temperatureRL",
+          "name": "temperature_rl",
           "min": 0,
           "max": 255.9375,
           "scale": 0.0625,
@@ -532,7 +573,7 @@
           ]
         },
         {
-          "name": "temperatureRR",
+          "name": "temperature_rr",
           "min": 0,
           "max": 255.9375,
           "scale": 0.0625,
@@ -558,7 +599,7 @@
       ],
       "signals": [
         {
-          "name": "temperatureFL",
+          "name": "temperature_fl",
           "min": -256,
           "offset": -256,
           "max": 255.875,
@@ -572,7 +613,7 @@
           ]
         },
         {
-          "name": "temperatureFR",
+          "name": "temperature_fr",
           "min": -256,
           "offset": -256,
           "max": 255.875,
@@ -586,7 +627,7 @@
           ]
         },
         {
-          "name": "temperatureRL",
+          "name": "temperature_rl",
           "min": -256,
           "offset": -256,
           "max": 255.875,
@@ -600,7 +641,7 @@
           ]
         },
         {
-          "name": "temperatureRR",
+          "name": "temperature_rr",
           "min": -256,
           "offset": -256,
           "max": 255.875,
@@ -627,7 +668,7 @@
       ],
       "signals": [
         {
-          "name": "torqueFL",
+          "name": "torque_fl",
           "min": -128,
           "offset": -128,
           "max": 127.99609375,
@@ -641,7 +682,7 @@
           ]
         },
         {
-          "name": "torqueFR",
+          "name": "torque_fr",
           "min": -128,
           "offset": -128,
           "max": 127.99609375,
@@ -655,7 +696,7 @@
           ]
         },
         {
-          "name": "torqueRL",
+          "name": "torque_rl",
           "min": -128,
           "offset": -128,
           "max": 127.99609375,
@@ -669,7 +710,7 @@
           ]
         },
         {
-          "name": "torqueRR",
+          "name": "torque_rr",
           "min": -128,
           "offset": -128,
           "max": 127.99609375,
@@ -696,16 +737,13 @@
       ],
       "signals": [
         {
-          "name": "modeAuto",
-          "min": 0,
-          "max": 1,
-          "scale": 1,
+          "name": "mode_auto",
           "unit": "bool",
           "type": "bool",
           "attributes": []
         },
         {
-          "name": "fanRight",
+          "name": "fan_right",
           "min": 0,
           "max": 1,
           "scale": 0.01,
@@ -713,7 +751,7 @@
           "attributes": []
         },
         {
-          "name": "fanLeft",
+          "name": "fan_left",
           "min": 0,
           "max": 1,
           "scale": 0.01,
@@ -721,7 +759,7 @@
           "attributes": []
         },
         {
-          "name": "pumpRight",
+          "name": "pump_right",
           "min": 0,
           "max": 1,
           "scale": 0.01,
@@ -729,7 +767,7 @@
           "attributes": []
         },
         {
-          "name": "pumpLeft",
+          "name": "pump_left",
           "min": 0,
           "max": 1,
           "scale": 0.01,
