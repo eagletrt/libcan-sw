@@ -421,8 +421,8 @@ BA_ "StandardName" SG_ 1025 inverter3_motortemperature "Kraken_EphorusErrorsInve
 BA_ "StandardName" SG_ 1025 inverter3_internal_fault "Kraken_EphorusErrorsInverter3_internalFault_bool";
 BA_ "StandardName" SG_ 1025 inverter3_disable_under_load "Kraken_EphorusErrorsInverter3_disableUnderLoad_bool";
 BA_ "StandardName" SG_ 1025 inverter3_control_error "Kraken_EphorusErrorsInverter3_controlError_bool";
-BA_ "StandardName" SG_ 1025 inverter34_dc_undervoltage "Kraken_EphorusErrorsInverter34_DCUndervoltage_bool";
-BA_ "StandardName" SG_ 1025 inverter34_dc_overvoltage "Kraken_EphorusErrorsInverter34_DCOvervoltage_bool";
+BA_ "StandardName" SG_ 1025 inverter34_dc_undervoltage "Kraken_EphorusErrorsInverter34_dcUndervoltage_bool";
+BA_ "StandardName" SG_ 1025 inverter34_dc_overvoltage "Kraken_EphorusErrorsInverter34_dcOvervoltage_bool";
 BA_ "StandardName" SG_ 1025 inverter2_timeout_comm "Kraken_EphorusErrorsInverter2_timeoutComm_bool";
 BA_ "StandardName" SG_ 1025 inverter2_sum_phase_currents "Kraken_EphorusErrorsInverter2_sumPhaseCurrents_bool";
 BA_ "StandardName" SG_ 1025 inverter2_short_circuit "Kraken_EphorusErrorsInverter2_shortCircuit_bool";
@@ -445,8 +445,8 @@ BA_ "StandardName" SG_ 1025 inverter1_motortemperature "Kraken_EphorusErrorsInve
 BA_ "StandardName" SG_ 1025 inverter1_internal_fault "Kraken_EphorusErrorsInverter1_internalFault_bool";
 BA_ "StandardName" SG_ 1025 inverter1_disable_under_load "Kraken_EphorusErrorsInverter1_disableUnderLoad_bool";
 BA_ "StandardName" SG_ 1025 inverter1_control_error "Kraken_EphorusErrorsInverter1_controlError_bool";
-BA_ "StandardName" SG_ 1025 inverter12_dc_undervoltage "Kraken_EphorusErrorsInverter12_DCUndervoltage_bool";
-BA_ "StandardName" SG_ 1025 inverter12_dc_overvoltage "Kraken_EphorusErrorsInverter12_DCOvervoltage_bool";
+BA_ "StandardName" SG_ 1025 inverter12_dc_undervoltage "Kraken_EphorusErrorsInverter12_dcUndervoltage_bool";
+BA_ "StandardName" SG_ 1025 inverter12_dc_overvoltage "Kraken_EphorusErrorsInverter12_dcOvervoltage_bool";
 BA_ "StandardName" SG_ 1025 lv_supply "Kraken_EphorusErrors_lvSupply_bool";
 BA_ "StandardName" SG_ 1025 control_disabled "Kraken_EphorusErrors_controlDisabled_bool";
 BA_ "StandardName" SG_ 949 speed_actual "Powertrain_WheelRR_angularRate_rpm";

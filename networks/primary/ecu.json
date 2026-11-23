@@ -144,6 +144,23 @@
           "name": "KEEP"
         }
       ]
+    },
+    "InverterStatus": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "IDLE"
+        },
+        {
+          "name": "DRIVE"
+        },
+        {
+          "name": "ERROR"
+        },
+        {
+          "name": "CONFIG_ERROR"
+        }
+      ]
     }
   },
   "messages": [
@@ -657,7 +674,7 @@
       ]
     },
     {
-      "name": "MotorTorque",
+      "name": "MotorReadings",
       "priority": "monitoring",
       "sender": "Ecu",
       "attributes": [
@@ -669,10 +686,9 @@
       "signals": [
         {
           "name": "torque_fl",
-          "min": -128,
-          "offset": -128,
-          "max": 127.99609375,
-          "scale": 0.00390625,
+          "min": -64,
+          "max": 63.96875,
+          "scale": 0.03125,
           "unit": "Nm",
           "attributes": [
             {
@@ -683,10 +699,9 @@
         },
         {
           "name": "torque_fr",
-          "min": -128,
-          "offset": -128,
-          "max": 127.99609375,
-          "scale": 0.00390625,
+          "min": -64,
+          "max": 63.96875,
+          "scale": 0.03125,
           "unit": "Nm",
           "attributes": [
             {
@@ -697,10 +712,9 @@
         },
         {
           "name": "torque_rl",
-          "min": -128,
-          "offset": -128,
-          "max": 127.99609375,
-          "scale": 0.00390625,
+          "min": -64,
+          "max": 63.96875,
+          "scale": 0.03125,
           "unit": "Nm",
           "attributes": [
             {
@@ -711,10 +725,9 @@
         },
         {
           "name": "torque_rr",
-          "min": -128,
-          "offset": -128,
-          "max": 127.99609375,
-          "scale": 0.00390625,
+          "min": -64,
+          "max": 63.96875,
+          "scale": 0.03125,
           "unit": "Nm",
           "attributes": [
             {
@@ -773,6 +786,87 @@
           "scale": 0.01,
           "unit": "U",
           "attributes": []
+        }
+      ]
+    },
+    {
+      "name": "InverterTelemetry",
+      "priority": "monitoring",
+      "sender": "Ecu",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "dc_link",
+          "min": 0,
+          "max": 1023,
+          "scale": 0.1,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_InverterTelemetry_dcLink_V"
+            }
+          ]
+        },
+        {
+          "name": "control_enable",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_InverterTelemetry_controlEnable_bool"
+            }
+          ]
+        },
+        {
+          "name": "inverter1_status",
+          "type": "InverterStatus",
+          "unit": "enum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_InverterTelemetry_inverter1Status_enum"
+            }
+          ]
+        },
+        {
+          "name": "inverter2_status",
+          "type": "InverterStatus",
+          "unit": "enum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_InverterTelemetry_inverter2Status_enum"
+            }
+          ]
+        },
+        {
+          "name": "inverter3_status",
+          "type": "InverterStatus",
+          "unit": "enum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_InverterTelemetry_inverter3Status_enum"
+            }
+          ]
+        },
+        {
+          "name": "inverter4_status",
+          "type": "InverterStatus",
+          "unit": "enum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_InverterTelemetry_inverter4Status_enum"
+            }
+          ]
         }
       ]
     }

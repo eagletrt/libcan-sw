@@ -364,6 +364,110 @@
       ]
     },
     {
+      "name": "PedalsThrottleVoltages",
+      "priority": "debug",
+      "sender": "Pedals",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 5
+        }
+      ],
+      "signals": [
+        {
+          "name": "apps1",
+          "min": 0,
+          "max": 5,
+          "scale": 0.01,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_Pedals_apps1_V"
+            }
+          ]
+        },
+        {
+          "name": "apps2",
+          "min": 0,
+          "max": 5,
+          "scale": 0.01,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_Pedals_apps2_V"
+            }
+          ]
+        },
+        {
+          "name": "apps3",
+          "min": 0,
+          "max": 5,
+          "scale": 0.01,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_Pedals_apps3_V"
+            }
+          ]
+        },
+                {
+          "name": "pressure_fl",
+          "min": 0,
+          "max": 5,
+          "scale": 0.01,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_WheelFL_pressure_V"
+            }
+          ]
+        },
+        {
+          "name": "pressure_fr",
+          "min": 0,
+          "max": 5,
+          "scale": 0.01,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_WheelFR_pressure_V"
+            }
+          ]
+        },
+        {
+          "name": "pressure_rl",
+          "min": 0,
+          "max": 5,
+          "scale": 0.01,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_WheelRL_pressure_V"
+            }
+          ]
+        },
+        {
+          "name": "pressure_rr",
+          "min": 0,
+          "max": 5,
+          "scale": 0.01,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_WheelRR_pressure_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "PedalsBrake",
       "priority": "monitoring",
       "sender": "Pedals",
@@ -449,6 +553,45 @@
             {
               "name": "StandardName",
               "value": "ShutDown_Bots_voltage_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BrakeBias",
+      "priority": "monitoring",
+      "sender": "Pedals",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 20
+        }
+      ],
+      "signals": [
+        {
+          "name": "measured",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_Bias_bias_U"
+            }
+          ]
+        },
+        {
+          "name": "target",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_Bias_targetBias_U"
             }
           ]
         }
