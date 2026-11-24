@@ -888,7 +888,12 @@
           "scale": 1,
           "unit": "bool",
           "type": "bool",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_CoolingRaspberrySet_modeAuto_bool"
+            }
+          ]
         },
         {
           "name": "fan_right",
@@ -896,7 +901,12 @@
           "max": 1,
           "scale": 0.01,
           "unit": "U",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_CoolingRaspberrySet_fanRight_U"
+            }
+          ]
         },
         {
           "name": "fan_left",
@@ -904,7 +914,12 @@
           "max": 1,
           "scale": 0.01,
           "unit": "U",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_CoolingRaspberrySet_fanLeft_U"
+            }
+          ]
         },
         {
           "name": "pump_right",
@@ -912,7 +927,12 @@
           "max": 1,
           "scale": 0.01,
           "unit": "U",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_CoolingRaspberrySet_pumpRight_U"
+            }
+          ]
         },
         {
           "name": "pump_left",
@@ -920,7 +940,12 @@
           "max": 1,
           "scale": 0.01,
           "unit": "U",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_CoolingRaspberrySet_pumpLeft_U"
+            }
+          ]
         }
       ]
     }

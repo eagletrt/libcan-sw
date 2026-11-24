@@ -161,6 +161,32 @@
           "name": "CONFIG_ERROR"
         }
       ]
+    },
+    "ASMissions": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "MANUAL"
+        },
+        {
+          "name": "ACCELERATION"
+        },
+        {
+          "name": "SKIDPAD"
+        },
+        {
+          "name": "TRACKDRIVE"
+        },
+        {
+          "name": "BRAKE_TEST"
+        },
+        {
+          "name": "AUTOCROSS"
+        },
+        {
+          "name": "INSPECTION"
+        }
+      ]
     }
   },
   "messages": [
@@ -196,7 +222,19 @@
               "value": "Kraken_EcuFsm_status_enum"
             }
           ]
+        },
+        {
+          "name": "mission",
+          "type": "ASMissions",
+          "unit": "enum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "VehicleState_ASMission_mission_enum"
+            }
+          ]
         }
+
       ]
     },
     {
@@ -753,7 +791,12 @@
           "name": "mode_auto",
           "unit": "bool",
           "type": "bool",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Cooling_EcuSet_modeAuto_bool"
+            }
+          ]
         },
         {
           "name": "fan_right",
@@ -761,7 +804,12 @@
           "max": 1,
           "scale": 0.01,
           "unit": "U",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Cooling_EcuSet_fanRight_U"
+            }
+          ]
         },
         {
           "name": "fan_left",
@@ -769,7 +817,12 @@
           "max": 1,
           "scale": 0.01,
           "unit": "U",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Cooling_EcuSet_fanLeft_U"
+            }
+          ]
         },
         {
           "name": "pump_right",
@@ -777,7 +830,12 @@
           "max": 1,
           "scale": 0.01,
           "unit": "U",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Cooling_EcuSet_pumpRight_U"
+            }
+          ]
         },
         {
           "name": "pump_left",
@@ -785,7 +843,12 @@
           "max": 1,
           "scale": 0.01,
           "unit": "U",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Cooling_EcuSet_pumpLeft_U"
+            }
+          ]
         }
       ]
     },
