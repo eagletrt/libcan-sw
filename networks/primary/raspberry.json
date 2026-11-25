@@ -26,6 +26,23 @@
           "name": "FATAL"
         }
       ]
+    },
+    "SectorStatus": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "NONE"
+        },
+        {
+          "name": "INVALID"
+        },
+        {
+          "name": "DONE"
+        },
+        {
+          "name": "BEST"
+        }
+      ]
     }
   },
   "messages": [
@@ -462,6 +479,97 @@
           ],
           "receivers": [
             "SteeringWheel"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SectorInfo",
+      "priority": "monitoring",
+      "sender": "Raspberry",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "count",
+          "min": 1,
+          "max": 16,
+          "scale": 1,
+          "offset": 1,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_SectorInfo_count_U"
+            }
+          ]
+        },
+        {
+          "name": "index",
+          "min": 1,
+          "max": 16,
+          "scale": 1,
+          "offset": 1,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_SectorInfo_index_U"
+            }
+          ]
+        },
+        {
+          "name": "lap",
+          "min": 0,
+          "max": 127,
+          "scale": 1,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_SectorInfo_lap_U"
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "type": "SectorStatus",
+          "unit": "enum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_SectorInfo_status_enum"
+            }
+          ]
+        },
+        {
+          "name": "time",
+          "min": 0,
+          "max": 511,
+          "scale": 0.001,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_SectorInfo_time_s"
+            }
+          ]
+        },
+        {
+          "name": "best_time",
+          "min": 0,
+          "max": 511,
+          "scale": 0.001,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_SectorInfo_bestTime_s"
+            }
           ]
         }
       ]
