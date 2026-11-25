@@ -712,7 +712,72 @@
       ]
     },
     {
-      "name": "MotorReadings",
+      "name": "EcuTorqueRequested",
+      "priority": "monitoring",
+      "sender": "Ecu",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 50
+        }
+      ],
+      "signals": [
+        {
+          "name": "torque_fl",
+          "min": -64,
+          "max": 63.96875,
+          "scale": 0.03125,
+          "unit": "Nm",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_WheelFL_torqueRequested_Nm"
+            }
+          ]
+        },
+        {
+          "name": "torque_fr",
+          "min": -64,
+          "max": 63.96875,
+          "scale": 0.03125,
+          "unit": "Nm",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_WheelFR_torqueRequested_Nm"
+            }
+          ]
+        },
+        {
+          "name": "torque_rl",
+          "min": -64,
+          "max": 63.96875,
+          "scale": 0.03125,
+          "unit": "Nm",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_WheelRL_torqueRequested_Nm"
+            }
+          ]
+        },
+        {
+          "name": "torque_rr",
+          "min": -64,
+          "max": 63.96875,
+          "scale": 0.03125,
+          "unit": "Nm",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_WheelRR_torqueRequested_Nm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MotorTorqueReadings",
       "priority": "monitoring",
       "sender": "Ecu",
       "attributes": [
@@ -771,6 +836,71 @@
             {
               "name": "StandardName",
               "value": "Powertrain_WheelRR_torque_Nm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MotorSpeed",
+      "priority": "monitoring",
+      "sender": "Ecu",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 50
+        }
+      ],
+      "signals": [
+        {
+          "name": "speed_fl",
+          "min": -32768,
+          "max": 32767,
+          "scale": 1,
+          "unit": "rpm",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_WheelFL_speed_rpm"
+            }
+          ]
+        },
+        {
+          "name": "speed_fr",
+          "min": -32768,
+          "max": 32767,
+          "scale": 1,
+          "unit": "rpm",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_WheelFR_speed_rpm"
+            }
+          ]
+        },
+        {
+          "name": "speed_rl",
+          "min": -32768,
+          "max": 32767,
+          "scale": 1,
+          "unit": "rpm",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_WheelRL_speed_rpm"
+            }
+          ]
+        },
+        {
+          "name": "speed_rr",
+          "min": -32768,
+          "max": 32767,
+          "scale": 1,
+          "unit": "rpm",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Powertrain_WheelRR_speed_rpm"
             }
           ]
         }
@@ -928,6 +1058,195 @@
             {
               "name": "StandardName",
               "value": "Powertrain_InverterTelemetry_inverter4Status_enum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EcuFeedbacks",
+      "priority": "monitoring",
+      "sender": "Ecu",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "feedback1",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuFeedbacks_feedback1_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback2",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuFeedbacks_feedback2_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback3",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuFeedbacks_feedback3_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback4",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuFeedbacks_feedback4_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback5",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuFeedbacks_feedback5_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback6",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuFeedbacks_feedback6_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback7",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuFeedbacks_feedback7_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback8",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuFeedbacks_feedback8_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback9",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuFeedbacks_feedback9_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback10",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuFeedbacks_feedback10_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback11",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuFeedbacks_feedback11_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback12",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuFeedbacks_feedback12_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback13",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuFeedbacks_feedback13_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback14",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuFeedbacks_feedback14_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback15",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuFeedbacks_feedback15_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback16",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_EcuFeedbacks_feedback16_bool"
             }
           ]
         }

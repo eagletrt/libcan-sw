@@ -271,7 +271,7 @@
       ]
     },
     {
-      "name": "PowerSupply",
+      "name": "PipoPowerSupply",
       "priority": "monitoring",
       "sender": "Pipo",
       "attributes": [
@@ -282,7 +282,7 @@
       ],
       "signals": [
         {
-          "name": "voltage",
+          "name": "voltage_in_corvi",
           "min": 0,
           "max": 27,
           "scale": 0.03,
@@ -290,15 +290,54 @@
           "attributes": [
             {
               "name": "StandardName",
-              "value": "LowVoltage_PowerSupply_voltage_V"
+              "value": "LowVoltage_PowerSupply_voltageInCorvi_V"
+            }
+          ]
+        },
+        {
+          "name": "voltage_in_lvac",
+          "min": 0,
+          "max": 27,
+          "scale": 0.03,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "LowVoltage_PowerSupply_voltageInLvac_V"
+            }
+          ]
+        },
+        {
+          "name": "voltage_out_hp",
+          "min": 0,
+          "max": 27,
+          "scale": 0.03,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "LowVoltage_PowerSupply_voltageOutHP_V"
+            }
+          ]
+        },
+        {
+          "name": "voltage_out_lp",
+          "min": 0,
+          "max": 27,
+          "scale": 0.03,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "LowVoltage_PowerSupply_voltageOutLP_V"
             }
           ]
         },
         {
           "name": "current",
           "min": 0,
-          "max": 100,
-          "scale": 0.001,
+          "max": 50,
+          "scale": 0.1,
           "unit": "A",
           "attributes": [
             {
@@ -310,26 +349,13 @@
         {
           "name": "power",
           "min": 0,
-          "max": 2700,
-          "scale": 0.01,
+          "max": 1000,
+          "scale": 0.1,
           "unit": "W",
           "attributes": [
             {
               "name": "StandardName",
               "value": "LowVoltage_PowerSupply_power_W"
-            }
-          ]
-        },
-        {
-          "name": "voltage_out",
-          "min": 0,
-          "max": 27,
-          "scale": 0.03,
-          "unit": "V",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_PipoVoltage_lowPower_V"
             }
           ]
         }
@@ -642,6 +668,173 @@
             {
               "name": "StandardName",
               "value": "ShutDown_Tsms_voltage_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PipoFuses",
+      "priority": "monitoring",
+      "sender": "Pipo",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "fuse_tlm",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoFuses_fuseTlm_bool"
+            }
+          ]
+        },
+        {
+          "name": "fuse_powertrain",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoFuses_fusePowertrain_bool"
+            }
+          ]
+        },
+        {
+          "name": "fuse_lights",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoFuses_fuseLights_bool"
+            }
+          ]
+        },
+        {
+          "name": "fuse_driver",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoFuses_fuseDriver_bool"
+            }
+          ]
+        },
+        {
+          "name": "fuse_shutdown",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoFuses_fuseShutdown_bool"
+            }
+          ]
+        },
+        {
+          "name": "fuse_spare1",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoFuses_fuseSpare1_bool"
+            }
+          ]
+        },
+        {
+          "name": "fuse_spare2",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoFuses_fuseSpare2_bool"
+            }
+          ]
+        },
+        {
+          "name": "fuse_cooling_right",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoFuses_fuseCoolingRight_bool"
+            }
+          ]
+        },
+        {
+          "name": "fuse_cooling_left",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoFuses_fuseCoolingLeft_bool"
+            }
+          ]
+        },
+        {
+          "name": "fuse_spare3",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoFuses_fuseSpare3_bool"
+            }
+          ]
+        },
+        {
+          "name": "fuse_vision",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoFuses_fuseVision_bool"
+            }
+          ]
+        },
+        {
+          "name": "fuse_pc_as",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoFuses_fusePcAs_bool"
+            }
+          ]
+        },
+        {
+          "name": "fuse_steering",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoFuses_fuseSteering_bool"
+            }
+          ]
+        },
+        {
+          "name": "fuse_ebs",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_PipoFuses_fuseEbs_bool"
             }
           ]
         }
