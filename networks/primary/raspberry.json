@@ -396,59 +396,13 @@
       ]
     },
     {
-      "name": "CurrentLap",
-      "priority": "monitoring",
-      "sender": "Raspberry",
-      "attributes": [
-        {
-          "name": "GenMsgCycleTime",
-          "value": 200
-        }
-      ],
-      "signals": [
-        {
-          "name": "number",
-          "min": 0,
-          "max": 127,
-          "scale": 1,
-          "unit": "U",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "TrackSession_CurrentLap_number_U"
-            }
-          ],
-          "receivers": [
-            "SteeringWheel"
-          ]
-        },
-        {
-          "name": "delta_best_lap",
-          "min": -128,
-          "offset": -128,
-          "max": 127,
-          "scale": 0.001,
-          "unit": "s",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "TrackSession_CurrentLap_deltaBestLap_s"
-            }
-          ],
-          "receivers": [
-            "SteeringWheel"
-          ]
-        }
-      ]
-    },
-    {
       "name": "SectorInfo",
       "priority": "monitoring",
       "sender": "Raspberry",
       "attributes": [
         {
           "name": "GenMsgCycleTime",
-          "value": 500
+          "value": 200
         }
       ],
       "signals": [
@@ -518,15 +472,16 @@
           ]
         },
         {
-          "name": "best_time",
-          "min": 0,
-          "max": 511,
+          "name": "delta_best_lap",
+          "min": -128,
+          "offset": -128,
+          "max": 127,
           "scale": 0.001,
           "unit": "s",
           "attributes": [
             {
               "name": "StandardName",
-              "value": "TrackSession_SectorInfo_bestTime_s"
+              "value": "TrackSession_CurrentLap_deltaBestLap_s"
             }
           ]
         }
