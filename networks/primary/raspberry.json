@@ -31,13 +31,13 @@
       "type": "enum",
       "items": [
         {
-          "name": "NONE"
-        },
-        {
           "name": "INVALID"
         },
         {
-          "name": "DONE"
+          "name": "SLOW"
+        },
+        {
+          "name": "FAST"
         },
         {
           "name": "BEST"
@@ -402,7 +402,7 @@
       "attributes": [
         {
           "name": "GenMsgCycleTime",
-          "value": 1000
+          "value": 200
         }
       ],
       "signals": [
@@ -442,55 +442,13 @@
       ]
     },
     {
-      "name": "BestLap",
-      "priority": "monitoring",
-      "sender": "Raspberry",
-      "attributes": [
-        {
-          "name": "GenMsgCycleTime",
-          "value": 1000
-        }
-      ],
-      "signals": [
-        {
-          "name": "number",
-          "min": 0,
-          "max": 127,
-          "scale": 1,
-          "unit": "U",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "TrackSession_BestLap_number_U"
-            }
-          ]
-        },
-        {
-          "name": "time",
-          "min": 0,
-          "max": 511,
-          "scale": 0.001,
-          "unit": "s",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "TrackSession_BestLap_time_s"
-            }
-          ],
-          "receivers": [
-            "SteeringWheel"
-          ]
-        }
-      ]
-    },
-    {
       "name": "SectorInfo",
       "priority": "monitoring",
       "sender": "Raspberry",
       "attributes": [
         {
           "name": "GenMsgCycleTime",
-          "value": 200
+          "value": 500
         }
       ],
       "signals": [
@@ -575,33 +533,7 @@
       ]
     },
     {
-      "name": "LastLap",
-      "priority": "monitoring",
-      "sender": "Raspberry",
-      "attributes": [
-        {
-          "name": "GenMsgCycleTime",
-          "value": 1000
-        }
-      ],
-      "signals": [
-        {
-          "name": "time",
-          "min": 0,
-          "max": 511,
-          "scale": 0.001,
-          "unit": "s",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "TrackSession_LastLap_time_s"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Laps",
+      "name": "TotalLaps",
       "priority": "monitoring",
       "sender": "Raspberry",
       "attributes": [
