@@ -17,7 +17,7 @@
           "name": "IDLE"
         },
         {
-          "name": "ERROR"
+          "name": "FATAL"
         },
         {
           "name": "FLASH"
@@ -117,7 +117,7 @@
       ],
       "signals": [
         {
-          "name": "buildTime",
+          "name": "build_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -131,7 +131,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -227,7 +227,7 @@
       ],
       "signals": [
         {
-          "name": "generationTime",
+          "name": "generation_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -241,7 +241,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -265,6 +265,384 @@
             {
               "name": "StandardName",
               "value": "Kraken_LvacVersionLibcan_dirty_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LvacFeedbacks",
+      "priority": "monitoring",
+      "sender": "Lvac",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "feedback1",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacFeedbacks_feedback1_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback2",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacFeedbacks_feedback2_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback3",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacFeedbacks_feedback3_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback4",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacFeedbacks_feedback4_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback5",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacFeedbacks_feedback5_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback6",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacFeedbacks_feedback6_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback7",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacFeedbacks_feedback7_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback8",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacFeedbacks_feedback8_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback9",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacFeedbacks_feedback9_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback10",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacFeedbacks_feedback10_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback11",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacFeedbacks_feedback11_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback12",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacFeedbacks_feedback12_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback13",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacFeedbacks_feedback13_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback14",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacFeedbacks_feedback14_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback15",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacFeedbacks_feedback15_bool"
+            }
+          ]
+        },
+        {
+          "name": "feedback16",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacFeedbacks_feedback16_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LvacErrors",
+      "priority": "safety_critical",
+      "sender": "Lvac",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "error1",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacErrors_error1_bool"
+            }
+          ]
+        },
+        {
+          "name": "error2",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacErrors_error2_bool"
+            }
+          ]
+        },
+        {
+          "name": "error3",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacErrors_error3_bool"
+            }
+          ]
+        },
+        {
+          "name": "error4",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacErrors_error4_bool"
+            }
+          ]
+        },
+        {
+          "name": "error5",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacErrors_error5_bool"
+            }
+          ]
+        },
+        {
+          "name": "error6",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacErrors_error6_bool"
+            }
+          ]
+        },
+        {
+          "name": "error7",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacErrors_error7_bool"
+            }
+          ]
+        },
+        {
+          "name": "error8",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacErrors_error8_bool"
+            }
+          ]
+        },
+        {
+          "name": "error9",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacErrors_error9_bool"
+            }
+          ]
+        },
+        {
+          "name": "error10",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacErrors_error10_bool"
+            }
+          ]
+        },
+        {
+          "name": "error11",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacErrors_error11_bool"
+            }
+          ]
+        },
+        {
+          "name": "error12",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacErrors_error12_bool"
+            }
+          ]
+        },
+        {
+          "name": "error13",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacErrors_error13_bool"
+            }
+          ]
+        },
+        {
+          "name": "error14",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacErrors_error14_bool"
+            }
+          ]
+        },
+        {
+          "name": "error15",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacErrors_error15_bool"
+            }
+          ]
+        },
+        {
+          "name": "error16",
+          "type": "bool",
+          "unit": "bool",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_LvacErrors_error16_bool"
             }
           ]
         }

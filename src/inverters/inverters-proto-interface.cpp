@@ -1,59 +1,59 @@
 #include "inverters/inverters-proto-interface.hpp"
 
-void inverters_proto_interface_serialize_from_id(CanInvertersMessageFrameId id, inverters::Pack *pack, union CanInvertersMessages *messages) {
+void inverters_proto_interface_serialize_from_id(CanInvertersMessageFrameId id, inverters::Pack *pack, union CanInvertersMessage *messages) {
     switch (id) {
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSERROR: {
             inverters::inverters_ephoruserror *proto_msg = pack->add_ephoruserror();
-            proto_msg->set_controldisabled((inverters::inverters_ephoruserror_controldisabled)messages->ephoruserror.controldisabled);
-            proto_msg->set_lvsupply((inverters::inverters_ephoruserror_lvsupply)messages->ephoruserror.lvsupply);
-            proto_msg->set_inverter12dcundervoltage((inverters::inverters_ephoruserror_inverter12dcundervoltage)messages->ephoruserror.inverter12dcundervoltage);
-            proto_msg->set_inverter34dcundervoltage((inverters::inverters_ephoruserror_inverter34dcundervoltage)messages->ephoruserror.inverter34dcundervoltage);
-            proto_msg->set_inverter12dcovervoltage((inverters::inverters_ephoruserror_inverter12dcovervoltage)messages->ephoruserror.inverter12dcovervoltage);
-            proto_msg->set_inverter34dcovervoltage((inverters::inverters_ephoruserror_inverter34dcovervoltage)messages->ephoruserror.inverter34dcovervoltage);
-            proto_msg->set_inverter1timeoutcomm((inverters::inverters_ephoruserror_inverter1timeoutcomm)messages->ephoruserror.inverter1timeoutcomm);
-            proto_msg->set_inverter2timeoutcomm((inverters::inverters_ephoruserror_inverter2timeoutcomm)messages->ephoruserror.inverter2timeoutcomm);
-            proto_msg->set_inverter3timeoutcomm((inverters::inverters_ephoruserror_inverter3timeoutcomm)messages->ephoruserror.inverter3timeoutcomm);
-            proto_msg->set_inverter4timeoutcomm((inverters::inverters_ephoruserror_inverter4timeoutcomm)messages->ephoruserror.inverter4timeoutcomm);
-            proto_msg->set_inverter1disableunderload((inverters::inverters_ephoruserror_inverter1disableunderload)messages->ephoruserror.inverter1disableunderload);
-            proto_msg->set_inverter2disableunderload((inverters::inverters_ephoruserror_inverter2disableunderload)messages->ephoruserror.inverter2disableunderload);
-            proto_msg->set_inverter3disableunderload((inverters::inverters_ephoruserror_inverter3disableunderload)messages->ephoruserror.inverter3disableunderload);
-            proto_msg->set_inverter4disableunderload((inverters::inverters_ephoruserror_inverter4disableunderload)messages->ephoruserror.inverter4disableunderload);
-            proto_msg->set_inverter1positionsensor((inverters::inverters_ephoruserror_inverter1positionsensor)messages->ephoruserror.inverter1positionsensor);
-            proto_msg->set_inverter2positionsensor((inverters::inverters_ephoruserror_inverter2positionsensor)messages->ephoruserror.inverter2positionsensor);
-            proto_msg->set_inverter3positionsensor((inverters::inverters_ephoruserror_inverter3positionsensor)messages->ephoruserror.inverter3positionsensor);
-            proto_msg->set_inverter4positionsensor((inverters::inverters_ephoruserror_inverter4positionsensor)messages->ephoruserror.inverter4positionsensor);
-            proto_msg->set_inverter1motortemperature((inverters::inverters_ephoruserror_inverter1motortemperature)messages->ephoruserror.inverter1motortemperature);
-            proto_msg->set_inverter2motortemperature((inverters::inverters_ephoruserror_inverter2motortemperature)messages->ephoruserror.inverter2motortemperature);
-            proto_msg->set_inverter3motortemperature((inverters::inverters_ephoruserror_inverter3motortemperature)messages->ephoruserror.inverter3motortemperature);
-            proto_msg->set_inverter4motortemperature((inverters::inverters_ephoruserror_inverter4motortemperature)messages->ephoruserror.inverter4motortemperature);
-            proto_msg->set_inverter1overtemperature((inverters::inverters_ephoruserror_inverter1overtemperature)messages->ephoruserror.inverter1overtemperature);
-            proto_msg->set_inverter2overtemperature((inverters::inverters_ephoruserror_inverter2overtemperature)messages->ephoruserror.inverter2overtemperature);
-            proto_msg->set_inverter3overtemperature((inverters::inverters_ephoruserror_inverter3overtemperature)messages->ephoruserror.inverter3overtemperature);
-            proto_msg->set_inverter4overtemperature((inverters::inverters_ephoruserror_inverter4overtemperature)messages->ephoruserror.inverter4overtemperature);
-            proto_msg->set_inverter1overspeed((inverters::inverters_ephoruserror_inverter1overspeed)messages->ephoruserror.inverter1overspeed);
-            proto_msg->set_inverter2overspeed((inverters::inverters_ephoruserror_inverter2overspeed)messages->ephoruserror.inverter2overspeed);
-            proto_msg->set_inverter3overspeed((inverters::inverters_ephoruserror_inverter3overspeed)messages->ephoruserror.inverter3overspeed);
-            proto_msg->set_inverter4overspeed((inverters::inverters_ephoruserror_inverter4overspeed)messages->ephoruserror.inverter4overspeed);
-            proto_msg->set_inverter1controlerror((inverters::inverters_ephoruserror_inverter1controlerror)messages->ephoruserror.inverter1controlerror);
-            proto_msg->set_inverter2controlerror((inverters::inverters_ephoruserror_inverter2controlerror)messages->ephoruserror.inverter2controlerror);
-            proto_msg->set_inverter3controlerror((inverters::inverters_ephoruserror_inverter3controlerror)messages->ephoruserror.inverter3controlerror);
-            proto_msg->set_inverter4controlerror((inverters::inverters_ephoruserror_inverter4controlerror)messages->ephoruserror.inverter4controlerror);
-            proto_msg->set_inverter1overcurrent((inverters::inverters_ephoruserror_inverter1overcurrent)messages->ephoruserror.inverter1overcurrent);
-            proto_msg->set_inverter2overcurrent((inverters::inverters_ephoruserror_inverter2overcurrent)messages->ephoruserror.inverter2overcurrent);
-            proto_msg->set_inverter3overcurrent((inverters::inverters_ephoruserror_inverter3overcurrent)messages->ephoruserror.inverter3overcurrent);
-            proto_msg->set_inverter4overcurrent((inverters::inverters_ephoruserror_inverter4overcurrent)messages->ephoruserror.inverter4overcurrent);
-            proto_msg->set_inverter1shortcircuit((inverters::inverters_ephoruserror_inverter1shortcircuit)messages->ephoruserror.inverter1shortcircuit);
-            proto_msg->set_inverter2shortcircuit((inverters::inverters_ephoruserror_inverter2shortcircuit)messages->ephoruserror.inverter2shortcircuit);
-            proto_msg->set_inverter3shortcircuit((inverters::inverters_ephoruserror_inverter3shortcircuit)messages->ephoruserror.inverter3shortcircuit);
-            proto_msg->set_inverter4shortcircuit((inverters::inverters_ephoruserror_inverter4shortcircuit)messages->ephoruserror.inverter4shortcircuit);
-            proto_msg->set_inverter1sumphasecurrents((inverters::inverters_ephoruserror_inverter1sumphasecurrents)messages->ephoruserror.inverter1sumphasecurrents);
-            proto_msg->set_inverter2sumphasecurrents((inverters::inverters_ephoruserror_inverter2sumphasecurrents)messages->ephoruserror.inverter2sumphasecurrents);
-            proto_msg->set_inverter3sumphasecurrents((inverters::inverters_ephoruserror_inverter3sumphasecurrents)messages->ephoruserror.inverter3sumphasecurrents);
-            proto_msg->set_inverter4sumphasecurrents((inverters::inverters_ephoruserror_inverter4sumphasecurrents)messages->ephoruserror.inverter4sumphasecurrents);
-            proto_msg->set_inverter1internalfault((inverters::inverters_ephoruserror_inverter1internalfault)messages->ephoruserror.inverter1internalfault);
-            proto_msg->set_inverter2internalfault((inverters::inverters_ephoruserror_inverter2internalfault)messages->ephoruserror.inverter2internalfault);
-            proto_msg->set_inverter3internalfault((inverters::inverters_ephoruserror_inverter3internalfault)messages->ephoruserror.inverter3internalfault);
-            proto_msg->set_inverter4internalfault((inverters::inverters_ephoruserror_inverter4internalfault)messages->ephoruserror.inverter4internalfault);
+            proto_msg->set_control_disabled((inverters::inverters_ephoruserror_control_disabled)messages->ephoruserror.control_disabled);
+            proto_msg->set_lv_supply((inverters::inverters_ephoruserror_lv_supply)messages->ephoruserror.lv_supply);
+            proto_msg->set_inverter12_dc_undervoltage((inverters::inverters_ephoruserror_inverter12_dc_undervoltage)messages->ephoruserror.inverter12_dc_undervoltage);
+            proto_msg->set_inverter34_dc_undervoltage((inverters::inverters_ephoruserror_inverter34_dc_undervoltage)messages->ephoruserror.inverter34_dc_undervoltage);
+            proto_msg->set_inverter12_dc_overvoltage((inverters::inverters_ephoruserror_inverter12_dc_overvoltage)messages->ephoruserror.inverter12_dc_overvoltage);
+            proto_msg->set_inverter34_dc_overvoltage((inverters::inverters_ephoruserror_inverter34_dc_overvoltage)messages->ephoruserror.inverter34_dc_overvoltage);
+            proto_msg->set_inverter1_timeout_comm((inverters::inverters_ephoruserror_inverter1_timeout_comm)messages->ephoruserror.inverter1_timeout_comm);
+            proto_msg->set_inverter2_timeout_comm((inverters::inverters_ephoruserror_inverter2_timeout_comm)messages->ephoruserror.inverter2_timeout_comm);
+            proto_msg->set_inverter3_timeout_comm((inverters::inverters_ephoruserror_inverter3_timeout_comm)messages->ephoruserror.inverter3_timeout_comm);
+            proto_msg->set_inverter4_timeout_comm((inverters::inverters_ephoruserror_inverter4_timeout_comm)messages->ephoruserror.inverter4_timeout_comm);
+            proto_msg->set_inverter1_disable_under_load((inverters::inverters_ephoruserror_inverter1_disable_under_load)messages->ephoruserror.inverter1_disable_under_load);
+            proto_msg->set_inverter2_disable_under_load((inverters::inverters_ephoruserror_inverter2_disable_under_load)messages->ephoruserror.inverter2_disable_under_load);
+            proto_msg->set_inverter3_disable_under_load((inverters::inverters_ephoruserror_inverter3_disable_under_load)messages->ephoruserror.inverter3_disable_under_load);
+            proto_msg->set_inverter4_disable_under_load((inverters::inverters_ephoruserror_inverter4_disable_under_load)messages->ephoruserror.inverter4_disable_under_load);
+            proto_msg->set_inverter1_position_sensor((inverters::inverters_ephoruserror_inverter1_position_sensor)messages->ephoruserror.inverter1_position_sensor);
+            proto_msg->set_inverter2_position_sensor((inverters::inverters_ephoruserror_inverter2_position_sensor)messages->ephoruserror.inverter2_position_sensor);
+            proto_msg->set_inverter3_position_sensor((inverters::inverters_ephoruserror_inverter3_position_sensor)messages->ephoruserror.inverter3_position_sensor);
+            proto_msg->set_inverter4_position_sensor((inverters::inverters_ephoruserror_inverter4_position_sensor)messages->ephoruserror.inverter4_position_sensor);
+            proto_msg->set_inverter1_motortemperature((inverters::inverters_ephoruserror_inverter1_motortemperature)messages->ephoruserror.inverter1_motortemperature);
+            proto_msg->set_inverter2_motortemperature((inverters::inverters_ephoruserror_inverter2_motortemperature)messages->ephoruserror.inverter2_motortemperature);
+            proto_msg->set_inverter3_motortemperature((inverters::inverters_ephoruserror_inverter3_motortemperature)messages->ephoruserror.inverter3_motortemperature);
+            proto_msg->set_inverter4_motortemperature((inverters::inverters_ephoruserror_inverter4_motortemperature)messages->ephoruserror.inverter4_motortemperature);
+            proto_msg->set_inverter1_overtemperature((inverters::inverters_ephoruserror_inverter1_overtemperature)messages->ephoruserror.inverter1_overtemperature);
+            proto_msg->set_inverter2_overtemperature((inverters::inverters_ephoruserror_inverter2_overtemperature)messages->ephoruserror.inverter2_overtemperature);
+            proto_msg->set_inverter3_overtemperature((inverters::inverters_ephoruserror_inverter3_overtemperature)messages->ephoruserror.inverter3_overtemperature);
+            proto_msg->set_inverter4_overtemperature((inverters::inverters_ephoruserror_inverter4_overtemperature)messages->ephoruserror.inverter4_overtemperature);
+            proto_msg->set_inverter1_overspeed((inverters::inverters_ephoruserror_inverter1_overspeed)messages->ephoruserror.inverter1_overspeed);
+            proto_msg->set_inverter2_overspeed((inverters::inverters_ephoruserror_inverter2_overspeed)messages->ephoruserror.inverter2_overspeed);
+            proto_msg->set_inverter3_overspeed((inverters::inverters_ephoruserror_inverter3_overspeed)messages->ephoruserror.inverter3_overspeed);
+            proto_msg->set_inverter4_overspeed((inverters::inverters_ephoruserror_inverter4_overspeed)messages->ephoruserror.inverter4_overspeed);
+            proto_msg->set_inverter1_control_error((inverters::inverters_ephoruserror_inverter1_control_error)messages->ephoruserror.inverter1_control_error);
+            proto_msg->set_inverter2_control_error((inverters::inverters_ephoruserror_inverter2_control_error)messages->ephoruserror.inverter2_control_error);
+            proto_msg->set_inverter3_control_error((inverters::inverters_ephoruserror_inverter3_control_error)messages->ephoruserror.inverter3_control_error);
+            proto_msg->set_inverter4_control_error((inverters::inverters_ephoruserror_inverter4_control_error)messages->ephoruserror.inverter4_control_error);
+            proto_msg->set_inverter1_overcurrent((inverters::inverters_ephoruserror_inverter1_overcurrent)messages->ephoruserror.inverter1_overcurrent);
+            proto_msg->set_inverter2_overcurrent((inverters::inverters_ephoruserror_inverter2_overcurrent)messages->ephoruserror.inverter2_overcurrent);
+            proto_msg->set_inverter3_overcurrent((inverters::inverters_ephoruserror_inverter3_overcurrent)messages->ephoruserror.inverter3_overcurrent);
+            proto_msg->set_inverter4_overcurrent((inverters::inverters_ephoruserror_inverter4_overcurrent)messages->ephoruserror.inverter4_overcurrent);
+            proto_msg->set_inverter1_short_circuit((inverters::inverters_ephoruserror_inverter1_short_circuit)messages->ephoruserror.inverter1_short_circuit);
+            proto_msg->set_inverter2_short_circuit((inverters::inverters_ephoruserror_inverter2_short_circuit)messages->ephoruserror.inverter2_short_circuit);
+            proto_msg->set_inverter3_short_circuit((inverters::inverters_ephoruserror_inverter3_short_circuit)messages->ephoruserror.inverter3_short_circuit);
+            proto_msg->set_inverter4_short_circuit((inverters::inverters_ephoruserror_inverter4_short_circuit)messages->ephoruserror.inverter4_short_circuit);
+            proto_msg->set_inverter1_sum_phase_currents((inverters::inverters_ephoruserror_inverter1_sum_phase_currents)messages->ephoruserror.inverter1_sum_phase_currents);
+            proto_msg->set_inverter2_sum_phase_currents((inverters::inverters_ephoruserror_inverter2_sum_phase_currents)messages->ephoruserror.inverter2_sum_phase_currents);
+            proto_msg->set_inverter3_sum_phase_currents((inverters::inverters_ephoruserror_inverter3_sum_phase_currents)messages->ephoruserror.inverter3_sum_phase_currents);
+            proto_msg->set_inverter4_sum_phase_currents((inverters::inverters_ephoruserror_inverter4_sum_phase_currents)messages->ephoruserror.inverter4_sum_phase_currents);
+            proto_msg->set_inverter1_internal_fault((inverters::inverters_ephoruserror_inverter1_internal_fault)messages->ephoruserror.inverter1_internal_fault);
+            proto_msg->set_inverter2_internal_fault((inverters::inverters_ephoruserror_inverter2_internal_fault)messages->ephoruserror.inverter2_internal_fault);
+            proto_msg->set_inverter3_internal_fault((inverters::inverters_ephoruserror_inverter3_internal_fault)messages->ephoruserror.inverter3_internal_fault);
+            proto_msg->set_inverter4_internal_fault((inverters::inverters_ephoruserror_inverter4_internal_fault)messages->ephoruserror.inverter4_internal_fault);
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->ephoruserror.timestamp);
@@ -62,11 +62,11 @@ void inverters_proto_interface_serialize_from_id(CanInvertersMessageFrameId id, 
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYB: {
             inverters::inverters_ephorusinverter4telemetryb *proto_msg = pack->add_ephorusinverter4telemetryb();
-            proto_msg->set_idsetpoint(messages->ephorusinverter4telemetryb.idsetpoint);
-            proto_msg->set_idactual(messages->ephorusinverter4telemetryb.idactual);
-            proto_msg->set_iqsetpoint(messages->ephorusinverter4telemetryb.iqsetpoint);
-            proto_msg->set_iqactual(messages->ephorusinverter4telemetryb.iqactual);
-            proto_msg->set_speedactual(messages->ephorusinverter4telemetryb.speedactual);
+            proto_msg->set_id_setpoint(messages->ephorusinverter4telemetryb.id_setpoint);
+            proto_msg->set_id_actual(messages->ephorusinverter4telemetryb.id_actual);
+            proto_msg->set_iq_setpoint(messages->ephorusinverter4telemetryb.iq_setpoint);
+            proto_msg->set_iq_actual(messages->ephorusinverter4telemetryb.iq_actual);
+            proto_msg->set_speed_actual(messages->ephorusinverter4telemetryb.speed_actual);
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->ephorusinverter4telemetryb.timestamp);
@@ -75,11 +75,11 @@ void inverters_proto_interface_serialize_from_id(CanInvertersMessageFrameId id, 
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3TELEMETRYB: {
             inverters::inverters_ephorusinverter3telemetryb *proto_msg = pack->add_ephorusinverter3telemetryb();
-            proto_msg->set_idsetpoint(messages->ephorusinverter3telemetryb.idsetpoint);
-            proto_msg->set_idactual(messages->ephorusinverter3telemetryb.idactual);
-            proto_msg->set_iqsetpoint(messages->ephorusinverter3telemetryb.iqsetpoint);
-            proto_msg->set_iqactual(messages->ephorusinverter3telemetryb.iqactual);
-            proto_msg->set_speedactual(messages->ephorusinverter3telemetryb.speedactual);
+            proto_msg->set_id_setpoint(messages->ephorusinverter3telemetryb.id_setpoint);
+            proto_msg->set_id_actual(messages->ephorusinverter3telemetryb.id_actual);
+            proto_msg->set_iq_setpoint(messages->ephorusinverter3telemetryb.iq_setpoint);
+            proto_msg->set_iq_actual(messages->ephorusinverter3telemetryb.iq_actual);
+            proto_msg->set_speed_actual(messages->ephorusinverter3telemetryb.speed_actual);
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->ephorusinverter3telemetryb.timestamp);
@@ -88,11 +88,11 @@ void inverters_proto_interface_serialize_from_id(CanInvertersMessageFrameId id, 
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2TELEMETRYB: {
             inverters::inverters_ephorusinverter2telemetryb *proto_msg = pack->add_ephorusinverter2telemetryb();
-            proto_msg->set_idsetpoint(messages->ephorusinverter2telemetryb.idsetpoint);
-            proto_msg->set_idactual(messages->ephorusinverter2telemetryb.idactual);
-            proto_msg->set_iqsetpoint(messages->ephorusinverter2telemetryb.iqsetpoint);
-            proto_msg->set_iqactual(messages->ephorusinverter2telemetryb.iqactual);
-            proto_msg->set_speedactual(messages->ephorusinverter2telemetryb.speedactual);
+            proto_msg->set_id_setpoint(messages->ephorusinverter2telemetryb.id_setpoint);
+            proto_msg->set_id_actual(messages->ephorusinverter2telemetryb.id_actual);
+            proto_msg->set_iq_setpoint(messages->ephorusinverter2telemetryb.iq_setpoint);
+            proto_msg->set_iq_actual(messages->ephorusinverter2telemetryb.iq_actual);
+            proto_msg->set_speed_actual(messages->ephorusinverter2telemetryb.speed_actual);
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->ephorusinverter2telemetryb.timestamp);
@@ -101,14 +101,14 @@ void inverters_proto_interface_serialize_from_id(CanInvertersMessageFrameId id, 
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYA: {
             inverters::inverters_ephorusinverter4telemetrya *proto_msg = pack->add_ephorusinverter4telemetrya();
-            proto_msg->set_inverterstate((inverters::inverters_ephorusinverter4telemetrya_inverterstate)messages->ephorusinverter4telemetrya.inverterstate);
-            proto_msg->set_inverterready((inverters::inverters_ephorusinverter4telemetrya_inverterready)messages->ephorusinverter4telemetrya.inverterready);
-            proto_msg->set_deratingindication((inverters::inverters_ephorusinverter4telemetrya_deratingindication)messages->ephorusinverter4telemetrya.deratingindication);
-            proto_msg->set_deratingcurrent(messages->ephorusinverter4telemetrya.deratingcurrent);
-            proto_msg->set_torqueactual(messages->ephorusinverter4telemetrya.torqueactual);
-            proto_msg->set_torquesetpoint(messages->ephorusinverter4telemetrya.torquesetpoint);
-            proto_msg->set_temperaturemotor(messages->ephorusinverter4telemetrya.temperaturemotor);
-            proto_msg->set_temperaturepowerswitches(messages->ephorusinverter4telemetrya.temperaturepowerswitches);
+            proto_msg->set_inverter_state((inverters::inverters_ephorusinverter4telemetrya_inverter_state)messages->ephorusinverter4telemetrya.inverter_state);
+            proto_msg->set_inverter_ready((inverters::inverters_ephorusinverter4telemetrya_inverter_ready)messages->ephorusinverter4telemetrya.inverter_ready);
+            proto_msg->set_derating_indication((inverters::inverters_ephorusinverter4telemetrya_derating_indication)messages->ephorusinverter4telemetrya.derating_indication);
+            proto_msg->set_derating_current(messages->ephorusinverter4telemetrya.derating_current);
+            proto_msg->set_torque_actual(messages->ephorusinverter4telemetrya.torque_actual);
+            proto_msg->set_torque_setpoint(messages->ephorusinverter4telemetrya.torque_setpoint);
+            proto_msg->set_temperature_motor(messages->ephorusinverter4telemetrya.temperature_motor);
+            proto_msg->set_temperature_power_switches(messages->ephorusinverter4telemetrya.temperature_power_switches);
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->ephorusinverter4telemetrya.timestamp);
@@ -117,14 +117,14 @@ void inverters_proto_interface_serialize_from_id(CanInvertersMessageFrameId id, 
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3TELEMETRYA: {
             inverters::inverters_ephorusinverter3telemetrya *proto_msg = pack->add_ephorusinverter3telemetrya();
-            proto_msg->set_inverterstate((inverters::inverters_ephorusinverter3telemetrya_inverterstate)messages->ephorusinverter3telemetrya.inverterstate);
-            proto_msg->set_inverterready((inverters::inverters_ephorusinverter3telemetrya_inverterready)messages->ephorusinverter3telemetrya.inverterready);
-            proto_msg->set_deratingindication((inverters::inverters_ephorusinverter3telemetrya_deratingindication)messages->ephorusinverter3telemetrya.deratingindication);
-            proto_msg->set_deratingcurrent(messages->ephorusinverter3telemetrya.deratingcurrent);
-            proto_msg->set_torqueactual(messages->ephorusinverter3telemetrya.torqueactual);
-            proto_msg->set_torquesetpoint(messages->ephorusinverter3telemetrya.torquesetpoint);
-            proto_msg->set_temperaturemotor(messages->ephorusinverter3telemetrya.temperaturemotor);
-            proto_msg->set_temperaturepowerswitches(messages->ephorusinverter3telemetrya.temperaturepowerswitches);
+            proto_msg->set_inverter_state((inverters::inverters_ephorusinverter3telemetrya_inverter_state)messages->ephorusinverter3telemetrya.inverter_state);
+            proto_msg->set_inverter_ready((inverters::inverters_ephorusinverter3telemetrya_inverter_ready)messages->ephorusinverter3telemetrya.inverter_ready);
+            proto_msg->set_derating_indication((inverters::inverters_ephorusinverter3telemetrya_derating_indication)messages->ephorusinverter3telemetrya.derating_indication);
+            proto_msg->set_derating_current(messages->ephorusinverter3telemetrya.derating_current);
+            proto_msg->set_torque_actual(messages->ephorusinverter3telemetrya.torque_actual);
+            proto_msg->set_torque_setpoint(messages->ephorusinverter3telemetrya.torque_setpoint);
+            proto_msg->set_temperature_motor(messages->ephorusinverter3telemetrya.temperature_motor);
+            proto_msg->set_temperature_power_switches(messages->ephorusinverter3telemetrya.temperature_power_switches);
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->ephorusinverter3telemetrya.timestamp);
@@ -133,14 +133,14 @@ void inverters_proto_interface_serialize_from_id(CanInvertersMessageFrameId id, 
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2TELEMETRYA: {
             inverters::inverters_ephorusinverter2telemetrya *proto_msg = pack->add_ephorusinverter2telemetrya();
-            proto_msg->set_inverterstate((inverters::inverters_ephorusinverter2telemetrya_inverterstate)messages->ephorusinverter2telemetrya.inverterstate);
-            proto_msg->set_inverterready((inverters::inverters_ephorusinverter2telemetrya_inverterready)messages->ephorusinverter2telemetrya.inverterready);
-            proto_msg->set_deratingindication((inverters::inverters_ephorusinverter2telemetrya_deratingindication)messages->ephorusinverter2telemetrya.deratingindication);
-            proto_msg->set_deratingcurrent(messages->ephorusinverter2telemetrya.deratingcurrent);
-            proto_msg->set_torqueactual(messages->ephorusinverter2telemetrya.torqueactual);
-            proto_msg->set_torquesetpoint(messages->ephorusinverter2telemetrya.torquesetpoint);
-            proto_msg->set_temperaturemotor(messages->ephorusinverter2telemetrya.temperaturemotor);
-            proto_msg->set_temperaturepowerswitches(messages->ephorusinverter2telemetrya.temperaturepowerswitches);
+            proto_msg->set_inverter_state((inverters::inverters_ephorusinverter2telemetrya_inverter_state)messages->ephorusinverter2telemetrya.inverter_state);
+            proto_msg->set_inverter_ready((inverters::inverters_ephorusinverter2telemetrya_inverter_ready)messages->ephorusinverter2telemetrya.inverter_ready);
+            proto_msg->set_derating_indication((inverters::inverters_ephorusinverter2telemetrya_derating_indication)messages->ephorusinverter2telemetrya.derating_indication);
+            proto_msg->set_derating_current(messages->ephorusinverter2telemetrya.derating_current);
+            proto_msg->set_torque_actual(messages->ephorusinverter2telemetrya.torque_actual);
+            proto_msg->set_torque_setpoint(messages->ephorusinverter2telemetrya.torque_setpoint);
+            proto_msg->set_temperature_motor(messages->ephorusinverter2telemetrya.temperature_motor);
+            proto_msg->set_temperature_power_switches(messages->ephorusinverter2telemetrya.temperature_power_switches);
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->ephorusinverter2telemetrya.timestamp);
@@ -149,13 +149,13 @@ void inverters_proto_interface_serialize_from_id(CanInvertersMessageFrameId id, 
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSTELEMETRY: {
             inverters::inverters_ephorustelemetry *proto_msg = pack->add_ephorustelemetry();
-            proto_msg->set_dclinkvoltage12actual(messages->ephorustelemetry.dclinkvoltage12actual);
-            proto_msg->set_dclinkvoltage34actual(messages->ephorustelemetry.dclinkvoltage34actual);
-            proto_msg->set_switchingfrequency(messages->ephorustelemetry.switchingfrequency);
-            proto_msg->set_dclinkgood12((inverters::inverters_ephorustelemetry_dclinkgood12)messages->ephorustelemetry.dclinkgood12);
-            proto_msg->set_dclinkgood34((inverters::inverters_ephorustelemetry_dclinkgood34)messages->ephorustelemetry.dclinkgood34);
-            proto_msg->set_mirrorcontrolenable((inverters::inverters_ephorustelemetry_mirrorcontrolenable)messages->ephorustelemetry.mirrorcontrolenable);
-            proto_msg->set_mirrorcontroldisable((inverters::inverters_ephorustelemetry_mirrorcontroldisable)messages->ephorustelemetry.mirrorcontroldisable);
+            proto_msg->set_dc_link_voltage12_actual(messages->ephorustelemetry.dc_link_voltage12_actual);
+            proto_msg->set_dc_link_voltage34_actual(messages->ephorustelemetry.dc_link_voltage34_actual);
+            proto_msg->set_switching_frequency(messages->ephorustelemetry.switching_frequency);
+            proto_msg->set_dc_link_good12((inverters::inverters_ephorustelemetry_dc_link_good12)messages->ephorustelemetry.dc_link_good12);
+            proto_msg->set_dc_link_good34((inverters::inverters_ephorustelemetry_dc_link_good34)messages->ephorustelemetry.dc_link_good34);
+            proto_msg->set_mirror_control_enable((inverters::inverters_ephorustelemetry_mirror_control_enable)messages->ephorustelemetry.mirror_control_enable);
+            proto_msg->set_mirror_control_disable((inverters::inverters_ephorustelemetry_mirror_control_disable)messages->ephorustelemetry.mirror_control_disable);
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->ephorustelemetry.timestamp);
@@ -164,11 +164,11 @@ void inverters_proto_interface_serialize_from_id(CanInvertersMessageFrameId id, 
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYB: {
             inverters::inverters_ephorusinverter1telemetryb *proto_msg = pack->add_ephorusinverter1telemetryb();
-            proto_msg->set_idsetpoint(messages->ephorusinverter1telemetryb.idsetpoint);
-            proto_msg->set_idactual(messages->ephorusinverter1telemetryb.idactual);
-            proto_msg->set_iqsetpoint(messages->ephorusinverter1telemetryb.iqsetpoint);
-            proto_msg->set_iqactual(messages->ephorusinverter1telemetryb.iqactual);
-            proto_msg->set_speedactual(messages->ephorusinverter1telemetryb.speedactual);
+            proto_msg->set_id_setpoint(messages->ephorusinverter1telemetryb.id_setpoint);
+            proto_msg->set_id_actual(messages->ephorusinverter1telemetryb.id_actual);
+            proto_msg->set_iq_setpoint(messages->ephorusinverter1telemetryb.iq_setpoint);
+            proto_msg->set_iq_actual(messages->ephorusinverter1telemetryb.iq_actual);
+            proto_msg->set_speed_actual(messages->ephorusinverter1telemetryb.speed_actual);
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->ephorusinverter1telemetryb.timestamp);
@@ -177,14 +177,14 @@ void inverters_proto_interface_serialize_from_id(CanInvertersMessageFrameId id, 
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYA: {
             inverters::inverters_ephorusinverter1telemetrya *proto_msg = pack->add_ephorusinverter1telemetrya();
-            proto_msg->set_inverterstate((inverters::inverters_ephorusinverter1telemetrya_inverterstate)messages->ephorusinverter1telemetrya.inverterstate);
-            proto_msg->set_inverterready((inverters::inverters_ephorusinverter1telemetrya_inverterready)messages->ephorusinverter1telemetrya.inverterready);
-            proto_msg->set_deratingindication((inverters::inverters_ephorusinverter1telemetrya_deratingindication)messages->ephorusinverter1telemetrya.deratingindication);
-            proto_msg->set_deratingcurrent(messages->ephorusinverter1telemetrya.deratingcurrent);
-            proto_msg->set_torqueactual(messages->ephorusinverter1telemetrya.torqueactual);
-            proto_msg->set_torquesetpoint(messages->ephorusinverter1telemetrya.torquesetpoint);
-            proto_msg->set_temperaturemotor(messages->ephorusinverter1telemetrya.temperaturemotor);
-            proto_msg->set_temperaturepowerswitches(messages->ephorusinverter1telemetrya.temperaturepowerswitches);
+            proto_msg->set_inverter_state((inverters::inverters_ephorusinverter1telemetrya_inverter_state)messages->ephorusinverter1telemetrya.inverter_state);
+            proto_msg->set_inverter_ready((inverters::inverters_ephorusinverter1telemetrya_inverter_ready)messages->ephorusinverter1telemetrya.inverter_ready);
+            proto_msg->set_derating_indication((inverters::inverters_ephorusinverter1telemetrya_derating_indication)messages->ephorusinverter1telemetrya.derating_indication);
+            proto_msg->set_derating_current(messages->ephorusinverter1telemetrya.derating_current);
+            proto_msg->set_torque_actual(messages->ephorusinverter1telemetrya.torque_actual);
+            proto_msg->set_torque_setpoint(messages->ephorusinverter1telemetrya.torque_setpoint);
+            proto_msg->set_temperature_motor(messages->ephorusinverter1telemetrya.temperature_motor);
+            proto_msg->set_temperature_power_switches(messages->ephorusinverter1telemetrya.temperature_power_switches);
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->ephorusinverter1telemetrya.timestamp);
@@ -193,14 +193,14 @@ void inverters_proto_interface_serialize_from_id(CanInvertersMessageFrameId id, 
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4SETPOINTS: {
             inverters::inverters_ephorusinverter4setpoints *proto_msg = pack->add_ephorusinverter4setpoints();
-            proto_msg->set_enableinverter((inverters::inverters_ephorusinverter4setpoints_enableinverter)messages->ephorusinverter4setpoints.enableinverter);
-            proto_msg->set_reseterror((inverters::inverters_ephorusinverter4setpoints_reseterror)messages->ephorusinverter4setpoints.reseterror);
-            proto_msg->set_ascallowed((inverters::inverters_ephorusinverter4setpoints_ascallowed)messages->ephorusinverter4setpoints.ascallowed);
-            proto_msg->set_currentcontrol((inverters::inverters_ephorusinverter4setpoints_currentcontrol)messages->ephorusinverter4setpoints.currentcontrol);
-            proto_msg->set_ackerr((inverters::inverters_ephorusinverter4setpoints_ackerr)messages->ephorusinverter4setpoints.ackerr);
-            proto_msg->set_speedsetpoint(messages->ephorusinverter4setpoints.speedsetpoint);
-            proto_msg->set_torquelimitpositive(messages->ephorusinverter4setpoints.torquelimitpositive);
-            proto_msg->set_torquelimitnegative(messages->ephorusinverter4setpoints.torquelimitnegative);
+            proto_msg->set_enable_inverter((inverters::inverters_ephorusinverter4setpoints_enable_inverter)messages->ephorusinverter4setpoints.enable_inverter);
+            proto_msg->set_reset_error((inverters::inverters_ephorusinverter4setpoints_reset_error)messages->ephorusinverter4setpoints.reset_error);
+            proto_msg->set_asc_allowed((inverters::inverters_ephorusinverter4setpoints_asc_allowed)messages->ephorusinverter4setpoints.asc_allowed);
+            proto_msg->set_current_control((inverters::inverters_ephorusinverter4setpoints_current_control)messages->ephorusinverter4setpoints.current_control);
+            proto_msg->set_ack_err((inverters::inverters_ephorusinverter4setpoints_ack_err)messages->ephorusinverter4setpoints.ack_err);
+            proto_msg->set_speed_setpoint(messages->ephorusinverter4setpoints.speed_setpoint);
+            proto_msg->set_torque_limit_positive(messages->ephorusinverter4setpoints.torque_limit_positive);
+            proto_msg->set_torque_limit_negative(messages->ephorusinverter4setpoints.torque_limit_negative);
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->ephorusinverter4setpoints.timestamp);
@@ -209,14 +209,14 @@ void inverters_proto_interface_serialize_from_id(CanInvertersMessageFrameId id, 
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3SETPOINTS: {
             inverters::inverters_ephorusinverter3setpoints *proto_msg = pack->add_ephorusinverter3setpoints();
-            proto_msg->set_enableinverter((inverters::inverters_ephorusinverter3setpoints_enableinverter)messages->ephorusinverter3setpoints.enableinverter);
-            proto_msg->set_reseterror((inverters::inverters_ephorusinverter3setpoints_reseterror)messages->ephorusinverter3setpoints.reseterror);
-            proto_msg->set_ascallowed((inverters::inverters_ephorusinverter3setpoints_ascallowed)messages->ephorusinverter3setpoints.ascallowed);
-            proto_msg->set_currentcontrol((inverters::inverters_ephorusinverter3setpoints_currentcontrol)messages->ephorusinverter3setpoints.currentcontrol);
-            proto_msg->set_ackerr((inverters::inverters_ephorusinverter3setpoints_ackerr)messages->ephorusinverter3setpoints.ackerr);
-            proto_msg->set_speedsetpoint(messages->ephorusinverter3setpoints.speedsetpoint);
-            proto_msg->set_torquelimitpositive(messages->ephorusinverter3setpoints.torquelimitpositive);
-            proto_msg->set_torquelimitnegative(messages->ephorusinverter3setpoints.torquelimitnegative);
+            proto_msg->set_enable_inverter((inverters::inverters_ephorusinverter3setpoints_enable_inverter)messages->ephorusinverter3setpoints.enable_inverter);
+            proto_msg->set_reset_error((inverters::inverters_ephorusinverter3setpoints_reset_error)messages->ephorusinverter3setpoints.reset_error);
+            proto_msg->set_asc_allowed((inverters::inverters_ephorusinverter3setpoints_asc_allowed)messages->ephorusinverter3setpoints.asc_allowed);
+            proto_msg->set_current_control((inverters::inverters_ephorusinverter3setpoints_current_control)messages->ephorusinverter3setpoints.current_control);
+            proto_msg->set_ack_err((inverters::inverters_ephorusinverter3setpoints_ack_err)messages->ephorusinverter3setpoints.ack_err);
+            proto_msg->set_speed_setpoint(messages->ephorusinverter3setpoints.speed_setpoint);
+            proto_msg->set_torque_limit_positive(messages->ephorusinverter3setpoints.torque_limit_positive);
+            proto_msg->set_torque_limit_negative(messages->ephorusinverter3setpoints.torque_limit_negative);
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->ephorusinverter3setpoints.timestamp);
@@ -225,14 +225,14 @@ void inverters_proto_interface_serialize_from_id(CanInvertersMessageFrameId id, 
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2SETPOINTS: {
             inverters::inverters_ephorusinverter2setpoints *proto_msg = pack->add_ephorusinverter2setpoints();
-            proto_msg->set_enableinverter((inverters::inverters_ephorusinverter2setpoints_enableinverter)messages->ephorusinverter2setpoints.enableinverter);
-            proto_msg->set_reseterror((inverters::inverters_ephorusinverter2setpoints_reseterror)messages->ephorusinverter2setpoints.reseterror);
-            proto_msg->set_ascallowed((inverters::inverters_ephorusinverter2setpoints_ascallowed)messages->ephorusinverter2setpoints.ascallowed);
-            proto_msg->set_currentcontrol((inverters::inverters_ephorusinverter2setpoints_currentcontrol)messages->ephorusinverter2setpoints.currentcontrol);
-            proto_msg->set_ackerr((inverters::inverters_ephorusinverter2setpoints_ackerr)messages->ephorusinverter2setpoints.ackerr);
-            proto_msg->set_speedsetpoint(messages->ephorusinverter2setpoints.speedsetpoint);
-            proto_msg->set_torquelimitpositive(messages->ephorusinverter2setpoints.torquelimitpositive);
-            proto_msg->set_torquelimitnegative(messages->ephorusinverter2setpoints.torquelimitnegative);
+            proto_msg->set_enable_inverter((inverters::inverters_ephorusinverter2setpoints_enable_inverter)messages->ephorusinverter2setpoints.enable_inverter);
+            proto_msg->set_reset_error((inverters::inverters_ephorusinverter2setpoints_reset_error)messages->ephorusinverter2setpoints.reset_error);
+            proto_msg->set_asc_allowed((inverters::inverters_ephorusinverter2setpoints_asc_allowed)messages->ephorusinverter2setpoints.asc_allowed);
+            proto_msg->set_current_control((inverters::inverters_ephorusinverter2setpoints_current_control)messages->ephorusinverter2setpoints.current_control);
+            proto_msg->set_ack_err((inverters::inverters_ephorusinverter2setpoints_ack_err)messages->ephorusinverter2setpoints.ack_err);
+            proto_msg->set_speed_setpoint(messages->ephorusinverter2setpoints.speed_setpoint);
+            proto_msg->set_torque_limit_positive(messages->ephorusinverter2setpoints.torque_limit_positive);
+            proto_msg->set_torque_limit_negative(messages->ephorusinverter2setpoints.torque_limit_negative);
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->ephorusinverter2setpoints.timestamp);
@@ -241,14 +241,14 @@ void inverters_proto_interface_serialize_from_id(CanInvertersMessageFrameId id, 
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1SETPOINTS: {
             inverters::inverters_ephorusinverter1setpoints *proto_msg = pack->add_ephorusinverter1setpoints();
-            proto_msg->set_enableinverter((inverters::inverters_ephorusinverter1setpoints_enableinverter)messages->ephorusinverter1setpoints.enableinverter);
-            proto_msg->set_reseterror((inverters::inverters_ephorusinverter1setpoints_reseterror)messages->ephorusinverter1setpoints.reseterror);
-            proto_msg->set_ascallowed((inverters::inverters_ephorusinverter1setpoints_ascallowed)messages->ephorusinverter1setpoints.ascallowed);
-            proto_msg->set_currentcontrol((inverters::inverters_ephorusinverter1setpoints_currentcontrol)messages->ephorusinverter1setpoints.currentcontrol);
-            proto_msg->set_ackerr((inverters::inverters_ephorusinverter1setpoints_ackerr)messages->ephorusinverter1setpoints.ackerr);
-            proto_msg->set_speedsetpoint(messages->ephorusinverter1setpoints.speedsetpoint);
-            proto_msg->set_torquelimitpositive(messages->ephorusinverter1setpoints.torquelimitpositive);
-            proto_msg->set_torquelimitnegative(messages->ephorusinverter1setpoints.torquelimitnegative);
+            proto_msg->set_enable_inverter((inverters::inverters_ephorusinverter1setpoints_enable_inverter)messages->ephorusinverter1setpoints.enable_inverter);
+            proto_msg->set_reset_error((inverters::inverters_ephorusinverter1setpoints_reset_error)messages->ephorusinverter1setpoints.reset_error);
+            proto_msg->set_asc_allowed((inverters::inverters_ephorusinverter1setpoints_asc_allowed)messages->ephorusinverter1setpoints.asc_allowed);
+            proto_msg->set_current_control((inverters::inverters_ephorusinverter1setpoints_current_control)messages->ephorusinverter1setpoints.current_control);
+            proto_msg->set_ack_err((inverters::inverters_ephorusinverter1setpoints_ack_err)messages->ephorusinverter1setpoints.ack_err);
+            proto_msg->set_speed_setpoint(messages->ephorusinverter1setpoints.speed_setpoint);
+            proto_msg->set_torque_limit_positive(messages->ephorusinverter1setpoints.torque_limit_positive);
+            proto_msg->set_torque_limit_negative(messages->ephorusinverter1setpoints.torque_limit_negative);
 
 #ifdef LIBCAN_TIMESTAMP
             proto_msg->set_inner_timestamp(messages->ephorusinverter1setpoints.timestamp);

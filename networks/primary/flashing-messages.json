@@ -1,11 +1,5 @@
 {
   "version": 0.1,
-  "nodes": [
-    {
-      "name": "Flashing-messages",
-      "comment": "All flashing messages for the boards."
-    }
-  ],
   "messages": [
     {
       "name": "ECUFlashingTX",
@@ -80,13 +74,13 @@
       "length": 8
     },
     {
-      "name": "BatteryFlashingTX",
+      "name": "SpareFlashingTX",
       "can_id": 112,
-      "sender": "Battery",
+      "sender": "Spare",
       "length": 8
     },
     {
-      "name": "BatteryFlashingRX",
+      "name": "SpareFlashingRX",
       "can_id": 113,
       "sender": "Raspberry",
       "length": 8
@@ -202,7 +196,7 @@
     {
       "name": "SteeringBoardFlashingTX",
       "can_id": 132,
-      "sender": "TsacCellboard6",
+      "sender": "Steering",
       "length": 8
     },
     {

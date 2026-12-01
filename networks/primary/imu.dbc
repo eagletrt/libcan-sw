@@ -37,15 +37,15 @@ BU_: Imu
 
 
 BO_ 1260 ImuAngularRate: 6 Imu
- SG_ z : 39|16@0- (0.01,0) [0|245] "dps" Vector__XXX
- SG_ y : 23|16@0- (0.01,0) [0|245] "dps" Vector__XXX
- SG_ x : 7|16@0- (0.01,0) [0|245] "dps" Vector__XXX
+ SG_ z : 39|16@0- (0.1,0) [-3276.8|3276.7] "dps" Vector__XXX
+ SG_ y : 23|16@0- (0.1,0) [-3276.8|3276.7] "dps" Vector__XXX
+ SG_ x : 7|16@0- (0.1,0) [-3276.8|3276.7] "dps" Vector__XXX
 
 BO_ 1261 ImuAcceleration: 8 Imu
- SG_ temperature : 55|16@0- (1,-32768) [-32768|32767] "degC" Vector__XXX
- SG_ z : 39|16@0- (0.01,0) [0|8] "g" Vector__XXX
- SG_ y : 23|16@0- (0.01,0) [0|8] "g" Vector__XXX
- SG_ x : 7|16@0- (0.01,0) [0|8] "g" Vector__XXX
+ SG_ temperature : 55|16@0- (1,0) [-32768|32767] "degC" Vector__XXX
+ SG_ z : 39|16@0- (0.01,0) [-327.68|327.67] "g" Vector__XXX
+ SG_ y : 23|16@0- (0.01,0) [-327.68|327.67] "g" Vector__XXX
+ SG_ x : 7|16@0- (0.01,0) [-327.68|327.67] "g" Vector__XXX
 
 BA_DEF_ SG_ "StandardName" STRING ;
 BA_DEF_DEF_ "GenMsgCycleTime" 4;

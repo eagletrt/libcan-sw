@@ -10,25 +10,6 @@
 template <NetworkParserCallable CallableT>
 void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc, uint64_t resample_us) {
     char buffer[1024];
-    if (pack->tsaccellboard1flash_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard1flash_size(); i++) {
-            const bms::bms_tsaccellboard1flash &currentMessage = pack->tsaccellboard1flash(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACCELLBOARD1FLASH, TSACCELLBOARD1FLASH_MAINBOARDTX, static_cast<double>(currentMessage.mainboardtx()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD1FLASH, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
     if (pack->tsaccellboard1version_size() != 0) {
 
         for (int i = 0; i < pack->tsaccellboard1version_size(); i++) {
@@ -62,8 +43,8 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(TSACCELLBOARD1VERSIONINFO, TSACCELLBOARD1VERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
-            parseFunc(TSACCELLBOARD1VERSIONINFO, TSACCELLBOARD1VERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(TSACCELLBOARD1VERSIONINFO, TSACCELLBOARD1VERSIONINFO_BUILD_TIME, static_cast<double>(currentMessage.build_time()));
+            parseFunc(TSACCELLBOARD1VERSIONINFO, TSACCELLBOARD1VERSIONINFO_COMMIT_HASH, static_cast<double>(currentMessage.commit_hash()));
             parseFunc(TSACCELLBOARD1VERSIONINFO, TSACCELLBOARD1VERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -104,8 +85,8 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(TSACCELLBOARD1LIBCANVERSIONINFO, TSACCELLBOARD1LIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
-            parseFunc(TSACCELLBOARD1LIBCANVERSIONINFO, TSACCELLBOARD1LIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(TSACCELLBOARD1LIBCANVERSIONINFO, TSACCELLBOARD1LIBCANVERSIONINFO_GENERATION_TIME, static_cast<double>(currentMessage.generation_time()));
+            parseFunc(TSACCELLBOARD1LIBCANVERSIONINFO, TSACCELLBOARD1LIBCANVERSIONINFO_COMMIT_HASH, static_cast<double>(currentMessage.commit_hash()));
             parseFunc(TSACCELLBOARD1LIBCANVERSIONINFO, TSACCELLBOARD1LIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -125,11 +106,11 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(TSACCELLBOARD1BALANCINGTEMPERATURE, TSACCELLBOARD1BALANCINGTEMPERATURE_DISCHARGERESISTOR1, static_cast<double>(currentMessage.dischargeresistor1()));
-            parseFunc(TSACCELLBOARD1BALANCINGTEMPERATURE, TSACCELLBOARD1BALANCINGTEMPERATURE_DISCHARGERESISTOR2, static_cast<double>(currentMessage.dischargeresistor2()));
-            parseFunc(TSACCELLBOARD1BALANCINGTEMPERATURE, TSACCELLBOARD1BALANCINGTEMPERATURE_DISCHARGERESISTOR3, static_cast<double>(currentMessage.dischargeresistor3()));
-            parseFunc(TSACCELLBOARD1BALANCINGTEMPERATURE, TSACCELLBOARD1BALANCINGTEMPERATURE_DISCHARGERESISTOR4, static_cast<double>(currentMessage.dischargeresistor4()));
-            parseFunc(TSACCELLBOARD1BALANCINGTEMPERATURE, TSACCELLBOARD1BALANCINGTEMPERATURE_DISCHARGERESISTOR5, static_cast<double>(currentMessage.dischargeresistor5()));
+            parseFunc(TSACCELLBOARD1BALANCINGTEMPERATURE, TSACCELLBOARD1BALANCINGTEMPERATURE_DISCHARGE_RESISTOR1, static_cast<double>(currentMessage.discharge_resistor1()));
+            parseFunc(TSACCELLBOARD1BALANCINGTEMPERATURE, TSACCELLBOARD1BALANCINGTEMPERATURE_DISCHARGE_RESISTOR2, static_cast<double>(currentMessage.discharge_resistor2()));
+            parseFunc(TSACCELLBOARD1BALANCINGTEMPERATURE, TSACCELLBOARD1BALANCINGTEMPERATURE_DISCHARGE_RESISTOR3, static_cast<double>(currentMessage.discharge_resistor3()));
+            parseFunc(TSACCELLBOARD1BALANCINGTEMPERATURE, TSACCELLBOARD1BALANCINGTEMPERATURE_DISCHARGE_RESISTOR4, static_cast<double>(currentMessage.discharge_resistor4()));
+            parseFunc(TSACCELLBOARD1BALANCINGTEMPERATURE, TSACCELLBOARD1BALANCINGTEMPERATURE_DISCHARGE_RESISTOR5, static_cast<double>(currentMessage.discharge_resistor5()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(TSACCELLBOARD1BALANCINGTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -191,28 +172,28 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_POST, static_cast<double>(currentMessage.post()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_CELLUNDERVOLTAGE, static_cast<double>(currentMessage.cellundervoltage()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_CELLOVERVOLTAGE, static_cast<double>(currentMessage.cellovervoltage()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_CELLUNDERTEMPERATURE, static_cast<double>(currentMessage.cellundertemperature()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_CELLOVERTEMPERATURE, static_cast<double>(currentMessage.cellovertemperature()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_DISCHARGERESISTORUNDERTEMPERATURE, static_cast<double>(currentMessage.dischargeresistorundertemperature()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_DISCHARGERESISTOROVERTEMPERATURE, static_cast<double>(currentMessage.dischargeresistorovertemperature()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_CANCOMMUNICATION, static_cast<double>(currentMessage.cancommunication()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_CELL_UNDERVOLTAGE, static_cast<double>(currentMessage.cell_undervoltage()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_CELL_OVERVOLTAGE, static_cast<double>(currentMessage.cell_overvoltage()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_CELL_UNDERTEMPERATURE, static_cast<double>(currentMessage.cell_undertemperature()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_CELL_OVERTEMPERATURE, static_cast<double>(currentMessage.cell_overtemperature()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_DISCHARGE_RESISTOR_UNDERTEMPERATURE, static_cast<double>(currentMessage.discharge_resistor_undertemperature()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_DISCHARGE_RESISTOR_OVERTEMPERATURE, static_cast<double>(currentMessage.discharge_resistor_overtemperature()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_CAN_COMMUNICATION, static_cast<double>(currentMessage.can_communication()));
             parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_FLASH, static_cast<double>(currentMessage.flash()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_BMSMONITORCOMMUNICATION, static_cast<double>(currentMessage.bmsmonitorcommunication()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPENWIRE1, static_cast<double>(currentMessage.openwire1()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPENWIRE2, static_cast<double>(currentMessage.openwire2()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPENWIRE3, static_cast<double>(currentMessage.openwire3()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPENWIRE4, static_cast<double>(currentMessage.openwire4()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPENWIRE5, static_cast<double>(currentMessage.openwire5()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPENWIRE6, static_cast<double>(currentMessage.openwire6()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPENWIRE7, static_cast<double>(currentMessage.openwire7()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPENWIRE8, static_cast<double>(currentMessage.openwire8()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPENWIRE9, static_cast<double>(currentMessage.openwire9()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPENWIRE10, static_cast<double>(currentMessage.openwire10()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPENWIRE11, static_cast<double>(currentMessage.openwire11()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPENWIRE12, static_cast<double>(currentMessage.openwire12()));
-            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPENWIRE13, static_cast<double>(currentMessage.openwire13()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_BMS_MONITOR_COMMUNICATION, static_cast<double>(currentMessage.bms_monitor_communication()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPEN_WIRE1, static_cast<double>(currentMessage.open_wire1()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPEN_WIRE2, static_cast<double>(currentMessage.open_wire2()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPEN_WIRE3, static_cast<double>(currentMessage.open_wire3()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPEN_WIRE4, static_cast<double>(currentMessage.open_wire4()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPEN_WIRE5, static_cast<double>(currentMessage.open_wire5()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPEN_WIRE6, static_cast<double>(currentMessage.open_wire6()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPEN_WIRE7, static_cast<double>(currentMessage.open_wire7()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPEN_WIRE8, static_cast<double>(currentMessage.open_wire8()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPEN_WIRE9, static_cast<double>(currentMessage.open_wire9()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPEN_WIRE10, static_cast<double>(currentMessage.open_wire10()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPEN_WIRE11, static_cast<double>(currentMessage.open_wire11()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPEN_WIRE12, static_cast<double>(currentMessage.open_wire12()));
+            parseFunc(TSACCELLBOARD1ERROR, TSACCELLBOARD1ERROR_OPEN_WIRE13, static_cast<double>(currentMessage.open_wire13()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(TSACCELLBOARD1ERROR, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -455,470 +436,6 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->tsaccellboard6flash_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard6flash_size(); i++) {
-            const bms::bms_tsaccellboard6flash &currentMessage = pack->tsaccellboard6flash(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACCELLBOARD6FLASH, TSACCELLBOARD6FLASH_MAINBOARDTX, static_cast<double>(currentMessage.mainboardtx()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD6FLASH, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard6version_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard6version_size(); i++) {
-            const bms::bms_tsaccellboard6version &currentMessage = pack->tsaccellboard6version(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACCELLBOARD6VERSION, TSACCELLBOARD6VERSION_MAJOR, static_cast<double>(currentMessage.major()));
-            parseFunc(TSACCELLBOARD6VERSION, TSACCELLBOARD6VERSION_MINOR, static_cast<double>(currentMessage.minor()));
-            parseFunc(TSACCELLBOARD6VERSION, TSACCELLBOARD6VERSION_PATCH, static_cast<double>(currentMessage.patch()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD6VERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard6versioninfo_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard6versioninfo_size(); i++) {
-            const bms::bms_tsaccellboard6versioninfo &currentMessage = pack->tsaccellboard6versioninfo(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACCELLBOARD6VERSIONINFO, TSACCELLBOARD6VERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
-            parseFunc(TSACCELLBOARD6VERSIONINFO, TSACCELLBOARD6VERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
-            parseFunc(TSACCELLBOARD6VERSIONINFO, TSACCELLBOARD6VERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD6VERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard6libcanversion_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard6libcanversion_size(); i++) {
-            const bms::bms_tsaccellboard6libcanversion &currentMessage = pack->tsaccellboard6libcanversion(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACCELLBOARD6LIBCANVERSION, TSACCELLBOARD6LIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
-            parseFunc(TSACCELLBOARD6LIBCANVERSION, TSACCELLBOARD6LIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
-            parseFunc(TSACCELLBOARD6LIBCANVERSION, TSACCELLBOARD6LIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD6LIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard6libcanversioninfo_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard6libcanversioninfo_size(); i++) {
-            const bms::bms_tsaccellboard6libcanversioninfo &currentMessage = pack->tsaccellboard6libcanversioninfo(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACCELLBOARD6LIBCANVERSIONINFO, TSACCELLBOARD6LIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
-            parseFunc(TSACCELLBOARD6LIBCANVERSIONINFO, TSACCELLBOARD6LIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
-            parseFunc(TSACCELLBOARD6LIBCANVERSIONINFO, TSACCELLBOARD6LIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD6LIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard6balancingtemperature_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard6balancingtemperature_size(); i++) {
-            const bms::bms_tsaccellboard6balancingtemperature &currentMessage = pack->tsaccellboard6balancingtemperature(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACCELLBOARD6BALANCINGTEMPERATURE, TSACCELLBOARD6BALANCINGTEMPERATURE_DISCHARGERESISTOR1, static_cast<double>(currentMessage.dischargeresistor1()));
-            parseFunc(TSACCELLBOARD6BALANCINGTEMPERATURE, TSACCELLBOARD6BALANCINGTEMPERATURE_DISCHARGERESISTOR2, static_cast<double>(currentMessage.dischargeresistor2()));
-            parseFunc(TSACCELLBOARD6BALANCINGTEMPERATURE, TSACCELLBOARD6BALANCINGTEMPERATURE_DISCHARGERESISTOR3, static_cast<double>(currentMessage.dischargeresistor3()));
-            parseFunc(TSACCELLBOARD6BALANCINGTEMPERATURE, TSACCELLBOARD6BALANCINGTEMPERATURE_DISCHARGERESISTOR4, static_cast<double>(currentMessage.dischargeresistor4()));
-            parseFunc(TSACCELLBOARD6BALANCINGTEMPERATURE, TSACCELLBOARD6BALANCINGTEMPERATURE_DISCHARGERESISTOR5, static_cast<double>(currentMessage.dischargeresistor5()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD6BALANCINGTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard6balancing_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard6balancing_size(); i++) {
-            const bms::bms_tsaccellboard6balancing &currentMessage = pack->tsaccellboard6balancing(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL1, static_cast<double>(currentMessage.cell1()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL2, static_cast<double>(currentMessage.cell2()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL3, static_cast<double>(currentMessage.cell3()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL4, static_cast<double>(currentMessage.cell4()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL5, static_cast<double>(currentMessage.cell5()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL6, static_cast<double>(currentMessage.cell6()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL7, static_cast<double>(currentMessage.cell7()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL8, static_cast<double>(currentMessage.cell8()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL9, static_cast<double>(currentMessage.cell9()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL10, static_cast<double>(currentMessage.cell10()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL11, static_cast<double>(currentMessage.cell11()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL12, static_cast<double>(currentMessage.cell12()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL13, static_cast<double>(currentMessage.cell13()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL14, static_cast<double>(currentMessage.cell14()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL15, static_cast<double>(currentMessage.cell15()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL16, static_cast<double>(currentMessage.cell16()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL17, static_cast<double>(currentMessage.cell17()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL18, static_cast<double>(currentMessage.cell18()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL19, static_cast<double>(currentMessage.cell19()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL20, static_cast<double>(currentMessage.cell20()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL21, static_cast<double>(currentMessage.cell21()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL22, static_cast<double>(currentMessage.cell22()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL23, static_cast<double>(currentMessage.cell23()));
-            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL24, static_cast<double>(currentMessage.cell24()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD6BALANCING, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard6error_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard6error_size(); i++) {
-            const bms::bms_tsaccellboard6error &currentMessage = pack->tsaccellboard6error(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_POST, static_cast<double>(currentMessage.post()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_CELLUNDERVOLTAGE, static_cast<double>(currentMessage.cellundervoltage()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_CELLOVERVOLTAGE, static_cast<double>(currentMessage.cellovervoltage()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_CELLUNDERTEMPERATURE, static_cast<double>(currentMessage.cellundertemperature()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_CELLOVERTEMPERATURE, static_cast<double>(currentMessage.cellovertemperature()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_DISCHARGERESISTORUNDERTEMPERATURE, static_cast<double>(currentMessage.dischargeresistorundertemperature()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_DISCHARGERESISTOROVERTEMPERATURE, static_cast<double>(currentMessage.dischargeresistorovertemperature()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_CANCOMMUNICATION, static_cast<double>(currentMessage.cancommunication()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_FLASH, static_cast<double>(currentMessage.flash()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_BMSMONITORCOMMUNICATION, static_cast<double>(currentMessage.bmsmonitorcommunication()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPENWIRE1, static_cast<double>(currentMessage.openwire1()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPENWIRE2, static_cast<double>(currentMessage.openwire2()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPENWIRE3, static_cast<double>(currentMessage.openwire3()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPENWIRE4, static_cast<double>(currentMessage.openwire4()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPENWIRE5, static_cast<double>(currentMessage.openwire5()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPENWIRE6, static_cast<double>(currentMessage.openwire6()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPENWIRE7, static_cast<double>(currentMessage.openwire7()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPENWIRE8, static_cast<double>(currentMessage.openwire8()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPENWIRE9, static_cast<double>(currentMessage.openwire9()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPENWIRE10, static_cast<double>(currentMessage.openwire10()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPENWIRE11, static_cast<double>(currentMessage.openwire11()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPENWIRE12, static_cast<double>(currentMessage.openwire12()));
-            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPENWIRE13, static_cast<double>(currentMessage.openwire13()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD6ERROR, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard6fsm_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard6fsm_size(); i++) {
-            const bms::bms_tsaccellboard6fsm &currentMessage = pack->tsaccellboard6fsm(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACCELLBOARD6FSM, TSACCELLBOARD6FSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            bms_tsaccellboard6fsm_status_enum_to_string((CanBmsTsaccellboard6fsmStatus)currentMessage.status(), buffer);
-            parseFunc(TSACCELLBOARD6FSM, TSACCELLBOARD6FSM_STATUS, static_cast<std::string>(buffer));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD6FSM, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard6voltage_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard6voltage_size(); i++) {
-            const bms::bms_tsaccellboard6voltage &currentMessage = pack->tsaccellboard6voltage(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-            switch (currentMessage.group()) {
-                case TSACCELLBOARD6VOLTAGE_MUX_ID_0: {
-                    const bms::bms_tsaccellboard6voltage_group_mux_0 &mux_ref = currentMessage.group_mux0();
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL1, static_cast<double>(mux_ref.cell1()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL2, static_cast<double>(mux_ref.cell2()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL3, static_cast<double>(mux_ref.cell3()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL4, static_cast<double>(mux_ref.cell4()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL5, static_cast<double>(mux_ref.cell5()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL6, static_cast<double>(mux_ref.cell6()));
-                    break;
-                }
-                case TSACCELLBOARD6VOLTAGE_MUX_ID_1: {
-                    const bms::bms_tsaccellboard6voltage_group_mux_1 &mux_ref = currentMessage.group_mux1();
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL7, static_cast<double>(mux_ref.cell7()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL8, static_cast<double>(mux_ref.cell8()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL9, static_cast<double>(mux_ref.cell9()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL10, static_cast<double>(mux_ref.cell10()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL11, static_cast<double>(mux_ref.cell11()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL12, static_cast<double>(mux_ref.cell12()));
-                    break;
-                }
-                case TSACCELLBOARD6VOLTAGE_MUX_ID_2: {
-                    const bms::bms_tsaccellboard6voltage_group_mux_2 &mux_ref = currentMessage.group_mux2();
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL13, static_cast<double>(mux_ref.cell13()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL14, static_cast<double>(mux_ref.cell14()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL15, static_cast<double>(mux_ref.cell15()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL16, static_cast<double>(mux_ref.cell16()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL17, static_cast<double>(mux_ref.cell17()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL18, static_cast<double>(mux_ref.cell18()));
-                    break;
-                }
-                case TSACCELLBOARD6VOLTAGE_MUX_ID_3: {
-                    const bms::bms_tsaccellboard6voltage_group_mux_3 &mux_ref = currentMessage.group_mux3();
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL19, static_cast<double>(mux_ref.cell19()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL20, static_cast<double>(mux_ref.cell20()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL21, static_cast<double>(mux_ref.cell21()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL22, static_cast<double>(mux_ref.cell22()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL23, static_cast<double>(mux_ref.cell23()));
-                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL24, static_cast<double>(mux_ref.cell24()));
-                    break;
-                }
-                default: {
-                    continue;
-                }
-            }
-            parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_GROUP, static_cast<double>(currentMessage.group()));
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD6VOLTAGE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard6temperatureinfo_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard6temperatureinfo_size(); i++) {
-            const bms::bms_tsaccellboard6temperatureinfo &currentMessage = pack->tsaccellboard6temperatureinfo(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACCELLBOARD6TEMPERATUREINFO, TSACCELLBOARD6TEMPERATUREINFO_MIN, static_cast<double>(currentMessage.min()));
-            parseFunc(TSACCELLBOARD6TEMPERATUREINFO, TSACCELLBOARD6TEMPERATUREINFO_MAX, static_cast<double>(currentMessage.max()));
-            parseFunc(TSACCELLBOARD6TEMPERATUREINFO, TSACCELLBOARD6TEMPERATUREINFO_AVERAGE, static_cast<double>(currentMessage.average()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD6TEMPERATUREINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard6temperature_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard6temperature_size(); i++) {
-            const bms::bms_tsaccellboard6temperature &currentMessage = pack->tsaccellboard6temperature(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-            switch (currentMessage.group()) {
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_0: {
-                    const bms::bms_tsaccellboard6temperature_group_mux_0 &mux_ref = currentMessage.group_mux0();
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL1, static_cast<double>(mux_ref.cell1()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL2, static_cast<double>(mux_ref.cell2()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL3, static_cast<double>(mux_ref.cell3()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL4, static_cast<double>(mux_ref.cell4()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL5, static_cast<double>(mux_ref.cell5()));
-                    break;
-                }
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_1: {
-                    const bms::bms_tsaccellboard6temperature_group_mux_1 &mux_ref = currentMessage.group_mux1();
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL6, static_cast<double>(mux_ref.cell6()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL7, static_cast<double>(mux_ref.cell7()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL8, static_cast<double>(mux_ref.cell8()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL9, static_cast<double>(mux_ref.cell9()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL10, static_cast<double>(mux_ref.cell10()));
-                    break;
-                }
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_2: {
-                    const bms::bms_tsaccellboard6temperature_group_mux_2 &mux_ref = currentMessage.group_mux2();
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL11, static_cast<double>(mux_ref.cell11()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL12, static_cast<double>(mux_ref.cell12()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL13, static_cast<double>(mux_ref.cell13()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL14, static_cast<double>(mux_ref.cell14()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL15, static_cast<double>(mux_ref.cell15()));
-                    break;
-                }
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_3: {
-                    const bms::bms_tsaccellboard6temperature_group_mux_3 &mux_ref = currentMessage.group_mux3();
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL16, static_cast<double>(mux_ref.cell16()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL17, static_cast<double>(mux_ref.cell17()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL18, static_cast<double>(mux_ref.cell18()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL19, static_cast<double>(mux_ref.cell19()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL20, static_cast<double>(mux_ref.cell20()));
-                    break;
-                }
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_4: {
-                    const bms::bms_tsaccellboard6temperature_group_mux_4 &mux_ref = currentMessage.group_mux4();
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL21, static_cast<double>(mux_ref.cell21()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL22, static_cast<double>(mux_ref.cell22()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL23, static_cast<double>(mux_ref.cell23()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL24, static_cast<double>(mux_ref.cell24()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL25, static_cast<double>(mux_ref.cell25()));
-                    break;
-                }
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_5: {
-                    const bms::bms_tsaccellboard6temperature_group_mux_5 &mux_ref = currentMessage.group_mux5();
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL26, static_cast<double>(mux_ref.cell26()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL27, static_cast<double>(mux_ref.cell27()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL28, static_cast<double>(mux_ref.cell28()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL29, static_cast<double>(mux_ref.cell29()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL30, static_cast<double>(mux_ref.cell30()));
-                    break;
-                }
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_6: {
-                    const bms::bms_tsaccellboard6temperature_group_mux_6 &mux_ref = currentMessage.group_mux6();
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL31, static_cast<double>(mux_ref.cell31()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL32, static_cast<double>(mux_ref.cell32()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL33, static_cast<double>(mux_ref.cell33()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL34, static_cast<double>(mux_ref.cell34()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL35, static_cast<double>(mux_ref.cell35()));
-                    break;
-                }
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_7: {
-                    const bms::bms_tsaccellboard6temperature_group_mux_7 &mux_ref = currentMessage.group_mux7();
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL36, static_cast<double>(mux_ref.cell36()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL37, static_cast<double>(mux_ref.cell37()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL38, static_cast<double>(mux_ref.cell38()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL39, static_cast<double>(mux_ref.cell39()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL40, static_cast<double>(mux_ref.cell40()));
-                    break;
-                }
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_8: {
-                    const bms::bms_tsaccellboard6temperature_group_mux_8 &mux_ref = currentMessage.group_mux8();
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL41, static_cast<double>(mux_ref.cell41()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL42, static_cast<double>(mux_ref.cell42()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL43, static_cast<double>(mux_ref.cell43()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL44, static_cast<double>(mux_ref.cell44()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL45, static_cast<double>(mux_ref.cell45()));
-                    break;
-                }
-                case TSACCELLBOARD6TEMPERATURE_MUX_ID_9: {
-                    const bms::bms_tsaccellboard6temperature_group_mux_9 &mux_ref = currentMessage.group_mux9();
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL46, static_cast<double>(mux_ref.cell46()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL47, static_cast<double>(mux_ref.cell47()));
-                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL48, static_cast<double>(mux_ref.cell48()));
-                    break;
-                }
-                default: {
-                    continue;
-                }
-            }
-            parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_GROUP, static_cast<double>(currentMessage.group()));
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD6TEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard6voltageinfo_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard6voltageinfo_size(); i++) {
-            const bms::bms_tsaccellboard6voltageinfo &currentMessage = pack->tsaccellboard6voltageinfo(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACCELLBOARD6VOLTAGEINFO, TSACCELLBOARD6VOLTAGEINFO_TOTAL, static_cast<double>(currentMessage.total()));
-            parseFunc(TSACCELLBOARD6VOLTAGEINFO, TSACCELLBOARD6VOLTAGEINFO_AVERAGE, static_cast<double>(currentMessage.average()));
-            parseFunc(TSACCELLBOARD6VOLTAGEINFO, TSACCELLBOARD6VOLTAGEINFO_MIN, static_cast<double>(currentMessage.min()));
-            parseFunc(TSACCELLBOARD6VOLTAGEINFO, TSACCELLBOARD6VOLTAGEINFO_MAX, static_cast<double>(currentMessage.max()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD6VOLTAGEINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard2flash_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard2flash_size(); i++) {
-            const bms::bms_tsaccellboard2flash &currentMessage = pack->tsaccellboard2flash(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACCELLBOARD2FLASH, TSACCELLBOARD2FLASH_MAINBOARDTX, static_cast<double>(currentMessage.mainboardtx()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD2FLASH, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
     if (pack->tsaccellboard2version_size() != 0) {
 
         for (int i = 0; i < pack->tsaccellboard2version_size(); i++) {
@@ -952,8 +469,8 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(TSACCELLBOARD2VERSIONINFO, TSACCELLBOARD2VERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
-            parseFunc(TSACCELLBOARD2VERSIONINFO, TSACCELLBOARD2VERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(TSACCELLBOARD2VERSIONINFO, TSACCELLBOARD2VERSIONINFO_BUILD_TIME, static_cast<double>(currentMessage.build_time()));
+            parseFunc(TSACCELLBOARD2VERSIONINFO, TSACCELLBOARD2VERSIONINFO_COMMIT_HASH, static_cast<double>(currentMessage.commit_hash()));
             parseFunc(TSACCELLBOARD2VERSIONINFO, TSACCELLBOARD2VERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -994,8 +511,8 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(TSACCELLBOARD2LIBCANVERSIONINFO, TSACCELLBOARD2LIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
-            parseFunc(TSACCELLBOARD2LIBCANVERSIONINFO, TSACCELLBOARD2LIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(TSACCELLBOARD2LIBCANVERSIONINFO, TSACCELLBOARD2LIBCANVERSIONINFO_GENERATION_TIME, static_cast<double>(currentMessage.generation_time()));
+            parseFunc(TSACCELLBOARD2LIBCANVERSIONINFO, TSACCELLBOARD2LIBCANVERSIONINFO_COMMIT_HASH, static_cast<double>(currentMessage.commit_hash()));
             parseFunc(TSACCELLBOARD2LIBCANVERSIONINFO, TSACCELLBOARD2LIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -1015,11 +532,11 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(TSACCELLBOARD2BALANCINGTEMPERATURE, TSACCELLBOARD2BALANCINGTEMPERATURE_DISCHARGERESISTOR1, static_cast<double>(currentMessage.dischargeresistor1()));
-            parseFunc(TSACCELLBOARD2BALANCINGTEMPERATURE, TSACCELLBOARD2BALANCINGTEMPERATURE_DISCHARGERESISTOR2, static_cast<double>(currentMessage.dischargeresistor2()));
-            parseFunc(TSACCELLBOARD2BALANCINGTEMPERATURE, TSACCELLBOARD2BALANCINGTEMPERATURE_DISCHARGERESISTOR3, static_cast<double>(currentMessage.dischargeresistor3()));
-            parseFunc(TSACCELLBOARD2BALANCINGTEMPERATURE, TSACCELLBOARD2BALANCINGTEMPERATURE_DISCHARGERESISTOR4, static_cast<double>(currentMessage.dischargeresistor4()));
-            parseFunc(TSACCELLBOARD2BALANCINGTEMPERATURE, TSACCELLBOARD2BALANCINGTEMPERATURE_DISCHARGERESISTOR5, static_cast<double>(currentMessage.dischargeresistor5()));
+            parseFunc(TSACCELLBOARD2BALANCINGTEMPERATURE, TSACCELLBOARD2BALANCINGTEMPERATURE_DISCHARGE_RESISTOR1, static_cast<double>(currentMessage.discharge_resistor1()));
+            parseFunc(TSACCELLBOARD2BALANCINGTEMPERATURE, TSACCELLBOARD2BALANCINGTEMPERATURE_DISCHARGE_RESISTOR2, static_cast<double>(currentMessage.discharge_resistor2()));
+            parseFunc(TSACCELLBOARD2BALANCINGTEMPERATURE, TSACCELLBOARD2BALANCINGTEMPERATURE_DISCHARGE_RESISTOR3, static_cast<double>(currentMessage.discharge_resistor3()));
+            parseFunc(TSACCELLBOARD2BALANCINGTEMPERATURE, TSACCELLBOARD2BALANCINGTEMPERATURE_DISCHARGE_RESISTOR4, static_cast<double>(currentMessage.discharge_resistor4()));
+            parseFunc(TSACCELLBOARD2BALANCINGTEMPERATURE, TSACCELLBOARD2BALANCINGTEMPERATURE_DISCHARGE_RESISTOR5, static_cast<double>(currentMessage.discharge_resistor5()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(TSACCELLBOARD2BALANCINGTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -1081,28 +598,28 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_POST, static_cast<double>(currentMessage.post()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_CELLUNDERVOLTAGE, static_cast<double>(currentMessage.cellundervoltage()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_CELLOVERVOLTAGE, static_cast<double>(currentMessage.cellovervoltage()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_CELLUNDERTEMPERATURE, static_cast<double>(currentMessage.cellundertemperature()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_CELLOVERTEMPERATURE, static_cast<double>(currentMessage.cellovertemperature()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_DISCHARGERESISTORUNDERTEMPERATURE, static_cast<double>(currentMessage.dischargeresistorundertemperature()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_DISCHARGERESISTOROVERTEMPERATURE, static_cast<double>(currentMessage.dischargeresistorovertemperature()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_CANCOMMUNICATION, static_cast<double>(currentMessage.cancommunication()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_CELL_UNDERVOLTAGE, static_cast<double>(currentMessage.cell_undervoltage()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_CELL_OVERVOLTAGE, static_cast<double>(currentMessage.cell_overvoltage()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_CELL_UNDERTEMPERATURE, static_cast<double>(currentMessage.cell_undertemperature()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_CELL_OVERTEMPERATURE, static_cast<double>(currentMessage.cell_overtemperature()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_DISCHARGE_RESISTOR_UNDERTEMPERATURE, static_cast<double>(currentMessage.discharge_resistor_undertemperature()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_DISCHARGE_RESISTOR_OVERTEMPERATURE, static_cast<double>(currentMessage.discharge_resistor_overtemperature()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_CAN_COMMUNICATION, static_cast<double>(currentMessage.can_communication()));
             parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_FLASH, static_cast<double>(currentMessage.flash()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_BMSMONITORCOMMUNICATION, static_cast<double>(currentMessage.bmsmonitorcommunication()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPENWIRE1, static_cast<double>(currentMessage.openwire1()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPENWIRE2, static_cast<double>(currentMessage.openwire2()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPENWIRE3, static_cast<double>(currentMessage.openwire3()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPENWIRE4, static_cast<double>(currentMessage.openwire4()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPENWIRE5, static_cast<double>(currentMessage.openwire5()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPENWIRE6, static_cast<double>(currentMessage.openwire6()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPENWIRE7, static_cast<double>(currentMessage.openwire7()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPENWIRE8, static_cast<double>(currentMessage.openwire8()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPENWIRE9, static_cast<double>(currentMessage.openwire9()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPENWIRE10, static_cast<double>(currentMessage.openwire10()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPENWIRE11, static_cast<double>(currentMessage.openwire11()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPENWIRE12, static_cast<double>(currentMessage.openwire12()));
-            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPENWIRE13, static_cast<double>(currentMessage.openwire13()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_BMS_MONITOR_COMMUNICATION, static_cast<double>(currentMessage.bms_monitor_communication()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPEN_WIRE1, static_cast<double>(currentMessage.open_wire1()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPEN_WIRE2, static_cast<double>(currentMessage.open_wire2()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPEN_WIRE3, static_cast<double>(currentMessage.open_wire3()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPEN_WIRE4, static_cast<double>(currentMessage.open_wire4()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPEN_WIRE5, static_cast<double>(currentMessage.open_wire5()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPEN_WIRE6, static_cast<double>(currentMessage.open_wire6()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPEN_WIRE7, static_cast<double>(currentMessage.open_wire7()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPEN_WIRE8, static_cast<double>(currentMessage.open_wire8()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPEN_WIRE9, static_cast<double>(currentMessage.open_wire9()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPEN_WIRE10, static_cast<double>(currentMessage.open_wire10()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPEN_WIRE11, static_cast<double>(currentMessage.open_wire11()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPEN_WIRE12, static_cast<double>(currentMessage.open_wire12()));
+            parseFunc(TSACCELLBOARD2ERROR, TSACCELLBOARD2ERROR_OPEN_WIRE13, static_cast<double>(currentMessage.open_wire13()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(TSACCELLBOARD2ERROR, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -1345,25 +862,6 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->tsaccellboard3flash_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard3flash_size(); i++) {
-            const bms::bms_tsaccellboard3flash &currentMessage = pack->tsaccellboard3flash(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACCELLBOARD3FLASH, TSACCELLBOARD3FLASH_MAINBOARDTX, static_cast<double>(currentMessage.mainboardtx()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD3FLASH, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
     if (pack->tsaccellboard3version_size() != 0) {
 
         for (int i = 0; i < pack->tsaccellboard3version_size(); i++) {
@@ -1397,8 +895,8 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(TSACCELLBOARD3VERSIONINFO, TSACCELLBOARD3VERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
-            parseFunc(TSACCELLBOARD3VERSIONINFO, TSACCELLBOARD3VERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(TSACCELLBOARD3VERSIONINFO, TSACCELLBOARD3VERSIONINFO_BUILD_TIME, static_cast<double>(currentMessage.build_time()));
+            parseFunc(TSACCELLBOARD3VERSIONINFO, TSACCELLBOARD3VERSIONINFO_COMMIT_HASH, static_cast<double>(currentMessage.commit_hash()));
             parseFunc(TSACCELLBOARD3VERSIONINFO, TSACCELLBOARD3VERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -1439,8 +937,8 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(TSACCELLBOARD3LIBCANVERSIONINFO, TSACCELLBOARD3LIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
-            parseFunc(TSACCELLBOARD3LIBCANVERSIONINFO, TSACCELLBOARD3LIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(TSACCELLBOARD3LIBCANVERSIONINFO, TSACCELLBOARD3LIBCANVERSIONINFO_GENERATION_TIME, static_cast<double>(currentMessage.generation_time()));
+            parseFunc(TSACCELLBOARD3LIBCANVERSIONINFO, TSACCELLBOARD3LIBCANVERSIONINFO_COMMIT_HASH, static_cast<double>(currentMessage.commit_hash()));
             parseFunc(TSACCELLBOARD3LIBCANVERSIONINFO, TSACCELLBOARD3LIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -1460,11 +958,11 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(TSACCELLBOARD3BALANCINGTEMPERATURE, TSACCELLBOARD3BALANCINGTEMPERATURE_DISCHARGERESISTOR1, static_cast<double>(currentMessage.dischargeresistor1()));
-            parseFunc(TSACCELLBOARD3BALANCINGTEMPERATURE, TSACCELLBOARD3BALANCINGTEMPERATURE_DISCHARGERESISTOR2, static_cast<double>(currentMessage.dischargeresistor2()));
-            parseFunc(TSACCELLBOARD3BALANCINGTEMPERATURE, TSACCELLBOARD3BALANCINGTEMPERATURE_DISCHARGERESISTOR3, static_cast<double>(currentMessage.dischargeresistor3()));
-            parseFunc(TSACCELLBOARD3BALANCINGTEMPERATURE, TSACCELLBOARD3BALANCINGTEMPERATURE_DISCHARGERESISTOR4, static_cast<double>(currentMessage.dischargeresistor4()));
-            parseFunc(TSACCELLBOARD3BALANCINGTEMPERATURE, TSACCELLBOARD3BALANCINGTEMPERATURE_DISCHARGERESISTOR5, static_cast<double>(currentMessage.dischargeresistor5()));
+            parseFunc(TSACCELLBOARD3BALANCINGTEMPERATURE, TSACCELLBOARD3BALANCINGTEMPERATURE_DISCHARGE_RESISTOR1, static_cast<double>(currentMessage.discharge_resistor1()));
+            parseFunc(TSACCELLBOARD3BALANCINGTEMPERATURE, TSACCELLBOARD3BALANCINGTEMPERATURE_DISCHARGE_RESISTOR2, static_cast<double>(currentMessage.discharge_resistor2()));
+            parseFunc(TSACCELLBOARD3BALANCINGTEMPERATURE, TSACCELLBOARD3BALANCINGTEMPERATURE_DISCHARGE_RESISTOR3, static_cast<double>(currentMessage.discharge_resistor3()));
+            parseFunc(TSACCELLBOARD3BALANCINGTEMPERATURE, TSACCELLBOARD3BALANCINGTEMPERATURE_DISCHARGE_RESISTOR4, static_cast<double>(currentMessage.discharge_resistor4()));
+            parseFunc(TSACCELLBOARD3BALANCINGTEMPERATURE, TSACCELLBOARD3BALANCINGTEMPERATURE_DISCHARGE_RESISTOR5, static_cast<double>(currentMessage.discharge_resistor5()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(TSACCELLBOARD3BALANCINGTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -1526,28 +1024,28 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_POST, static_cast<double>(currentMessage.post()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_CELLUNDERVOLTAGE, static_cast<double>(currentMessage.cellundervoltage()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_CELLOVERVOLTAGE, static_cast<double>(currentMessage.cellovervoltage()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_CELLUNDERTEMPERATURE, static_cast<double>(currentMessage.cellundertemperature()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_CELLOVERTEMPERATURE, static_cast<double>(currentMessage.cellovertemperature()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_DISCHARGERESISTORUNDERTEMPERATURE, static_cast<double>(currentMessage.dischargeresistorundertemperature()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_DISCHARGERESISTOROVERTEMPERATURE, static_cast<double>(currentMessage.dischargeresistorovertemperature()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_CANCOMMUNICATION, static_cast<double>(currentMessage.cancommunication()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_CELL_UNDERVOLTAGE, static_cast<double>(currentMessage.cell_undervoltage()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_CELL_OVERVOLTAGE, static_cast<double>(currentMessage.cell_overvoltage()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_CELL_UNDERTEMPERATURE, static_cast<double>(currentMessage.cell_undertemperature()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_CELL_OVERTEMPERATURE, static_cast<double>(currentMessage.cell_overtemperature()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_DISCHARGE_RESISTOR_UNDERTEMPERATURE, static_cast<double>(currentMessage.discharge_resistor_undertemperature()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_DISCHARGE_RESISTOR_OVERTEMPERATURE, static_cast<double>(currentMessage.discharge_resistor_overtemperature()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_CAN_COMMUNICATION, static_cast<double>(currentMessage.can_communication()));
             parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_FLASH, static_cast<double>(currentMessage.flash()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_BMSMONITORCOMMUNICATION, static_cast<double>(currentMessage.bmsmonitorcommunication()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPENWIRE1, static_cast<double>(currentMessage.openwire1()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPENWIRE2, static_cast<double>(currentMessage.openwire2()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPENWIRE3, static_cast<double>(currentMessage.openwire3()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPENWIRE4, static_cast<double>(currentMessage.openwire4()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPENWIRE5, static_cast<double>(currentMessage.openwire5()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPENWIRE6, static_cast<double>(currentMessage.openwire6()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPENWIRE7, static_cast<double>(currentMessage.openwire7()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPENWIRE8, static_cast<double>(currentMessage.openwire8()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPENWIRE9, static_cast<double>(currentMessage.openwire9()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPENWIRE10, static_cast<double>(currentMessage.openwire10()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPENWIRE11, static_cast<double>(currentMessage.openwire11()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPENWIRE12, static_cast<double>(currentMessage.openwire12()));
-            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPENWIRE13, static_cast<double>(currentMessage.openwire13()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_BMS_MONITOR_COMMUNICATION, static_cast<double>(currentMessage.bms_monitor_communication()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPEN_WIRE1, static_cast<double>(currentMessage.open_wire1()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPEN_WIRE2, static_cast<double>(currentMessage.open_wire2()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPEN_WIRE3, static_cast<double>(currentMessage.open_wire3()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPEN_WIRE4, static_cast<double>(currentMessage.open_wire4()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPEN_WIRE5, static_cast<double>(currentMessage.open_wire5()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPEN_WIRE6, static_cast<double>(currentMessage.open_wire6()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPEN_WIRE7, static_cast<double>(currentMessage.open_wire7()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPEN_WIRE8, static_cast<double>(currentMessage.open_wire8()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPEN_WIRE9, static_cast<double>(currentMessage.open_wire9()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPEN_WIRE10, static_cast<double>(currentMessage.open_wire10()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPEN_WIRE11, static_cast<double>(currentMessage.open_wire11()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPEN_WIRE12, static_cast<double>(currentMessage.open_wire12()));
+            parseFunc(TSACCELLBOARD3ERROR, TSACCELLBOARD3ERROR_OPEN_WIRE13, static_cast<double>(currentMessage.open_wire13()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(TSACCELLBOARD3ERROR, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -1790,556 +1288,6 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->ivtmessagecommand_size() != 0) {
-
-        for (int i = 0; i < pack->ivtmessagecommand_size(); i++) {
-            const bms::bms_ivtmessagecommand &currentMessage = pack->ivtmessagecommand(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-            switch (currentMessage.muxid()) {
-                case IVTMESSAGECOMMAND_MUX_ID_16: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_16 &mux_ref = currentMessage.muxid_mux16();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGERESULTICANID, static_cast<double>(mux_ref.setcanidmessageresulticanid()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGERESULTISERIALNUMBER, static_cast<double>(mux_ref.setcanidmessageresultiserialnumber()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_17: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_17 &mux_ref = currentMessage.muxid_mux17();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGERESULTU1CANID, static_cast<double>(mux_ref.setcanidmessageresultu1canid()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGERESULTU1SERIALNUMBER, static_cast<double>(mux_ref.setcanidmessageresultu1serialnumber()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_18: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_18 &mux_ref = currentMessage.muxid_mux18();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGERESULTU2CANID, static_cast<double>(mux_ref.setcanidmessageresultu2canid()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGERESULTU2SERIALNUMBER, static_cast<double>(mux_ref.setcanidmessageresultu2serialnumber()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_19: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_19 &mux_ref = currentMessage.muxid_mux19();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGERESULTU3CANID, static_cast<double>(mux_ref.setcanidmessageresultu3canid()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGERESULTU3SERIALNUMBER, static_cast<double>(mux_ref.setcanidmessageresultu3serialnumber()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_20: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_20 &mux_ref = currentMessage.muxid_mux20();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGERESULTTCANID, static_cast<double>(mux_ref.setcanidmessageresulttcanid()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGERESULTTSERIALNUMBER, static_cast<double>(mux_ref.setcanidmessageresulttserialnumber()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_21: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_21 &mux_ref = currentMessage.muxid_mux21();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGERESULTWCANID, static_cast<double>(mux_ref.setcanidmessageresultwcanid()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGERESULTWSERIALNUMBER, static_cast<double>(mux_ref.setcanidmessageresultwserialnumber()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_22: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_22 &mux_ref = currentMessage.muxid_mux22();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGERESULTASCANID, static_cast<double>(mux_ref.setcanidmessageresultascanid()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGERESULTASSERIALNUMBER, static_cast<double>(mux_ref.setcanidmessageresultasserialnumber()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_23: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_23 &mux_ref = currentMessage.muxid_mux23();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGERESULTWHCANID, static_cast<double>(mux_ref.setcanidmessageresultwhcanid()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGERESULTWHSERIALNUMBER, static_cast<double>(mux_ref.setcanidmessageresultwhserialnumber()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_29: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_29 &mux_ref = currentMessage.muxid_mux29();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGECOMMANDCANID, static_cast<double>(mux_ref.setcanidmessagecommandcanid()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGECOMMANDSERIALNUMBER, static_cast<double>(mux_ref.setcanidmessagecommandserialnumber()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_31: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_31 &mux_ref = currentMessage.muxid_mux31();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGERESPONSECANID, static_cast<double>(mux_ref.setcanidmessageresponsecanid()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETCANIDMESSAGERESPONSESERIALNUMBER, static_cast<double>(mux_ref.setcanidmessageresponseserialnumber()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_32: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_32 &mux_ref = currentMessage.muxid_mux32();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTITRIGGERMODE, static_cast<uint64_t>(mux_ref.configmessageresultitriggermode()));
-                    bms_ivtmessagecommand_configmessageresultitriggermode_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultitriggermode)mux_ref.configmessageresultitriggermode(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTITRIGGERMODE, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTIRESERVED, static_cast<double>(mux_ref.configmessageresultireserved()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTIREPORTERROR, static_cast<double>(mux_ref.configmessageresultireporterror()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTIENDIANNESS, static_cast<uint64_t>(mux_ref.configmessageresultiendianness()));
-                    bms_ivtmessagecommand_configmessageresultiendianness_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultiendianness)mux_ref.configmessageresultiendianness(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTIENDIANNESS, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTISIGN, static_cast<uint64_t>(mux_ref.configmessageresultisign()));
-                    bms_ivtmessagecommand_configmessageresultisign_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultisign)mux_ref.configmessageresultisign(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTISIGN, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTICYCLETIME, static_cast<double>(mux_ref.configmessageresulticycletime()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_33: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_33 &mux_ref = currentMessage.muxid_mux33();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU1TRIGGERMODE, static_cast<uint64_t>(mux_ref.configmessageresultu1triggermode()));
-                    bms_ivtmessagecommand_configmessageresultu1triggermode_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultu1triggermode)mux_ref.configmessageresultu1triggermode(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU1TRIGGERMODE, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU1RESERVED, static_cast<double>(mux_ref.configmessageresultu1reserved()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU1REPORTERROR, static_cast<double>(mux_ref.configmessageresultu1reporterror()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU1ENDIANNESS, static_cast<uint64_t>(mux_ref.configmessageresultu1endianness()));
-                    bms_ivtmessagecommand_configmessageresultu1endianness_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultu1endianness)mux_ref.configmessageresultu1endianness(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU1ENDIANNESS, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU1SIGN, static_cast<uint64_t>(mux_ref.configmessageresultu1sign()));
-                    bms_ivtmessagecommand_configmessageresultu1sign_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultu1sign)mux_ref.configmessageresultu1sign(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU1SIGN, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU1CYCLETIME, static_cast<double>(mux_ref.configmessageresultu1cycletime()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_34: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_34 &mux_ref = currentMessage.muxid_mux34();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU2TRIGGERMODE, static_cast<uint64_t>(mux_ref.configmessageresultu2triggermode()));
-                    bms_ivtmessagecommand_configmessageresultu2triggermode_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultu2triggermode)mux_ref.configmessageresultu2triggermode(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU2TRIGGERMODE, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU2RESERVED, static_cast<double>(mux_ref.configmessageresultu2reserved()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU2REPORTERROR, static_cast<double>(mux_ref.configmessageresultu2reporterror()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU2ENDIANNESS, static_cast<uint64_t>(mux_ref.configmessageresultu2endianness()));
-                    bms_ivtmessagecommand_configmessageresultu2endianness_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultu2endianness)mux_ref.configmessageresultu2endianness(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU2ENDIANNESS, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU2SIGN, static_cast<uint64_t>(mux_ref.configmessageresultu2sign()));
-                    bms_ivtmessagecommand_configmessageresultu2sign_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultu2sign)mux_ref.configmessageresultu2sign(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU2SIGN, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU2CYCLETIME, static_cast<double>(mux_ref.configmessageresultu2cycletime()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_35: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_35 &mux_ref = currentMessage.muxid_mux35();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU3TRIGGERMODE, static_cast<uint64_t>(mux_ref.configmessageresultu3triggermode()));
-                    bms_ivtmessagecommand_configmessageresultu3triggermode_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultu3triggermode)mux_ref.configmessageresultu3triggermode(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU3TRIGGERMODE, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU3RESERVED, static_cast<double>(mux_ref.configmessageresultu3reserved()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU3REPORTERROR, static_cast<double>(mux_ref.configmessageresultu3reporterror()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU3ENDIANNESS, static_cast<uint64_t>(mux_ref.configmessageresultu3endianness()));
-                    bms_ivtmessagecommand_configmessageresultu3endianness_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultu3endianness)mux_ref.configmessageresultu3endianness(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU3ENDIANNESS, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU3SIGN, static_cast<uint64_t>(mux_ref.configmessageresultu3sign()));
-                    bms_ivtmessagecommand_configmessageresultu3sign_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultu3sign)mux_ref.configmessageresultu3sign(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU3SIGN, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU3CYCLETIME, static_cast<double>(mux_ref.configmessageresultu3cycletime()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_36: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_36 &mux_ref = currentMessage.muxid_mux36();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTTTRIGGERMODE, static_cast<uint64_t>(mux_ref.configmessageresultttriggermode()));
-                    bms_ivtmessagecommand_configmessageresultttriggermode_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultttriggermode)mux_ref.configmessageresultttriggermode(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTTTRIGGERMODE, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTTRESERVED, static_cast<double>(mux_ref.configmessageresulttreserved()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTTREPORTERROR, static_cast<double>(mux_ref.configmessageresulttreporterror()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTTENDIANNESS, static_cast<uint64_t>(mux_ref.configmessageresulttendianness()));
-                    bms_ivtmessagecommand_configmessageresulttendianness_enum_to_string((CanBmsIvtmessagecommandConfigmessageresulttendianness)mux_ref.configmessageresulttendianness(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTTENDIANNESS, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTTSIGN, static_cast<uint64_t>(mux_ref.configmessageresulttsign()));
-                    bms_ivtmessagecommand_configmessageresulttsign_enum_to_string((CanBmsIvtmessagecommandConfigmessageresulttsign)mux_ref.configmessageresulttsign(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTTSIGN, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTTCYCLETIME, static_cast<double>(mux_ref.configmessageresulttcycletime()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_37: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_37 &mux_ref = currentMessage.muxid_mux37();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWTRIGGERMODE, static_cast<uint64_t>(mux_ref.configmessageresultwtriggermode()));
-                    bms_ivtmessagecommand_configmessageresultwtriggermode_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultwtriggermode)mux_ref.configmessageresultwtriggermode(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWTRIGGERMODE, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWRESERVED, static_cast<double>(mux_ref.configmessageresultwreserved()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWREPORTERROR, static_cast<double>(mux_ref.configmessageresultwreporterror()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWENDIANNESS, static_cast<uint64_t>(mux_ref.configmessageresultwendianness()));
-                    bms_ivtmessagecommand_configmessageresultwendianness_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultwendianness)mux_ref.configmessageresultwendianness(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWENDIANNESS, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWSIGN, static_cast<uint64_t>(mux_ref.configmessageresultwsign()));
-                    bms_ivtmessagecommand_configmessageresultwsign_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultwsign)mux_ref.configmessageresultwsign(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWSIGN, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWCYCLETIME, static_cast<double>(mux_ref.configmessageresultwcycletime()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_38: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_38 &mux_ref = currentMessage.muxid_mux38();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTASTRIGGERMODE, static_cast<uint64_t>(mux_ref.configmessageresultastriggermode()));
-                    bms_ivtmessagecommand_configmessageresultastriggermode_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultastriggermode)mux_ref.configmessageresultastriggermode(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTASTRIGGERMODE, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTASRESERVED, static_cast<double>(mux_ref.configmessageresultasreserved()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTASREPORTERROR, static_cast<double>(mux_ref.configmessageresultasreporterror()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTASENDIANNESS, static_cast<uint64_t>(mux_ref.configmessageresultasendianness()));
-                    bms_ivtmessagecommand_configmessageresultasendianness_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultasendianness)mux_ref.configmessageresultasendianness(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTASENDIANNESS, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTASSIGN, static_cast<uint64_t>(mux_ref.configmessageresultassign()));
-                    bms_ivtmessagecommand_configmessageresultassign_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultassign)mux_ref.configmessageresultassign(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTASSIGN, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTASCYCLETIME, static_cast<double>(mux_ref.configmessageresultascycletime()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_39: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_39 &mux_ref = currentMessage.muxid_mux39();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWHTRIGGERMODE, static_cast<uint64_t>(mux_ref.configmessageresultwhtriggermode()));
-                    bms_ivtmessagecommand_configmessageresultwhtriggermode_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultwhtriggermode)mux_ref.configmessageresultwhtriggermode(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWHTRIGGERMODE, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWHRESERVED, static_cast<double>(mux_ref.configmessageresultwhreserved()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWHREPORTERROR, static_cast<double>(mux_ref.configmessageresultwhreporterror()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWHENDIANNESS, static_cast<uint64_t>(mux_ref.configmessageresultwhendianness()));
-                    bms_ivtmessagecommand_configmessageresultwhendianness_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultwhendianness)mux_ref.configmessageresultwhendianness(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWHENDIANNESS, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWHSIGN, static_cast<uint64_t>(mux_ref.configmessageresultwhsign()));
-                    bms_ivtmessagecommand_configmessageresultwhsign_enum_to_string((CanBmsIvtmessagecommandConfigmessageresultwhsign)mux_ref.configmessageresultwhsign(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWHSIGN, static_cast<std::string>(buffer));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_48: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_48 &mux_ref = currentMessage.muxid_mux48();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_RESETITEM, static_cast<uint64_t>(mux_ref.resetitem()));
-                    bms_ivtmessagecommand_resetitem_enum_to_string((CanBmsIvtmessagecommandResetitem)mux_ref.resetitem(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_RESETITEM, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_RESETBYTE, static_cast<double>(mux_ref.resetbyte()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_RESETSERIALNUMBER, static_cast<double>(mux_ref.resetserialnumber()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_49: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_49 &mux_ref = currentMessage.muxid_mux49();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_TRIGGER, static_cast<double>(mux_ref.trigger()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_51: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_51 &mux_ref = currentMessage.muxid_mux51();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_OVERCURRENTTESTDURATION, static_cast<double>(mux_ref.overcurrenttestduration()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_52: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_52 &mux_ref = currentMessage.muxid_mux52();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETMODEACTUAL, static_cast<uint64_t>(mux_ref.setmodeactual()));
-                    bms_ivtmessagecommand_setmodeactual_enum_to_string((CanBmsIvtmessagecommandSetmodeactual)mux_ref.setmodeactual(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETMODEACTUAL, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETMODEOPERATION, static_cast<uint64_t>(mux_ref.setmodeoperation()));
-                    bms_ivtmessagecommand_setmodeoperation_enum_to_string((CanBmsIvtmessagecommandSetmodeoperation)mux_ref.setmodeoperation(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETMODEOPERATION, static_cast<std::string>(buffer));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SETMODEACCESSLEVELCODE, static_cast<double>(mux_ref.setmodeaccesslevelcode()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_53: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_53 &mux_ref = currentMessage.muxid_mux53();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_OVERCURRENTTHRESHOLDPOSITIVESET, static_cast<double>(mux_ref.overcurrentthresholdpositiveset()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_OVERCURRENTTHRESHOLDPOSITIVERESET, static_cast<double>(mux_ref.overcurrentthresholdpositivereset()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_54: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_54 &mux_ref = currentMessage.muxid_mux54();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_OVERCURRENTTHRESHOLDNEGATIVESET, static_cast<double>(mux_ref.overcurrentthresholdnegativeset()));
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_OVERCURRENTTHRESHOLDNEGATIVERESET, static_cast<double>(mux_ref.overcurrentthresholdnegativereset()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_58: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_58 &mux_ref = currentMessage.muxid_mux58();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_RESTARTBITRATE, static_cast<double>(mux_ref.restartbitrate()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_64: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_64 &mux_ref = currentMessage.muxid_mux64();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_MEASUREMENTERRORITEM, static_cast<double>(mux_ref.measurementerroritem()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_65: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_65 &mux_ref = currentMessage.muxid_mux65();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SYSTEMERRORITEM, static_cast<double>(mux_ref.systemerroritem()));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_66: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_66 &mux_ref = currentMessage.muxid_mux66();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM, static_cast<uint64_t>(mux_ref.overalllogdataerroritem()));
-                    bms_ivtmessagecommand_overalllogdataerroritem_enum_to_string((CanBmsIvtmessagecommandOveralllogdataerroritem)mux_ref.overalllogdataerroritem(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM, static_cast<std::string>(buffer));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_67: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_67 &mux_ref = currentMessage.muxid_mux67();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_LOGDATAERRORITEM, static_cast<uint64_t>(mux_ref.logdataerroritem()));
-                    bms_ivtmessagecommand_logdataerroritem_enum_to_string((CanBmsIvtmessagecommandLogdataerroritem)mux_ref.logdataerroritem(), buffer);
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_LOGDATAERRORITEM, static_cast<std::string>(buffer));
-                    break;
-                }
-                case IVTMESSAGECOMMAND_MUX_ID_80: {
-                    const bms::bms_ivtmessagecommand_muxid_mux_80 &mux_ref = currentMessage.muxid_mux80();
-                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CANIDSERIALNUMBER, static_cast<double>(mux_ref.canidserialnumber()));
-                    break;
-                }
-                default: {
-                    continue;
-                }
-            }
-            parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_MUXID, static_cast<double>(currentMessage.muxid()));
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(IVTMESSAGECOMMAND, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->ivtmessagedebug_size() != 0) {
-
-        for (int i = 0; i < pack->ivtmessagedebug_size(); i++) {
-            const bms::bms_ivtmessagedebug &currentMessage = pack->ivtmessagedebug(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(IVTMESSAGEDEBUG, IVTMESSAGEDEBUG_DUMMY, static_cast<double>(currentMessage.dummy()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(IVTMESSAGEDEBUG, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->ivtmessageresponse_size() != 0) {
-
-        for (int i = 0; i < pack->ivtmessageresponse_size(); i++) {
-            const bms::bms_ivtmessageresponse &currentMessage = pack->ivtmessageresponse(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-            switch (currentMessage.muxid()) {
-                case IVTMESSAGERESPONSE_MUX_ID_128: {
-                    const bms::bms_ivtmessageresponse_muxid_mux_128 &mux_ref = currentMessage.muxid_mux128();
-                    parseFunc(IVTMESSAGERESPONSE, IVTMESSAGERESPONSE_DUMMY, static_cast<double>(mux_ref.dummy()));
-                    break;
-                }
-                default: {
-                    continue;
-                }
-            }
-            parseFunc(IVTMESSAGERESPONSE, IVTMESSAGERESPONSE_MUXID, static_cast<double>(currentMessage.muxid()));
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(IVTMESSAGERESPONSE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->ivtmessageresulti_size() != 0) {
-
-        for (int i = 0; i < pack->ivtmessageresulti_size(); i++) {
-            const bms::bms_ivtmessageresulti &currentMessage = pack->ivtmessageresulti(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(IVTMESSAGERESULTI, IVTMESSAGERESULTI_MUXID, static_cast<double>(currentMessage.muxid()));
-            parseFunc(IVTMESSAGERESULTI, IVTMESSAGERESULTI_MESSAGECOUNT, static_cast<double>(currentMessage.messagecount()));
-            parseFunc(IVTMESSAGERESULTI, IVTMESSAGERESULTI_OCS, static_cast<double>(currentMessage.ocs()));
-            parseFunc(IVTMESSAGERESULTI, IVTMESSAGERESULTI_CHANNELERROR, static_cast<double>(currentMessage.channelerror()));
-            parseFunc(IVTMESSAGERESULTI, IVTMESSAGERESULTI_MEASUREMENTERROR, static_cast<double>(currentMessage.measurementerror()));
-            parseFunc(IVTMESSAGERESULTI, IVTMESSAGERESULTI_SYSTEMERROR, static_cast<double>(currentMessage.systemerror()));
-            parseFunc(IVTMESSAGERESULTI, IVTMESSAGERESULTI_CURRENT, static_cast<double>(currentMessage.current()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(IVTMESSAGERESULTI, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->ivtmessageresultu1_size() != 0) {
-
-        for (int i = 0; i < pack->ivtmessageresultu1_size(); i++) {
-            const bms::bms_ivtmessageresultu1 &currentMessage = pack->ivtmessageresultu1(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(IVTMESSAGERESULTU1, IVTMESSAGERESULTU1_MUXID, static_cast<double>(currentMessage.muxid()));
-            parseFunc(IVTMESSAGERESULTU1, IVTMESSAGERESULTU1_MESSAGECOUNT, static_cast<double>(currentMessage.messagecount()));
-            parseFunc(IVTMESSAGERESULTU1, IVTMESSAGERESULTU1_OCS, static_cast<double>(currentMessage.ocs()));
-            parseFunc(IVTMESSAGERESULTU1, IVTMESSAGERESULTU1_CHANNELERROR, static_cast<double>(currentMessage.channelerror()));
-            parseFunc(IVTMESSAGERESULTU1, IVTMESSAGERESULTU1_MEASUREMENTERROR, static_cast<double>(currentMessage.measurementerror()));
-            parseFunc(IVTMESSAGERESULTU1, IVTMESSAGERESULTU1_SYSTEMERROR, static_cast<double>(currentMessage.systemerror()));
-            parseFunc(IVTMESSAGERESULTU1, IVTMESSAGERESULTU1_VOLTAGE, static_cast<double>(currentMessage.voltage()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(IVTMESSAGERESULTU1, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->ivtmessageresultu2_size() != 0) {
-
-        for (int i = 0; i < pack->ivtmessageresultu2_size(); i++) {
-            const bms::bms_ivtmessageresultu2 &currentMessage = pack->ivtmessageresultu2(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(IVTMESSAGERESULTU2, IVTMESSAGERESULTU2_MUXID, static_cast<double>(currentMessage.muxid()));
-            parseFunc(IVTMESSAGERESULTU2, IVTMESSAGERESULTU2_MESSAGECOUNT, static_cast<double>(currentMessage.messagecount()));
-            parseFunc(IVTMESSAGERESULTU2, IVTMESSAGERESULTU2_OCS, static_cast<double>(currentMessage.ocs()));
-            parseFunc(IVTMESSAGERESULTU2, IVTMESSAGERESULTU2_CHANNELERROR, static_cast<double>(currentMessage.channelerror()));
-            parseFunc(IVTMESSAGERESULTU2, IVTMESSAGERESULTU2_MEASUREMENTERROR, static_cast<double>(currentMessage.measurementerror()));
-            parseFunc(IVTMESSAGERESULTU2, IVTMESSAGERESULTU2_SYSTEMERROR, static_cast<double>(currentMessage.systemerror()));
-            parseFunc(IVTMESSAGERESULTU2, IVTMESSAGERESULTU2_VOLTAGE, static_cast<double>(currentMessage.voltage()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(IVTMESSAGERESULTU2, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->ivtmessageresultu3_size() != 0) {
-
-        for (int i = 0; i < pack->ivtmessageresultu3_size(); i++) {
-            const bms::bms_ivtmessageresultu3 &currentMessage = pack->ivtmessageresultu3(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(IVTMESSAGERESULTU3, IVTMESSAGERESULTU3_MUXID, static_cast<double>(currentMessage.muxid()));
-            parseFunc(IVTMESSAGERESULTU3, IVTMESSAGERESULTU3_MESSAGECOUNT, static_cast<double>(currentMessage.messagecount()));
-            parseFunc(IVTMESSAGERESULTU3, IVTMESSAGERESULTU3_OCS, static_cast<double>(currentMessage.ocs()));
-            parseFunc(IVTMESSAGERESULTU3, IVTMESSAGERESULTU3_CHANNELERROR, static_cast<double>(currentMessage.channelerror()));
-            parseFunc(IVTMESSAGERESULTU3, IVTMESSAGERESULTU3_MEASUREMENTERROR, static_cast<double>(currentMessage.measurementerror()));
-            parseFunc(IVTMESSAGERESULTU3, IVTMESSAGERESULTU3_SYSTEMERROR, static_cast<double>(currentMessage.systemerror()));
-            parseFunc(IVTMESSAGERESULTU3, IVTMESSAGERESULTU3_VOLTAGE, static_cast<double>(currentMessage.voltage()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(IVTMESSAGERESULTU3, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->ivtmessageresultt_size() != 0) {
-
-        for (int i = 0; i < pack->ivtmessageresultt_size(); i++) {
-            const bms::bms_ivtmessageresultt &currentMessage = pack->ivtmessageresultt(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(IVTMESSAGERESULTT, IVTMESSAGERESULTT_MUXID, static_cast<double>(currentMessage.muxid()));
-            parseFunc(IVTMESSAGERESULTT, IVTMESSAGERESULTT_MESSAGECOUNT, static_cast<double>(currentMessage.messagecount()));
-            parseFunc(IVTMESSAGERESULTT, IVTMESSAGERESULTT_OCS, static_cast<double>(currentMessage.ocs()));
-            parseFunc(IVTMESSAGERESULTT, IVTMESSAGERESULTT_CHANNELERROR, static_cast<double>(currentMessage.channelerror()));
-            parseFunc(IVTMESSAGERESULTT, IVTMESSAGERESULTT_MEASUREMENTERROR, static_cast<double>(currentMessage.measurementerror()));
-            parseFunc(IVTMESSAGERESULTT, IVTMESSAGERESULTT_SYSTEMERROR, static_cast<double>(currentMessage.systemerror()));
-            parseFunc(IVTMESSAGERESULTT, IVTMESSAGERESULTT_TEMPERATURE, static_cast<double>(currentMessage.temperature()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(IVTMESSAGERESULTT, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->ivtmessageresultw_size() != 0) {
-
-        for (int i = 0; i < pack->ivtmessageresultw_size(); i++) {
-            const bms::bms_ivtmessageresultw &currentMessage = pack->ivtmessageresultw(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(IVTMESSAGERESULTW, IVTMESSAGERESULTW_MUXID, static_cast<double>(currentMessage.muxid()));
-            parseFunc(IVTMESSAGERESULTW, IVTMESSAGERESULTW_MESSAGECOUNT, static_cast<double>(currentMessage.messagecount()));
-            parseFunc(IVTMESSAGERESULTW, IVTMESSAGERESULTW_OCS, static_cast<double>(currentMessage.ocs()));
-            parseFunc(IVTMESSAGERESULTW, IVTMESSAGERESULTW_CHANNELERROR, static_cast<double>(currentMessage.channelerror()));
-            parseFunc(IVTMESSAGERESULTW, IVTMESSAGERESULTW_MEASUREMENTERROR, static_cast<double>(currentMessage.measurementerror()));
-            parseFunc(IVTMESSAGERESULTW, IVTMESSAGERESULTW_SYSTEMERROR, static_cast<double>(currentMessage.systemerror()));
-            parseFunc(IVTMESSAGERESULTW, IVTMESSAGERESULTW_POWER, static_cast<double>(currentMessage.power()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(IVTMESSAGERESULTW, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->ivtmessageresultas_size() != 0) {
-
-        for (int i = 0; i < pack->ivtmessageresultas_size(); i++) {
-            const bms::bms_ivtmessageresultas &currentMessage = pack->ivtmessageresultas(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(IVTMESSAGERESULTAS, IVTMESSAGERESULTAS_MUXID, static_cast<double>(currentMessage.muxid()));
-            parseFunc(IVTMESSAGERESULTAS, IVTMESSAGERESULTAS_MESSAGECOUNT, static_cast<double>(currentMessage.messagecount()));
-            parseFunc(IVTMESSAGERESULTAS, IVTMESSAGERESULTAS_OCS, static_cast<double>(currentMessage.ocs()));
-            parseFunc(IVTMESSAGERESULTAS, IVTMESSAGERESULTAS_CHANNELERROR, static_cast<double>(currentMessage.channelerror()));
-            parseFunc(IVTMESSAGERESULTAS, IVTMESSAGERESULTAS_MEASUREMENTERROR, static_cast<double>(currentMessage.measurementerror()));
-            parseFunc(IVTMESSAGERESULTAS, IVTMESSAGERESULTAS_SYSTEMERROR, static_cast<double>(currentMessage.systemerror()));
-            parseFunc(IVTMESSAGERESULTAS, IVTMESSAGERESULTAS_ELECTRICCHARGE, static_cast<double>(currentMessage.electriccharge()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(IVTMESSAGERESULTAS, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->ivtmessageresultwh_size() != 0) {
-
-        for (int i = 0; i < pack->ivtmessageresultwh_size(); i++) {
-            const bms::bms_ivtmessageresultwh &currentMessage = pack->ivtmessageresultwh(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(IVTMESSAGERESULTWH, IVTMESSAGERESULTWH_MUXID, static_cast<double>(currentMessage.muxid()));
-            parseFunc(IVTMESSAGERESULTWH, IVTMESSAGERESULTWH_MESSAGECOUNT, static_cast<double>(currentMessage.messagecount()));
-            parseFunc(IVTMESSAGERESULTWH, IVTMESSAGERESULTWH_OCS, static_cast<double>(currentMessage.ocs()));
-            parseFunc(IVTMESSAGERESULTWH, IVTMESSAGERESULTWH_CHANNELERROR, static_cast<double>(currentMessage.channelerror()));
-            parseFunc(IVTMESSAGERESULTWH, IVTMESSAGERESULTWH_MEASUREMENTERROR, static_cast<double>(currentMessage.measurementerror()));
-            parseFunc(IVTMESSAGERESULTWH, IVTMESSAGERESULTWH_SYSTEMERROR, static_cast<double>(currentMessage.systemerror()));
-            parseFunc(IVTMESSAGERESULTWH, IVTMESSAGERESULTWH_ENERGY, static_cast<double>(currentMessage.energy()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(IVTMESSAGERESULTWH, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard4flash_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard4flash_size(); i++) {
-            const bms::bms_tsaccellboard4flash &currentMessage = pack->tsaccellboard4flash(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACCELLBOARD4FLASH, TSACCELLBOARD4FLASH_MAINBOARDTX, static_cast<double>(currentMessage.mainboardtx()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD4FLASH, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
     if (pack->tsaccellboard4version_size() != 0) {
 
         for (int i = 0; i < pack->tsaccellboard4version_size(); i++) {
@@ -2373,8 +1321,8 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(TSACCELLBOARD4VERSIONINFO, TSACCELLBOARD4VERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
-            parseFunc(TSACCELLBOARD4VERSIONINFO, TSACCELLBOARD4VERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(TSACCELLBOARD4VERSIONINFO, TSACCELLBOARD4VERSIONINFO_BUILD_TIME, static_cast<double>(currentMessage.build_time()));
+            parseFunc(TSACCELLBOARD4VERSIONINFO, TSACCELLBOARD4VERSIONINFO_COMMIT_HASH, static_cast<double>(currentMessage.commit_hash()));
             parseFunc(TSACCELLBOARD4VERSIONINFO, TSACCELLBOARD4VERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -2415,8 +1363,8 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(TSACCELLBOARD4LIBCANVERSIONINFO, TSACCELLBOARD4LIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
-            parseFunc(TSACCELLBOARD4LIBCANVERSIONINFO, TSACCELLBOARD4LIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(TSACCELLBOARD4LIBCANVERSIONINFO, TSACCELLBOARD4LIBCANVERSIONINFO_GENERATION_TIME, static_cast<double>(currentMessage.generation_time()));
+            parseFunc(TSACCELLBOARD4LIBCANVERSIONINFO, TSACCELLBOARD4LIBCANVERSIONINFO_COMMIT_HASH, static_cast<double>(currentMessage.commit_hash()));
             parseFunc(TSACCELLBOARD4LIBCANVERSIONINFO, TSACCELLBOARD4LIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -2436,11 +1384,11 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(TSACCELLBOARD4BALANCINGTEMPERATURE, TSACCELLBOARD4BALANCINGTEMPERATURE_DISCHARGERESISTOR1, static_cast<double>(currentMessage.dischargeresistor1()));
-            parseFunc(TSACCELLBOARD4BALANCINGTEMPERATURE, TSACCELLBOARD4BALANCINGTEMPERATURE_DISCHARGERESISTOR2, static_cast<double>(currentMessage.dischargeresistor2()));
-            parseFunc(TSACCELLBOARD4BALANCINGTEMPERATURE, TSACCELLBOARD4BALANCINGTEMPERATURE_DISCHARGERESISTOR3, static_cast<double>(currentMessage.dischargeresistor3()));
-            parseFunc(TSACCELLBOARD4BALANCINGTEMPERATURE, TSACCELLBOARD4BALANCINGTEMPERATURE_DISCHARGERESISTOR4, static_cast<double>(currentMessage.dischargeresistor4()));
-            parseFunc(TSACCELLBOARD4BALANCINGTEMPERATURE, TSACCELLBOARD4BALANCINGTEMPERATURE_DISCHARGERESISTOR5, static_cast<double>(currentMessage.dischargeresistor5()));
+            parseFunc(TSACCELLBOARD4BALANCINGTEMPERATURE, TSACCELLBOARD4BALANCINGTEMPERATURE_DISCHARGE_RESISTOR1, static_cast<double>(currentMessage.discharge_resistor1()));
+            parseFunc(TSACCELLBOARD4BALANCINGTEMPERATURE, TSACCELLBOARD4BALANCINGTEMPERATURE_DISCHARGE_RESISTOR2, static_cast<double>(currentMessage.discharge_resistor2()));
+            parseFunc(TSACCELLBOARD4BALANCINGTEMPERATURE, TSACCELLBOARD4BALANCINGTEMPERATURE_DISCHARGE_RESISTOR3, static_cast<double>(currentMessage.discharge_resistor3()));
+            parseFunc(TSACCELLBOARD4BALANCINGTEMPERATURE, TSACCELLBOARD4BALANCINGTEMPERATURE_DISCHARGE_RESISTOR4, static_cast<double>(currentMessage.discharge_resistor4()));
+            parseFunc(TSACCELLBOARD4BALANCINGTEMPERATURE, TSACCELLBOARD4BALANCINGTEMPERATURE_DISCHARGE_RESISTOR5, static_cast<double>(currentMessage.discharge_resistor5()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(TSACCELLBOARD4BALANCINGTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -2502,28 +1450,28 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_POST, static_cast<double>(currentMessage.post()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_CELLUNDERVOLTAGE, static_cast<double>(currentMessage.cellundervoltage()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_CELLOVERVOLTAGE, static_cast<double>(currentMessage.cellovervoltage()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_CELLUNDERTEMPERATURE, static_cast<double>(currentMessage.cellundertemperature()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_CELLOVERTEMPERATURE, static_cast<double>(currentMessage.cellovertemperature()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_DISCHARGERESISTORUNDERTEMPERATURE, static_cast<double>(currentMessage.dischargeresistorundertemperature()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_DISCHARGERESISTOROVERTEMPERATURE, static_cast<double>(currentMessage.dischargeresistorovertemperature()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_CANCOMMUNICATION, static_cast<double>(currentMessage.cancommunication()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_CELL_UNDERVOLTAGE, static_cast<double>(currentMessage.cell_undervoltage()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_CELL_OVERVOLTAGE, static_cast<double>(currentMessage.cell_overvoltage()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_CELL_UNDERTEMPERATURE, static_cast<double>(currentMessage.cell_undertemperature()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_CELL_OVERTEMPERATURE, static_cast<double>(currentMessage.cell_overtemperature()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_DISCHARGE_RESISTOR_UNDERTEMPERATURE, static_cast<double>(currentMessage.discharge_resistor_undertemperature()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_DISCHARGE_RESISTOR_OVERTEMPERATURE, static_cast<double>(currentMessage.discharge_resistor_overtemperature()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_CAN_COMMUNICATION, static_cast<double>(currentMessage.can_communication()));
             parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_FLASH, static_cast<double>(currentMessage.flash()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_BMSMONITORCOMMUNICATION, static_cast<double>(currentMessage.bmsmonitorcommunication()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPENWIRE1, static_cast<double>(currentMessage.openwire1()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPENWIRE2, static_cast<double>(currentMessage.openwire2()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPENWIRE3, static_cast<double>(currentMessage.openwire3()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPENWIRE4, static_cast<double>(currentMessage.openwire4()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPENWIRE5, static_cast<double>(currentMessage.openwire5()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPENWIRE6, static_cast<double>(currentMessage.openwire6()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPENWIRE7, static_cast<double>(currentMessage.openwire7()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPENWIRE8, static_cast<double>(currentMessage.openwire8()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPENWIRE9, static_cast<double>(currentMessage.openwire9()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPENWIRE10, static_cast<double>(currentMessage.openwire10()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPENWIRE11, static_cast<double>(currentMessage.openwire11()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPENWIRE12, static_cast<double>(currentMessage.openwire12()));
-            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPENWIRE13, static_cast<double>(currentMessage.openwire13()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_BMS_MONITOR_COMMUNICATION, static_cast<double>(currentMessage.bms_monitor_communication()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPEN_WIRE1, static_cast<double>(currentMessage.open_wire1()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPEN_WIRE2, static_cast<double>(currentMessage.open_wire2()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPEN_WIRE3, static_cast<double>(currentMessage.open_wire3()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPEN_WIRE4, static_cast<double>(currentMessage.open_wire4()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPEN_WIRE5, static_cast<double>(currentMessage.open_wire5()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPEN_WIRE6, static_cast<double>(currentMessage.open_wire6()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPEN_WIRE7, static_cast<double>(currentMessage.open_wire7()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPEN_WIRE8, static_cast<double>(currentMessage.open_wire8()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPEN_WIRE9, static_cast<double>(currentMessage.open_wire9()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPEN_WIRE10, static_cast<double>(currentMessage.open_wire10()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPEN_WIRE11, static_cast<double>(currentMessage.open_wire11()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPEN_WIRE12, static_cast<double>(currentMessage.open_wire12()));
+            parseFunc(TSACCELLBOARD4ERROR, TSACCELLBOARD4ERROR_OPEN_WIRE13, static_cast<double>(currentMessage.open_wire13()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(TSACCELLBOARD4ERROR, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -2766,179 +1714,6 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
 #endif // LIBCAN_TIMESTAMP
         }
     }
-    if (pack->tsacmainboardflashset_size() != 0) {
-
-        for (int i = 0; i < pack->tsacmainboardflashset_size(); i++) {
-            const bms::bms_tsacmainboardflashset &currentMessage = pack->tsacmainboardflashset(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACMAINBOARDFLASHSET, TSACMAINBOARDFLASHSET_START, static_cast<double>(currentMessage.start()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACMAINBOARDFLASHSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsacmainboardflashcellboard1_size() != 0) {
-
-        for (int i = 0; i < pack->tsacmainboardflashcellboard1_size(); i++) {
-            const bms::bms_tsacmainboardflashcellboard1 &currentMessage = pack->tsacmainboardflashcellboard1(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACMAINBOARDFLASHCELLBOARD1, TSACMAINBOARDFLASHCELLBOARD1_TX, static_cast<double>(currentMessage.tx()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACMAINBOARDFLASHCELLBOARD1, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsacmainboardflashcellboard2_size() != 0) {
-
-        for (int i = 0; i < pack->tsacmainboardflashcellboard2_size(); i++) {
-            const bms::bms_tsacmainboardflashcellboard2 &currentMessage = pack->tsacmainboardflashcellboard2(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACMAINBOARDFLASHCELLBOARD2, TSACMAINBOARDFLASHCELLBOARD2_TX, static_cast<double>(currentMessage.tx()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACMAINBOARDFLASHCELLBOARD2, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsacmainboardflashcellboard3_size() != 0) {
-
-        for (int i = 0; i < pack->tsacmainboardflashcellboard3_size(); i++) {
-            const bms::bms_tsacmainboardflashcellboard3 &currentMessage = pack->tsacmainboardflashcellboard3(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACMAINBOARDFLASHCELLBOARD3, TSACMAINBOARDFLASHCELLBOARD3_TX, static_cast<double>(currentMessage.tx()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACMAINBOARDFLASHCELLBOARD3, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsacmainboardflashcellboard4_size() != 0) {
-
-        for (int i = 0; i < pack->tsacmainboardflashcellboard4_size(); i++) {
-            const bms::bms_tsacmainboardflashcellboard4 &currentMessage = pack->tsacmainboardflashcellboard4(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACMAINBOARDFLASHCELLBOARD4, TSACMAINBOARDFLASHCELLBOARD4_TX, static_cast<double>(currentMessage.tx()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACMAINBOARDFLASHCELLBOARD4, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsacmainboardflashcellboard5_size() != 0) {
-
-        for (int i = 0; i < pack->tsacmainboardflashcellboard5_size(); i++) {
-            const bms::bms_tsacmainboardflashcellboard5 &currentMessage = pack->tsacmainboardflashcellboard5(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACMAINBOARDFLASHCELLBOARD5, TSACMAINBOARDFLASHCELLBOARD5_TX, static_cast<double>(currentMessage.tx()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACMAINBOARDFLASHCELLBOARD5, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsacmainboardflashcellboard6_size() != 0) {
-
-        for (int i = 0; i < pack->tsacmainboardflashcellboard6_size(); i++) {
-            const bms::bms_tsacmainboardflashcellboard6 &currentMessage = pack->tsacmainboardflashcellboard6(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACMAINBOARDFLASHCELLBOARD6, TSACMAINBOARDFLASHCELLBOARD6_TX, static_cast<double>(currentMessage.tx()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACMAINBOARDFLASHCELLBOARD6, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsacmainboardbalancingset_size() != 0) {
-
-        for (int i = 0; i < pack->tsacmainboardbalancingset_size(); i++) {
-            const bms::bms_tsacmainboardbalancingset &currentMessage = pack->tsacmainboardbalancingset(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACMAINBOARDBALANCINGSET, TSACMAINBOARDBALANCINGSET_START, static_cast<double>(currentMessage.start()));
-            parseFunc(TSACMAINBOARDBALANCINGSET, TSACMAINBOARDBALANCINGSET_TARGET, static_cast<double>(currentMessage.target()));
-            parseFunc(TSACMAINBOARDBALANCINGSET, TSACMAINBOARDBALANCINGSET_THRESHOLD, static_cast<double>(currentMessage.threshold()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACMAINBOARDBALANCINGSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
-    if (pack->tsaccellboard5flash_size() != 0) {
-
-        for (int i = 0; i < pack->tsaccellboard5flash_size(); i++) {
-            const bms::bms_tsaccellboard5flash &currentMessage = pack->tsaccellboard5flash(i);
-#ifdef LIBCAN_TIMESTAMP
-            static uint64_t last_timestamp = 0;
-            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
-                continue;
-            else
-                last_timestamp = currentMessage.inner_timestamp();
-#endif // LIBCAN_TIMESTAMP
-
-            parseFunc(TSACCELLBOARD5FLASH, TSACCELLBOARD5FLASH_MAINBOARDTX, static_cast<double>(currentMessage.mainboardtx()));
-
-#ifdef LIBCAN_TIMESTAMP
-            parseFunc(TSACCELLBOARD5FLASH, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
-#endif // LIBCAN_TIMESTAMP
-        }
-    }
     if (pack->tsaccellboard5version_size() != 0) {
 
         for (int i = 0; i < pack->tsaccellboard5version_size(); i++) {
@@ -2972,8 +1747,8 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(TSACCELLBOARD5VERSIONINFO, TSACCELLBOARD5VERSIONINFO_BUILDTIME, static_cast<double>(currentMessage.buildtime()));
-            parseFunc(TSACCELLBOARD5VERSIONINFO, TSACCELLBOARD5VERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(TSACCELLBOARD5VERSIONINFO, TSACCELLBOARD5VERSIONINFO_BUILD_TIME, static_cast<double>(currentMessage.build_time()));
+            parseFunc(TSACCELLBOARD5VERSIONINFO, TSACCELLBOARD5VERSIONINFO_COMMIT_HASH, static_cast<double>(currentMessage.commit_hash()));
             parseFunc(TSACCELLBOARD5VERSIONINFO, TSACCELLBOARD5VERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -3014,8 +1789,8 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(TSACCELLBOARD5LIBCANVERSIONINFO, TSACCELLBOARD5LIBCANVERSIONINFO_GENERATIONTIME, static_cast<double>(currentMessage.generationtime()));
-            parseFunc(TSACCELLBOARD5LIBCANVERSIONINFO, TSACCELLBOARD5LIBCANVERSIONINFO_COMMITHASH, static_cast<double>(currentMessage.commithash()));
+            parseFunc(TSACCELLBOARD5LIBCANVERSIONINFO, TSACCELLBOARD5LIBCANVERSIONINFO_GENERATION_TIME, static_cast<double>(currentMessage.generation_time()));
+            parseFunc(TSACCELLBOARD5LIBCANVERSIONINFO, TSACCELLBOARD5LIBCANVERSIONINFO_COMMIT_HASH, static_cast<double>(currentMessage.commit_hash()));
             parseFunc(TSACCELLBOARD5LIBCANVERSIONINFO, TSACCELLBOARD5LIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -3035,11 +1810,11 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(TSACCELLBOARD5BALANCINGTEMPERATURE, TSACCELLBOARD5BALANCINGTEMPERATURE_DISCHARGERESISTOR1, static_cast<double>(currentMessage.dischargeresistor1()));
-            parseFunc(TSACCELLBOARD5BALANCINGTEMPERATURE, TSACCELLBOARD5BALANCINGTEMPERATURE_DISCHARGERESISTOR2, static_cast<double>(currentMessage.dischargeresistor2()));
-            parseFunc(TSACCELLBOARD5BALANCINGTEMPERATURE, TSACCELLBOARD5BALANCINGTEMPERATURE_DISCHARGERESISTOR3, static_cast<double>(currentMessage.dischargeresistor3()));
-            parseFunc(TSACCELLBOARD5BALANCINGTEMPERATURE, TSACCELLBOARD5BALANCINGTEMPERATURE_DISCHARGERESISTOR4, static_cast<double>(currentMessage.dischargeresistor4()));
-            parseFunc(TSACCELLBOARD5BALANCINGTEMPERATURE, TSACCELLBOARD5BALANCINGTEMPERATURE_DISCHARGERESISTOR5, static_cast<double>(currentMessage.dischargeresistor5()));
+            parseFunc(TSACCELLBOARD5BALANCINGTEMPERATURE, TSACCELLBOARD5BALANCINGTEMPERATURE_DISCHARGE_RESISTOR1, static_cast<double>(currentMessage.discharge_resistor1()));
+            parseFunc(TSACCELLBOARD5BALANCINGTEMPERATURE, TSACCELLBOARD5BALANCINGTEMPERATURE_DISCHARGE_RESISTOR2, static_cast<double>(currentMessage.discharge_resistor2()));
+            parseFunc(TSACCELLBOARD5BALANCINGTEMPERATURE, TSACCELLBOARD5BALANCINGTEMPERATURE_DISCHARGE_RESISTOR3, static_cast<double>(currentMessage.discharge_resistor3()));
+            parseFunc(TSACCELLBOARD5BALANCINGTEMPERATURE, TSACCELLBOARD5BALANCINGTEMPERATURE_DISCHARGE_RESISTOR4, static_cast<double>(currentMessage.discharge_resistor4()));
+            parseFunc(TSACCELLBOARD5BALANCINGTEMPERATURE, TSACCELLBOARD5BALANCINGTEMPERATURE_DISCHARGE_RESISTOR5, static_cast<double>(currentMessage.discharge_resistor5()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(TSACCELLBOARD5BALANCINGTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -3101,28 +1876,28 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_POST, static_cast<double>(currentMessage.post()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_CELLUNDERVOLTAGE, static_cast<double>(currentMessage.cellundervoltage()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_CELLOVERVOLTAGE, static_cast<double>(currentMessage.cellovervoltage()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_CELLUNDERTEMPERATURE, static_cast<double>(currentMessage.cellundertemperature()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_CELLOVERTEMPERATURE, static_cast<double>(currentMessage.cellovertemperature()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_DISCHARGERESISTORUNDERTEMPERATURE, static_cast<double>(currentMessage.dischargeresistorundertemperature()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_DISCHARGERESISTOROVERTEMPERATURE, static_cast<double>(currentMessage.dischargeresistorovertemperature()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_CANCOMMUNICATION, static_cast<double>(currentMessage.cancommunication()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_CELL_UNDERVOLTAGE, static_cast<double>(currentMessage.cell_undervoltage()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_CELL_OVERVOLTAGE, static_cast<double>(currentMessage.cell_overvoltage()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_CELL_UNDERTEMPERATURE, static_cast<double>(currentMessage.cell_undertemperature()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_CELL_OVERTEMPERATURE, static_cast<double>(currentMessage.cell_overtemperature()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_DISCHARGE_RESISTOR_UNDERTEMPERATURE, static_cast<double>(currentMessage.discharge_resistor_undertemperature()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_DISCHARGE_RESISTOR_OVERTEMPERATURE, static_cast<double>(currentMessage.discharge_resistor_overtemperature()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_CAN_COMMUNICATION, static_cast<double>(currentMessage.can_communication()));
             parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_FLASH, static_cast<double>(currentMessage.flash()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_BMSMONITORCOMMUNICATION, static_cast<double>(currentMessage.bmsmonitorcommunication()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPENWIRE1, static_cast<double>(currentMessage.openwire1()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPENWIRE2, static_cast<double>(currentMessage.openwire2()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPENWIRE3, static_cast<double>(currentMessage.openwire3()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPENWIRE4, static_cast<double>(currentMessage.openwire4()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPENWIRE5, static_cast<double>(currentMessage.openwire5()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPENWIRE6, static_cast<double>(currentMessage.openwire6()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPENWIRE7, static_cast<double>(currentMessage.openwire7()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPENWIRE8, static_cast<double>(currentMessage.openwire8()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPENWIRE9, static_cast<double>(currentMessage.openwire9()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPENWIRE10, static_cast<double>(currentMessage.openwire10()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPENWIRE11, static_cast<double>(currentMessage.openwire11()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPENWIRE12, static_cast<double>(currentMessage.openwire12()));
-            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPENWIRE13, static_cast<double>(currentMessage.openwire13()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_BMS_MONITOR_COMMUNICATION, static_cast<double>(currentMessage.bms_monitor_communication()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPEN_WIRE1, static_cast<double>(currentMessage.open_wire1()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPEN_WIRE2, static_cast<double>(currentMessage.open_wire2()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPEN_WIRE3, static_cast<double>(currentMessage.open_wire3()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPEN_WIRE4, static_cast<double>(currentMessage.open_wire4()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPEN_WIRE5, static_cast<double>(currentMessage.open_wire5()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPEN_WIRE6, static_cast<double>(currentMessage.open_wire6()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPEN_WIRE7, static_cast<double>(currentMessage.open_wire7()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPEN_WIRE8, static_cast<double>(currentMessage.open_wire8()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPEN_WIRE9, static_cast<double>(currentMessage.open_wire9()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPEN_WIRE10, static_cast<double>(currentMessage.open_wire10()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPEN_WIRE11, static_cast<double>(currentMessage.open_wire11()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPEN_WIRE12, static_cast<double>(currentMessage.open_wire12()));
+            parseFunc(TSACCELLBOARD5ERROR, TSACCELLBOARD5ERROR_OPEN_WIRE13, static_cast<double>(currentMessage.open_wire13()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(TSACCELLBOARD5ERROR, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -3365,8 +2140,1190 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
 #endif // LIBCAN_TIMESTAMP
         }
     }
+    if (pack->tsaccellboard6version_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard6version_size(); i++) {
+            const bms::bms_tsaccellboard6version &currentMessage = pack->tsaccellboard6version(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(TSACCELLBOARD6VERSION, TSACCELLBOARD6VERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(TSACCELLBOARD6VERSION, TSACCELLBOARD6VERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(TSACCELLBOARD6VERSION, TSACCELLBOARD6VERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD6VERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard6versioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard6versioninfo_size(); i++) {
+            const bms::bms_tsaccellboard6versioninfo &currentMessage = pack->tsaccellboard6versioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(TSACCELLBOARD6VERSIONINFO, TSACCELLBOARD6VERSIONINFO_BUILD_TIME, static_cast<double>(currentMessage.build_time()));
+            parseFunc(TSACCELLBOARD6VERSIONINFO, TSACCELLBOARD6VERSIONINFO_COMMIT_HASH, static_cast<double>(currentMessage.commit_hash()));
+            parseFunc(TSACCELLBOARD6VERSIONINFO, TSACCELLBOARD6VERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD6VERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard6libcanversion_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard6libcanversion_size(); i++) {
+            const bms::bms_tsaccellboard6libcanversion &currentMessage = pack->tsaccellboard6libcanversion(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(TSACCELLBOARD6LIBCANVERSION, TSACCELLBOARD6LIBCANVERSION_MAJOR, static_cast<double>(currentMessage.major()));
+            parseFunc(TSACCELLBOARD6LIBCANVERSION, TSACCELLBOARD6LIBCANVERSION_MINOR, static_cast<double>(currentMessage.minor()));
+            parseFunc(TSACCELLBOARD6LIBCANVERSION, TSACCELLBOARD6LIBCANVERSION_PATCH, static_cast<double>(currentMessage.patch()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD6LIBCANVERSION, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard6libcanversioninfo_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard6libcanversioninfo_size(); i++) {
+            const bms::bms_tsaccellboard6libcanversioninfo &currentMessage = pack->tsaccellboard6libcanversioninfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(TSACCELLBOARD6LIBCANVERSIONINFO, TSACCELLBOARD6LIBCANVERSIONINFO_GENERATION_TIME, static_cast<double>(currentMessage.generation_time()));
+            parseFunc(TSACCELLBOARD6LIBCANVERSIONINFO, TSACCELLBOARD6LIBCANVERSIONINFO_COMMIT_HASH, static_cast<double>(currentMessage.commit_hash()));
+            parseFunc(TSACCELLBOARD6LIBCANVERSIONINFO, TSACCELLBOARD6LIBCANVERSIONINFO_DIRTY, static_cast<double>(currentMessage.dirty()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD6LIBCANVERSIONINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard6balancingtemperature_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard6balancingtemperature_size(); i++) {
+            const bms::bms_tsaccellboard6balancingtemperature &currentMessage = pack->tsaccellboard6balancingtemperature(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(TSACCELLBOARD6BALANCINGTEMPERATURE, TSACCELLBOARD6BALANCINGTEMPERATURE_DISCHARGE_RESISTOR1, static_cast<double>(currentMessage.discharge_resistor1()));
+            parseFunc(TSACCELLBOARD6BALANCINGTEMPERATURE, TSACCELLBOARD6BALANCINGTEMPERATURE_DISCHARGE_RESISTOR2, static_cast<double>(currentMessage.discharge_resistor2()));
+            parseFunc(TSACCELLBOARD6BALANCINGTEMPERATURE, TSACCELLBOARD6BALANCINGTEMPERATURE_DISCHARGE_RESISTOR3, static_cast<double>(currentMessage.discharge_resistor3()));
+            parseFunc(TSACCELLBOARD6BALANCINGTEMPERATURE, TSACCELLBOARD6BALANCINGTEMPERATURE_DISCHARGE_RESISTOR4, static_cast<double>(currentMessage.discharge_resistor4()));
+            parseFunc(TSACCELLBOARD6BALANCINGTEMPERATURE, TSACCELLBOARD6BALANCINGTEMPERATURE_DISCHARGE_RESISTOR5, static_cast<double>(currentMessage.discharge_resistor5()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD6BALANCINGTEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard6balancing_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard6balancing_size(); i++) {
+            const bms::bms_tsaccellboard6balancing &currentMessage = pack->tsaccellboard6balancing(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL1, static_cast<double>(currentMessage.cell1()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL2, static_cast<double>(currentMessage.cell2()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL3, static_cast<double>(currentMessage.cell3()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL4, static_cast<double>(currentMessage.cell4()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL5, static_cast<double>(currentMessage.cell5()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL6, static_cast<double>(currentMessage.cell6()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL7, static_cast<double>(currentMessage.cell7()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL8, static_cast<double>(currentMessage.cell8()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL9, static_cast<double>(currentMessage.cell9()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL10, static_cast<double>(currentMessage.cell10()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL11, static_cast<double>(currentMessage.cell11()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL12, static_cast<double>(currentMessage.cell12()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL13, static_cast<double>(currentMessage.cell13()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL14, static_cast<double>(currentMessage.cell14()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL15, static_cast<double>(currentMessage.cell15()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL16, static_cast<double>(currentMessage.cell16()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL17, static_cast<double>(currentMessage.cell17()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL18, static_cast<double>(currentMessage.cell18()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL19, static_cast<double>(currentMessage.cell19()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL20, static_cast<double>(currentMessage.cell20()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL21, static_cast<double>(currentMessage.cell21()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL22, static_cast<double>(currentMessage.cell22()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL23, static_cast<double>(currentMessage.cell23()));
+            parseFunc(TSACCELLBOARD6BALANCING, TSACCELLBOARD6BALANCING_CELL24, static_cast<double>(currentMessage.cell24()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD6BALANCING, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard6error_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard6error_size(); i++) {
+            const bms::bms_tsaccellboard6error &currentMessage = pack->tsaccellboard6error(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_POST, static_cast<double>(currentMessage.post()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_CELL_UNDERVOLTAGE, static_cast<double>(currentMessage.cell_undervoltage()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_CELL_OVERVOLTAGE, static_cast<double>(currentMessage.cell_overvoltage()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_CELL_UNDERTEMPERATURE, static_cast<double>(currentMessage.cell_undertemperature()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_CELL_OVERTEMPERATURE, static_cast<double>(currentMessage.cell_overtemperature()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_DISCHARGE_RESISTOR_UNDERTEMPERATURE, static_cast<double>(currentMessage.discharge_resistor_undertemperature()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_DISCHARGE_RESISTOR_OVERTEMPERATURE, static_cast<double>(currentMessage.discharge_resistor_overtemperature()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_CAN_COMMUNICATION, static_cast<double>(currentMessage.can_communication()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_FLASH, static_cast<double>(currentMessage.flash()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_BMS_MONITOR_COMMUNICATION, static_cast<double>(currentMessage.bms_monitor_communication()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPEN_WIRE1, static_cast<double>(currentMessage.open_wire1()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPEN_WIRE2, static_cast<double>(currentMessage.open_wire2()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPEN_WIRE3, static_cast<double>(currentMessage.open_wire3()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPEN_WIRE4, static_cast<double>(currentMessage.open_wire4()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPEN_WIRE5, static_cast<double>(currentMessage.open_wire5()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPEN_WIRE6, static_cast<double>(currentMessage.open_wire6()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPEN_WIRE7, static_cast<double>(currentMessage.open_wire7()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPEN_WIRE8, static_cast<double>(currentMessage.open_wire8()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPEN_WIRE9, static_cast<double>(currentMessage.open_wire9()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPEN_WIRE10, static_cast<double>(currentMessage.open_wire10()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPEN_WIRE11, static_cast<double>(currentMessage.open_wire11()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPEN_WIRE12, static_cast<double>(currentMessage.open_wire12()));
+            parseFunc(TSACCELLBOARD6ERROR, TSACCELLBOARD6ERROR_OPEN_WIRE13, static_cast<double>(currentMessage.open_wire13()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD6ERROR, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard6fsm_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard6fsm_size(); i++) {
+            const bms::bms_tsaccellboard6fsm &currentMessage = pack->tsaccellboard6fsm(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(TSACCELLBOARD6FSM, TSACCELLBOARD6FSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
+            bms_tsaccellboard6fsm_status_enum_to_string((CanBmsTsaccellboard6fsmStatus)currentMessage.status(), buffer);
+            parseFunc(TSACCELLBOARD6FSM, TSACCELLBOARD6FSM_STATUS, static_cast<std::string>(buffer));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD6FSM, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard6voltage_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard6voltage_size(); i++) {
+            const bms::bms_tsaccellboard6voltage &currentMessage = pack->tsaccellboard6voltage(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+            switch (currentMessage.group()) {
+                case TSACCELLBOARD6VOLTAGE_MUX_ID_0: {
+                    const bms::bms_tsaccellboard6voltage_group_mux_0 &mux_ref = currentMessage.group_mux0();
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL1, static_cast<double>(mux_ref.cell1()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL2, static_cast<double>(mux_ref.cell2()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL3, static_cast<double>(mux_ref.cell3()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL4, static_cast<double>(mux_ref.cell4()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL5, static_cast<double>(mux_ref.cell5()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL6, static_cast<double>(mux_ref.cell6()));
+                    break;
+                }
+                case TSACCELLBOARD6VOLTAGE_MUX_ID_1: {
+                    const bms::bms_tsaccellboard6voltage_group_mux_1 &mux_ref = currentMessage.group_mux1();
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL7, static_cast<double>(mux_ref.cell7()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL8, static_cast<double>(mux_ref.cell8()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL9, static_cast<double>(mux_ref.cell9()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL10, static_cast<double>(mux_ref.cell10()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL11, static_cast<double>(mux_ref.cell11()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL12, static_cast<double>(mux_ref.cell12()));
+                    break;
+                }
+                case TSACCELLBOARD6VOLTAGE_MUX_ID_2: {
+                    const bms::bms_tsaccellboard6voltage_group_mux_2 &mux_ref = currentMessage.group_mux2();
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL13, static_cast<double>(mux_ref.cell13()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL14, static_cast<double>(mux_ref.cell14()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL15, static_cast<double>(mux_ref.cell15()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL16, static_cast<double>(mux_ref.cell16()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL17, static_cast<double>(mux_ref.cell17()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL18, static_cast<double>(mux_ref.cell18()));
+                    break;
+                }
+                case TSACCELLBOARD6VOLTAGE_MUX_ID_3: {
+                    const bms::bms_tsaccellboard6voltage_group_mux_3 &mux_ref = currentMessage.group_mux3();
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL19, static_cast<double>(mux_ref.cell19()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL20, static_cast<double>(mux_ref.cell20()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL21, static_cast<double>(mux_ref.cell21()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL22, static_cast<double>(mux_ref.cell22()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL23, static_cast<double>(mux_ref.cell23()));
+                    parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_CELL24, static_cast<double>(mux_ref.cell24()));
+                    break;
+                }
+                default: {
+                    continue;
+                }
+            }
+            parseFunc(TSACCELLBOARD6VOLTAGE, TSACCELLBOARD6VOLTAGE_GROUP, static_cast<double>(currentMessage.group()));
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD6VOLTAGE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard6temperatureinfo_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard6temperatureinfo_size(); i++) {
+            const bms::bms_tsaccellboard6temperatureinfo &currentMessage = pack->tsaccellboard6temperatureinfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(TSACCELLBOARD6TEMPERATUREINFO, TSACCELLBOARD6TEMPERATUREINFO_MIN, static_cast<double>(currentMessage.min()));
+            parseFunc(TSACCELLBOARD6TEMPERATUREINFO, TSACCELLBOARD6TEMPERATUREINFO_MAX, static_cast<double>(currentMessage.max()));
+            parseFunc(TSACCELLBOARD6TEMPERATUREINFO, TSACCELLBOARD6TEMPERATUREINFO_AVERAGE, static_cast<double>(currentMessage.average()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD6TEMPERATUREINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard6temperature_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard6temperature_size(); i++) {
+            const bms::bms_tsaccellboard6temperature &currentMessage = pack->tsaccellboard6temperature(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+            switch (currentMessage.group()) {
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_0: {
+                    const bms::bms_tsaccellboard6temperature_group_mux_0 &mux_ref = currentMessage.group_mux0();
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL1, static_cast<double>(mux_ref.cell1()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL2, static_cast<double>(mux_ref.cell2()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL3, static_cast<double>(mux_ref.cell3()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL4, static_cast<double>(mux_ref.cell4()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL5, static_cast<double>(mux_ref.cell5()));
+                    break;
+                }
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_1: {
+                    const bms::bms_tsaccellboard6temperature_group_mux_1 &mux_ref = currentMessage.group_mux1();
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL6, static_cast<double>(mux_ref.cell6()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL7, static_cast<double>(mux_ref.cell7()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL8, static_cast<double>(mux_ref.cell8()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL9, static_cast<double>(mux_ref.cell9()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL10, static_cast<double>(mux_ref.cell10()));
+                    break;
+                }
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_2: {
+                    const bms::bms_tsaccellboard6temperature_group_mux_2 &mux_ref = currentMessage.group_mux2();
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL11, static_cast<double>(mux_ref.cell11()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL12, static_cast<double>(mux_ref.cell12()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL13, static_cast<double>(mux_ref.cell13()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL14, static_cast<double>(mux_ref.cell14()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL15, static_cast<double>(mux_ref.cell15()));
+                    break;
+                }
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_3: {
+                    const bms::bms_tsaccellboard6temperature_group_mux_3 &mux_ref = currentMessage.group_mux3();
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL16, static_cast<double>(mux_ref.cell16()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL17, static_cast<double>(mux_ref.cell17()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL18, static_cast<double>(mux_ref.cell18()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL19, static_cast<double>(mux_ref.cell19()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL20, static_cast<double>(mux_ref.cell20()));
+                    break;
+                }
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_4: {
+                    const bms::bms_tsaccellboard6temperature_group_mux_4 &mux_ref = currentMessage.group_mux4();
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL21, static_cast<double>(mux_ref.cell21()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL22, static_cast<double>(mux_ref.cell22()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL23, static_cast<double>(mux_ref.cell23()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL24, static_cast<double>(mux_ref.cell24()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL25, static_cast<double>(mux_ref.cell25()));
+                    break;
+                }
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_5: {
+                    const bms::bms_tsaccellboard6temperature_group_mux_5 &mux_ref = currentMessage.group_mux5();
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL26, static_cast<double>(mux_ref.cell26()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL27, static_cast<double>(mux_ref.cell27()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL28, static_cast<double>(mux_ref.cell28()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL29, static_cast<double>(mux_ref.cell29()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL30, static_cast<double>(mux_ref.cell30()));
+                    break;
+                }
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_6: {
+                    const bms::bms_tsaccellboard6temperature_group_mux_6 &mux_ref = currentMessage.group_mux6();
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL31, static_cast<double>(mux_ref.cell31()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL32, static_cast<double>(mux_ref.cell32()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL33, static_cast<double>(mux_ref.cell33()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL34, static_cast<double>(mux_ref.cell34()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL35, static_cast<double>(mux_ref.cell35()));
+                    break;
+                }
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_7: {
+                    const bms::bms_tsaccellboard6temperature_group_mux_7 &mux_ref = currentMessage.group_mux7();
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL36, static_cast<double>(mux_ref.cell36()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL37, static_cast<double>(mux_ref.cell37()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL38, static_cast<double>(mux_ref.cell38()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL39, static_cast<double>(mux_ref.cell39()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL40, static_cast<double>(mux_ref.cell40()));
+                    break;
+                }
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_8: {
+                    const bms::bms_tsaccellboard6temperature_group_mux_8 &mux_ref = currentMessage.group_mux8();
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL41, static_cast<double>(mux_ref.cell41()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL42, static_cast<double>(mux_ref.cell42()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL43, static_cast<double>(mux_ref.cell43()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL44, static_cast<double>(mux_ref.cell44()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL45, static_cast<double>(mux_ref.cell45()));
+                    break;
+                }
+                case TSACCELLBOARD6TEMPERATURE_MUX_ID_9: {
+                    const bms::bms_tsaccellboard6temperature_group_mux_9 &mux_ref = currentMessage.group_mux9();
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL46, static_cast<double>(mux_ref.cell46()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL47, static_cast<double>(mux_ref.cell47()));
+                    parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_CELL48, static_cast<double>(mux_ref.cell48()));
+                    break;
+                }
+                default: {
+                    continue;
+                }
+            }
+            parseFunc(TSACCELLBOARD6TEMPERATURE, TSACCELLBOARD6TEMPERATURE_GROUP, static_cast<double>(currentMessage.group()));
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD6TEMPERATURE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard6voltageinfo_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard6voltageinfo_size(); i++) {
+            const bms::bms_tsaccellboard6voltageinfo &currentMessage = pack->tsaccellboard6voltageinfo(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(TSACCELLBOARD6VOLTAGEINFO, TSACCELLBOARD6VOLTAGEINFO_TOTAL, static_cast<double>(currentMessage.total()));
+            parseFunc(TSACCELLBOARD6VOLTAGEINFO, TSACCELLBOARD6VOLTAGEINFO_AVERAGE, static_cast<double>(currentMessage.average()));
+            parseFunc(TSACCELLBOARD6VOLTAGEINFO, TSACCELLBOARD6VOLTAGEINFO_MIN, static_cast<double>(currentMessage.min()));
+            parseFunc(TSACCELLBOARD6VOLTAGEINFO, TSACCELLBOARD6VOLTAGEINFO_MAX, static_cast<double>(currentMessage.max()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD6VOLTAGEINFO, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->ivtmessagecommand_size() != 0) {
+
+        for (int i = 0; i < pack->ivtmessagecommand_size(); i++) {
+            const bms::bms_ivtmessagecommand &currentMessage = pack->ivtmessagecommand(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+            switch (currentMessage.mux_id()) {
+                case IVTMESSAGECOMMAND_MUX_ID_16: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_16 &mux_ref = currentMessage.mux_id_mux16();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_RESULT_I_CAN_ID, static_cast<double>(mux_ref.set_can_id_message_result_i_can_id()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_RESULT_I_SERIAL_NUMBER, static_cast<double>(mux_ref.set_can_id_message_result_i_serial_number()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_17: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_17 &mux_ref = currentMessage.mux_id_mux17();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_RESULT_U1_CAN_ID, static_cast<double>(mux_ref.set_can_id_message_result_u1_can_id()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_RESULT_U1_SERIAL_NUMBER, static_cast<double>(mux_ref.set_can_id_message_result_u1_serial_number()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_18: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_18 &mux_ref = currentMessage.mux_id_mux18();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_RESULT_U2_CAN_ID, static_cast<double>(mux_ref.set_can_id_message_result_u2_can_id()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_RESULT_U2_SERIAL_NUMBER, static_cast<double>(mux_ref.set_can_id_message_result_u2_serial_number()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_19: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_19 &mux_ref = currentMessage.mux_id_mux19();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_RESULT_U3_CAN_ID, static_cast<double>(mux_ref.set_can_id_message_result_u3_can_id()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_RESULT_U3_SERIAL_NUMBER, static_cast<double>(mux_ref.set_can_id_message_result_u3_serial_number()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_20: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_20 &mux_ref = currentMessage.mux_id_mux20();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_RESULT_T_CAN_ID, static_cast<double>(mux_ref.set_can_id_message_result_t_can_id()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_RESULT_T_SERIAL_NUMBER, static_cast<double>(mux_ref.set_can_id_message_result_t_serial_number()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_21: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_21 &mux_ref = currentMessage.mux_id_mux21();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_RESULT_W_CAN_ID, static_cast<double>(mux_ref.set_can_id_message_result_w_can_id()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_RESULT_W_SERIAL_NUMBER, static_cast<double>(mux_ref.set_can_id_message_result_w_serial_number()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_22: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_22 &mux_ref = currentMessage.mux_id_mux22();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_RESULT_AS_CAN_ID, static_cast<double>(mux_ref.set_can_id_message_result_as_can_id()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_RESULT_AS_SERIAL_NUMBER, static_cast<double>(mux_ref.set_can_id_message_result_as_serial_number()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_23: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_23 &mux_ref = currentMessage.mux_id_mux23();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_RESULT_WH_CAN_ID, static_cast<double>(mux_ref.set_can_id_message_result_wh_can_id()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_RESULT_WH_SERIAL_NUMBER, static_cast<double>(mux_ref.set_can_id_message_result_wh_serial_number()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_29: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_29 &mux_ref = currentMessage.mux_id_mux29();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_COMMAND_CAN_ID, static_cast<double>(mux_ref.set_can_id_message_command_can_id()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_COMMAND_SERIAL_NUMBER, static_cast<double>(mux_ref.set_can_id_message_command_serial_number()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_31: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_31 &mux_ref = currentMessage.mux_id_mux31();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_RESPONSE_CAN_ID, static_cast<double>(mux_ref.set_can_id_message_response_can_id()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_CAN_ID_MESSAGE_RESPONSE_SERIAL_NUMBER, static_cast<double>(mux_ref.set_can_id_message_response_serial_number()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_32: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_32 &mux_ref = currentMessage.mux_id_mux32();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_I_TRIGGER_MODE, static_cast<uint64_t>(mux_ref.config_message_result_i_trigger_mode()));
+                    bms_ivtmessagecommand_config_message_result_i_trigger_mode_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultITriggerMode)mux_ref.config_message_result_i_trigger_mode(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_I_TRIGGER_MODE, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_I_RESERVED, static_cast<double>(mux_ref.config_message_result_i_reserved()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_I_REPORT_ERROR, static_cast<double>(mux_ref.config_message_result_i_report_error()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_I_ENDIANNESS, static_cast<uint64_t>(mux_ref.config_message_result_i_endianness()));
+                    bms_ivtmessagecommand_config_message_result_i_endianness_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultIEndianness)mux_ref.config_message_result_i_endianness(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_I_ENDIANNESS, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_I_SIGN, static_cast<uint64_t>(mux_ref.config_message_result_i_sign()));
+                    bms_ivtmessagecommand_config_message_result_i_sign_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultISign)mux_ref.config_message_result_i_sign(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_I_SIGN, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_I_CYCLE_TIME, static_cast<double>(mux_ref.config_message_result_i_cycle_time()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_33: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_33 &mux_ref = currentMessage.mux_id_mux33();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U1_TRIGGER_MODE, static_cast<uint64_t>(mux_ref.config_message_result_u1_trigger_mode()));
+                    bms_ivtmessagecommand_config_message_result_u1_trigger_mode_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultU1TriggerMode)mux_ref.config_message_result_u1_trigger_mode(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U1_TRIGGER_MODE, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U1_RESERVED, static_cast<double>(mux_ref.config_message_result_u1_reserved()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U1_REPORT_ERROR, static_cast<double>(mux_ref.config_message_result_u1_report_error()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U1_ENDIANNESS, static_cast<uint64_t>(mux_ref.config_message_result_u1_endianness()));
+                    bms_ivtmessagecommand_config_message_result_u1_endianness_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultU1Endianness)mux_ref.config_message_result_u1_endianness(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U1_ENDIANNESS, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U1_SIGN, static_cast<uint64_t>(mux_ref.config_message_result_u1_sign()));
+                    bms_ivtmessagecommand_config_message_result_u1_sign_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultU1Sign)mux_ref.config_message_result_u1_sign(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U1_SIGN, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U1_CYCLE_TIME, static_cast<double>(mux_ref.config_message_result_u1_cycle_time()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_34: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_34 &mux_ref = currentMessage.mux_id_mux34();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U2_TRIGGER_MODE, static_cast<uint64_t>(mux_ref.config_message_result_u2_trigger_mode()));
+                    bms_ivtmessagecommand_config_message_result_u2_trigger_mode_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultU2TriggerMode)mux_ref.config_message_result_u2_trigger_mode(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U2_TRIGGER_MODE, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U2_RESERVED, static_cast<double>(mux_ref.config_message_result_u2_reserved()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U2_REPORT_ERROR, static_cast<double>(mux_ref.config_message_result_u2_report_error()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U2_ENDIANNESS, static_cast<uint64_t>(mux_ref.config_message_result_u2_endianness()));
+                    bms_ivtmessagecommand_config_message_result_u2_endianness_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultU2Endianness)mux_ref.config_message_result_u2_endianness(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U2_ENDIANNESS, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U2_SIGN, static_cast<uint64_t>(mux_ref.config_message_result_u2_sign()));
+                    bms_ivtmessagecommand_config_message_result_u2_sign_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultU2Sign)mux_ref.config_message_result_u2_sign(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U2_SIGN, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U2_CYCLE_TIME, static_cast<double>(mux_ref.config_message_result_u2_cycle_time()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_35: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_35 &mux_ref = currentMessage.mux_id_mux35();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U3_TRIGGER_MODE, static_cast<uint64_t>(mux_ref.config_message_result_u3_trigger_mode()));
+                    bms_ivtmessagecommand_config_message_result_u3_trigger_mode_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultU3TriggerMode)mux_ref.config_message_result_u3_trigger_mode(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U3_TRIGGER_MODE, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U3_RESERVED, static_cast<double>(mux_ref.config_message_result_u3_reserved()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U3_REPORT_ERROR, static_cast<double>(mux_ref.config_message_result_u3_report_error()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U3_ENDIANNESS, static_cast<uint64_t>(mux_ref.config_message_result_u3_endianness()));
+                    bms_ivtmessagecommand_config_message_result_u3_endianness_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultU3Endianness)mux_ref.config_message_result_u3_endianness(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U3_ENDIANNESS, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U3_SIGN, static_cast<uint64_t>(mux_ref.config_message_result_u3_sign()));
+                    bms_ivtmessagecommand_config_message_result_u3_sign_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultU3Sign)mux_ref.config_message_result_u3_sign(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U3_SIGN, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U3_CYCLE_TIME, static_cast<double>(mux_ref.config_message_result_u3_cycle_time()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_36: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_36 &mux_ref = currentMessage.mux_id_mux36();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_T_TRIGGER_MODE, static_cast<uint64_t>(mux_ref.config_message_result_t_trigger_mode()));
+                    bms_ivtmessagecommand_config_message_result_t_trigger_mode_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultTTriggerMode)mux_ref.config_message_result_t_trigger_mode(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_T_TRIGGER_MODE, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_T_RESERVED, static_cast<double>(mux_ref.config_message_result_t_reserved()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_T_REPORT_ERROR, static_cast<double>(mux_ref.config_message_result_t_report_error()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_T_ENDIANNESS, static_cast<uint64_t>(mux_ref.config_message_result_t_endianness()));
+                    bms_ivtmessagecommand_config_message_result_t_endianness_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultTEndianness)mux_ref.config_message_result_t_endianness(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_T_ENDIANNESS, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_T_SIGN, static_cast<uint64_t>(mux_ref.config_message_result_t_sign()));
+                    bms_ivtmessagecommand_config_message_result_t_sign_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultTSign)mux_ref.config_message_result_t_sign(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_T_SIGN, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_T_CYCLE_TIME, static_cast<double>(mux_ref.config_message_result_t_cycle_time()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_37: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_37 &mux_ref = currentMessage.mux_id_mux37();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_W_TRIGGER_MODE, static_cast<uint64_t>(mux_ref.config_message_result_w_trigger_mode()));
+                    bms_ivtmessagecommand_config_message_result_w_trigger_mode_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultWTriggerMode)mux_ref.config_message_result_w_trigger_mode(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_W_TRIGGER_MODE, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_W_RESERVED, static_cast<double>(mux_ref.config_message_result_w_reserved()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_W_REPORT_ERROR, static_cast<double>(mux_ref.config_message_result_w_report_error()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_W_ENDIANNESS, static_cast<uint64_t>(mux_ref.config_message_result_w_endianness()));
+                    bms_ivtmessagecommand_config_message_result_w_endianness_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultWEndianness)mux_ref.config_message_result_w_endianness(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_W_ENDIANNESS, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_W_SIGN, static_cast<uint64_t>(mux_ref.config_message_result_w_sign()));
+                    bms_ivtmessagecommand_config_message_result_w_sign_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultWSign)mux_ref.config_message_result_w_sign(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_W_SIGN, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_W_CYCLE_TIME, static_cast<double>(mux_ref.config_message_result_w_cycle_time()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_38: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_38 &mux_ref = currentMessage.mux_id_mux38();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_AS_TRIGGER_MODE, static_cast<uint64_t>(mux_ref.config_message_result_as_trigger_mode()));
+                    bms_ivtmessagecommand_config_message_result_as_trigger_mode_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultAsTriggerMode)mux_ref.config_message_result_as_trigger_mode(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_AS_TRIGGER_MODE, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_AS_RESERVED, static_cast<double>(mux_ref.config_message_result_as_reserved()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_AS_REPORT_ERROR, static_cast<double>(mux_ref.config_message_result_as_report_error()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_AS_ENDIANNESS, static_cast<uint64_t>(mux_ref.config_message_result_as_endianness()));
+                    bms_ivtmessagecommand_config_message_result_as_endianness_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultAsEndianness)mux_ref.config_message_result_as_endianness(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_AS_ENDIANNESS, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_AS_SIGN, static_cast<uint64_t>(mux_ref.config_message_result_as_sign()));
+                    bms_ivtmessagecommand_config_message_result_as_sign_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultAsSign)mux_ref.config_message_result_as_sign(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_AS_SIGN, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_AS_CYCLE_TIME, static_cast<double>(mux_ref.config_message_result_as_cycle_time()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_39: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_39 &mux_ref = currentMessage.mux_id_mux39();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_WH_TRIGGER_MODE, static_cast<uint64_t>(mux_ref.config_message_result_wh_trigger_mode()));
+                    bms_ivtmessagecommand_config_message_result_wh_trigger_mode_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultWhTriggerMode)mux_ref.config_message_result_wh_trigger_mode(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_WH_TRIGGER_MODE, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_WH_RESERVED, static_cast<double>(mux_ref.config_message_result_wh_reserved()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_WH_REPORT_ERROR, static_cast<double>(mux_ref.config_message_result_wh_report_error()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_WH_ENDIANNESS, static_cast<uint64_t>(mux_ref.config_message_result_wh_endianness()));
+                    bms_ivtmessagecommand_config_message_result_wh_endianness_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultWhEndianness)mux_ref.config_message_result_wh_endianness(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_WH_ENDIANNESS, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_WH_SIGN, static_cast<uint64_t>(mux_ref.config_message_result_wh_sign()));
+                    bms_ivtmessagecommand_config_message_result_wh_sign_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultWhSign)mux_ref.config_message_result_wh_sign(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_WH_SIGN, static_cast<std::string>(buffer));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_48: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_48 &mux_ref = currentMessage.mux_id_mux48();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_RESET_ITEM, static_cast<uint64_t>(mux_ref.reset_item()));
+                    bms_ivtmessagecommand_reset_item_enum_to_string((CanBmsIvtmessagecommandResetItem)mux_ref.reset_item(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_RESET_ITEM, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_RESET_BYTE, static_cast<double>(mux_ref.reset_byte()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_RESET_SERIAL_NUMBER, static_cast<double>(mux_ref.reset_serial_number()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_49: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_49 &mux_ref = currentMessage.mux_id_mux49();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_TRIGGER, static_cast<double>(mux_ref.trigger()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_51: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_51 &mux_ref = currentMessage.mux_id_mux51();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_OVER_CURRENT_TEST_DURATION, static_cast<double>(mux_ref.over_current_test_duration()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_52: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_52 &mux_ref = currentMessage.mux_id_mux52();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_MODE_ACTUAL, static_cast<uint64_t>(mux_ref.set_mode_actual()));
+                    bms_ivtmessagecommand_set_mode_actual_enum_to_string((CanBmsIvtmessagecommandSetModeActual)mux_ref.set_mode_actual(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_MODE_ACTUAL, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_MODE_OPERATION, static_cast<uint64_t>(mux_ref.set_mode_operation()));
+                    bms_ivtmessagecommand_set_mode_operation_enum_to_string((CanBmsIvtmessagecommandSetModeOperation)mux_ref.set_mode_operation(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_MODE_OPERATION, static_cast<std::string>(buffer));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_MODE_ACCESS_LEVEL_CODE, static_cast<double>(mux_ref.set_mode_access_level_code()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_53: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_53 &mux_ref = currentMessage.mux_id_mux53();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_OVER_CURRENT_THRESHOLD_POSITIVE_SET, static_cast<double>(mux_ref.over_current_threshold_positive_set()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_OVER_CURRENT_THRESHOLD_POSITIVE_RESET, static_cast<double>(mux_ref.over_current_threshold_positive_reset()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_54: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_54 &mux_ref = currentMessage.mux_id_mux54();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_OVER_CURRENT_THRESHOLD_NEGATIVE_SET, static_cast<double>(mux_ref.over_current_threshold_negative_set()));
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_OVER_CURRENT_THRESHOLD_NEGATIVE_RESET, static_cast<double>(mux_ref.over_current_threshold_negative_reset()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_58: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_58 &mux_ref = currentMessage.mux_id_mux58();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_RESTART_BITRATE, static_cast<double>(mux_ref.restart_bitrate()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_64: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_64 &mux_ref = currentMessage.mux_id_mux64();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_MEASUREMENT_ERROR_ITEM, static_cast<double>(mux_ref.measurement_error_item()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_65: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_65 &mux_ref = currentMessage.mux_id_mux65();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SYSTEM_ERROR_ITEM, static_cast<double>(mux_ref.system_error_item()));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_66: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_66 &mux_ref = currentMessage.mux_id_mux66();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_OVERALL_LOG_DATA_ERROR_ITEM, static_cast<uint64_t>(mux_ref.overall_log_data_error_item()));
+                    bms_ivtmessagecommand_overall_log_data_error_item_enum_to_string((CanBmsIvtmessagecommandOverallLogDataErrorItem)mux_ref.overall_log_data_error_item(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_OVERALL_LOG_DATA_ERROR_ITEM, static_cast<std::string>(buffer));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_67: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_67 &mux_ref = currentMessage.mux_id_mux67();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_LOGDATA_ERROR_ITEM, static_cast<uint64_t>(mux_ref.logdata_error_item()));
+                    bms_ivtmessagecommand_logdata_error_item_enum_to_string((CanBmsIvtmessagecommandLogdataErrorItem)mux_ref.logdata_error_item(), buffer);
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_LOGDATA_ERROR_ITEM, static_cast<std::string>(buffer));
+                    break;
+                }
+                case IVTMESSAGECOMMAND_MUX_ID_80: {
+                    const bms::bms_ivtmessagecommand_mux_id_mux_80 &mux_ref = currentMessage.mux_id_mux80();
+                    parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CAN_ID_SERIAL_NUMBER, static_cast<double>(mux_ref.can_id_serial_number()));
+                    break;
+                }
+                default: {
+                    continue;
+                }
+            }
+            parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_MUX_ID, static_cast<double>(currentMessage.mux_id()));
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(IVTMESSAGECOMMAND, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->ivtmessagedebug_size() != 0) {
+
+        for (int i = 0; i < pack->ivtmessagedebug_size(); i++) {
+            const bms::bms_ivtmessagedebug &currentMessage = pack->ivtmessagedebug(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(IVTMESSAGEDEBUG, IVTMESSAGEDEBUG_DUMMY, static_cast<double>(currentMessage.dummy()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(IVTMESSAGEDEBUG, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->ivtmessageresponse_size() != 0) {
+
+        for (int i = 0; i < pack->ivtmessageresponse_size(); i++) {
+            const bms::bms_ivtmessageresponse &currentMessage = pack->ivtmessageresponse(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+            switch (currentMessage.mux_id()) {
+                case IVTMESSAGERESPONSE_MUX_ID_128: {
+                    const bms::bms_ivtmessageresponse_mux_id_mux_128 &mux_ref = currentMessage.mux_id_mux128();
+                    parseFunc(IVTMESSAGERESPONSE, IVTMESSAGERESPONSE_DUMMY, static_cast<double>(mux_ref.dummy()));
+                    break;
+                }
+                default: {
+                    continue;
+                }
+            }
+            parseFunc(IVTMESSAGERESPONSE, IVTMESSAGERESPONSE_MUX_ID, static_cast<double>(currentMessage.mux_id()));
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(IVTMESSAGERESPONSE, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->ivtmessageresulti_size() != 0) {
+
+        for (int i = 0; i < pack->ivtmessageresulti_size(); i++) {
+            const bms::bms_ivtmessageresulti &currentMessage = pack->ivtmessageresulti(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(IVTMESSAGERESULTI, IVTMESSAGERESULTI_MUX_ID, static_cast<double>(currentMessage.mux_id()));
+            parseFunc(IVTMESSAGERESULTI, IVTMESSAGERESULTI_MESSAGE_COUNT, static_cast<double>(currentMessage.message_count()));
+            parseFunc(IVTMESSAGERESULTI, IVTMESSAGERESULTI_OCS, static_cast<double>(currentMessage.ocs()));
+            parseFunc(IVTMESSAGERESULTI, IVTMESSAGERESULTI_CHANNEL_ERROR, static_cast<double>(currentMessage.channel_error()));
+            parseFunc(IVTMESSAGERESULTI, IVTMESSAGERESULTI_MEASUREMENT_ERROR, static_cast<double>(currentMessage.measurement_error()));
+            parseFunc(IVTMESSAGERESULTI, IVTMESSAGERESULTI_SYSTEM_ERROR, static_cast<double>(currentMessage.system_error()));
+            parseFunc(IVTMESSAGERESULTI, IVTMESSAGERESULTI_CURRENT, static_cast<double>(currentMessage.current()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(IVTMESSAGERESULTI, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->ivtmessageresultu1_size() != 0) {
+
+        for (int i = 0; i < pack->ivtmessageresultu1_size(); i++) {
+            const bms::bms_ivtmessageresultu1 &currentMessage = pack->ivtmessageresultu1(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(IVTMESSAGERESULTU1, IVTMESSAGERESULTU1_MUX_ID, static_cast<double>(currentMessage.mux_id()));
+            parseFunc(IVTMESSAGERESULTU1, IVTMESSAGERESULTU1_MESSAGE_COUNT, static_cast<double>(currentMessage.message_count()));
+            parseFunc(IVTMESSAGERESULTU1, IVTMESSAGERESULTU1_OCS, static_cast<double>(currentMessage.ocs()));
+            parseFunc(IVTMESSAGERESULTU1, IVTMESSAGERESULTU1_CHANNEL_ERROR, static_cast<double>(currentMessage.channel_error()));
+            parseFunc(IVTMESSAGERESULTU1, IVTMESSAGERESULTU1_MEASUREMENT_ERROR, static_cast<double>(currentMessage.measurement_error()));
+            parseFunc(IVTMESSAGERESULTU1, IVTMESSAGERESULTU1_SYSTEM_ERROR, static_cast<double>(currentMessage.system_error()));
+            parseFunc(IVTMESSAGERESULTU1, IVTMESSAGERESULTU1_VOLTAGE, static_cast<double>(currentMessage.voltage()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(IVTMESSAGERESULTU1, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->ivtmessageresultu2_size() != 0) {
+
+        for (int i = 0; i < pack->ivtmessageresultu2_size(); i++) {
+            const bms::bms_ivtmessageresultu2 &currentMessage = pack->ivtmessageresultu2(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(IVTMESSAGERESULTU2, IVTMESSAGERESULTU2_MUX_ID, static_cast<double>(currentMessage.mux_id()));
+            parseFunc(IVTMESSAGERESULTU2, IVTMESSAGERESULTU2_MESSAGE_COUNT, static_cast<double>(currentMessage.message_count()));
+            parseFunc(IVTMESSAGERESULTU2, IVTMESSAGERESULTU2_OCS, static_cast<double>(currentMessage.ocs()));
+            parseFunc(IVTMESSAGERESULTU2, IVTMESSAGERESULTU2_CHANNEL_ERROR, static_cast<double>(currentMessage.channel_error()));
+            parseFunc(IVTMESSAGERESULTU2, IVTMESSAGERESULTU2_MEASUREMENT_ERROR, static_cast<double>(currentMessage.measurement_error()));
+            parseFunc(IVTMESSAGERESULTU2, IVTMESSAGERESULTU2_SYSTEM_ERROR, static_cast<double>(currentMessage.system_error()));
+            parseFunc(IVTMESSAGERESULTU2, IVTMESSAGERESULTU2_VOLTAGE, static_cast<double>(currentMessage.voltage()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(IVTMESSAGERESULTU2, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->ivtmessageresultu3_size() != 0) {
+
+        for (int i = 0; i < pack->ivtmessageresultu3_size(); i++) {
+            const bms::bms_ivtmessageresultu3 &currentMessage = pack->ivtmessageresultu3(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(IVTMESSAGERESULTU3, IVTMESSAGERESULTU3_MUX_ID, static_cast<double>(currentMessage.mux_id()));
+            parseFunc(IVTMESSAGERESULTU3, IVTMESSAGERESULTU3_MESSAGE_COUNT, static_cast<double>(currentMessage.message_count()));
+            parseFunc(IVTMESSAGERESULTU3, IVTMESSAGERESULTU3_OCS, static_cast<double>(currentMessage.ocs()));
+            parseFunc(IVTMESSAGERESULTU3, IVTMESSAGERESULTU3_CHANNEL_ERROR, static_cast<double>(currentMessage.channel_error()));
+            parseFunc(IVTMESSAGERESULTU3, IVTMESSAGERESULTU3_MEASUREMENT_ERROR, static_cast<double>(currentMessage.measurement_error()));
+            parseFunc(IVTMESSAGERESULTU3, IVTMESSAGERESULTU3_SYSTEM_ERROR, static_cast<double>(currentMessage.system_error()));
+            parseFunc(IVTMESSAGERESULTU3, IVTMESSAGERESULTU3_VOLTAGE, static_cast<double>(currentMessage.voltage()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(IVTMESSAGERESULTU3, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->ivtmessageresultt_size() != 0) {
+
+        for (int i = 0; i < pack->ivtmessageresultt_size(); i++) {
+            const bms::bms_ivtmessageresultt &currentMessage = pack->ivtmessageresultt(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(IVTMESSAGERESULTT, IVTMESSAGERESULTT_MUX_ID, static_cast<double>(currentMessage.mux_id()));
+            parseFunc(IVTMESSAGERESULTT, IVTMESSAGERESULTT_MESSAGE_COUNT, static_cast<double>(currentMessage.message_count()));
+            parseFunc(IVTMESSAGERESULTT, IVTMESSAGERESULTT_OCS, static_cast<double>(currentMessage.ocs()));
+            parseFunc(IVTMESSAGERESULTT, IVTMESSAGERESULTT_CHANNEL_ERROR, static_cast<double>(currentMessage.channel_error()));
+            parseFunc(IVTMESSAGERESULTT, IVTMESSAGERESULTT_MEASUREMENT_ERROR, static_cast<double>(currentMessage.measurement_error()));
+            parseFunc(IVTMESSAGERESULTT, IVTMESSAGERESULTT_SYSTEM_ERROR, static_cast<double>(currentMessage.system_error()));
+            parseFunc(IVTMESSAGERESULTT, IVTMESSAGERESULTT_TEMPERATURE, static_cast<double>(currentMessage.temperature()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(IVTMESSAGERESULTT, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->ivtmessageresultw_size() != 0) {
+
+        for (int i = 0; i < pack->ivtmessageresultw_size(); i++) {
+            const bms::bms_ivtmessageresultw &currentMessage = pack->ivtmessageresultw(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(IVTMESSAGERESULTW, IVTMESSAGERESULTW_MUX_ID, static_cast<double>(currentMessage.mux_id()));
+            parseFunc(IVTMESSAGERESULTW, IVTMESSAGERESULTW_MESSAGE_COUNT, static_cast<double>(currentMessage.message_count()));
+            parseFunc(IVTMESSAGERESULTW, IVTMESSAGERESULTW_OCS, static_cast<double>(currentMessage.ocs()));
+            parseFunc(IVTMESSAGERESULTW, IVTMESSAGERESULTW_CHANNEL_ERROR, static_cast<double>(currentMessage.channel_error()));
+            parseFunc(IVTMESSAGERESULTW, IVTMESSAGERESULTW_MEASUREMENT_ERROR, static_cast<double>(currentMessage.measurement_error()));
+            parseFunc(IVTMESSAGERESULTW, IVTMESSAGERESULTW_SYSTEM_ERROR, static_cast<double>(currentMessage.system_error()));
+            parseFunc(IVTMESSAGERESULTW, IVTMESSAGERESULTW_POWER, static_cast<double>(currentMessage.power()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(IVTMESSAGERESULTW, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->ivtmessageresultas_size() != 0) {
+
+        for (int i = 0; i < pack->ivtmessageresultas_size(); i++) {
+            const bms::bms_ivtmessageresultas &currentMessage = pack->ivtmessageresultas(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(IVTMESSAGERESULTAS, IVTMESSAGERESULTAS_MUX_ID, static_cast<double>(currentMessage.mux_id()));
+            parseFunc(IVTMESSAGERESULTAS, IVTMESSAGERESULTAS_MESSAGE_COUNT, static_cast<double>(currentMessage.message_count()));
+            parseFunc(IVTMESSAGERESULTAS, IVTMESSAGERESULTAS_OCS, static_cast<double>(currentMessage.ocs()));
+            parseFunc(IVTMESSAGERESULTAS, IVTMESSAGERESULTAS_CHANNEL_ERROR, static_cast<double>(currentMessage.channel_error()));
+            parseFunc(IVTMESSAGERESULTAS, IVTMESSAGERESULTAS_MEASUREMENT_ERROR, static_cast<double>(currentMessage.measurement_error()));
+            parseFunc(IVTMESSAGERESULTAS, IVTMESSAGERESULTAS_SYSTEM_ERROR, static_cast<double>(currentMessage.system_error()));
+            parseFunc(IVTMESSAGERESULTAS, IVTMESSAGERESULTAS_ELECTRIC_CHARGE, static_cast<double>(currentMessage.electric_charge()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(IVTMESSAGERESULTAS, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->ivtmessageresultwh_size() != 0) {
+
+        for (int i = 0; i < pack->ivtmessageresultwh_size(); i++) {
+            const bms::bms_ivtmessageresultwh &currentMessage = pack->ivtmessageresultwh(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(IVTMESSAGERESULTWH, IVTMESSAGERESULTWH_MUX_ID, static_cast<double>(currentMessage.mux_id()));
+            parseFunc(IVTMESSAGERESULTWH, IVTMESSAGERESULTWH_MESSAGE_COUNT, static_cast<double>(currentMessage.message_count()));
+            parseFunc(IVTMESSAGERESULTWH, IVTMESSAGERESULTWH_OCS, static_cast<double>(currentMessage.ocs()));
+            parseFunc(IVTMESSAGERESULTWH, IVTMESSAGERESULTWH_CHANNEL_ERROR, static_cast<double>(currentMessage.channel_error()));
+            parseFunc(IVTMESSAGERESULTWH, IVTMESSAGERESULTWH_MEASUREMENT_ERROR, static_cast<double>(currentMessage.measurement_error()));
+            parseFunc(IVTMESSAGERESULTWH, IVTMESSAGERESULTWH_SYSTEM_ERROR, static_cast<double>(currentMessage.system_error()));
+            parseFunc(IVTMESSAGERESULTWH, IVTMESSAGERESULTWH_ENERGY, static_cast<double>(currentMessage.energy()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(IVTMESSAGERESULTWH, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard1flashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard1flashingtx_size(); i++) {
+            const bms::bms_tsaccellboard1flashingtx &currentMessage = pack->tsaccellboard1flashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD1FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard1flashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard1flashingrx_size(); i++) {
+            const bms::bms_tsaccellboard1flashingrx &currentMessage = pack->tsaccellboard1flashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD1FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard2flashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard2flashingtx_size(); i++) {
+            const bms::bms_tsaccellboard2flashingtx &currentMessage = pack->tsaccellboard2flashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD2FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard2flashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard2flashingrx_size(); i++) {
+            const bms::bms_tsaccellboard2flashingrx &currentMessage = pack->tsaccellboard2flashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD2FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard3flashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard3flashingtx_size(); i++) {
+            const bms::bms_tsaccellboard3flashingtx &currentMessage = pack->tsaccellboard3flashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD3FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard3flashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard3flashingrx_size(); i++) {
+            const bms::bms_tsaccellboard3flashingrx &currentMessage = pack->tsaccellboard3flashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD3FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard4flashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard4flashingtx_size(); i++) {
+            const bms::bms_tsaccellboard4flashingtx &currentMessage = pack->tsaccellboard4flashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD4FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard4flashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard4flashingrx_size(); i++) {
+            const bms::bms_tsaccellboard4flashingrx &currentMessage = pack->tsaccellboard4flashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD4FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard5flashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard5flashingtx_size(); i++) {
+            const bms::bms_tsaccellboard5flashingtx &currentMessage = pack->tsaccellboard5flashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD5FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard5flashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard5flashingrx_size(); i++) {
+            const bms::bms_tsaccellboard5flashingrx &currentMessage = pack->tsaccellboard5flashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD5FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard6flashingtx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard6flashingtx_size(); i++) {
+            const bms::bms_tsaccellboard6flashingtx &currentMessage = pack->tsaccellboard6flashingtx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD6FLASHINGTX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsaccellboard6flashingrx_size() != 0) {
+
+        for (int i = 0; i < pack->tsaccellboard6flashingrx_size(); i++) {
+            const bms::bms_tsaccellboard6flashingrx &currentMessage = pack->tsaccellboard6flashingrx(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACCELLBOARD6FLASHINGRX, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
+    if (pack->tsacmainboardbalancingset_size() != 0) {
+
+        for (int i = 0; i < pack->tsacmainboardbalancingset_size(); i++) {
+            const bms::bms_tsacmainboardbalancingset &currentMessage = pack->tsacmainboardbalancingset(i);
+#ifdef LIBCAN_TIMESTAMP
+            static uint64_t last_timestamp = 0;
+            if (currentMessage.inner_timestamp() - last_timestamp < resample_us)
+                continue;
+            else
+                last_timestamp = currentMessage.inner_timestamp();
+#endif // LIBCAN_TIMESTAMP
+
+            parseFunc(TSACMAINBOARDBALANCINGSET, TSACMAINBOARDBALANCINGSET_START, static_cast<double>(currentMessage.start()));
+            parseFunc(TSACMAINBOARDBALANCINGSET, TSACMAINBOARDBALANCINGSET_TARGET, static_cast<double>(currentMessage.target()));
+            parseFunc(TSACMAINBOARDBALANCINGSET, TSACMAINBOARDBALANCINGSET_THRESHOLD, static_cast<double>(currentMessage.threshold()));
+
+#ifdef LIBCAN_TIMESTAMP
+            parseFunc(TSACMAINBOARDBALANCINGSET, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
+#endif // LIBCAN_TIMESTAMP
+        }
+    }
 }
 
-void bms_proto_interface_serialize_from_id(CanBmsMessageFrameId id, bms::Pack *pack, CanBmsMessages *messages);
+void bms_proto_interface_serialize_from_id(CanBmsMessageFrameId id, bms::Pack *pack, CanBmsMessage *messages);
 
 #endif //bms_PROTO_INTERFACE_H

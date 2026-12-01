@@ -9,9 +9,10 @@
 extern "C" {
 #endif // __cplusplus
 
+#include "bms/can-bms-api.h"
 #include "inverters/can-inverters-api.h"
 #include "primary/can-primary-api.h"
-#include "bms/can-bms-api.h"
+#include "secondary/can-secondary-api.h"
 
 /*!
  * \brief Serialize a message from a given network data union, specifying its frame ID, to a buffer
@@ -22,7 +23,7 @@ extern "C" {
  * \param[out] dst_p The destination buffer
  * \return The number of bytes written if successful, -1 if an error occourred or the network's name is invalid
  */
-int can_networks_api_serialize(enum CanNetworkName network_name, uint16_t message_id, union CanNetworkMessage *data, uint8_t *dst_p);
+int8_t can_networks_api_serialize(enum CanNetworkName network_name, uint16_t message_id, union CanNetworkMessage *data, uint8_t *dst_p);
 
 /*!
  * \brief Deserialize a message from its payload, specifying its frame ID, to its corresponding network data union
@@ -33,10 +34,10 @@ int can_networks_api_serialize(enum CanNetworkName network_name, uint16_t messag
  * \param[out] dst_p A pointer to the union of all the network message unions
  * \return 0 if successful, -1 if the network's name is invalid or a negative value if an error occourred
  */
-int can_networks_api_deserialize(enum CanNetworkName network_name, uint16_t message_id, uint8_t *data, union CanNetworkMessage *dst_p
+int8_t can_networks_api_deserialize(enum CanNetworkName network_name, uint16_t message_id, uint8_t *data, union CanNetworkMessage *dst_p
 #ifdef LIBCAN_TIMESTAMP
-                                 ,
-                                 uint64_t timestamp
+                                    ,
+                                    uint64_t timestamp
 #endif // LIBCAN_TIMESTAMP
 );
 

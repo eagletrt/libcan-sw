@@ -106,7 +106,7 @@ signal  (anyOf — see cases below)
 ├── offset      optional  number         default = min (unsigned), 0 (signed)
 ├── min         optional  number
 ├── max         optional  number
-├── unit        optional  string
+├── unit        optional  string         must match the name unit, see units.toml
 ├── receivers   optional  array<string>
 ├── comment     optional  string
 ├── bitfield    optional  bool           C bitfield (e.g. uint8_t x:5;)

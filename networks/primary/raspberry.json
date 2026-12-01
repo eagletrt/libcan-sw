@@ -23,7 +23,24 @@
           "name": "RUN"
         },
         {
-          "name": "ERROR"
+          "name": "FATAL"
+        }
+      ]
+    },
+    "SectorStatus": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "INVALID"
+        },
+        {
+          "name": "SLOW"
+        },
+        {
+          "name": "FAST"
+        },
+        {
+          "name": "BEST"
         }
       ]
     }
@@ -123,7 +140,7 @@
       ],
       "signals": [
         {
-          "name": "buildTime",
+          "name": "build_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -137,7 +154,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -233,7 +250,7 @@
       ],
       "signals": [
         {
-          "name": "generationTime",
+          "name": "generation_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -247,7 +264,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -322,7 +339,7 @@
           "min": 0,
           "max": 6.283185307179586,
           "scale": 0.00001,
-          "length": 18,
+          "length": 20,
           "unit": "rad",
           "attributes": [
             {
@@ -379,18 +396,46 @@
       ]
     },
     {
-      "name": "CurrentLap",
+      "name": "SectorInfo",
       "priority": "monitoring",
       "sender": "Raspberry",
       "attributes": [
         {
           "name": "GenMsgCycleTime",
-          "value": 1000
+          "value": 200
         }
       ],
       "signals": [
         {
-          "name": "number",
+          "name": "count",
+          "min": 1,
+          "max": 16,
+          "scale": 1,
+          "offset": 1,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_SectorInfo_count_U"
+            }
+          ]
+        },
+        {
+          "name": "index",
+          "min": 1,
+          "max": 16,
+          "scale": 1,
+          "offset": 1,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_SectorInfo_index_U"
+            }
+          ]
+        },
+        {
+          "name": "lap",
           "min": 0,
           "max": 127,
           "scale": 1,
@@ -398,15 +443,36 @@
           "attributes": [
             {
               "name": "StandardName",
-              "value": "TrackSession_CurrentLap_number_U"
+              "value": "TrackSession_SectorInfo_lap_U"
             }
-          ],
-          "receivers": [
-            "SteeringWheel"
           ]
         },
         {
-          "name": "deltaBestLap",
+          "name": "status",
+          "type": "SectorStatus",
+          "unit": "enum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_SectorInfo_status_enum"
+            }
+          ]
+        },
+        {
+          "name": "time",
+          "min": 0,
+          "max": 511,
+          "scale": 0.001,
+          "unit": "s",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "TrackSession_SectorInfo_time_s"
+            }
+          ]
+        },
+        {
+          "name": "delta_best_lap",
           "min": -128,
           "offset": -128,
           "max": 127,
@@ -417,83 +483,12 @@
               "name": "StandardName",
               "value": "TrackSession_CurrentLap_deltaBestLap_s"
             }
-          ],
-          "receivers": [
-            "SteeringWheel"
           ]
         }
       ]
     },
     {
-      "name": "BestLap",
-      "priority": "monitoring",
-      "sender": "Raspberry",
-      "attributes": [
-        {
-          "name": "GenMsgCycleTime",
-          "value": 1000
-        }
-      ],
-      "signals": [
-        {
-          "name": "number",
-          "min": 0,
-          "max": 127,
-          "scale": 1,
-          "unit": "U",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "TrackSession_BestLap_number_U"
-            }
-          ]
-        },
-        {
-          "name": "time",
-          "min": 0,
-          "max": 511,
-          "scale": 0.001,
-          "unit": "s",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "TrackSession_BestLap_time_s"
-            }
-          ],
-          "receivers": [
-            "SteeringWheel"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "LastLap",
-      "priority": "monitoring",
-      "sender": "Raspberry",
-      "attributes": [
-        {
-          "name": "GenMsgCycleTime",
-          "value": 1000
-        }
-      ],
-      "signals": [
-        {
-          "name": "time",
-          "min": 0,
-          "max": 511,
-          "scale": 0.001,
-          "unit": "s",
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "TrackSession_LastLap_time_s"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Laps",
+      "name": "TotalLaps",
       "priority": "monitoring",
       "sender": "Raspberry",
       "attributes": [
@@ -504,7 +499,7 @@
       ],
       "signals": [
         {
-          "name": "totalNumber",
+          "name": "total_number",
           "min": 0,
           "max": 127,
           "scale": 1,
@@ -520,7 +515,7 @@
           ]
         },
         {
-          "name": "totalTime",
+          "name": "total_time",
           "min": 0,
           "max": 8191,
           "scale": 1,
@@ -717,7 +712,7 @@
       ],
       "signals": [
         {
-          "name": "buildTime",
+          "name": "build_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -731,7 +726,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -827,7 +822,7 @@
       ],
       "signals": [
         {
-          "name": "generationTime",
+          "name": "generation_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -841,7 +836,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -882,45 +877,70 @@
       ],
       "signals": [
         {
-          "name": "modeAuto",
+          "name": "mode_auto",
           "min": 0,
           "max": 1,
           "scale": 1,
           "unit": "bool",
           "type": "bool",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_CoolingRaspberrySet_modeAuto_bool"
+            }
+          ]
         },
         {
-          "name": "fanRight",
+          "name": "fan_right",
           "min": 0,
           "max": 1,
           "scale": 0.01,
           "unit": "U",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_CoolingRaspberrySet_fanRight_U"
+            }
+          ]
         },
         {
-          "name": "fanLeft",
+          "name": "fan_left",
           "min": 0,
           "max": 1,
           "scale": 0.01,
           "unit": "U",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_CoolingRaspberrySet_fanLeft_U"
+            }
+          ]
         },
         {
-          "name": "pumpRight",
+          "name": "pump_right",
           "min": 0,
           "max": 1,
           "scale": 0.01,
           "unit": "U",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_CoolingRaspberrySet_pumpRight_U"
+            }
+          ]
         },
         {
-          "name": "pumpLeft",
+          "name": "pump_left",
           "min": 0,
           "max": 1,
           "scale": 0.01,
           "unit": "U",
-          "attributes": []
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_CoolingRaspberrySet_pumpLeft_U"
+            }
+          ]
         }
       ]
     }

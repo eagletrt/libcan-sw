@@ -22,156 +22,156 @@ void inverters_proto_interface_deserialize(inverters::Pack *pack, const Callable
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(EPHORUSERROR, EPHORUSERROR_CONTROLDISABLED, static_cast<uint64_t>(currentMessage.controldisabled()));
-            inverters_ephoruserror_controldisabled_enum_to_string((CanInvertersEphoruserrorControldisabled)currentMessage.controldisabled(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_CONTROLDISABLED, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_LVSUPPLY, static_cast<uint64_t>(currentMessage.lvsupply()));
-            inverters_ephoruserror_lvsupply_enum_to_string((CanInvertersEphoruserrorLvsupply)currentMessage.lvsupply(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_LVSUPPLY, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER12DCUNDERVOLTAGE, static_cast<uint64_t>(currentMessage.inverter12dcundervoltage()));
-            inverters_ephoruserror_inverter12dcundervoltage_enum_to_string((CanInvertersEphoruserrorInverter12dcundervoltage)currentMessage.inverter12dcundervoltage(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER12DCUNDERVOLTAGE, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER34DCUNDERVOLTAGE, static_cast<uint64_t>(currentMessage.inverter34dcundervoltage()));
-            inverters_ephoruserror_inverter34dcundervoltage_enum_to_string((CanInvertersEphoruserrorInverter34dcundervoltage)currentMessage.inverter34dcundervoltage(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER34DCUNDERVOLTAGE, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER12DCOVERVOLTAGE, static_cast<uint64_t>(currentMessage.inverter12dcovervoltage()));
-            inverters_ephoruserror_inverter12dcovervoltage_enum_to_string((CanInvertersEphoruserrorInverter12dcovervoltage)currentMessage.inverter12dcovervoltage(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER12DCOVERVOLTAGE, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER34DCOVERVOLTAGE, static_cast<uint64_t>(currentMessage.inverter34dcovervoltage()));
-            inverters_ephoruserror_inverter34dcovervoltage_enum_to_string((CanInvertersEphoruserrorInverter34dcovervoltage)currentMessage.inverter34dcovervoltage(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER34DCOVERVOLTAGE, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1TIMEOUTCOMM, static_cast<uint64_t>(currentMessage.inverter1timeoutcomm()));
-            inverters_ephoruserror_inverter1timeoutcomm_enum_to_string((CanInvertersEphoruserrorInverter1timeoutcomm)currentMessage.inverter1timeoutcomm(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1TIMEOUTCOMM, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2TIMEOUTCOMM, static_cast<uint64_t>(currentMessage.inverter2timeoutcomm()));
-            inverters_ephoruserror_inverter2timeoutcomm_enum_to_string((CanInvertersEphoruserrorInverter2timeoutcomm)currentMessage.inverter2timeoutcomm(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2TIMEOUTCOMM, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3TIMEOUTCOMM, static_cast<uint64_t>(currentMessage.inverter3timeoutcomm()));
-            inverters_ephoruserror_inverter3timeoutcomm_enum_to_string((CanInvertersEphoruserrorInverter3timeoutcomm)currentMessage.inverter3timeoutcomm(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3TIMEOUTCOMM, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4TIMEOUTCOMM, static_cast<uint64_t>(currentMessage.inverter4timeoutcomm()));
-            inverters_ephoruserror_inverter4timeoutcomm_enum_to_string((CanInvertersEphoruserrorInverter4timeoutcomm)currentMessage.inverter4timeoutcomm(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4TIMEOUTCOMM, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1DISABLEUNDERLOAD, static_cast<uint64_t>(currentMessage.inverter1disableunderload()));
-            inverters_ephoruserror_inverter1disableunderload_enum_to_string((CanInvertersEphoruserrorInverter1disableunderload)currentMessage.inverter1disableunderload(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1DISABLEUNDERLOAD, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2DISABLEUNDERLOAD, static_cast<uint64_t>(currentMessage.inverter2disableunderload()));
-            inverters_ephoruserror_inverter2disableunderload_enum_to_string((CanInvertersEphoruserrorInverter2disableunderload)currentMessage.inverter2disableunderload(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2DISABLEUNDERLOAD, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3DISABLEUNDERLOAD, static_cast<uint64_t>(currentMessage.inverter3disableunderload()));
-            inverters_ephoruserror_inverter3disableunderload_enum_to_string((CanInvertersEphoruserrorInverter3disableunderload)currentMessage.inverter3disableunderload(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3DISABLEUNDERLOAD, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4DISABLEUNDERLOAD, static_cast<uint64_t>(currentMessage.inverter4disableunderload()));
-            inverters_ephoruserror_inverter4disableunderload_enum_to_string((CanInvertersEphoruserrorInverter4disableunderload)currentMessage.inverter4disableunderload(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4DISABLEUNDERLOAD, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1POSITIONSENSOR, static_cast<uint64_t>(currentMessage.inverter1positionsensor()));
-            inverters_ephoruserror_inverter1positionsensor_enum_to_string((CanInvertersEphoruserrorInverter1positionsensor)currentMessage.inverter1positionsensor(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1POSITIONSENSOR, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2POSITIONSENSOR, static_cast<uint64_t>(currentMessage.inverter2positionsensor()));
-            inverters_ephoruserror_inverter2positionsensor_enum_to_string((CanInvertersEphoruserrorInverter2positionsensor)currentMessage.inverter2positionsensor(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2POSITIONSENSOR, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3POSITIONSENSOR, static_cast<uint64_t>(currentMessage.inverter3positionsensor()));
-            inverters_ephoruserror_inverter3positionsensor_enum_to_string((CanInvertersEphoruserrorInverter3positionsensor)currentMessage.inverter3positionsensor(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3POSITIONSENSOR, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4POSITIONSENSOR, static_cast<uint64_t>(currentMessage.inverter4positionsensor()));
-            inverters_ephoruserror_inverter4positionsensor_enum_to_string((CanInvertersEphoruserrorInverter4positionsensor)currentMessage.inverter4positionsensor(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4POSITIONSENSOR, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1MOTORTEMPERATURE, static_cast<uint64_t>(currentMessage.inverter1motortemperature()));
-            inverters_ephoruserror_inverter1motortemperature_enum_to_string((CanInvertersEphoruserrorInverter1motortemperature)currentMessage.inverter1motortemperature(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1MOTORTEMPERATURE, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2MOTORTEMPERATURE, static_cast<uint64_t>(currentMessage.inverter2motortemperature()));
-            inverters_ephoruserror_inverter2motortemperature_enum_to_string((CanInvertersEphoruserrorInverter2motortemperature)currentMessage.inverter2motortemperature(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2MOTORTEMPERATURE, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3MOTORTEMPERATURE, static_cast<uint64_t>(currentMessage.inverter3motortemperature()));
-            inverters_ephoruserror_inverter3motortemperature_enum_to_string((CanInvertersEphoruserrorInverter3motortemperature)currentMessage.inverter3motortemperature(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3MOTORTEMPERATURE, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4MOTORTEMPERATURE, static_cast<uint64_t>(currentMessage.inverter4motortemperature()));
-            inverters_ephoruserror_inverter4motortemperature_enum_to_string((CanInvertersEphoruserrorInverter4motortemperature)currentMessage.inverter4motortemperature(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4MOTORTEMPERATURE, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1OVERTEMPERATURE, static_cast<uint64_t>(currentMessage.inverter1overtemperature()));
-            inverters_ephoruserror_inverter1overtemperature_enum_to_string((CanInvertersEphoruserrorInverter1overtemperature)currentMessage.inverter1overtemperature(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1OVERTEMPERATURE, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2OVERTEMPERATURE, static_cast<uint64_t>(currentMessage.inverter2overtemperature()));
-            inverters_ephoruserror_inverter2overtemperature_enum_to_string((CanInvertersEphoruserrorInverter2overtemperature)currentMessage.inverter2overtemperature(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2OVERTEMPERATURE, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3OVERTEMPERATURE, static_cast<uint64_t>(currentMessage.inverter3overtemperature()));
-            inverters_ephoruserror_inverter3overtemperature_enum_to_string((CanInvertersEphoruserrorInverter3overtemperature)currentMessage.inverter3overtemperature(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3OVERTEMPERATURE, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4OVERTEMPERATURE, static_cast<uint64_t>(currentMessage.inverter4overtemperature()));
-            inverters_ephoruserror_inverter4overtemperature_enum_to_string((CanInvertersEphoruserrorInverter4overtemperature)currentMessage.inverter4overtemperature(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4OVERTEMPERATURE, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1OVERSPEED, static_cast<uint64_t>(currentMessage.inverter1overspeed()));
-            inverters_ephoruserror_inverter1overspeed_enum_to_string((CanInvertersEphoruserrorInverter1overspeed)currentMessage.inverter1overspeed(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1OVERSPEED, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2OVERSPEED, static_cast<uint64_t>(currentMessage.inverter2overspeed()));
-            inverters_ephoruserror_inverter2overspeed_enum_to_string((CanInvertersEphoruserrorInverter2overspeed)currentMessage.inverter2overspeed(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2OVERSPEED, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3OVERSPEED, static_cast<uint64_t>(currentMessage.inverter3overspeed()));
-            inverters_ephoruserror_inverter3overspeed_enum_to_string((CanInvertersEphoruserrorInverter3overspeed)currentMessage.inverter3overspeed(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3OVERSPEED, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4OVERSPEED, static_cast<uint64_t>(currentMessage.inverter4overspeed()));
-            inverters_ephoruserror_inverter4overspeed_enum_to_string((CanInvertersEphoruserrorInverter4overspeed)currentMessage.inverter4overspeed(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4OVERSPEED, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1CONTROLERROR, static_cast<uint64_t>(currentMessage.inverter1controlerror()));
-            inverters_ephoruserror_inverter1controlerror_enum_to_string((CanInvertersEphoruserrorInverter1controlerror)currentMessage.inverter1controlerror(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1CONTROLERROR, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2CONTROLERROR, static_cast<uint64_t>(currentMessage.inverter2controlerror()));
-            inverters_ephoruserror_inverter2controlerror_enum_to_string((CanInvertersEphoruserrorInverter2controlerror)currentMessage.inverter2controlerror(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2CONTROLERROR, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3CONTROLERROR, static_cast<uint64_t>(currentMessage.inverter3controlerror()));
-            inverters_ephoruserror_inverter3controlerror_enum_to_string((CanInvertersEphoruserrorInverter3controlerror)currentMessage.inverter3controlerror(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3CONTROLERROR, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4CONTROLERROR, static_cast<uint64_t>(currentMessage.inverter4controlerror()));
-            inverters_ephoruserror_inverter4controlerror_enum_to_string((CanInvertersEphoruserrorInverter4controlerror)currentMessage.inverter4controlerror(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4CONTROLERROR, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1OVERCURRENT, static_cast<uint64_t>(currentMessage.inverter1overcurrent()));
-            inverters_ephoruserror_inverter1overcurrent_enum_to_string((CanInvertersEphoruserrorInverter1overcurrent)currentMessage.inverter1overcurrent(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1OVERCURRENT, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2OVERCURRENT, static_cast<uint64_t>(currentMessage.inverter2overcurrent()));
-            inverters_ephoruserror_inverter2overcurrent_enum_to_string((CanInvertersEphoruserrorInverter2overcurrent)currentMessage.inverter2overcurrent(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2OVERCURRENT, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3OVERCURRENT, static_cast<uint64_t>(currentMessage.inverter3overcurrent()));
-            inverters_ephoruserror_inverter3overcurrent_enum_to_string((CanInvertersEphoruserrorInverter3overcurrent)currentMessage.inverter3overcurrent(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3OVERCURRENT, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4OVERCURRENT, static_cast<uint64_t>(currentMessage.inverter4overcurrent()));
-            inverters_ephoruserror_inverter4overcurrent_enum_to_string((CanInvertersEphoruserrorInverter4overcurrent)currentMessage.inverter4overcurrent(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4OVERCURRENT, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1SHORTCIRCUIT, static_cast<uint64_t>(currentMessage.inverter1shortcircuit()));
-            inverters_ephoruserror_inverter1shortcircuit_enum_to_string((CanInvertersEphoruserrorInverter1shortcircuit)currentMessage.inverter1shortcircuit(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1SHORTCIRCUIT, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2SHORTCIRCUIT, static_cast<uint64_t>(currentMessage.inverter2shortcircuit()));
-            inverters_ephoruserror_inverter2shortcircuit_enum_to_string((CanInvertersEphoruserrorInverter2shortcircuit)currentMessage.inverter2shortcircuit(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2SHORTCIRCUIT, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3SHORTCIRCUIT, static_cast<uint64_t>(currentMessage.inverter3shortcircuit()));
-            inverters_ephoruserror_inverter3shortcircuit_enum_to_string((CanInvertersEphoruserrorInverter3shortcircuit)currentMessage.inverter3shortcircuit(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3SHORTCIRCUIT, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4SHORTCIRCUIT, static_cast<uint64_t>(currentMessage.inverter4shortcircuit()));
-            inverters_ephoruserror_inverter4shortcircuit_enum_to_string((CanInvertersEphoruserrorInverter4shortcircuit)currentMessage.inverter4shortcircuit(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4SHORTCIRCUIT, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1SUMPHASECURRENTS, static_cast<uint64_t>(currentMessage.inverter1sumphasecurrents()));
-            inverters_ephoruserror_inverter1sumphasecurrents_enum_to_string((CanInvertersEphoruserrorInverter1sumphasecurrents)currentMessage.inverter1sumphasecurrents(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1SUMPHASECURRENTS, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2SUMPHASECURRENTS, static_cast<uint64_t>(currentMessage.inverter2sumphasecurrents()));
-            inverters_ephoruserror_inverter2sumphasecurrents_enum_to_string((CanInvertersEphoruserrorInverter2sumphasecurrents)currentMessage.inverter2sumphasecurrents(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2SUMPHASECURRENTS, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3SUMPHASECURRENTS, static_cast<uint64_t>(currentMessage.inverter3sumphasecurrents()));
-            inverters_ephoruserror_inverter3sumphasecurrents_enum_to_string((CanInvertersEphoruserrorInverter3sumphasecurrents)currentMessage.inverter3sumphasecurrents(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3SUMPHASECURRENTS, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4SUMPHASECURRENTS, static_cast<uint64_t>(currentMessage.inverter4sumphasecurrents()));
-            inverters_ephoruserror_inverter4sumphasecurrents_enum_to_string((CanInvertersEphoruserrorInverter4sumphasecurrents)currentMessage.inverter4sumphasecurrents(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4SUMPHASECURRENTS, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1INTERNALFAULT, static_cast<uint64_t>(currentMessage.inverter1internalfault()));
-            inverters_ephoruserror_inverter1internalfault_enum_to_string((CanInvertersEphoruserrorInverter1internalfault)currentMessage.inverter1internalfault(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1INTERNALFAULT, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2INTERNALFAULT, static_cast<uint64_t>(currentMessage.inverter2internalfault()));
-            inverters_ephoruserror_inverter2internalfault_enum_to_string((CanInvertersEphoruserrorInverter2internalfault)currentMessage.inverter2internalfault(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2INTERNALFAULT, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3INTERNALFAULT, static_cast<uint64_t>(currentMessage.inverter3internalfault()));
-            inverters_ephoruserror_inverter3internalfault_enum_to_string((CanInvertersEphoruserrorInverter3internalfault)currentMessage.inverter3internalfault(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3INTERNALFAULT, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4INTERNALFAULT, static_cast<uint64_t>(currentMessage.inverter4internalfault()));
-            inverters_ephoruserror_inverter4internalfault_enum_to_string((CanInvertersEphoruserrorInverter4internalfault)currentMessage.inverter4internalfault(), buffer);
-            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4INTERNALFAULT, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_CONTROL_DISABLED, static_cast<uint64_t>(currentMessage.control_disabled()));
+            inverters_ephoruserror_control_disabled_enum_to_string((CanInvertersEphoruserrorControlDisabled)currentMessage.control_disabled(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_CONTROL_DISABLED, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_LV_SUPPLY, static_cast<uint64_t>(currentMessage.lv_supply()));
+            inverters_ephoruserror_lv_supply_enum_to_string((CanInvertersEphoruserrorLvSupply)currentMessage.lv_supply(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_LV_SUPPLY, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER12_DC_UNDERVOLTAGE, static_cast<uint64_t>(currentMessage.inverter12_dc_undervoltage()));
+            inverters_ephoruserror_inverter12_dc_undervoltage_enum_to_string((CanInvertersEphoruserrorInverter12DcUndervoltage)currentMessage.inverter12_dc_undervoltage(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER12_DC_UNDERVOLTAGE, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER34_DC_UNDERVOLTAGE, static_cast<uint64_t>(currentMessage.inverter34_dc_undervoltage()));
+            inverters_ephoruserror_inverter34_dc_undervoltage_enum_to_string((CanInvertersEphoruserrorInverter34DcUndervoltage)currentMessage.inverter34_dc_undervoltage(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER34_DC_UNDERVOLTAGE, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER12_DC_OVERVOLTAGE, static_cast<uint64_t>(currentMessage.inverter12_dc_overvoltage()));
+            inverters_ephoruserror_inverter12_dc_overvoltage_enum_to_string((CanInvertersEphoruserrorInverter12DcOvervoltage)currentMessage.inverter12_dc_overvoltage(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER12_DC_OVERVOLTAGE, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER34_DC_OVERVOLTAGE, static_cast<uint64_t>(currentMessage.inverter34_dc_overvoltage()));
+            inverters_ephoruserror_inverter34_dc_overvoltage_enum_to_string((CanInvertersEphoruserrorInverter34DcOvervoltage)currentMessage.inverter34_dc_overvoltage(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER34_DC_OVERVOLTAGE, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_TIMEOUT_COMM, static_cast<uint64_t>(currentMessage.inverter1_timeout_comm()));
+            inverters_ephoruserror_inverter1_timeout_comm_enum_to_string((CanInvertersEphoruserrorInverter1TimeoutComm)currentMessage.inverter1_timeout_comm(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_TIMEOUT_COMM, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_TIMEOUT_COMM, static_cast<uint64_t>(currentMessage.inverter2_timeout_comm()));
+            inverters_ephoruserror_inverter2_timeout_comm_enum_to_string((CanInvertersEphoruserrorInverter2TimeoutComm)currentMessage.inverter2_timeout_comm(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_TIMEOUT_COMM, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_TIMEOUT_COMM, static_cast<uint64_t>(currentMessage.inverter3_timeout_comm()));
+            inverters_ephoruserror_inverter3_timeout_comm_enum_to_string((CanInvertersEphoruserrorInverter3TimeoutComm)currentMessage.inverter3_timeout_comm(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_TIMEOUT_COMM, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_TIMEOUT_COMM, static_cast<uint64_t>(currentMessage.inverter4_timeout_comm()));
+            inverters_ephoruserror_inverter4_timeout_comm_enum_to_string((CanInvertersEphoruserrorInverter4TimeoutComm)currentMessage.inverter4_timeout_comm(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_TIMEOUT_COMM, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_DISABLE_UNDER_LOAD, static_cast<uint64_t>(currentMessage.inverter1_disable_under_load()));
+            inverters_ephoruserror_inverter1_disable_under_load_enum_to_string((CanInvertersEphoruserrorInverter1DisableUnderLoad)currentMessage.inverter1_disable_under_load(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_DISABLE_UNDER_LOAD, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_DISABLE_UNDER_LOAD, static_cast<uint64_t>(currentMessage.inverter2_disable_under_load()));
+            inverters_ephoruserror_inverter2_disable_under_load_enum_to_string((CanInvertersEphoruserrorInverter2DisableUnderLoad)currentMessage.inverter2_disable_under_load(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_DISABLE_UNDER_LOAD, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_DISABLE_UNDER_LOAD, static_cast<uint64_t>(currentMessage.inverter3_disable_under_load()));
+            inverters_ephoruserror_inverter3_disable_under_load_enum_to_string((CanInvertersEphoruserrorInverter3DisableUnderLoad)currentMessage.inverter3_disable_under_load(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_DISABLE_UNDER_LOAD, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_DISABLE_UNDER_LOAD, static_cast<uint64_t>(currentMessage.inverter4_disable_under_load()));
+            inverters_ephoruserror_inverter4_disable_under_load_enum_to_string((CanInvertersEphoruserrorInverter4DisableUnderLoad)currentMessage.inverter4_disable_under_load(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_DISABLE_UNDER_LOAD, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_POSITION_SENSOR, static_cast<uint64_t>(currentMessage.inverter1_position_sensor()));
+            inverters_ephoruserror_inverter1_position_sensor_enum_to_string((CanInvertersEphoruserrorInverter1PositionSensor)currentMessage.inverter1_position_sensor(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_POSITION_SENSOR, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_POSITION_SENSOR, static_cast<uint64_t>(currentMessage.inverter2_position_sensor()));
+            inverters_ephoruserror_inverter2_position_sensor_enum_to_string((CanInvertersEphoruserrorInverter2PositionSensor)currentMessage.inverter2_position_sensor(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_POSITION_SENSOR, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_POSITION_SENSOR, static_cast<uint64_t>(currentMessage.inverter3_position_sensor()));
+            inverters_ephoruserror_inverter3_position_sensor_enum_to_string((CanInvertersEphoruserrorInverter3PositionSensor)currentMessage.inverter3_position_sensor(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_POSITION_SENSOR, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_POSITION_SENSOR, static_cast<uint64_t>(currentMessage.inverter4_position_sensor()));
+            inverters_ephoruserror_inverter4_position_sensor_enum_to_string((CanInvertersEphoruserrorInverter4PositionSensor)currentMessage.inverter4_position_sensor(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_POSITION_SENSOR, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_MOTORTEMPERATURE, static_cast<uint64_t>(currentMessage.inverter1_motortemperature()));
+            inverters_ephoruserror_inverter1_motortemperature_enum_to_string((CanInvertersEphoruserrorInverter1Motortemperature)currentMessage.inverter1_motortemperature(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_MOTORTEMPERATURE, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_MOTORTEMPERATURE, static_cast<uint64_t>(currentMessage.inverter2_motortemperature()));
+            inverters_ephoruserror_inverter2_motortemperature_enum_to_string((CanInvertersEphoruserrorInverter2Motortemperature)currentMessage.inverter2_motortemperature(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_MOTORTEMPERATURE, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_MOTORTEMPERATURE, static_cast<uint64_t>(currentMessage.inverter3_motortemperature()));
+            inverters_ephoruserror_inverter3_motortemperature_enum_to_string((CanInvertersEphoruserrorInverter3Motortemperature)currentMessage.inverter3_motortemperature(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_MOTORTEMPERATURE, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_MOTORTEMPERATURE, static_cast<uint64_t>(currentMessage.inverter4_motortemperature()));
+            inverters_ephoruserror_inverter4_motortemperature_enum_to_string((CanInvertersEphoruserrorInverter4Motortemperature)currentMessage.inverter4_motortemperature(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_MOTORTEMPERATURE, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_OVERTEMPERATURE, static_cast<uint64_t>(currentMessage.inverter1_overtemperature()));
+            inverters_ephoruserror_inverter1_overtemperature_enum_to_string((CanInvertersEphoruserrorInverter1Overtemperature)currentMessage.inverter1_overtemperature(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_OVERTEMPERATURE, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_OVERTEMPERATURE, static_cast<uint64_t>(currentMessage.inverter2_overtemperature()));
+            inverters_ephoruserror_inverter2_overtemperature_enum_to_string((CanInvertersEphoruserrorInverter2Overtemperature)currentMessage.inverter2_overtemperature(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_OVERTEMPERATURE, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_OVERTEMPERATURE, static_cast<uint64_t>(currentMessage.inverter3_overtemperature()));
+            inverters_ephoruserror_inverter3_overtemperature_enum_to_string((CanInvertersEphoruserrorInverter3Overtemperature)currentMessage.inverter3_overtemperature(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_OVERTEMPERATURE, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_OVERTEMPERATURE, static_cast<uint64_t>(currentMessage.inverter4_overtemperature()));
+            inverters_ephoruserror_inverter4_overtemperature_enum_to_string((CanInvertersEphoruserrorInverter4Overtemperature)currentMessage.inverter4_overtemperature(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_OVERTEMPERATURE, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_OVERSPEED, static_cast<uint64_t>(currentMessage.inverter1_overspeed()));
+            inverters_ephoruserror_inverter1_overspeed_enum_to_string((CanInvertersEphoruserrorInverter1Overspeed)currentMessage.inverter1_overspeed(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_OVERSPEED, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_OVERSPEED, static_cast<uint64_t>(currentMessage.inverter2_overspeed()));
+            inverters_ephoruserror_inverter2_overspeed_enum_to_string((CanInvertersEphoruserrorInverter2Overspeed)currentMessage.inverter2_overspeed(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_OVERSPEED, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_OVERSPEED, static_cast<uint64_t>(currentMessage.inverter3_overspeed()));
+            inverters_ephoruserror_inverter3_overspeed_enum_to_string((CanInvertersEphoruserrorInverter3Overspeed)currentMessage.inverter3_overspeed(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_OVERSPEED, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_OVERSPEED, static_cast<uint64_t>(currentMessage.inverter4_overspeed()));
+            inverters_ephoruserror_inverter4_overspeed_enum_to_string((CanInvertersEphoruserrorInverter4Overspeed)currentMessage.inverter4_overspeed(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_OVERSPEED, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_CONTROL_ERROR, static_cast<uint64_t>(currentMessage.inverter1_control_error()));
+            inverters_ephoruserror_inverter1_control_error_enum_to_string((CanInvertersEphoruserrorInverter1ControlError)currentMessage.inverter1_control_error(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_CONTROL_ERROR, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_CONTROL_ERROR, static_cast<uint64_t>(currentMessage.inverter2_control_error()));
+            inverters_ephoruserror_inverter2_control_error_enum_to_string((CanInvertersEphoruserrorInverter2ControlError)currentMessage.inverter2_control_error(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_CONTROL_ERROR, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_CONTROL_ERROR, static_cast<uint64_t>(currentMessage.inverter3_control_error()));
+            inverters_ephoruserror_inverter3_control_error_enum_to_string((CanInvertersEphoruserrorInverter3ControlError)currentMessage.inverter3_control_error(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_CONTROL_ERROR, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_CONTROL_ERROR, static_cast<uint64_t>(currentMessage.inverter4_control_error()));
+            inverters_ephoruserror_inverter4_control_error_enum_to_string((CanInvertersEphoruserrorInverter4ControlError)currentMessage.inverter4_control_error(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_CONTROL_ERROR, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_OVERCURRENT, static_cast<uint64_t>(currentMessage.inverter1_overcurrent()));
+            inverters_ephoruserror_inverter1_overcurrent_enum_to_string((CanInvertersEphoruserrorInverter1Overcurrent)currentMessage.inverter1_overcurrent(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_OVERCURRENT, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_OVERCURRENT, static_cast<uint64_t>(currentMessage.inverter2_overcurrent()));
+            inverters_ephoruserror_inverter2_overcurrent_enum_to_string((CanInvertersEphoruserrorInverter2Overcurrent)currentMessage.inverter2_overcurrent(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_OVERCURRENT, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_OVERCURRENT, static_cast<uint64_t>(currentMessage.inverter3_overcurrent()));
+            inverters_ephoruserror_inverter3_overcurrent_enum_to_string((CanInvertersEphoruserrorInverter3Overcurrent)currentMessage.inverter3_overcurrent(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_OVERCURRENT, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_OVERCURRENT, static_cast<uint64_t>(currentMessage.inverter4_overcurrent()));
+            inverters_ephoruserror_inverter4_overcurrent_enum_to_string((CanInvertersEphoruserrorInverter4Overcurrent)currentMessage.inverter4_overcurrent(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_OVERCURRENT, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_SHORT_CIRCUIT, static_cast<uint64_t>(currentMessage.inverter1_short_circuit()));
+            inverters_ephoruserror_inverter1_short_circuit_enum_to_string((CanInvertersEphoruserrorInverter1ShortCircuit)currentMessage.inverter1_short_circuit(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_SHORT_CIRCUIT, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_SHORT_CIRCUIT, static_cast<uint64_t>(currentMessage.inverter2_short_circuit()));
+            inverters_ephoruserror_inverter2_short_circuit_enum_to_string((CanInvertersEphoruserrorInverter2ShortCircuit)currentMessage.inverter2_short_circuit(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_SHORT_CIRCUIT, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_SHORT_CIRCUIT, static_cast<uint64_t>(currentMessage.inverter3_short_circuit()));
+            inverters_ephoruserror_inverter3_short_circuit_enum_to_string((CanInvertersEphoruserrorInverter3ShortCircuit)currentMessage.inverter3_short_circuit(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_SHORT_CIRCUIT, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_SHORT_CIRCUIT, static_cast<uint64_t>(currentMessage.inverter4_short_circuit()));
+            inverters_ephoruserror_inverter4_short_circuit_enum_to_string((CanInvertersEphoruserrorInverter4ShortCircuit)currentMessage.inverter4_short_circuit(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_SHORT_CIRCUIT, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_SUM_PHASE_CURRENTS, static_cast<uint64_t>(currentMessage.inverter1_sum_phase_currents()));
+            inverters_ephoruserror_inverter1_sum_phase_currents_enum_to_string((CanInvertersEphoruserrorInverter1SumPhaseCurrents)currentMessage.inverter1_sum_phase_currents(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_SUM_PHASE_CURRENTS, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_SUM_PHASE_CURRENTS, static_cast<uint64_t>(currentMessage.inverter2_sum_phase_currents()));
+            inverters_ephoruserror_inverter2_sum_phase_currents_enum_to_string((CanInvertersEphoruserrorInverter2SumPhaseCurrents)currentMessage.inverter2_sum_phase_currents(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_SUM_PHASE_CURRENTS, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_SUM_PHASE_CURRENTS, static_cast<uint64_t>(currentMessage.inverter3_sum_phase_currents()));
+            inverters_ephoruserror_inverter3_sum_phase_currents_enum_to_string((CanInvertersEphoruserrorInverter3SumPhaseCurrents)currentMessage.inverter3_sum_phase_currents(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_SUM_PHASE_CURRENTS, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_SUM_PHASE_CURRENTS, static_cast<uint64_t>(currentMessage.inverter4_sum_phase_currents()));
+            inverters_ephoruserror_inverter4_sum_phase_currents_enum_to_string((CanInvertersEphoruserrorInverter4SumPhaseCurrents)currentMessage.inverter4_sum_phase_currents(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_SUM_PHASE_CURRENTS, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_INTERNAL_FAULT, static_cast<uint64_t>(currentMessage.inverter1_internal_fault()));
+            inverters_ephoruserror_inverter1_internal_fault_enum_to_string((CanInvertersEphoruserrorInverter1InternalFault)currentMessage.inverter1_internal_fault(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER1_INTERNAL_FAULT, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_INTERNAL_FAULT, static_cast<uint64_t>(currentMessage.inverter2_internal_fault()));
+            inverters_ephoruserror_inverter2_internal_fault_enum_to_string((CanInvertersEphoruserrorInverter2InternalFault)currentMessage.inverter2_internal_fault(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER2_INTERNAL_FAULT, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_INTERNAL_FAULT, static_cast<uint64_t>(currentMessage.inverter3_internal_fault()));
+            inverters_ephoruserror_inverter3_internal_fault_enum_to_string((CanInvertersEphoruserrorInverter3InternalFault)currentMessage.inverter3_internal_fault(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER3_INTERNAL_FAULT, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_INTERNAL_FAULT, static_cast<uint64_t>(currentMessage.inverter4_internal_fault()));
+            inverters_ephoruserror_inverter4_internal_fault_enum_to_string((CanInvertersEphoruserrorInverter4InternalFault)currentMessage.inverter4_internal_fault(), buffer);
+            parseFunc(EPHORUSERROR, EPHORUSERROR_INVERTER4_INTERNAL_FAULT, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(EPHORUSERROR, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -190,11 +190,11 @@ void inverters_proto_interface_deserialize(inverters::Pack *pack, const Callable
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(EPHORUSINVERTER4TELEMETRYB, EPHORUSINVERTER4TELEMETRYB_IDSETPOINT, static_cast<double>(currentMessage.idsetpoint()));
-            parseFunc(EPHORUSINVERTER4TELEMETRYB, EPHORUSINVERTER4TELEMETRYB_IDACTUAL, static_cast<double>(currentMessage.idactual()));
-            parseFunc(EPHORUSINVERTER4TELEMETRYB, EPHORUSINVERTER4TELEMETRYB_IQSETPOINT, static_cast<double>(currentMessage.iqsetpoint()));
-            parseFunc(EPHORUSINVERTER4TELEMETRYB, EPHORUSINVERTER4TELEMETRYB_IQACTUAL, static_cast<double>(currentMessage.iqactual()));
-            parseFunc(EPHORUSINVERTER4TELEMETRYB, EPHORUSINVERTER4TELEMETRYB_SPEEDACTUAL, static_cast<double>(currentMessage.speedactual()));
+            parseFunc(EPHORUSINVERTER4TELEMETRYB, EPHORUSINVERTER4TELEMETRYB_ID_SETPOINT, static_cast<double>(currentMessage.id_setpoint()));
+            parseFunc(EPHORUSINVERTER4TELEMETRYB, EPHORUSINVERTER4TELEMETRYB_ID_ACTUAL, static_cast<double>(currentMessage.id_actual()));
+            parseFunc(EPHORUSINVERTER4TELEMETRYB, EPHORUSINVERTER4TELEMETRYB_IQ_SETPOINT, static_cast<double>(currentMessage.iq_setpoint()));
+            parseFunc(EPHORUSINVERTER4TELEMETRYB, EPHORUSINVERTER4TELEMETRYB_IQ_ACTUAL, static_cast<double>(currentMessage.iq_actual()));
+            parseFunc(EPHORUSINVERTER4TELEMETRYB, EPHORUSINVERTER4TELEMETRYB_SPEED_ACTUAL, static_cast<double>(currentMessage.speed_actual()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(EPHORUSINVERTER4TELEMETRYB, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -213,11 +213,11 @@ void inverters_proto_interface_deserialize(inverters::Pack *pack, const Callable
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(EPHORUSINVERTER3TELEMETRYB, EPHORUSINVERTER3TELEMETRYB_IDSETPOINT, static_cast<double>(currentMessage.idsetpoint()));
-            parseFunc(EPHORUSINVERTER3TELEMETRYB, EPHORUSINVERTER3TELEMETRYB_IDACTUAL, static_cast<double>(currentMessage.idactual()));
-            parseFunc(EPHORUSINVERTER3TELEMETRYB, EPHORUSINVERTER3TELEMETRYB_IQSETPOINT, static_cast<double>(currentMessage.iqsetpoint()));
-            parseFunc(EPHORUSINVERTER3TELEMETRYB, EPHORUSINVERTER3TELEMETRYB_IQACTUAL, static_cast<double>(currentMessage.iqactual()));
-            parseFunc(EPHORUSINVERTER3TELEMETRYB, EPHORUSINVERTER3TELEMETRYB_SPEEDACTUAL, static_cast<double>(currentMessage.speedactual()));
+            parseFunc(EPHORUSINVERTER3TELEMETRYB, EPHORUSINVERTER3TELEMETRYB_ID_SETPOINT, static_cast<double>(currentMessage.id_setpoint()));
+            parseFunc(EPHORUSINVERTER3TELEMETRYB, EPHORUSINVERTER3TELEMETRYB_ID_ACTUAL, static_cast<double>(currentMessage.id_actual()));
+            parseFunc(EPHORUSINVERTER3TELEMETRYB, EPHORUSINVERTER3TELEMETRYB_IQ_SETPOINT, static_cast<double>(currentMessage.iq_setpoint()));
+            parseFunc(EPHORUSINVERTER3TELEMETRYB, EPHORUSINVERTER3TELEMETRYB_IQ_ACTUAL, static_cast<double>(currentMessage.iq_actual()));
+            parseFunc(EPHORUSINVERTER3TELEMETRYB, EPHORUSINVERTER3TELEMETRYB_SPEED_ACTUAL, static_cast<double>(currentMessage.speed_actual()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(EPHORUSINVERTER3TELEMETRYB, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -236,11 +236,11 @@ void inverters_proto_interface_deserialize(inverters::Pack *pack, const Callable
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(EPHORUSINVERTER2TELEMETRYB, EPHORUSINVERTER2TELEMETRYB_IDSETPOINT, static_cast<double>(currentMessage.idsetpoint()));
-            parseFunc(EPHORUSINVERTER2TELEMETRYB, EPHORUSINVERTER2TELEMETRYB_IDACTUAL, static_cast<double>(currentMessage.idactual()));
-            parseFunc(EPHORUSINVERTER2TELEMETRYB, EPHORUSINVERTER2TELEMETRYB_IQSETPOINT, static_cast<double>(currentMessage.iqsetpoint()));
-            parseFunc(EPHORUSINVERTER2TELEMETRYB, EPHORUSINVERTER2TELEMETRYB_IQACTUAL, static_cast<double>(currentMessage.iqactual()));
-            parseFunc(EPHORUSINVERTER2TELEMETRYB, EPHORUSINVERTER2TELEMETRYB_SPEEDACTUAL, static_cast<double>(currentMessage.speedactual()));
+            parseFunc(EPHORUSINVERTER2TELEMETRYB, EPHORUSINVERTER2TELEMETRYB_ID_SETPOINT, static_cast<double>(currentMessage.id_setpoint()));
+            parseFunc(EPHORUSINVERTER2TELEMETRYB, EPHORUSINVERTER2TELEMETRYB_ID_ACTUAL, static_cast<double>(currentMessage.id_actual()));
+            parseFunc(EPHORUSINVERTER2TELEMETRYB, EPHORUSINVERTER2TELEMETRYB_IQ_SETPOINT, static_cast<double>(currentMessage.iq_setpoint()));
+            parseFunc(EPHORUSINVERTER2TELEMETRYB, EPHORUSINVERTER2TELEMETRYB_IQ_ACTUAL, static_cast<double>(currentMessage.iq_actual()));
+            parseFunc(EPHORUSINVERTER2TELEMETRYB, EPHORUSINVERTER2TELEMETRYB_SPEED_ACTUAL, static_cast<double>(currentMessage.speed_actual()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(EPHORUSINVERTER2TELEMETRYB, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -259,20 +259,20 @@ void inverters_proto_interface_deserialize(inverters::Pack *pack, const Callable
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_INVERTERSTATE, static_cast<uint64_t>(currentMessage.inverterstate()));
-            inverters_ephorusinverter4telemetrya_inverterstate_enum_to_string((CanInvertersEphorusinverter4telemetryaInverterstate)currentMessage.inverterstate(), buffer);
-            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_INVERTERSTATE, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_INVERTERREADY, static_cast<uint64_t>(currentMessage.inverterready()));
-            inverters_ephorusinverter4telemetrya_inverterready_enum_to_string((CanInvertersEphorusinverter4telemetryaInverterready)currentMessage.inverterready(), buffer);
-            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_INVERTERREADY, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_DERATINGINDICATION, static_cast<uint64_t>(currentMessage.deratingindication()));
-            inverters_ephorusinverter4telemetrya_deratingindication_enum_to_string((CanInvertersEphorusinverter4telemetryaDeratingindication)currentMessage.deratingindication(), buffer);
-            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_DERATINGINDICATION, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_DERATINGCURRENT, static_cast<double>(currentMessage.deratingcurrent()));
-            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_TORQUEACTUAL, static_cast<double>(currentMessage.torqueactual()));
-            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_TORQUESETPOINT, static_cast<double>(currentMessage.torquesetpoint()));
-            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_TEMPERATUREMOTOR, static_cast<double>(currentMessage.temperaturemotor()));
-            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_TEMPERATUREPOWERSWITCHES, static_cast<double>(currentMessage.temperaturepowerswitches()));
+            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_INVERTER_STATE, static_cast<uint64_t>(currentMessage.inverter_state()));
+            inverters_ephorusinverter4telemetrya_inverter_state_enum_to_string((CanInvertersEphorusinverter4telemetryaInverterState)currentMessage.inverter_state(), buffer);
+            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_INVERTER_STATE, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_INVERTER_READY, static_cast<uint64_t>(currentMessage.inverter_ready()));
+            inverters_ephorusinverter4telemetrya_inverter_ready_enum_to_string((CanInvertersEphorusinverter4telemetryaInverterReady)currentMessage.inverter_ready(), buffer);
+            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_INVERTER_READY, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_DERATING_INDICATION, static_cast<uint64_t>(currentMessage.derating_indication()));
+            inverters_ephorusinverter4telemetrya_derating_indication_enum_to_string((CanInvertersEphorusinverter4telemetryaDeratingIndication)currentMessage.derating_indication(), buffer);
+            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_DERATING_INDICATION, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_DERATING_CURRENT, static_cast<double>(currentMessage.derating_current()));
+            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_TORQUE_ACTUAL, static_cast<double>(currentMessage.torque_actual()));
+            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_TORQUE_SETPOINT, static_cast<double>(currentMessage.torque_setpoint()));
+            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_TEMPERATURE_MOTOR, static_cast<double>(currentMessage.temperature_motor()));
+            parseFunc(EPHORUSINVERTER4TELEMETRYA, EPHORUSINVERTER4TELEMETRYA_TEMPERATURE_POWER_SWITCHES, static_cast<double>(currentMessage.temperature_power_switches()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(EPHORUSINVERTER4TELEMETRYA, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -291,20 +291,20 @@ void inverters_proto_interface_deserialize(inverters::Pack *pack, const Callable
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_INVERTERSTATE, static_cast<uint64_t>(currentMessage.inverterstate()));
-            inverters_ephorusinverter3telemetrya_inverterstate_enum_to_string((CanInvertersEphorusinverter3telemetryaInverterstate)currentMessage.inverterstate(), buffer);
-            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_INVERTERSTATE, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_INVERTERREADY, static_cast<uint64_t>(currentMessage.inverterready()));
-            inverters_ephorusinverter3telemetrya_inverterready_enum_to_string((CanInvertersEphorusinverter3telemetryaInverterready)currentMessage.inverterready(), buffer);
-            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_INVERTERREADY, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_DERATINGINDICATION, static_cast<uint64_t>(currentMessage.deratingindication()));
-            inverters_ephorusinverter3telemetrya_deratingindication_enum_to_string((CanInvertersEphorusinverter3telemetryaDeratingindication)currentMessage.deratingindication(), buffer);
-            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_DERATINGINDICATION, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_DERATINGCURRENT, static_cast<double>(currentMessage.deratingcurrent()));
-            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_TORQUEACTUAL, static_cast<double>(currentMessage.torqueactual()));
-            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_TORQUESETPOINT, static_cast<double>(currentMessage.torquesetpoint()));
-            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_TEMPERATUREMOTOR, static_cast<double>(currentMessage.temperaturemotor()));
-            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_TEMPERATUREPOWERSWITCHES, static_cast<double>(currentMessage.temperaturepowerswitches()));
+            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_INVERTER_STATE, static_cast<uint64_t>(currentMessage.inverter_state()));
+            inverters_ephorusinverter3telemetrya_inverter_state_enum_to_string((CanInvertersEphorusinverter3telemetryaInverterState)currentMessage.inverter_state(), buffer);
+            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_INVERTER_STATE, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_INVERTER_READY, static_cast<uint64_t>(currentMessage.inverter_ready()));
+            inverters_ephorusinverter3telemetrya_inverter_ready_enum_to_string((CanInvertersEphorusinverter3telemetryaInverterReady)currentMessage.inverter_ready(), buffer);
+            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_INVERTER_READY, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_DERATING_INDICATION, static_cast<uint64_t>(currentMessage.derating_indication()));
+            inverters_ephorusinverter3telemetrya_derating_indication_enum_to_string((CanInvertersEphorusinverter3telemetryaDeratingIndication)currentMessage.derating_indication(), buffer);
+            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_DERATING_INDICATION, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_DERATING_CURRENT, static_cast<double>(currentMessage.derating_current()));
+            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_TORQUE_ACTUAL, static_cast<double>(currentMessage.torque_actual()));
+            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_TORQUE_SETPOINT, static_cast<double>(currentMessage.torque_setpoint()));
+            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_TEMPERATURE_MOTOR, static_cast<double>(currentMessage.temperature_motor()));
+            parseFunc(EPHORUSINVERTER3TELEMETRYA, EPHORUSINVERTER3TELEMETRYA_TEMPERATURE_POWER_SWITCHES, static_cast<double>(currentMessage.temperature_power_switches()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(EPHORUSINVERTER3TELEMETRYA, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -323,20 +323,20 @@ void inverters_proto_interface_deserialize(inverters::Pack *pack, const Callable
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_INVERTERSTATE, static_cast<uint64_t>(currentMessage.inverterstate()));
-            inverters_ephorusinverter2telemetrya_inverterstate_enum_to_string((CanInvertersEphorusinverter2telemetryaInverterstate)currentMessage.inverterstate(), buffer);
-            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_INVERTERSTATE, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_INVERTERREADY, static_cast<uint64_t>(currentMessage.inverterready()));
-            inverters_ephorusinverter2telemetrya_inverterready_enum_to_string((CanInvertersEphorusinverter2telemetryaInverterready)currentMessage.inverterready(), buffer);
-            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_INVERTERREADY, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_DERATINGINDICATION, static_cast<uint64_t>(currentMessage.deratingindication()));
-            inverters_ephorusinverter2telemetrya_deratingindication_enum_to_string((CanInvertersEphorusinverter2telemetryaDeratingindication)currentMessage.deratingindication(), buffer);
-            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_DERATINGINDICATION, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_DERATINGCURRENT, static_cast<double>(currentMessage.deratingcurrent()));
-            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_TORQUEACTUAL, static_cast<double>(currentMessage.torqueactual()));
-            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_TORQUESETPOINT, static_cast<double>(currentMessage.torquesetpoint()));
-            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_TEMPERATUREMOTOR, static_cast<double>(currentMessage.temperaturemotor()));
-            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_TEMPERATUREPOWERSWITCHES, static_cast<double>(currentMessage.temperaturepowerswitches()));
+            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_INVERTER_STATE, static_cast<uint64_t>(currentMessage.inverter_state()));
+            inverters_ephorusinverter2telemetrya_inverter_state_enum_to_string((CanInvertersEphorusinverter2telemetryaInverterState)currentMessage.inverter_state(), buffer);
+            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_INVERTER_STATE, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_INVERTER_READY, static_cast<uint64_t>(currentMessage.inverter_ready()));
+            inverters_ephorusinverter2telemetrya_inverter_ready_enum_to_string((CanInvertersEphorusinverter2telemetryaInverterReady)currentMessage.inverter_ready(), buffer);
+            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_INVERTER_READY, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_DERATING_INDICATION, static_cast<uint64_t>(currentMessage.derating_indication()));
+            inverters_ephorusinverter2telemetrya_derating_indication_enum_to_string((CanInvertersEphorusinverter2telemetryaDeratingIndication)currentMessage.derating_indication(), buffer);
+            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_DERATING_INDICATION, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_DERATING_CURRENT, static_cast<double>(currentMessage.derating_current()));
+            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_TORQUE_ACTUAL, static_cast<double>(currentMessage.torque_actual()));
+            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_TORQUE_SETPOINT, static_cast<double>(currentMessage.torque_setpoint()));
+            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_TEMPERATURE_MOTOR, static_cast<double>(currentMessage.temperature_motor()));
+            parseFunc(EPHORUSINVERTER2TELEMETRYA, EPHORUSINVERTER2TELEMETRYA_TEMPERATURE_POWER_SWITCHES, static_cast<double>(currentMessage.temperature_power_switches()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(EPHORUSINVERTER2TELEMETRYA, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -355,21 +355,21 @@ void inverters_proto_interface_deserialize(inverters::Pack *pack, const Callable
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_DCLINKVOLTAGE12ACTUAL, static_cast<double>(currentMessage.dclinkvoltage12actual()));
-            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_DCLINKVOLTAGE34ACTUAL, static_cast<double>(currentMessage.dclinkvoltage34actual()));
-            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_SWITCHINGFREQUENCY, static_cast<double>(currentMessage.switchingfrequency()));
-            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_DCLINKGOOD12, static_cast<uint64_t>(currentMessage.dclinkgood12()));
-            inverters_ephorustelemetry_dclinkgood12_enum_to_string((CanInvertersEphorustelemetryDclinkgood12)currentMessage.dclinkgood12(), buffer);
-            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_DCLINKGOOD12, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_DCLINKGOOD34, static_cast<uint64_t>(currentMessage.dclinkgood34()));
-            inverters_ephorustelemetry_dclinkgood34_enum_to_string((CanInvertersEphorustelemetryDclinkgood34)currentMessage.dclinkgood34(), buffer);
-            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_DCLINKGOOD34, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_MIRRORCONTROLENABLE, static_cast<uint64_t>(currentMessage.mirrorcontrolenable()));
-            inverters_ephorustelemetry_mirrorcontrolenable_enum_to_string((CanInvertersEphorustelemetryMirrorcontrolenable)currentMessage.mirrorcontrolenable(), buffer);
-            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_MIRRORCONTROLENABLE, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_MIRRORCONTROLDISABLE, static_cast<uint64_t>(currentMessage.mirrorcontroldisable()));
-            inverters_ephorustelemetry_mirrorcontroldisable_enum_to_string((CanInvertersEphorustelemetryMirrorcontroldisable)currentMessage.mirrorcontroldisable(), buffer);
-            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_MIRRORCONTROLDISABLE, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_DC_LINK_VOLTAGE12_ACTUAL, static_cast<double>(currentMessage.dc_link_voltage12_actual()));
+            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_DC_LINK_VOLTAGE34_ACTUAL, static_cast<double>(currentMessage.dc_link_voltage34_actual()));
+            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_SWITCHING_FREQUENCY, static_cast<double>(currentMessage.switching_frequency()));
+            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_DC_LINK_GOOD12, static_cast<uint64_t>(currentMessage.dc_link_good12()));
+            inverters_ephorustelemetry_dc_link_good12_enum_to_string((CanInvertersEphorustelemetryDcLinkGood12)currentMessage.dc_link_good12(), buffer);
+            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_DC_LINK_GOOD12, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_DC_LINK_GOOD34, static_cast<uint64_t>(currentMessage.dc_link_good34()));
+            inverters_ephorustelemetry_dc_link_good34_enum_to_string((CanInvertersEphorustelemetryDcLinkGood34)currentMessage.dc_link_good34(), buffer);
+            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_DC_LINK_GOOD34, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_MIRROR_CONTROL_ENABLE, static_cast<uint64_t>(currentMessage.mirror_control_enable()));
+            inverters_ephorustelemetry_mirror_control_enable_enum_to_string((CanInvertersEphorustelemetryMirrorControlEnable)currentMessage.mirror_control_enable(), buffer);
+            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_MIRROR_CONTROL_ENABLE, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_MIRROR_CONTROL_DISABLE, static_cast<uint64_t>(currentMessage.mirror_control_disable()));
+            inverters_ephorustelemetry_mirror_control_disable_enum_to_string((CanInvertersEphorustelemetryMirrorControlDisable)currentMessage.mirror_control_disable(), buffer);
+            parseFunc(EPHORUSTELEMETRY, EPHORUSTELEMETRY_MIRROR_CONTROL_DISABLE, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(EPHORUSTELEMETRY, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -388,11 +388,11 @@ void inverters_proto_interface_deserialize(inverters::Pack *pack, const Callable
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(EPHORUSINVERTER1TELEMETRYB, EPHORUSINVERTER1TELEMETRYB_IDSETPOINT, static_cast<double>(currentMessage.idsetpoint()));
-            parseFunc(EPHORUSINVERTER1TELEMETRYB, EPHORUSINVERTER1TELEMETRYB_IDACTUAL, static_cast<double>(currentMessage.idactual()));
-            parseFunc(EPHORUSINVERTER1TELEMETRYB, EPHORUSINVERTER1TELEMETRYB_IQSETPOINT, static_cast<double>(currentMessage.iqsetpoint()));
-            parseFunc(EPHORUSINVERTER1TELEMETRYB, EPHORUSINVERTER1TELEMETRYB_IQACTUAL, static_cast<double>(currentMessage.iqactual()));
-            parseFunc(EPHORUSINVERTER1TELEMETRYB, EPHORUSINVERTER1TELEMETRYB_SPEEDACTUAL, static_cast<double>(currentMessage.speedactual()));
+            parseFunc(EPHORUSINVERTER1TELEMETRYB, EPHORUSINVERTER1TELEMETRYB_ID_SETPOINT, static_cast<double>(currentMessage.id_setpoint()));
+            parseFunc(EPHORUSINVERTER1TELEMETRYB, EPHORUSINVERTER1TELEMETRYB_ID_ACTUAL, static_cast<double>(currentMessage.id_actual()));
+            parseFunc(EPHORUSINVERTER1TELEMETRYB, EPHORUSINVERTER1TELEMETRYB_IQ_SETPOINT, static_cast<double>(currentMessage.iq_setpoint()));
+            parseFunc(EPHORUSINVERTER1TELEMETRYB, EPHORUSINVERTER1TELEMETRYB_IQ_ACTUAL, static_cast<double>(currentMessage.iq_actual()));
+            parseFunc(EPHORUSINVERTER1TELEMETRYB, EPHORUSINVERTER1TELEMETRYB_SPEED_ACTUAL, static_cast<double>(currentMessage.speed_actual()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(EPHORUSINVERTER1TELEMETRYB, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -411,20 +411,20 @@ void inverters_proto_interface_deserialize(inverters::Pack *pack, const Callable
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_INVERTERSTATE, static_cast<uint64_t>(currentMessage.inverterstate()));
-            inverters_ephorusinverter1telemetrya_inverterstate_enum_to_string((CanInvertersEphorusinverter1telemetryaInverterstate)currentMessage.inverterstate(), buffer);
-            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_INVERTERSTATE, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_INVERTERREADY, static_cast<uint64_t>(currentMessage.inverterready()));
-            inverters_ephorusinverter1telemetrya_inverterready_enum_to_string((CanInvertersEphorusinverter1telemetryaInverterready)currentMessage.inverterready(), buffer);
-            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_INVERTERREADY, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_DERATINGINDICATION, static_cast<uint64_t>(currentMessage.deratingindication()));
-            inverters_ephorusinverter1telemetrya_deratingindication_enum_to_string((CanInvertersEphorusinverter1telemetryaDeratingindication)currentMessage.deratingindication(), buffer);
-            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_DERATINGINDICATION, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_DERATINGCURRENT, static_cast<double>(currentMessage.deratingcurrent()));
-            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_TORQUEACTUAL, static_cast<double>(currentMessage.torqueactual()));
-            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_TORQUESETPOINT, static_cast<double>(currentMessage.torquesetpoint()));
-            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_TEMPERATUREMOTOR, static_cast<double>(currentMessage.temperaturemotor()));
-            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_TEMPERATUREPOWERSWITCHES, static_cast<double>(currentMessage.temperaturepowerswitches()));
+            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_INVERTER_STATE, static_cast<uint64_t>(currentMessage.inverter_state()));
+            inverters_ephorusinverter1telemetrya_inverter_state_enum_to_string((CanInvertersEphorusinverter1telemetryaInverterState)currentMessage.inverter_state(), buffer);
+            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_INVERTER_STATE, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_INVERTER_READY, static_cast<uint64_t>(currentMessage.inverter_ready()));
+            inverters_ephorusinverter1telemetrya_inverter_ready_enum_to_string((CanInvertersEphorusinverter1telemetryaInverterReady)currentMessage.inverter_ready(), buffer);
+            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_INVERTER_READY, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_DERATING_INDICATION, static_cast<uint64_t>(currentMessage.derating_indication()));
+            inverters_ephorusinverter1telemetrya_derating_indication_enum_to_string((CanInvertersEphorusinverter1telemetryaDeratingIndication)currentMessage.derating_indication(), buffer);
+            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_DERATING_INDICATION, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_DERATING_CURRENT, static_cast<double>(currentMessage.derating_current()));
+            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_TORQUE_ACTUAL, static_cast<double>(currentMessage.torque_actual()));
+            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_TORQUE_SETPOINT, static_cast<double>(currentMessage.torque_setpoint()));
+            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_TEMPERATURE_MOTOR, static_cast<double>(currentMessage.temperature_motor()));
+            parseFunc(EPHORUSINVERTER1TELEMETRYA, EPHORUSINVERTER1TELEMETRYA_TEMPERATURE_POWER_SWITCHES, static_cast<double>(currentMessage.temperature_power_switches()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(EPHORUSINVERTER1TELEMETRYA, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -443,24 +443,24 @@ void inverters_proto_interface_deserialize(inverters::Pack *pack, const Callable
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_ENABLEINVERTER, static_cast<uint64_t>(currentMessage.enableinverter()));
-            inverters_ephorusinverter4setpoints_enableinverter_enum_to_string((CanInvertersEphorusinverter4setpointsEnableinverter)currentMessage.enableinverter(), buffer);
-            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_ENABLEINVERTER, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_RESETERROR, static_cast<uint64_t>(currentMessage.reseterror()));
-            inverters_ephorusinverter4setpoints_reseterror_enum_to_string((CanInvertersEphorusinverter4setpointsReseterror)currentMessage.reseterror(), buffer);
-            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_RESETERROR, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_ASCALLOWED, static_cast<uint64_t>(currentMessage.ascallowed()));
-            inverters_ephorusinverter4setpoints_ascallowed_enum_to_string((CanInvertersEphorusinverter4setpointsAscallowed)currentMessage.ascallowed(), buffer);
-            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_ASCALLOWED, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_CURRENTCONTROL, static_cast<uint64_t>(currentMessage.currentcontrol()));
-            inverters_ephorusinverter4setpoints_currentcontrol_enum_to_string((CanInvertersEphorusinverter4setpointsCurrentcontrol)currentMessage.currentcontrol(), buffer);
-            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_CURRENTCONTROL, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_ACKERR, static_cast<uint64_t>(currentMessage.ackerr()));
-            inverters_ephorusinverter4setpoints_ackerr_enum_to_string((CanInvertersEphorusinverter4setpointsAckerr)currentMessage.ackerr(), buffer);
-            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_ACKERR, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_SPEEDSETPOINT, static_cast<double>(currentMessage.speedsetpoint()));
-            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_TORQUELIMITPOSITIVE, static_cast<double>(currentMessage.torquelimitpositive()));
-            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_TORQUELIMITNEGATIVE, static_cast<double>(currentMessage.torquelimitnegative()));
+            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_ENABLE_INVERTER, static_cast<uint64_t>(currentMessage.enable_inverter()));
+            inverters_ephorusinverter4setpoints_enable_inverter_enum_to_string((CanInvertersEphorusinverter4setpointsEnableInverter)currentMessage.enable_inverter(), buffer);
+            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_ENABLE_INVERTER, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_RESET_ERROR, static_cast<uint64_t>(currentMessage.reset_error()));
+            inverters_ephorusinverter4setpoints_reset_error_enum_to_string((CanInvertersEphorusinverter4setpointsResetError)currentMessage.reset_error(), buffer);
+            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_RESET_ERROR, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_ASC_ALLOWED, static_cast<uint64_t>(currentMessage.asc_allowed()));
+            inverters_ephorusinverter4setpoints_asc_allowed_enum_to_string((CanInvertersEphorusinverter4setpointsAscAllowed)currentMessage.asc_allowed(), buffer);
+            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_ASC_ALLOWED, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_CURRENT_CONTROL, static_cast<uint64_t>(currentMessage.current_control()));
+            inverters_ephorusinverter4setpoints_current_control_enum_to_string((CanInvertersEphorusinverter4setpointsCurrentControl)currentMessage.current_control(), buffer);
+            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_CURRENT_CONTROL, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_ACK_ERR, static_cast<uint64_t>(currentMessage.ack_err()));
+            inverters_ephorusinverter4setpoints_ack_err_enum_to_string((CanInvertersEphorusinverter4setpointsAckErr)currentMessage.ack_err(), buffer);
+            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_ACK_ERR, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_SPEED_SETPOINT, static_cast<double>(currentMessage.speed_setpoint()));
+            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_TORQUE_LIMIT_POSITIVE, static_cast<double>(currentMessage.torque_limit_positive()));
+            parseFunc(EPHORUSINVERTER4SETPOINTS, EPHORUSINVERTER4SETPOINTS_TORQUE_LIMIT_NEGATIVE, static_cast<double>(currentMessage.torque_limit_negative()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(EPHORUSINVERTER4SETPOINTS, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -479,24 +479,24 @@ void inverters_proto_interface_deserialize(inverters::Pack *pack, const Callable
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_ENABLEINVERTER, static_cast<uint64_t>(currentMessage.enableinverter()));
-            inverters_ephorusinverter3setpoints_enableinverter_enum_to_string((CanInvertersEphorusinverter3setpointsEnableinverter)currentMessage.enableinverter(), buffer);
-            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_ENABLEINVERTER, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_RESETERROR, static_cast<uint64_t>(currentMessage.reseterror()));
-            inverters_ephorusinverter3setpoints_reseterror_enum_to_string((CanInvertersEphorusinverter3setpointsReseterror)currentMessage.reseterror(), buffer);
-            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_RESETERROR, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_ASCALLOWED, static_cast<uint64_t>(currentMessage.ascallowed()));
-            inverters_ephorusinverter3setpoints_ascallowed_enum_to_string((CanInvertersEphorusinverter3setpointsAscallowed)currentMessage.ascallowed(), buffer);
-            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_ASCALLOWED, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_CURRENTCONTROL, static_cast<uint64_t>(currentMessage.currentcontrol()));
-            inverters_ephorusinverter3setpoints_currentcontrol_enum_to_string((CanInvertersEphorusinverter3setpointsCurrentcontrol)currentMessage.currentcontrol(), buffer);
-            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_CURRENTCONTROL, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_ACKERR, static_cast<uint64_t>(currentMessage.ackerr()));
-            inverters_ephorusinverter3setpoints_ackerr_enum_to_string((CanInvertersEphorusinverter3setpointsAckerr)currentMessage.ackerr(), buffer);
-            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_ACKERR, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_SPEEDSETPOINT, static_cast<double>(currentMessage.speedsetpoint()));
-            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_TORQUELIMITPOSITIVE, static_cast<double>(currentMessage.torquelimitpositive()));
-            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_TORQUELIMITNEGATIVE, static_cast<double>(currentMessage.torquelimitnegative()));
+            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_ENABLE_INVERTER, static_cast<uint64_t>(currentMessage.enable_inverter()));
+            inverters_ephorusinverter3setpoints_enable_inverter_enum_to_string((CanInvertersEphorusinverter3setpointsEnableInverter)currentMessage.enable_inverter(), buffer);
+            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_ENABLE_INVERTER, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_RESET_ERROR, static_cast<uint64_t>(currentMessage.reset_error()));
+            inverters_ephorusinverter3setpoints_reset_error_enum_to_string((CanInvertersEphorusinverter3setpointsResetError)currentMessage.reset_error(), buffer);
+            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_RESET_ERROR, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_ASC_ALLOWED, static_cast<uint64_t>(currentMessage.asc_allowed()));
+            inverters_ephorusinverter3setpoints_asc_allowed_enum_to_string((CanInvertersEphorusinverter3setpointsAscAllowed)currentMessage.asc_allowed(), buffer);
+            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_ASC_ALLOWED, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_CURRENT_CONTROL, static_cast<uint64_t>(currentMessage.current_control()));
+            inverters_ephorusinverter3setpoints_current_control_enum_to_string((CanInvertersEphorusinverter3setpointsCurrentControl)currentMessage.current_control(), buffer);
+            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_CURRENT_CONTROL, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_ACK_ERR, static_cast<uint64_t>(currentMessage.ack_err()));
+            inverters_ephorusinverter3setpoints_ack_err_enum_to_string((CanInvertersEphorusinverter3setpointsAckErr)currentMessage.ack_err(), buffer);
+            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_ACK_ERR, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_SPEED_SETPOINT, static_cast<double>(currentMessage.speed_setpoint()));
+            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_TORQUE_LIMIT_POSITIVE, static_cast<double>(currentMessage.torque_limit_positive()));
+            parseFunc(EPHORUSINVERTER3SETPOINTS, EPHORUSINVERTER3SETPOINTS_TORQUE_LIMIT_NEGATIVE, static_cast<double>(currentMessage.torque_limit_negative()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(EPHORUSINVERTER3SETPOINTS, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -515,24 +515,24 @@ void inverters_proto_interface_deserialize(inverters::Pack *pack, const Callable
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_ENABLEINVERTER, static_cast<uint64_t>(currentMessage.enableinverter()));
-            inverters_ephorusinverter2setpoints_enableinverter_enum_to_string((CanInvertersEphorusinverter2setpointsEnableinverter)currentMessage.enableinverter(), buffer);
-            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_ENABLEINVERTER, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_RESETERROR, static_cast<uint64_t>(currentMessage.reseterror()));
-            inverters_ephorusinverter2setpoints_reseterror_enum_to_string((CanInvertersEphorusinverter2setpointsReseterror)currentMessage.reseterror(), buffer);
-            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_RESETERROR, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_ASCALLOWED, static_cast<uint64_t>(currentMessage.ascallowed()));
-            inverters_ephorusinverter2setpoints_ascallowed_enum_to_string((CanInvertersEphorusinverter2setpointsAscallowed)currentMessage.ascallowed(), buffer);
-            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_ASCALLOWED, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_CURRENTCONTROL, static_cast<uint64_t>(currentMessage.currentcontrol()));
-            inverters_ephorusinverter2setpoints_currentcontrol_enum_to_string((CanInvertersEphorusinverter2setpointsCurrentcontrol)currentMessage.currentcontrol(), buffer);
-            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_CURRENTCONTROL, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_ACKERR, static_cast<uint64_t>(currentMessage.ackerr()));
-            inverters_ephorusinverter2setpoints_ackerr_enum_to_string((CanInvertersEphorusinverter2setpointsAckerr)currentMessage.ackerr(), buffer);
-            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_ACKERR, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_SPEEDSETPOINT, static_cast<double>(currentMessage.speedsetpoint()));
-            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_TORQUELIMITPOSITIVE, static_cast<double>(currentMessage.torquelimitpositive()));
-            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_TORQUELIMITNEGATIVE, static_cast<double>(currentMessage.torquelimitnegative()));
+            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_ENABLE_INVERTER, static_cast<uint64_t>(currentMessage.enable_inverter()));
+            inverters_ephorusinverter2setpoints_enable_inverter_enum_to_string((CanInvertersEphorusinverter2setpointsEnableInverter)currentMessage.enable_inverter(), buffer);
+            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_ENABLE_INVERTER, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_RESET_ERROR, static_cast<uint64_t>(currentMessage.reset_error()));
+            inverters_ephorusinverter2setpoints_reset_error_enum_to_string((CanInvertersEphorusinverter2setpointsResetError)currentMessage.reset_error(), buffer);
+            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_RESET_ERROR, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_ASC_ALLOWED, static_cast<uint64_t>(currentMessage.asc_allowed()));
+            inverters_ephorusinverter2setpoints_asc_allowed_enum_to_string((CanInvertersEphorusinverter2setpointsAscAllowed)currentMessage.asc_allowed(), buffer);
+            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_ASC_ALLOWED, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_CURRENT_CONTROL, static_cast<uint64_t>(currentMessage.current_control()));
+            inverters_ephorusinverter2setpoints_current_control_enum_to_string((CanInvertersEphorusinverter2setpointsCurrentControl)currentMessage.current_control(), buffer);
+            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_CURRENT_CONTROL, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_ACK_ERR, static_cast<uint64_t>(currentMessage.ack_err()));
+            inverters_ephorusinverter2setpoints_ack_err_enum_to_string((CanInvertersEphorusinverter2setpointsAckErr)currentMessage.ack_err(), buffer);
+            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_ACK_ERR, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_SPEED_SETPOINT, static_cast<double>(currentMessage.speed_setpoint()));
+            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_TORQUE_LIMIT_POSITIVE, static_cast<double>(currentMessage.torque_limit_positive()));
+            parseFunc(EPHORUSINVERTER2SETPOINTS, EPHORUSINVERTER2SETPOINTS_TORQUE_LIMIT_NEGATIVE, static_cast<double>(currentMessage.torque_limit_negative()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(EPHORUSINVERTER2SETPOINTS, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -551,24 +551,24 @@ void inverters_proto_interface_deserialize(inverters::Pack *pack, const Callable
                 last_timestamp = currentMessage.inner_timestamp();
 #endif // LIBCAN_TIMESTAMP
 
-            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_ENABLEINVERTER, static_cast<uint64_t>(currentMessage.enableinverter()));
-            inverters_ephorusinverter1setpoints_enableinverter_enum_to_string((CanInvertersEphorusinverter1setpointsEnableinverter)currentMessage.enableinverter(), buffer);
-            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_ENABLEINVERTER, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_RESETERROR, static_cast<uint64_t>(currentMessage.reseterror()));
-            inverters_ephorusinverter1setpoints_reseterror_enum_to_string((CanInvertersEphorusinverter1setpointsReseterror)currentMessage.reseterror(), buffer);
-            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_RESETERROR, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_ASCALLOWED, static_cast<uint64_t>(currentMessage.ascallowed()));
-            inverters_ephorusinverter1setpoints_ascallowed_enum_to_string((CanInvertersEphorusinverter1setpointsAscallowed)currentMessage.ascallowed(), buffer);
-            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_ASCALLOWED, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_CURRENTCONTROL, static_cast<uint64_t>(currentMessage.currentcontrol()));
-            inverters_ephorusinverter1setpoints_currentcontrol_enum_to_string((CanInvertersEphorusinverter1setpointsCurrentcontrol)currentMessage.currentcontrol(), buffer);
-            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_CURRENTCONTROL, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_ACKERR, static_cast<uint64_t>(currentMessage.ackerr()));
-            inverters_ephorusinverter1setpoints_ackerr_enum_to_string((CanInvertersEphorusinverter1setpointsAckerr)currentMessage.ackerr(), buffer);
-            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_ACKERR, static_cast<std::string>(buffer));
-            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_SPEEDSETPOINT, static_cast<double>(currentMessage.speedsetpoint()));
-            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_TORQUELIMITPOSITIVE, static_cast<double>(currentMessage.torquelimitpositive()));
-            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_TORQUELIMITNEGATIVE, static_cast<double>(currentMessage.torquelimitnegative()));
+            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_ENABLE_INVERTER, static_cast<uint64_t>(currentMessage.enable_inverter()));
+            inverters_ephorusinverter1setpoints_enable_inverter_enum_to_string((CanInvertersEphorusinverter1setpointsEnableInverter)currentMessage.enable_inverter(), buffer);
+            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_ENABLE_INVERTER, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_RESET_ERROR, static_cast<uint64_t>(currentMessage.reset_error()));
+            inverters_ephorusinverter1setpoints_reset_error_enum_to_string((CanInvertersEphorusinverter1setpointsResetError)currentMessage.reset_error(), buffer);
+            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_RESET_ERROR, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_ASC_ALLOWED, static_cast<uint64_t>(currentMessage.asc_allowed()));
+            inverters_ephorusinverter1setpoints_asc_allowed_enum_to_string((CanInvertersEphorusinverter1setpointsAscAllowed)currentMessage.asc_allowed(), buffer);
+            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_ASC_ALLOWED, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_CURRENT_CONTROL, static_cast<uint64_t>(currentMessage.current_control()));
+            inverters_ephorusinverter1setpoints_current_control_enum_to_string((CanInvertersEphorusinverter1setpointsCurrentControl)currentMessage.current_control(), buffer);
+            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_CURRENT_CONTROL, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_ACK_ERR, static_cast<uint64_t>(currentMessage.ack_err()));
+            inverters_ephorusinverter1setpoints_ack_err_enum_to_string((CanInvertersEphorusinverter1setpointsAckErr)currentMessage.ack_err(), buffer);
+            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_ACK_ERR, static_cast<std::string>(buffer));
+            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_SPEED_SETPOINT, static_cast<double>(currentMessage.speed_setpoint()));
+            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_TORQUE_LIMIT_POSITIVE, static_cast<double>(currentMessage.torque_limit_positive()));
+            parseFunc(EPHORUSINVERTER1SETPOINTS, EPHORUSINVERTER1SETPOINTS_TORQUE_LIMIT_NEGATIVE, static_cast<double>(currentMessage.torque_limit_negative()));
 
 #ifdef LIBCAN_TIMESTAMP
             parseFunc(EPHORUSINVERTER1SETPOINTS, TIMESTAMP, static_cast<double>(currentMessage.inner_timestamp()));
@@ -577,6 +577,6 @@ void inverters_proto_interface_deserialize(inverters::Pack *pack, const Callable
     }
 }
 
-void inverters_proto_interface_serialize_from_id(CanInvertersMessageFrameId id, inverters::Pack *pack, CanInvertersMessages *messages);
+void inverters_proto_interface_serialize_from_id(CanInvertersMessageFrameId id, inverters::Pack *pack, CanInvertersMessage *messages);
 
 #endif //inverters_PROTO_INTERFACE_H

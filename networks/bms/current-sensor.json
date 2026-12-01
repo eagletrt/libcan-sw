@@ -409,7 +409,7 @@
       "comment": "Function commands, SET and GET commands. A command-ID-byte is included for identification.",
       "signals": [
         {
-          "name": "muxId",
+          "name": "mux_id",
           "bit_start": 7,
           "signed": false,
           "scale": 1,
@@ -419,7 +419,7 @@
           "unit": "U",
           "multiplexed": [
             {
-              "name": "setCanIdMessageResultICanId",
+              "name": "set_can_id_message_result_i_can_id",
               "bit_start": 15,
               "signed": false,
               "scale": 1,
@@ -430,7 +430,7 @@
               "mux_id": 16
             },
             {
-              "name": "setCanIdMessageResultISerialNumber",
+              "name": "set_can_id_message_result_i_serial_number",
               "bit_start": 31,
               "signed": false,
               "scale": 1,
@@ -441,7 +441,7 @@
               "mux_id": 16
             },
             {
-              "name": "setCanIdMessageResultU1CanId",
+              "name": "set_can_id_message_result_u1_can_id",
               "bit_start": 15,
               "signed": false,
               "scale": 1,
@@ -452,7 +452,7 @@
               "mux_id": 17
             },
             {
-              "name": "setCanIdMessageResultU1SerialNumber",
+              "name": "set_can_id_message_result_u1_serial_number",
               "bit_start": 31,
               "signed": false,
               "scale": 1,
@@ -463,7 +463,7 @@
               "mux_id": 17
             },
             {
-              "name": "setCanIdMessageResultU2CanId",
+              "name": "set_can_id_message_result_u2_can_id",
               "bit_start": 15,
               "signed": false,
               "scale": 1,
@@ -474,7 +474,7 @@
               "mux_id": 18
             },
             {
-              "name": "setCanIdMessageResultU2SerialNumber",
+              "name": "set_can_id_message_result_u2_serial_number",
               "bit_start": 31,
               "signed": false,
               "scale": 1,
@@ -485,7 +485,7 @@
               "mux_id": 18
             },
             {
-              "name": "setCanIdMessageResultU3CanId",
+              "name": "set_can_id_message_result_u3_can_id",
               "bit_start": 15,
               "signed": false,
               "scale": 1,
@@ -496,7 +496,7 @@
               "mux_id": 19
             },
             {
-              "name": "setCanIdMessageResultU3SerialNumber",
+              "name": "set_can_id_message_result_u3_serial_number",
               "bit_start": 31,
               "signed": false,
               "scale": 1,
@@ -507,7 +507,7 @@
               "mux_id": 19
             },
             {
-              "name": "setCanIdMessageResultTCanId",
+              "name": "set_can_id_message_result_t_can_id",
               "bit_start": 15,
               "signed": false,
               "scale": 1,
@@ -518,7 +518,7 @@
               "mux_id": 20
             },
             {
-              "name": "setCanIdMessageResultTSerialNumber",
+              "name": "set_can_id_message_result_t_serial_number",
               "bit_start": 31,
               "signed": false,
               "scale": 1,
@@ -529,7 +529,7 @@
               "mux_id": 20
             },
             {
-              "name": "setCanIdMessageResultWCanId",
+              "name": "set_can_id_message_result_w_can_id",
               "bit_start": 15,
               "signed": false,
               "scale": 1,
@@ -540,7 +540,7 @@
               "mux_id": 21
             },
             {
-              "name": "setCanIdMessageResultWSerialNumber",
+              "name": "set_can_id_message_result_w_serial_number",
               "bit_start": 31,
               "signed": false,
               "scale": 1,
@@ -551,7 +551,7 @@
               "mux_id": 21
             },
             {
-              "name": "setCanIdMessageResultAsCanId",
+              "name": "set_can_id_message_result_as_can_id",
               "bit_start": 15,
               "signed": false,
               "scale": 1,
@@ -562,7 +562,7 @@
               "mux_id": 22
             },
             {
-              "name": "setCanIdMessageResultAsSerialNumber",
+              "name": "set_can_id_message_result_as_serial_number",
               "bit_start": 31,
               "signed": false,
               "scale": 1,
@@ -573,7 +573,7 @@
               "mux_id": 22
             },
             {
-              "name": "setCanIdMessageResultWhCanId",
+              "name": "set_can_id_message_result_wh_can_id",
               "bit_start": 15,
               "signed": false,
               "scale": 1,
@@ -584,7 +584,7 @@
               "mux_id": 23
             },
             {
-              "name": "setCanIdMessageResultWhSerialNumber",
+              "name": "set_can_id_message_result_wh_serial_number",
               "bit_start": 31,
               "signed": false,
               "scale": 1,
@@ -595,7 +595,7 @@
               "mux_id": 23
             },
             {
-              "name": "setCanIdMessageCommandCanId",
+              "name": "set_can_id_message_command_can_id",
               "bit_start": 15,
               "signed": false,
               "scale": 1,
@@ -606,7 +606,7 @@
               "mux_id": 29
             },
             {
-              "name": "setCanIdMessageCommandSerialNumber",
+              "name": "set_can_id_message_command_serial_number",
               "bit_start": 31,
               "signed": false,
               "scale": 1,
@@ -617,7 +617,7 @@
               "mux_id": 29
             },
             {
-              "name": "setCanIdMessageResponseCanId",
+              "name": "set_can_id_message_response_can_id",
               "bit_start": 15,
               "signed": false,
               "scale": 1,
@@ -628,7 +628,7 @@
               "mux_id": 31
             },
             {
-              "name": "setCanIdMessageResponseSerialNumber",
+              "name": "set_can_id_message_response_serial_number",
               "bit_start": 31,
               "signed": false,
               "scale": 1,
@@ -639,7 +639,7 @@
               "mux_id": 31
             },
             {
-              "name": "configMessageResultITriggerMode",
+              "name": "config_message_result_i_trigger_mode",
               "type": "IvtTriggerMode",
               "bit_start": 9,
               "signed": false,
@@ -651,7 +651,7 @@
               "mux_id": 32
             },
             {
-              "name": "configMessageResultIReserved",
+              "name": "config_message_result_i_reserved",
               "bit_start": 12,
               "signed": false,
               "scale": 1,
@@ -662,7 +662,7 @@
               "mux_id": 32
             },
             {
-              "name": "configMessageResultIReportError",
+              "name": "config_message_result_i_report_error",
               "bit_start": 13,
               "signed": false,
               "scale": 1,
@@ -673,7 +673,7 @@
               "mux_id": 32
             },
             {
-              "name": "configMessageResultIEndianness",
+              "name": "config_message_result_i_endianness",
               "type": "IvtEndianness",
               "bit_start": 14,
               "signed": false,
@@ -685,7 +685,7 @@
               "mux_id": 32
             },
             {
-              "name": "configMessageResultISign",
+              "name": "config_message_result_i_sign",
               "type": "IvtSign",
               "bit_start": 15,
               "signed": false,
@@ -697,7 +697,7 @@
               "mux_id": 32
             },
             {
-              "name": "configMessageResultICycleTime",
+              "name": "config_message_result_i_cycle_time",
               "bit_start": 23,
               "signed": false,
               "scale": 1,
@@ -708,7 +708,7 @@
               "mux_id": 32
             },
             {
-              "name": "configMessageResultU1TriggerMode",
+              "name": "config_message_result_u1_trigger_mode",
               "type": "IvtTriggerMode",
               "bit_start": 9,
               "signed": false,
@@ -720,7 +720,7 @@
               "mux_id": 33
             },
             {
-              "name": "configMessageResultU1Reserved",
+              "name": "config_message_result_u1_reserved",
               "bit_start": 12,
               "signed": false,
               "scale": 1,
@@ -731,7 +731,7 @@
               "mux_id": 33
             },
             {
-              "name": "configMessageResultU1ReportError",
+              "name": "config_message_result_u1_report_error",
               "bit_start": 13,
               "signed": false,
               "scale": 1,
@@ -742,7 +742,7 @@
               "mux_id": 33
             },
             {
-              "name": "configMessageResultU1Endianness",
+              "name": "config_message_result_u1_endianness",
               "type": "IvtEndianness",
               "bit_start": 14,
               "signed": false,
@@ -754,7 +754,7 @@
               "mux_id": 33
             },
             {
-              "name": "configMessageResultU1Sign",
+              "name": "config_message_result_u1_sign",
               "type": "IvtSign",
               "bit_start": 15,
               "signed": false,
@@ -766,7 +766,7 @@
               "mux_id": 33
             },
             {
-              "name": "configMessageResultU1CycleTime",
+              "name": "config_message_result_u1_cycle_time",
               "bit_start": 23,
               "signed": false,
               "scale": 1,
@@ -777,7 +777,7 @@
               "mux_id": 33
             },
             {
-              "name": "configMessageResultU2TriggerMode",
+              "name": "config_message_result_u2_trigger_mode",
               "type": "IvtTriggerMode",
               "bit_start": 9,
               "signed": false,
@@ -789,7 +789,7 @@
               "mux_id": 34
             },
             {
-              "name": "configMessageResultU2Reserved",
+              "name": "config_message_result_u2_reserved",
               "bit_start": 12,
               "signed": false,
               "scale": 1,
@@ -800,7 +800,7 @@
               "mux_id": 34
             },
             {
-              "name": "configMessageResultU2ReportError",
+              "name": "config_message_result_u2_report_error",
               "bit_start": 13,
               "signed": false,
               "scale": 1,
@@ -811,7 +811,7 @@
               "mux_id": 34
             },
             {
-              "name": "configMessageResultU2Endianness",
+              "name": "config_message_result_u2_endianness",
               "type": "IvtEndianness",
               "bit_start": 14,
               "signed": false,
@@ -823,7 +823,7 @@
               "mux_id": 34
             },
             {
-              "name": "configMessageResultU2Sign",
+              "name": "config_message_result_u2_sign",
               "type": "IvtSign",
               "bit_start": 15,
               "signed": false,
@@ -835,7 +835,7 @@
               "mux_id": 34
             },
             {
-              "name": "configMessageResultU2CycleTime",
+              "name": "config_message_result_u2_cycle_time",
               "bit_start": 23,
               "signed": false,
               "scale": 1,
@@ -846,7 +846,7 @@
               "mux_id": 34
             },
             {
-              "name": "configMessageResultU3TriggerMode",
+              "name": "config_message_result_u3_trigger_mode",
               "type": "IvtTriggerMode",
               "bit_start": 9,
               "signed": false,
@@ -858,7 +858,7 @@
               "mux_id": 35
             },
             {
-              "name": "configMessageResultU3Reserved",
+              "name": "config_message_result_u3_reserved",
               "bit_start": 12,
               "signed": false,
               "scale": 1,
@@ -869,7 +869,7 @@
               "mux_id": 35
             },
             {
-              "name": "configMessageResultU3ReportError",
+              "name": "config_message_result_u3_report_error",
               "bit_start": 13,
               "signed": false,
               "scale": 1,
@@ -880,7 +880,7 @@
               "mux_id": 35
             },
             {
-              "name": "configMessageResultU3Endianness",
+              "name": "config_message_result_u3_endianness",
               "type": "IvtEndianness",
               "bit_start": 14,
               "signed": false,
@@ -892,7 +892,7 @@
               "mux_id": 35
             },
             {
-              "name": "configMessageResultU3Sign",
+              "name": "config_message_result_u3_sign",
               "type": "IvtSign",
               "bit_start": 15,
               "signed": false,
@@ -904,7 +904,7 @@
               "mux_id": 35
             },
             {
-              "name": "configMessageResultU3CycleTime",
+              "name": "config_message_result_u3_cycle_time",
               "bit_start": 23,
               "signed": false,
               "scale": 1,
@@ -915,7 +915,7 @@
               "mux_id": 35
             },
             {
-              "name": "configMessageResultTTriggerMode",
+              "name": "config_message_result_t_trigger_mode",
               "type": "IvtTriggerMode",
               "bit_start": 9,
               "signed": false,
@@ -927,7 +927,7 @@
               "mux_id": 36
             },
             {
-              "name": "configMessageResultTReserved",
+              "name": "config_message_result_t_reserved",
               "bit_start": 12,
               "signed": false,
               "scale": 1,
@@ -938,7 +938,7 @@
               "mux_id": 36
             },
             {
-              "name": "configMessageResultTReportError",
+              "name": "config_message_result_t_report_error",
               "bit_start": 13,
               "signed": false,
               "scale": 1,
@@ -949,7 +949,7 @@
               "mux_id": 36
             },
             {
-              "name": "configMessageResultTEndianness",
+              "name": "config_message_result_t_endianness",
               "type": "IvtEndianness",
               "bit_start": 14,
               "signed": false,
@@ -961,7 +961,7 @@
               "mux_id": 36
             },
             {
-              "name": "configMessageResultTSign",
+              "name": "config_message_result_t_sign",
               "type": "IvtSign",
               "bit_start": 15,
               "signed": false,
@@ -973,7 +973,7 @@
               "mux_id": 36
             },
             {
-              "name": "configMessageResultTCycleTime",
+              "name": "config_message_result_t_cycle_time",
               "bit_start": 23,
               "signed": false,
               "scale": 1,
@@ -984,7 +984,7 @@
               "mux_id": 36
             },
             {
-              "name": "configMessageResultWTriggerMode",
+              "name": "config_message_result_w_trigger_mode",
               "type": "IvtTriggerMode",
               "bit_start": 9,
               "signed": false,
@@ -996,7 +996,7 @@
               "mux_id": 37
             },
             {
-              "name": "configMessageResultWReserved",
+              "name": "config_message_result_w_reserved",
               "bit_start": 12,
               "signed": false,
               "scale": 1,
@@ -1007,7 +1007,7 @@
               "mux_id": 37
             },
             {
-              "name": "configMessageResultWReportError",
+              "name": "config_message_result_w_report_error",
               "bit_start": 13,
               "signed": false,
               "scale": 1,
@@ -1018,7 +1018,7 @@
               "mux_id": 37
             },
             {
-              "name": "configMessageResultWEndianness",
+              "name": "config_message_result_w_endianness",
               "type": "IvtEndianness",
               "bit_start": 14,
               "signed": false,
@@ -1030,7 +1030,7 @@
               "mux_id": 37
             },
             {
-              "name": "configMessageResultWSign",
+              "name": "config_message_result_w_sign",
               "type": "IvtSign",
               "bit_start": 15,
               "signed": false,
@@ -1042,7 +1042,7 @@
               "mux_id": 37
             },
             {
-              "name": "configMessageResultWCycleTime",
+              "name": "config_message_result_w_cycle_time",
               "bit_start": 23,
               "signed": false,
               "scale": 1,
@@ -1053,7 +1053,7 @@
               "mux_id": 37
             },
             {
-              "name": "configMessageResultAsTriggerMode",
+              "name": "config_message_result_as_trigger_mode",
               "type": "IvtTriggerMode",
               "bit_start": 9,
               "signed": false,
@@ -1065,7 +1065,7 @@
               "mux_id": 38
             },
             {
-              "name": "configMessageResultAsReserved",
+              "name": "config_message_result_as_reserved",
               "bit_start": 12,
               "signed": false,
               "scale": 1,
@@ -1076,7 +1076,7 @@
               "mux_id": 38
             },
             {
-              "name": "configMessageResultAsReportError",
+              "name": "config_message_result_as_report_error",
               "bit_start": 13,
               "signed": false,
               "scale": 1,
@@ -1087,7 +1087,7 @@
               "mux_id": 38
             },
             {
-              "name": "configMessageResultAsEndianness",
+              "name": "config_message_result_as_endianness",
               "type": "IvtEndianness",
               "bit_start": 14,
               "signed": false,
@@ -1099,7 +1099,7 @@
               "mux_id": 38
             },
             {
-              "name": "configMessageResultAsSign",
+              "name": "config_message_result_as_sign",
               "type": "IvtSign",
               "bit_start": 15,
               "signed": false,
@@ -1111,7 +1111,7 @@
               "mux_id": 38
             },
             {
-              "name": "configMessageResultAsCycleTime",
+              "name": "config_message_result_as_cycle_time",
               "bit_start": 23,
               "signed": false,
               "scale": 1,
@@ -1122,7 +1122,7 @@
               "mux_id": 38
             },
             {
-              "name": "configMessageResultWhTriggerMode",
+              "name": "config_message_result_wh_trigger_mode",
               "type": "IvtTriggerMode",
               "bit_start": 9,
               "signed": false,
@@ -1134,7 +1134,7 @@
               "mux_id": 39
             },
             {
-              "name": "configMessageResultWhReserved",
+              "name": "config_message_result_wh_reserved",
               "bit_start": 12,
               "signed": false,
               "scale": 1,
@@ -1145,7 +1145,7 @@
               "mux_id": 39
             },
             {
-              "name": "configMessageResultWhReportError",
+              "name": "config_message_result_wh_report_error",
               "bit_start": 13,
               "signed": false,
               "scale": 1,
@@ -1156,7 +1156,7 @@
               "mux_id": 39
             },
             {
-              "name": "configMessageResultWhEndianness",
+              "name": "config_message_result_wh_endianness",
               "type": "IvtEndianness",
               "bit_start": 14,
               "signed": false,
@@ -1168,7 +1168,7 @@
               "mux_id": 39
             },
             {
-              "name": "configMessageResultWhSign",
+              "name": "config_message_result_wh_sign",
               "type": "IvtSign",
               "bit_start": 15,
               "signed": false,
@@ -1180,7 +1180,7 @@
               "mux_id": 39
             },
             {
-              "name": "resetItem",
+              "name": "reset_item",
               "type": "IvtResetItem",
               "bit_start": 9,
               "signed": false,
@@ -1192,7 +1192,7 @@
               "mux_id": 48
             },
             {
-              "name": "resetByte",
+              "name": "reset_byte",
               "bit_start": 23,
               "signed": false,
               "scale": 1,
@@ -1203,7 +1203,7 @@
               "mux_id": 48
             },
             {
-              "name": "resetSerialNumber",
+              "name": "reset_serial_number",
               "bit_start": 31,
               "signed": false,
               "scale": 1,
@@ -1225,7 +1225,7 @@
               "mux_id": 49
             },
             {
-              "name": "overCurrentTestDuration",
+              "name": "over_current_test_duration",
               "bit_start": 15,
               "signed": false,
               "scale": 1,
@@ -1236,7 +1236,7 @@
               "mux_id": 51
             },
             {
-              "name": "setModeActual",
+              "name": "set_mode_actual",
               "type": "IvtOperationMode",
               "bit_start": 15,
               "signed": false,
@@ -1248,7 +1248,7 @@
               "mux_id": 52
             },
             {
-              "name": "setModeOperation",
+              "name": "set_mode_operation",
               "type": "IvtOperationMode",
               "bit_start": 23,
               "signed": false,
@@ -1260,7 +1260,7 @@
               "mux_id": 52
             },
             {
-              "name": "setModeAccessLevelCode",
+              "name": "set_mode_access_level_code",
               "bit_start": 31,
               "signed": false,
               "scale": 1,
@@ -1271,7 +1271,7 @@
               "mux_id": 52
             },
             {
-              "name": "overCurrentThresholdPositiveSet",
+              "name": "over_current_threshold_positive_set",
               "bit_start": 15,
               "signed": true,
               "scale": 1,
@@ -1282,7 +1282,7 @@
               "mux_id": 53
             },
             {
-              "name": "overCurrentThresholdPositiveReset",
+              "name": "over_current_threshold_positive_reset",
               "bit_start": 31,
               "signed": true,
               "scale": 1,
@@ -1293,7 +1293,7 @@
               "mux_id": 53
             },
             {
-              "name": "overCurrentThresholdNegativeSet",
+              "name": "over_current_threshold_negative_set",
               "bit_start": 15,
               "signed": true,
               "scale": 1,
@@ -1304,7 +1304,7 @@
               "mux_id": 54
             },
             {
-              "name": "overCurrentThresholdNegativeReset",
+              "name": "over_current_threshold_negative_reset",
               "bit_start": 31,
               "signed": true,
               "scale": 1,
@@ -1315,7 +1315,7 @@
               "mux_id": 54
             },
             {
-              "name": "restartBitrate",
+              "name": "restart_bitrate",
               "bit_start": 15,
               "signed": false,
               "scale": 1,
@@ -1326,7 +1326,7 @@
               "mux_id": 58
             },
             {
-              "name": "measurementErrorItem",
+              "name": "measurement_error_item",
               "bit_start": 15,
               "signed": false,
               "scale": 1,
@@ -1337,7 +1337,7 @@
               "mux_id": 64
             },
             {
-              "name": "systemErrorItem",
+              "name": "system_error_item",
               "bit_start": 15,
               "signed": false,
               "scale": 1,
@@ -1348,7 +1348,7 @@
               "mux_id": 65
             },
             {
-              "name": "overallLogDataErrorItem",
+              "name": "overall_log_data_error_item",
               "type": "IvtLogData",
               "bit_start": 15,
               "signed": false,
@@ -1360,7 +1360,7 @@
               "mux_id": 66
             },
             {
-              "name": "logdataErrorItem",
+              "name": "logdata_error_item",
               "type": "IvtLogData",
               "bit_start": 15,
               "signed": false,
@@ -1372,7 +1372,7 @@
               "mux_id": 67
             },
             {
-              "name": "canIdSerialNumber",
+              "name": "can_id_serial_number",
               "bit_start": 31,
               "signed": false,
               "scale": 1,
@@ -1409,7 +1409,7 @@
       "comment": "Response to SET and GET command messages. A response-ID-byte is included for identification.",
       "signals": [
         {
-          "name": "muxId",
+          "name": "mux_id",
           "bit_start": 7,
           "signed": false,
           "scale": 1,
@@ -1442,7 +1442,7 @@
       "comment": "Current.",
       "signals": [
         {
-          "name": "muxId",
+          "name": "mux_id",
           "bit_start": 7,
           "signed": false,
           "scale": 1,
@@ -1452,7 +1452,7 @@
           "unit": "U"
         },
         {
-          "name": "messageCount",
+          "name": "message_count",
           "bit_start": 11,
           "signed": false,
           "scale": 1,
@@ -1472,7 +1472,7 @@
           "unit": "bool"
         },
         {
-          "name": "channelError",
+          "name": "channel_error",
           "bit_start": 13,
           "signed": false,
           "scale": 1,
@@ -1482,7 +1482,7 @@
           "unit": "bool"
         },
         {
-          "name": "measurementError",
+          "name": "measurement_error",
           "bit_start": 14,
           "signed": false,
           "scale": 1,
@@ -1492,7 +1492,7 @@
           "unit": "bool"
         },
         {
-          "name": "systemError",
+          "name": "system_error",
           "bit_start": 15,
           "signed": false,
           "scale": 1,
@@ -1527,7 +1527,7 @@
       "comment": "Voltage 1.",
       "signals": [
         {
-          "name": "muxId",
+          "name": "mux_id",
           "bit_start": 7,
           "signed": false,
           "scale": 1,
@@ -1537,7 +1537,7 @@
           "unit": "U"
         },
         {
-          "name": "messageCount",
+          "name": "message_count",
           "bit_start": 11,
           "signed": false,
           "scale": 1,
@@ -1557,7 +1557,7 @@
           "unit": "bool"
         },
         {
-          "name": "channelError",
+          "name": "channel_error",
           "bit_start": 13,
           "signed": false,
           "scale": 1,
@@ -1567,7 +1567,7 @@
           "unit": "bool"
         },
         {
-          "name": "measurementError",
+          "name": "measurement_error",
           "bit_start": 14,
           "signed": false,
           "scale": 1,
@@ -1577,7 +1577,7 @@
           "unit": "bool"
         },
         {
-          "name": "systemError",
+          "name": "system_error",
           "bit_start": 15,
           "signed": false,
           "scale": 1,
@@ -1612,7 +1612,7 @@
       "comment": "Voltage 2.",
       "signals": [
         {
-          "name": "muxId",
+          "name": "mux_id",
           "bit_start": 7,
           "signed": false,
           "scale": 1,
@@ -1622,7 +1622,7 @@
           "unit": "U"
         },
         {
-          "name": "messageCount",
+          "name": "message_count",
           "bit_start": 11,
           "signed": false,
           "scale": 1,
@@ -1642,7 +1642,7 @@
           "unit": "bool"
         },
         {
-          "name": "channelError",
+          "name": "channel_error",
           "bit_start": 13,
           "signed": false,
           "scale": 1,
@@ -1652,7 +1652,7 @@
           "unit": "bool"
         },
         {
-          "name": "measurementError",
+          "name": "measurement_error",
           "bit_start": 14,
           "signed": false,
           "scale": 1,
@@ -1662,7 +1662,7 @@
           "unit": "bool"
         },
         {
-          "name": "systemError",
+          "name": "system_error",
           "bit_start": 15,
           "signed": false,
           "scale": 1,
@@ -1697,7 +1697,7 @@
       "comment": "Voltage 3.",
       "signals": [
         {
-          "name": "muxId",
+          "name": "mux_id",
           "bit_start": 7,
           "signed": false,
           "scale": 1,
@@ -1707,7 +1707,7 @@
           "unit": "U"
         },
         {
-          "name": "messageCount",
+          "name": "message_count",
           "bit_start": 11,
           "signed": false,
           "scale": 1,
@@ -1727,7 +1727,7 @@
           "unit": "bool"
         },
         {
-          "name": "channelError",
+          "name": "channel_error",
           "bit_start": 13,
           "signed": false,
           "scale": 1,
@@ -1737,7 +1737,7 @@
           "unit": "bool"
         },
         {
-          "name": "measurementError",
+          "name": "measurement_error",
           "bit_start": 14,
           "signed": false,
           "scale": 1,
@@ -1747,7 +1747,7 @@
           "unit": "bool"
         },
         {
-          "name": "systemError",
+          "name": "system_error",
           "bit_start": 15,
           "signed": false,
           "scale": 1,
@@ -1782,7 +1782,7 @@
       "comment": "Temperature.",
       "signals": [
         {
-          "name": "muxId",
+          "name": "mux_id",
           "bit_start": 7,
           "signed": false,
           "scale": 1,
@@ -1792,7 +1792,7 @@
           "unit": "U"
         },
         {
-          "name": "messageCount",
+          "name": "message_count",
           "bit_start": 11,
           "signed": false,
           "scale": 1,
@@ -1812,7 +1812,7 @@
           "unit": "bool"
         },
         {
-          "name": "channelError",
+          "name": "channel_error",
           "bit_start": 13,
           "signed": false,
           "scale": 1,
@@ -1822,7 +1822,7 @@
           "unit": "bool"
         },
         {
-          "name": "measurementError",
+          "name": "measurement_error",
           "bit_start": 14,
           "signed": false,
           "scale": 1,
@@ -1832,7 +1832,7 @@
           "unit": "bool"
         },
         {
-          "name": "systemError",
+          "name": "system_error",
           "bit_start": 15,
           "signed": false,
           "scale": 1,
@@ -1867,7 +1867,7 @@
       "comment": "Power (referring to current and voltage U1).",
       "signals": [
         {
-          "name": "muxId",
+          "name": "mux_id",
           "bit_start": 7,
           "signed": false,
           "scale": 1,
@@ -1877,7 +1877,7 @@
           "unit": "U"
         },
         {
-          "name": "messageCount",
+          "name": "message_count",
           "bit_start": 11,
           "signed": false,
           "scale": 1,
@@ -1897,7 +1897,7 @@
           "unit": "bool"
         },
         {
-          "name": "channelError",
+          "name": "channel_error",
           "bit_start": 13,
           "signed": false,
           "scale": 1,
@@ -1907,7 +1907,7 @@
           "unit": "bool"
         },
         {
-          "name": "measurementError",
+          "name": "measurement_error",
           "bit_start": 14,
           "signed": false,
           "scale": 1,
@@ -1917,7 +1917,7 @@
           "unit": "bool"
         },
         {
-          "name": "systemError",
+          "name": "system_error",
           "bit_start": 15,
           "signed": false,
           "scale": 1,
@@ -1952,7 +1952,7 @@
       "comment": "Current counter.",
       "signals": [
         {
-          "name": "muxId",
+          "name": "mux_id",
           "bit_start": 7,
           "signed": false,
           "scale": 1,
@@ -1962,7 +1962,7 @@
           "unit": "U"
         },
         {
-          "name": "messageCount",
+          "name": "message_count",
           "bit_start": 11,
           "signed": false,
           "scale": 1,
@@ -1982,7 +1982,7 @@
           "unit": "bool"
         },
         {
-          "name": "channelError",
+          "name": "channel_error",
           "bit_start": 13,
           "signed": false,
           "scale": 1,
@@ -1992,7 +1992,7 @@
           "unit": "bool"
         },
         {
-          "name": "measurementError",
+          "name": "measurement_error",
           "bit_start": 14,
           "signed": false,
           "scale": 1,
@@ -2002,7 +2002,7 @@
           "unit": "bool"
         },
         {
-          "name": "systemError",
+          "name": "system_error",
           "bit_start": 15,
           "signed": false,
           "scale": 1,
@@ -2012,7 +2012,7 @@
           "unit": "bool"
         },
         {
-          "name": "electricCharge",
+          "name": "electric_charge",
           "bit_start": 23,
           "signed": true,
           "scale": 1,
@@ -2037,7 +2037,7 @@
       "comment": "Energy counter (referring to current and voltage U1).",
       "signals": [
         {
-          "name": "muxId",
+          "name": "mux_id",
           "bit_start": 7,
           "signed": false,
           "scale": 1,
@@ -2047,7 +2047,7 @@
           "unit": "U"
         },
         {
-          "name": "messageCount",
+          "name": "message_count",
           "bit_start": 11,
           "signed": false,
           "scale": 1,
@@ -2067,7 +2067,7 @@
           "unit": "bool"
         },
         {
-          "name": "channelError",
+          "name": "channel_error",
           "bit_start": 13,
           "signed": false,
           "scale": 1,
@@ -2077,7 +2077,7 @@
           "unit": "bool"
         },
         {
-          "name": "measurementError",
+          "name": "measurement_error",
           "bit_start": 14,
           "signed": false,
           "scale": 1,
@@ -2087,7 +2087,7 @@
           "unit": "bool"
         },
         {
-          "name": "systemError",
+          "name": "system_error",
           "bit_start": 15,
           "signed": false,
           "scale": 1,

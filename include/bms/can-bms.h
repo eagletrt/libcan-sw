@@ -18,105 +18,105 @@ extern "C" {
 /*! \defgroup CAN_Message_Indexes Message Index Enumeration
  *  \brief Indexes for CAN messages.
  *  @{ */
-enum CanBmsMessageIndex : uint8_t {
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1FLASH = 0,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1VERSION = 1,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1VERSIONINFO = 2,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1LIBCANVERSION = 3,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1LIBCANVERSIONINFO = 4,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1BALANCINGTEMPERATURE = 5,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1BALANCING = 6,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1ERROR = 7,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1FSM = 8,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1VOLTAGE = 9,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1TEMPERATUREINFO = 10,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1TEMPERATURE = 11,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1VOLTAGEINFO = 12,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6FLASH = 13,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6VERSION = 14,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6VERSIONINFO = 15,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6LIBCANVERSION = 16,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6LIBCANVERSIONINFO = 17,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6BALANCINGTEMPERATURE = 18,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6BALANCING = 19,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6ERROR = 20,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6FSM = 21,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6VOLTAGE = 22,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6TEMPERATUREINFO = 23,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6TEMPERATURE = 24,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6VOLTAGEINFO = 25,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2FLASH = 26,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2VERSION = 27,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2VERSIONINFO = 28,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2LIBCANVERSION = 29,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2LIBCANVERSIONINFO = 30,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2BALANCINGTEMPERATURE = 31,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2BALANCING = 32,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2ERROR = 33,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2FSM = 34,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2VOLTAGE = 35,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2TEMPERATUREINFO = 36,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2TEMPERATURE = 37,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2VOLTAGEINFO = 38,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3FLASH = 39,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3VERSION = 40,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3VERSIONINFO = 41,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3LIBCANVERSION = 42,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3LIBCANVERSIONINFO = 43,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3BALANCINGTEMPERATURE = 44,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3BALANCING = 45,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3ERROR = 46,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3FSM = 47,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3VOLTAGE = 48,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3TEMPERATUREINFO = 49,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3TEMPERATURE = 50,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3VOLTAGEINFO = 51,
-    CAN_BMS_MESSAGE_INDEX_IVTMESSAGECOMMAND = 52,
-    CAN_BMS_MESSAGE_INDEX_IVTMESSAGEDEBUG = 53,
-    CAN_BMS_MESSAGE_INDEX_IVTMESSAGERESPONSE = 54,
-    CAN_BMS_MESSAGE_INDEX_IVTMESSAGERESULTI = 55,
-    CAN_BMS_MESSAGE_INDEX_IVTMESSAGERESULTU1 = 56,
-    CAN_BMS_MESSAGE_INDEX_IVTMESSAGERESULTU2 = 57,
-    CAN_BMS_MESSAGE_INDEX_IVTMESSAGERESULTU3 = 58,
-    CAN_BMS_MESSAGE_INDEX_IVTMESSAGERESULTT = 59,
-    CAN_BMS_MESSAGE_INDEX_IVTMESSAGERESULTW = 60,
-    CAN_BMS_MESSAGE_INDEX_IVTMESSAGERESULTAS = 61,
-    CAN_BMS_MESSAGE_INDEX_IVTMESSAGERESULTWH = 62,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4FLASH = 63,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4VERSION = 64,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4VERSIONINFO = 65,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4LIBCANVERSION = 66,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4LIBCANVERSIONINFO = 67,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4BALANCINGTEMPERATURE = 68,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4BALANCING = 69,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4ERROR = 70,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4FSM = 71,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4VOLTAGE = 72,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4TEMPERATUREINFO = 73,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4TEMPERATURE = 74,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4VOLTAGEINFO = 75,
-    CAN_BMS_MESSAGE_INDEX_TSACMAINBOARDFLASHSET = 76,
-    CAN_BMS_MESSAGE_INDEX_TSACMAINBOARDFLASHCELLBOARD1 = 77,
-    CAN_BMS_MESSAGE_INDEX_TSACMAINBOARDFLASHCELLBOARD2 = 78,
-    CAN_BMS_MESSAGE_INDEX_TSACMAINBOARDFLASHCELLBOARD3 = 79,
-    CAN_BMS_MESSAGE_INDEX_TSACMAINBOARDFLASHCELLBOARD4 = 80,
-    CAN_BMS_MESSAGE_INDEX_TSACMAINBOARDFLASHCELLBOARD5 = 81,
-    CAN_BMS_MESSAGE_INDEX_TSACMAINBOARDFLASHCELLBOARD6 = 82,
-    CAN_BMS_MESSAGE_INDEX_TSACMAINBOARDBALANCINGSET = 83,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5FLASH = 84,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5VERSION = 85,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5VERSIONINFO = 86,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5LIBCANVERSION = 87,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5LIBCANVERSIONINFO = 88,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5BALANCINGTEMPERATURE = 89,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5BALANCING = 90,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5ERROR = 91,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5FSM = 92,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5VOLTAGE = 93,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5TEMPERATUREINFO = 94,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5TEMPERATURE = 95,
-    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5VOLTAGEINFO = 96,
-    CAN_BMS_MESSAGE_COUNT = 97,
+enum CanBmsMessageIndex : int8_t {
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1VERSION = 0,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1VERSIONINFO = 1,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1LIBCANVERSION = 2,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1LIBCANVERSIONINFO = 3,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1BALANCINGTEMPERATURE = 4,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1BALANCING = 5,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1ERROR = 6,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1FSM = 7,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1VOLTAGE = 8,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1TEMPERATUREINFO = 9,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1TEMPERATURE = 10,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1VOLTAGEINFO = 11,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2VERSION = 12,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2VERSIONINFO = 13,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2LIBCANVERSION = 14,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2LIBCANVERSIONINFO = 15,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2BALANCINGTEMPERATURE = 16,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2BALANCING = 17,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2ERROR = 18,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2FSM = 19,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2VOLTAGE = 20,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2TEMPERATUREINFO = 21,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2TEMPERATURE = 22,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2VOLTAGEINFO = 23,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3VERSION = 24,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3VERSIONINFO = 25,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3LIBCANVERSION = 26,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3LIBCANVERSIONINFO = 27,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3BALANCINGTEMPERATURE = 28,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3BALANCING = 29,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3ERROR = 30,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3FSM = 31,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3VOLTAGE = 32,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3TEMPERATUREINFO = 33,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3TEMPERATURE = 34,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3VOLTAGEINFO = 35,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4VERSION = 36,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4VERSIONINFO = 37,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4LIBCANVERSION = 38,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4LIBCANVERSIONINFO = 39,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4BALANCINGTEMPERATURE = 40,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4BALANCING = 41,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4ERROR = 42,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4FSM = 43,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4VOLTAGE = 44,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4TEMPERATUREINFO = 45,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4TEMPERATURE = 46,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4VOLTAGEINFO = 47,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5VERSION = 48,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5VERSIONINFO = 49,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5LIBCANVERSION = 50,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5LIBCANVERSIONINFO = 51,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5BALANCINGTEMPERATURE = 52,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5BALANCING = 53,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5ERROR = 54,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5FSM = 55,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5VOLTAGE = 56,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5TEMPERATUREINFO = 57,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5TEMPERATURE = 58,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5VOLTAGEINFO = 59,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6VERSION = 60,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6VERSIONINFO = 61,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6LIBCANVERSION = 62,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6LIBCANVERSIONINFO = 63,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6BALANCINGTEMPERATURE = 64,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6BALANCING = 65,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6ERROR = 66,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6FSM = 67,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6VOLTAGE = 68,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6TEMPERATUREINFO = 69,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6TEMPERATURE = 70,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6VOLTAGEINFO = 71,
+    CAN_BMS_MESSAGE_INDEX_IVTMESSAGECOMMAND = 72,
+    CAN_BMS_MESSAGE_INDEX_IVTMESSAGEDEBUG = 73,
+    CAN_BMS_MESSAGE_INDEX_IVTMESSAGERESPONSE = 74,
+    CAN_BMS_MESSAGE_INDEX_IVTMESSAGERESULTI = 75,
+    CAN_BMS_MESSAGE_INDEX_IVTMESSAGERESULTU1 = 76,
+    CAN_BMS_MESSAGE_INDEX_IVTMESSAGERESULTU2 = 77,
+    CAN_BMS_MESSAGE_INDEX_IVTMESSAGERESULTU3 = 78,
+    CAN_BMS_MESSAGE_INDEX_IVTMESSAGERESULTT = 79,
+    CAN_BMS_MESSAGE_INDEX_IVTMESSAGERESULTW = 80,
+    CAN_BMS_MESSAGE_INDEX_IVTMESSAGERESULTAS = 81,
+    CAN_BMS_MESSAGE_INDEX_IVTMESSAGERESULTWH = 82,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGTX = 83,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD1FLASHINGRX = 84,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGTX = 85,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD2FLASHINGRX = 86,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGTX = 87,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD3FLASHINGRX = 88,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGTX = 89,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD4FLASHINGRX = 90,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGTX = 91,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD5FLASHINGRX = 92,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGTX = 93,
+    CAN_BMS_MESSAGE_INDEX_TSACCELLBOARD6FLASHINGRX = 94,
+    CAN_BMS_MESSAGE_INDEX_TSACMAINBOARDBALANCINGSET = 95,
+    CAN_BMS_MESSAGE_COUNT = 96,
+    CAN_BMS_MESSAGE_INDEX_INVALID = -1,
 };
 
 /*! @} */
@@ -124,104 +124,104 @@ enum CanBmsMessageIndex : uint8_t {
 /*! \defgroup CAN_Frame_IDs Frame ID Enumeration
  *  \brief CAN message frame identifiers.
  *  @{ */
-enum CanBmsMessageFrameId : uint16_t {
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASH = 0x332U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1VERSION = 0x664U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1VERSIONINFO = 0x665U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1LIBCANVERSION = 0x666U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1LIBCANVERSIONINFO = 0x667U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1BALANCINGTEMPERATURE = 0x4CBU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1BALANCING = 0x4CCU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1ERROR = 0x199U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1FSM = 0x4CDU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1VOLTAGE = 0x4CEU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1TEMPERATUREINFO = 0x4CFU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1TEMPERATURE = 0x4D0U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1VOLTAGEINFO = 0x19AU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASH = 0x333U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6VERSION = 0x668U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6VERSIONINFO = 0x669U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSION = 0x66AU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSIONINFO = 0x66BU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6BALANCINGTEMPERATURE = 0x4D1U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6BALANCING = 0x4D2U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6ERROR = 0x19BU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6FSM = 0x4D3U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6VOLTAGE = 0x4D4U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6TEMPERATUREINFO = 0x4D5U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6TEMPERATURE = 0x4D6U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6VOLTAGEINFO = 0x19CU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASH = 0x334U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2VERSION = 0x66CU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2VERSIONINFO = 0x66DU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2LIBCANVERSION = 0x66EU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2LIBCANVERSIONINFO = 0x66FU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2BALANCINGTEMPERATURE = 0x4D7U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2BALANCING = 0x4D8U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2ERROR = 0x19DU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2FSM = 0x4D9U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2VOLTAGE = 0x4DAU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2TEMPERATUREINFO = 0x4DBU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2TEMPERATURE = 0x4DCU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2VOLTAGEINFO = 0x19EU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASH = 0x335U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3VERSION = 0x670U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3VERSIONINFO = 0x671U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3LIBCANVERSION = 0x672U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3LIBCANVERSIONINFO = 0x673U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3BALANCINGTEMPERATURE = 0x4DDU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3BALANCING = 0x4DEU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3ERROR = 0x19FU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3FSM = 0x4DFU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3VOLTAGE = 0x4E0U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3TEMPERATUREINFO = 0x4E1U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3TEMPERATURE = 0x4E2U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3VOLTAGEINFO = 0x1A0U,
-    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGECOMMAND = 0x411U,
-    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGEDEBUG = 0x510U,
-    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGERESPONSE = 0x511U,
-    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGERESULTI = 0x521U,
-    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGERESULTU1 = 0x522U,
-    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGERESULTU2 = 0x523U,
-    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGERESULTU3 = 0x524U,
-    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGERESULTT = 0x525U,
-    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGERESULTW = 0x526U,
-    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGERESULTAS = 0x527U,
-    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGERESULTWH = 0x528U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASH = 0x336U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4VERSION = 0x674U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4VERSIONINFO = 0x675U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4LIBCANVERSION = 0x676U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4LIBCANVERSIONINFO = 0x677U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4BALANCINGTEMPERATURE = 0x4E3U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4BALANCING = 0x4E4U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4ERROR = 0x1A1U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4FSM = 0x4E5U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4VOLTAGE = 0x4E6U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4TEMPERATUREINFO = 0x4E7U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4TEMPERATURE = 0x4E8U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4VOLTAGEINFO = 0x1A2U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHSET = 0x337U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHCELLBOARD1 = 0x338U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHCELLBOARD2 = 0x339U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHCELLBOARD3 = 0x33AU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHCELLBOARD4 = 0x33BU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHCELLBOARD5 = 0x33CU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACMAINBOARDFLASHCELLBOARD6 = 0x33DU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACMAINBOARDBALANCINGSET = 0x33EU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASH = 0x33FU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5VERSION = 0x678U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5VERSIONINFO = 0x679U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5LIBCANVERSION = 0x67AU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5LIBCANVERSIONINFO = 0x67BU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5BALANCINGTEMPERATURE = 0x4E9U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5BALANCING = 0x4EAU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5ERROR = 0x1A3U,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5FSM = 0x4EBU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5VOLTAGE = 0x4ECU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5TEMPERATUREINFO = 0x4EDU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5TEMPERATURE = 0x4EEU,
-    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5VOLTAGEINFO = 0x1A4U,
+enum CanBmsMessageFrameId : int16_t {
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1VERSION = 0x664,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1VERSIONINFO = 0x665,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1LIBCANVERSION = 0x666,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1LIBCANVERSIONINFO = 0x667,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1BALANCINGTEMPERATURE = 0x4CB,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1BALANCING = 0x4CC,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1ERROR = 0x199,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1FSM = 0x4CD,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1VOLTAGE = 0x4CE,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1TEMPERATUREINFO = 0x4CF,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1TEMPERATURE = 0x4D0,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1VOLTAGEINFO = 0x19A,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2VERSION = 0x668,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2VERSIONINFO = 0x669,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2LIBCANVERSION = 0x66A,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2LIBCANVERSIONINFO = 0x66B,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2BALANCINGTEMPERATURE = 0x4D1,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2BALANCING = 0x4D2,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2ERROR = 0x19B,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2FSM = 0x4D3,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2VOLTAGE = 0x4D4,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2TEMPERATUREINFO = 0x4D5,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2TEMPERATURE = 0x4D6,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2VOLTAGEINFO = 0x19C,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3VERSION = 0x66C,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3VERSIONINFO = 0x66D,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3LIBCANVERSION = 0x66E,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3LIBCANVERSIONINFO = 0x66F,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3BALANCINGTEMPERATURE = 0x4D7,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3BALANCING = 0x4D8,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3ERROR = 0x19D,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3FSM = 0x4D9,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3VOLTAGE = 0x4DA,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3TEMPERATUREINFO = 0x4DB,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3TEMPERATURE = 0x4DC,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3VOLTAGEINFO = 0x19E,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4VERSION = 0x670,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4VERSIONINFO = 0x671,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4LIBCANVERSION = 0x672,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4LIBCANVERSIONINFO = 0x673,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4BALANCINGTEMPERATURE = 0x4DD,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4BALANCING = 0x4DE,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4ERROR = 0x19F,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4FSM = 0x4DF,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4VOLTAGE = 0x4E0,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4TEMPERATUREINFO = 0x4E1,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4TEMPERATURE = 0x4E2,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4VOLTAGEINFO = 0x1A0,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5VERSION = 0x674,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5VERSIONINFO = 0x675,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5LIBCANVERSION = 0x676,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5LIBCANVERSIONINFO = 0x677,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5BALANCINGTEMPERATURE = 0x4E3,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5BALANCING = 0x4E4,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5ERROR = 0x1A1,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5FSM = 0x4E5,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5VOLTAGE = 0x4E6,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5TEMPERATUREINFO = 0x4E7,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5TEMPERATURE = 0x4E8,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5VOLTAGEINFO = 0x1A2,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6VERSION = 0x678,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6VERSIONINFO = 0x679,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSION = 0x67A,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6LIBCANVERSIONINFO = 0x67B,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6BALANCINGTEMPERATURE = 0x4E9,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6BALANCING = 0x4EA,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6ERROR = 0x1A3,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6FSM = 0x4EB,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6VOLTAGE = 0x4EC,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6TEMPERATUREINFO = 0x4ED,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6TEMPERATURE = 0x4EE,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6VOLTAGEINFO = 0x1A4,
+    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGECOMMAND = 0x411,
+    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGEDEBUG = 0x510,
+    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGERESPONSE = 0x511,
+    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGERESULTI = 0x521,
+    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGERESULTU1 = 0x522,
+    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGERESULTU2 = 0x523,
+    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGERESULTU3 = 0x524,
+    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGERESULTT = 0x525,
+    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGERESULTW = 0x526,
+    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGERESULTAS = 0x527,
+    CAN_BMS_MESSAGE_FRAME_ID_IVTMESSAGERESULTWH = 0x528,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGTX = 0x78,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD1FLASHINGRX = 0x79,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGTX = 0x7A,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD2FLASHINGRX = 0x7B,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGTX = 0x7C,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD3FLASHINGRX = 0x7D,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGTX = 0x7E,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD4FLASHINGRX = 0x7F,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGTX = 0x80,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD5FLASHINGRX = 0x81,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGTX = 0x82,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACCELLBOARD6FLASHINGRX = 0x83,
+    CAN_BMS_MESSAGE_FRAME_ID_TSACMAINBOARDBALANCINGSET = 0x332,
+    CAN_BMS_MESSAGE_FRAME_ID_INVALID = -1,
 };
 
 /*! @} */
@@ -229,7 +229,6 @@ enum CanBmsMessageFrameId : uint16_t {
 /*! \defgroup CAN_Byte_Sizes Byte Length Definitions
  *  \brief Message lengths in bytes.
  *  @{ */
-constexpr uint8_t can_bms_byte_size_tsaccellboard1flash = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard1version = 6U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard1versioninfo = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard1libcanversion = 6U;
@@ -242,20 +241,6 @@ constexpr uint8_t can_bms_byte_size_tsaccellboard1voltage = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard1temperatureinfo = 5U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard1temperature = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard1voltageinfo = 6U;
-constexpr uint8_t can_bms_byte_size_tsaccellboard6flash = 8U;
-constexpr uint8_t can_bms_byte_size_tsaccellboard6version = 6U;
-constexpr uint8_t can_bms_byte_size_tsaccellboard6versioninfo = 8U;
-constexpr uint8_t can_bms_byte_size_tsaccellboard6libcanversion = 6U;
-constexpr uint8_t can_bms_byte_size_tsaccellboard6libcanversioninfo = 8U;
-constexpr uint8_t can_bms_byte_size_tsaccellboard6balancingtemperature = 7U;
-constexpr uint8_t can_bms_byte_size_tsaccellboard6balancing = 3U;
-constexpr uint8_t can_bms_byte_size_tsaccellboard6error = 3U;
-constexpr uint8_t can_bms_byte_size_tsaccellboard6fsm = 1U;
-constexpr uint8_t can_bms_byte_size_tsaccellboard6voltage = 8U;
-constexpr uint8_t can_bms_byte_size_tsaccellboard6temperatureinfo = 5U;
-constexpr uint8_t can_bms_byte_size_tsaccellboard6temperature = 8U;
-constexpr uint8_t can_bms_byte_size_tsaccellboard6voltageinfo = 6U;
-constexpr uint8_t can_bms_byte_size_tsaccellboard2flash = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard2version = 6U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard2versioninfo = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard2libcanversion = 6U;
@@ -268,7 +253,6 @@ constexpr uint8_t can_bms_byte_size_tsaccellboard2voltage = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard2temperatureinfo = 5U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard2temperature = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard2voltageinfo = 6U;
-constexpr uint8_t can_bms_byte_size_tsaccellboard3flash = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard3version = 6U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard3versioninfo = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard3libcanversion = 6U;
@@ -281,18 +265,6 @@ constexpr uint8_t can_bms_byte_size_tsaccellboard3voltage = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard3temperatureinfo = 5U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard3temperature = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard3voltageinfo = 6U;
-constexpr uint8_t can_bms_byte_size_ivtmessagecommand = 8U;
-constexpr uint8_t can_bms_byte_size_ivtmessagedebug = 8U;
-constexpr uint8_t can_bms_byte_size_ivtmessageresponse = 8U;
-constexpr uint8_t can_bms_byte_size_ivtmessageresulti = 6U;
-constexpr uint8_t can_bms_byte_size_ivtmessageresultu1 = 6U;
-constexpr uint8_t can_bms_byte_size_ivtmessageresultu2 = 6U;
-constexpr uint8_t can_bms_byte_size_ivtmessageresultu3 = 6U;
-constexpr uint8_t can_bms_byte_size_ivtmessageresultt = 6U;
-constexpr uint8_t can_bms_byte_size_ivtmessageresultw = 6U;
-constexpr uint8_t can_bms_byte_size_ivtmessageresultas = 6U;
-constexpr uint8_t can_bms_byte_size_ivtmessageresultwh = 6U;
-constexpr uint8_t can_bms_byte_size_tsaccellboard4flash = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard4version = 6U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard4versioninfo = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard4libcanversion = 6U;
@@ -305,15 +277,6 @@ constexpr uint8_t can_bms_byte_size_tsaccellboard4voltage = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard4temperatureinfo = 5U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard4temperature = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard4voltageinfo = 6U;
-constexpr uint8_t can_bms_byte_size_tsacmainboardflashset = 1U;
-constexpr uint8_t can_bms_byte_size_tsacmainboardflashcellboard1 = 8U;
-constexpr uint8_t can_bms_byte_size_tsacmainboardflashcellboard2 = 8U;
-constexpr uint8_t can_bms_byte_size_tsacmainboardflashcellboard3 = 8U;
-constexpr uint8_t can_bms_byte_size_tsacmainboardflashcellboard4 = 8U;
-constexpr uint8_t can_bms_byte_size_tsacmainboardflashcellboard5 = 8U;
-constexpr uint8_t can_bms_byte_size_tsacmainboardflashcellboard6 = 8U;
-constexpr uint8_t can_bms_byte_size_tsacmainboardbalancingset = 2U;
-constexpr uint8_t can_bms_byte_size_tsaccellboard5flash = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard5version = 6U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard5versioninfo = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard5libcanversion = 6U;
@@ -326,13 +289,48 @@ constexpr uint8_t can_bms_byte_size_tsaccellboard5voltage = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard5temperatureinfo = 5U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard5temperature = 8U;
 constexpr uint8_t can_bms_byte_size_tsaccellboard5voltageinfo = 6U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard6version = 6U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard6versioninfo = 8U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard6libcanversion = 6U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard6libcanversioninfo = 8U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard6balancingtemperature = 7U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard6balancing = 3U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard6error = 3U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard6fsm = 1U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard6voltage = 8U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard6temperatureinfo = 5U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard6temperature = 8U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard6voltageinfo = 6U;
+constexpr uint8_t can_bms_byte_size_ivtmessagecommand = 8U;
+constexpr uint8_t can_bms_byte_size_ivtmessagedebug = 8U;
+constexpr uint8_t can_bms_byte_size_ivtmessageresponse = 8U;
+constexpr uint8_t can_bms_byte_size_ivtmessageresulti = 6U;
+constexpr uint8_t can_bms_byte_size_ivtmessageresultu1 = 6U;
+constexpr uint8_t can_bms_byte_size_ivtmessageresultu2 = 6U;
+constexpr uint8_t can_bms_byte_size_ivtmessageresultu3 = 6U;
+constexpr uint8_t can_bms_byte_size_ivtmessageresultt = 6U;
+constexpr uint8_t can_bms_byte_size_ivtmessageresultw = 6U;
+constexpr uint8_t can_bms_byte_size_ivtmessageresultas = 6U;
+constexpr uint8_t can_bms_byte_size_ivtmessageresultwh = 6U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard1flashingtx = 8U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard1flashingrx = 8U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard2flashingtx = 8U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard2flashingrx = 8U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard3flashingtx = 8U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard3flashingrx = 8U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard4flashingtx = 8U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard4flashingrx = 8U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard5flashingtx = 8U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard5flashingrx = 8U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard6flashingtx = 8U;
+constexpr uint8_t can_bms_byte_size_tsaccellboard6flashingrx = 8U;
+constexpr uint8_t can_bms_byte_size_tsacmainboardbalancingset = 2U;
 
 /*! @} */
 
 /*! \defgroup CAN_Cycle_Times Message Cycle Times
  *  \brief Frame periodicity in milliseconds.
  *  @{ */
-constexpr int32_t can_bms_cycle_time_tsaccellboard1flash = can_oneshot;
 constexpr int32_t can_bms_cycle_time_tsaccellboard1version = 10000U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard1versioninfo = 10000U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard1libcanversion = 10000U;
@@ -345,20 +343,6 @@ constexpr int32_t can_bms_cycle_time_tsaccellboard1voltage = 200U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard1temperatureinfo = 200U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard1temperature = 200U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard1voltageinfo = 50U;
-constexpr int32_t can_bms_cycle_time_tsaccellboard6flash = can_oneshot;
-constexpr int32_t can_bms_cycle_time_tsaccellboard6version = 10000U;
-constexpr int32_t can_bms_cycle_time_tsaccellboard6versioninfo = 10000U;
-constexpr int32_t can_bms_cycle_time_tsaccellboard6libcanversion = 10000U;
-constexpr int32_t can_bms_cycle_time_tsaccellboard6libcanversioninfo = 10000U;
-constexpr int32_t can_bms_cycle_time_tsaccellboard6balancingtemperature = 500U;
-constexpr int32_t can_bms_cycle_time_tsaccellboard6balancing = 500U;
-constexpr int32_t can_bms_cycle_time_tsaccellboard6error = 250U;
-constexpr int32_t can_bms_cycle_time_tsaccellboard6fsm = 200U;
-constexpr int32_t can_bms_cycle_time_tsaccellboard6voltage = 200U;
-constexpr int32_t can_bms_cycle_time_tsaccellboard6temperatureinfo = 200U;
-constexpr int32_t can_bms_cycle_time_tsaccellboard6temperature = 200U;
-constexpr int32_t can_bms_cycle_time_tsaccellboard6voltageinfo = 50U;
-constexpr int32_t can_bms_cycle_time_tsaccellboard2flash = can_oneshot;
 constexpr int32_t can_bms_cycle_time_tsaccellboard2version = 10000U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard2versioninfo = 10000U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard2libcanversion = 10000U;
@@ -371,7 +355,6 @@ constexpr int32_t can_bms_cycle_time_tsaccellboard2voltage = 200U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard2temperatureinfo = 200U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard2temperature = 200U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard2voltageinfo = 50U;
-constexpr int32_t can_bms_cycle_time_tsaccellboard3flash = can_oneshot;
 constexpr int32_t can_bms_cycle_time_tsaccellboard3version = 10000U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard3versioninfo = 10000U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard3libcanversion = 10000U;
@@ -384,18 +367,6 @@ constexpr int32_t can_bms_cycle_time_tsaccellboard3voltage = 200U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard3temperatureinfo = 200U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard3temperature = 200U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard3voltageinfo = 50U;
-constexpr int32_t can_bms_cycle_time_ivtmessagecommand = can_oneshot;
-constexpr int32_t can_bms_cycle_time_ivtmessagedebug = can_oneshot;
-constexpr int32_t can_bms_cycle_time_ivtmessageresponse = can_oneshot;
-constexpr int32_t can_bms_cycle_time_ivtmessageresulti = can_oneshot;
-constexpr int32_t can_bms_cycle_time_ivtmessageresultu1 = can_oneshot;
-constexpr int32_t can_bms_cycle_time_ivtmessageresultu2 = can_oneshot;
-constexpr int32_t can_bms_cycle_time_ivtmessageresultu3 = can_oneshot;
-constexpr int32_t can_bms_cycle_time_ivtmessageresultt = can_oneshot;
-constexpr int32_t can_bms_cycle_time_ivtmessageresultw = can_oneshot;
-constexpr int32_t can_bms_cycle_time_ivtmessageresultas = can_oneshot;
-constexpr int32_t can_bms_cycle_time_ivtmessageresultwh = can_oneshot;
-constexpr int32_t can_bms_cycle_time_tsaccellboard4flash = can_oneshot;
 constexpr int32_t can_bms_cycle_time_tsaccellboard4version = 10000U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard4versioninfo = 10000U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard4libcanversion = 10000U;
@@ -408,15 +379,6 @@ constexpr int32_t can_bms_cycle_time_tsaccellboard4voltage = 200U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard4temperatureinfo = 200U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard4temperature = 200U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard4voltageinfo = 50U;
-constexpr int32_t can_bms_cycle_time_tsacmainboardflashset = can_oneshot;
-constexpr int32_t can_bms_cycle_time_tsacmainboardflashcellboard1 = can_oneshot;
-constexpr int32_t can_bms_cycle_time_tsacmainboardflashcellboard2 = can_oneshot;
-constexpr int32_t can_bms_cycle_time_tsacmainboardflashcellboard3 = can_oneshot;
-constexpr int32_t can_bms_cycle_time_tsacmainboardflashcellboard4 = can_oneshot;
-constexpr int32_t can_bms_cycle_time_tsacmainboardflashcellboard5 = can_oneshot;
-constexpr int32_t can_bms_cycle_time_tsacmainboardflashcellboard6 = can_oneshot;
-constexpr int32_t can_bms_cycle_time_tsacmainboardbalancingset = 500U;
-constexpr int32_t can_bms_cycle_time_tsaccellboard5flash = can_oneshot;
 constexpr int32_t can_bms_cycle_time_tsaccellboard5version = 10000U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard5versioninfo = 10000U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard5libcanversion = 10000U;
@@ -429,6 +391,42 @@ constexpr int32_t can_bms_cycle_time_tsaccellboard5voltage = 200U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard5temperatureinfo = 200U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard5temperature = 200U;
 constexpr int32_t can_bms_cycle_time_tsaccellboard5voltageinfo = 50U;
+constexpr int32_t can_bms_cycle_time_tsaccellboard6version = 10000U;
+constexpr int32_t can_bms_cycle_time_tsaccellboard6versioninfo = 10000U;
+constexpr int32_t can_bms_cycle_time_tsaccellboard6libcanversion = 10000U;
+constexpr int32_t can_bms_cycle_time_tsaccellboard6libcanversioninfo = 10000U;
+constexpr int32_t can_bms_cycle_time_tsaccellboard6balancingtemperature = 500U;
+constexpr int32_t can_bms_cycle_time_tsaccellboard6balancing = 500U;
+constexpr int32_t can_bms_cycle_time_tsaccellboard6error = 250U;
+constexpr int32_t can_bms_cycle_time_tsaccellboard6fsm = 200U;
+constexpr int32_t can_bms_cycle_time_tsaccellboard6voltage = 200U;
+constexpr int32_t can_bms_cycle_time_tsaccellboard6temperatureinfo = 200U;
+constexpr int32_t can_bms_cycle_time_tsaccellboard6temperature = 200U;
+constexpr int32_t can_bms_cycle_time_tsaccellboard6voltageinfo = 50U;
+constexpr int32_t can_bms_cycle_time_ivtmessagecommand = can_oneshot;
+constexpr int32_t can_bms_cycle_time_ivtmessagedebug = can_oneshot;
+constexpr int32_t can_bms_cycle_time_ivtmessageresponse = can_oneshot;
+constexpr int32_t can_bms_cycle_time_ivtmessageresulti = can_oneshot;
+constexpr int32_t can_bms_cycle_time_ivtmessageresultu1 = can_oneshot;
+constexpr int32_t can_bms_cycle_time_ivtmessageresultu2 = can_oneshot;
+constexpr int32_t can_bms_cycle_time_ivtmessageresultu3 = can_oneshot;
+constexpr int32_t can_bms_cycle_time_ivtmessageresultt = can_oneshot;
+constexpr int32_t can_bms_cycle_time_ivtmessageresultw = can_oneshot;
+constexpr int32_t can_bms_cycle_time_ivtmessageresultas = can_oneshot;
+constexpr int32_t can_bms_cycle_time_ivtmessageresultwh = can_oneshot;
+constexpr int32_t can_bms_cycle_time_tsaccellboard1flashingtx = can_oneshot;
+constexpr int32_t can_bms_cycle_time_tsaccellboard1flashingrx = can_oneshot;
+constexpr int32_t can_bms_cycle_time_tsaccellboard2flashingtx = can_oneshot;
+constexpr int32_t can_bms_cycle_time_tsaccellboard2flashingrx = can_oneshot;
+constexpr int32_t can_bms_cycle_time_tsaccellboard3flashingtx = can_oneshot;
+constexpr int32_t can_bms_cycle_time_tsaccellboard3flashingrx = can_oneshot;
+constexpr int32_t can_bms_cycle_time_tsaccellboard4flashingtx = can_oneshot;
+constexpr int32_t can_bms_cycle_time_tsaccellboard4flashingrx = can_oneshot;
+constexpr int32_t can_bms_cycle_time_tsaccellboard5flashingtx = can_oneshot;
+constexpr int32_t can_bms_cycle_time_tsaccellboard5flashingrx = can_oneshot;
+constexpr int32_t can_bms_cycle_time_tsaccellboard6flashingtx = can_oneshot;
+constexpr int32_t can_bms_cycle_time_tsaccellboard6flashingrx = can_oneshot;
+constexpr int32_t can_bms_cycle_time_tsacmainboardbalancingset = 500U;
 
 /*! @} */
 
@@ -436,405 +434,92 @@ constexpr int32_t can_bms_cycle_time_tsaccellboard5voltageinfo = 50U;
  *  \brief Enum types for signal values.
  *  @{ */
 /*!
- * \brief Enum for signal 'status' in message 'TsacCellboard1Fsm'
- *
+ * \brief Enum type 'TsacCellboardStatus'
  */
-enum CanBmsTsaccellboard1fsmStatus : uint8_t {
-    CAN_BMS_TSACCELLBOARD1FSM_STATUS_INIT = 0,
-    CAN_BMS_TSACCELLBOARD1FSM_STATUS_IDLE = 1,
-    CAN_BMS_TSACCELLBOARD1FSM_STATUS_ERROR = 2,
-    CAN_BMS_TSACCELLBOARD1FSM_STATUS_FLASH = 3,
-    CAN_BMS_TSACCELLBOARD1FSM_STATUS_DISCHARGE = 4,
-    CAN_BMS_TSACCELLBOARD1FSM_STATUS_COOLDOWN = 5,
+enum CanBmsTsacCellboardStatus : uint8_t {
+    CAN_BMS_TSAC_CELLBOARD_STATUS_INIT = 0,
+    CAN_BMS_TSAC_CELLBOARD_STATUS_IDLE = 1,
+    CAN_BMS_TSAC_CELLBOARD_STATUS_FATAL = 2,
+    CAN_BMS_TSAC_CELLBOARD_STATUS_FLASH = 3,
+    CAN_BMS_TSAC_CELLBOARD_STATUS_DISCHARGE = 4,
+    CAN_BMS_TSAC_CELLBOARD_STATUS_COOLDOWN = 5,
 };
 
 /*!
- * \brief Enum for signal 'status' in message 'TsacCellboard6Fsm'
- *
+ * \brief Enum type 'IvtTriggerMode'
  */
-enum CanBmsTsaccellboard6fsmStatus : uint8_t {
-    CAN_BMS_TSACCELLBOARD6FSM_STATUS_INIT = 0,
-    CAN_BMS_TSACCELLBOARD6FSM_STATUS_IDLE = 1,
-    CAN_BMS_TSACCELLBOARD6FSM_STATUS_ERROR = 2,
-    CAN_BMS_TSACCELLBOARD6FSM_STATUS_FLASH = 3,
-    CAN_BMS_TSACCELLBOARD6FSM_STATUS_DISCHARGE = 4,
-    CAN_BMS_TSACCELLBOARD6FSM_STATUS_COOLDOWN = 5,
+enum CanBmsIvtTriggerMode : uint8_t {
+    CAN_BMS_IVT_TRIGGER_MODE_DISABLED = 0,
+    CAN_BMS_IVT_TRIGGER_MODE_TRIGGERED = 1,
+    CAN_BMS_IVT_TRIGGER_MODE_CYCLIC_RUNNING = 2,
 };
 
 /*!
- * \brief Enum for signal 'status' in message 'TsacCellboard2Fsm'
- *
+ * \brief Enum type 'IvtEndianness'
  */
-enum CanBmsTsaccellboard2fsmStatus : uint8_t {
-    CAN_BMS_TSACCELLBOARD2FSM_STATUS_INIT = 0,
-    CAN_BMS_TSACCELLBOARD2FSM_STATUS_IDLE = 1,
-    CAN_BMS_TSACCELLBOARD2FSM_STATUS_ERROR = 2,
-    CAN_BMS_TSACCELLBOARD2FSM_STATUS_FLASH = 3,
-    CAN_BMS_TSACCELLBOARD2FSM_STATUS_DISCHARGE = 4,
-    CAN_BMS_TSACCELLBOARD2FSM_STATUS_COOLDOWN = 5,
+enum CanBmsIvtEndianness : uint8_t {
+    CAN_BMS_IVT_ENDIANNESS_BIG_ENDIAN = 0,
+    CAN_BMS_IVT_ENDIANNESS_LITTLE_ENDIAN = 1,
 };
 
 /*!
- * \brief Enum for signal 'status' in message 'TsacCellboard3Fsm'
- *
+ * \brief Enum type 'IvtSign'
  */
-enum CanBmsTsaccellboard3fsmStatus : uint8_t {
-    CAN_BMS_TSACCELLBOARD3FSM_STATUS_INIT = 0,
-    CAN_BMS_TSACCELLBOARD3FSM_STATUS_IDLE = 1,
-    CAN_BMS_TSACCELLBOARD3FSM_STATUS_ERROR = 2,
-    CAN_BMS_TSACCELLBOARD3FSM_STATUS_FLASH = 3,
-    CAN_BMS_TSACCELLBOARD3FSM_STATUS_DISCHARGE = 4,
-    CAN_BMS_TSACCELLBOARD3FSM_STATUS_COOLDOWN = 5,
+enum CanBmsIvtSign : uint8_t {
+    CAN_BMS_IVT_SIGN_UNCHANGED = 0,
+    CAN_BMS_IVT_SIGN_CHANGED = 1,
 };
 
 /*!
- * \brief Enum for signal 'configMessageResultITriggerMode' in message 'IvtMessageCommand'
- *
+ * \brief Enum type 'IvtResetItem'
  */
-enum CanBmsIvtmessagecommandConfigmessageresultitriggermode : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTITRIGGERMODE_DISABLED = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTITRIGGERMODE_TRIGGERED = 1,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTITRIGGERMODE_CYCLIC_RUNNING = 2,
+enum CanBmsIvtResetItem : uint8_t {
+    CAN_BMS_IVT_RESET_ITEM_MEASUREMENT_ERROR = 0,
+    CAN_BMS_IVT_RESET_ITEM_SYSTEM_ERROR = 1,
+    CAN_BMS_IVT_RESET_ITEM_LOGDATA_SINCE_ERROR = 2,
 };
 
 /*!
- * \brief Enum for signal 'configMessageResultIEndianness' in message 'IvtMessageCommand'
- *
+ * \brief Enum type 'IvtOperationMode'
  */
-enum CanBmsIvtmessagecommandConfigmessageresultiendianness : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTIENDIANNESS_BIG_ENDIAN = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTIENDIANNESS_LITTLE_ENDIAN = 1,
+enum CanBmsIvtOperationMode : uint8_t {
+    CAN_BMS_IVT_OPERATION_MODE_STOP = 0,
+    CAN_BMS_IVT_OPERATION_MODE_RUN = 1,
 };
 
 /*!
- * \brief Enum for signal 'configMessageResultISign' in message 'IvtMessageCommand'
- *
+ * \brief Enum type 'IvtLogData'
  */
-enum CanBmsIvtmessagecommandConfigmessageresultisign : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTISIGN_UNCHANGED = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTISIGN_CHANGED = 1,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultU1TriggerMode' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresultu1triggermode : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU1TRIGGERMODE_DISABLED = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU1TRIGGERMODE_TRIGGERED = 1,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU1TRIGGERMODE_CYCLIC_RUNNING = 2,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultU1Endianness' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresultu1endianness : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU1ENDIANNESS_BIG_ENDIAN = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU1ENDIANNESS_LITTLE_ENDIAN = 1,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultU1Sign' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresultu1sign : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU1SIGN_UNCHANGED = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU1SIGN_CHANGED = 1,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultU2TriggerMode' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresultu2triggermode : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU2TRIGGERMODE_DISABLED = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU2TRIGGERMODE_TRIGGERED = 1,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU2TRIGGERMODE_CYCLIC_RUNNING = 2,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultU2Endianness' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresultu2endianness : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU2ENDIANNESS_BIG_ENDIAN = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU2ENDIANNESS_LITTLE_ENDIAN = 1,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultU2Sign' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresultu2sign : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU2SIGN_UNCHANGED = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU2SIGN_CHANGED = 1,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultU3TriggerMode' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresultu3triggermode : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU3TRIGGERMODE_DISABLED = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU3TRIGGERMODE_TRIGGERED = 1,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU3TRIGGERMODE_CYCLIC_RUNNING = 2,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultU3Endianness' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresultu3endianness : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU3ENDIANNESS_BIG_ENDIAN = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU3ENDIANNESS_LITTLE_ENDIAN = 1,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultU3Sign' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresultu3sign : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU3SIGN_UNCHANGED = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTU3SIGN_CHANGED = 1,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultTTriggerMode' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresultttriggermode : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTTTRIGGERMODE_DISABLED = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTTTRIGGERMODE_TRIGGERED = 1,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTTTRIGGERMODE_CYCLIC_RUNNING = 2,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultTEndianness' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresulttendianness : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTTENDIANNESS_BIG_ENDIAN = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTTENDIANNESS_LITTLE_ENDIAN = 1,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultTSign' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresulttsign : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTTSIGN_UNCHANGED = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTTSIGN_CHANGED = 1,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultWTriggerMode' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresultwtriggermode : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWTRIGGERMODE_DISABLED = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWTRIGGERMODE_TRIGGERED = 1,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWTRIGGERMODE_CYCLIC_RUNNING = 2,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultWEndianness' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresultwendianness : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWENDIANNESS_BIG_ENDIAN = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWENDIANNESS_LITTLE_ENDIAN = 1,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultWSign' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresultwsign : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWSIGN_UNCHANGED = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWSIGN_CHANGED = 1,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultAsTriggerMode' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresultastriggermode : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTASTRIGGERMODE_DISABLED = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTASTRIGGERMODE_TRIGGERED = 1,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTASTRIGGERMODE_CYCLIC_RUNNING = 2,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultAsEndianness' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresultasendianness : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTASENDIANNESS_BIG_ENDIAN = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTASENDIANNESS_LITTLE_ENDIAN = 1,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultAsSign' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresultassign : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTASSIGN_UNCHANGED = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTASSIGN_CHANGED = 1,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultWhTriggerMode' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresultwhtriggermode : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWHTRIGGERMODE_DISABLED = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWHTRIGGERMODE_TRIGGERED = 1,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWHTRIGGERMODE_CYCLIC_RUNNING = 2,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultWhEndianness' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresultwhendianness : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWHENDIANNESS_BIG_ENDIAN = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWHENDIANNESS_LITTLE_ENDIAN = 1,
-};
-
-/*!
- * \brief Enum for signal 'configMessageResultWhSign' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandConfigmessageresultwhsign : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWHSIGN_UNCHANGED = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_CONFIGMESSAGERESULTWHSIGN_CHANGED = 1,
-};
-
-/*!
- * \brief Enum for signal 'resetItem' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandResetitem : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_RESETITEM_MEASUREMENT_ERROR = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_RESETITEM_SYSTEM_ERROR = 1,
-    CAN_BMS_IVTMESSAGECOMMAND_RESETITEM_LOGDATA_SINCE_ERROR = 2,
-};
-
-/*!
- * \brief Enum for signal 'setModeActual' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandSetmodeactual : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_SETMODEACTUAL_STOP = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_SETMODEACTUAL_RUN = 1,
-};
-
-/*!
- * \brief Enum for signal 'setModeOperation' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandSetmodeoperation : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_SETMODEOPERATION_STOP = 0,
-    CAN_BMS_IVTMESSAGECOMMAND_SETMODEOPERATION_RUN = 1,
-};
-
-/*!
- * \brief Enum for signal 'overallLogDataErrorItem' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandOveralllogdataerroritem : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_ELECTRIC_CHARGE_COUNTER_OVERALL = 1,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_ELECTRIC_CHARGE_COUNTER_CHARGING = 2,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_ELECTRIC_CHARGE_COUNTER_DISCHARGING = 3,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_ENERGY_COUNTER_OVERALL = 4,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_ENERGY_COUNTER_CHARGING = 5,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_ENERGY_COUNTER_DISCHARGING = 6,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_RUNTIME_OVERALL = 16,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_RUNTIME_CURRENT_WITHIN_LIMITS = 17,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_RUNTIME_CURRENT_OUTSIDE_LIMITS = 18,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_RUNTIME_VOLTAGE_1_WITHIN_LIMITS = 19,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_RUNTIME_VOLTAGE_1_OUTSIDE_LIMITS = 20,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_RUNTIME_VOLTAGE_2_WITHIN_LIMITS = 21,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_RUNTIME_VOLTAGE_2_OUTSIDE_LIMITS = 22,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_RUNTIME_VOLTAGE_3_WITHIN_LIMITS = 23,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_RUNTIME_VOLTAGE_3_OUTSIDE_LIMITS = 24,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_RUNTIME_TEMPERATURE_WITHIN_LIMITS = 25,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_RUNTIME_TEMPERATURE_OUTSIDE_LIMITS = 26,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_RUNTIME_OVERCURRENT_POSITIVE_ACTIVATED = 27,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_RUNTIME_OVERCURRENT_NEGATIVE_ACTIVATED = 28,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_CURRENT_MAXIMUM = 33,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_CURRENT_MINIMUM = 34,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_VOLTAGE_1_MAXIMUM = 35,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_VOLTAGE_1_MINIMUM = 36,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_VOLTAGE_2_MAXIMUM = 37,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_VOLTAGE_2_MINIMUM = 38,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_VOLTAGE_3_MAXIMUM = 39,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_VOLTAGE_3_MINIMUM = 40,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_TEMPERATURE_MAXIMUM = 41,
-    CAN_BMS_IVTMESSAGECOMMAND_OVERALLLOGDATAERRORITEM_TEMPERATURE_MINIMUM = 42,
-};
-
-/*!
- * \brief Enum for signal 'logdataErrorItem' in message 'IvtMessageCommand'
- *
- */
-enum CanBmsIvtmessagecommandLogdataerroritem : uint8_t {
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_ELECTRIC_CHARGE_COUNTER_OVERALL = 1,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_ELECTRIC_CHARGE_COUNTER_CHARGING = 2,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_ELECTRIC_CHARGE_COUNTER_DISCHARGING = 3,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_ENERGY_COUNTER_OVERALL = 4,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_ENERGY_COUNTER_CHARGING = 5,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_ENERGY_COUNTER_DISCHARGING = 6,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_RUNTIME_OVERALL = 16,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_RUNTIME_CURRENT_WITHIN_LIMITS = 17,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_RUNTIME_CURRENT_OUTSIDE_LIMITS = 18,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_RUNTIME_VOLTAGE_1_WITHIN_LIMITS = 19,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_RUNTIME_VOLTAGE_1_OUTSIDE_LIMITS = 20,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_RUNTIME_VOLTAGE_2_WITHIN_LIMITS = 21,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_RUNTIME_VOLTAGE_2_OUTSIDE_LIMITS = 22,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_RUNTIME_VOLTAGE_3_WITHIN_LIMITS = 23,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_RUNTIME_VOLTAGE_3_OUTSIDE_LIMITS = 24,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_RUNTIME_TEMPERATURE_WITHIN_LIMITS = 25,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_RUNTIME_TEMPERATURE_OUTSIDE_LIMITS = 26,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_RUNTIME_OVERCURRENT_POSITIVE_ACTIVATED = 27,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_RUNTIME_OVERCURRENT_NEGATIVE_ACTIVATED = 28,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_CURRENT_MAXIMUM = 33,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_CURRENT_MINIMUM = 34,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_VOLTAGE_1_MAXIMUM = 35,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_VOLTAGE_1_MINIMUM = 36,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_VOLTAGE_2_MAXIMUM = 37,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_VOLTAGE_2_MINIMUM = 38,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_VOLTAGE_3_MAXIMUM = 39,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_VOLTAGE_3_MINIMUM = 40,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_TEMPERATURE_MAXIMUM = 41,
-    CAN_BMS_IVTMESSAGECOMMAND_LOGDATAERRORITEM_TEMPERATURE_MINIMUM = 42,
-};
-
-/*!
- * \brief Enum for signal 'status' in message 'TsacCellboard4Fsm'
- *
- */
-enum CanBmsTsaccellboard4fsmStatus : uint8_t {
-    CAN_BMS_TSACCELLBOARD4FSM_STATUS_INIT = 0,
-    CAN_BMS_TSACCELLBOARD4FSM_STATUS_IDLE = 1,
-    CAN_BMS_TSACCELLBOARD4FSM_STATUS_ERROR = 2,
-    CAN_BMS_TSACCELLBOARD4FSM_STATUS_FLASH = 3,
-    CAN_BMS_TSACCELLBOARD4FSM_STATUS_DISCHARGE = 4,
-    CAN_BMS_TSACCELLBOARD4FSM_STATUS_COOLDOWN = 5,
-};
-
-/*!
- * \brief Enum for signal 'status' in message 'TsacCellboard5Fsm'
- *
- */
-enum CanBmsTsaccellboard5fsmStatus : uint8_t {
-    CAN_BMS_TSACCELLBOARD5FSM_STATUS_INIT = 0,
-    CAN_BMS_TSACCELLBOARD5FSM_STATUS_IDLE = 1,
-    CAN_BMS_TSACCELLBOARD5FSM_STATUS_ERROR = 2,
-    CAN_BMS_TSACCELLBOARD5FSM_STATUS_FLASH = 3,
-    CAN_BMS_TSACCELLBOARD5FSM_STATUS_DISCHARGE = 4,
-    CAN_BMS_TSACCELLBOARD5FSM_STATUS_COOLDOWN = 5,
+enum CanBmsIvtLogData : uint8_t {
+    CAN_BMS_IVT_LOG_DATA_ELECTRIC_CHARGE_COUNTER_OVERALL = 1,
+    CAN_BMS_IVT_LOG_DATA_ELECTRIC_CHARGE_COUNTER_CHARGING = 2,
+    CAN_BMS_IVT_LOG_DATA_ELECTRIC_CHARGE_COUNTER_DISCHARGING = 3,
+    CAN_BMS_IVT_LOG_DATA_ENERGY_COUNTER_OVERALL = 4,
+    CAN_BMS_IVT_LOG_DATA_ENERGY_COUNTER_CHARGING = 5,
+    CAN_BMS_IVT_LOG_DATA_ENERGY_COUNTER_DISCHARGING = 6,
+    CAN_BMS_IVT_LOG_DATA_RUNTIME_OVERALL = 16,
+    CAN_BMS_IVT_LOG_DATA_RUNTIME_CURRENT_WITHIN_LIMITS = 17,
+    CAN_BMS_IVT_LOG_DATA_RUNTIME_CURRENT_OUTSIDE_LIMITS = 18,
+    CAN_BMS_IVT_LOG_DATA_RUNTIME_VOLTAGE_1_WITHIN_LIMITS = 19,
+    CAN_BMS_IVT_LOG_DATA_RUNTIME_VOLTAGE_1_OUTSIDE_LIMITS = 20,
+    CAN_BMS_IVT_LOG_DATA_RUNTIME_VOLTAGE_2_WITHIN_LIMITS = 21,
+    CAN_BMS_IVT_LOG_DATA_RUNTIME_VOLTAGE_2_OUTSIDE_LIMITS = 22,
+    CAN_BMS_IVT_LOG_DATA_RUNTIME_VOLTAGE_3_WITHIN_LIMITS = 23,
+    CAN_BMS_IVT_LOG_DATA_RUNTIME_VOLTAGE_3_OUTSIDE_LIMITS = 24,
+    CAN_BMS_IVT_LOG_DATA_RUNTIME_TEMPERATURE_WITHIN_LIMITS = 25,
+    CAN_BMS_IVT_LOG_DATA_RUNTIME_TEMPERATURE_OUTSIDE_LIMITS = 26,
+    CAN_BMS_IVT_LOG_DATA_RUNTIME_OVERCURRENT_POSITIVE_ACTIVATED = 27,
+    CAN_BMS_IVT_LOG_DATA_RUNTIME_OVERCURRENT_NEGATIVE_ACTIVATED = 28,
+    CAN_BMS_IVT_LOG_DATA_CURRENT_MAXIMUM = 33,
+    CAN_BMS_IVT_LOG_DATA_CURRENT_MINIMUM = 34,
+    CAN_BMS_IVT_LOG_DATA_VOLTAGE_1_MAXIMUM = 35,
+    CAN_BMS_IVT_LOG_DATA_VOLTAGE_1_MINIMUM = 36,
+    CAN_BMS_IVT_LOG_DATA_VOLTAGE_2_MAXIMUM = 37,
+    CAN_BMS_IVT_LOG_DATA_VOLTAGE_2_MINIMUM = 38,
+    CAN_BMS_IVT_LOG_DATA_VOLTAGE_3_MAXIMUM = 39,
+    CAN_BMS_IVT_LOG_DATA_VOLTAGE_3_MINIMUM = 40,
+    CAN_BMS_IVT_LOG_DATA_TEMPERATURE_MAXIMUM = 41,
+    CAN_BMS_IVT_LOG_DATA_TEMPERATURE_MINIMUM = 42,
 };
 
 /*! @} */
@@ -1577,746 +1262,6 @@ union CanBmsTsaccellboard1temperatureGroupPayload {
 struct CanBmsTsaccellboard1temperature {
     uint8_t group;
     union CanBmsTsaccellboard1temperatureGroupPayload group_payload;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Multiplexed message: TsacCellboard6Voltage
- *
- * Multiplexer: 'group'
- * All values as received from the CAN bus.
- */
-
-struct CAN_PACKING CanBmsTsaccellboard6voltageGroupMux0 {
-
-    /*!
- * \brief cell1
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell1;
-
-    /*!
- * \brief cell2
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell2;
-
-    /*!
- * \brief cell3
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell3;
-
-    /*!
- * \brief cell4
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell4;
-
-    /*!
- * \brief cell5
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell5;
-
-    /*!
- * \brief cell6
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell6;
-};
-
-struct CAN_PACKING CanBmsTsaccellboard6voltageGroupMux1 {
-
-    /*!
- * \brief cell7
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell7;
-
-    /*!
- * \brief cell8
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell8;
-
-    /*!
- * \brief cell9
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell9;
-
-    /*!
- * \brief cell10
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell10;
-
-    /*!
- * \brief cell11
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell11;
-
-    /*!
- * \brief cell12
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell12;
-};
-
-struct CAN_PACKING CanBmsTsaccellboard6voltageGroupMux2 {
-
-    /*!
- * \brief cell13
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell13;
-
-    /*!
- * \brief cell14
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell14;
-
-    /*!
- * \brief cell15
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell15;
-
-    /*!
- * \brief cell16
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell16;
-
-    /*!
- * \brief cell17
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell17;
-
-    /*!
- * \brief cell18
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell18;
-};
-
-struct CAN_PACKING CanBmsTsaccellboard6voltageGroupMux3 {
-
-    /*!
- * \brief cell19
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell19;
-
-    /*!
- * \brief cell20
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell20;
-
-    /*!
- * \brief cell21
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell21;
-
-    /*!
- * \brief cell22
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell22;
-
-    /*!
- * \brief cell23
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell23;
-
-    /*!
- * \brief cell24
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float cell24;
-};
-
-union CanBmsTsaccellboard6voltageGroupPayload {
-    struct CanBmsTsaccellboard6voltageGroupMux0 mux_0;
-    struct CanBmsTsaccellboard6voltageGroupMux1 mux_1;
-    struct CanBmsTsaccellboard6voltageGroupMux2 mux_2;
-    struct CanBmsTsaccellboard6voltageGroupMux3 mux_3;
-};
-
-struct CanBmsTsaccellboard6voltage {
-    uint8_t group;
-    union CanBmsTsaccellboard6voltageGroupPayload group_payload;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Multiplexed message: TsacCellboard6Temperature
- *
- * Multiplexer: 'group'
- * All values as received from the CAN bus.
- */
-
-struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux0 {
-
-    /*!
- * \brief cell1
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell1;
-
-    /*!
- * \brief cell2
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell2;
-
-    /*!
- * \brief cell3
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell3;
-
-    /*!
- * \brief cell4
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell4;
-
-    /*!
- * \brief cell5
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell5;
-};
-
-struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux1 {
-
-    /*!
- * \brief cell6
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell6;
-
-    /*!
- * \brief cell7
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell7;
-
-    /*!
- * \brief cell8
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell8;
-
-    /*!
- * \brief cell9
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell9;
-
-    /*!
- * \brief cell10
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell10;
-};
-
-struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux2 {
-
-    /*!
- * \brief cell11
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell11;
-
-    /*!
- * \brief cell12
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell12;
-
-    /*!
- * \brief cell13
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell13;
-
-    /*!
- * \brief cell14
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell14;
-
-    /*!
- * \brief cell15
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell15;
-};
-
-struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux3 {
-
-    /*!
- * \brief cell16
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell16;
-
-    /*!
- * \brief cell17
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell17;
-
-    /*!
- * \brief cell18
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell18;
-
-    /*!
- * \brief cell19
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell19;
-
-    /*!
- * \brief cell20
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell20;
-};
-
-struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux4 {
-
-    /*!
- * \brief cell21
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell21;
-
-    /*!
- * \brief cell22
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell22;
-
-    /*!
- * \brief cell23
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell23;
-
-    /*!
- * \brief cell24
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell24;
-
-    /*!
- * \brief cell25
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell25;
-};
-
-struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux5 {
-
-    /*!
- * \brief cell26
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell26;
-
-    /*!
- * \brief cell27
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell27;
-
-    /*!
- * \brief cell28
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell28;
-
-    /*!
- * \brief cell29
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell29;
-
-    /*!
- * \brief cell30
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell30;
-};
-
-struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux6 {
-
-    /*!
- * \brief cell31
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell31;
-
-    /*!
- * \brief cell32
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell32;
-
-    /*!
- * \brief cell33
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell33;
-
-    /*!
- * \brief cell34
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell34;
-
-    /*!
- * \brief cell35
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell35;
-};
-
-struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux7 {
-
-    /*!
- * \brief cell36
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell36;
-
-    /*!
- * \brief cell37
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell37;
-
-    /*!
- * \brief cell38
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell38;
-
-    /*!
- * \brief cell39
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell39;
-
-    /*!
- * \brief cell40
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell40;
-};
-
-struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux8 {
-
-    /*!
- * \brief cell41
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell41;
-
-    /*!
- * \brief cell42
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell42;
-
-    /*!
- * \brief cell43
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell43;
-
-    /*!
- * \brief cell44
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell44;
-
-    /*!
- * \brief cell45
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell45;
-};
-
-struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux9 {
-
-    /*!
- * \brief cell46
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell46;
-
-    /*!
- * \brief cell47
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell47;
-
-    /*!
- * \brief cell48
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float cell48;
-};
-
-union CanBmsTsaccellboard6temperatureGroupPayload {
-    struct CanBmsTsaccellboard6temperatureGroupMux0 mux_0;
-    struct CanBmsTsaccellboard6temperatureGroupMux1 mux_1;
-    struct CanBmsTsaccellboard6temperatureGroupMux2 mux_2;
-    struct CanBmsTsaccellboard6temperatureGroupMux3 mux_3;
-    struct CanBmsTsaccellboard6temperatureGroupMux4 mux_4;
-    struct CanBmsTsaccellboard6temperatureGroupMux5 mux_5;
-    struct CanBmsTsaccellboard6temperatureGroupMux6 mux_6;
-    struct CanBmsTsaccellboard6temperatureGroupMux7 mux_7;
-    struct CanBmsTsaccellboard6temperatureGroupMux8 mux_8;
-    struct CanBmsTsaccellboard6temperatureGroupMux9 mux_9;
-};
-
-struct CanBmsTsaccellboard6temperature {
-    uint8_t group;
-    union CanBmsTsaccellboard6temperatureGroupPayload group_payload;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -3803,944 +2748,6 @@ struct CanBmsTsaccellboard3temperature {
 };
 
 /*!
- * \brief Multiplexed message: IvtMessageCommand
- *
- * \details Function commands, SET and GET commands. A command-ID-byte is included for identification.
- *
- * Multiplexer: 'muxId'
- * All values as received from the CAN bus.
- */
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux16 {
-
-    /*!
- * \brief setCanIdMessageResultICanId
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t setcanidmessageresulticanid;
-
-    /*!
- * \brief setCanIdMessageResultISerialNumber
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint32_t setcanidmessageresultiserialnumber;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux17 {
-
-    /*!
- * \brief setCanIdMessageResultU1CanId
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t setcanidmessageresultu1canid;
-
-    /*!
- * \brief setCanIdMessageResultU1SerialNumber
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint32_t setcanidmessageresultu1serialnumber;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux18 {
-
-    /*!
- * \brief setCanIdMessageResultU2CanId
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t setcanidmessageresultu2canid;
-
-    /*!
- * \brief setCanIdMessageResultU2SerialNumber
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint32_t setcanidmessageresultu2serialnumber;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux19 {
-
-    /*!
- * \brief setCanIdMessageResultU3CanId
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t setcanidmessageresultu3canid;
-
-    /*!
- * \brief setCanIdMessageResultU3SerialNumber
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint32_t setcanidmessageresultu3serialnumber;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux20 {
-
-    /*!
- * \brief setCanIdMessageResultTCanId
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t setcanidmessageresulttcanid;
-
-    /*!
- * \brief setCanIdMessageResultTSerialNumber
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint32_t setcanidmessageresulttserialnumber;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux21 {
-
-    /*!
- * \brief setCanIdMessageResultWCanId
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t setcanidmessageresultwcanid;
-
-    /*!
- * \brief setCanIdMessageResultWSerialNumber
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint32_t setcanidmessageresultwserialnumber;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux22 {
-
-    /*!
- * \brief setCanIdMessageResultAsCanId
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t setcanidmessageresultascanid;
-
-    /*!
- * \brief setCanIdMessageResultAsSerialNumber
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint32_t setcanidmessageresultasserialnumber;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux23 {
-
-    /*!
- * \brief setCanIdMessageResultWhCanId
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t setcanidmessageresultwhcanid;
-
-    /*!
- * \brief setCanIdMessageResultWhSerialNumber
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint32_t setcanidmessageresultwhserialnumber;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux29 {
-
-    /*!
- * \brief setCanIdMessageCommandCanId
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t setcanidmessagecommandcanid;
-
-    /*!
- * \brief setCanIdMessageCommandSerialNumber
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint32_t setcanidmessagecommandserialnumber;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux31 {
-
-    /*!
- * \brief setCanIdMessageResponseCanId
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t setcanidmessageresponsecanid;
-
-    /*!
- * \brief setCanIdMessageResponseSerialNumber
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint32_t setcanidmessageresponseserialnumber;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux32 {
-
-    /*!
- * \brief configMessageResultITriggerMode
- *
- * \details None [enum]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultitriggermode;
-
-    /*!
- * \brief configMessageResultIReserved
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultireserved;
-
-    /*!
- * \brief configMessageResultIReportError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultireporterror;
-
-    /*!
- * \brief configMessageResultIEndianness
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultiendianness;
-
-    /*!
- * \brief configMessageResultISign
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultisign;
-
-    /*!
- * \brief configMessageResultICycleTime
- *
- * \details None [ms]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t configmessageresulticycletime;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux33 {
-
-    /*!
- * \brief configMessageResultU1TriggerMode
- *
- * \details None [enum]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultu1triggermode;
-
-    /*!
- * \brief configMessageResultU1Reserved
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultu1reserved;
-
-    /*!
- * \brief configMessageResultU1ReportError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultu1reporterror;
-
-    /*!
- * \brief configMessageResultU1Endianness
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultu1endianness;
-
-    /*!
- * \brief configMessageResultU1Sign
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultu1sign;
-
-    /*!
- * \brief configMessageResultU1CycleTime
- *
- * \details None [ms]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t configmessageresultu1cycletime;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux34 {
-
-    /*!
- * \brief configMessageResultU2TriggerMode
- *
- * \details None [enum]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultu2triggermode;
-
-    /*!
- * \brief configMessageResultU2Reserved
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultu2reserved;
-
-    /*!
- * \brief configMessageResultU2ReportError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultu2reporterror;
-
-    /*!
- * \brief configMessageResultU2Endianness
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultu2endianness;
-
-    /*!
- * \brief configMessageResultU2Sign
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultu2sign;
-
-    /*!
- * \brief configMessageResultU2CycleTime
- *
- * \details None [ms]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t configmessageresultu2cycletime;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux35 {
-
-    /*!
- * \brief configMessageResultU3TriggerMode
- *
- * \details None [enum]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultu3triggermode;
-
-    /*!
- * \brief configMessageResultU3Reserved
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultu3reserved;
-
-    /*!
- * \brief configMessageResultU3ReportError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultu3reporterror;
-
-    /*!
- * \brief configMessageResultU3Endianness
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultu3endianness;
-
-    /*!
- * \brief configMessageResultU3Sign
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultu3sign;
-
-    /*!
- * \brief configMessageResultU3CycleTime
- *
- * \details None [ms]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t configmessageresultu3cycletime;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux36 {
-
-    /*!
- * \brief configMessageResultTTriggerMode
- *
- * \details None [enum]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultttriggermode;
-
-    /*!
- * \brief configMessageResultTReserved
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresulttreserved;
-
-    /*!
- * \brief configMessageResultTReportError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresulttreporterror;
-
-    /*!
- * \brief configMessageResultTEndianness
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresulttendianness;
-
-    /*!
- * \brief configMessageResultTSign
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresulttsign;
-
-    /*!
- * \brief configMessageResultTCycleTime
- *
- * \details None [ms]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t configmessageresulttcycletime;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux37 {
-
-    /*!
- * \brief configMessageResultWTriggerMode
- *
- * \details None [enum]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultwtriggermode;
-
-    /*!
- * \brief configMessageResultWReserved
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultwreserved;
-
-    /*!
- * \brief configMessageResultWReportError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultwreporterror;
-
-    /*!
- * \brief configMessageResultWEndianness
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultwendianness;
-
-    /*!
- * \brief configMessageResultWSign
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultwsign;
-
-    /*!
- * \brief configMessageResultWCycleTime
- *
- * \details None [ms]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t configmessageresultwcycletime;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux38 {
-
-    /*!
- * \brief configMessageResultAsTriggerMode
- *
- * \details None [enum]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultastriggermode;
-
-    /*!
- * \brief configMessageResultAsReserved
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultasreserved;
-
-    /*!
- * \brief configMessageResultAsReportError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultasreporterror;
-
-    /*!
- * \brief configMessageResultAsEndianness
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultasendianness;
-
-    /*!
- * \brief configMessageResultAsSign
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultassign;
-
-    /*!
- * \brief configMessageResultAsCycleTime
- *
- * \details None [ms]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t configmessageresultascycletime;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux39 {
-
-    /*!
- * \brief configMessageResultWhTriggerMode
- *
- * \details None [enum]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultwhtriggermode;
-
-    /*!
- * \brief configMessageResultWhReserved
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultwhreserved;
-
-    /*!
- * \brief configMessageResultWhReportError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultwhreporterror;
-
-    /*!
- * \brief configMessageResultWhEndianness
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultwhendianness;
-
-    /*!
- * \brief configMessageResultWhSign
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t configmessageresultwhsign;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux48 {
-
-    /*!
- * \brief resetItem
- *
- * \details None [enum]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t resetitem;
-
-    /*!
- * \brief resetByte
- *
- * \details None [enum]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t resetbyte;
-
-    /*!
- * \brief resetSerialNumber
- *
- * \details None [enum]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint32_t resetserialnumber;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux49 {
-
-    /*!
- * \brief trigger
- *
- * \details None [enum]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t trigger;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux51 {
-
-    /*!
- * \brief overCurrentTestDuration
- *
- * \details None [ms]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t overcurrenttestduration;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux52 {
-
-    /*!
- * \brief setModeActual
- *
- * \details None [enum]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t setmodeactual;
-
-    /*!
- * \brief setModeOperation
- *
- * \details None [enum]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t setmodeoperation;
-
-    /*!
- * \brief setModeAccessLevelCode
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t setmodeaccesslevelcode;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux53 {
-
-    /*!
- * \brief overCurrentThresholdPositiveSet
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    int16_t overcurrentthresholdpositiveset;
-
-    /*!
- * \brief overCurrentThresholdPositiveReset
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    int16_t overcurrentthresholdpositivereset;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux54 {
-
-    /*!
- * \brief overCurrentThresholdNegativeSet
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    int16_t overcurrentthresholdnegativeset;
-
-    /*!
- * \brief overCurrentThresholdNegativeReset
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    int16_t overcurrentthresholdnegativereset;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux58 {
-
-    /*!
- * \brief restartBitrate
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t restartbitrate;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux64 {
-
-    /*!
- * \brief measurementErrorItem
- *
- * \details None [enum]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t measurementerroritem;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux65 {
-
-    /*!
- * \brief systemErrorItem
- *
- * \details None [enum]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t systemerroritem;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux66 {
-
-    /*!
- * \brief overallLogDataErrorItem
- *
- * \details None [enum]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t overalllogdataerroritem;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux67 {
-
-    /*!
- * \brief logdataErrorItem
- *
- * \details None [enum]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t logdataerroritem;
-};
-
-struct CAN_PACKING CanBmsIvtmessagecommandMuxidMux80 {
-
-    /*!
- * \brief canIdSerialNumber
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint32_t canidserialnumber;
-};
-
-union CanBmsIvtmessagecommandMuxidPayload {
-    struct CanBmsIvtmessagecommandMuxidMux16 mux_16;
-    struct CanBmsIvtmessagecommandMuxidMux17 mux_17;
-    struct CanBmsIvtmessagecommandMuxidMux18 mux_18;
-    struct CanBmsIvtmessagecommandMuxidMux19 mux_19;
-    struct CanBmsIvtmessagecommandMuxidMux20 mux_20;
-    struct CanBmsIvtmessagecommandMuxidMux21 mux_21;
-    struct CanBmsIvtmessagecommandMuxidMux22 mux_22;
-    struct CanBmsIvtmessagecommandMuxidMux23 mux_23;
-    struct CanBmsIvtmessagecommandMuxidMux29 mux_29;
-    struct CanBmsIvtmessagecommandMuxidMux31 mux_31;
-    struct CanBmsIvtmessagecommandMuxidMux32 mux_32;
-    struct CanBmsIvtmessagecommandMuxidMux33 mux_33;
-    struct CanBmsIvtmessagecommandMuxidMux34 mux_34;
-    struct CanBmsIvtmessagecommandMuxidMux35 mux_35;
-    struct CanBmsIvtmessagecommandMuxidMux36 mux_36;
-    struct CanBmsIvtmessagecommandMuxidMux37 mux_37;
-    struct CanBmsIvtmessagecommandMuxidMux38 mux_38;
-    struct CanBmsIvtmessagecommandMuxidMux39 mux_39;
-    struct CanBmsIvtmessagecommandMuxidMux48 mux_48;
-    struct CanBmsIvtmessagecommandMuxidMux49 mux_49;
-    struct CanBmsIvtmessagecommandMuxidMux51 mux_51;
-    struct CanBmsIvtmessagecommandMuxidMux52 mux_52;
-    struct CanBmsIvtmessagecommandMuxidMux53 mux_53;
-    struct CanBmsIvtmessagecommandMuxidMux54 mux_54;
-    struct CanBmsIvtmessagecommandMuxidMux58 mux_58;
-    struct CanBmsIvtmessagecommandMuxidMux64 mux_64;
-    struct CanBmsIvtmessagecommandMuxidMux65 mux_65;
-    struct CanBmsIvtmessagecommandMuxidMux66 mux_66;
-    struct CanBmsIvtmessagecommandMuxidMux67 mux_67;
-    struct CanBmsIvtmessagecommandMuxidMux80 mux_80;
-};
-
-struct CanBmsIvtmessagecommand {
-    uint8_t muxid;
-    union CanBmsIvtmessagecommandMuxidPayload muxid_payload;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Multiplexed message: IvtMessageResponse
- *
- * \details Response to SET and GET command messages. A response-ID-byte is included for identification.
- *
- * Multiplexer: 'muxId'
- * All values as received from the CAN bus.
- */
-
-struct CAN_PACKING CanBmsIvtmessageresponseMuxidMux128 {
-
-    /*!
- * \brief dummy
- *
- * \details TODO: Add missing mux signals!!!  [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t dummy;
-};
-
-union CanBmsIvtmessageresponseMuxidPayload {
-    struct CanBmsIvtmessageresponseMuxidMux128 mux_128;
-};
-
-struct CanBmsIvtmessageresponse {
-    uint8_t muxid;
-    union CanBmsIvtmessageresponseMuxidPayload muxid_payload;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
  * \brief Multiplexed message: TsacCellboard4Voltage
  *
  * Multiplexer: 'group'
@@ -6220,31 +4227,1689 @@ struct CanBmsTsaccellboard5temperature {
 #endif
 };
 
-/*! @} */
-
-/*! \defgroup CAN_NonMultiplexed_Structs Message Signal Structs
- *  \brief Structures for regular (non-multiplexed) CAN messages.
- *  @{ */
-
 /*!
- * \brief Signals in CAN message: TsacCellboard1Flash
+ * \brief Multiplexed message: TsacCellboard6Voltage
  *
- * All signal values are as on the CAN bus.
+ * Multiplexer: 'group'
+ * All values as received from the CAN bus.
  */
-struct CAN_PACKING CanBmsTsaccellboard1flash {
+
+struct CAN_PACKING CanBmsTsaccellboard6voltageGroupMux0 {
 
     /*!
- * \brief mainboardTx
+ * \brief cell1
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell1;
+
+    /*!
+ * \brief cell2
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell2;
+
+    /*!
+ * \brief cell3
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell3;
+
+    /*!
+ * \brief cell4
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell4;
+
+    /*!
+ * \brief cell5
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell5;
+
+    /*!
+ * \brief cell6
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell6;
+};
+
+struct CAN_PACKING CanBmsTsaccellboard6voltageGroupMux1 {
+
+    /*!
+ * \brief cell7
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell7;
+
+    /*!
+ * \brief cell8
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell8;
+
+    /*!
+ * \brief cell9
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell9;
+
+    /*!
+ * \brief cell10
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell10;
+
+    /*!
+ * \brief cell11
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell11;
+
+    /*!
+ * \brief cell12
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell12;
+};
+
+struct CAN_PACKING CanBmsTsaccellboard6voltageGroupMux2 {
+
+    /*!
+ * \brief cell13
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell13;
+
+    /*!
+ * \brief cell14
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell14;
+
+    /*!
+ * \brief cell15
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell15;
+
+    /*!
+ * \brief cell16
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell16;
+
+    /*!
+ * \brief cell17
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell17;
+
+    /*!
+ * \brief cell18
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell18;
+};
+
+struct CAN_PACKING CanBmsTsaccellboard6voltageGroupMux3 {
+
+    /*!
+ * \brief cell19
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell19;
+
+    /*!
+ * \brief cell20
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell20;
+
+    /*!
+ * \brief cell21
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell21;
+
+    /*!
+ * \brief cell22
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell22;
+
+    /*!
+ * \brief cell23
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell23;
+
+    /*!
+ * \brief cell24
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float cell24;
+};
+
+union CanBmsTsaccellboard6voltageGroupPayload {
+    struct CanBmsTsaccellboard6voltageGroupMux0 mux_0;
+    struct CanBmsTsaccellboard6voltageGroupMux1 mux_1;
+    struct CanBmsTsaccellboard6voltageGroupMux2 mux_2;
+    struct CanBmsTsaccellboard6voltageGroupMux3 mux_3;
+};
+
+struct CanBmsTsaccellboard6voltage {
+    uint8_t group;
+    union CanBmsTsaccellboard6voltageGroupPayload group_payload;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Multiplexed message: TsacCellboard6Temperature
+ *
+ * Multiplexer: 'group'
+ * All values as received from the CAN bus.
+ */
+
+struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux0 {
+
+    /*!
+ * \brief cell1
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell1;
+
+    /*!
+ * \brief cell2
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell2;
+
+    /*!
+ * \brief cell3
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell3;
+
+    /*!
+ * \brief cell4
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell4;
+
+    /*!
+ * \brief cell5
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell5;
+};
+
+struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux1 {
+
+    /*!
+ * \brief cell6
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell6;
+
+    /*!
+ * \brief cell7
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell7;
+
+    /*!
+ * \brief cell8
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell8;
+
+    /*!
+ * \brief cell9
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell9;
+
+    /*!
+ * \brief cell10
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell10;
+};
+
+struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux2 {
+
+    /*!
+ * \brief cell11
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell11;
+
+    /*!
+ * \brief cell12
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell12;
+
+    /*!
+ * \brief cell13
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell13;
+
+    /*!
+ * \brief cell14
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell14;
+
+    /*!
+ * \brief cell15
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell15;
+};
+
+struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux3 {
+
+    /*!
+ * \brief cell16
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell16;
+
+    /*!
+ * \brief cell17
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell17;
+
+    /*!
+ * \brief cell18
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell18;
+
+    /*!
+ * \brief cell19
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell19;
+
+    /*!
+ * \brief cell20
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell20;
+};
+
+struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux4 {
+
+    /*!
+ * \brief cell21
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell21;
+
+    /*!
+ * \brief cell22
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell22;
+
+    /*!
+ * \brief cell23
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell23;
+
+    /*!
+ * \brief cell24
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell24;
+
+    /*!
+ * \brief cell25
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell25;
+};
+
+struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux5 {
+
+    /*!
+ * \brief cell26
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell26;
+
+    /*!
+ * \brief cell27
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell27;
+
+    /*!
+ * \brief cell28
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell28;
+
+    /*!
+ * \brief cell29
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell29;
+
+    /*!
+ * \brief cell30
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell30;
+};
+
+struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux6 {
+
+    /*!
+ * \brief cell31
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell31;
+
+    /*!
+ * \brief cell32
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell32;
+
+    /*!
+ * \brief cell33
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell33;
+
+    /*!
+ * \brief cell34
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell34;
+
+    /*!
+ * \brief cell35
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell35;
+};
+
+struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux7 {
+
+    /*!
+ * \brief cell36
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell36;
+
+    /*!
+ * \brief cell37
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell37;
+
+    /*!
+ * \brief cell38
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell38;
+
+    /*!
+ * \brief cell39
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell39;
+
+    /*!
+ * \brief cell40
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell40;
+};
+
+struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux8 {
+
+    /*!
+ * \brief cell41
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell41;
+
+    /*!
+ * \brief cell42
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell42;
+
+    /*!
+ * \brief cell43
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell43;
+
+    /*!
+ * \brief cell44
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell44;
+
+    /*!
+ * \brief cell45
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell45;
+};
+
+struct CAN_PACKING CanBmsTsaccellboard6temperatureGroupMux9 {
+
+    /*!
+ * \brief cell46
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell46;
+
+    /*!
+ * \brief cell47
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell47;
+
+    /*!
+ * \brief cell48
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float cell48;
+};
+
+union CanBmsTsaccellboard6temperatureGroupPayload {
+    struct CanBmsTsaccellboard6temperatureGroupMux0 mux_0;
+    struct CanBmsTsaccellboard6temperatureGroupMux1 mux_1;
+    struct CanBmsTsaccellboard6temperatureGroupMux2 mux_2;
+    struct CanBmsTsaccellboard6temperatureGroupMux3 mux_3;
+    struct CanBmsTsaccellboard6temperatureGroupMux4 mux_4;
+    struct CanBmsTsaccellboard6temperatureGroupMux5 mux_5;
+    struct CanBmsTsaccellboard6temperatureGroupMux6 mux_6;
+    struct CanBmsTsaccellboard6temperatureGroupMux7 mux_7;
+    struct CanBmsTsaccellboard6temperatureGroupMux8 mux_8;
+    struct CanBmsTsaccellboard6temperatureGroupMux9 mux_9;
+};
+
+struct CanBmsTsaccellboard6temperature {
+    uint8_t group;
+    union CanBmsTsaccellboard6temperatureGroupPayload group_payload;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Multiplexed message: IvtMessageCommand
+ *
+ * \details Function commands, SET and GET commands. A command-ID-byte is included for identification.
+ *
+ * Multiplexer: 'mux_id'
+ * All values as received from the CAN bus.
+ */
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux16 {
+
+    /*!
+ * \brief set_can_id_message_result_i_can_id
  *
  * \details None [U]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint64_t mainboardtx;
+    uint16_t set_can_id_message_result_i_can_id;
+
+    /*!
+ * \brief set_can_id_message_result_i_serial_number
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint32_t set_can_id_message_result_i_serial_number;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux17 {
+
+    /*!
+ * \brief set_can_id_message_result_u1_can_id
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t set_can_id_message_result_u1_can_id;
+
+    /*!
+ * \brief set_can_id_message_result_u1_serial_number
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint32_t set_can_id_message_result_u1_serial_number;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux18 {
+
+    /*!
+ * \brief set_can_id_message_result_u2_can_id
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t set_can_id_message_result_u2_can_id;
+
+    /*!
+ * \brief set_can_id_message_result_u2_serial_number
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint32_t set_can_id_message_result_u2_serial_number;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux19 {
+
+    /*!
+ * \brief set_can_id_message_result_u3_can_id
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t set_can_id_message_result_u3_can_id;
+
+    /*!
+ * \brief set_can_id_message_result_u3_serial_number
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint32_t set_can_id_message_result_u3_serial_number;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux20 {
+
+    /*!
+ * \brief set_can_id_message_result_t_can_id
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t set_can_id_message_result_t_can_id;
+
+    /*!
+ * \brief set_can_id_message_result_t_serial_number
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint32_t set_can_id_message_result_t_serial_number;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux21 {
+
+    /*!
+ * \brief set_can_id_message_result_w_can_id
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t set_can_id_message_result_w_can_id;
+
+    /*!
+ * \brief set_can_id_message_result_w_serial_number
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint32_t set_can_id_message_result_w_serial_number;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux22 {
+
+    /*!
+ * \brief set_can_id_message_result_as_can_id
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t set_can_id_message_result_as_can_id;
+
+    /*!
+ * \brief set_can_id_message_result_as_serial_number
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint32_t set_can_id_message_result_as_serial_number;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux23 {
+
+    /*!
+ * \brief set_can_id_message_result_wh_can_id
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t set_can_id_message_result_wh_can_id;
+
+    /*!
+ * \brief set_can_id_message_result_wh_serial_number
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint32_t set_can_id_message_result_wh_serial_number;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux29 {
+
+    /*!
+ * \brief set_can_id_message_command_can_id
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t set_can_id_message_command_can_id;
+
+    /*!
+ * \brief set_can_id_message_command_serial_number
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint32_t set_can_id_message_command_serial_number;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux31 {
+
+    /*!
+ * \brief set_can_id_message_response_can_id
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t set_can_id_message_response_can_id;
+
+    /*!
+ * \brief set_can_id_message_response_serial_number
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint32_t set_can_id_message_response_serial_number;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux32 {
+
+    /*!
+ * \brief config_message_result_i_trigger_mode
+ *
+ * \details None [enum]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtTriggerMode config_message_result_i_trigger_mode;
+
+    /*!
+ * \brief config_message_result_i_reserved
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t config_message_result_i_reserved;
+
+    /*!
+ * \brief config_message_result_i_report_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t config_message_result_i_report_error;
+
+    /*!
+ * \brief config_message_result_i_endianness
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtEndianness config_message_result_i_endianness;
+
+    /*!
+ * \brief config_message_result_i_sign
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtSign config_message_result_i_sign;
+
+    /*!
+ * \brief config_message_result_i_cycle_time
+ *
+ * \details None [ms]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t config_message_result_i_cycle_time;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux33 {
+
+    /*!
+ * \brief config_message_result_u1_trigger_mode
+ *
+ * \details None [enum]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtTriggerMode config_message_result_u1_trigger_mode;
+
+    /*!
+ * \brief config_message_result_u1_reserved
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t config_message_result_u1_reserved;
+
+    /*!
+ * \brief config_message_result_u1_report_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t config_message_result_u1_report_error;
+
+    /*!
+ * \brief config_message_result_u1_endianness
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtEndianness config_message_result_u1_endianness;
+
+    /*!
+ * \brief config_message_result_u1_sign
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtSign config_message_result_u1_sign;
+
+    /*!
+ * \brief config_message_result_u1_cycle_time
+ *
+ * \details None [ms]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t config_message_result_u1_cycle_time;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux34 {
+
+    /*!
+ * \brief config_message_result_u2_trigger_mode
+ *
+ * \details None [enum]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtTriggerMode config_message_result_u2_trigger_mode;
+
+    /*!
+ * \brief config_message_result_u2_reserved
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t config_message_result_u2_reserved;
+
+    /*!
+ * \brief config_message_result_u2_report_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t config_message_result_u2_report_error;
+
+    /*!
+ * \brief config_message_result_u2_endianness
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtEndianness config_message_result_u2_endianness;
+
+    /*!
+ * \brief config_message_result_u2_sign
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtSign config_message_result_u2_sign;
+
+    /*!
+ * \brief config_message_result_u2_cycle_time
+ *
+ * \details None [ms]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t config_message_result_u2_cycle_time;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux35 {
+
+    /*!
+ * \brief config_message_result_u3_trigger_mode
+ *
+ * \details None [enum]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtTriggerMode config_message_result_u3_trigger_mode;
+
+    /*!
+ * \brief config_message_result_u3_reserved
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t config_message_result_u3_reserved;
+
+    /*!
+ * \brief config_message_result_u3_report_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t config_message_result_u3_report_error;
+
+    /*!
+ * \brief config_message_result_u3_endianness
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtEndianness config_message_result_u3_endianness;
+
+    /*!
+ * \brief config_message_result_u3_sign
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtSign config_message_result_u3_sign;
+
+    /*!
+ * \brief config_message_result_u3_cycle_time
+ *
+ * \details None [ms]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t config_message_result_u3_cycle_time;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux36 {
+
+    /*!
+ * \brief config_message_result_t_trigger_mode
+ *
+ * \details None [enum]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtTriggerMode config_message_result_t_trigger_mode;
+
+    /*!
+ * \brief config_message_result_t_reserved
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t config_message_result_t_reserved;
+
+    /*!
+ * \brief config_message_result_t_report_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t config_message_result_t_report_error;
+
+    /*!
+ * \brief config_message_result_t_endianness
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtEndianness config_message_result_t_endianness;
+
+    /*!
+ * \brief config_message_result_t_sign
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtSign config_message_result_t_sign;
+
+    /*!
+ * \brief config_message_result_t_cycle_time
+ *
+ * \details None [ms]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t config_message_result_t_cycle_time;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux37 {
+
+    /*!
+ * \brief config_message_result_w_trigger_mode
+ *
+ * \details None [enum]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtTriggerMode config_message_result_w_trigger_mode;
+
+    /*!
+ * \brief config_message_result_w_reserved
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t config_message_result_w_reserved;
+
+    /*!
+ * \brief config_message_result_w_report_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t config_message_result_w_report_error;
+
+    /*!
+ * \brief config_message_result_w_endianness
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtEndianness config_message_result_w_endianness;
+
+    /*!
+ * \brief config_message_result_w_sign
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtSign config_message_result_w_sign;
+
+    /*!
+ * \brief config_message_result_w_cycle_time
+ *
+ * \details None [ms]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t config_message_result_w_cycle_time;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux38 {
+
+    /*!
+ * \brief config_message_result_as_trigger_mode
+ *
+ * \details None [enum]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtTriggerMode config_message_result_as_trigger_mode;
+
+    /*!
+ * \brief config_message_result_as_reserved
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t config_message_result_as_reserved;
+
+    /*!
+ * \brief config_message_result_as_report_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t config_message_result_as_report_error;
+
+    /*!
+ * \brief config_message_result_as_endianness
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtEndianness config_message_result_as_endianness;
+
+    /*!
+ * \brief config_message_result_as_sign
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtSign config_message_result_as_sign;
+
+    /*!
+ * \brief config_message_result_as_cycle_time
+ *
+ * \details None [ms]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t config_message_result_as_cycle_time;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux39 {
+
+    /*!
+ * \brief config_message_result_wh_trigger_mode
+ *
+ * \details None [enum]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtTriggerMode config_message_result_wh_trigger_mode;
+
+    /*!
+ * \brief config_message_result_wh_reserved
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t config_message_result_wh_reserved;
+
+    /*!
+ * \brief config_message_result_wh_report_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t config_message_result_wh_report_error;
+
+    /*!
+ * \brief config_message_result_wh_endianness
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtEndianness config_message_result_wh_endianness;
+
+    /*!
+ * \brief config_message_result_wh_sign
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtSign config_message_result_wh_sign;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux48 {
+
+    /*!
+ * \brief reset_item
+ *
+ * \details None [enum]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtResetItem reset_item;
+
+    /*!
+ * \brief reset_byte
+ *
+ * \details None [enum]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t reset_byte;
+
+    /*!
+ * \brief reset_serial_number
+ *
+ * \details None [enum]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint32_t reset_serial_number;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux49 {
+
+    /*!
+ * \brief trigger
+ *
+ * \details None [enum]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t trigger;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux51 {
+
+    /*!
+ * \brief over_current_test_duration
+ *
+ * \details None [ms]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t over_current_test_duration;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux52 {
+
+    /*!
+ * \brief set_mode_actual
+ *
+ * \details None [enum]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtOperationMode set_mode_actual;
+
+    /*!
+ * \brief set_mode_operation
+ *
+ * \details None [enum]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtOperationMode set_mode_operation;
+
+    /*!
+ * \brief set_mode_access_level_code
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t set_mode_access_level_code;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux53 {
+
+    /*!
+ * \brief over_current_threshold_positive_set
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    int16_t over_current_threshold_positive_set;
+
+    /*!
+ * \brief over_current_threshold_positive_reset
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    int16_t over_current_threshold_positive_reset;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux54 {
+
+    /*!
+ * \brief over_current_threshold_negative_set
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    int16_t over_current_threshold_negative_set;
+
+    /*!
+ * \brief over_current_threshold_negative_reset
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    int16_t over_current_threshold_negative_reset;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux58 {
+
+    /*!
+ * \brief restart_bitrate
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t restart_bitrate;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux64 {
+
+    /*!
+ * \brief measurement_error_item
+ *
+ * \details None [enum]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t measurement_error_item;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux65 {
+
+    /*!
+ * \brief system_error_item
+ *
+ * \details None [enum]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t system_error_item;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux66 {
+
+    /*!
+ * \brief overall_log_data_error_item
+ *
+ * \details None [enum]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtLogData overall_log_data_error_item;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux67 {
+
+    /*!
+ * \brief logdata_error_item
+ *
+ * \details None [enum]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsIvtLogData logdata_error_item;
+};
+
+struct CAN_PACKING CanBmsIvtmessagecommandMuxIdMux80 {
+
+    /*!
+ * \brief can_id_serial_number
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint32_t can_id_serial_number;
+};
+
+union CanBmsIvtmessagecommandMuxIdPayload {
+    struct CanBmsIvtmessagecommandMuxIdMux16 mux_16;
+    struct CanBmsIvtmessagecommandMuxIdMux17 mux_17;
+    struct CanBmsIvtmessagecommandMuxIdMux18 mux_18;
+    struct CanBmsIvtmessagecommandMuxIdMux19 mux_19;
+    struct CanBmsIvtmessagecommandMuxIdMux20 mux_20;
+    struct CanBmsIvtmessagecommandMuxIdMux21 mux_21;
+    struct CanBmsIvtmessagecommandMuxIdMux22 mux_22;
+    struct CanBmsIvtmessagecommandMuxIdMux23 mux_23;
+    struct CanBmsIvtmessagecommandMuxIdMux29 mux_29;
+    struct CanBmsIvtmessagecommandMuxIdMux31 mux_31;
+    struct CanBmsIvtmessagecommandMuxIdMux32 mux_32;
+    struct CanBmsIvtmessagecommandMuxIdMux33 mux_33;
+    struct CanBmsIvtmessagecommandMuxIdMux34 mux_34;
+    struct CanBmsIvtmessagecommandMuxIdMux35 mux_35;
+    struct CanBmsIvtmessagecommandMuxIdMux36 mux_36;
+    struct CanBmsIvtmessagecommandMuxIdMux37 mux_37;
+    struct CanBmsIvtmessagecommandMuxIdMux38 mux_38;
+    struct CanBmsIvtmessagecommandMuxIdMux39 mux_39;
+    struct CanBmsIvtmessagecommandMuxIdMux48 mux_48;
+    struct CanBmsIvtmessagecommandMuxIdMux49 mux_49;
+    struct CanBmsIvtmessagecommandMuxIdMux51 mux_51;
+    struct CanBmsIvtmessagecommandMuxIdMux52 mux_52;
+    struct CanBmsIvtmessagecommandMuxIdMux53 mux_53;
+    struct CanBmsIvtmessagecommandMuxIdMux54 mux_54;
+    struct CanBmsIvtmessagecommandMuxIdMux58 mux_58;
+    struct CanBmsIvtmessagecommandMuxIdMux64 mux_64;
+    struct CanBmsIvtmessagecommandMuxIdMux65 mux_65;
+    struct CanBmsIvtmessagecommandMuxIdMux66 mux_66;
+    struct CanBmsIvtmessagecommandMuxIdMux67 mux_67;
+    struct CanBmsIvtmessagecommandMuxIdMux80 mux_80;
+};
+
+struct CanBmsIvtmessagecommand {
+    uint8_t mux_id;
+    union CanBmsIvtmessagecommandMuxIdPayload mux_id_payload;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
 };
+
+/*!
+ * \brief Multiplexed message: IvtMessageResponse
+ *
+ * \details Response to SET and GET command messages. A response-ID-byte is included for identification.
+ *
+ * Multiplexer: 'mux_id'
+ * All values as received from the CAN bus.
+ */
+
+struct CAN_PACKING CanBmsIvtmessageresponseMuxIdMux128 {
+
+    /*!
+ * \brief dummy
+ *
+ * \details TODO: Add missing mux signals!!!  [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t dummy;
+};
+
+union CanBmsIvtmessageresponseMuxIdPayload {
+    struct CanBmsIvtmessageresponseMuxIdMux128 mux_128;
+};
+
+struct CanBmsIvtmessageresponse {
+    uint8_t mux_id;
+    union CanBmsIvtmessageresponseMuxIdPayload mux_id_payload;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*! @} */
+
+/*! \defgroup CAN_NonMultiplexed_Structs Message Signal Structs
+ *  \brief Structures for regular (non-multiplexed) CAN messages.
+ *  @{ */
 
 /*!
  * \brief Signals in CAN message: TsacCellboard1Version
@@ -6292,22 +5957,22 @@ struct CAN_PACKING CanBmsTsaccellboard1version {
 struct CAN_PACKING CanBmsTsaccellboard1versioninfo {
 
     /*!
- * \brief buildTime
+ * \brief build_time
  *
  * \details None [s]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t buildtime;
+    uint32_t build_time;
 
     /*!
- * \brief commitHash
+ * \brief commit_hash
  *
  * \details None [U]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t commithash;
+    uint32_t commit_hash;
 
     /*!
  * \brief dirty
@@ -6316,7 +5981,7 @@ struct CAN_PACKING CanBmsTsaccellboard1versioninfo {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dirty;
+    bool dirty;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -6368,22 +6033,22 @@ struct CAN_PACKING CanBmsTsaccellboard1libcanversion {
 struct CAN_PACKING CanBmsTsaccellboard1libcanversioninfo {
 
     /*!
- * \brief generationTime
+ * \brief generation_time
  *
  * \details None [s]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t generationtime;
+    uint32_t generation_time;
 
     /*!
- * \brief commitHash
+ * \brief commit_hash
  *
  * \details None [U]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t commithash;
+    uint32_t commit_hash;
 
     /*!
  * \brief dirty
@@ -6392,7 +6057,7 @@ struct CAN_PACKING CanBmsTsaccellboard1libcanversioninfo {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dirty;
+    bool dirty;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -6406,49 +6071,49 @@ struct CAN_PACKING CanBmsTsaccellboard1libcanversioninfo {
 struct CAN_PACKING CanBmsTsaccellboard1balancingtemperature {
 
     /*!
- * \brief dischargeResistor1
+ * \brief discharge_resistor1
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor1;
+    float discharge_resistor1;
 
     /*!
- * \brief dischargeResistor2
+ * \brief discharge_resistor2
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor2;
+    float discharge_resistor2;
 
     /*!
- * \brief dischargeResistor3
+ * \brief discharge_resistor3
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor3;
+    float discharge_resistor3;
 
     /*!
- * \brief dischargeResistor4
+ * \brief discharge_resistor4
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor4;
+    float discharge_resistor4;
 
     /*!
- * \brief dischargeResistor5
+ * \brief discharge_resistor5
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor5;
+    float discharge_resistor5;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -6468,7 +6133,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell1 : 1;
+    bool cell1 : 1;
 
     /*!
  * \brief cell2
@@ -6477,7 +6142,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell2 : 1;
+    bool cell2 : 1;
 
     /*!
  * \brief cell3
@@ -6486,7 +6151,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell3 : 1;
+    bool cell3 : 1;
 
     /*!
  * \brief cell4
@@ -6495,7 +6160,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell4 : 1;
+    bool cell4 : 1;
 
     /*!
  * \brief cell5
@@ -6504,7 +6169,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell5 : 1;
+    bool cell5 : 1;
 
     /*!
  * \brief cell6
@@ -6513,7 +6178,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell6 : 1;
+    bool cell6 : 1;
 
     /*!
  * \brief cell7
@@ -6522,7 +6187,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell7 : 1;
+    bool cell7 : 1;
 
     /*!
  * \brief cell8
@@ -6531,7 +6196,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell8 : 1;
+    bool cell8 : 1;
 
     /*!
  * \brief cell9
@@ -6540,7 +6205,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell9 : 1;
+    bool cell9 : 1;
 
     /*!
  * \brief cell10
@@ -6549,7 +6214,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell10 : 1;
+    bool cell10 : 1;
 
     /*!
  * \brief cell11
@@ -6558,7 +6223,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell11 : 1;
+    bool cell11 : 1;
 
     /*!
  * \brief cell12
@@ -6567,7 +6232,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell12 : 1;
+    bool cell12 : 1;
 
     /*!
  * \brief cell13
@@ -6576,7 +6241,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell13 : 1;
+    bool cell13 : 1;
 
     /*!
  * \brief cell14
@@ -6585,7 +6250,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell14 : 1;
+    bool cell14 : 1;
 
     /*!
  * \brief cell15
@@ -6594,7 +6259,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell15 : 1;
+    bool cell15 : 1;
 
     /*!
  * \brief cell16
@@ -6603,7 +6268,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell16 : 1;
+    bool cell16 : 1;
 
     /*!
  * \brief cell17
@@ -6612,7 +6277,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell17 : 1;
+    bool cell17 : 1;
 
     /*!
  * \brief cell18
@@ -6621,7 +6286,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell18 : 1;
+    bool cell18 : 1;
 
     /*!
  * \brief cell19
@@ -6630,7 +6295,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell19 : 1;
+    bool cell19 : 1;
 
     /*!
  * \brief cell20
@@ -6639,7 +6304,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell20 : 1;
+    bool cell20 : 1;
 
     /*!
  * \brief cell21
@@ -6648,7 +6313,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell21 : 1;
+    bool cell21 : 1;
 
     /*!
  * \brief cell22
@@ -6657,7 +6322,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell22 : 1;
+    bool cell22 : 1;
 
     /*!
  * \brief cell23
@@ -6666,7 +6331,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell23 : 1;
+    bool cell23 : 1;
 
     /*!
  * \brief cell24
@@ -6675,7 +6340,7 @@ struct CAN_PACKING CanBmsTsaccellboard1balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell24 : 1;
+    bool cell24 : 1;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -6695,70 +6360,70 @@ struct CAN_PACKING CanBmsTsaccellboard1error {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t post : 1;
+    bool post : 1;
 
     /*!
- * \brief cellUndervoltage
+ * \brief cell_undervoltage
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellundervoltage : 1;
+    bool cell_undervoltage : 1;
 
     /*!
- * \brief cellOvervoltage
+ * \brief cell_overvoltage
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellovervoltage : 1;
+    bool cell_overvoltage : 1;
 
     /*!
- * \brief cellUndertemperature
+ * \brief cell_undertemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellundertemperature : 1;
+    bool cell_undertemperature : 1;
 
     /*!
- * \brief cellOvertemperature
+ * \brief cell_overtemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellovertemperature : 1;
+    bool cell_overtemperature : 1;
 
     /*!
- * \brief dischargeResistorUndertemperature
+ * \brief discharge_resistor_undertemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dischargeresistorundertemperature : 1;
+    bool discharge_resistor_undertemperature : 1;
 
     /*!
- * \brief dischargeResistorOvertemperature
+ * \brief discharge_resistor_overtemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dischargeresistorovertemperature : 1;
+    bool discharge_resistor_overtemperature : 1;
 
     /*!
- * \brief canCommunication
+ * \brief can_communication
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cancommunication : 1;
+    bool can_communication : 1;
 
     /*!
  * \brief flash
@@ -6767,133 +6432,133 @@ struct CAN_PACKING CanBmsTsaccellboard1error {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t flash : 1;
+    bool flash : 1;
 
     /*!
- * \brief bmsMonitorCommunication
+ * \brief bms_monitor_communication
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t bmsmonitorcommunication : 1;
+    bool bms_monitor_communication : 1;
 
     /*!
- * \brief openWire1
+ * \brief open_wire1
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire1 : 1;
+    bool open_wire1 : 1;
 
     /*!
- * \brief openWire2
+ * \brief open_wire2
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire2 : 1;
+    bool open_wire2 : 1;
 
     /*!
- * \brief openWire3
+ * \brief open_wire3
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire3 : 1;
+    bool open_wire3 : 1;
 
     /*!
- * \brief openWire4
+ * \brief open_wire4
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire4 : 1;
+    bool open_wire4 : 1;
 
     /*!
- * \brief openWire5
+ * \brief open_wire5
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire5 : 1;
+    bool open_wire5 : 1;
 
     /*!
- * \brief openWire6
+ * \brief open_wire6
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire6 : 1;
+    bool open_wire6 : 1;
 
     /*!
- * \brief openWire7
+ * \brief open_wire7
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire7 : 1;
+    bool open_wire7 : 1;
 
     /*!
- * \brief openWire8
+ * \brief open_wire8
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire8 : 1;
+    bool open_wire8 : 1;
 
     /*!
- * \brief openWire9
+ * \brief open_wire9
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire9 : 1;
+    bool open_wire9 : 1;
 
     /*!
- * \brief openWire10
+ * \brief open_wire10
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire10 : 1;
+    bool open_wire10 : 1;
 
     /*!
- * \brief openWire11
+ * \brief open_wire11
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire11 : 1;
+    bool open_wire11 : 1;
 
     /*!
- * \brief openWire12
+ * \brief open_wire12
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire12 : 1;
+    bool open_wire12 : 1;
 
     /*!
- * \brief openWire13
+ * \brief open_wire13
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire13 : 1;
+    bool open_wire13 : 1;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -6913,7 +6578,7 @@ struct CAN_PACKING CanBmsTsaccellboard1fsm {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t status;
+    enum CanBmsTsacCellboardStatus status;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -7005,804 +6670,6 @@ struct CAN_PACKING CanBmsTsaccellboard1voltageinfo {
 };
 
 /*!
- * \brief Signals in CAN message: TsacCellboard6Flash
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsaccellboard6flash {
-
-    /*!
- * \brief mainboardTx
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint64_t mainboardtx;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacCellboard6Version
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsaccellboard6version {
-
-    /*!
- * \brief major
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t major;
-
-    /*!
- * \brief minor
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t minor;
-
-    /*!
- * \brief patch
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t patch;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacCellboard6VersionInfo
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsaccellboard6versioninfo {
-
-    /*!
- * \brief buildTime
- *
- * \details None [s]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint32_t buildtime;
-
-    /*!
- * \brief commitHash
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint32_t commithash;
-
-    /*!
- * \brief dirty
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t dirty;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacCellboard6LibcanVersion
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsaccellboard6libcanversion {
-
-    /*!
- * \brief major
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t major;
-
-    /*!
- * \brief minor
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t minor;
-
-    /*!
- * \brief patch
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint16_t patch;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacCellboard6LibcanVersionInfo
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsaccellboard6libcanversioninfo {
-
-    /*!
- * \brief generationTime
- *
- * \details None [s]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint32_t generationtime;
-
-    /*!
- * \brief commitHash
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint32_t commithash;
-
-    /*!
- * \brief dirty
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t dirty;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacCellboard6BalancingTemperature
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsaccellboard6balancingtemperature {
-
-    /*!
- * \brief dischargeResistor1
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float dischargeresistor1;
-
-    /*!
- * \brief dischargeResistor2
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float dischargeresistor2;
-
-    /*!
- * \brief dischargeResistor3
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float dischargeresistor3;
-
-    /*!
- * \brief dischargeResistor4
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float dischargeresistor4;
-
-    /*!
- * \brief dischargeResistor5
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float dischargeresistor5;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacCellboard6Balancing
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsaccellboard6balancing {
-
-    /*!
- * \brief cell1
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell1 : 1;
-
-    /*!
- * \brief cell2
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell2 : 1;
-
-    /*!
- * \brief cell3
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell3 : 1;
-
-    /*!
- * \brief cell4
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell4 : 1;
-
-    /*!
- * \brief cell5
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell5 : 1;
-
-    /*!
- * \brief cell6
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell6 : 1;
-
-    /*!
- * \brief cell7
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell7 : 1;
-
-    /*!
- * \brief cell8
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell8 : 1;
-
-    /*!
- * \brief cell9
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell9 : 1;
-
-    /*!
- * \brief cell10
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell10 : 1;
-
-    /*!
- * \brief cell11
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell11 : 1;
-
-    /*!
- * \brief cell12
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell12 : 1;
-
-    /*!
- * \brief cell13
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell13 : 1;
-
-    /*!
- * \brief cell14
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell14 : 1;
-
-    /*!
- * \brief cell15
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell15 : 1;
-
-    /*!
- * \brief cell16
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell16 : 1;
-
-    /*!
- * \brief cell17
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell17 : 1;
-
-    /*!
- * \brief cell18
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell18 : 1;
-
-    /*!
- * \brief cell19
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell19 : 1;
-
-    /*!
- * \brief cell20
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell20 : 1;
-
-    /*!
- * \brief cell21
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell21 : 1;
-
-    /*!
- * \brief cell22
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell22 : 1;
-
-    /*!
- * \brief cell23
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell23 : 1;
-
-    /*!
- * \brief cell24
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cell24 : 1;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacCellboard6Error
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsaccellboard6error {
-
-    /*!
- * \brief post
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t post : 1;
-
-    /*!
- * \brief cellUndervoltage
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cellundervoltage : 1;
-
-    /*!
- * \brief cellOvervoltage
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cellovervoltage : 1;
-
-    /*!
- * \brief cellUndertemperature
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cellundertemperature : 1;
-
-    /*!
- * \brief cellOvertemperature
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cellovertemperature : 1;
-
-    /*!
- * \brief dischargeResistorUndertemperature
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t dischargeresistorundertemperature : 1;
-
-    /*!
- * \brief dischargeResistorOvertemperature
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t dischargeresistorovertemperature : 1;
-
-    /*!
- * \brief canCommunication
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t cancommunication : 1;
-
-    /*!
- * \brief flash
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t flash : 1;
-
-    /*!
- * \brief bmsMonitorCommunication
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t bmsmonitorcommunication : 1;
-
-    /*!
- * \brief openWire1
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t openwire1 : 1;
-
-    /*!
- * \brief openWire2
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t openwire2 : 1;
-
-    /*!
- * \brief openWire3
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t openwire3 : 1;
-
-    /*!
- * \brief openWire4
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t openwire4 : 1;
-
-    /*!
- * \brief openWire5
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t openwire5 : 1;
-
-    /*!
- * \brief openWire6
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t openwire6 : 1;
-
-    /*!
- * \brief openWire7
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t openwire7 : 1;
-
-    /*!
- * \brief openWire8
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t openwire8 : 1;
-
-    /*!
- * \brief openWire9
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t openwire9 : 1;
-
-    /*!
- * \brief openWire10
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t openwire10 : 1;
-
-    /*!
- * \brief openWire11
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t openwire11 : 1;
-
-    /*!
- * \brief openWire12
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t openwire12 : 1;
-
-    /*!
- * \brief openWire13
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t openwire13 : 1;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacCellboard6Fsm
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsaccellboard6fsm {
-
-    /*!
- * \brief status
- *
- * \details None [enum]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t status;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacCellboard6TemperatureInfo
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsaccellboard6temperatureinfo {
-
-    /*!
- * \brief min
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float min;
-
-    /*!
- * \brief max
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float max;
-
-    /*!
- * \brief average
- *
- * \details None [degC]
- *
- *  Scale: 0.1, Offset: -50.0
- */
-    float average;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacCellboard6VoltageInfo
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsaccellboard6voltageinfo {
-
-    /*!
- * \brief total
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 48.0
- */
-    float total;
-
-    /*!
- * \brief average
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float average;
-
-    /*!
- * \brief min
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float min;
-
-    /*!
- * \brief max
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float max;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacCellboard2Flash
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsaccellboard2flash {
-
-    /*!
- * \brief mainboardTx
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint64_t mainboardtx;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
  * \brief Signals in CAN message: TsacCellboard2Version
  *
  * All signal values are as on the CAN bus.
@@ -7848,22 +6715,22 @@ struct CAN_PACKING CanBmsTsaccellboard2version {
 struct CAN_PACKING CanBmsTsaccellboard2versioninfo {
 
     /*!
- * \brief buildTime
+ * \brief build_time
  *
  * \details None [s]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t buildtime;
+    uint32_t build_time;
 
     /*!
- * \brief commitHash
+ * \brief commit_hash
  *
  * \details None [U]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t commithash;
+    uint32_t commit_hash;
 
     /*!
  * \brief dirty
@@ -7872,7 +6739,7 @@ struct CAN_PACKING CanBmsTsaccellboard2versioninfo {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dirty;
+    bool dirty;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -7924,22 +6791,22 @@ struct CAN_PACKING CanBmsTsaccellboard2libcanversion {
 struct CAN_PACKING CanBmsTsaccellboard2libcanversioninfo {
 
     /*!
- * \brief generationTime
+ * \brief generation_time
  *
  * \details None [s]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t generationtime;
+    uint32_t generation_time;
 
     /*!
- * \brief commitHash
+ * \brief commit_hash
  *
  * \details None [U]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t commithash;
+    uint32_t commit_hash;
 
     /*!
  * \brief dirty
@@ -7948,7 +6815,7 @@ struct CAN_PACKING CanBmsTsaccellboard2libcanversioninfo {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dirty;
+    bool dirty;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -7962,49 +6829,49 @@ struct CAN_PACKING CanBmsTsaccellboard2libcanversioninfo {
 struct CAN_PACKING CanBmsTsaccellboard2balancingtemperature {
 
     /*!
- * \brief dischargeResistor1
+ * \brief discharge_resistor1
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor1;
+    float discharge_resistor1;
 
     /*!
- * \brief dischargeResistor2
+ * \brief discharge_resistor2
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor2;
+    float discharge_resistor2;
 
     /*!
- * \brief dischargeResistor3
+ * \brief discharge_resistor3
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor3;
+    float discharge_resistor3;
 
     /*!
- * \brief dischargeResistor4
+ * \brief discharge_resistor4
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor4;
+    float discharge_resistor4;
 
     /*!
- * \brief dischargeResistor5
+ * \brief discharge_resistor5
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor5;
+    float discharge_resistor5;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -8024,7 +6891,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell1 : 1;
+    bool cell1 : 1;
 
     /*!
  * \brief cell2
@@ -8033,7 +6900,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell2 : 1;
+    bool cell2 : 1;
 
     /*!
  * \brief cell3
@@ -8042,7 +6909,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell3 : 1;
+    bool cell3 : 1;
 
     /*!
  * \brief cell4
@@ -8051,7 +6918,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell4 : 1;
+    bool cell4 : 1;
 
     /*!
  * \brief cell5
@@ -8060,7 +6927,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell5 : 1;
+    bool cell5 : 1;
 
     /*!
  * \brief cell6
@@ -8069,7 +6936,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell6 : 1;
+    bool cell6 : 1;
 
     /*!
  * \brief cell7
@@ -8078,7 +6945,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell7 : 1;
+    bool cell7 : 1;
 
     /*!
  * \brief cell8
@@ -8087,7 +6954,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell8 : 1;
+    bool cell8 : 1;
 
     /*!
  * \brief cell9
@@ -8096,7 +6963,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell9 : 1;
+    bool cell9 : 1;
 
     /*!
  * \brief cell10
@@ -8105,7 +6972,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell10 : 1;
+    bool cell10 : 1;
 
     /*!
  * \brief cell11
@@ -8114,7 +6981,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell11 : 1;
+    bool cell11 : 1;
 
     /*!
  * \brief cell12
@@ -8123,7 +6990,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell12 : 1;
+    bool cell12 : 1;
 
     /*!
  * \brief cell13
@@ -8132,7 +6999,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell13 : 1;
+    bool cell13 : 1;
 
     /*!
  * \brief cell14
@@ -8141,7 +7008,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell14 : 1;
+    bool cell14 : 1;
 
     /*!
  * \brief cell15
@@ -8150,7 +7017,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell15 : 1;
+    bool cell15 : 1;
 
     /*!
  * \brief cell16
@@ -8159,7 +7026,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell16 : 1;
+    bool cell16 : 1;
 
     /*!
  * \brief cell17
@@ -8168,7 +7035,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell17 : 1;
+    bool cell17 : 1;
 
     /*!
  * \brief cell18
@@ -8177,7 +7044,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell18 : 1;
+    bool cell18 : 1;
 
     /*!
  * \brief cell19
@@ -8186,7 +7053,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell19 : 1;
+    bool cell19 : 1;
 
     /*!
  * \brief cell20
@@ -8195,7 +7062,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell20 : 1;
+    bool cell20 : 1;
 
     /*!
  * \brief cell21
@@ -8204,7 +7071,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell21 : 1;
+    bool cell21 : 1;
 
     /*!
  * \brief cell22
@@ -8213,7 +7080,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell22 : 1;
+    bool cell22 : 1;
 
     /*!
  * \brief cell23
@@ -8222,7 +7089,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell23 : 1;
+    bool cell23 : 1;
 
     /*!
  * \brief cell24
@@ -8231,7 +7098,7 @@ struct CAN_PACKING CanBmsTsaccellboard2balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell24 : 1;
+    bool cell24 : 1;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -8251,70 +7118,70 @@ struct CAN_PACKING CanBmsTsaccellboard2error {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t post : 1;
+    bool post : 1;
 
     /*!
- * \brief cellUndervoltage
+ * \brief cell_undervoltage
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellundervoltage : 1;
+    bool cell_undervoltage : 1;
 
     /*!
- * \brief cellOvervoltage
+ * \brief cell_overvoltage
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellovervoltage : 1;
+    bool cell_overvoltage : 1;
 
     /*!
- * \brief cellUndertemperature
+ * \brief cell_undertemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellundertemperature : 1;
+    bool cell_undertemperature : 1;
 
     /*!
- * \brief cellOvertemperature
+ * \brief cell_overtemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellovertemperature : 1;
+    bool cell_overtemperature : 1;
 
     /*!
- * \brief dischargeResistorUndertemperature
+ * \brief discharge_resistor_undertemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dischargeresistorundertemperature : 1;
+    bool discharge_resistor_undertemperature : 1;
 
     /*!
- * \brief dischargeResistorOvertemperature
+ * \brief discharge_resistor_overtemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dischargeresistorovertemperature : 1;
+    bool discharge_resistor_overtemperature : 1;
 
     /*!
- * \brief canCommunication
+ * \brief can_communication
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cancommunication : 1;
+    bool can_communication : 1;
 
     /*!
  * \brief flash
@@ -8323,133 +7190,133 @@ struct CAN_PACKING CanBmsTsaccellboard2error {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t flash : 1;
+    bool flash : 1;
 
     /*!
- * \brief bmsMonitorCommunication
+ * \brief bms_monitor_communication
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t bmsmonitorcommunication : 1;
+    bool bms_monitor_communication : 1;
 
     /*!
- * \brief openWire1
+ * \brief open_wire1
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire1 : 1;
+    bool open_wire1 : 1;
 
     /*!
- * \brief openWire2
+ * \brief open_wire2
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire2 : 1;
+    bool open_wire2 : 1;
 
     /*!
- * \brief openWire3
+ * \brief open_wire3
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire3 : 1;
+    bool open_wire3 : 1;
 
     /*!
- * \brief openWire4
+ * \brief open_wire4
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire4 : 1;
+    bool open_wire4 : 1;
 
     /*!
- * \brief openWire5
+ * \brief open_wire5
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire5 : 1;
+    bool open_wire5 : 1;
 
     /*!
- * \brief openWire6
+ * \brief open_wire6
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire6 : 1;
+    bool open_wire6 : 1;
 
     /*!
- * \brief openWire7
+ * \brief open_wire7
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire7 : 1;
+    bool open_wire7 : 1;
 
     /*!
- * \brief openWire8
+ * \brief open_wire8
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire8 : 1;
+    bool open_wire8 : 1;
 
     /*!
- * \brief openWire9
+ * \brief open_wire9
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire9 : 1;
+    bool open_wire9 : 1;
 
     /*!
- * \brief openWire10
+ * \brief open_wire10
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire10 : 1;
+    bool open_wire10 : 1;
 
     /*!
- * \brief openWire11
+ * \brief open_wire11
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire11 : 1;
+    bool open_wire11 : 1;
 
     /*!
- * \brief openWire12
+ * \brief open_wire12
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire12 : 1;
+    bool open_wire12 : 1;
 
     /*!
- * \brief openWire13
+ * \brief open_wire13
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire13 : 1;
+    bool open_wire13 : 1;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -8469,7 +7336,7 @@ struct CAN_PACKING CanBmsTsaccellboard2fsm {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t status;
+    enum CanBmsTsacCellboardStatus status;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -8561,26 +7428,6 @@ struct CAN_PACKING CanBmsTsaccellboard2voltageinfo {
 };
 
 /*!
- * \brief Signals in CAN message: TsacCellboard3Flash
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsaccellboard3flash {
-
-    /*!
- * \brief mainboardTx
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint64_t mainboardtx;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
  * \brief Signals in CAN message: TsacCellboard3Version
  *
  * All signal values are as on the CAN bus.
@@ -8626,22 +7473,22 @@ struct CAN_PACKING CanBmsTsaccellboard3version {
 struct CAN_PACKING CanBmsTsaccellboard3versioninfo {
 
     /*!
- * \brief buildTime
+ * \brief build_time
  *
  * \details None [s]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t buildtime;
+    uint32_t build_time;
 
     /*!
- * \brief commitHash
+ * \brief commit_hash
  *
  * \details None [U]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t commithash;
+    uint32_t commit_hash;
 
     /*!
  * \brief dirty
@@ -8650,7 +7497,7 @@ struct CAN_PACKING CanBmsTsaccellboard3versioninfo {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dirty;
+    bool dirty;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -8702,22 +7549,22 @@ struct CAN_PACKING CanBmsTsaccellboard3libcanversion {
 struct CAN_PACKING CanBmsTsaccellboard3libcanversioninfo {
 
     /*!
- * \brief generationTime
+ * \brief generation_time
  *
  * \details None [s]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t generationtime;
+    uint32_t generation_time;
 
     /*!
- * \brief commitHash
+ * \brief commit_hash
  *
  * \details None [U]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t commithash;
+    uint32_t commit_hash;
 
     /*!
  * \brief dirty
@@ -8726,7 +7573,7 @@ struct CAN_PACKING CanBmsTsaccellboard3libcanversioninfo {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dirty;
+    bool dirty;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -8740,49 +7587,49 @@ struct CAN_PACKING CanBmsTsaccellboard3libcanversioninfo {
 struct CAN_PACKING CanBmsTsaccellboard3balancingtemperature {
 
     /*!
- * \brief dischargeResistor1
+ * \brief discharge_resistor1
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor1;
+    float discharge_resistor1;
 
     /*!
- * \brief dischargeResistor2
+ * \brief discharge_resistor2
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor2;
+    float discharge_resistor2;
 
     /*!
- * \brief dischargeResistor3
+ * \brief discharge_resistor3
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor3;
+    float discharge_resistor3;
 
     /*!
- * \brief dischargeResistor4
+ * \brief discharge_resistor4
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor4;
+    float discharge_resistor4;
 
     /*!
- * \brief dischargeResistor5
+ * \brief discharge_resistor5
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor5;
+    float discharge_resistor5;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -8802,7 +7649,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell1 : 1;
+    bool cell1 : 1;
 
     /*!
  * \brief cell2
@@ -8811,7 +7658,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell2 : 1;
+    bool cell2 : 1;
 
     /*!
  * \brief cell3
@@ -8820,7 +7667,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell3 : 1;
+    bool cell3 : 1;
 
     /*!
  * \brief cell4
@@ -8829,7 +7676,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell4 : 1;
+    bool cell4 : 1;
 
     /*!
  * \brief cell5
@@ -8838,7 +7685,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell5 : 1;
+    bool cell5 : 1;
 
     /*!
  * \brief cell6
@@ -8847,7 +7694,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell6 : 1;
+    bool cell6 : 1;
 
     /*!
  * \brief cell7
@@ -8856,7 +7703,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell7 : 1;
+    bool cell7 : 1;
 
     /*!
  * \brief cell8
@@ -8865,7 +7712,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell8 : 1;
+    bool cell8 : 1;
 
     /*!
  * \brief cell9
@@ -8874,7 +7721,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell9 : 1;
+    bool cell9 : 1;
 
     /*!
  * \brief cell10
@@ -8883,7 +7730,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell10 : 1;
+    bool cell10 : 1;
 
     /*!
  * \brief cell11
@@ -8892,7 +7739,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell11 : 1;
+    bool cell11 : 1;
 
     /*!
  * \brief cell12
@@ -8901,7 +7748,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell12 : 1;
+    bool cell12 : 1;
 
     /*!
  * \brief cell13
@@ -8910,7 +7757,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell13 : 1;
+    bool cell13 : 1;
 
     /*!
  * \brief cell14
@@ -8919,7 +7766,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell14 : 1;
+    bool cell14 : 1;
 
     /*!
  * \brief cell15
@@ -8928,7 +7775,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell15 : 1;
+    bool cell15 : 1;
 
     /*!
  * \brief cell16
@@ -8937,7 +7784,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell16 : 1;
+    bool cell16 : 1;
 
     /*!
  * \brief cell17
@@ -8946,7 +7793,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell17 : 1;
+    bool cell17 : 1;
 
     /*!
  * \brief cell18
@@ -8955,7 +7802,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell18 : 1;
+    bool cell18 : 1;
 
     /*!
  * \brief cell19
@@ -8964,7 +7811,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell19 : 1;
+    bool cell19 : 1;
 
     /*!
  * \brief cell20
@@ -8973,7 +7820,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell20 : 1;
+    bool cell20 : 1;
 
     /*!
  * \brief cell21
@@ -8982,7 +7829,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell21 : 1;
+    bool cell21 : 1;
 
     /*!
  * \brief cell22
@@ -8991,7 +7838,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell22 : 1;
+    bool cell22 : 1;
 
     /*!
  * \brief cell23
@@ -9000,7 +7847,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell23 : 1;
+    bool cell23 : 1;
 
     /*!
  * \brief cell24
@@ -9009,7 +7856,7 @@ struct CAN_PACKING CanBmsTsaccellboard3balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell24 : 1;
+    bool cell24 : 1;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -9029,70 +7876,70 @@ struct CAN_PACKING CanBmsTsaccellboard3error {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t post : 1;
+    bool post : 1;
 
     /*!
- * \brief cellUndervoltage
+ * \brief cell_undervoltage
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellundervoltage : 1;
+    bool cell_undervoltage : 1;
 
     /*!
- * \brief cellOvervoltage
+ * \brief cell_overvoltage
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellovervoltage : 1;
+    bool cell_overvoltage : 1;
 
     /*!
- * \brief cellUndertemperature
+ * \brief cell_undertemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellundertemperature : 1;
+    bool cell_undertemperature : 1;
 
     /*!
- * \brief cellOvertemperature
+ * \brief cell_overtemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellovertemperature : 1;
+    bool cell_overtemperature : 1;
 
     /*!
- * \brief dischargeResistorUndertemperature
+ * \brief discharge_resistor_undertemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dischargeresistorundertemperature : 1;
+    bool discharge_resistor_undertemperature : 1;
 
     /*!
- * \brief dischargeResistorOvertemperature
+ * \brief discharge_resistor_overtemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dischargeresistorovertemperature : 1;
+    bool discharge_resistor_overtemperature : 1;
 
     /*!
- * \brief canCommunication
+ * \brief can_communication
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cancommunication : 1;
+    bool can_communication : 1;
 
     /*!
  * \brief flash
@@ -9101,133 +7948,133 @@ struct CAN_PACKING CanBmsTsaccellboard3error {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t flash : 1;
+    bool flash : 1;
 
     /*!
- * \brief bmsMonitorCommunication
+ * \brief bms_monitor_communication
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t bmsmonitorcommunication : 1;
+    bool bms_monitor_communication : 1;
 
     /*!
- * \brief openWire1
+ * \brief open_wire1
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire1 : 1;
+    bool open_wire1 : 1;
 
     /*!
- * \brief openWire2
+ * \brief open_wire2
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire2 : 1;
+    bool open_wire2 : 1;
 
     /*!
- * \brief openWire3
+ * \brief open_wire3
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire3 : 1;
+    bool open_wire3 : 1;
 
     /*!
- * \brief openWire4
+ * \brief open_wire4
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire4 : 1;
+    bool open_wire4 : 1;
 
     /*!
- * \brief openWire5
+ * \brief open_wire5
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire5 : 1;
+    bool open_wire5 : 1;
 
     /*!
- * \brief openWire6
+ * \brief open_wire6
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire6 : 1;
+    bool open_wire6 : 1;
 
     /*!
- * \brief openWire7
+ * \brief open_wire7
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire7 : 1;
+    bool open_wire7 : 1;
 
     /*!
- * \brief openWire8
+ * \brief open_wire8
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire8 : 1;
+    bool open_wire8 : 1;
 
     /*!
- * \brief openWire9
+ * \brief open_wire9
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire9 : 1;
+    bool open_wire9 : 1;
 
     /*!
- * \brief openWire10
+ * \brief open_wire10
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire10 : 1;
+    bool open_wire10 : 1;
 
     /*!
- * \brief openWire11
+ * \brief open_wire11
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire11 : 1;
+    bool open_wire11 : 1;
 
     /*!
- * \brief openWire12
+ * \brief open_wire12
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire12 : 1;
+    bool open_wire12 : 1;
 
     /*!
- * \brief openWire13
+ * \brief open_wire13
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire13 : 1;
+    bool open_wire13 : 1;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -9247,7 +8094,7 @@ struct CAN_PACKING CanBmsTsaccellboard3fsm {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t status;
+    enum CanBmsTsacCellboardStatus status;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -9339,656 +8186,6 @@ struct CAN_PACKING CanBmsTsaccellboard3voltageinfo {
 };
 
 /*!
- * \brief Signals in CAN message: IvtMessageDebug
- *
- * \details Message only for internal use.
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsIvtmessagedebug {
-
-    /*!
- * \brief dummy
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint64_t dummy;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: IvtMessageResultI
- *
- * \details Current.
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsIvtmessageresulti {
-
-    /*!
- * \brief muxId
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t muxid;
-
-    /*!
- * \brief messageCount
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t messagecount;
-
-    /*!
- * \brief ocs
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t ocs;
-
-    /*!
- * \brief channelError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t channelerror;
-
-    /*!
- * \brief measurementError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t measurementerror;
-
-    /*!
- * \brief systemError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t systemerror;
-
-    /*!
- * \brief current
- *
- * \details None [mA]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    int32_t current;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: IvtMessageResultU1
- *
- * \details Voltage 1.
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsIvtmessageresultu1 {
-
-    /*!
- * \brief muxId
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t muxid;
-
-    /*!
- * \brief messageCount
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t messagecount;
-
-    /*!
- * \brief ocs
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t ocs;
-
-    /*!
- * \brief channelError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t channelerror;
-
-    /*!
- * \brief measurementError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t measurementerror;
-
-    /*!
- * \brief systemError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t systemerror;
-
-    /*!
- * \brief voltage
- *
- * \details None [mV]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    int32_t voltage;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: IvtMessageResultU2
- *
- * \details Voltage 2.
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsIvtmessageresultu2 {
-
-    /*!
- * \brief muxId
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t muxid;
-
-    /*!
- * \brief messageCount
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t messagecount;
-
-    /*!
- * \brief ocs
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t ocs;
-
-    /*!
- * \brief channelError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t channelerror;
-
-    /*!
- * \brief measurementError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t measurementerror;
-
-    /*!
- * \brief systemError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t systemerror;
-
-    /*!
- * \brief voltage
- *
- * \details None [mV]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    int32_t voltage;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: IvtMessageResultU3
- *
- * \details Voltage 3.
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsIvtmessageresultu3 {
-
-    /*!
- * \brief muxId
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t muxid;
-
-    /*!
- * \brief messageCount
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t messagecount;
-
-    /*!
- * \brief ocs
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t ocs;
-
-    /*!
- * \brief channelError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t channelerror;
-
-    /*!
- * \brief measurementError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t measurementerror;
-
-    /*!
- * \brief systemError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t systemerror;
-
-    /*!
- * \brief voltage
- *
- * \details None [mV]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    int32_t voltage;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: IvtMessageResultT
- *
- * \details Temperature.
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsIvtmessageresultt {
-
-    /*!
- * \brief muxId
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t muxid;
-
-    /*!
- * \brief messageCount
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t messagecount;
-
-    /*!
- * \brief ocs
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t ocs;
-
-    /*!
- * \brief channelError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t channelerror;
-
-    /*!
- * \brief measurementError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t measurementerror;
-
-    /*!
- * \brief systemError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t systemerror;
-
-    /*!
- * \brief temperature
- *
- * \details None [degC]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    int32_t temperature;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: IvtMessageResultW
- *
- * \details Power (referring to current and voltage U1).
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsIvtmessageresultw {
-
-    /*!
- * \brief muxId
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t muxid;
-
-    /*!
- * \brief messageCount
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t messagecount;
-
-    /*!
- * \brief ocs
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t ocs;
-
-    /*!
- * \brief channelError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t channelerror;
-
-    /*!
- * \brief measurementError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t measurementerror;
-
-    /*!
- * \brief systemError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t systemerror;
-
-    /*!
- * \brief power
- *
- * \details None [W]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    int32_t power;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: IvtMessageResultAs
- *
- * \details Current counter.
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsIvtmessageresultas {
-
-    /*!
- * \brief muxId
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t muxid;
-
-    /*!
- * \brief messageCount
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t messagecount;
-
-    /*!
- * \brief ocs
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t ocs;
-
-    /*!
- * \brief channelError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t channelerror;
-
-    /*!
- * \brief measurementError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t measurementerror;
-
-    /*!
- * \brief systemError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t systemerror;
-
-    /*!
- * \brief electricCharge
- *
- * \details None [C]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    int32_t electriccharge;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: IvtMessageResultWh
- *
- * \details Energy counter (referring to current and voltage U1).
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsIvtmessageresultwh {
-
-    /*!
- * \brief muxId
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t muxid;
-
-    /*!
- * \brief messageCount
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t messagecount;
-
-    /*!
- * \brief ocs
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t ocs;
-
-    /*!
- * \brief channelError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t channelerror;
-
-    /*!
- * \brief measurementError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t measurementerror;
-
-    /*!
- * \brief systemError
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t systemerror;
-
-    /*!
- * \brief energy
- *
- * \details None [C]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    int32_t energy;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacCellboard4Flash
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsaccellboard4flash {
-
-    /*!
- * \brief mainboardTx
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint64_t mainboardtx;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
  * \brief Signals in CAN message: TsacCellboard4Version
  *
  * All signal values are as on the CAN bus.
@@ -10034,22 +8231,22 @@ struct CAN_PACKING CanBmsTsaccellboard4version {
 struct CAN_PACKING CanBmsTsaccellboard4versioninfo {
 
     /*!
- * \brief buildTime
+ * \brief build_time
  *
  * \details None [s]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t buildtime;
+    uint32_t build_time;
 
     /*!
- * \brief commitHash
+ * \brief commit_hash
  *
  * \details None [U]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t commithash;
+    uint32_t commit_hash;
 
     /*!
  * \brief dirty
@@ -10058,7 +8255,7 @@ struct CAN_PACKING CanBmsTsaccellboard4versioninfo {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dirty;
+    bool dirty;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -10110,22 +8307,22 @@ struct CAN_PACKING CanBmsTsaccellboard4libcanversion {
 struct CAN_PACKING CanBmsTsaccellboard4libcanversioninfo {
 
     /*!
- * \brief generationTime
+ * \brief generation_time
  *
  * \details None [s]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t generationtime;
+    uint32_t generation_time;
 
     /*!
- * \brief commitHash
+ * \brief commit_hash
  *
  * \details None [U]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t commithash;
+    uint32_t commit_hash;
 
     /*!
  * \brief dirty
@@ -10134,7 +8331,7 @@ struct CAN_PACKING CanBmsTsaccellboard4libcanversioninfo {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dirty;
+    bool dirty;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -10148,49 +8345,49 @@ struct CAN_PACKING CanBmsTsaccellboard4libcanversioninfo {
 struct CAN_PACKING CanBmsTsaccellboard4balancingtemperature {
 
     /*!
- * \brief dischargeResistor1
+ * \brief discharge_resistor1
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor1;
+    float discharge_resistor1;
 
     /*!
- * \brief dischargeResistor2
+ * \brief discharge_resistor2
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor2;
+    float discharge_resistor2;
 
     /*!
- * \brief dischargeResistor3
+ * \brief discharge_resistor3
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor3;
+    float discharge_resistor3;
 
     /*!
- * \brief dischargeResistor4
+ * \brief discharge_resistor4
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor4;
+    float discharge_resistor4;
 
     /*!
- * \brief dischargeResistor5
+ * \brief discharge_resistor5
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor5;
+    float discharge_resistor5;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -10210,7 +8407,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell1 : 1;
+    bool cell1 : 1;
 
     /*!
  * \brief cell2
@@ -10219,7 +8416,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell2 : 1;
+    bool cell2 : 1;
 
     /*!
  * \brief cell3
@@ -10228,7 +8425,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell3 : 1;
+    bool cell3 : 1;
 
     /*!
  * \brief cell4
@@ -10237,7 +8434,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell4 : 1;
+    bool cell4 : 1;
 
     /*!
  * \brief cell5
@@ -10246,7 +8443,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell5 : 1;
+    bool cell5 : 1;
 
     /*!
  * \brief cell6
@@ -10255,7 +8452,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell6 : 1;
+    bool cell6 : 1;
 
     /*!
  * \brief cell7
@@ -10264,7 +8461,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell7 : 1;
+    bool cell7 : 1;
 
     /*!
  * \brief cell8
@@ -10273,7 +8470,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell8 : 1;
+    bool cell8 : 1;
 
     /*!
  * \brief cell9
@@ -10282,7 +8479,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell9 : 1;
+    bool cell9 : 1;
 
     /*!
  * \brief cell10
@@ -10291,7 +8488,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell10 : 1;
+    bool cell10 : 1;
 
     /*!
  * \brief cell11
@@ -10300,7 +8497,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell11 : 1;
+    bool cell11 : 1;
 
     /*!
  * \brief cell12
@@ -10309,7 +8506,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell12 : 1;
+    bool cell12 : 1;
 
     /*!
  * \brief cell13
@@ -10318,7 +8515,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell13 : 1;
+    bool cell13 : 1;
 
     /*!
  * \brief cell14
@@ -10327,7 +8524,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell14 : 1;
+    bool cell14 : 1;
 
     /*!
  * \brief cell15
@@ -10336,7 +8533,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell15 : 1;
+    bool cell15 : 1;
 
     /*!
  * \brief cell16
@@ -10345,7 +8542,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell16 : 1;
+    bool cell16 : 1;
 
     /*!
  * \brief cell17
@@ -10354,7 +8551,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell17 : 1;
+    bool cell17 : 1;
 
     /*!
  * \brief cell18
@@ -10363,7 +8560,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell18 : 1;
+    bool cell18 : 1;
 
     /*!
  * \brief cell19
@@ -10372,7 +8569,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell19 : 1;
+    bool cell19 : 1;
 
     /*!
  * \brief cell20
@@ -10381,7 +8578,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell20 : 1;
+    bool cell20 : 1;
 
     /*!
  * \brief cell21
@@ -10390,7 +8587,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell21 : 1;
+    bool cell21 : 1;
 
     /*!
  * \brief cell22
@@ -10399,7 +8596,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell22 : 1;
+    bool cell22 : 1;
 
     /*!
  * \brief cell23
@@ -10408,7 +8605,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell23 : 1;
+    bool cell23 : 1;
 
     /*!
  * \brief cell24
@@ -10417,7 +8614,7 @@ struct CAN_PACKING CanBmsTsaccellboard4balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell24 : 1;
+    bool cell24 : 1;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -10437,70 +8634,70 @@ struct CAN_PACKING CanBmsTsaccellboard4error {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t post : 1;
+    bool post : 1;
 
     /*!
- * \brief cellUndervoltage
+ * \brief cell_undervoltage
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellundervoltage : 1;
+    bool cell_undervoltage : 1;
 
     /*!
- * \brief cellOvervoltage
+ * \brief cell_overvoltage
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellovervoltage : 1;
+    bool cell_overvoltage : 1;
 
     /*!
- * \brief cellUndertemperature
+ * \brief cell_undertemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellundertemperature : 1;
+    bool cell_undertemperature : 1;
 
     /*!
- * \brief cellOvertemperature
+ * \brief cell_overtemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellovertemperature : 1;
+    bool cell_overtemperature : 1;
 
     /*!
- * \brief dischargeResistorUndertemperature
+ * \brief discharge_resistor_undertemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dischargeresistorundertemperature : 1;
+    bool discharge_resistor_undertemperature : 1;
 
     /*!
- * \brief dischargeResistorOvertemperature
+ * \brief discharge_resistor_overtemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dischargeresistorovertemperature : 1;
+    bool discharge_resistor_overtemperature : 1;
 
     /*!
- * \brief canCommunication
+ * \brief can_communication
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cancommunication : 1;
+    bool can_communication : 1;
 
     /*!
  * \brief flash
@@ -10509,133 +8706,133 @@ struct CAN_PACKING CanBmsTsaccellboard4error {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t flash : 1;
+    bool flash : 1;
 
     /*!
- * \brief bmsMonitorCommunication
+ * \brief bms_monitor_communication
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t bmsmonitorcommunication : 1;
+    bool bms_monitor_communication : 1;
 
     /*!
- * \brief openWire1
+ * \brief open_wire1
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire1 : 1;
+    bool open_wire1 : 1;
 
     /*!
- * \brief openWire2
+ * \brief open_wire2
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire2 : 1;
+    bool open_wire2 : 1;
 
     /*!
- * \brief openWire3
+ * \brief open_wire3
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire3 : 1;
+    bool open_wire3 : 1;
 
     /*!
- * \brief openWire4
+ * \brief open_wire4
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire4 : 1;
+    bool open_wire4 : 1;
 
     /*!
- * \brief openWire5
+ * \brief open_wire5
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire5 : 1;
+    bool open_wire5 : 1;
 
     /*!
- * \brief openWire6
+ * \brief open_wire6
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire6 : 1;
+    bool open_wire6 : 1;
 
     /*!
- * \brief openWire7
+ * \brief open_wire7
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire7 : 1;
+    bool open_wire7 : 1;
 
     /*!
- * \brief openWire8
+ * \brief open_wire8
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire8 : 1;
+    bool open_wire8 : 1;
 
     /*!
- * \brief openWire9
+ * \brief open_wire9
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire9 : 1;
+    bool open_wire9 : 1;
 
     /*!
- * \brief openWire10
+ * \brief open_wire10
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire10 : 1;
+    bool open_wire10 : 1;
 
     /*!
- * \brief openWire11
+ * \brief open_wire11
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire11 : 1;
+    bool open_wire11 : 1;
 
     /*!
- * \brief openWire12
+ * \brief open_wire12
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire12 : 1;
+    bool open_wire12 : 1;
 
     /*!
- * \brief openWire13
+ * \brief open_wire13
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire13 : 1;
+    bool open_wire13 : 1;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -10655,7 +8852,7 @@ struct CAN_PACKING CanBmsTsaccellboard4fsm {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t status;
+    enum CanBmsTsacCellboardStatus status;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -10747,204 +8944,6 @@ struct CAN_PACKING CanBmsTsaccellboard4voltageinfo {
 };
 
 /*!
- * \brief Signals in CAN message: TsacMainboardFlashSet
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsacmainboardflashset {
-
-    /*!
- * \brief start
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t start;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacMainboardFlashCellboard1
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsacmainboardflashcellboard1 {
-
-    /*!
- * \brief tx
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint64_t tx;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacMainboardFlashCellboard2
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsacmainboardflashcellboard2 {
-
-    /*!
- * \brief tx
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint64_t tx;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacMainboardFlashCellboard3
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsacmainboardflashcellboard3 {
-
-    /*!
- * \brief tx
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint64_t tx;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacMainboardFlashCellboard4
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsacmainboardflashcellboard4 {
-
-    /*!
- * \brief tx
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint64_t tx;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacMainboardFlashCellboard5
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsacmainboardflashcellboard5 {
-
-    /*!
- * \brief tx
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint64_t tx;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacMainboardFlashCellboard6
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsacmainboardflashcellboard6 {
-
-    /*!
- * \brief tx
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint64_t tx;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacMainboardBalancingSet
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsacmainboardbalancingset {
-
-    /*!
- * \brief start
- *
- * \details None [bool]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint8_t start;
-
-    /*!
- * \brief target
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 2.0
- */
-    float target;
-
-    /*!
- * \brief threshold
- *
- * \details None [V]
- *
- *  Scale: 0.005, Offset: 0.0
- */
-    float threshold;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
- * \brief Signals in CAN message: TsacCellboard5Flash
- *
- * All signal values are as on the CAN bus.
- */
-struct CAN_PACKING CanBmsTsaccellboard5flash {
-
-    /*!
- * \brief mainboardTx
- *
- * \details None [U]
- *
- *  Scale: 1.0, Offset: 0.0
- */
-    uint64_t mainboardtx;
-#ifdef LIBCAN_TIMESTAMP
-    uint64_t timestamp;
-#endif
-};
-
-/*!
  * \brief Signals in CAN message: TsacCellboard5Version
  *
  * All signal values are as on the CAN bus.
@@ -10990,22 +8989,22 @@ struct CAN_PACKING CanBmsTsaccellboard5version {
 struct CAN_PACKING CanBmsTsaccellboard5versioninfo {
 
     /*!
- * \brief buildTime
+ * \brief build_time
  *
  * \details None [s]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t buildtime;
+    uint32_t build_time;
 
     /*!
- * \brief commitHash
+ * \brief commit_hash
  *
  * \details None [U]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t commithash;
+    uint32_t commit_hash;
 
     /*!
  * \brief dirty
@@ -11014,7 +9013,7 @@ struct CAN_PACKING CanBmsTsaccellboard5versioninfo {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dirty;
+    bool dirty;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -11066,22 +9065,22 @@ struct CAN_PACKING CanBmsTsaccellboard5libcanversion {
 struct CAN_PACKING CanBmsTsaccellboard5libcanversioninfo {
 
     /*!
- * \brief generationTime
+ * \brief generation_time
  *
  * \details None [s]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t generationtime;
+    uint32_t generation_time;
 
     /*!
- * \brief commitHash
+ * \brief commit_hash
  *
  * \details None [U]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint32_t commithash;
+    uint32_t commit_hash;
 
     /*!
  * \brief dirty
@@ -11090,7 +9089,7 @@ struct CAN_PACKING CanBmsTsaccellboard5libcanversioninfo {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dirty;
+    bool dirty;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -11104,49 +9103,49 @@ struct CAN_PACKING CanBmsTsaccellboard5libcanversioninfo {
 struct CAN_PACKING CanBmsTsaccellboard5balancingtemperature {
 
     /*!
- * \brief dischargeResistor1
+ * \brief discharge_resistor1
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor1;
+    float discharge_resistor1;
 
     /*!
- * \brief dischargeResistor2
+ * \brief discharge_resistor2
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor2;
+    float discharge_resistor2;
 
     /*!
- * \brief dischargeResistor3
+ * \brief discharge_resistor3
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor3;
+    float discharge_resistor3;
 
     /*!
- * \brief dischargeResistor4
+ * \brief discharge_resistor4
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor4;
+    float discharge_resistor4;
 
     /*!
- * \brief dischargeResistor5
+ * \brief discharge_resistor5
  *
  * \details None [degC]
  *
  *  Scale: 0.1, Offset: -50.0
  */
-    float dischargeresistor5;
+    float discharge_resistor5;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -11166,7 +9165,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell1 : 1;
+    bool cell1 : 1;
 
     /*!
  * \brief cell2
@@ -11175,7 +9174,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell2 : 1;
+    bool cell2 : 1;
 
     /*!
  * \brief cell3
@@ -11184,7 +9183,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell3 : 1;
+    bool cell3 : 1;
 
     /*!
  * \brief cell4
@@ -11193,7 +9192,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell4 : 1;
+    bool cell4 : 1;
 
     /*!
  * \brief cell5
@@ -11202,7 +9201,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell5 : 1;
+    bool cell5 : 1;
 
     /*!
  * \brief cell6
@@ -11211,7 +9210,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell6 : 1;
+    bool cell6 : 1;
 
     /*!
  * \brief cell7
@@ -11220,7 +9219,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell7 : 1;
+    bool cell7 : 1;
 
     /*!
  * \brief cell8
@@ -11229,7 +9228,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell8 : 1;
+    bool cell8 : 1;
 
     /*!
  * \brief cell9
@@ -11238,7 +9237,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell9 : 1;
+    bool cell9 : 1;
 
     /*!
  * \brief cell10
@@ -11247,7 +9246,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell10 : 1;
+    bool cell10 : 1;
 
     /*!
  * \brief cell11
@@ -11256,7 +9255,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell11 : 1;
+    bool cell11 : 1;
 
     /*!
  * \brief cell12
@@ -11265,7 +9264,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell12 : 1;
+    bool cell12 : 1;
 
     /*!
  * \brief cell13
@@ -11274,7 +9273,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell13 : 1;
+    bool cell13 : 1;
 
     /*!
  * \brief cell14
@@ -11283,7 +9282,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell14 : 1;
+    bool cell14 : 1;
 
     /*!
  * \brief cell15
@@ -11292,7 +9291,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell15 : 1;
+    bool cell15 : 1;
 
     /*!
  * \brief cell16
@@ -11301,7 +9300,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell16 : 1;
+    bool cell16 : 1;
 
     /*!
  * \brief cell17
@@ -11310,7 +9309,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell17 : 1;
+    bool cell17 : 1;
 
     /*!
  * \brief cell18
@@ -11319,7 +9318,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell18 : 1;
+    bool cell18 : 1;
 
     /*!
  * \brief cell19
@@ -11328,7 +9327,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell19 : 1;
+    bool cell19 : 1;
 
     /*!
  * \brief cell20
@@ -11337,7 +9336,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell20 : 1;
+    bool cell20 : 1;
 
     /*!
  * \brief cell21
@@ -11346,7 +9345,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell21 : 1;
+    bool cell21 : 1;
 
     /*!
  * \brief cell22
@@ -11355,7 +9354,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell22 : 1;
+    bool cell22 : 1;
 
     /*!
  * \brief cell23
@@ -11364,7 +9363,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell23 : 1;
+    bool cell23 : 1;
 
     /*!
  * \brief cell24
@@ -11373,7 +9372,7 @@ struct CAN_PACKING CanBmsTsaccellboard5balancing {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cell24 : 1;
+    bool cell24 : 1;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -11393,70 +9392,70 @@ struct CAN_PACKING CanBmsTsaccellboard5error {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t post : 1;
+    bool post : 1;
 
     /*!
- * \brief cellUndervoltage
+ * \brief cell_undervoltage
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellundervoltage : 1;
+    bool cell_undervoltage : 1;
 
     /*!
- * \brief cellOvervoltage
+ * \brief cell_overvoltage
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellovervoltage : 1;
+    bool cell_overvoltage : 1;
 
     /*!
- * \brief cellUndertemperature
+ * \brief cell_undertemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellundertemperature : 1;
+    bool cell_undertemperature : 1;
 
     /*!
- * \brief cellOvertemperature
+ * \brief cell_overtemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cellovertemperature : 1;
+    bool cell_overtemperature : 1;
 
     /*!
- * \brief dischargeResistorUndertemperature
+ * \brief discharge_resistor_undertemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dischargeresistorundertemperature : 1;
+    bool discharge_resistor_undertemperature : 1;
 
     /*!
- * \brief dischargeResistorOvertemperature
+ * \brief discharge_resistor_overtemperature
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t dischargeresistorovertemperature : 1;
+    bool discharge_resistor_overtemperature : 1;
 
     /*!
- * \brief canCommunication
+ * \brief can_communication
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t cancommunication : 1;
+    bool can_communication : 1;
 
     /*!
  * \brief flash
@@ -11465,133 +9464,133 @@ struct CAN_PACKING CanBmsTsaccellboard5error {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t flash : 1;
+    bool flash : 1;
 
     /*!
- * \brief bmsMonitorCommunication
+ * \brief bms_monitor_communication
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t bmsmonitorcommunication : 1;
+    bool bms_monitor_communication : 1;
 
     /*!
- * \brief openWire1
+ * \brief open_wire1
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire1 : 1;
+    bool open_wire1 : 1;
 
     /*!
- * \brief openWire2
+ * \brief open_wire2
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire2 : 1;
+    bool open_wire2 : 1;
 
     /*!
- * \brief openWire3
+ * \brief open_wire3
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire3 : 1;
+    bool open_wire3 : 1;
 
     /*!
- * \brief openWire4
+ * \brief open_wire4
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire4 : 1;
+    bool open_wire4 : 1;
 
     /*!
- * \brief openWire5
+ * \brief open_wire5
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire5 : 1;
+    bool open_wire5 : 1;
 
     /*!
- * \brief openWire6
+ * \brief open_wire6
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire6 : 1;
+    bool open_wire6 : 1;
 
     /*!
- * \brief openWire7
+ * \brief open_wire7
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire7 : 1;
+    bool open_wire7 : 1;
 
     /*!
- * \brief openWire8
+ * \brief open_wire8
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire8 : 1;
+    bool open_wire8 : 1;
 
     /*!
- * \brief openWire9
+ * \brief open_wire9
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire9 : 1;
+    bool open_wire9 : 1;
 
     /*!
- * \brief openWire10
+ * \brief open_wire10
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire10 : 1;
+    bool open_wire10 : 1;
 
     /*!
- * \brief openWire11
+ * \brief open_wire11
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire11 : 1;
+    bool open_wire11 : 1;
 
     /*!
- * \brief openWire12
+ * \brief open_wire12
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire12 : 1;
+    bool open_wire12 : 1;
 
     /*!
- * \brief openWire13
+ * \brief open_wire13
  *
  * \details None [bool]
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t openwire13 : 1;
+    bool open_wire13 : 1;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -11611,7 +9610,7 @@ struct CAN_PACKING CanBmsTsaccellboard5fsm {
  *
  *  Scale: 1.0, Offset: 0.0
  */
-    uint8_t status;
+    enum CanBmsTsacCellboardStatus status;
 #ifdef LIBCAN_TIMESTAMP
     uint64_t timestamp;
 #endif
@@ -11702,11 +9701,1604 @@ struct CAN_PACKING CanBmsTsaccellboard5voltageinfo {
 #endif
 };
 
+/*!
+ * \brief Signals in CAN message: TsacCellboard6Version
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard6version {
+
+    /*!
+ * \brief major
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t major;
+
+    /*!
+ * \brief minor
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t minor;
+
+    /*!
+ * \brief patch
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t patch;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard6VersionInfo
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard6versioninfo {
+
+    /*!
+ * \brief build_time
+ *
+ * \details None [s]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint32_t build_time;
+
+    /*!
+ * \brief commit_hash
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint32_t commit_hash;
+
+    /*!
+ * \brief dirty
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool dirty;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard6LibcanVersion
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard6libcanversion {
+
+    /*!
+ * \brief major
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t major;
+
+    /*!
+ * \brief minor
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t minor;
+
+    /*!
+ * \brief patch
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint16_t patch;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard6LibcanVersionInfo
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard6libcanversioninfo {
+
+    /*!
+ * \brief generation_time
+ *
+ * \details None [s]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint32_t generation_time;
+
+    /*!
+ * \brief commit_hash
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint32_t commit_hash;
+
+    /*!
+ * \brief dirty
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool dirty;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard6BalancingTemperature
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard6balancingtemperature {
+
+    /*!
+ * \brief discharge_resistor1
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float discharge_resistor1;
+
+    /*!
+ * \brief discharge_resistor2
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float discharge_resistor2;
+
+    /*!
+ * \brief discharge_resistor3
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float discharge_resistor3;
+
+    /*!
+ * \brief discharge_resistor4
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float discharge_resistor4;
+
+    /*!
+ * \brief discharge_resistor5
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float discharge_resistor5;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard6Balancing
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard6balancing {
+
+    /*!
+ * \brief cell1
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell1 : 1;
+
+    /*!
+ * \brief cell2
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell2 : 1;
+
+    /*!
+ * \brief cell3
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell3 : 1;
+
+    /*!
+ * \brief cell4
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell4 : 1;
+
+    /*!
+ * \brief cell5
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell5 : 1;
+
+    /*!
+ * \brief cell6
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell6 : 1;
+
+    /*!
+ * \brief cell7
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell7 : 1;
+
+    /*!
+ * \brief cell8
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell8 : 1;
+
+    /*!
+ * \brief cell9
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell9 : 1;
+
+    /*!
+ * \brief cell10
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell10 : 1;
+
+    /*!
+ * \brief cell11
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell11 : 1;
+
+    /*!
+ * \brief cell12
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell12 : 1;
+
+    /*!
+ * \brief cell13
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell13 : 1;
+
+    /*!
+ * \brief cell14
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell14 : 1;
+
+    /*!
+ * \brief cell15
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell15 : 1;
+
+    /*!
+ * \brief cell16
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell16 : 1;
+
+    /*!
+ * \brief cell17
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell17 : 1;
+
+    /*!
+ * \brief cell18
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell18 : 1;
+
+    /*!
+ * \brief cell19
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell19 : 1;
+
+    /*!
+ * \brief cell20
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell20 : 1;
+
+    /*!
+ * \brief cell21
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell21 : 1;
+
+    /*!
+ * \brief cell22
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell22 : 1;
+
+    /*!
+ * \brief cell23
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell23 : 1;
+
+    /*!
+ * \brief cell24
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell24 : 1;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard6Error
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard6error {
+
+    /*!
+ * \brief post
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool post : 1;
+
+    /*!
+ * \brief cell_undervoltage
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell_undervoltage : 1;
+
+    /*!
+ * \brief cell_overvoltage
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell_overvoltage : 1;
+
+    /*!
+ * \brief cell_undertemperature
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell_undertemperature : 1;
+
+    /*!
+ * \brief cell_overtemperature
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool cell_overtemperature : 1;
+
+    /*!
+ * \brief discharge_resistor_undertemperature
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool discharge_resistor_undertemperature : 1;
+
+    /*!
+ * \brief discharge_resistor_overtemperature
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool discharge_resistor_overtemperature : 1;
+
+    /*!
+ * \brief can_communication
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool can_communication : 1;
+
+    /*!
+ * \brief flash
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool flash : 1;
+
+    /*!
+ * \brief bms_monitor_communication
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool bms_monitor_communication : 1;
+
+    /*!
+ * \brief open_wire1
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool open_wire1 : 1;
+
+    /*!
+ * \brief open_wire2
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool open_wire2 : 1;
+
+    /*!
+ * \brief open_wire3
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool open_wire3 : 1;
+
+    /*!
+ * \brief open_wire4
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool open_wire4 : 1;
+
+    /*!
+ * \brief open_wire5
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool open_wire5 : 1;
+
+    /*!
+ * \brief open_wire6
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool open_wire6 : 1;
+
+    /*!
+ * \brief open_wire7
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool open_wire7 : 1;
+
+    /*!
+ * \brief open_wire8
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool open_wire8 : 1;
+
+    /*!
+ * \brief open_wire9
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool open_wire9 : 1;
+
+    /*!
+ * \brief open_wire10
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool open_wire10 : 1;
+
+    /*!
+ * \brief open_wire11
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool open_wire11 : 1;
+
+    /*!
+ * \brief open_wire12
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool open_wire12 : 1;
+
+    /*!
+ * \brief open_wire13
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool open_wire13 : 1;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard6Fsm
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard6fsm {
+
+    /*!
+ * \brief status
+ *
+ * \details None [enum]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    enum CanBmsTsacCellboardStatus status;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard6TemperatureInfo
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard6temperatureinfo {
+
+    /*!
+ * \brief min
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float min;
+
+    /*!
+ * \brief max
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float max;
+
+    /*!
+ * \brief average
+ *
+ * \details None [degC]
+ *
+ *  Scale: 0.1, Offset: -50.0
+ */
+    float average;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard6VoltageInfo
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard6voltageinfo {
+
+    /*!
+ * \brief total
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 48.0
+ */
+    float total;
+
+    /*!
+ * \brief average
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float average;
+
+    /*!
+ * \brief min
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float min;
+
+    /*!
+ * \brief max
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float max;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: IvtMessageDebug
+ *
+ * \details Message only for internal use.
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsIvtmessagedebug {
+
+    /*!
+ * \brief dummy
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint64_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: IvtMessageResultI
+ *
+ * \details Current.
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsIvtmessageresulti {
+
+    /*!
+ * \brief mux_id
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t mux_id;
+
+    /*!
+ * \brief message_count
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t message_count;
+
+    /*!
+ * \brief ocs
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t ocs;
+
+    /*!
+ * \brief channel_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t channel_error;
+
+    /*!
+ * \brief measurement_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t measurement_error;
+
+    /*!
+ * \brief system_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t system_error;
+
+    /*!
+ * \brief current
+ *
+ * \details None [mA]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    int32_t current;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: IvtMessageResultU1
+ *
+ * \details Voltage 1.
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsIvtmessageresultu1 {
+
+    /*!
+ * \brief mux_id
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t mux_id;
+
+    /*!
+ * \brief message_count
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t message_count;
+
+    /*!
+ * \brief ocs
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t ocs;
+
+    /*!
+ * \brief channel_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t channel_error;
+
+    /*!
+ * \brief measurement_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t measurement_error;
+
+    /*!
+ * \brief system_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t system_error;
+
+    /*!
+ * \brief voltage
+ *
+ * \details None [mV]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    int32_t voltage;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: IvtMessageResultU2
+ *
+ * \details Voltage 2.
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsIvtmessageresultu2 {
+
+    /*!
+ * \brief mux_id
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t mux_id;
+
+    /*!
+ * \brief message_count
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t message_count;
+
+    /*!
+ * \brief ocs
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t ocs;
+
+    /*!
+ * \brief channel_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t channel_error;
+
+    /*!
+ * \brief measurement_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t measurement_error;
+
+    /*!
+ * \brief system_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t system_error;
+
+    /*!
+ * \brief voltage
+ *
+ * \details None [mV]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    int32_t voltage;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: IvtMessageResultU3
+ *
+ * \details Voltage 3.
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsIvtmessageresultu3 {
+
+    /*!
+ * \brief mux_id
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t mux_id;
+
+    /*!
+ * \brief message_count
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t message_count;
+
+    /*!
+ * \brief ocs
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t ocs;
+
+    /*!
+ * \brief channel_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t channel_error;
+
+    /*!
+ * \brief measurement_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t measurement_error;
+
+    /*!
+ * \brief system_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t system_error;
+
+    /*!
+ * \brief voltage
+ *
+ * \details None [mV]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    int32_t voltage;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: IvtMessageResultT
+ *
+ * \details Temperature.
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsIvtmessageresultt {
+
+    /*!
+ * \brief mux_id
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t mux_id;
+
+    /*!
+ * \brief message_count
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t message_count;
+
+    /*!
+ * \brief ocs
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t ocs;
+
+    /*!
+ * \brief channel_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t channel_error;
+
+    /*!
+ * \brief measurement_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t measurement_error;
+
+    /*!
+ * \brief system_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t system_error;
+
+    /*!
+ * \brief temperature
+ *
+ * \details None [degC]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    int32_t temperature;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: IvtMessageResultW
+ *
+ * \details Power (referring to current and voltage U1).
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsIvtmessageresultw {
+
+    /*!
+ * \brief mux_id
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t mux_id;
+
+    /*!
+ * \brief message_count
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t message_count;
+
+    /*!
+ * \brief ocs
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t ocs;
+
+    /*!
+ * \brief channel_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t channel_error;
+
+    /*!
+ * \brief measurement_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t measurement_error;
+
+    /*!
+ * \brief system_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t system_error;
+
+    /*!
+ * \brief power
+ *
+ * \details None [W]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    int32_t power;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: IvtMessageResultAs
+ *
+ * \details Current counter.
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsIvtmessageresultas {
+
+    /*!
+ * \brief mux_id
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t mux_id;
+
+    /*!
+ * \brief message_count
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t message_count;
+
+    /*!
+ * \brief ocs
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t ocs;
+
+    /*!
+ * \brief channel_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t channel_error;
+
+    /*!
+ * \brief measurement_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t measurement_error;
+
+    /*!
+ * \brief system_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t system_error;
+
+    /*!
+ * \brief electric_charge
+ *
+ * \details None [C]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    int32_t electric_charge;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: IvtMessageResultWh
+ *
+ * \details Energy counter (referring to current and voltage U1).
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsIvtmessageresultwh {
+
+    /*!
+ * \brief mux_id
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t mux_id;
+
+    /*!
+ * \brief message_count
+ *
+ * \details None [U]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t message_count;
+
+    /*!
+ * \brief ocs
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t ocs;
+
+    /*!
+ * \brief channel_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t channel_error;
+
+    /*!
+ * \brief measurement_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t measurement_error;
+
+    /*!
+ * \brief system_error
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    uint8_t system_error;
+
+    /*!
+ * \brief energy
+ *
+ * \details None [C]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    int32_t energy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard1FlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard1flashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard1FlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard1flashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard2FlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard2flashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard2FlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard2flashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard3FlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard3flashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard3FlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard3flashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard4FlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard4flashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard4FlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard4flashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard5FlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard5flashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard5FlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard5flashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard6FlashingTX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard6flashingtx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacCellboard6FlashingRX
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsaccellboard6flashingrx {
+
+    /*! Dummy signal for empty message. */
+    uint8_t dummy;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
+/*!
+ * \brief Signals in CAN message: TsacMainboardBalancingSet
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct CAN_PACKING CanBmsTsacmainboardbalancingset {
+
+    /*!
+ * \brief start
+ *
+ * \details None [bool]
+ *
+ *  Scale: 1.0, Offset: 0.0
+ */
+    bool start;
+
+    /*!
+ * \brief target
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 2.0
+ */
+    float target;
+
+    /*!
+ * \brief threshold
+ *
+ * \details None [V]
+ *
+ *  Scale: 0.005, Offset: 0.0
+ */
+    float threshold;
+#ifdef LIBCAN_TIMESTAMP
+    uint64_t timestamp;
+#endif
+};
+
 /*! @} */
 /*! @} */ // end of CAN_Defines
 
-union CAN_PACKING CanBmsMessages {
-    struct CanBmsTsaccellboard1flash tsaccellboard1flash;
+union CAN_PACKING CanBmsMessage {
     struct CanBmsTsaccellboard1version tsaccellboard1version;
     struct CanBmsTsaccellboard1versioninfo tsaccellboard1versioninfo;
     struct CanBmsTsaccellboard1libcanversion tsaccellboard1libcanversion;
@@ -11719,20 +11311,6 @@ union CAN_PACKING CanBmsMessages {
     struct CanBmsTsaccellboard1temperatureinfo tsaccellboard1temperatureinfo;
     struct CanBmsTsaccellboard1temperature tsaccellboard1temperature;
     struct CanBmsTsaccellboard1voltageinfo tsaccellboard1voltageinfo;
-    struct CanBmsTsaccellboard6flash tsaccellboard6flash;
-    struct CanBmsTsaccellboard6version tsaccellboard6version;
-    struct CanBmsTsaccellboard6versioninfo tsaccellboard6versioninfo;
-    struct CanBmsTsaccellboard6libcanversion tsaccellboard6libcanversion;
-    struct CanBmsTsaccellboard6libcanversioninfo tsaccellboard6libcanversioninfo;
-    struct CanBmsTsaccellboard6balancingtemperature tsaccellboard6balancingtemperature;
-    struct CanBmsTsaccellboard6balancing tsaccellboard6balancing;
-    struct CanBmsTsaccellboard6error tsaccellboard6error;
-    struct CanBmsTsaccellboard6fsm tsaccellboard6fsm;
-    struct CanBmsTsaccellboard6voltage tsaccellboard6voltage;
-    struct CanBmsTsaccellboard6temperatureinfo tsaccellboard6temperatureinfo;
-    struct CanBmsTsaccellboard6temperature tsaccellboard6temperature;
-    struct CanBmsTsaccellboard6voltageinfo tsaccellboard6voltageinfo;
-    struct CanBmsTsaccellboard2flash tsaccellboard2flash;
     struct CanBmsTsaccellboard2version tsaccellboard2version;
     struct CanBmsTsaccellboard2versioninfo tsaccellboard2versioninfo;
     struct CanBmsTsaccellboard2libcanversion tsaccellboard2libcanversion;
@@ -11745,7 +11323,6 @@ union CAN_PACKING CanBmsMessages {
     struct CanBmsTsaccellboard2temperatureinfo tsaccellboard2temperatureinfo;
     struct CanBmsTsaccellboard2temperature tsaccellboard2temperature;
     struct CanBmsTsaccellboard2voltageinfo tsaccellboard2voltageinfo;
-    struct CanBmsTsaccellboard3flash tsaccellboard3flash;
     struct CanBmsTsaccellboard3version tsaccellboard3version;
     struct CanBmsTsaccellboard3versioninfo tsaccellboard3versioninfo;
     struct CanBmsTsaccellboard3libcanversion tsaccellboard3libcanversion;
@@ -11758,18 +11335,6 @@ union CAN_PACKING CanBmsMessages {
     struct CanBmsTsaccellboard3temperatureinfo tsaccellboard3temperatureinfo;
     struct CanBmsTsaccellboard3temperature tsaccellboard3temperature;
     struct CanBmsTsaccellboard3voltageinfo tsaccellboard3voltageinfo;
-    struct CanBmsIvtmessagecommand ivtmessagecommand;
-    struct CanBmsIvtmessagedebug ivtmessagedebug;
-    struct CanBmsIvtmessageresponse ivtmessageresponse;
-    struct CanBmsIvtmessageresulti ivtmessageresulti;
-    struct CanBmsIvtmessageresultu1 ivtmessageresultu1;
-    struct CanBmsIvtmessageresultu2 ivtmessageresultu2;
-    struct CanBmsIvtmessageresultu3 ivtmessageresultu3;
-    struct CanBmsIvtmessageresultt ivtmessageresultt;
-    struct CanBmsIvtmessageresultw ivtmessageresultw;
-    struct CanBmsIvtmessageresultas ivtmessageresultas;
-    struct CanBmsIvtmessageresultwh ivtmessageresultwh;
-    struct CanBmsTsaccellboard4flash tsaccellboard4flash;
     struct CanBmsTsaccellboard4version tsaccellboard4version;
     struct CanBmsTsaccellboard4versioninfo tsaccellboard4versioninfo;
     struct CanBmsTsaccellboard4libcanversion tsaccellboard4libcanversion;
@@ -11782,15 +11347,6 @@ union CAN_PACKING CanBmsMessages {
     struct CanBmsTsaccellboard4temperatureinfo tsaccellboard4temperatureinfo;
     struct CanBmsTsaccellboard4temperature tsaccellboard4temperature;
     struct CanBmsTsaccellboard4voltageinfo tsaccellboard4voltageinfo;
-    struct CanBmsTsacmainboardflashset tsacmainboardflashset;
-    struct CanBmsTsacmainboardflashcellboard1 tsacmainboardflashcellboard1;
-    struct CanBmsTsacmainboardflashcellboard2 tsacmainboardflashcellboard2;
-    struct CanBmsTsacmainboardflashcellboard3 tsacmainboardflashcellboard3;
-    struct CanBmsTsacmainboardflashcellboard4 tsacmainboardflashcellboard4;
-    struct CanBmsTsacmainboardflashcellboard5 tsacmainboardflashcellboard5;
-    struct CanBmsTsacmainboardflashcellboard6 tsacmainboardflashcellboard6;
-    struct CanBmsTsacmainboardbalancingset tsacmainboardbalancingset;
-    struct CanBmsTsaccellboard5flash tsaccellboard5flash;
     struct CanBmsTsaccellboard5version tsaccellboard5version;
     struct CanBmsTsaccellboard5versioninfo tsaccellboard5versioninfo;
     struct CanBmsTsaccellboard5libcanversion tsaccellboard5libcanversion;
@@ -11803,9 +11359,45 @@ union CAN_PACKING CanBmsMessages {
     struct CanBmsTsaccellboard5temperatureinfo tsaccellboard5temperatureinfo;
     struct CanBmsTsaccellboard5temperature tsaccellboard5temperature;
     struct CanBmsTsaccellboard5voltageinfo tsaccellboard5voltageinfo;
+    struct CanBmsTsaccellboard6version tsaccellboard6version;
+    struct CanBmsTsaccellboard6versioninfo tsaccellboard6versioninfo;
+    struct CanBmsTsaccellboard6libcanversion tsaccellboard6libcanversion;
+    struct CanBmsTsaccellboard6libcanversioninfo tsaccellboard6libcanversioninfo;
+    struct CanBmsTsaccellboard6balancingtemperature tsaccellboard6balancingtemperature;
+    struct CanBmsTsaccellboard6balancing tsaccellboard6balancing;
+    struct CanBmsTsaccellboard6error tsaccellboard6error;
+    struct CanBmsTsaccellboard6fsm tsaccellboard6fsm;
+    struct CanBmsTsaccellboard6voltage tsaccellboard6voltage;
+    struct CanBmsTsaccellboard6temperatureinfo tsaccellboard6temperatureinfo;
+    struct CanBmsTsaccellboard6temperature tsaccellboard6temperature;
+    struct CanBmsTsaccellboard6voltageinfo tsaccellboard6voltageinfo;
+    struct CanBmsIvtmessagecommand ivtmessagecommand;
+    struct CanBmsIvtmessagedebug ivtmessagedebug;
+    struct CanBmsIvtmessageresponse ivtmessageresponse;
+    struct CanBmsIvtmessageresulti ivtmessageresulti;
+    struct CanBmsIvtmessageresultu1 ivtmessageresultu1;
+    struct CanBmsIvtmessageresultu2 ivtmessageresultu2;
+    struct CanBmsIvtmessageresultu3 ivtmessageresultu3;
+    struct CanBmsIvtmessageresultt ivtmessageresultt;
+    struct CanBmsIvtmessageresultw ivtmessageresultw;
+    struct CanBmsIvtmessageresultas ivtmessageresultas;
+    struct CanBmsIvtmessageresultwh ivtmessageresultwh;
+    struct CanBmsTsaccellboard1flashingtx tsaccellboard1flashingtx;
+    struct CanBmsTsaccellboard1flashingrx tsaccellboard1flashingrx;
+    struct CanBmsTsaccellboard2flashingtx tsaccellboard2flashingtx;
+    struct CanBmsTsaccellboard2flashingrx tsaccellboard2flashingrx;
+    struct CanBmsTsaccellboard3flashingtx tsaccellboard3flashingtx;
+    struct CanBmsTsaccellboard3flashingrx tsaccellboard3flashingrx;
+    struct CanBmsTsaccellboard4flashingtx tsaccellboard4flashingtx;
+    struct CanBmsTsaccellboard4flashingrx tsaccellboard4flashingrx;
+    struct CanBmsTsaccellboard5flashingtx tsaccellboard5flashingtx;
+    struct CanBmsTsaccellboard5flashingrx tsaccellboard5flashingrx;
+    struct CanBmsTsaccellboard6flashingtx tsaccellboard6flashingtx;
+    struct CanBmsTsaccellboard6flashingrx tsaccellboard6flashingrx;
+    struct CanBmsTsacmainboardbalancingset tsacmainboardbalancingset;
 };
 
-constexpr size_t can_bms_max_size = sizeof(union CanBmsMessages);
+constexpr size_t can_bms_max_size = sizeof(union CanBmsMessage);
 
 #ifdef __cplusplus
 }

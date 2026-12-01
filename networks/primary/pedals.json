@@ -17,7 +17,7 @@
           "name": "IDLE"
         },
         {
-          "name": "ERROR"
+          "name": "FATAL"
         },
         {
           "name": "FLASH"
@@ -134,7 +134,7 @@
       ],
       "signals": [
         {
-          "name": "buildTime",
+          "name": "build_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -148,7 +148,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -244,7 +244,7 @@
       ],
       "signals": [
         {
-          "name": "generationTime",
+          "name": "generation_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -258,7 +258,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -364,6 +364,110 @@
       ]
     },
     {
+      "name": "PedalsThrottleVoltages",
+      "priority": "debug",
+      "sender": "Pedals",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 5
+        }
+      ],
+      "signals": [
+        {
+          "name": "apps1",
+          "min": 0,
+          "max": 5,
+          "scale": 0.01,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_Pedals_apps1_V"
+            }
+          ]
+        },
+        {
+          "name": "apps2",
+          "min": 0,
+          "max": 5,
+          "scale": 0.01,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_Pedals_apps2_V"
+            }
+          ]
+        },
+        {
+          "name": "apps3",
+          "min": 0,
+          "max": 5,
+          "scale": 0.01,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_Pedals_apps3_V"
+            }
+          ]
+        },
+                {
+          "name": "pressure_fl",
+          "min": 0,
+          "max": 5,
+          "scale": 0.01,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_WheelFL_pressure_V"
+            }
+          ]
+        },
+        {
+          "name": "pressure_fr",
+          "min": 0,
+          "max": 5,
+          "scale": 0.01,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_WheelFR_pressure_V"
+            }
+          ]
+        },
+        {
+          "name": "pressure_rl",
+          "min": 0,
+          "max": 5,
+          "scale": 0.01,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_WheelRL_pressure_V"
+            }
+          ]
+        },
+        {
+          "name": "pressure_rr",
+          "min": 0,
+          "max": 5,
+          "scale": 0.01,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_WheelRR_pressure_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "PedalsBrake",
       "priority": "monitoring",
       "sender": "Pedals",
@@ -375,7 +479,7 @@
       ],
       "signals": [
         {
-          "name": "pressureFL",
+          "name": "pressure_fl",
           "min": 0,
           "max": 100,
           "scale": 0.1,
@@ -388,7 +492,7 @@
           ]
         },
         {
-          "name": "pressureFR",
+          "name": "pressure_fr",
           "min": 0,
           "max": 100,
           "scale": 0.1,
@@ -401,7 +505,7 @@
           ]
         },
         {
-          "name": "pressureRL",
+          "name": "pressure_rl",
           "min": 0,
           "max": 100,
           "scale": 0.1,
@@ -414,7 +518,7 @@
           ]
         },
         {
-          "name": "pressureRR",
+          "name": "pressure_rr",
           "min": 0,
           "max": 100,
           "scale": 0.1,
@@ -440,7 +544,7 @@
           ]
         },
         {
-          "name": "botsVoltage",
+          "name": "bots_voltage",
           "min": 0,
           "max": 27,
           "scale": 0.03,
@@ -449,6 +553,45 @@
             {
               "name": "StandardName",
               "value": "ShutDown_Bots_voltage_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BrakeBias",
+      "priority": "monitoring",
+      "sender": "Pedals",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 20
+        }
+      ],
+      "signals": [
+        {
+          "name": "measured",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_Bias_bias_U"
+            }
+          ]
+        },
+        {
+          "name": "target",
+          "min": 0,
+          "max": 1,
+          "scale": 0.01,
+          "unit": "U",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Brakes_Bias_targetBias_U"
             }
           ]
         }
@@ -466,7 +609,7 @@
       ],
       "signals": [
         {
-          "name": "pressureTank1",
+          "name": "pressure_tank1",
           "min": 0,
           "max": 15,
           "scale": 0.1,
@@ -479,7 +622,7 @@
           ]
         },
         {
-          "name": "pressureTank2",
+          "name": "pressure_tank2",
           "min": 0,
           "max": 15,
           "scale": 0.1,
@@ -492,7 +635,7 @@
           ]
         },
         {
-          "name": "pressureLine1",
+          "name": "pressure_line1",
           "min": 0,
           "max": 15,
           "scale": 0.1,
@@ -505,7 +648,7 @@
           ]
         },
         {
-          "name": "pressureLine2",
+          "name": "pressure_line2",
           "min": 0,
           "max": 15,
           "scale": 0.1,
@@ -518,7 +661,7 @@
           ]
         },
         {
-          "name": "loadLine1",
+          "name": "load_line1",
           "min": 0,
           "max": 800,
           "scale": 1,
@@ -531,7 +674,7 @@
           ]
         },
         {
-          "name": "loadLine2",
+          "name": "load_line2",
           "min": 0,
           "max": 800,
           "scale": 1,
@@ -544,7 +687,7 @@
           ]
         },
         {
-          "name": "shutdownVoltage",
+          "name": "shutdown_voltage",
           "min": 0,
           "max": 27,
           "scale": 0.03,

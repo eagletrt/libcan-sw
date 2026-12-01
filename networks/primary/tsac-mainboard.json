@@ -17,25 +17,34 @@
           "name": "IDLE"
         },
         {
-          "name": "ERROR"
-        },
-        {
-          "name": "FLASH"
-        },
-        {
-          "name": "BALANCING"
+          "name": "WAIT_OK"
         },
         {
           "name": "AIRN_CHECK"
         },
         {
-          "name": "PRECHARGE"
+          "name": "PRECHARGE_CHECK"
         },
         {
           "name": "AIRP_CHECK"
         },
         {
           "name": "TS_ON"
+        },
+        {
+          "name": "DISCHARGE_TS"
+        },
+        {
+          "name": "BALANCING_READ"
+        },
+        {
+          "name": "BALANCING_DISCHARGE"
+        },
+        {
+          "name": "FLASH"
+        },
+        {
+          "name": "FATAL"
         }
       ]
     },
@@ -102,7 +111,7 @@
       ],
       "signals": [
         {
-          "name": "mainboardStatus",
+          "name": "mainboard_status",
           "type": "TsacMainboardStatus",
           "unit": "enum",
           "attributes": [
@@ -113,7 +122,7 @@
           ]
         },
         {
-          "name": "cellboard1Status",
+          "name": "cellboard1_status",
           "type": "TsacCellboardStatus",
           "unit": "enum",
           "attributes": [
@@ -124,7 +133,7 @@
           ]
         },
         {
-          "name": "cellboard2Status",
+          "name": "cellboard2_status",
           "type": "TsacCellboardStatus",
           "unit": "enum",
           "attributes": [
@@ -135,7 +144,7 @@
           ]
         },
         {
-          "name": "cellboard3Status",
+          "name": "cellboard3_status",
           "type": "TsacCellboardStatus",
           "unit": "enum",
           "attributes": [
@@ -146,7 +155,7 @@
           ]
         },
         {
-          "name": "cellboard4Status",
+          "name": "cellboard4_status",
           "type": "TsacCellboardStatus",
           "unit": "enum",
           "attributes": [
@@ -157,7 +166,7 @@
           ]
         },
         {
-          "name": "cellboard5Status",
+          "name": "cellboard5_status",
           "type": "TsacCellboardStatus",
           "unit": "enum",
           "attributes": [
@@ -168,7 +177,7 @@
           ]
         },
         {
-          "name": "cellboard6Status",
+          "name": "cellboard6_status",
           "type": "TsacCellboardStatus",
           "unit": "enum",
           "attributes": [
@@ -247,7 +256,7 @@
       ],
       "signals": [
         {
-          "name": "buildTime",
+          "name": "build_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -261,7 +270,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -277,9 +286,6 @@
         {
           "name": "dirty",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "attributes": [
             {
@@ -357,7 +363,7 @@
       ],
       "signals": [
         {
-          "name": "generationTime",
+          "name": "generation_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -371,7 +377,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -387,9 +393,6 @@
         {
           "name": "dirty",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "attributes": [
             {
@@ -467,7 +470,7 @@
       ],
       "signals": [
         {
-          "name": "buildTime",
+          "name": "build_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -481,7 +484,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -497,9 +500,6 @@
         {
           "name": "dirty",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "attributes": [
             {
@@ -577,7 +577,7 @@
       ],
       "signals": [
         {
-          "name": "generationTime",
+          "name": "generation_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -591,7 +591,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -607,9 +607,6 @@
         {
           "name": "dirty",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "attributes": [
             {
@@ -687,7 +684,7 @@
       ],
       "signals": [
         {
-          "name": "buildTime",
+          "name": "build_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -701,7 +698,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -717,9 +714,6 @@
         {
           "name": "dirty",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "attributes": [
             {
@@ -797,7 +791,7 @@
       ],
       "signals": [
         {
-          "name": "generationTime",
+          "name": "generation_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -811,7 +805,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -827,9 +821,6 @@
         {
           "name": "dirty",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "attributes": [
             {
@@ -907,7 +898,7 @@
       ],
       "signals": [
         {
-          "name": "buildTime",
+          "name": "build_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -921,7 +912,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -937,9 +928,6 @@
         {
           "name": "dirty",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "attributes": [
             {
@@ -1017,7 +1005,7 @@
       ],
       "signals": [
         {
-          "name": "generationTime",
+          "name": "generation_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -1031,7 +1019,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -1047,9 +1035,6 @@
         {
           "name": "dirty",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "attributes": [
             {
@@ -1127,7 +1112,7 @@
       ],
       "signals": [
         {
-          "name": "buildTime",
+          "name": "build_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -1141,7 +1126,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -1157,9 +1142,6 @@
         {
           "name": "dirty",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "attributes": [
             {
@@ -1237,7 +1219,7 @@
       ],
       "signals": [
         {
-          "name": "generationTime",
+          "name": "generation_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -1251,7 +1233,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -1267,9 +1249,6 @@
         {
           "name": "dirty",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "attributes": [
             {
@@ -1347,7 +1326,7 @@
       ],
       "signals": [
         {
-          "name": "buildTime",
+          "name": "build_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -1361,7 +1340,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -1377,9 +1356,6 @@
         {
           "name": "dirty",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "attributes": [
             {
@@ -1457,7 +1433,7 @@
       ],
       "signals": [
         {
-          "name": "generationTime",
+          "name": "generation_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -1471,7 +1447,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -1487,9 +1463,6 @@
         {
           "name": "dirty",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "attributes": [
             {
@@ -1567,7 +1540,7 @@
       ],
       "signals": [
         {
-          "name": "buildTime",
+          "name": "build_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -1581,7 +1554,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -1597,9 +1570,6 @@
         {
           "name": "dirty",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "attributes": [
             {
@@ -1677,7 +1647,7 @@
       ],
       "signals": [
         {
-          "name": "generationTime",
+          "name": "generation_time",
           "length": 32,
           "signed": false,
           "scale": 1,
@@ -1691,7 +1661,7 @@
           ]
         },
         {
-          "name": "commitHash",
+          "name": "commit_hash",
           "length": 28,
           "signed": false,
           "scale": 1,
@@ -1707,9 +1677,6 @@
         {
           "name": "dirty",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "attributes": [
             {
@@ -1903,7 +1870,7 @@
           ]
         },
         {
-          "name": "cellSum",
+          "name": "cell_sum",
           "scale": 0.5,
           "min": 0,
           "max": 650,
@@ -4254,7 +4221,7 @@
     {
       "name": "TsacMainboardTemperatureInfo",
       "priority": "monitoring",
-      "sender": "Mainboard",
+      "sender": "TsacMainboard",
       "attributes": [
         {
           "name": "GenMsgCycleTime",
@@ -4319,7 +4286,7 @@
           ]
         },
         {
-          "name": "linearRegulator",
+          "name": "linear_regulator",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -8922,7 +8889,7 @@
       ],
       "signals": [
         {
-          "name": "dischargeResistor1",
+          "name": "discharge_resistor1",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -8936,7 +8903,7 @@
           ]
         },
         {
-          "name": "dischargeResistor2",
+          "name": "discharge_resistor2",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -8950,7 +8917,7 @@
           ]
         },
         {
-          "name": "dischargeResistor3",
+          "name": "discharge_resistor3",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -8964,7 +8931,7 @@
           ]
         },
         {
-          "name": "dischargeResistor4",
+          "name": "discharge_resistor4",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -8978,7 +8945,7 @@
           ]
         },
         {
-          "name": "dischargeResistor5",
+          "name": "discharge_resistor5",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9005,7 +8972,7 @@
       ],
       "signals": [
         {
-          "name": "dischargeResistor1",
+          "name": "discharge_resistor1",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9019,7 +8986,7 @@
           ]
         },
         {
-          "name": "dischargeResistor2",
+          "name": "discharge_resistor2",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9033,7 +9000,7 @@
           ]
         },
         {
-          "name": "dischargeResistor3",
+          "name": "discharge_resistor3",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9047,7 +9014,7 @@
           ]
         },
         {
-          "name": "dischargeResistor4",
+          "name": "discharge_resistor4",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9061,7 +9028,7 @@
           ]
         },
         {
-          "name": "dischargeResistor5",
+          "name": "discharge_resistor5",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9088,7 +9055,7 @@
       ],
       "signals": [
         {
-          "name": "dischargeResistor1",
+          "name": "discharge_resistor1",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9102,7 +9069,7 @@
           ]
         },
         {
-          "name": "dischargeResistor2",
+          "name": "discharge_resistor2",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9116,7 +9083,7 @@
           ]
         },
         {
-          "name": "dischargeResistor3",
+          "name": "discharge_resistor3",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9130,7 +9097,7 @@
           ]
         },
         {
-          "name": "dischargeResistor4",
+          "name": "discharge_resistor4",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9144,7 +9111,7 @@
           ]
         },
         {
-          "name": "dischargeResistor5",
+          "name": "discharge_resistor5",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9171,7 +9138,7 @@
       ],
       "signals": [
         {
-          "name": "dischargeResistor1",
+          "name": "discharge_resistor1",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9185,7 +9152,7 @@
           ]
         },
         {
-          "name": "dischargeResistor2",
+          "name": "discharge_resistor2",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9199,7 +9166,7 @@
           ]
         },
         {
-          "name": "dischargeResistor3",
+          "name": "discharge_resistor3",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9213,7 +9180,7 @@
           ]
         },
         {
-          "name": "dischargeResistor4",
+          "name": "discharge_resistor4",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9227,7 +9194,7 @@
           ]
         },
         {
-          "name": "dischargeResistor5",
+          "name": "discharge_resistor5",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9254,7 +9221,7 @@
       ],
       "signals": [
         {
-          "name": "dischargeResistor1",
+          "name": "discharge_resistor1",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9268,7 +9235,7 @@
           ]
         },
         {
-          "name": "dischargeResistor2",
+          "name": "discharge_resistor2",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9282,7 +9249,7 @@
           ]
         },
         {
-          "name": "dischargeResistor3",
+          "name": "discharge_resistor3",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9296,7 +9263,7 @@
           ]
         },
         {
-          "name": "dischargeResistor4",
+          "name": "discharge_resistor4",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9310,7 +9277,7 @@
           ]
         },
         {
-          "name": "dischargeResistor5",
+          "name": "discharge_resistor5",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9337,7 +9304,7 @@
       ],
       "signals": [
         {
-          "name": "dischargeResistor1",
+          "name": "discharge_resistor1",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9351,7 +9318,7 @@
           ]
         },
         {
-          "name": "dischargeResistor2",
+          "name": "discharge_resistor2",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9365,7 +9332,7 @@
           ]
         },
         {
-          "name": "dischargeResistor3",
+          "name": "discharge_resistor3",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9379,7 +9346,7 @@
           ]
         },
         {
-          "name": "dischargeResistor4",
+          "name": "discharge_resistor4",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9393,7 +9360,7 @@
           ]
         },
         {
-          "name": "dischargeResistor5",
+          "name": "discharge_resistor5",
           "scale": 0.1,
           "min": -50,
           "offset": -50,
@@ -9422,9 +9389,6 @@
         {
           "name": "cell1",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9437,9 +9401,6 @@
         {
           "name": "cell2",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9452,9 +9413,6 @@
         {
           "name": "cell3",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9467,9 +9425,6 @@
         {
           "name": "cell4",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9482,9 +9437,6 @@
         {
           "name": "cell5",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9497,9 +9449,6 @@
         {
           "name": "cell6",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9512,9 +9461,6 @@
         {
           "name": "cell7",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9527,9 +9473,6 @@
         {
           "name": "cell8",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9542,9 +9485,6 @@
         {
           "name": "cell9",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9557,9 +9497,6 @@
         {
           "name": "cell10",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9572,9 +9509,6 @@
         {
           "name": "cell11",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9587,9 +9521,6 @@
         {
           "name": "cell12",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9602,9 +9533,6 @@
         {
           "name": "cell13",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9617,9 +9545,6 @@
         {
           "name": "cell14",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9632,9 +9557,6 @@
         {
           "name": "cell15",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9647,9 +9569,6 @@
         {
           "name": "cell16",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9662,9 +9581,6 @@
         {
           "name": "cell17",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9677,9 +9593,6 @@
         {
           "name": "cell18",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9692,9 +9605,6 @@
         {
           "name": "cell19",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9707,9 +9617,6 @@
         {
           "name": "cell20",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9722,9 +9629,6 @@
         {
           "name": "cell21",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9737,9 +9641,6 @@
         {
           "name": "cell22",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9752,9 +9653,6 @@
         {
           "name": "cell23",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9767,9 +9665,6 @@
         {
           "name": "cell24",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9795,9 +9690,6 @@
         {
           "name": "cell1",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9810,9 +9702,6 @@
         {
           "name": "cell2",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9825,9 +9714,6 @@
         {
           "name": "cell3",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9840,9 +9726,6 @@
         {
           "name": "cell4",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9855,9 +9738,6 @@
         {
           "name": "cell5",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9870,9 +9750,6 @@
         {
           "name": "cell6",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9885,9 +9762,6 @@
         {
           "name": "cell7",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9900,9 +9774,6 @@
         {
           "name": "cell8",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9915,9 +9786,6 @@
         {
           "name": "cell9",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9930,9 +9798,6 @@
         {
           "name": "cell10",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9945,9 +9810,6 @@
         {
           "name": "cell11",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9960,9 +9822,6 @@
         {
           "name": "cell12",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9975,9 +9834,6 @@
         {
           "name": "cell13",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -9990,9 +9846,6 @@
         {
           "name": "cell14",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10005,9 +9858,6 @@
         {
           "name": "cell15",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10020,9 +9870,6 @@
         {
           "name": "cell16",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10035,9 +9882,6 @@
         {
           "name": "cell17",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10050,9 +9894,6 @@
         {
           "name": "cell18",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10065,9 +9906,6 @@
         {
           "name": "cell19",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10080,9 +9918,6 @@
         {
           "name": "cell20",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10095,9 +9930,6 @@
         {
           "name": "cell21",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10110,9 +9942,6 @@
         {
           "name": "cell22",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10125,9 +9954,6 @@
         {
           "name": "cell23",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10140,9 +9966,6 @@
         {
           "name": "cell24",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10168,9 +9991,6 @@
         {
           "name": "cell1",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10183,9 +10003,6 @@
         {
           "name": "cell2",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10198,9 +10015,6 @@
         {
           "name": "cell3",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10213,9 +10027,6 @@
         {
           "name": "cell4",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10228,9 +10039,6 @@
         {
           "name": "cell5",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10243,9 +10051,6 @@
         {
           "name": "cell6",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10258,9 +10063,6 @@
         {
           "name": "cell7",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10273,9 +10075,6 @@
         {
           "name": "cell8",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10288,9 +10087,6 @@
         {
           "name": "cell9",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10303,9 +10099,6 @@
         {
           "name": "cell10",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10318,9 +10111,6 @@
         {
           "name": "cell11",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10333,9 +10123,6 @@
         {
           "name": "cell12",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10348,9 +10135,6 @@
         {
           "name": "cell13",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10363,9 +10147,6 @@
         {
           "name": "cell14",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10378,9 +10159,6 @@
         {
           "name": "cell15",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10393,9 +10171,6 @@
         {
           "name": "cell16",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10408,9 +10183,6 @@
         {
           "name": "cell17",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10423,9 +10195,6 @@
         {
           "name": "cell18",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10438,9 +10207,6 @@
         {
           "name": "cell19",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10453,9 +10219,6 @@
         {
           "name": "cell20",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10468,9 +10231,6 @@
         {
           "name": "cell21",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10483,9 +10243,6 @@
         {
           "name": "cell22",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10498,9 +10255,6 @@
         {
           "name": "cell23",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10513,9 +10267,6 @@
         {
           "name": "cell24",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10541,9 +10292,6 @@
         {
           "name": "cell1",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10556,9 +10304,6 @@
         {
           "name": "cell2",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10571,9 +10316,6 @@
         {
           "name": "cell3",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10586,9 +10328,6 @@
         {
           "name": "cell4",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10601,9 +10340,6 @@
         {
           "name": "cell5",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10616,9 +10352,6 @@
         {
           "name": "cell6",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10631,9 +10364,6 @@
         {
           "name": "cell7",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10646,9 +10376,6 @@
         {
           "name": "cell8",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10661,9 +10388,6 @@
         {
           "name": "cell9",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10676,9 +10400,6 @@
         {
           "name": "cell10",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10691,9 +10412,6 @@
         {
           "name": "cell11",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10706,9 +10424,6 @@
         {
           "name": "cell12",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10721,9 +10436,6 @@
         {
           "name": "cell13",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10736,9 +10448,6 @@
         {
           "name": "cell14",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10751,9 +10460,6 @@
         {
           "name": "cell15",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10766,9 +10472,6 @@
         {
           "name": "cell16",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10781,9 +10484,6 @@
         {
           "name": "cell17",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10796,9 +10496,6 @@
         {
           "name": "cell18",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10811,9 +10508,6 @@
         {
           "name": "cell19",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10826,9 +10520,6 @@
         {
           "name": "cell20",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10841,9 +10532,6 @@
         {
           "name": "cell21",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10856,9 +10544,6 @@
         {
           "name": "cell22",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10871,9 +10556,6 @@
         {
           "name": "cell23",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10886,9 +10568,6 @@
         {
           "name": "cell24",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10914,9 +10593,6 @@
         {
           "name": "cell1",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10929,9 +10605,6 @@
         {
           "name": "cell2",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10944,9 +10617,6 @@
         {
           "name": "cell3",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10959,9 +10629,6 @@
         {
           "name": "cell4",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10974,9 +10641,6 @@
         {
           "name": "cell5",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -10989,9 +10653,6 @@
         {
           "name": "cell6",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11004,9 +10665,6 @@
         {
           "name": "cell7",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11019,9 +10677,6 @@
         {
           "name": "cell8",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11034,9 +10689,6 @@
         {
           "name": "cell9",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11049,9 +10701,6 @@
         {
           "name": "cell10",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11064,9 +10713,6 @@
         {
           "name": "cell11",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11079,9 +10725,6 @@
         {
           "name": "cell12",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11094,9 +10737,6 @@
         {
           "name": "cell13",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11109,9 +10749,6 @@
         {
           "name": "cell14",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11124,9 +10761,6 @@
         {
           "name": "cell15",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11139,9 +10773,6 @@
         {
           "name": "cell16",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11154,9 +10785,6 @@
         {
           "name": "cell17",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11169,9 +10797,6 @@
         {
           "name": "cell18",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11184,9 +10809,6 @@
         {
           "name": "cell19",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11199,9 +10821,6 @@
         {
           "name": "cell20",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11214,9 +10833,6 @@
         {
           "name": "cell21",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11229,9 +10845,6 @@
         {
           "name": "cell22",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11244,9 +10857,6 @@
         {
           "name": "cell23",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11259,9 +10869,6 @@
         {
           "name": "cell24",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11287,9 +10894,6 @@
         {
           "name": "cell1",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11302,9 +10906,6 @@
         {
           "name": "cell2",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11317,9 +10918,6 @@
         {
           "name": "cell3",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11332,9 +10930,6 @@
         {
           "name": "cell4",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11347,9 +10942,6 @@
         {
           "name": "cell5",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11362,9 +10954,6 @@
         {
           "name": "cell6",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11377,9 +10966,6 @@
         {
           "name": "cell7",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11392,9 +10978,6 @@
         {
           "name": "cell8",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11407,9 +10990,6 @@
         {
           "name": "cell9",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11422,9 +11002,6 @@
         {
           "name": "cell10",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11437,9 +11014,6 @@
         {
           "name": "cell11",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11452,9 +11026,6 @@
         {
           "name": "cell12",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11467,9 +11038,6 @@
         {
           "name": "cell13",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11482,9 +11050,6 @@
         {
           "name": "cell14",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11497,9 +11062,6 @@
         {
           "name": "cell15",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11512,9 +11074,6 @@
         {
           "name": "cell16",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11527,9 +11086,6 @@
         {
           "name": "cell17",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11542,9 +11098,6 @@
         {
           "name": "cell18",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11557,9 +11110,6 @@
         {
           "name": "cell19",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11572,9 +11122,6 @@
         {
           "name": "cell20",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11587,9 +11134,6 @@
         {
           "name": "cell21",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11602,9 +11146,6 @@
         {
           "name": "cell22",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11617,9 +11158,6 @@
         {
           "name": "cell23",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11632,9 +11170,6 @@
         {
           "name": "cell24",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11682,7 +11217,7 @@
           ]
         },
         {
-          "name": "dutyCycle",
+          "name": "duty_cycle",
           "scale": 0.01,
           "min": 0,
           "max": 1,
@@ -11697,9 +11232,6 @@
         {
           "name": "ok",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "attributes": [
             {
@@ -11722,7 +11254,7 @@
       ],
       "signals": [
         {
-          "name": "interlockTsacVoltage",
+          "name": "interlock_tsac_voltage",
           "min": 0,
           "max": 27,
           "scale": 0.03,
@@ -11735,7 +11267,7 @@
           ]
         },
         {
-          "name": "amsVoltage",
+          "name": "ams_voltage",
           "min": 0,
           "max": 27,
           "scale": 0.03,
@@ -11748,7 +11280,7 @@
           ]
         },
         {
-          "name": "imdStatus",
+          "name": "imd_status",
           "type": "TsacMainboardImdStatus",
           "unit": "enum",
           "attributes": [
@@ -11759,7 +11291,7 @@
           ]
         },
         {
-          "name": "imdVoltage",
+          "name": "imd_voltage",
           "min": 0,
           "max": 27,
           "scale": 0.03,
@@ -11772,7 +11304,7 @@
           ]
         },
         {
-          "name": "airnVoltage",
+          "name": "airn_voltage",
           "min": 0,
           "max": 27,
           "scale": 0.03,
@@ -11785,7 +11317,7 @@
           ]
         },
         {
-          "name": "airpVoltage",
+          "name": "airp_voltage",
           "min": 0,
           "max": 27,
           "scale": 0.03,
@@ -11798,7 +11330,7 @@
           ]
         },
         {
-          "name": "prechargeVoltage",
+          "name": "precharge_voltage",
           "min": 0,
           "max": 27,
           "scale": 0.03,
@@ -11824,49 +11356,43 @@
       ],
       "signals": [
         {
-          "name": "airnOpenCom",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
+          "name": "airn_close_com",
+          "type": "bool",
           "unit": "bool",
           "bitfield": true,
           "attributes": [
             {
               "name": "StandardName",
-              "value": "Kraken_TsacMainboardFeedback_airnOpenCom_bool"
+              "value": "Kraken_TsacMainboardFeedback_airnCloseCom_bool"
             }
           ]
         },
         {
-          "name": "prechargeOpenCom",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
+          "name": "precharge_close_com",
+          "type": "bool",
           "unit": "bool",
           "bitfield": true,
           "attributes": [
             {
               "name": "StandardName",
-              "value": "Kraken_TsacMainboardFeedback_prechargeOpenCom_bool"
+              "value": "Kraken_TsacMainboardFeedback_prechargeCloseCom_bool"
             }
           ]
         },
         {
-          "name": "airpOpenCom",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
+          "name": "airp_close_com",
+          "type": "bool",
           "unit": "bool",
           "bitfield": true,
           "attributes": [
             {
               "name": "StandardName",
-              "value": "Kraken_TsacMainboardFeedback_airpOpenCom_bool"
+              "value": "Kraken_TsacMainboardFeedback_airpCloseCom_bool"
             }
           ]
         },
         {
-          "name": "airnOpenMec",
+          "name": "airn_open_mec",
           "scale": 0.03,
           "min": 0,
           "max": 27,
@@ -11879,10 +11405,8 @@
           ]
         },
         {
-          "name": "prechargeOpenMec",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
+          "name": "precharge_open_mec",
+          "type": "bool",
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11893,7 +11417,7 @@
           ]
         },
         {
-          "name": "airpOpenMec",
+          "name": "airp_open_mec",
           "scale": 0.03,
           "min": 0,
           "max": 27,
@@ -11906,10 +11430,8 @@
           ]
         },
         {
-          "name": "tsLessThan60V",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
+          "name": "ts_less_than_60v",
+          "type": "bool",
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11920,10 +11442,8 @@
           ]
         },
         {
-          "name": "plausibleStateLatched",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
+          "name": "plausible_state_latched",
+          "type": "bool",
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11934,10 +11454,8 @@
           ]
         },
         {
-          "name": "plausibleStatePersisted",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
+          "name": "plausible_state_persisted",
+          "type": "bool",
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11948,10 +11466,8 @@
           ]
         },
         {
-          "name": "plausibleState",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
+          "name": "plausible_state",
+          "type": "bool",
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -11962,7 +11478,7 @@
           ]
         },
         {
-          "name": "plausibleStateRc",
+          "name": "plausible_state_rc",
           "scale": 0.03,
           "min": 0,
           "max": 27,
@@ -11975,24 +11491,20 @@
           ]
         },
         {
-          "name": "bmsFaultCockpitLed",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
+          "name": "ams_fault_cockpit_led",
+          "type": "bool",
           "unit": "bool",
           "bitfield": true,
           "attributes": [
             {
               "name": "StandardName",
-              "value": "Kraken_TsacMainboardFeedback_bmsFaultCockpitLed_bool"
+              "value": "Kraken_TsacMainboardFeedback_amsFaultCockpitLed_bool"
             }
           ]
         },
         {
-          "name": "imdFaultCockpitLed",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
+          "name": "imd_fault_cockpit_led",
+          "type": "bool",
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12003,10 +11515,8 @@
           ]
         },
         {
-          "name": "extFaultCockpitLed",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
+          "name": "ext_fault_cockpit_led",
+          "type": "bool",
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12017,7 +11527,7 @@
           ]
         },
         {
-          "name": "tsalGreen",
+          "name": "tsal_green",
           "scale": 0.03,
           "min": 0,
           "max": 27,
@@ -12043,7 +11553,7 @@
       ],
       "signals": [
         {
-          "name": "sdIn",
+          "name": "sd_in",
           "scale": 0.03,
           "min": 0,
           "max": 27,
@@ -12056,7 +11566,7 @@
           ]
         },
         {
-          "name": "sdEnd",
+          "name": "sd_end",
           "scale": 0.03,
           "min": 0,
           "max": 27,
@@ -12071,7 +11581,788 @@
       ]
     },
     {
-      "name": "TsacMainboardError",
+      "name": "TsacMainboardStatusFlags",
+      "priority": "safety_monitoring",
+      "sender": "TsacMainboard",
+      "comment": "Every flag of the mainboard status: faults (never cleared once set), pending requests and hardware conditions, in the order of mainboard-status.h",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "fault_post",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The Power-On Self Test failed",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultPost_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_cell_undervoltage",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "A cell voltage is below the minimum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultCellUndervoltage_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_cell_overvoltage",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "A cell voltage is above the maximum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultCellOvervoltage_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_cell_undertemperature",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "A cell temperature is below the minimum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultCellUndertemperature_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_cell_overtemperature",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "A cell temperature is above the maximum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultCellOvertemperature_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_discharge_resistor_undertemperature",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "A discharge resistor temperature is below the minimum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultDischargeResistorUndertemperature_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_discharge_resistor_overtemperature",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "A discharge resistor temperature is above the maximum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultDischargeResistorOvertemperature_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_overcurrent",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The pack current is above the maximum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultOvercurrent_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_overpower",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The pack power is above the maximum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultOverpower_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_cooling_undertemperature",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "A cooling temperature is below the minimum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultCoolingUndertemperature_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_cooling_overtemperature",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "A cooling temperature is above the maximum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultCoolingOvertemperature_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_cellboard",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "A cellboard reported an error or went in its fatal state",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultCellboard_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_feedback",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "An analog signal is in error state",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultFeedback_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_imd",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The IMD detected an insulation fault",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultImd_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_voltage_indicator_disconnected",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The TS voltage indicator is not connected",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultVoltageIndicatorDisconnected_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_phc",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "A PHC check was not run in time",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultPhc_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_watchdogs",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "A function of the watchdog pool returned an error",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultWatchdogs_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_stale_cell_voltages",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The cell voltages from the cellboards are too old",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultStaleCellVoltages_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_stale_cell_temperatures",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The cell temperatures from the cellboards are too old",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultStaleCellTemperatures_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_stale_cellboard_status",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The status of a cellboard is too old",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultStaleCellboardStatus_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_stale_current",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The current sensor readings are too old",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultStaleCurrent_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_stale_adc",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "An MCU ADC conversion did not complete in time: analog feedback and cooling temperatures",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultStaleAdc_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_stale_external_adc",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The external ADC was not read successfully in time: TS and pack voltages, linear regulator and precharge temperatures",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultStaleExternalAdc_bool"
+            }
+          ]
+        },
+        {
+          "name": "fault_stale_imd",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The IMD PWM signal was not captured in time",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_faultStaleImd_bool"
+            }
+          ]
+        },
+        {
+          "name": "request_ts_on",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The ECU asked to turn on the Tractive System",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_requestTsOn_bool"
+            }
+          ]
+        },
+        {
+          "name": "request_ts_off",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The ECU asked to turn off the Tractive System, or its messages timed out",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_requestTsOff_bool"
+            }
+          ]
+        },
+        {
+          "name": "request_keep_ts_on",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The ECU asked to keep the Tractive System on",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_requestKeepTsOn_bool"
+            }
+          ]
+        },
+        {
+          "name": "request_flash",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "A flash procedure was requested",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_requestFlash_bool"
+            }
+          ]
+        },
+        {
+          "name": "request_balancing",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "Balancing is requested",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_requestBalancing_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_airn_close_commanded",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The AIR- command line reads closed",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionAirnCloseCommanded_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_airn_closed",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The AIR- is mechanically closed",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionAirnClosed_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_precharge_close_commanded",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The precharge relay command line reads closed",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionPrechargeCloseCommanded_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_precharge_closed",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The precharge relay is mechanically closed",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionPrechargeClosed_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_airp_close_commanded",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The AIR+ command line reads closed",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionAirpCloseCommanded_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_airp_closed",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The AIR+ is mechanically closed",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionAirpClosed_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_pack_balanced",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The delta of the pack is below the balancing threshold",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionPackBalanced_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_ts_below_60v",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The TS voltage is below 60V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionTsBelow60V_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_tsal_green",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The TSAL shows green",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionTsalGreen_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_voltage_indicator_connected",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The TS voltage indicator is connected",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionVoltageIndicatorConnected_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_precharge_complete",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The TS voltage reached the precharge threshold",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionPrechargeComplete_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_plausible_state",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The plausibility check passes, raw value",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionPlausibleState_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_plausible_state_filtered",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The plausibility check passes after the RC filter",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionPlausibleStateFiltered_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_plausible_state_persisted",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The plausibility check passes, persisted value, prefer this one",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionPlausibleStatePersisted_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_ams_fault_latched",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The AMS fault latch tripped",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionAmsFaultLatched_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_imd_fault_latched",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The IMD fault latch tripped",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionImdFaultLatched_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_plausibility_fault_latched",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The plausibility fault latch tripped",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionPlausibilityFaultLatched_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_external_fault_latched",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The external fault latch tripped",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionExternalFaultLatched_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_latch_reset_active",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The latch reset signal is active",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionLatchResetActive_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_ams_cockpit_led_on",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The AMS LED in the cockpit is on",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionAmsCockpitLedOn_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_imd_cockpit_led_on",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The IMD LED in the cockpit is on",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionImdCockpitLedOn_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_imd_ok",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The IMD reports no insulation fault",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionImdOk_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_sd_in_closed",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The shutdown circuit is closed up to the BMS input",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionSdInClosed_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_sd_ams_node_closed",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The shutdown circuit is closed after the AMS node",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionSdAmsNodeClosed_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_sd_imd_node_closed",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The shutdown circuit is closed after the IMD node",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionSdImdNodeClosed_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_sd_out_closed",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The shutdown circuit is closed up to the BMS output",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionSdOutClosed_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_sd_end_closed",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The shutdown circuit is closed up to the AIRs",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionSdEndClosed_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_mcu_5v_ok",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The 5V supply of the MCU is present",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionMcu5VOk_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_probing_3v3_ok",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The 3V3 supply is present",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionProbing3V3Ok_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_handcart_connected",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The mainboard is connected to the handcart",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardStatusFlags_conditionHandcartConnected_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard1Error",
       "priority": "safety_monitoring",
       "sender": "TsacMainboard",
       "attributes": [
@@ -12084,232 +12375,6 @@
         {
           "name": "post",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
-          "unit": "bool",
-          "bitfield": true,
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_TsacMainboardError_post_bool"
-            }
-          ]
-        },
-        {
-          "name": "overcurrent",
-          "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
-          "unit": "bool",
-          "bitfield": true,
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_TsacMainboardError_overcurrent_bool"
-            }
-          ]
-        },
-        {
-          "name": "overpower",
-          "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
-          "unit": "bool",
-          "bitfield": true,
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_TsacMainboardError_overpower_bool"
-            }
-          ]
-        },
-        {
-          "name": "undervoltage",
-          "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
-          "unit": "bool",
-          "bitfield": true,
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_TsacMainboardError_undervoltage_bool"
-            }
-          ]
-        },
-        {
-          "name": "overvoltage",
-          "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
-          "unit": "bool",
-          "bitfield": true,
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_TsacMainboardError_overvoltage_bool"
-            }
-          ]
-        },
-        {
-          "name": "undertemperature",
-          "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
-          "unit": "bool",
-          "bitfield": true,
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_TsacMainboardError_undertemperature_bool"
-            }
-          ]
-        },
-        {
-          "name": "overtemperature",
-          "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
-          "unit": "bool",
-          "bitfield": true,
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_TsacMainboardError_overtemperature_bool"
-            }
-          ]
-        },
-        {
-          "name": "canCommunication",
-          "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
-          "unit": "bool",
-          "bitfield": true,
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_TsacMainboardError_canCommunication_bool"
-            }
-          ]
-        },
-        {
-          "name": "currentSensorCommunication",
-          "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
-          "unit": "bool",
-          "bitfield": true,
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_TsacMainboardError_currentSensorCommunication_bool"
-            }
-          ]
-        },
-        {
-          "name": "coolingUndertemperature",
-          "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
-          "unit": "bool",
-          "bitfield": true,
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_TsacMainboardError_coolingUndertemperature_bool"
-            }
-          ]
-        },
-        {
-          "name": "coolingOvertemperature",
-          "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
-          "unit": "bool",
-          "bitfield": true,
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_TsacMainboardError_coolingOvertemperature_bool"
-            }
-          ]
-        },
-        {
-          "name": "cellboard",
-          "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
-          "unit": "bool",
-          "bitfield": true,
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_TsacMainboardError_cellboard_bool"
-            }
-          ]
-        },
-        {
-          "name": "connectorDisconnected",
-          "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
-          "unit": "bool",
-          "bitfield": true,
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_TsacMainboardError_connectorDisconnected_bool"
-            }
-          ]
-        },
-        {
-          "name": "imd",
-          "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
-          "unit": "bool",
-          "bitfield": true,
-          "attributes": [
-            {
-              "name": "StandardName",
-              "value": "Kraken_TsacMainboardError_imd_bool"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "TsacCellboardErrorA",
-      "priority": "safety_monitoring",
-      "sender": "TsacMainboard",
-      "attributes": [
-        {
-          "name": "GenMsgCycleTime",
-          "value": 250
-        }
-      ],
-      "signals": [
-        {
-          "name": "cellboard1Post",
-          "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12320,11 +12385,8 @@
           ]
         },
         {
-          "name": "cellboard1CellUndervoltage",
+          "name": "cell_undervoltage",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12335,11 +12397,8 @@
           ]
         },
         {
-          "name": "cellboard1CellOvervoltage",
+          "name": "cell_overvoltage",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12350,11 +12409,8 @@
           ]
         },
         {
-          "name": "cellboard1CellUndertemperature",
+          "name": "cell_undertemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12365,11 +12421,8 @@
           ]
         },
         {
-          "name": "cellboard1CellOvertemperature",
+          "name": "cell_overtemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12380,11 +12433,8 @@
           ]
         },
         {
-          "name": "cellboard1DischargeResistorUndertemperature",
+          "name": "discharge_resistor_undertemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12395,11 +12445,8 @@
           ]
         },
         {
-          "name": "cellboard1DischargeResistorOvertemperature",
+          "name": "discharge_resistor_overtemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12410,11 +12457,8 @@
           ]
         },
         {
-          "name": "cellboard1CanCommunication",
+          "name": "can_communication",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12425,11 +12469,8 @@
           ]
         },
         {
-          "name": "cellboard1Flash",
+          "name": "flash",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12440,11 +12481,8 @@
           ]
         },
         {
-          "name": "cellboard1BmsMonitorCommunication",
+          "name": "bms_monitor_communication",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12455,11 +12493,8 @@
           ]
         },
         {
-          "name": "cellboard1OpenWire1",
+          "name": "open_wire1",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12470,11 +12505,8 @@
           ]
         },
         {
-          "name": "cellboard1OpenWire2",
+          "name": "open_wire2",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12485,11 +12517,8 @@
           ]
         },
         {
-          "name": "cellboard1OpenWire3",
+          "name": "open_wire3",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12500,11 +12529,8 @@
           ]
         },
         {
-          "name": "cellboard1OpenWire4",
+          "name": "open_wire4",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12515,11 +12541,8 @@
           ]
         },
         {
-          "name": "cellboard1OpenWire5",
+          "name": "open_wire5",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12530,11 +12553,8 @@
           ]
         },
         {
-          "name": "cellboard1OpenWire6",
+          "name": "open_wire6",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12545,11 +12565,8 @@
           ]
         },
         {
-          "name": "cellboard1OpenWire7",
+          "name": "open_wire7",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12560,11 +12577,8 @@
           ]
         },
         {
-          "name": "cellboard1OpenWire8",
+          "name": "open_wire8",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12575,11 +12589,8 @@
           ]
         },
         {
-          "name": "cellboard1OpenWire9",
+          "name": "open_wire9",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12590,11 +12601,8 @@
           ]
         },
         {
-          "name": "cellboard1OpenWire10",
+          "name": "open_wire10",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12605,11 +12613,8 @@
           ]
         },
         {
-          "name": "cellboard1OpenWire11",
+          "name": "open_wire11",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12620,11 +12625,8 @@
           ]
         },
         {
-          "name": "cellboard1OpenWire12",
+          "name": "open_wire12",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12635,11 +12637,8 @@
           ]
         },
         {
-          "name": "cellboard1OpenWire13",
+          "name": "open_wire13",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12648,13 +12647,23 @@
               "value": "Kraken_TsacCellboard1Error_openWire13_bool"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard2Error",
+      "priority": "safety_monitoring",
+      "sender": "TsacMainboard",
+      "attributes": [
         {
-          "name": "cellboard2Post",
+          "name": "GenMsgCycleTime",
+          "value": 250
+        }
+      ],
+      "signals": [
+        {
+          "name": "post",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12665,11 +12674,8 @@
           ]
         },
         {
-          "name": "cellboard2CellUndervoltage",
+          "name": "cell_undervoltage",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12680,11 +12686,8 @@
           ]
         },
         {
-          "name": "cellboard2CellOvervoltage",
+          "name": "cell_overvoltage",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12695,11 +12698,8 @@
           ]
         },
         {
-          "name": "cellboard2CellUndertemperature",
+          "name": "cell_undertemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12710,11 +12710,8 @@
           ]
         },
         {
-          "name": "cellboard2CellOvertemperature",
+          "name": "cell_overtemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12725,11 +12722,8 @@
           ]
         },
         {
-          "name": "cellboard2DischargeResistorUndertemperature",
+          "name": "discharge_resistor_undertemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12740,11 +12734,8 @@
           ]
         },
         {
-          "name": "cellboard2DischargeResistorOvertemperature",
+          "name": "discharge_resistor_overtemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12755,11 +12746,8 @@
           ]
         },
         {
-          "name": "cellboard2CanCommunication",
+          "name": "can_communication",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12770,11 +12758,8 @@
           ]
         },
         {
-          "name": "cellboard2Flash",
+          "name": "flash",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12785,11 +12770,8 @@
           ]
         },
         {
-          "name": "cellboard2BmsMonitorCommunication",
+          "name": "bms_monitor_communication",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12800,11 +12782,8 @@
           ]
         },
         {
-          "name": "cellboard2OpenWire1",
+          "name": "open_wire1",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12815,11 +12794,8 @@
           ]
         },
         {
-          "name": "cellboard2OpenWire2",
+          "name": "open_wire2",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12830,11 +12806,8 @@
           ]
         },
         {
-          "name": "cellboard2OpenWire3",
+          "name": "open_wire3",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12845,11 +12818,8 @@
           ]
         },
         {
-          "name": "cellboard2OpenWire4",
+          "name": "open_wire4",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12860,11 +12830,8 @@
           ]
         },
         {
-          "name": "cellboard2OpenWire5",
+          "name": "open_wire5",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12875,11 +12842,8 @@
           ]
         },
         {
-          "name": "cellboard2OpenWire6",
+          "name": "open_wire6",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12890,11 +12854,8 @@
           ]
         },
         {
-          "name": "cellboard2OpenWire7",
+          "name": "open_wire7",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12905,11 +12866,8 @@
           ]
         },
         {
-          "name": "cellboard2OpenWire8",
+          "name": "open_wire8",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12920,11 +12878,8 @@
           ]
         },
         {
-          "name": "cellboard2OpenWire9",
+          "name": "open_wire9",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12935,11 +12890,8 @@
           ]
         },
         {
-          "name": "cellboard2OpenWire10",
+          "name": "open_wire10",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12950,11 +12902,8 @@
           ]
         },
         {
-          "name": "cellboard2OpenWire11",
+          "name": "open_wire11",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12965,11 +12914,8 @@
           ]
         },
         {
-          "name": "cellboard2OpenWire12",
+          "name": "open_wire12",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12980,11 +12926,8 @@
           ]
         },
         {
-          "name": "cellboard2OpenWire13",
+          "name": "open_wire13",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -12997,7 +12940,7 @@
       ]
     },
     {
-      "name": "TsacCellboardErrorB",
+      "name": "TsacCellboard3Error",
       "priority": "safety_monitoring",
       "sender": "TsacMainboard",
       "attributes": [
@@ -13008,11 +12951,8 @@
       ],
       "signals": [
         {
-          "name": "cellboard3Post",
+          "name": "post",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13023,11 +12963,8 @@
           ]
         },
         {
-          "name": "cellboard3CellUndervoltage",
+          "name": "cell_undervoltage",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13038,11 +12975,8 @@
           ]
         },
         {
-          "name": "cellboard3CellOvervoltage",
+          "name": "cell_overvoltage",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13053,11 +12987,8 @@
           ]
         },
         {
-          "name": "cellboard3CellUndertemperature",
+          "name": "cell_undertemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13068,11 +12999,8 @@
           ]
         },
         {
-          "name": "cellboard3CellOvertemperature",
+          "name": "cell_overtemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13083,11 +13011,8 @@
           ]
         },
         {
-          "name": "cellboard3DischargeResistorUndertemperature",
+          "name": "discharge_resistor_undertemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13098,11 +13023,8 @@
           ]
         },
         {
-          "name": "cellboard3DischargeResistorOvertemperature",
+          "name": "discharge_resistor_overtemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13113,11 +13035,8 @@
           ]
         },
         {
-          "name": "cellboard3CanCommunication",
+          "name": "can_communication",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13128,11 +13047,8 @@
           ]
         },
         {
-          "name": "cellboard3Flash",
+          "name": "flash",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13143,11 +13059,8 @@
           ]
         },
         {
-          "name": "cellboard3BmsMonitorCommunication",
+          "name": "bms_monitor_communication",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13158,11 +13071,8 @@
           ]
         },
         {
-          "name": "cellboard3OpenWire1",
+          "name": "open_wire1",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13173,11 +13083,8 @@
           ]
         },
         {
-          "name": "cellboard3OpenWire2",
+          "name": "open_wire2",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13188,11 +13095,8 @@
           ]
         },
         {
-          "name": "cellboard3OpenWire3",
+          "name": "open_wire3",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13203,11 +13107,8 @@
           ]
         },
         {
-          "name": "cellboard3OpenWire4",
+          "name": "open_wire4",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13218,11 +13119,8 @@
           ]
         },
         {
-          "name": "cellboard3OpenWire5",
+          "name": "open_wire5",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13233,11 +13131,8 @@
           ]
         },
         {
-          "name": "cellboard3OpenWire6",
+          "name": "open_wire6",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13248,11 +13143,8 @@
           ]
         },
         {
-          "name": "cellboard3OpenWire7",
+          "name": "open_wire7",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13263,11 +13155,8 @@
           ]
         },
         {
-          "name": "cellboard3OpenWire8",
+          "name": "open_wire8",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13278,11 +13167,8 @@
           ]
         },
         {
-          "name": "cellboard3OpenWire9",
+          "name": "open_wire9",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13293,11 +13179,8 @@
           ]
         },
         {
-          "name": "cellboard3OpenWire10",
+          "name": "open_wire10",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13308,11 +13191,8 @@
           ]
         },
         {
-          "name": "cellboard3OpenWire11",
+          "name": "open_wire11",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13323,11 +13203,8 @@
           ]
         },
         {
-          "name": "cellboard3OpenWire12",
+          "name": "open_wire12",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13338,11 +13215,8 @@
           ]
         },
         {
-          "name": "cellboard3OpenWire13",
+          "name": "open_wire13",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13351,28 +13225,35 @@
               "value": "Kraken_TsacCellboard3Error_openWire13_bool"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard4Error",
+      "priority": "safety_monitoring",
+      "sender": "TsacMainboard",
+      "attributes": [
         {
-          "name": "cellboard4Post",
+          "name": "GenMsgCycleTime",
+          "value": 250
+        }
+      ],
+      "signals": [
+        {
+          "name": "post",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
             {
               "name": "StandardName",
-              "value": "Kraken_TsacCellboard3Error_post_bool"
+              "value": "Kraken_TsacCellboard4Error_post_bool"
             }
           ]
         },
         {
-          "name": "cellboard4CellUndervoltage",
+          "name": "cell_undervoltage",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13383,11 +13264,8 @@
           ]
         },
         {
-          "name": "cellboard4CellOvervoltage",
+          "name": "cell_overvoltage",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13398,11 +13276,8 @@
           ]
         },
         {
-          "name": "cellboard4CellUndertemperature",
+          "name": "cell_undertemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13413,11 +13288,8 @@
           ]
         },
         {
-          "name": "cellboard4CellOvertemperature",
+          "name": "cell_overtemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13428,11 +13300,8 @@
           ]
         },
         {
-          "name": "cellboard4DischargeResistorUndertemperature",
+          "name": "discharge_resistor_undertemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13443,11 +13312,8 @@
           ]
         },
         {
-          "name": "cellboard4DischargeResistorOvertemperature",
+          "name": "discharge_resistor_overtemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13458,11 +13324,8 @@
           ]
         },
         {
-          "name": "cellboard4CanCommunication",
+          "name": "can_communication",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13473,11 +13336,8 @@
           ]
         },
         {
-          "name": "cellboard4Flash",
+          "name": "flash",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13488,11 +13348,8 @@
           ]
         },
         {
-          "name": "cellboard4BmsMonitorCommunication",
+          "name": "bms_monitor_communication",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13503,11 +13360,8 @@
           ]
         },
         {
-          "name": "cellboard4OpenWire1",
+          "name": "open_wire1",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13518,11 +13372,8 @@
           ]
         },
         {
-          "name": "cellboard4OpenWire2",
+          "name": "open_wire2",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13533,11 +13384,8 @@
           ]
         },
         {
-          "name": "cellboard4OpenWire3",
+          "name": "open_wire3",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13548,11 +13396,8 @@
           ]
         },
         {
-          "name": "cellboard4OpenWire4",
+          "name": "open_wire4",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13563,11 +13408,8 @@
           ]
         },
         {
-          "name": "cellboard4OpenWire5",
+          "name": "open_wire5",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13578,11 +13420,8 @@
           ]
         },
         {
-          "name": "cellboard4OpenWire6",
+          "name": "open_wire6",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13593,11 +13432,8 @@
           ]
         },
         {
-          "name": "cellboard4OpenWire7",
+          "name": "open_wire7",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13608,11 +13444,8 @@
           ]
         },
         {
-          "name": "cellboard4OpenWire8",
+          "name": "open_wire8",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13623,11 +13456,8 @@
           ]
         },
         {
-          "name": "cellboard4OpenWire9",
+          "name": "open_wire9",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13638,11 +13468,8 @@
           ]
         },
         {
-          "name": "cellboard4OpenWire10",
+          "name": "open_wire10",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13653,11 +13480,8 @@
           ]
         },
         {
-          "name": "cellboard4OpenWire11",
+          "name": "open_wire11",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13668,11 +13492,8 @@
           ]
         },
         {
-          "name": "cellboard4OpenWire12",
+          "name": "open_wire12",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13683,11 +13504,8 @@
           ]
         },
         {
-          "name": "cellboard4OpenWire13",
+          "name": "open_wire13",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13700,7 +13518,7 @@
       ]
     },
     {
-      "name": "TsacCellboardErrorC",
+      "name": "TsacCellboard5Error",
       "priority": "safety_monitoring",
       "sender": "TsacMainboard",
       "attributes": [
@@ -13711,11 +13529,8 @@
       ],
       "signals": [
         {
-          "name": "cellboard5Post",
+          "name": "post",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13726,11 +13541,8 @@
           ]
         },
         {
-          "name": "cellboard5CellUndervoltage",
+          "name": "cell_undervoltage",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13741,11 +13553,8 @@
           ]
         },
         {
-          "name": "cellboard5CellOvervoltage",
+          "name": "cell_overvoltage",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13756,11 +13565,8 @@
           ]
         },
         {
-          "name": "cellboard5CellUndertemperature",
+          "name": "cell_undertemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13771,11 +13577,8 @@
           ]
         },
         {
-          "name": "cellboard5CellOvertemperature",
+          "name": "cell_overtemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13786,11 +13589,8 @@
           ]
         },
         {
-          "name": "cellboard5DischargeResistorUndertemperature",
+          "name": "discharge_resistor_undertemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13801,11 +13601,8 @@
           ]
         },
         {
-          "name": "cellboard5DischargeResistorOvertemperature",
+          "name": "discharge_resistor_overtemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13816,11 +13613,8 @@
           ]
         },
         {
-          "name": "cellboard5CanCommunication",
+          "name": "can_communication",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13831,11 +13625,8 @@
           ]
         },
         {
-          "name": "cellboard5Flash",
+          "name": "flash",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13846,11 +13637,8 @@
           ]
         },
         {
-          "name": "cellboard5BmsMonitorCommunication",
+          "name": "bms_monitor_communication",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13861,11 +13649,8 @@
           ]
         },
         {
-          "name": "cellboard5OpenWire1",
+          "name": "open_wire1",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13876,11 +13661,8 @@
           ]
         },
         {
-          "name": "cellboard5OpenWire2",
+          "name": "open_wire2",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13891,11 +13673,8 @@
           ]
         },
         {
-          "name": "cellboard5OpenWire3",
+          "name": "open_wire3",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13906,11 +13685,8 @@
           ]
         },
         {
-          "name": "cellboard5OpenWire4",
+          "name": "open_wire4",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13921,11 +13697,8 @@
           ]
         },
         {
-          "name": "cellboard5OpenWire5",
+          "name": "open_wire5",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13936,11 +13709,8 @@
           ]
         },
         {
-          "name": "cellboard5OpenWire6",
+          "name": "open_wire6",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13951,11 +13721,8 @@
           ]
         },
         {
-          "name": "cellboard5OpenWire7",
+          "name": "open_wire7",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13966,11 +13733,8 @@
           ]
         },
         {
-          "name": "cellboard5OpenWire8",
+          "name": "open_wire8",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13981,11 +13745,8 @@
           ]
         },
         {
-          "name": "cellboard5OpenWire9",
+          "name": "open_wire9",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -13996,11 +13757,8 @@
           ]
         },
         {
-          "name": "cellboard5OpenWire10",
+          "name": "open_wire10",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14011,11 +13769,8 @@
           ]
         },
         {
-          "name": "cellboard5OpenWire11",
+          "name": "open_wire11",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14026,11 +13781,8 @@
           ]
         },
         {
-          "name": "cellboard5OpenWire12",
+          "name": "open_wire12",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14041,11 +13793,8 @@
           ]
         },
         {
-          "name": "cellboard5OpenWire13",
+          "name": "open_wire13",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14054,13 +13803,23 @@
               "value": "Kraken_TsacCellboard5Error_openWire13_bool"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard6Error",
+      "priority": "safety_monitoring",
+      "sender": "TsacMainboard",
+      "attributes": [
         {
-          "name": "cellboard6Post",
+          "name": "GenMsgCycleTime",
+          "value": 250
+        }
+      ],
+      "signals": [
+        {
+          "name": "post",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14071,11 +13830,8 @@
           ]
         },
         {
-          "name": "cellboard6CellUndervoltage",
+          "name": "cell_undervoltage",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14086,11 +13842,8 @@
           ]
         },
         {
-          "name": "cellboard6CellOvervoltage",
+          "name": "cell_overvoltage",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14101,11 +13854,8 @@
           ]
         },
         {
-          "name": "cellboard6CellUndertemperature",
+          "name": "cell_undertemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14116,11 +13866,8 @@
           ]
         },
         {
-          "name": "cellboard6CellOvertemperature",
+          "name": "cell_overtemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14131,11 +13878,8 @@
           ]
         },
         {
-          "name": "cellboard6DischargeResistorUndertemperature",
+          "name": "discharge_resistor_undertemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14146,11 +13890,8 @@
           ]
         },
         {
-          "name": "cellboard6DischargeResistorOvertemperature",
+          "name": "discharge_resistor_overtemperature",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14161,11 +13902,8 @@
           ]
         },
         {
-          "name": "cellboard6CanCommunication",
+          "name": "can_communication",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14176,11 +13914,8 @@
           ]
         },
         {
-          "name": "cellboard6Flash",
+          "name": "flash",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14191,11 +13926,8 @@
           ]
         },
         {
-          "name": "cellboard6BmsMonitorCommunication",
+          "name": "bms_monitor_communication",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14206,11 +13938,8 @@
           ]
         },
         {
-          "name": "cellboard6OpenWire1",
+          "name": "open_wire1",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14221,11 +13950,8 @@
           ]
         },
         {
-          "name": "cellboard6OpenWire2",
+          "name": "open_wire2",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14236,11 +13962,8 @@
           ]
         },
         {
-          "name": "cellboard6OpenWire3",
+          "name": "open_wire3",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14251,11 +13974,8 @@
           ]
         },
         {
-          "name": "cellboard6OpenWire4",
+          "name": "open_wire4",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14266,11 +13986,8 @@
           ]
         },
         {
-          "name": "cellboard6OpenWire5",
+          "name": "open_wire5",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14281,11 +13998,8 @@
           ]
         },
         {
-          "name": "cellboard6OpenWire6",
+          "name": "open_wire6",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14296,11 +14010,8 @@
           ]
         },
         {
-          "name": "cellboard6OpenWire7",
+          "name": "open_wire7",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14311,11 +14022,8 @@
           ]
         },
         {
-          "name": "cellboard6OpenWire8",
+          "name": "open_wire8",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14326,11 +14034,8 @@
           ]
         },
         {
-          "name": "cellboard6OpenWire9",
+          "name": "open_wire9",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14341,11 +14046,8 @@
           ]
         },
         {
-          "name": "cellboard6OpenWire10",
+          "name": "open_wire10",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14356,11 +14058,8 @@
           ]
         },
         {
-          "name": "cellboard6OpenWire11",
+          "name": "open_wire11",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14371,11 +14070,8 @@
           ]
         },
         {
-          "name": "cellboard6OpenWire12",
+          "name": "open_wire12",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
@@ -14386,17 +14082,1289 @@
           ]
         },
         {
-          "name": "cellboard6OpenWire13",
+          "name": "open_wire13",
           "type": "bool",
-          "scale": 1,
-          "min": 0,
-          "max": 1,
           "unit": "bool",
           "bitfield": true,
           "attributes": [
             {
               "name": "StandardName",
               "value": "Kraken_TsacCellboard6Error_openWire13_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacMainboardBalancingInfo",
+      "priority": "monitoring",
+      "sender": "TsacMainboard",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 500
+        }
+      ],
+      "signals": [
+        {
+          "name": "active",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The cellboards are balancing",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardBalancing_active_bool"
+            }
+          ]
+        },
+        {
+          "name": "target",
+          "scale": 0.005,
+          "min": 2,
+          "offset": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardBalancing_target_V"
+            }
+          ]
+        },
+        {
+          "name": "threshold",
+          "scale": 0.005,
+          "min": 0,
+          "max": 0.2,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardBalancing_threshold_V"
+            }
+          ]
+        },
+        {
+          "name": "pack_balanced",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The pack delta is below the balancing threshold",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardBalancing_packBalanced_bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacMainboardDischargeTemperatureInfo",
+      "priority": "monitoring",
+      "sender": "TsacMainboard",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 500
+        }
+      ],
+      "signals": [
+        {
+          "name": "min",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTemperatureDischarge_min_degC"
+            }
+          ]
+        },
+        {
+          "name": "max",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTemperatureDischarge_max_degC"
+            }
+          ]
+        },
+        {
+          "name": "average",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTemperatureDischarge_average_degC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard1VoltageInfo",
+      "priority": "monitoring",
+      "sender": "TsacMainboard",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "total",
+          "scale": 0.005,
+          "min": 48,
+          "offset": 48,
+          "max": 108,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard1Voltage_total_V"
+            }
+          ]
+        },
+        {
+          "name": "average",
+          "scale": 0.005,
+          "min": 2,
+          "offset": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard1Voltage_average_V"
+            }
+          ]
+        },
+        {
+          "name": "min",
+          "scale": 0.005,
+          "min": 2,
+          "offset": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard1Voltage_min_V"
+            }
+          ]
+        },
+        {
+          "name": "max",
+          "scale": 0.005,
+          "min": 2,
+          "offset": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard1Voltage_max_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard1TemperatureInfo",
+      "priority": "monitoring",
+      "sender": "TsacMainboard",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "min",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard1Temperature_min_degC"
+            }
+          ]
+        },
+        {
+          "name": "max",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard1Temperature_max_degC"
+            }
+          ]
+        },
+        {
+          "name": "average",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard1Temperature_average_degC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard2VoltageInfo",
+      "priority": "monitoring",
+      "sender": "TsacMainboard",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "total",
+          "scale": 0.005,
+          "min": 48,
+          "offset": 48,
+          "max": 108,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard2Voltage_total_V"
+            }
+          ]
+        },
+        {
+          "name": "average",
+          "scale": 0.005,
+          "min": 2,
+          "offset": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard2Voltage_average_V"
+            }
+          ]
+        },
+        {
+          "name": "min",
+          "scale": 0.005,
+          "min": 2,
+          "offset": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard2Voltage_min_V"
+            }
+          ]
+        },
+        {
+          "name": "max",
+          "scale": 0.005,
+          "min": 2,
+          "offset": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard2Voltage_max_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard2TemperatureInfo",
+      "priority": "monitoring",
+      "sender": "TsacMainboard",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "min",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard2Temperature_min_degC"
+            }
+          ]
+        },
+        {
+          "name": "max",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard2Temperature_max_degC"
+            }
+          ]
+        },
+        {
+          "name": "average",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard2Temperature_average_degC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard3VoltageInfo",
+      "priority": "monitoring",
+      "sender": "TsacMainboard",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "total",
+          "scale": 0.005,
+          "min": 48,
+          "offset": 48,
+          "max": 108,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Voltage_total_V"
+            }
+          ]
+        },
+        {
+          "name": "average",
+          "scale": 0.005,
+          "min": 2,
+          "offset": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Voltage_average_V"
+            }
+          ]
+        },
+        {
+          "name": "min",
+          "scale": 0.005,
+          "min": 2,
+          "offset": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Voltage_min_V"
+            }
+          ]
+        },
+        {
+          "name": "max",
+          "scale": 0.005,
+          "min": 2,
+          "offset": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Voltage_max_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard3TemperatureInfo",
+      "priority": "monitoring",
+      "sender": "TsacMainboard",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "min",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Temperature_min_degC"
+            }
+          ]
+        },
+        {
+          "name": "max",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Temperature_max_degC"
+            }
+          ]
+        },
+        {
+          "name": "average",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard3Temperature_average_degC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard4VoltageInfo",
+      "priority": "monitoring",
+      "sender": "TsacMainboard",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "total",
+          "scale": 0.005,
+          "min": 48,
+          "offset": 48,
+          "max": 108,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard4Voltage_total_V"
+            }
+          ]
+        },
+        {
+          "name": "average",
+          "scale": 0.005,
+          "min": 2,
+          "offset": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard4Voltage_average_V"
+            }
+          ]
+        },
+        {
+          "name": "min",
+          "scale": 0.005,
+          "min": 2,
+          "offset": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard4Voltage_min_V"
+            }
+          ]
+        },
+        {
+          "name": "max",
+          "scale": 0.005,
+          "min": 2,
+          "offset": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard4Voltage_max_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard4TemperatureInfo",
+      "priority": "monitoring",
+      "sender": "TsacMainboard",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "min",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard4Temperature_min_degC"
+            }
+          ]
+        },
+        {
+          "name": "max",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard4Temperature_max_degC"
+            }
+          ]
+        },
+        {
+          "name": "average",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard4Temperature_average_degC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard5VoltageInfo",
+      "priority": "monitoring",
+      "sender": "TsacMainboard",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "total",
+          "scale": 0.005,
+          "min": 48,
+          "offset": 48,
+          "max": 108,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard5Voltage_total_V"
+            }
+          ]
+        },
+        {
+          "name": "average",
+          "scale": 0.005,
+          "min": 2,
+          "offset": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard5Voltage_average_V"
+            }
+          ]
+        },
+        {
+          "name": "min",
+          "scale": 0.005,
+          "min": 2,
+          "offset": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard5Voltage_min_V"
+            }
+          ]
+        },
+        {
+          "name": "max",
+          "scale": 0.005,
+          "min": 2,
+          "offset": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard5Voltage_max_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard5TemperatureInfo",
+      "priority": "monitoring",
+      "sender": "TsacMainboard",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "min",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard5Temperature_min_degC"
+            }
+          ]
+        },
+        {
+          "name": "max",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard5Temperature_max_degC"
+            }
+          ]
+        },
+        {
+          "name": "average",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard5Temperature_average_degC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard6VoltageInfo",
+      "priority": "monitoring",
+      "sender": "TsacMainboard",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "total",
+          "scale": 0.005,
+          "min": 48,
+          "offset": 48,
+          "max": 108,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard6Voltage_total_V"
+            }
+          ]
+        },
+        {
+          "name": "average",
+          "scale": 0.005,
+          "min": 2,
+          "offset": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard6Voltage_average_V"
+            }
+          ]
+        },
+        {
+          "name": "min",
+          "scale": 0.005,
+          "min": 2,
+          "offset": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard6Voltage_min_V"
+            }
+          ]
+        },
+        {
+          "name": "max",
+          "scale": 0.005,
+          "min": 2,
+          "offset": 2,
+          "max": 4.5,
+          "unit": "V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard6Voltage_max_V"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacCellboard6TemperatureInfo",
+      "priority": "monitoring",
+      "sender": "TsacMainboard",
+      "attributes": [
+        {
+          "name": "GenMsgCycleTime",
+          "value": 200
+        }
+      ],
+      "signals": [
+        {
+          "name": "min",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard6Temperature_min_degC"
+            }
+          ]
+        },
+        {
+          "name": "max",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard6Temperature_max_degC"
+            }
+          ]
+        },
+        {
+          "name": "average",
+          "scale": 0.1,
+          "min": -50,
+          "offset": -50,
+          "max": 125,
+          "unit": "degC",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacCellboard6Temperature_average_degC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TsacMainboardTsOnFailure",
+      "priority": "monitoring",
+      "sender": "TsacMainboard",
+      "comment": "Sent once when a TS on step fails: the state that failed and every condition that did not match its expected value. Condition bits are set when the condition mismatched, same order as the condition flags of TsacMainboardStatusFlags",
+      "signals": [
+        {
+          "name": "state",
+          "type": "TsacMainboardStatus",
+          "unit": "enum",
+          "comment": "The state of the mainboard FSM when the step failed",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_state_enum"
+            }
+          ]
+        },
+        {
+          "name": "condition_airn_close_commanded",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The AIR- command line reads closed",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionAirnCloseCommanded_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_airn_closed",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The AIR- is mechanically closed",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionAirnClosed_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_precharge_close_commanded",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The precharge relay command line reads closed",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionPrechargeCloseCommanded_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_precharge_closed",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The precharge relay is mechanically closed",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionPrechargeClosed_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_airp_close_commanded",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The AIR+ command line reads closed",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionAirpCloseCommanded_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_airp_closed",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The AIR+ is mechanically closed",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionAirpClosed_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_pack_balanced",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The delta of the pack is below the balancing threshold",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionPackBalanced_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_ts_below_60v",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The TS voltage is below 60V",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionTsBelow60V_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_tsal_green",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The TSAL shows green",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionTsalGreen_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_voltage_indicator_connected",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The TS voltage indicator is connected",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionVoltageIndicatorConnected_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_precharge_complete",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The TS voltage reached the precharge threshold",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionPrechargeComplete_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_plausible_state",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The plausibility check passes, raw value",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionPlausibleState_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_plausible_state_filtered",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The plausibility check passes after the RC filter",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionPlausibleStateFiltered_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_plausible_state_persisted",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The plausibility check passes, persisted value, prefer this one",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionPlausibleStatePersisted_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_ams_fault_latched",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The AMS fault latch tripped",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionAmsFaultLatched_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_imd_fault_latched",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The IMD fault latch tripped",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionImdFaultLatched_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_plausibility_fault_latched",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The plausibility fault latch tripped",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionPlausibilityFaultLatched_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_external_fault_latched",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The external fault latch tripped",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionExternalFaultLatched_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_latch_reset_active",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The latch reset signal is active",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionLatchResetActive_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_ams_cockpit_led_on",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The AMS LED in the cockpit is on",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionAmsCockpitLedOn_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_imd_cockpit_led_on",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The IMD LED in the cockpit is on",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionImdCockpitLedOn_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_imd_ok",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The IMD reports no insulation fault",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionImdOk_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_sd_in_closed",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The shutdown circuit is closed up to the BMS input",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionSdInClosed_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_sd_ams_node_closed",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The shutdown circuit is closed after the AMS node",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionSdAmsNodeClosed_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_sd_imd_node_closed",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The shutdown circuit is closed after the IMD node",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionSdImdNodeClosed_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_sd_out_closed",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The shutdown circuit is closed up to the BMS output",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionSdOutClosed_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_sd_end_closed",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The shutdown circuit is closed up to the AIRs",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionSdEndClosed_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_mcu_5v_ok",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The 5V supply of the MCU is present",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionMcu5VOk_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_probing_3v3_ok",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The 3V3 supply is present",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionProbing3V3Ok_bool"
+            }
+          ]
+        },
+        {
+          "name": "condition_handcart_connected",
+          "type": "bool",
+          "unit": "bool",
+          "bitfield": true,
+          "comment": "The mainboard is connected to the handcart",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_TsacMainboardTsOnFailure_conditionHandcartConnected_bool"
             }
           ]
         }

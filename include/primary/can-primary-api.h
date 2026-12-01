@@ -28,18 +28,18 @@ bool can_primary_api_index_is_valid(enum CanPrimaryMessageIndex index);
 /*!
  * \brief Converts a CAN message ID to its corresponding message index
  * \param id The CAN message ID to convert
- * \return The corresponding message index, or -1 if the ID is not valid
+ * \return The corresponding message index, or CAN_PRIMARY_MESSAGE_INDEX_INVALID if the ID is not valid
  */
 [[nodiscard]]
-int can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id);
+enum CanPrimaryMessageIndex can_primary_api_index_from_id(enum CanPrimaryMessageFrameId id);
 
 /*!
  * \brief Converts a message index to its corresponding CAN message ID
  * \param index The message index to convert
- * \return The corresponding CAN message ID, or -1 if the index is not valid
+ * \return The corresponding CAN message ID, or CAN_PRIMARY_MESSAGE_FRAME_ID_INVALID if the index is not valid
  */
 [[nodiscard]]
-int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index);
+enum CanPrimaryMessageFrameId can_primary_api_id_from_index(enum CanPrimaryMessageIndex index);
 
 /*!
  * \brief Serialize message from index to byte array
@@ -49,9 +49,9 @@ int can_primary_api_id_from_index(enum CanPrimaryMessageIndex index);
  * \return Number of bytes written, or -1 on error
  */
 [[nodiscard]]
-int can_primary_api_serialize_from_index(
+int8_t can_primary_api_serialize_from_index(
     enum CanPrimaryMessageIndex message_index,
-    union CanPrimaryMessages *data,
+    union CanPrimaryMessage *data,
     uint8_t *dst_p);
 
 /*!
@@ -62,10 +62,10 @@ int can_primary_api_serialize_from_index(
  * \return 0 on success, negative value on error
  */
 [[nodiscard]]
-int can_primary_api_deserialize_from_index(
+int8_t can_primary_api_deserialize_from_index(
     enum CanPrimaryMessageIndex message_index,
     uint8_t *data,
-    union CanPrimaryMessages *dst_p
+    union CanPrimaryMessage *dst_p
 #ifdef LIBCAN_TIMESTAMP
     ,
     uint64_t timestamp
@@ -81,9 +81,9 @@ int can_primary_api_deserialize_from_index(
  * \return Number of bytes written, or -1 on error
  */
 [[nodiscard]]
-int can_primary_api_serialize_from_id(
+int8_t can_primary_api_serialize_from_id(
     enum CanPrimaryMessageFrameId message_id,
-    union CanPrimaryMessages *data,
+    union CanPrimaryMessage *data,
     uint8_t *dst_p);
 
 /*!
@@ -94,10 +94,10 @@ int can_primary_api_serialize_from_id(
  * \return 0 on success, negative value on error
  */
 [[nodiscard]]
-int can_primary_api_deserialize_from_id(
+int8_t can_primary_api_deserialize_from_id(
     enum CanPrimaryMessageFrameId message_id,
     uint8_t *data,
-    union CanPrimaryMessages *dst_p
+    union CanPrimaryMessage *dst_p
 #ifdef LIBCAN_TIMESTAMP
     ,
     uint64_t timestamp

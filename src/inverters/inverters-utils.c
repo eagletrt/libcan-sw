@@ -7,212 +7,212 @@ int inverters_fields_string_from_id(enum CanInvertersMessageFrameId id, char **v
             if (fields_size < 50)
                 return 1;
 
-            snprintf(v[0], string_size, EPHORUSERROR_CONTROLDISABLED);
-            snprintf(v[1], string_size, EPHORUSERROR_LVSUPPLY);
-            snprintf(v[2], string_size, EPHORUSERROR_INVERTER12DCUNDERVOLTAGE);
-            snprintf(v[3], string_size, EPHORUSERROR_INVERTER34DCUNDERVOLTAGE);
-            snprintf(v[4], string_size, EPHORUSERROR_INVERTER12DCOVERVOLTAGE);
-            snprintf(v[5], string_size, EPHORUSERROR_INVERTER34DCOVERVOLTAGE);
-            snprintf(v[6], string_size, EPHORUSERROR_INVERTER1TIMEOUTCOMM);
-            snprintf(v[7], string_size, EPHORUSERROR_INVERTER2TIMEOUTCOMM);
-            snprintf(v[8], string_size, EPHORUSERROR_INVERTER3TIMEOUTCOMM);
-            snprintf(v[9], string_size, EPHORUSERROR_INVERTER4TIMEOUTCOMM);
-            snprintf(v[10], string_size, EPHORUSERROR_INVERTER1DISABLEUNDERLOAD);
-            snprintf(v[11], string_size, EPHORUSERROR_INVERTER2DISABLEUNDERLOAD);
-            snprintf(v[12], string_size, EPHORUSERROR_INVERTER3DISABLEUNDERLOAD);
-            snprintf(v[13], string_size, EPHORUSERROR_INVERTER4DISABLEUNDERLOAD);
-            snprintf(v[14], string_size, EPHORUSERROR_INVERTER1POSITIONSENSOR);
-            snprintf(v[15], string_size, EPHORUSERROR_INVERTER2POSITIONSENSOR);
-            snprintf(v[16], string_size, EPHORUSERROR_INVERTER3POSITIONSENSOR);
-            snprintf(v[17], string_size, EPHORUSERROR_INVERTER4POSITIONSENSOR);
-            snprintf(v[18], string_size, EPHORUSERROR_INVERTER1MOTORTEMPERATURE);
-            snprintf(v[19], string_size, EPHORUSERROR_INVERTER2MOTORTEMPERATURE);
-            snprintf(v[20], string_size, EPHORUSERROR_INVERTER3MOTORTEMPERATURE);
-            snprintf(v[21], string_size, EPHORUSERROR_INVERTER4MOTORTEMPERATURE);
-            snprintf(v[22], string_size, EPHORUSERROR_INVERTER1OVERTEMPERATURE);
-            snprintf(v[23], string_size, EPHORUSERROR_INVERTER2OVERTEMPERATURE);
-            snprintf(v[24], string_size, EPHORUSERROR_INVERTER3OVERTEMPERATURE);
-            snprintf(v[25], string_size, EPHORUSERROR_INVERTER4OVERTEMPERATURE);
-            snprintf(v[26], string_size, EPHORUSERROR_INVERTER1OVERSPEED);
-            snprintf(v[27], string_size, EPHORUSERROR_INVERTER2OVERSPEED);
-            snprintf(v[28], string_size, EPHORUSERROR_INVERTER3OVERSPEED);
-            snprintf(v[29], string_size, EPHORUSERROR_INVERTER4OVERSPEED);
-            snprintf(v[30], string_size, EPHORUSERROR_INVERTER1CONTROLERROR);
-            snprintf(v[31], string_size, EPHORUSERROR_INVERTER2CONTROLERROR);
-            snprintf(v[32], string_size, EPHORUSERROR_INVERTER3CONTROLERROR);
-            snprintf(v[33], string_size, EPHORUSERROR_INVERTER4CONTROLERROR);
-            snprintf(v[34], string_size, EPHORUSERROR_INVERTER1OVERCURRENT);
-            snprintf(v[35], string_size, EPHORUSERROR_INVERTER2OVERCURRENT);
-            snprintf(v[36], string_size, EPHORUSERROR_INVERTER3OVERCURRENT);
-            snprintf(v[37], string_size, EPHORUSERROR_INVERTER4OVERCURRENT);
-            snprintf(v[38], string_size, EPHORUSERROR_INVERTER1SHORTCIRCUIT);
-            snprintf(v[39], string_size, EPHORUSERROR_INVERTER2SHORTCIRCUIT);
-            snprintf(v[40], string_size, EPHORUSERROR_INVERTER3SHORTCIRCUIT);
-            snprintf(v[41], string_size, EPHORUSERROR_INVERTER4SHORTCIRCUIT);
-            snprintf(v[42], string_size, EPHORUSERROR_INVERTER1SUMPHASECURRENTS);
-            snprintf(v[43], string_size, EPHORUSERROR_INVERTER2SUMPHASECURRENTS);
-            snprintf(v[44], string_size, EPHORUSERROR_INVERTER3SUMPHASECURRENTS);
-            snprintf(v[45], string_size, EPHORUSERROR_INVERTER4SUMPHASECURRENTS);
-            snprintf(v[46], string_size, EPHORUSERROR_INVERTER1INTERNALFAULT);
-            snprintf(v[47], string_size, EPHORUSERROR_INVERTER2INTERNALFAULT);
-            snprintf(v[48], string_size, EPHORUSERROR_INVERTER3INTERNALFAULT);
-            snprintf(v[49], string_size, EPHORUSERROR_INVERTER4INTERNALFAULT);
+            snprintf(v[0], string_size, EPHORUSERROR_CONTROL_DISABLED);
+            snprintf(v[1], string_size, EPHORUSERROR_LV_SUPPLY);
+            snprintf(v[2], string_size, EPHORUSERROR_INVERTER12_DC_UNDERVOLTAGE);
+            snprintf(v[3], string_size, EPHORUSERROR_INVERTER34_DC_UNDERVOLTAGE);
+            snprintf(v[4], string_size, EPHORUSERROR_INVERTER12_DC_OVERVOLTAGE);
+            snprintf(v[5], string_size, EPHORUSERROR_INVERTER34_DC_OVERVOLTAGE);
+            snprintf(v[6], string_size, EPHORUSERROR_INVERTER1_TIMEOUT_COMM);
+            snprintf(v[7], string_size, EPHORUSERROR_INVERTER2_TIMEOUT_COMM);
+            snprintf(v[8], string_size, EPHORUSERROR_INVERTER3_TIMEOUT_COMM);
+            snprintf(v[9], string_size, EPHORUSERROR_INVERTER4_TIMEOUT_COMM);
+            snprintf(v[10], string_size, EPHORUSERROR_INVERTER1_DISABLE_UNDER_LOAD);
+            snprintf(v[11], string_size, EPHORUSERROR_INVERTER2_DISABLE_UNDER_LOAD);
+            snprintf(v[12], string_size, EPHORUSERROR_INVERTER3_DISABLE_UNDER_LOAD);
+            snprintf(v[13], string_size, EPHORUSERROR_INVERTER4_DISABLE_UNDER_LOAD);
+            snprintf(v[14], string_size, EPHORUSERROR_INVERTER1_POSITION_SENSOR);
+            snprintf(v[15], string_size, EPHORUSERROR_INVERTER2_POSITION_SENSOR);
+            snprintf(v[16], string_size, EPHORUSERROR_INVERTER3_POSITION_SENSOR);
+            snprintf(v[17], string_size, EPHORUSERROR_INVERTER4_POSITION_SENSOR);
+            snprintf(v[18], string_size, EPHORUSERROR_INVERTER1_MOTORTEMPERATURE);
+            snprintf(v[19], string_size, EPHORUSERROR_INVERTER2_MOTORTEMPERATURE);
+            snprintf(v[20], string_size, EPHORUSERROR_INVERTER3_MOTORTEMPERATURE);
+            snprintf(v[21], string_size, EPHORUSERROR_INVERTER4_MOTORTEMPERATURE);
+            snprintf(v[22], string_size, EPHORUSERROR_INVERTER1_OVERTEMPERATURE);
+            snprintf(v[23], string_size, EPHORUSERROR_INVERTER2_OVERTEMPERATURE);
+            snprintf(v[24], string_size, EPHORUSERROR_INVERTER3_OVERTEMPERATURE);
+            snprintf(v[25], string_size, EPHORUSERROR_INVERTER4_OVERTEMPERATURE);
+            snprintf(v[26], string_size, EPHORUSERROR_INVERTER1_OVERSPEED);
+            snprintf(v[27], string_size, EPHORUSERROR_INVERTER2_OVERSPEED);
+            snprintf(v[28], string_size, EPHORUSERROR_INVERTER3_OVERSPEED);
+            snprintf(v[29], string_size, EPHORUSERROR_INVERTER4_OVERSPEED);
+            snprintf(v[30], string_size, EPHORUSERROR_INVERTER1_CONTROL_ERROR);
+            snprintf(v[31], string_size, EPHORUSERROR_INVERTER2_CONTROL_ERROR);
+            snprintf(v[32], string_size, EPHORUSERROR_INVERTER3_CONTROL_ERROR);
+            snprintf(v[33], string_size, EPHORUSERROR_INVERTER4_CONTROL_ERROR);
+            snprintf(v[34], string_size, EPHORUSERROR_INVERTER1_OVERCURRENT);
+            snprintf(v[35], string_size, EPHORUSERROR_INVERTER2_OVERCURRENT);
+            snprintf(v[36], string_size, EPHORUSERROR_INVERTER3_OVERCURRENT);
+            snprintf(v[37], string_size, EPHORUSERROR_INVERTER4_OVERCURRENT);
+            snprintf(v[38], string_size, EPHORUSERROR_INVERTER1_SHORT_CIRCUIT);
+            snprintf(v[39], string_size, EPHORUSERROR_INVERTER2_SHORT_CIRCUIT);
+            snprintf(v[40], string_size, EPHORUSERROR_INVERTER3_SHORT_CIRCUIT);
+            snprintf(v[41], string_size, EPHORUSERROR_INVERTER4_SHORT_CIRCUIT);
+            snprintf(v[42], string_size, EPHORUSERROR_INVERTER1_SUM_PHASE_CURRENTS);
+            snprintf(v[43], string_size, EPHORUSERROR_INVERTER2_SUM_PHASE_CURRENTS);
+            snprintf(v[44], string_size, EPHORUSERROR_INVERTER3_SUM_PHASE_CURRENTS);
+            snprintf(v[45], string_size, EPHORUSERROR_INVERTER4_SUM_PHASE_CURRENTS);
+            snprintf(v[46], string_size, EPHORUSERROR_INVERTER1_INTERNAL_FAULT);
+            snprintf(v[47], string_size, EPHORUSERROR_INVERTER2_INTERNAL_FAULT);
+            snprintf(v[48], string_size, EPHORUSERROR_INVERTER3_INTERNAL_FAULT);
+            snprintf(v[49], string_size, EPHORUSERROR_INVERTER4_INTERNAL_FAULT);
             return 0;
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYB:
             if (fields_size < 5)
                 return 1;
 
-            snprintf(v[0], string_size, EPHORUSINVERTER4TELEMETRYB_IDSETPOINT);
-            snprintf(v[1], string_size, EPHORUSINVERTER4TELEMETRYB_IDACTUAL);
-            snprintf(v[2], string_size, EPHORUSINVERTER4TELEMETRYB_IQSETPOINT);
-            snprintf(v[3], string_size, EPHORUSINVERTER4TELEMETRYB_IQACTUAL);
-            snprintf(v[4], string_size, EPHORUSINVERTER4TELEMETRYB_SPEEDACTUAL);
+            snprintf(v[0], string_size, EPHORUSINVERTER4TELEMETRYB_ID_SETPOINT);
+            snprintf(v[1], string_size, EPHORUSINVERTER4TELEMETRYB_ID_ACTUAL);
+            snprintf(v[2], string_size, EPHORUSINVERTER4TELEMETRYB_IQ_SETPOINT);
+            snprintf(v[3], string_size, EPHORUSINVERTER4TELEMETRYB_IQ_ACTUAL);
+            snprintf(v[4], string_size, EPHORUSINVERTER4TELEMETRYB_SPEED_ACTUAL);
             return 0;
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3TELEMETRYB:
             if (fields_size < 5)
                 return 1;
 
-            snprintf(v[0], string_size, EPHORUSINVERTER3TELEMETRYB_IDSETPOINT);
-            snprintf(v[1], string_size, EPHORUSINVERTER3TELEMETRYB_IDACTUAL);
-            snprintf(v[2], string_size, EPHORUSINVERTER3TELEMETRYB_IQSETPOINT);
-            snprintf(v[3], string_size, EPHORUSINVERTER3TELEMETRYB_IQACTUAL);
-            snprintf(v[4], string_size, EPHORUSINVERTER3TELEMETRYB_SPEEDACTUAL);
+            snprintf(v[0], string_size, EPHORUSINVERTER3TELEMETRYB_ID_SETPOINT);
+            snprintf(v[1], string_size, EPHORUSINVERTER3TELEMETRYB_ID_ACTUAL);
+            snprintf(v[2], string_size, EPHORUSINVERTER3TELEMETRYB_IQ_SETPOINT);
+            snprintf(v[3], string_size, EPHORUSINVERTER3TELEMETRYB_IQ_ACTUAL);
+            snprintf(v[4], string_size, EPHORUSINVERTER3TELEMETRYB_SPEED_ACTUAL);
             return 0;
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2TELEMETRYB:
             if (fields_size < 5)
                 return 1;
 
-            snprintf(v[0], string_size, EPHORUSINVERTER2TELEMETRYB_IDSETPOINT);
-            snprintf(v[1], string_size, EPHORUSINVERTER2TELEMETRYB_IDACTUAL);
-            snprintf(v[2], string_size, EPHORUSINVERTER2TELEMETRYB_IQSETPOINT);
-            snprintf(v[3], string_size, EPHORUSINVERTER2TELEMETRYB_IQACTUAL);
-            snprintf(v[4], string_size, EPHORUSINVERTER2TELEMETRYB_SPEEDACTUAL);
+            snprintf(v[0], string_size, EPHORUSINVERTER2TELEMETRYB_ID_SETPOINT);
+            snprintf(v[1], string_size, EPHORUSINVERTER2TELEMETRYB_ID_ACTUAL);
+            snprintf(v[2], string_size, EPHORUSINVERTER2TELEMETRYB_IQ_SETPOINT);
+            snprintf(v[3], string_size, EPHORUSINVERTER2TELEMETRYB_IQ_ACTUAL);
+            snprintf(v[4], string_size, EPHORUSINVERTER2TELEMETRYB_SPEED_ACTUAL);
             return 0;
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYA:
             if (fields_size < 8)
                 return 1;
 
-            snprintf(v[0], string_size, EPHORUSINVERTER4TELEMETRYA_INVERTERSTATE);
-            snprintf(v[1], string_size, EPHORUSINVERTER4TELEMETRYA_INVERTERREADY);
-            snprintf(v[2], string_size, EPHORUSINVERTER4TELEMETRYA_DERATINGINDICATION);
-            snprintf(v[3], string_size, EPHORUSINVERTER4TELEMETRYA_DERATINGCURRENT);
-            snprintf(v[4], string_size, EPHORUSINVERTER4TELEMETRYA_TORQUEACTUAL);
-            snprintf(v[5], string_size, EPHORUSINVERTER4TELEMETRYA_TORQUESETPOINT);
-            snprintf(v[6], string_size, EPHORUSINVERTER4TELEMETRYA_TEMPERATUREMOTOR);
-            snprintf(v[7], string_size, EPHORUSINVERTER4TELEMETRYA_TEMPERATUREPOWERSWITCHES);
+            snprintf(v[0], string_size, EPHORUSINVERTER4TELEMETRYA_INVERTER_STATE);
+            snprintf(v[1], string_size, EPHORUSINVERTER4TELEMETRYA_INVERTER_READY);
+            snprintf(v[2], string_size, EPHORUSINVERTER4TELEMETRYA_DERATING_INDICATION);
+            snprintf(v[3], string_size, EPHORUSINVERTER4TELEMETRYA_DERATING_CURRENT);
+            snprintf(v[4], string_size, EPHORUSINVERTER4TELEMETRYA_TORQUE_ACTUAL);
+            snprintf(v[5], string_size, EPHORUSINVERTER4TELEMETRYA_TORQUE_SETPOINT);
+            snprintf(v[6], string_size, EPHORUSINVERTER4TELEMETRYA_TEMPERATURE_MOTOR);
+            snprintf(v[7], string_size, EPHORUSINVERTER4TELEMETRYA_TEMPERATURE_POWER_SWITCHES);
             return 0;
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3TELEMETRYA:
             if (fields_size < 8)
                 return 1;
 
-            snprintf(v[0], string_size, EPHORUSINVERTER3TELEMETRYA_INVERTERSTATE);
-            snprintf(v[1], string_size, EPHORUSINVERTER3TELEMETRYA_INVERTERREADY);
-            snprintf(v[2], string_size, EPHORUSINVERTER3TELEMETRYA_DERATINGINDICATION);
-            snprintf(v[3], string_size, EPHORUSINVERTER3TELEMETRYA_DERATINGCURRENT);
-            snprintf(v[4], string_size, EPHORUSINVERTER3TELEMETRYA_TORQUEACTUAL);
-            snprintf(v[5], string_size, EPHORUSINVERTER3TELEMETRYA_TORQUESETPOINT);
-            snprintf(v[6], string_size, EPHORUSINVERTER3TELEMETRYA_TEMPERATUREMOTOR);
-            snprintf(v[7], string_size, EPHORUSINVERTER3TELEMETRYA_TEMPERATUREPOWERSWITCHES);
+            snprintf(v[0], string_size, EPHORUSINVERTER3TELEMETRYA_INVERTER_STATE);
+            snprintf(v[1], string_size, EPHORUSINVERTER3TELEMETRYA_INVERTER_READY);
+            snprintf(v[2], string_size, EPHORUSINVERTER3TELEMETRYA_DERATING_INDICATION);
+            snprintf(v[3], string_size, EPHORUSINVERTER3TELEMETRYA_DERATING_CURRENT);
+            snprintf(v[4], string_size, EPHORUSINVERTER3TELEMETRYA_TORQUE_ACTUAL);
+            snprintf(v[5], string_size, EPHORUSINVERTER3TELEMETRYA_TORQUE_SETPOINT);
+            snprintf(v[6], string_size, EPHORUSINVERTER3TELEMETRYA_TEMPERATURE_MOTOR);
+            snprintf(v[7], string_size, EPHORUSINVERTER3TELEMETRYA_TEMPERATURE_POWER_SWITCHES);
             return 0;
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2TELEMETRYA:
             if (fields_size < 8)
                 return 1;
 
-            snprintf(v[0], string_size, EPHORUSINVERTER2TELEMETRYA_INVERTERSTATE);
-            snprintf(v[1], string_size, EPHORUSINVERTER2TELEMETRYA_INVERTERREADY);
-            snprintf(v[2], string_size, EPHORUSINVERTER2TELEMETRYA_DERATINGINDICATION);
-            snprintf(v[3], string_size, EPHORUSINVERTER2TELEMETRYA_DERATINGCURRENT);
-            snprintf(v[4], string_size, EPHORUSINVERTER2TELEMETRYA_TORQUEACTUAL);
-            snprintf(v[5], string_size, EPHORUSINVERTER2TELEMETRYA_TORQUESETPOINT);
-            snprintf(v[6], string_size, EPHORUSINVERTER2TELEMETRYA_TEMPERATUREMOTOR);
-            snprintf(v[7], string_size, EPHORUSINVERTER2TELEMETRYA_TEMPERATUREPOWERSWITCHES);
+            snprintf(v[0], string_size, EPHORUSINVERTER2TELEMETRYA_INVERTER_STATE);
+            snprintf(v[1], string_size, EPHORUSINVERTER2TELEMETRYA_INVERTER_READY);
+            snprintf(v[2], string_size, EPHORUSINVERTER2TELEMETRYA_DERATING_INDICATION);
+            snprintf(v[3], string_size, EPHORUSINVERTER2TELEMETRYA_DERATING_CURRENT);
+            snprintf(v[4], string_size, EPHORUSINVERTER2TELEMETRYA_TORQUE_ACTUAL);
+            snprintf(v[5], string_size, EPHORUSINVERTER2TELEMETRYA_TORQUE_SETPOINT);
+            snprintf(v[6], string_size, EPHORUSINVERTER2TELEMETRYA_TEMPERATURE_MOTOR);
+            snprintf(v[7], string_size, EPHORUSINVERTER2TELEMETRYA_TEMPERATURE_POWER_SWITCHES);
             return 0;
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSTELEMETRY:
             if (fields_size < 7)
                 return 1;
 
-            snprintf(v[0], string_size, EPHORUSTELEMETRY_DCLINKVOLTAGE12ACTUAL);
-            snprintf(v[1], string_size, EPHORUSTELEMETRY_DCLINKVOLTAGE34ACTUAL);
-            snprintf(v[2], string_size, EPHORUSTELEMETRY_SWITCHINGFREQUENCY);
-            snprintf(v[3], string_size, EPHORUSTELEMETRY_DCLINKGOOD12);
-            snprintf(v[4], string_size, EPHORUSTELEMETRY_DCLINKGOOD34);
-            snprintf(v[5], string_size, EPHORUSTELEMETRY_MIRRORCONTROLENABLE);
-            snprintf(v[6], string_size, EPHORUSTELEMETRY_MIRRORCONTROLDISABLE);
+            snprintf(v[0], string_size, EPHORUSTELEMETRY_DC_LINK_VOLTAGE12_ACTUAL);
+            snprintf(v[1], string_size, EPHORUSTELEMETRY_DC_LINK_VOLTAGE34_ACTUAL);
+            snprintf(v[2], string_size, EPHORUSTELEMETRY_SWITCHING_FREQUENCY);
+            snprintf(v[3], string_size, EPHORUSTELEMETRY_DC_LINK_GOOD12);
+            snprintf(v[4], string_size, EPHORUSTELEMETRY_DC_LINK_GOOD34);
+            snprintf(v[5], string_size, EPHORUSTELEMETRY_MIRROR_CONTROL_ENABLE);
+            snprintf(v[6], string_size, EPHORUSTELEMETRY_MIRROR_CONTROL_DISABLE);
             return 0;
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYB:
             if (fields_size < 5)
                 return 1;
 
-            snprintf(v[0], string_size, EPHORUSINVERTER1TELEMETRYB_IDSETPOINT);
-            snprintf(v[1], string_size, EPHORUSINVERTER1TELEMETRYB_IDACTUAL);
-            snprintf(v[2], string_size, EPHORUSINVERTER1TELEMETRYB_IQSETPOINT);
-            snprintf(v[3], string_size, EPHORUSINVERTER1TELEMETRYB_IQACTUAL);
-            snprintf(v[4], string_size, EPHORUSINVERTER1TELEMETRYB_SPEEDACTUAL);
+            snprintf(v[0], string_size, EPHORUSINVERTER1TELEMETRYB_ID_SETPOINT);
+            snprintf(v[1], string_size, EPHORUSINVERTER1TELEMETRYB_ID_ACTUAL);
+            snprintf(v[2], string_size, EPHORUSINVERTER1TELEMETRYB_IQ_SETPOINT);
+            snprintf(v[3], string_size, EPHORUSINVERTER1TELEMETRYB_IQ_ACTUAL);
+            snprintf(v[4], string_size, EPHORUSINVERTER1TELEMETRYB_SPEED_ACTUAL);
             return 0;
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYA:
             if (fields_size < 8)
                 return 1;
 
-            snprintf(v[0], string_size, EPHORUSINVERTER1TELEMETRYA_INVERTERSTATE);
-            snprintf(v[1], string_size, EPHORUSINVERTER1TELEMETRYA_INVERTERREADY);
-            snprintf(v[2], string_size, EPHORUSINVERTER1TELEMETRYA_DERATINGINDICATION);
-            snprintf(v[3], string_size, EPHORUSINVERTER1TELEMETRYA_DERATINGCURRENT);
-            snprintf(v[4], string_size, EPHORUSINVERTER1TELEMETRYA_TORQUEACTUAL);
-            snprintf(v[5], string_size, EPHORUSINVERTER1TELEMETRYA_TORQUESETPOINT);
-            snprintf(v[6], string_size, EPHORUSINVERTER1TELEMETRYA_TEMPERATUREMOTOR);
-            snprintf(v[7], string_size, EPHORUSINVERTER1TELEMETRYA_TEMPERATUREPOWERSWITCHES);
+            snprintf(v[0], string_size, EPHORUSINVERTER1TELEMETRYA_INVERTER_STATE);
+            snprintf(v[1], string_size, EPHORUSINVERTER1TELEMETRYA_INVERTER_READY);
+            snprintf(v[2], string_size, EPHORUSINVERTER1TELEMETRYA_DERATING_INDICATION);
+            snprintf(v[3], string_size, EPHORUSINVERTER1TELEMETRYA_DERATING_CURRENT);
+            snprintf(v[4], string_size, EPHORUSINVERTER1TELEMETRYA_TORQUE_ACTUAL);
+            snprintf(v[5], string_size, EPHORUSINVERTER1TELEMETRYA_TORQUE_SETPOINT);
+            snprintf(v[6], string_size, EPHORUSINVERTER1TELEMETRYA_TEMPERATURE_MOTOR);
+            snprintf(v[7], string_size, EPHORUSINVERTER1TELEMETRYA_TEMPERATURE_POWER_SWITCHES);
             return 0;
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4SETPOINTS:
             if (fields_size < 8)
                 return 1;
 
-            snprintf(v[0], string_size, EPHORUSINVERTER4SETPOINTS_ENABLEINVERTER);
-            snprintf(v[1], string_size, EPHORUSINVERTER4SETPOINTS_RESETERROR);
-            snprintf(v[2], string_size, EPHORUSINVERTER4SETPOINTS_ASCALLOWED);
-            snprintf(v[3], string_size, EPHORUSINVERTER4SETPOINTS_CURRENTCONTROL);
-            snprintf(v[4], string_size, EPHORUSINVERTER4SETPOINTS_ACKERR);
-            snprintf(v[5], string_size, EPHORUSINVERTER4SETPOINTS_SPEEDSETPOINT);
-            snprintf(v[6], string_size, EPHORUSINVERTER4SETPOINTS_TORQUELIMITPOSITIVE);
-            snprintf(v[7], string_size, EPHORUSINVERTER4SETPOINTS_TORQUELIMITNEGATIVE);
+            snprintf(v[0], string_size, EPHORUSINVERTER4SETPOINTS_ENABLE_INVERTER);
+            snprintf(v[1], string_size, EPHORUSINVERTER4SETPOINTS_RESET_ERROR);
+            snprintf(v[2], string_size, EPHORUSINVERTER4SETPOINTS_ASC_ALLOWED);
+            snprintf(v[3], string_size, EPHORUSINVERTER4SETPOINTS_CURRENT_CONTROL);
+            snprintf(v[4], string_size, EPHORUSINVERTER4SETPOINTS_ACK_ERR);
+            snprintf(v[5], string_size, EPHORUSINVERTER4SETPOINTS_SPEED_SETPOINT);
+            snprintf(v[6], string_size, EPHORUSINVERTER4SETPOINTS_TORQUE_LIMIT_POSITIVE);
+            snprintf(v[7], string_size, EPHORUSINVERTER4SETPOINTS_TORQUE_LIMIT_NEGATIVE);
             return 0;
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3SETPOINTS:
             if (fields_size < 8)
                 return 1;
 
-            snprintf(v[0], string_size, EPHORUSINVERTER3SETPOINTS_ENABLEINVERTER);
-            snprintf(v[1], string_size, EPHORUSINVERTER3SETPOINTS_RESETERROR);
-            snprintf(v[2], string_size, EPHORUSINVERTER3SETPOINTS_ASCALLOWED);
-            snprintf(v[3], string_size, EPHORUSINVERTER3SETPOINTS_CURRENTCONTROL);
-            snprintf(v[4], string_size, EPHORUSINVERTER3SETPOINTS_ACKERR);
-            snprintf(v[5], string_size, EPHORUSINVERTER3SETPOINTS_SPEEDSETPOINT);
-            snprintf(v[6], string_size, EPHORUSINVERTER3SETPOINTS_TORQUELIMITPOSITIVE);
-            snprintf(v[7], string_size, EPHORUSINVERTER3SETPOINTS_TORQUELIMITNEGATIVE);
+            snprintf(v[0], string_size, EPHORUSINVERTER3SETPOINTS_ENABLE_INVERTER);
+            snprintf(v[1], string_size, EPHORUSINVERTER3SETPOINTS_RESET_ERROR);
+            snprintf(v[2], string_size, EPHORUSINVERTER3SETPOINTS_ASC_ALLOWED);
+            snprintf(v[3], string_size, EPHORUSINVERTER3SETPOINTS_CURRENT_CONTROL);
+            snprintf(v[4], string_size, EPHORUSINVERTER3SETPOINTS_ACK_ERR);
+            snprintf(v[5], string_size, EPHORUSINVERTER3SETPOINTS_SPEED_SETPOINT);
+            snprintf(v[6], string_size, EPHORUSINVERTER3SETPOINTS_TORQUE_LIMIT_POSITIVE);
+            snprintf(v[7], string_size, EPHORUSINVERTER3SETPOINTS_TORQUE_LIMIT_NEGATIVE);
             return 0;
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2SETPOINTS:
             if (fields_size < 8)
                 return 1;
 
-            snprintf(v[0], string_size, EPHORUSINVERTER2SETPOINTS_ENABLEINVERTER);
-            snprintf(v[1], string_size, EPHORUSINVERTER2SETPOINTS_RESETERROR);
-            snprintf(v[2], string_size, EPHORUSINVERTER2SETPOINTS_ASCALLOWED);
-            snprintf(v[3], string_size, EPHORUSINVERTER2SETPOINTS_CURRENTCONTROL);
-            snprintf(v[4], string_size, EPHORUSINVERTER2SETPOINTS_ACKERR);
-            snprintf(v[5], string_size, EPHORUSINVERTER2SETPOINTS_SPEEDSETPOINT);
-            snprintf(v[6], string_size, EPHORUSINVERTER2SETPOINTS_TORQUELIMITPOSITIVE);
-            snprintf(v[7], string_size, EPHORUSINVERTER2SETPOINTS_TORQUELIMITNEGATIVE);
+            snprintf(v[0], string_size, EPHORUSINVERTER2SETPOINTS_ENABLE_INVERTER);
+            snprintf(v[1], string_size, EPHORUSINVERTER2SETPOINTS_RESET_ERROR);
+            snprintf(v[2], string_size, EPHORUSINVERTER2SETPOINTS_ASC_ALLOWED);
+            snprintf(v[3], string_size, EPHORUSINVERTER2SETPOINTS_CURRENT_CONTROL);
+            snprintf(v[4], string_size, EPHORUSINVERTER2SETPOINTS_ACK_ERR);
+            snprintf(v[5], string_size, EPHORUSINVERTER2SETPOINTS_SPEED_SETPOINT);
+            snprintf(v[6], string_size, EPHORUSINVERTER2SETPOINTS_TORQUE_LIMIT_POSITIVE);
+            snprintf(v[7], string_size, EPHORUSINVERTER2SETPOINTS_TORQUE_LIMIT_NEGATIVE);
             return 0;
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1SETPOINTS:
             if (fields_size < 8)
                 return 1;
 
-            snprintf(v[0], string_size, EPHORUSINVERTER1SETPOINTS_ENABLEINVERTER);
-            snprintf(v[1], string_size, EPHORUSINVERTER1SETPOINTS_RESETERROR);
-            snprintf(v[2], string_size, EPHORUSINVERTER1SETPOINTS_ASCALLOWED);
-            snprintf(v[3], string_size, EPHORUSINVERTER1SETPOINTS_CURRENTCONTROL);
-            snprintf(v[4], string_size, EPHORUSINVERTER1SETPOINTS_ACKERR);
-            snprintf(v[5], string_size, EPHORUSINVERTER1SETPOINTS_SPEEDSETPOINT);
-            snprintf(v[6], string_size, EPHORUSINVERTER1SETPOINTS_TORQUELIMITPOSITIVE);
-            snprintf(v[7], string_size, EPHORUSINVERTER1SETPOINTS_TORQUELIMITNEGATIVE);
+            snprintf(v[0], string_size, EPHORUSINVERTER1SETPOINTS_ENABLE_INVERTER);
+            snprintf(v[1], string_size, EPHORUSINVERTER1SETPOINTS_RESET_ERROR);
+            snprintf(v[2], string_size, EPHORUSINVERTER1SETPOINTS_ASC_ALLOWED);
+            snprintf(v[3], string_size, EPHORUSINVERTER1SETPOINTS_CURRENT_CONTROL);
+            snprintf(v[4], string_size, EPHORUSINVERTER1SETPOINTS_ACK_ERR);
+            snprintf(v[5], string_size, EPHORUSINVERTER1SETPOINTS_SPEED_SETPOINT);
+            snprintf(v[6], string_size, EPHORUSINVERTER1SETPOINTS_TORQUE_LIMIT_POSITIVE);
+            snprintf(v[7], string_size, EPHORUSINVERTER1SETPOINTS_TORQUE_LIMIT_NEGATIVE);
             return 0;
         default:
             break;
@@ -224,526 +224,526 @@ int inverters_enum_fields(int enum_id, char **v, size_t fields_size, size_t stri
         case 0:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_CONTROLDISABLED_ENABLE_LOW_OR_DISABLE_HIGH");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_CONTROLDISABLED_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_CONTROL_DISABLED_ENABLE_LOW_OR_DISABLE_HIGH");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_CONTROL_DISABLED_NO_ERROR");
             return 0;
         case 1:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_LVSUPPLY_SUPPLY_INSUFFICIENT");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_LVSUPPLY_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_LV_SUPPLY_SUPPLY_INSUFFICIENT");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_LV_SUPPLY_NO_ERROR");
             return 0;
         case 2:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER12DCUNDERVOLTAGE_UNDERVOLTAGE_OCCURED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER12DCUNDERVOLTAGE_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER12_DC_UNDERVOLTAGE_UNDERVOLTAGE_OCCURED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER12_DC_UNDERVOLTAGE_NO_ERROR");
             return 0;
         case 3:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER34DCUNDERVOLTAGE_UNDERVOLTAGE_OCCURED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER34DCUNDERVOLTAGE_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER34_DC_UNDERVOLTAGE_UNDERVOLTAGE_OCCURED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER34_DC_UNDERVOLTAGE_NO_ERROR");
             return 0;
         case 4:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER12DCOVERVOLTAGE_OVERVOLTAGE_OCCURED_700V");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER12DCOVERVOLTAGE_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER12_DC_OVERVOLTAGE_OVERVOLTAGE_OCCURED_700V");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER12_DC_OVERVOLTAGE_NO_ERROR");
             return 0;
         case 5:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER34DCOVERVOLTAGE_OVERVOLTAGE_OCCURED_700V");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER34DCOVERVOLTAGE_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER34_DC_OVERVOLTAGE_OVERVOLTAGE_OCCURED_700V");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER34_DC_OVERVOLTAGE_NO_ERROR");
             return 0;
         case 6:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1TIMEOUTCOMM_TIMEOUT_OF_COMMUNICATION");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1TIMEOUTCOMM_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_TIMEOUT_COMM_NO_ERROR");
             return 0;
         case 7:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2TIMEOUTCOMM_TIMEOUT_OF_COMMUNICATION");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2TIMEOUTCOMM_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_TIMEOUT_COMM_NO_ERROR");
             return 0;
         case 8:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3TIMEOUTCOMM_TIMEOUT_OF_COMMUNICATION");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3TIMEOUTCOMM_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_TIMEOUT_COMM_NO_ERROR");
             return 0;
         case 9:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4TIMEOUTCOMM_TIMEOUT_OF_COMMUNICATION");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4TIMEOUTCOMM_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_TIMEOUT_COMM_TIMEOUT_OF_COMMUNICATION");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_TIMEOUT_COMM_NO_ERROR");
             return 0;
         case 10:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1DISABLEUNDERLOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1DISABLEUNDERLOAD_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_DISABLE_UNDER_LOAD_NO_ERROR");
             return 0;
         case 11:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2DISABLEUNDERLOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2DISABLEUNDERLOAD_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_DISABLE_UNDER_LOAD_NO_ERROR");
             return 0;
         case 12:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3DISABLEUNDERLOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3DISABLEUNDERLOAD_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_DISABLE_UNDER_LOAD_NO_ERROR");
             return 0;
         case 13:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4DISABLEUNDERLOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4DISABLEUNDERLOAD_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_DISABLE_UNDER_LOAD_RECEIVED_ENABLE_LOW_UNDER_LOAD");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_DISABLE_UNDER_LOAD_NO_ERROR");
             return 0;
         case 14:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1POSITIONSENSOR_ERROR_POSITION_SENSOR");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1POSITIONSENSOR_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_POSITION_SENSOR_ERROR_POSITION_SENSOR");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_POSITION_SENSOR_NO_ERROR");
             return 0;
         case 15:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2POSITIONSENSOR_ERROR_POSITION_SENSOR");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2POSITIONSENSOR_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_POSITION_SENSOR_ERROR_POSITION_SENSOR");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_POSITION_SENSOR_NO_ERROR");
             return 0;
         case 16:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3POSITIONSENSOR_ERROR_POSITION_SENSOR");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3POSITIONSENSOR_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_POSITION_SENSOR_ERROR_POSITION_SENSOR");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_POSITION_SENSOR_NO_ERROR");
             return 0;
         case 17:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4POSITIONSENSOR_ERROR_POSITION_SENSOR");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4POSITIONSENSOR_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_POSITION_SENSOR_ERROR_POSITION_SENSOR");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_POSITION_SENSOR_NO_ERROR");
             return 0;
         case 18:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1MOTORTEMPERATURE_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_MOTORTEMPERATURE_NO_ERROR");
             return 0;
         case 19:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2MOTORTEMPERATURE_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_MOTORTEMPERATURE_NO_ERROR");
             return 0;
         case 20:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3MOTORTEMPERATURE_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_MOTORTEMPERATURE_NO_ERROR");
             return 0;
         case 21:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4MOTORTEMPERATURE_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_MOTORTEMPERATURE_MOTOR_TEMP_MEASUREMENT_FAULTY");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_MOTORTEMPERATURE_NO_ERROR");
             return 0;
         case 22:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1OVERTEMPERATURE_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_OVERTEMPERATURE_NO_ERROR");
             return 0;
         case 23:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2OVERTEMPERATURE_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_OVERTEMPERATURE_NO_ERROR");
             return 0;
         case 24:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3OVERTEMPERATURE_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_OVERTEMPERATURE_NO_ERROR");
             return 0;
         case 25:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4OVERTEMPERATURE_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_OVERTEMPERATURE_OVERTEMPERATURE_MOTOR_INVERTER");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_OVERTEMPERATURE_NO_ERROR");
             return 0;
         case 26:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1OVERSPEED_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_OVERSPEED_NO_ERROR");
             return 0;
         case 27:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2OVERSPEED_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_OVERSPEED_NO_ERROR");
             return 0;
         case 28:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3OVERSPEED_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_OVERSPEED_NO_ERROR");
             return 0;
         case 29:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4OVERSPEED_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_OVERSPEED_SPEED_LIMIT_HAS_BEEN_EXCEEDED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_OVERSPEED_NO_ERROR");
             return 0;
         case 30:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1CONTROLERROR_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_CONTROL_ERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_CONTROL_ERROR_NO_ERROR");
             return 0;
         case 31:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2CONTROLERROR_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_CONTROL_ERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_CONTROL_ERROR_NO_ERROR");
             return 0;
         case 32:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3CONTROLERROR_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_CONTROL_ERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_CONTROL_ERROR_NO_ERROR");
             return 0;
         case 33:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4CONTROLERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4CONTROLERROR_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_CONTROL_ERROR_CONTROL_ERROR_CURRENT_CONTROLLER");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_CONTROL_ERROR_NO_ERROR");
             return 0;
         case 34:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1OVERCURRENT_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_OVERCURRENT_NO_ERROR");
             return 0;
         case 35:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2OVERCURRENT_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_OVERCURRENT_NO_ERROR");
             return 0;
         case 36:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3OVERCURRENT_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_OVERCURRENT_NO_ERROR");
             return 0;
         case 37:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4OVERCURRENT_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_OVERCURRENT_OVERCURRENT_OCCURED_IN_A_PHASE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_OVERCURRENT_NO_ERROR");
             return 0;
         case 38:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1SHORTCIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1SHORTCIRCUIT_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_SHORT_CIRCUIT_NO_ERROR");
             return 0;
         case 39:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2SHORTCIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2SHORTCIRCUIT_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_SHORT_CIRCUIT_NO_ERROR");
             return 0;
         case 40:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3SHORTCIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3SHORTCIRCUIT_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_SHORT_CIRCUIT_NO_ERROR");
             return 0;
         case 41:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4SHORTCIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4SHORTCIRCUIT_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_SHORT_CIRCUIT_DESAT_PROTECTION_HAS_TRIGGERED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_SHORT_CIRCUIT_NO_ERROR");
             return 0;
         case 42:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1SUMPHASECURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1SUMPHASECURRENTS_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_SUM_PHASE_CURRENTS_NO_ERROR");
             return 0;
         case 43:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2SUMPHASECURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2SUMPHASECURRENTS_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_SUM_PHASE_CURRENTS_NO_ERROR");
             return 0;
         case 44:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3SUMPHASECURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3SUMPHASECURRENTS_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_SUM_PHASE_CURRENTS_NO_ERROR");
             return 0;
         case 45:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4SUMPHASECURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4SUMPHASECURRENTS_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_SUM_PHASE_CURRENTS_SUM_PHASE_CURRENTS_IMPLAUSIBLE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_SUM_PHASE_CURRENTS_NO_ERROR");
             return 0;
         case 46:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1INTERNALFAULT_INTERNAL_INVERTER_FAULT");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1INTERNALFAULT_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER1_INTERNAL_FAULT_NO_ERROR");
             return 0;
         case 47:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2INTERNALFAULT_INTERNAL_INVERTER_FAULT");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2INTERNALFAULT_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER2_INTERNAL_FAULT_NO_ERROR");
             return 0;
         case 48:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3INTERNALFAULT_INTERNAL_INVERTER_FAULT");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3INTERNALFAULT_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER3_INTERNAL_FAULT_NO_ERROR");
             return 0;
         case 49:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4INTERNALFAULT_INTERNAL_INVERTER_FAULT");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4INTERNALFAULT_NO_ERROR");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_INTERNAL_FAULT_INTERNAL_INVERTER_FAULT");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSERROR_INVERTER4_INTERNAL_FAULT_NO_ERROR");
             return 0;
         case 50:
             if (4 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_INVERTERSTATE_CONFIG_VALUES_MISSING");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_INVERTERSTATE_ERROR");
-            snprintf(v[2], string_size, "CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_INVERTERSTATE_DRIVE");
-            snprintf(v[3], string_size, "CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_INVERTERSTATE_IDLE");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_INVERTER_STATE_CONFIG_VALUES_MISSING");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_INVERTER_STATE_ERROR");
+            snprintf(v[2], string_size, "CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_INVERTER_STATE_DRIVE");
+            snprintf(v[3], string_size, "CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_INVERTER_STATE_IDLE");
             return 0;
         case 51:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_INVERTERREADY_READY");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_INVERTERREADY_NOTREADY");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_INVERTER_READY_READY");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_INVERTER_READY_NOTREADY");
             return 0;
         case 52:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_DERATING_INDICATION_ISMAX_IS_LIMITTED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER4TELEMETRYA_DERATING_INDICATION_ISMAX_IS_NOT_LIMITTED");
             return 0;
         case 53:
             if (4 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_INVERTERSTATE_CONFIG_VALUES_MISSING");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_INVERTERSTATE_ERROR");
-            snprintf(v[2], string_size, "CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_INVERTERSTATE_DRIVE");
-            snprintf(v[3], string_size, "CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_INVERTERSTATE_IDLE");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_INVERTER_STATE_CONFIG_VALUES_MISSING");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_INVERTER_STATE_ERROR");
+            snprintf(v[2], string_size, "CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_INVERTER_STATE_DRIVE");
+            snprintf(v[3], string_size, "CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_INVERTER_STATE_IDLE");
             return 0;
         case 54:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_INVERTERREADY_READY");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_INVERTERREADY_NOTREADY");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_INVERTER_READY_READY");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_INVERTER_READY_NOTREADY");
             return 0;
         case 55:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_DERATING_INDICATION_ISMAX_IS_LIMITTED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER3TELEMETRYA_DERATING_INDICATION_ISMAX_IS_NOT_LIMITTED");
             return 0;
         case 56:
             if (4 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_INVERTERSTATE_CONFIG_VALUES_MISSING");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_INVERTERSTATE_ERROR");
-            snprintf(v[2], string_size, "CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_INVERTERSTATE_DRIVE");
-            snprintf(v[3], string_size, "CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_INVERTERSTATE_IDLE");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_INVERTER_STATE_CONFIG_VALUES_MISSING");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_INVERTER_STATE_ERROR");
+            snprintf(v[2], string_size, "CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_INVERTER_STATE_DRIVE");
+            snprintf(v[3], string_size, "CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_INVERTER_STATE_IDLE");
             return 0;
         case 57:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_INVERTERREADY_READY");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_INVERTERREADY_NOTREADY");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_INVERTER_READY_READY");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_INVERTER_READY_NOTREADY");
             return 0;
         case 58:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_DERATING_INDICATION_ISMAX_IS_LIMITTED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER2TELEMETRYA_DERATING_INDICATION_ISMAX_IS_NOT_LIMITTED");
             return 0;
         case 59:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSTELEMETRY_DCLINKGOOD12_DCLINK_VOLTAGE_GOOD_FOR_INV1_2");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSTELEMETRY_DCLINKGOOD12_DCLINK_VOLTAGE_LOW_FOR_INV1_2");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSTELEMETRY_DC_LINK_GOOD12_DCLINK_VOLTAGE_GOOD_FOR_INV1_2");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSTELEMETRY_DC_LINK_GOOD12_DCLINK_VOLTAGE_LOW_FOR_INV1_2");
             return 0;
         case 60:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSTELEMETRY_DCLINKGOOD34_DCLINK_VOLTAGE_GOOD_FOR_INV3_4");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSTELEMETRY_DCLINKGOOD34_DCLINK_VOLTAGE_LOW_FOR_INV3_4");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSTELEMETRY_DC_LINK_GOOD34_DCLINK_VOLTAGE_GOOD_FOR_INV3_4");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSTELEMETRY_DC_LINK_GOOD34_DCLINK_VOLTAGE_LOW_FOR_INV3_4");
             return 0;
         case 61:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSTELEMETRY_MIRRORCONTROLENABLE_CONDITION_FULFILLED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSTELEMETRY_MIRRORCONTROLENABLE_CONTROL_DISABLED");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSTELEMETRY_MIRROR_CONTROL_ENABLE_CONDITION_FULFILLED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSTELEMETRY_MIRROR_CONTROL_ENABLE_CONTROL_DISABLED");
             return 0;
         case 62:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSTELEMETRY_MIRRORCONTROLDISABLE_CONTROL_DISABLED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSTELEMETRY_MIRRORCONTROLDISABLE_CONDITION_FULFILLED");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSTELEMETRY_MIRROR_CONTROL_DISABLE_CONTROL_DISABLED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSTELEMETRY_MIRROR_CONTROL_DISABLE_CONDITION_FULFILLED");
             return 0;
         case 63:
             if (4 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_INVERTERSTATE_CONFIG_VALUES_MISSING");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_INVERTERSTATE_ERROR");
-            snprintf(v[2], string_size, "CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_INVERTERSTATE_DRIVE");
-            snprintf(v[3], string_size, "CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_INVERTERSTATE_IDLE");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_INVERTER_STATE_CONFIG_VALUES_MISSING");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_INVERTER_STATE_ERROR");
+            snprintf(v[2], string_size, "CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_INVERTER_STATE_DRIVE");
+            snprintf(v[3], string_size, "CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_INVERTER_STATE_IDLE");
             return 0;
         case 64:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_INVERTERREADY_READY");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_INVERTERREADY_NOTREADY");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_INVERTER_READY_READY");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_INVERTER_READY_NOTREADY");
             return 0;
         case 65:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_DERATINGINDICATION_ISMAX_IS_LIMITTED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_DERATINGINDICATION_ISMAX_IS_NOT_LIMITTED");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_DERATING_INDICATION_ISMAX_IS_LIMITTED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER1TELEMETRYA_DERATING_INDICATION_ISMAX_IS_NOT_LIMITTED");
             return 0;
         case 66:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_ENABLE_INVERTER_ENABLE_CONTROL");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_ENABLE_INVERTER_DISABLE_CONTROL");
             return 0;
         case 67:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_RESETERROR_RESET_ERROR");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_RESETERROR_");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_RESET_ERROR_RESET_ERROR");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_RESET_ERROR_");
             return 0;
         case 68:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_ASCALLOWED_ALLOWED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_ASCALLOWED_NOT_ALLOWED");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_ASC_ALLOWED_ALLOWED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_ASC_ALLOWED_NOT_ALLOWED");
             return 0;
         case 69:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_CURRENT_CONTROL_CURRENT_CONTROL");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_CURRENT_CONTROL_SPEED_OR_TORQUE_CONTROL");
             return 0;
         case 70:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_ACK_ERR_RESET_ERRORBITS_ON_RISING_EDGE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER4SETPOINTS_ACK_ERR_ERRORBITS_REMAIN_LATCHED");
             return 0;
         case 71:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_ENABLE_INVERTER_ENABLE_CONTROL");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_ENABLE_INVERTER_DISABLE_CONTROL");
             return 0;
         case 72:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_RESETERROR_RESET_ERROR");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_RESETERROR_");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_RESET_ERROR_RESET_ERROR");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_RESET_ERROR_");
             return 0;
         case 73:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_ASCALLOWED_ALLOWED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_ASCALLOWED_NOT_ALLOWED");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_ASC_ALLOWED_ALLOWED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_ASC_ALLOWED_NOT_ALLOWED");
             return 0;
         case 74:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_CURRENT_CONTROL_CURRENT_CONTROL");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_CURRENT_CONTROL_SPEED_OR_TORQUE_CONTROL");
             return 0;
         case 75:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_ACK_ERR_RESET_ERRORBITS_ON_RISING_EDGE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER3SETPOINTS_ACK_ERR_ERRORBITS_REMAIN_LATCHED");
             return 0;
         case 76:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_ENABLE_INVERTER_ENABLE_CONTROL");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_ENABLE_INVERTER_DISABLE_CONTROL");
             return 0;
         case 77:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_RESETERROR_RESET_ERROR");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_RESETERROR_");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_RESET_ERROR_RESET_ERROR");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_RESET_ERROR_");
             return 0;
         case 78:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_ASCALLOWED_ALLOWED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_ASCALLOWED_NOT_ALLOWED");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_ASC_ALLOWED_ALLOWED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_ASC_ALLOWED_NOT_ALLOWED");
             return 0;
         case 79:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_CURRENT_CONTROL_CURRENT_CONTROL");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_CURRENT_CONTROL_SPEED_OR_TORQUE_CONTROL");
             return 0;
         case 80:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_ACK_ERR_RESET_ERRORBITS_ON_RISING_EDGE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER2SETPOINTS_ACK_ERR_ERRORBITS_REMAIN_LATCHED");
             return 0;
         case 81:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_ENABLEINVERTER_ENABLE_CONTROL");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_ENABLEINVERTER_DISABLE_CONTROL");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_ENABLE_INVERTER_ENABLE_CONTROL");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_ENABLE_INVERTER_DISABLE_CONTROL");
             return 0;
         case 82:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_RESETERROR_RESET_ERROR");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_RESETERROR_");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_RESET_ERROR_RESET_ERROR");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_RESET_ERROR_");
             return 0;
         case 83:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_ASCALLOWED_ALLOWED");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_ASCALLOWED_NOT_ALLOWED");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_ASC_ALLOWED_ALLOWED");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_ASC_ALLOWED_NOT_ALLOWED");
             return 0;
         case 84:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_CURRENTCONTROL_CURRENT_CONTROL");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_CURRENTCONTROL_SPEED_OR_TORQUE_CONTROL");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_CURRENT_CONTROL_CURRENT_CONTROL");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_CURRENT_CONTROL_SPEED_OR_TORQUE_CONTROL");
             return 0;
         case 85:
             if (2 > fields_size)
                 return 1;
-            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_ACKERR_RESET_ERRORBITS_ON_RISING_EDGE");
-            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_ACKERR_ERRORBITS_REMAIN_LATCHED");
+            snprintf(v[0], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_ACK_ERR_RESET_ERRORBITS_ON_RISING_EDGE");
+            snprintf(v[1], string_size, "CAN_INVERTERS_EPHORUSINVERTER1SETPOINTS_ACK_ERR_ERRORBITS_REMAIN_LATCHED");
             return 0;
         default:
             break;
@@ -754,57 +754,57 @@ int inverters_enum_fields(int enum_id, char **v, size_t fields_size, size_t stri
 int inverters_serialize_from_string(enum CanInvertersMessageFrameId id, char *s, uint8_t *data, size_t *size) {
     switch (id) {
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSERROR: {
-            union CanInvertersMessages tmp;
-            uint8_t r_controldisabled;
-            uint8_t r_lvsupply;
-            uint8_t r_inverter12dcundervoltage;
-            uint8_t r_inverter34dcundervoltage;
-            uint8_t r_inverter12dcovervoltage;
-            uint8_t r_inverter34dcovervoltage;
-            uint8_t r_inverter1timeoutcomm;
-            uint8_t r_inverter2timeoutcomm;
-            uint8_t r_inverter3timeoutcomm;
-            uint8_t r_inverter4timeoutcomm;
-            uint8_t r_inverter1disableunderload;
-            uint8_t r_inverter2disableunderload;
-            uint8_t r_inverter3disableunderload;
-            uint8_t r_inverter4disableunderload;
-            uint8_t r_inverter1positionsensor;
-            uint8_t r_inverter2positionsensor;
-            uint8_t r_inverter3positionsensor;
-            uint8_t r_inverter4positionsensor;
-            uint8_t r_inverter1motortemperature;
-            uint8_t r_inverter2motortemperature;
-            uint8_t r_inverter3motortemperature;
-            uint8_t r_inverter4motortemperature;
-            uint8_t r_inverter1overtemperature;
-            uint8_t r_inverter2overtemperature;
-            uint8_t r_inverter3overtemperature;
-            uint8_t r_inverter4overtemperature;
-            uint8_t r_inverter1overspeed;
-            uint8_t r_inverter2overspeed;
-            uint8_t r_inverter3overspeed;
-            uint8_t r_inverter4overspeed;
-            uint8_t r_inverter1controlerror;
-            uint8_t r_inverter2controlerror;
-            uint8_t r_inverter3controlerror;
-            uint8_t r_inverter4controlerror;
-            uint8_t r_inverter1overcurrent;
-            uint8_t r_inverter2overcurrent;
-            uint8_t r_inverter3overcurrent;
-            uint8_t r_inverter4overcurrent;
-            uint8_t r_inverter1shortcircuit;
-            uint8_t r_inverter2shortcircuit;
-            uint8_t r_inverter3shortcircuit;
-            uint8_t r_inverter4shortcircuit;
-            uint8_t r_inverter1sumphasecurrents;
-            uint8_t r_inverter2sumphasecurrents;
-            uint8_t r_inverter3sumphasecurrents;
-            uint8_t r_inverter4sumphasecurrents;
-            uint8_t r_inverter1internalfault;
-            uint8_t r_inverter2internalfault;
-            uint8_t r_inverter3internalfault;
-            uint8_t r_inverter4internalfault;
+            union CanInvertersMessage tmp;
+            uint8_t r_control_disabled;
+            uint8_t r_lv_supply;
+            uint8_t r_inverter12_dc_undervoltage;
+            uint8_t r_inverter34_dc_undervoltage;
+            uint8_t r_inverter12_dc_overvoltage;
+            uint8_t r_inverter34_dc_overvoltage;
+            uint8_t r_inverter1_timeout_comm;
+            uint8_t r_inverter2_timeout_comm;
+            uint8_t r_inverter3_timeout_comm;
+            uint8_t r_inverter4_timeout_comm;
+            uint8_t r_inverter1_disable_under_load;
+            uint8_t r_inverter2_disable_under_load;
+            uint8_t r_inverter3_disable_under_load;
+            uint8_t r_inverter4_disable_under_load;
+            uint8_t r_inverter1_position_sensor;
+            uint8_t r_inverter2_position_sensor;
+            uint8_t r_inverter3_position_sensor;
+            uint8_t r_inverter4_position_sensor;
+            uint8_t r_inverter1_motortemperature;
+            uint8_t r_inverter2_motortemperature;
+            uint8_t r_inverter3_motortemperature;
+            uint8_t r_inverter4_motortemperature;
+            uint8_t r_inverter1_overtemperature;
+            uint8_t r_inverter2_overtemperature;
+            uint8_t r_inverter3_overtemperature;
+            uint8_t r_inverter4_overtemperature;
+            uint8_t r_inverter1_overspeed;
+            uint8_t r_inverter2_overspeed;
+            uint8_t r_inverter3_overspeed;
+            uint8_t r_inverter4_overspeed;
+            uint8_t r_inverter1_control_error;
+            uint8_t r_inverter2_control_error;
+            uint8_t r_inverter3_control_error;
+            uint8_t r_inverter4_control_error;
+            uint8_t r_inverter1_overcurrent;
+            uint8_t r_inverter2_overcurrent;
+            uint8_t r_inverter3_overcurrent;
+            uint8_t r_inverter4_overcurrent;
+            uint8_t r_inverter1_short_circuit;
+            uint8_t r_inverter2_short_circuit;
+            uint8_t r_inverter3_short_circuit;
+            uint8_t r_inverter4_short_circuit;
+            uint8_t r_inverter1_sum_phase_currents;
+            uint8_t r_inverter2_sum_phase_currents;
+            uint8_t r_inverter3_sum_phase_currents;
+            uint8_t r_inverter4_sum_phase_currents;
+            uint8_t r_inverter1_internal_fault;
+            uint8_t r_inverter2_internal_fault;
+            uint8_t r_inverter3_internal_fault;
+            uint8_t r_inverter4_internal_fault;
 
             sscanf(s,
                    "%" SCNu8 ","
@@ -857,537 +857,576 @@ int inverters_serialize_from_string(enum CanInvertersMessageFrameId id, char *s,
                    "%" SCNu8 ","
                    "%" SCNu8 ","
                    "%" SCNu8 ",",
-                   &r_controldisabled,
-                   &r_lvsupply,
-                   &r_inverter12dcundervoltage,
-                   &r_inverter34dcundervoltage,
-                   &r_inverter12dcovervoltage,
-                   &r_inverter34dcovervoltage,
-                   &r_inverter1timeoutcomm,
-                   &r_inverter2timeoutcomm,
-                   &r_inverter3timeoutcomm,
-                   &r_inverter4timeoutcomm,
-                   &r_inverter1disableunderload,
-                   &r_inverter2disableunderload,
-                   &r_inverter3disableunderload,
-                   &r_inverter4disableunderload,
-                   &r_inverter1positionsensor,
-                   &r_inverter2positionsensor,
-                   &r_inverter3positionsensor,
-                   &r_inverter4positionsensor,
-                   &r_inverter1motortemperature,
-                   &r_inverter2motortemperature,
-                   &r_inverter3motortemperature,
-                   &r_inverter4motortemperature,
-                   &r_inverter1overtemperature,
-                   &r_inverter2overtemperature,
-                   &r_inverter3overtemperature,
-                   &r_inverter4overtemperature,
-                   &r_inverter1overspeed,
-                   &r_inverter2overspeed,
-                   &r_inverter3overspeed,
-                   &r_inverter4overspeed,
-                   &r_inverter1controlerror,
-                   &r_inverter2controlerror,
-                   &r_inverter3controlerror,
-                   &r_inverter4controlerror,
-                   &r_inverter1overcurrent,
-                   &r_inverter2overcurrent,
-                   &r_inverter3overcurrent,
-                   &r_inverter4overcurrent,
-                   &r_inverter1shortcircuit,
-                   &r_inverter2shortcircuit,
-                   &r_inverter3shortcircuit,
-                   &r_inverter4shortcircuit,
-                   &r_inverter1sumphasecurrents,
-                   &r_inverter2sumphasecurrents,
-                   &r_inverter3sumphasecurrents,
-                   &r_inverter4sumphasecurrents,
-                   &r_inverter1internalfault,
-                   &r_inverter2internalfault,
-                   &r_inverter3internalfault,
-                   &r_inverter4internalfault);
+                   &r_control_disabled,
+                   &r_lv_supply,
+                   &r_inverter12_dc_undervoltage,
+                   &r_inverter34_dc_undervoltage,
+                   &r_inverter12_dc_overvoltage,
+                   &r_inverter34_dc_overvoltage,
+                   &r_inverter1_timeout_comm,
+                   &r_inverter2_timeout_comm,
+                   &r_inverter3_timeout_comm,
+                   &r_inverter4_timeout_comm,
+                   &r_inverter1_disable_under_load,
+                   &r_inverter2_disable_under_load,
+                   &r_inverter3_disable_under_load,
+                   &r_inverter4_disable_under_load,
+                   &r_inverter1_position_sensor,
+                   &r_inverter2_position_sensor,
+                   &r_inverter3_position_sensor,
+                   &r_inverter4_position_sensor,
+                   &r_inverter1_motortemperature,
+                   &r_inverter2_motortemperature,
+                   &r_inverter3_motortemperature,
+                   &r_inverter4_motortemperature,
+                   &r_inverter1_overtemperature,
+                   &r_inverter2_overtemperature,
+                   &r_inverter3_overtemperature,
+                   &r_inverter4_overtemperature,
+                   &r_inverter1_overspeed,
+                   &r_inverter2_overspeed,
+                   &r_inverter3_overspeed,
+                   &r_inverter4_overspeed,
+                   &r_inverter1_control_error,
+                   &r_inverter2_control_error,
+                   &r_inverter3_control_error,
+                   &r_inverter4_control_error,
+                   &r_inverter1_overcurrent,
+                   &r_inverter2_overcurrent,
+                   &r_inverter3_overcurrent,
+                   &r_inverter4_overcurrent,
+                   &r_inverter1_short_circuit,
+                   &r_inverter2_short_circuit,
+                   &r_inverter3_short_circuit,
+                   &r_inverter4_short_circuit,
+                   &r_inverter1_sum_phase_currents,
+                   &r_inverter2_sum_phase_currents,
+                   &r_inverter3_sum_phase_currents,
+                   &r_inverter4_sum_phase_currents,
+                   &r_inverter1_internal_fault,
+                   &r_inverter2_internal_fault,
+                   &r_inverter3_internal_fault,
+                   &r_inverter4_internal_fault);
 
-            tmp.ephoruserror.controldisabled =
-                (uint8_t)r_controldisabled;
-            tmp.ephoruserror.lvsupply =
-                (uint8_t)r_lvsupply;
-            tmp.ephoruserror.inverter12dcundervoltage =
-                (uint8_t)r_inverter12dcundervoltage;
-            tmp.ephoruserror.inverter34dcundervoltage =
-                (uint8_t)r_inverter34dcundervoltage;
-            tmp.ephoruserror.inverter12dcovervoltage =
-                (uint8_t)r_inverter12dcovervoltage;
-            tmp.ephoruserror.inverter34dcovervoltage =
-                (uint8_t)r_inverter34dcovervoltage;
-            tmp.ephoruserror.inverter1timeoutcomm =
-                (uint8_t)r_inverter1timeoutcomm;
-            tmp.ephoruserror.inverter2timeoutcomm =
-                (uint8_t)r_inverter2timeoutcomm;
-            tmp.ephoruserror.inverter3timeoutcomm =
-                (uint8_t)r_inverter3timeoutcomm;
-            tmp.ephoruserror.inverter4timeoutcomm =
-                (uint8_t)r_inverter4timeoutcomm;
-            tmp.ephoruserror.inverter1disableunderload =
-                (uint8_t)r_inverter1disableunderload;
-            tmp.ephoruserror.inverter2disableunderload =
-                (uint8_t)r_inverter2disableunderload;
-            tmp.ephoruserror.inverter3disableunderload =
-                (uint8_t)r_inverter3disableunderload;
-            tmp.ephoruserror.inverter4disableunderload =
-                (uint8_t)r_inverter4disableunderload;
-            tmp.ephoruserror.inverter1positionsensor =
-                (uint8_t)r_inverter1positionsensor;
-            tmp.ephoruserror.inverter2positionsensor =
-                (uint8_t)r_inverter2positionsensor;
-            tmp.ephoruserror.inverter3positionsensor =
-                (uint8_t)r_inverter3positionsensor;
-            tmp.ephoruserror.inverter4positionsensor =
-                (uint8_t)r_inverter4positionsensor;
-            tmp.ephoruserror.inverter1motortemperature =
-                (uint8_t)r_inverter1motortemperature;
-            tmp.ephoruserror.inverter2motortemperature =
-                (uint8_t)r_inverter2motortemperature;
-            tmp.ephoruserror.inverter3motortemperature =
-                (uint8_t)r_inverter3motortemperature;
-            tmp.ephoruserror.inverter4motortemperature =
-                (uint8_t)r_inverter4motortemperature;
-            tmp.ephoruserror.inverter1overtemperature =
-                (uint8_t)r_inverter1overtemperature;
-            tmp.ephoruserror.inverter2overtemperature =
-                (uint8_t)r_inverter2overtemperature;
-            tmp.ephoruserror.inverter3overtemperature =
-                (uint8_t)r_inverter3overtemperature;
-            tmp.ephoruserror.inverter4overtemperature =
-                (uint8_t)r_inverter4overtemperature;
-            tmp.ephoruserror.inverter1overspeed =
-                (uint8_t)r_inverter1overspeed;
-            tmp.ephoruserror.inverter2overspeed =
-                (uint8_t)r_inverter2overspeed;
-            tmp.ephoruserror.inverter3overspeed =
-                (uint8_t)r_inverter3overspeed;
-            tmp.ephoruserror.inverter4overspeed =
-                (uint8_t)r_inverter4overspeed;
-            tmp.ephoruserror.inverter1controlerror =
-                (uint8_t)r_inverter1controlerror;
-            tmp.ephoruserror.inverter2controlerror =
-                (uint8_t)r_inverter2controlerror;
-            tmp.ephoruserror.inverter3controlerror =
-                (uint8_t)r_inverter3controlerror;
-            tmp.ephoruserror.inverter4controlerror =
-                (uint8_t)r_inverter4controlerror;
-            tmp.ephoruserror.inverter1overcurrent =
-                (uint8_t)r_inverter1overcurrent;
-            tmp.ephoruserror.inverter2overcurrent =
-                (uint8_t)r_inverter2overcurrent;
-            tmp.ephoruserror.inverter3overcurrent =
-                (uint8_t)r_inverter3overcurrent;
-            tmp.ephoruserror.inverter4overcurrent =
-                (uint8_t)r_inverter4overcurrent;
-            tmp.ephoruserror.inverter1shortcircuit =
-                (uint8_t)r_inverter1shortcircuit;
-            tmp.ephoruserror.inverter2shortcircuit =
-                (uint8_t)r_inverter2shortcircuit;
-            tmp.ephoruserror.inverter3shortcircuit =
-                (uint8_t)r_inverter3shortcircuit;
-            tmp.ephoruserror.inverter4shortcircuit =
-                (uint8_t)r_inverter4shortcircuit;
-            tmp.ephoruserror.inverter1sumphasecurrents =
-                (uint8_t)r_inverter1sumphasecurrents;
-            tmp.ephoruserror.inverter2sumphasecurrents =
-                (uint8_t)r_inverter2sumphasecurrents;
-            tmp.ephoruserror.inverter3sumphasecurrents =
-                (uint8_t)r_inverter3sumphasecurrents;
-            tmp.ephoruserror.inverter4sumphasecurrents =
-                (uint8_t)r_inverter4sumphasecurrents;
-            tmp.ephoruserror.inverter1internalfault =
-                (uint8_t)r_inverter1internalfault;
-            tmp.ephoruserror.inverter2internalfault =
-                (uint8_t)r_inverter2internalfault;
-            tmp.ephoruserror.inverter3internalfault =
-                (uint8_t)r_inverter3internalfault;
-            tmp.ephoruserror.inverter4internalfault =
-                (uint8_t)r_inverter4internalfault;
+            tmp.ephoruserror.control_disabled =
+                (enum CanInvertersEphoruserrorControlDisabled)r_control_disabled;
+            tmp.ephoruserror.lv_supply =
+                (enum CanInvertersEphoruserrorLvSupply)r_lv_supply;
+            tmp.ephoruserror.inverter12_dc_undervoltage =
+                (enum CanInvertersEphoruserrorInverter12DcUndervoltage)r_inverter12_dc_undervoltage;
+            tmp.ephoruserror.inverter34_dc_undervoltage =
+                (enum CanInvertersEphoruserrorInverter34DcUndervoltage)r_inverter34_dc_undervoltage;
+            tmp.ephoruserror.inverter12_dc_overvoltage =
+                (enum CanInvertersEphoruserrorInverter12DcOvervoltage)r_inverter12_dc_overvoltage;
+            tmp.ephoruserror.inverter34_dc_overvoltage =
+                (enum CanInvertersEphoruserrorInverter34DcOvervoltage)r_inverter34_dc_overvoltage;
+            tmp.ephoruserror.inverter1_timeout_comm =
+                (enum CanInvertersEphoruserrorInverter1TimeoutComm)r_inverter1_timeout_comm;
+            tmp.ephoruserror.inverter2_timeout_comm =
+                (enum CanInvertersEphoruserrorInverter2TimeoutComm)r_inverter2_timeout_comm;
+            tmp.ephoruserror.inverter3_timeout_comm =
+                (enum CanInvertersEphoruserrorInverter3TimeoutComm)r_inverter3_timeout_comm;
+            tmp.ephoruserror.inverter4_timeout_comm =
+                (enum CanInvertersEphoruserrorInverter4TimeoutComm)r_inverter4_timeout_comm;
+            tmp.ephoruserror.inverter1_disable_under_load =
+                (enum CanInvertersEphoruserrorInverter1DisableUnderLoad)r_inverter1_disable_under_load;
+            tmp.ephoruserror.inverter2_disable_under_load =
+                (enum CanInvertersEphoruserrorInverter2DisableUnderLoad)r_inverter2_disable_under_load;
+            tmp.ephoruserror.inverter3_disable_under_load =
+                (enum CanInvertersEphoruserrorInverter3DisableUnderLoad)r_inverter3_disable_under_load;
+            tmp.ephoruserror.inverter4_disable_under_load =
+                (enum CanInvertersEphoruserrorInverter4DisableUnderLoad)r_inverter4_disable_under_load;
+            tmp.ephoruserror.inverter1_position_sensor =
+                (enum CanInvertersEphoruserrorInverter1PositionSensor)r_inverter1_position_sensor;
+            tmp.ephoruserror.inverter2_position_sensor =
+                (enum CanInvertersEphoruserrorInverter2PositionSensor)r_inverter2_position_sensor;
+            tmp.ephoruserror.inverter3_position_sensor =
+                (enum CanInvertersEphoruserrorInverter3PositionSensor)r_inverter3_position_sensor;
+            tmp.ephoruserror.inverter4_position_sensor =
+                (enum CanInvertersEphoruserrorInverter4PositionSensor)r_inverter4_position_sensor;
+            tmp.ephoruserror.inverter1_motortemperature =
+                (enum CanInvertersEphoruserrorInverter1Motortemperature)r_inverter1_motortemperature;
+            tmp.ephoruserror.inverter2_motortemperature =
+                (enum CanInvertersEphoruserrorInverter2Motortemperature)r_inverter2_motortemperature;
+            tmp.ephoruserror.inverter3_motortemperature =
+                (enum CanInvertersEphoruserrorInverter3Motortemperature)r_inverter3_motortemperature;
+            tmp.ephoruserror.inverter4_motortemperature =
+                (enum CanInvertersEphoruserrorInverter4Motortemperature)r_inverter4_motortemperature;
+            tmp.ephoruserror.inverter1_overtemperature =
+                (enum CanInvertersEphoruserrorInverter1Overtemperature)r_inverter1_overtemperature;
+            tmp.ephoruserror.inverter2_overtemperature =
+                (enum CanInvertersEphoruserrorInverter2Overtemperature)r_inverter2_overtemperature;
+            tmp.ephoruserror.inverter3_overtemperature =
+                (enum CanInvertersEphoruserrorInverter3Overtemperature)r_inverter3_overtemperature;
+            tmp.ephoruserror.inverter4_overtemperature =
+                (enum CanInvertersEphoruserrorInverter4Overtemperature)r_inverter4_overtemperature;
+            tmp.ephoruserror.inverter1_overspeed =
+                (enum CanInvertersEphoruserrorInverter1Overspeed)r_inverter1_overspeed;
+            tmp.ephoruserror.inverter2_overspeed =
+                (enum CanInvertersEphoruserrorInverter2Overspeed)r_inverter2_overspeed;
+            tmp.ephoruserror.inverter3_overspeed =
+                (enum CanInvertersEphoruserrorInverter3Overspeed)r_inverter3_overspeed;
+            tmp.ephoruserror.inverter4_overspeed =
+                (enum CanInvertersEphoruserrorInverter4Overspeed)r_inverter4_overspeed;
+            tmp.ephoruserror.inverter1_control_error =
+                (enum CanInvertersEphoruserrorInverter1ControlError)r_inverter1_control_error;
+            tmp.ephoruserror.inverter2_control_error =
+                (enum CanInvertersEphoruserrorInverter2ControlError)r_inverter2_control_error;
+            tmp.ephoruserror.inverter3_control_error =
+                (enum CanInvertersEphoruserrorInverter3ControlError)r_inverter3_control_error;
+            tmp.ephoruserror.inverter4_control_error =
+                (enum CanInvertersEphoruserrorInverter4ControlError)r_inverter4_control_error;
+            tmp.ephoruserror.inverter1_overcurrent =
+                (enum CanInvertersEphoruserrorInverter1Overcurrent)r_inverter1_overcurrent;
+            tmp.ephoruserror.inverter2_overcurrent =
+                (enum CanInvertersEphoruserrorInverter2Overcurrent)r_inverter2_overcurrent;
+            tmp.ephoruserror.inverter3_overcurrent =
+                (enum CanInvertersEphoruserrorInverter3Overcurrent)r_inverter3_overcurrent;
+            tmp.ephoruserror.inverter4_overcurrent =
+                (enum CanInvertersEphoruserrorInverter4Overcurrent)r_inverter4_overcurrent;
+            tmp.ephoruserror.inverter1_short_circuit =
+                (enum CanInvertersEphoruserrorInverter1ShortCircuit)r_inverter1_short_circuit;
+            tmp.ephoruserror.inverter2_short_circuit =
+                (enum CanInvertersEphoruserrorInverter2ShortCircuit)r_inverter2_short_circuit;
+            tmp.ephoruserror.inverter3_short_circuit =
+                (enum CanInvertersEphoruserrorInverter3ShortCircuit)r_inverter3_short_circuit;
+            tmp.ephoruserror.inverter4_short_circuit =
+                (enum CanInvertersEphoruserrorInverter4ShortCircuit)r_inverter4_short_circuit;
+            tmp.ephoruserror.inverter1_sum_phase_currents =
+                (enum CanInvertersEphoruserrorInverter1SumPhaseCurrents)r_inverter1_sum_phase_currents;
+            tmp.ephoruserror.inverter2_sum_phase_currents =
+                (enum CanInvertersEphoruserrorInverter2SumPhaseCurrents)r_inverter2_sum_phase_currents;
+            tmp.ephoruserror.inverter3_sum_phase_currents =
+                (enum CanInvertersEphoruserrorInverter3SumPhaseCurrents)r_inverter3_sum_phase_currents;
+            tmp.ephoruserror.inverter4_sum_phase_currents =
+                (enum CanInvertersEphoruserrorInverter4SumPhaseCurrents)r_inverter4_sum_phase_currents;
+            tmp.ephoruserror.inverter1_internal_fault =
+                (enum CanInvertersEphoruserrorInverter1InternalFault)r_inverter1_internal_fault;
+            tmp.ephoruserror.inverter2_internal_fault =
+                (enum CanInvertersEphoruserrorInverter2InternalFault)r_inverter2_internal_fault;
+            tmp.ephoruserror.inverter3_internal_fault =
+                (enum CanInvertersEphoruserrorInverter3InternalFault)r_inverter3_internal_fault;
+            tmp.ephoruserror.inverter4_internal_fault =
+                (enum CanInvertersEphoruserrorInverter4InternalFault)r_inverter4_internal_fault;
             *size = (size_t)can_inverters_byte_size_ephoruserror;
             return can_inverters_api_serialize_from_index(CAN_INVERTERS_MESSAGE_INDEX_EPHORUSERROR, &tmp, data);
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYB: {
-            union CanInvertersMessages tmp;
-            float r_idsetpoint;
-            float r_idactual;
-            float r_iqsetpoint;
-            float r_iqactual;
-            int16_t r_speedactual;
+            union CanInvertersMessage tmp;
+            float r_id_setpoint;
+            float r_id_actual;
+            float r_iq_setpoint;
+            float r_iq_actual;
+            int16_t r_speed_actual;
 
             sscanf(s,
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,"
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ","
                    "%" SCNi16 ",",
-                   &r_idsetpoint,
-                   &r_idactual,
-                   &r_iqsetpoint,
-                   &r_iqactual,
-                   &r_speedactual);
+                   &r_id_setpoint,
+                   &r_id_actual,
+                   &r_iq_setpoint,
+                   &r_iq_actual,
+                   &r_speed_actual);
 
-            tmp.ephorusinverter4telemetryb.idsetpoint =
-                (float)r_idsetpoint;
-            tmp.ephorusinverter4telemetryb.idactual =
-                (float)r_idactual;
-            tmp.ephorusinverter4telemetryb.iqsetpoint =
-                (float)r_iqsetpoint;
-            tmp.ephorusinverter4telemetryb.iqactual =
-                (float)r_iqactual;
-            tmp.ephorusinverter4telemetryb.speedactual =
-                (int16_t)r_speedactual;
+            tmp.ephorusinverter4telemetryb.id_setpoint =
+                (float)r_id_setpoint;
+            tmp.ephorusinverter4telemetryb.id_actual =
+                (float)r_id_actual;
+            tmp.ephorusinverter4telemetryb.iq_setpoint =
+                (float)r_iq_setpoint;
+            tmp.ephorusinverter4telemetryb.iq_actual =
+                (float)r_iq_actual;
+            tmp.ephorusinverter4telemetryb.speed_actual =
+                (int16_t)r_speed_actual;
             *size = (size_t)can_inverters_byte_size_ephorusinverter4telemetryb;
             return can_inverters_api_serialize_from_index(CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER4TELEMETRYB, &tmp, data);
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3TELEMETRYB: {
-            union CanInvertersMessages tmp;
-            float r_idsetpoint;
-            float r_idactual;
-            float r_iqsetpoint;
-            float r_iqactual;
-            int16_t r_speedactual;
+            union CanInvertersMessage tmp;
+            float r_id_setpoint;
+            float r_id_actual;
+            float r_iq_setpoint;
+            float r_iq_actual;
+            int16_t r_speed_actual;
 
             sscanf(s,
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,"
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ","
                    "%" SCNi16 ",",
-                   &r_idsetpoint,
-                   &r_idactual,
-                   &r_iqsetpoint,
-                   &r_iqactual,
-                   &r_speedactual);
+                   &r_id_setpoint,
+                   &r_id_actual,
+                   &r_iq_setpoint,
+                   &r_iq_actual,
+                   &r_speed_actual);
 
-            tmp.ephorusinverter3telemetryb.idsetpoint =
-                (float)r_idsetpoint;
-            tmp.ephorusinverter3telemetryb.idactual =
-                (float)r_idactual;
-            tmp.ephorusinverter3telemetryb.iqsetpoint =
-                (float)r_iqsetpoint;
-            tmp.ephorusinverter3telemetryb.iqactual =
-                (float)r_iqactual;
-            tmp.ephorusinverter3telemetryb.speedactual =
-                (int16_t)r_speedactual;
+            tmp.ephorusinverter3telemetryb.id_setpoint =
+                (float)r_id_setpoint;
+            tmp.ephorusinverter3telemetryb.id_actual =
+                (float)r_id_actual;
+            tmp.ephorusinverter3telemetryb.iq_setpoint =
+                (float)r_iq_setpoint;
+            tmp.ephorusinverter3telemetryb.iq_actual =
+                (float)r_iq_actual;
+            tmp.ephorusinverter3telemetryb.speed_actual =
+                (int16_t)r_speed_actual;
             *size = (size_t)can_inverters_byte_size_ephorusinverter3telemetryb;
             return can_inverters_api_serialize_from_index(CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER3TELEMETRYB, &tmp, data);
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2TELEMETRYB: {
-            union CanInvertersMessages tmp;
-            float r_idsetpoint;
-            float r_idactual;
-            float r_iqsetpoint;
-            float r_iqactual;
-            int16_t r_speedactual;
+            union CanInvertersMessage tmp;
+            float r_id_setpoint;
+            float r_id_actual;
+            float r_iq_setpoint;
+            float r_iq_actual;
+            int16_t r_speed_actual;
 
             sscanf(s,
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,"
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ","
                    "%" SCNi16 ",",
-                   &r_idsetpoint,
-                   &r_idactual,
-                   &r_iqsetpoint,
-                   &r_iqactual,
-                   &r_speedactual);
+                   &r_id_setpoint,
+                   &r_id_actual,
+                   &r_iq_setpoint,
+                   &r_iq_actual,
+                   &r_speed_actual);
 
-            tmp.ephorusinverter2telemetryb.idsetpoint =
-                (float)r_idsetpoint;
-            tmp.ephorusinverter2telemetryb.idactual =
-                (float)r_idactual;
-            tmp.ephorusinverter2telemetryb.iqsetpoint =
-                (float)r_iqsetpoint;
-            tmp.ephorusinverter2telemetryb.iqactual =
-                (float)r_iqactual;
-            tmp.ephorusinverter2telemetryb.speedactual =
-                (int16_t)r_speedactual;
+            tmp.ephorusinverter2telemetryb.id_setpoint =
+                (float)r_id_setpoint;
+            tmp.ephorusinverter2telemetryb.id_actual =
+                (float)r_id_actual;
+            tmp.ephorusinverter2telemetryb.iq_setpoint =
+                (float)r_iq_setpoint;
+            tmp.ephorusinverter2telemetryb.iq_actual =
+                (float)r_iq_actual;
+            tmp.ephorusinverter2telemetryb.speed_actual =
+                (int16_t)r_speed_actual;
             *size = (size_t)can_inverters_byte_size_ephorusinverter2telemetryb;
             return can_inverters_api_serialize_from_index(CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER2TELEMETRYB, &tmp, data);
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYA: {
-            union CanInvertersMessages tmp;
-            uint8_t r_inverterstate;
-            uint8_t r_inverterready;
-            uint8_t r_deratingindication;
-            float r_deratingcurrent;
-            float r_torqueactual;
-            float r_torquesetpoint;
-            float r_temperaturemotor;
-            float r_temperaturepowerswitches;
+            union CanInvertersMessage tmp;
+            uint8_t r_inverter_state;
+            uint8_t r_inverter_ready;
+            uint8_t r_derating_indication;
+            float r_derating_current;
+            float r_torque_actual;
+            float r_torque_setpoint;
+            float r_temperature_motor;
+            float r_temperature_power_switches;
 
             sscanf(s,
                    "%" SCNu8 ","
                    "%" SCNu8 ","
                    "%" SCNu8 ","
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,",
-                   &r_inverterstate,
-                   &r_inverterready,
-                   &r_deratingindication,
-                   &r_deratingcurrent,
-                   &r_torqueactual,
-                   &r_torquesetpoint,
-                   &r_temperaturemotor,
-                   &r_temperaturepowerswitches);
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ",",
+                   &r_inverter_state,
+                   &r_inverter_ready,
+                   &r_derating_indication,
+                   &r_derating_current,
+                   &r_torque_actual,
+                   &r_torque_setpoint,
+                   &r_temperature_motor,
+                   &r_temperature_power_switches);
 
-            tmp.ephorusinverter4telemetrya.inverterstate =
-                (uint8_t)r_inverterstate;
-            tmp.ephorusinverter4telemetrya.inverterready =
-                (uint8_t)r_inverterready;
-            tmp.ephorusinverter4telemetrya.deratingindication =
-                (uint8_t)r_deratingindication;
-            tmp.ephorusinverter4telemetrya.deratingcurrent =
-                (float)r_deratingcurrent;
-            tmp.ephorusinverter4telemetrya.torqueactual =
-                (float)r_torqueactual;
-            tmp.ephorusinverter4telemetrya.torquesetpoint =
-                (float)r_torquesetpoint;
-            tmp.ephorusinverter4telemetrya.temperaturemotor =
-                (float)r_temperaturemotor;
-            tmp.ephorusinverter4telemetrya.temperaturepowerswitches =
-                (float)r_temperaturepowerswitches;
+            tmp.ephorusinverter4telemetrya.inverter_state =
+                (enum CanInvertersEphorusinverter4telemetryaInverterState)r_inverter_state;
+            tmp.ephorusinverter4telemetrya.inverter_ready =
+                (enum CanInvertersEphorusinverter4telemetryaInverterReady)r_inverter_ready;
+            tmp.ephorusinverter4telemetrya.derating_indication =
+                (enum CanInvertersEphorusinverter4telemetryaDeratingIndication)r_derating_indication;
+            tmp.ephorusinverter4telemetrya.derating_current =
+                (float)r_derating_current;
+            tmp.ephorusinverter4telemetrya.torque_actual =
+                (float)r_torque_actual;
+            tmp.ephorusinverter4telemetrya.torque_setpoint =
+                (float)r_torque_setpoint;
+            tmp.ephorusinverter4telemetrya.temperature_motor =
+                (float)r_temperature_motor;
+            tmp.ephorusinverter4telemetrya.temperature_power_switches =
+                (float)r_temperature_power_switches;
             *size = (size_t)can_inverters_byte_size_ephorusinverter4telemetrya;
             return can_inverters_api_serialize_from_index(CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER4TELEMETRYA, &tmp, data);
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3TELEMETRYA: {
-            union CanInvertersMessages tmp;
-            uint8_t r_inverterstate;
-            uint8_t r_inverterready;
-            uint8_t r_deratingindication;
-            float r_deratingcurrent;
-            float r_torqueactual;
-            float r_torquesetpoint;
-            float r_temperaturemotor;
-            float r_temperaturepowerswitches;
+            union CanInvertersMessage tmp;
+            uint8_t r_inverter_state;
+            uint8_t r_inverter_ready;
+            uint8_t r_derating_indication;
+            float r_derating_current;
+            float r_torque_actual;
+            float r_torque_setpoint;
+            float r_temperature_motor;
+            float r_temperature_power_switches;
 
             sscanf(s,
                    "%" SCNu8 ","
                    "%" SCNu8 ","
                    "%" SCNu8 ","
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,",
-                   &r_inverterstate,
-                   &r_inverterready,
-                   &r_deratingindication,
-                   &r_deratingcurrent,
-                   &r_torqueactual,
-                   &r_torquesetpoint,
-                   &r_temperaturemotor,
-                   &r_temperaturepowerswitches);
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ",",
+                   &r_inverter_state,
+                   &r_inverter_ready,
+                   &r_derating_indication,
+                   &r_derating_current,
+                   &r_torque_actual,
+                   &r_torque_setpoint,
+                   &r_temperature_motor,
+                   &r_temperature_power_switches);
 
-            tmp.ephorusinverter3telemetrya.inverterstate =
-                (uint8_t)r_inverterstate;
-            tmp.ephorusinverter3telemetrya.inverterready =
-                (uint8_t)r_inverterready;
-            tmp.ephorusinverter3telemetrya.deratingindication =
-                (uint8_t)r_deratingindication;
-            tmp.ephorusinverter3telemetrya.deratingcurrent =
-                (float)r_deratingcurrent;
-            tmp.ephorusinverter3telemetrya.torqueactual =
-                (float)r_torqueactual;
-            tmp.ephorusinverter3telemetrya.torquesetpoint =
-                (float)r_torquesetpoint;
-            tmp.ephorusinverter3telemetrya.temperaturemotor =
-                (float)r_temperaturemotor;
-            tmp.ephorusinverter3telemetrya.temperaturepowerswitches =
-                (float)r_temperaturepowerswitches;
+            tmp.ephorusinverter3telemetrya.inverter_state =
+                (enum CanInvertersEphorusinverter3telemetryaInverterState)r_inverter_state;
+            tmp.ephorusinverter3telemetrya.inverter_ready =
+                (enum CanInvertersEphorusinverter3telemetryaInverterReady)r_inverter_ready;
+            tmp.ephorusinverter3telemetrya.derating_indication =
+                (enum CanInvertersEphorusinverter3telemetryaDeratingIndication)r_derating_indication;
+            tmp.ephorusinverter3telemetrya.derating_current =
+                (float)r_derating_current;
+            tmp.ephorusinverter3telemetrya.torque_actual =
+                (float)r_torque_actual;
+            tmp.ephorusinverter3telemetrya.torque_setpoint =
+                (float)r_torque_setpoint;
+            tmp.ephorusinverter3telemetrya.temperature_motor =
+                (float)r_temperature_motor;
+            tmp.ephorusinverter3telemetrya.temperature_power_switches =
+                (float)r_temperature_power_switches;
             *size = (size_t)can_inverters_byte_size_ephorusinverter3telemetrya;
             return can_inverters_api_serialize_from_index(CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER3TELEMETRYA, &tmp, data);
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2TELEMETRYA: {
-            union CanInvertersMessages tmp;
-            uint8_t r_inverterstate;
-            uint8_t r_inverterready;
-            uint8_t r_deratingindication;
-            float r_deratingcurrent;
-            float r_torqueactual;
-            float r_torquesetpoint;
-            float r_temperaturemotor;
-            float r_temperaturepowerswitches;
+            union CanInvertersMessage tmp;
+            uint8_t r_inverter_state;
+            uint8_t r_inverter_ready;
+            uint8_t r_derating_indication;
+            float r_derating_current;
+            float r_torque_actual;
+            float r_torque_setpoint;
+            float r_temperature_motor;
+            float r_temperature_power_switches;
 
             sscanf(s,
                    "%" SCNu8 ","
                    "%" SCNu8 ","
                    "%" SCNu8 ","
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,",
-                   &r_inverterstate,
-                   &r_inverterready,
-                   &r_deratingindication,
-                   &r_deratingcurrent,
-                   &r_torqueactual,
-                   &r_torquesetpoint,
-                   &r_temperaturemotor,
-                   &r_temperaturepowerswitches);
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ",",
+                   &r_inverter_state,
+                   &r_inverter_ready,
+                   &r_derating_indication,
+                   &r_derating_current,
+                   &r_torque_actual,
+                   &r_torque_setpoint,
+                   &r_temperature_motor,
+                   &r_temperature_power_switches);
 
-            tmp.ephorusinverter2telemetrya.inverterstate =
-                (uint8_t)r_inverterstate;
-            tmp.ephorusinverter2telemetrya.inverterready =
-                (uint8_t)r_inverterready;
-            tmp.ephorusinverter2telemetrya.deratingindication =
-                (uint8_t)r_deratingindication;
-            tmp.ephorusinverter2telemetrya.deratingcurrent =
-                (float)r_deratingcurrent;
-            tmp.ephorusinverter2telemetrya.torqueactual =
-                (float)r_torqueactual;
-            tmp.ephorusinverter2telemetrya.torquesetpoint =
-                (float)r_torquesetpoint;
-            tmp.ephorusinverter2telemetrya.temperaturemotor =
-                (float)r_temperaturemotor;
-            tmp.ephorusinverter2telemetrya.temperaturepowerswitches =
-                (float)r_temperaturepowerswitches;
+            tmp.ephorusinverter2telemetrya.inverter_state =
+                (enum CanInvertersEphorusinverter2telemetryaInverterState)r_inverter_state;
+            tmp.ephorusinverter2telemetrya.inverter_ready =
+                (enum CanInvertersEphorusinverter2telemetryaInverterReady)r_inverter_ready;
+            tmp.ephorusinverter2telemetrya.derating_indication =
+                (enum CanInvertersEphorusinverter2telemetryaDeratingIndication)r_derating_indication;
+            tmp.ephorusinverter2telemetrya.derating_current =
+                (float)r_derating_current;
+            tmp.ephorusinverter2telemetrya.torque_actual =
+                (float)r_torque_actual;
+            tmp.ephorusinverter2telemetrya.torque_setpoint =
+                (float)r_torque_setpoint;
+            tmp.ephorusinverter2telemetrya.temperature_motor =
+                (float)r_temperature_motor;
+            tmp.ephorusinverter2telemetrya.temperature_power_switches =
+                (float)r_temperature_power_switches;
             *size = (size_t)can_inverters_byte_size_ephorusinverter2telemetrya;
             return can_inverters_api_serialize_from_index(CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER2TELEMETRYA, &tmp, data);
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSTELEMETRY: {
-            union CanInvertersMessages tmp;
-            float r_dclinkvoltage12actual;
-            float r_dclinkvoltage34actual;
-            float r_switchingfrequency;
-            uint8_t r_dclinkgood12;
-            uint8_t r_dclinkgood34;
-            uint8_t r_mirrorcontrolenable;
-            uint8_t r_mirrorcontroldisable;
+            union CanInvertersMessage tmp;
+            float r_dc_link_voltage12_actual;
+            float r_dc_link_voltage34_actual;
+            float r_switching_frequency;
+            uint8_t r_dc_link_good12;
+            uint8_t r_dc_link_good34;
+            uint8_t r_mirror_control_enable;
+            uint8_t r_mirror_control_disable;
 
             sscanf(s,
-                   "%f,"
-                   "%f,"
-                   "%f,"
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ","
                    "%" SCNu8 ","
                    "%" SCNu8 ","
                    "%" SCNu8 ","
                    "%" SCNu8 ",",
-                   &r_dclinkvoltage12actual,
-                   &r_dclinkvoltage34actual,
-                   &r_switchingfrequency,
-                   &r_dclinkgood12,
-                   &r_dclinkgood34,
-                   &r_mirrorcontrolenable,
-                   &r_mirrorcontroldisable);
+                   &r_dc_link_voltage12_actual,
+                   &r_dc_link_voltage34_actual,
+                   &r_switching_frequency,
+                   &r_dc_link_good12,
+                   &r_dc_link_good34,
+                   &r_mirror_control_enable,
+                   &r_mirror_control_disable);
 
-            tmp.ephorustelemetry.dclinkvoltage12actual =
-                (float)r_dclinkvoltage12actual;
-            tmp.ephorustelemetry.dclinkvoltage34actual =
-                (float)r_dclinkvoltage34actual;
-            tmp.ephorustelemetry.switchingfrequency =
-                (float)r_switchingfrequency;
-            tmp.ephorustelemetry.dclinkgood12 =
-                (uint8_t)r_dclinkgood12;
-            tmp.ephorustelemetry.dclinkgood34 =
-                (uint8_t)r_dclinkgood34;
-            tmp.ephorustelemetry.mirrorcontrolenable =
-                (uint8_t)r_mirrorcontrolenable;
-            tmp.ephorustelemetry.mirrorcontroldisable =
-                (uint8_t)r_mirrorcontroldisable;
+            tmp.ephorustelemetry.dc_link_voltage12_actual =
+                (float)r_dc_link_voltage12_actual;
+            tmp.ephorustelemetry.dc_link_voltage34_actual =
+                (float)r_dc_link_voltage34_actual;
+            tmp.ephorustelemetry.switching_frequency =
+                (float)r_switching_frequency;
+            tmp.ephorustelemetry.dc_link_good12 =
+                (enum CanInvertersEphorustelemetryDcLinkGood12)r_dc_link_good12;
+            tmp.ephorustelemetry.dc_link_good34 =
+                (enum CanInvertersEphorustelemetryDcLinkGood34)r_dc_link_good34;
+            tmp.ephorustelemetry.mirror_control_enable =
+                (enum CanInvertersEphorustelemetryMirrorControlEnable)r_mirror_control_enable;
+            tmp.ephorustelemetry.mirror_control_disable =
+                (enum CanInvertersEphorustelemetryMirrorControlDisable)r_mirror_control_disable;
             *size = (size_t)can_inverters_byte_size_ephorustelemetry;
             return can_inverters_api_serialize_from_index(CAN_INVERTERS_MESSAGE_INDEX_EPHORUSTELEMETRY, &tmp, data);
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYB: {
-            union CanInvertersMessages tmp;
-            float r_idsetpoint;
-            float r_idactual;
-            float r_iqsetpoint;
-            float r_iqactual;
-            int16_t r_speedactual;
+            union CanInvertersMessage tmp;
+            float r_id_setpoint;
+            float r_id_actual;
+            float r_iq_setpoint;
+            float r_iq_actual;
+            int16_t r_speed_actual;
 
             sscanf(s,
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,"
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ","
                    "%" SCNi16 ",",
-                   &r_idsetpoint,
-                   &r_idactual,
-                   &r_iqsetpoint,
-                   &r_iqactual,
-                   &r_speedactual);
+                   &r_id_setpoint,
+                   &r_id_actual,
+                   &r_iq_setpoint,
+                   &r_iq_actual,
+                   &r_speed_actual);
 
-            tmp.ephorusinverter1telemetryb.idsetpoint =
-                (float)r_idsetpoint;
-            tmp.ephorusinverter1telemetryb.idactual =
-                (float)r_idactual;
-            tmp.ephorusinverter1telemetryb.iqsetpoint =
-                (float)r_iqsetpoint;
-            tmp.ephorusinverter1telemetryb.iqactual =
-                (float)r_iqactual;
-            tmp.ephorusinverter1telemetryb.speedactual =
-                (int16_t)r_speedactual;
+            tmp.ephorusinverter1telemetryb.id_setpoint =
+                (float)r_id_setpoint;
+            tmp.ephorusinverter1telemetryb.id_actual =
+                (float)r_id_actual;
+            tmp.ephorusinverter1telemetryb.iq_setpoint =
+                (float)r_iq_setpoint;
+            tmp.ephorusinverter1telemetryb.iq_actual =
+                (float)r_iq_actual;
+            tmp.ephorusinverter1telemetryb.speed_actual =
+                (int16_t)r_speed_actual;
             *size = (size_t)can_inverters_byte_size_ephorusinverter1telemetryb;
             return can_inverters_api_serialize_from_index(CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER1TELEMETRYB, &tmp, data);
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYA: {
-            union CanInvertersMessages tmp;
-            uint8_t r_inverterstate;
-            uint8_t r_inverterready;
-            uint8_t r_deratingindication;
-            float r_deratingcurrent;
-            float r_torqueactual;
-            float r_torquesetpoint;
-            float r_temperaturemotor;
-            float r_temperaturepowerswitches;
+            union CanInvertersMessage tmp;
+            uint8_t r_inverter_state;
+            uint8_t r_inverter_ready;
+            uint8_t r_derating_indication;
+            float r_derating_current;
+            float r_torque_actual;
+            float r_torque_setpoint;
+            float r_temperature_motor;
+            float r_temperature_power_switches;
 
             sscanf(s,
                    "%" SCNu8 ","
                    "%" SCNu8 ","
                    "%" SCNu8 ","
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,"
-                   "%f,",
-                   &r_inverterstate,
-                   &r_inverterready,
-                   &r_deratingindication,
-                   &r_deratingcurrent,
-                   &r_torqueactual,
-                   &r_torquesetpoint,
-                   &r_temperaturemotor,
-                   &r_temperaturepowerswitches);
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ","
+                   "%f"
+                   ",",
+                   &r_inverter_state,
+                   &r_inverter_ready,
+                   &r_derating_indication,
+                   &r_derating_current,
+                   &r_torque_actual,
+                   &r_torque_setpoint,
+                   &r_temperature_motor,
+                   &r_temperature_power_switches);
 
-            tmp.ephorusinverter1telemetrya.inverterstate =
-                (uint8_t)r_inverterstate;
-            tmp.ephorusinverter1telemetrya.inverterready =
-                (uint8_t)r_inverterready;
-            tmp.ephorusinverter1telemetrya.deratingindication =
-                (uint8_t)r_deratingindication;
-            tmp.ephorusinverter1telemetrya.deratingcurrent =
-                (float)r_deratingcurrent;
-            tmp.ephorusinverter1telemetrya.torqueactual =
-                (float)r_torqueactual;
-            tmp.ephorusinverter1telemetrya.torquesetpoint =
-                (float)r_torquesetpoint;
-            tmp.ephorusinverter1telemetrya.temperaturemotor =
-                (float)r_temperaturemotor;
-            tmp.ephorusinverter1telemetrya.temperaturepowerswitches =
-                (float)r_temperaturepowerswitches;
+            tmp.ephorusinverter1telemetrya.inverter_state =
+                (enum CanInvertersEphorusinverter1telemetryaInverterState)r_inverter_state;
+            tmp.ephorusinverter1telemetrya.inverter_ready =
+                (enum CanInvertersEphorusinverter1telemetryaInverterReady)r_inverter_ready;
+            tmp.ephorusinverter1telemetrya.derating_indication =
+                (enum CanInvertersEphorusinverter1telemetryaDeratingIndication)r_derating_indication;
+            tmp.ephorusinverter1telemetrya.derating_current =
+                (float)r_derating_current;
+            tmp.ephorusinverter1telemetrya.torque_actual =
+                (float)r_torque_actual;
+            tmp.ephorusinverter1telemetrya.torque_setpoint =
+                (float)r_torque_setpoint;
+            tmp.ephorusinverter1telemetrya.temperature_motor =
+                (float)r_temperature_motor;
+            tmp.ephorusinverter1telemetrya.temperature_power_switches =
+                (float)r_temperature_power_switches;
             *size = (size_t)can_inverters_byte_size_ephorusinverter1telemetrya;
             return can_inverters_api_serialize_from_index(CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER1TELEMETRYA, &tmp, data);
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4SETPOINTS: {
-            union CanInvertersMessages tmp;
-            uint8_t r_enableinverter;
-            uint8_t r_reseterror;
-            uint8_t r_ascallowed;
-            uint8_t r_currentcontrol;
-            uint8_t r_ackerr;
-            int16_t r_speedsetpoint;
-            float r_torquelimitpositive;
-            float r_torquelimitnegative;
+            union CanInvertersMessage tmp;
+            uint8_t r_enable_inverter;
+            uint8_t r_reset_error;
+            uint8_t r_asc_allowed;
+            uint8_t r_current_control;
+            uint8_t r_ack_err;
+            int16_t r_speed_setpoint;
+            float r_torque_limit_positive;
+            float r_torque_limit_negative;
 
             sscanf(s,
                    "%" SCNu8 ","
@@ -1396,46 +1435,48 @@ int inverters_serialize_from_string(enum CanInvertersMessageFrameId id, char *s,
                    "%" SCNu8 ","
                    "%" SCNu8 ","
                    "%" SCNi16 ","
-                   "%f,"
-                   "%f,",
-                   &r_enableinverter,
-                   &r_reseterror,
-                   &r_ascallowed,
-                   &r_currentcontrol,
-                   &r_ackerr,
-                   &r_speedsetpoint,
-                   &r_torquelimitpositive,
-                   &r_torquelimitnegative);
+                   "%f"
+                   ","
+                   "%f"
+                   ",",
+                   &r_enable_inverter,
+                   &r_reset_error,
+                   &r_asc_allowed,
+                   &r_current_control,
+                   &r_ack_err,
+                   &r_speed_setpoint,
+                   &r_torque_limit_positive,
+                   &r_torque_limit_negative);
 
-            tmp.ephorusinverter4setpoints.enableinverter =
-                (uint8_t)r_enableinverter;
-            tmp.ephorusinverter4setpoints.reseterror =
-                (uint8_t)r_reseterror;
-            tmp.ephorusinverter4setpoints.ascallowed =
-                (uint8_t)r_ascallowed;
-            tmp.ephorusinverter4setpoints.currentcontrol =
-                (uint8_t)r_currentcontrol;
-            tmp.ephorusinverter4setpoints.ackerr =
-                (uint8_t)r_ackerr;
-            tmp.ephorusinverter4setpoints.speedsetpoint =
-                (int16_t)r_speedsetpoint;
-            tmp.ephorusinverter4setpoints.torquelimitpositive =
-                (float)r_torquelimitpositive;
-            tmp.ephorusinverter4setpoints.torquelimitnegative =
-                (float)r_torquelimitnegative;
+            tmp.ephorusinverter4setpoints.enable_inverter =
+                (enum CanInvertersEphorusinverter4setpointsEnableInverter)r_enable_inverter;
+            tmp.ephorusinverter4setpoints.reset_error =
+                (enum CanInvertersEphorusinverter4setpointsResetError)r_reset_error;
+            tmp.ephorusinverter4setpoints.asc_allowed =
+                (enum CanInvertersEphorusinverter4setpointsAscAllowed)r_asc_allowed;
+            tmp.ephorusinverter4setpoints.current_control =
+                (enum CanInvertersEphorusinverter4setpointsCurrentControl)r_current_control;
+            tmp.ephorusinverter4setpoints.ack_err =
+                (enum CanInvertersEphorusinverter4setpointsAckErr)r_ack_err;
+            tmp.ephorusinverter4setpoints.speed_setpoint =
+                (int16_t)r_speed_setpoint;
+            tmp.ephorusinverter4setpoints.torque_limit_positive =
+                (float)r_torque_limit_positive;
+            tmp.ephorusinverter4setpoints.torque_limit_negative =
+                (float)r_torque_limit_negative;
             *size = (size_t)can_inverters_byte_size_ephorusinverter4setpoints;
             return can_inverters_api_serialize_from_index(CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER4SETPOINTS, &tmp, data);
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3SETPOINTS: {
-            union CanInvertersMessages tmp;
-            uint8_t r_enableinverter;
-            uint8_t r_reseterror;
-            uint8_t r_ascallowed;
-            uint8_t r_currentcontrol;
-            uint8_t r_ackerr;
-            int16_t r_speedsetpoint;
-            float r_torquelimitpositive;
-            float r_torquelimitnegative;
+            union CanInvertersMessage tmp;
+            uint8_t r_enable_inverter;
+            uint8_t r_reset_error;
+            uint8_t r_asc_allowed;
+            uint8_t r_current_control;
+            uint8_t r_ack_err;
+            int16_t r_speed_setpoint;
+            float r_torque_limit_positive;
+            float r_torque_limit_negative;
 
             sscanf(s,
                    "%" SCNu8 ","
@@ -1444,46 +1485,48 @@ int inverters_serialize_from_string(enum CanInvertersMessageFrameId id, char *s,
                    "%" SCNu8 ","
                    "%" SCNu8 ","
                    "%" SCNi16 ","
-                   "%f,"
-                   "%f,",
-                   &r_enableinverter,
-                   &r_reseterror,
-                   &r_ascallowed,
-                   &r_currentcontrol,
-                   &r_ackerr,
-                   &r_speedsetpoint,
-                   &r_torquelimitpositive,
-                   &r_torquelimitnegative);
+                   "%f"
+                   ","
+                   "%f"
+                   ",",
+                   &r_enable_inverter,
+                   &r_reset_error,
+                   &r_asc_allowed,
+                   &r_current_control,
+                   &r_ack_err,
+                   &r_speed_setpoint,
+                   &r_torque_limit_positive,
+                   &r_torque_limit_negative);
 
-            tmp.ephorusinverter3setpoints.enableinverter =
-                (uint8_t)r_enableinverter;
-            tmp.ephorusinverter3setpoints.reseterror =
-                (uint8_t)r_reseterror;
-            tmp.ephorusinverter3setpoints.ascallowed =
-                (uint8_t)r_ascallowed;
-            tmp.ephorusinverter3setpoints.currentcontrol =
-                (uint8_t)r_currentcontrol;
-            tmp.ephorusinverter3setpoints.ackerr =
-                (uint8_t)r_ackerr;
-            tmp.ephorusinverter3setpoints.speedsetpoint =
-                (int16_t)r_speedsetpoint;
-            tmp.ephorusinverter3setpoints.torquelimitpositive =
-                (float)r_torquelimitpositive;
-            tmp.ephorusinverter3setpoints.torquelimitnegative =
-                (float)r_torquelimitnegative;
+            tmp.ephorusinverter3setpoints.enable_inverter =
+                (enum CanInvertersEphorusinverter3setpointsEnableInverter)r_enable_inverter;
+            tmp.ephorusinverter3setpoints.reset_error =
+                (enum CanInvertersEphorusinverter3setpointsResetError)r_reset_error;
+            tmp.ephorusinverter3setpoints.asc_allowed =
+                (enum CanInvertersEphorusinverter3setpointsAscAllowed)r_asc_allowed;
+            tmp.ephorusinverter3setpoints.current_control =
+                (enum CanInvertersEphorusinverter3setpointsCurrentControl)r_current_control;
+            tmp.ephorusinverter3setpoints.ack_err =
+                (enum CanInvertersEphorusinverter3setpointsAckErr)r_ack_err;
+            tmp.ephorusinverter3setpoints.speed_setpoint =
+                (int16_t)r_speed_setpoint;
+            tmp.ephorusinverter3setpoints.torque_limit_positive =
+                (float)r_torque_limit_positive;
+            tmp.ephorusinverter3setpoints.torque_limit_negative =
+                (float)r_torque_limit_negative;
             *size = (size_t)can_inverters_byte_size_ephorusinverter3setpoints;
             return can_inverters_api_serialize_from_index(CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER3SETPOINTS, &tmp, data);
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2SETPOINTS: {
-            union CanInvertersMessages tmp;
-            uint8_t r_enableinverter;
-            uint8_t r_reseterror;
-            uint8_t r_ascallowed;
-            uint8_t r_currentcontrol;
-            uint8_t r_ackerr;
-            int16_t r_speedsetpoint;
-            float r_torquelimitpositive;
-            float r_torquelimitnegative;
+            union CanInvertersMessage tmp;
+            uint8_t r_enable_inverter;
+            uint8_t r_reset_error;
+            uint8_t r_asc_allowed;
+            uint8_t r_current_control;
+            uint8_t r_ack_err;
+            int16_t r_speed_setpoint;
+            float r_torque_limit_positive;
+            float r_torque_limit_negative;
 
             sscanf(s,
                    "%" SCNu8 ","
@@ -1492,46 +1535,48 @@ int inverters_serialize_from_string(enum CanInvertersMessageFrameId id, char *s,
                    "%" SCNu8 ","
                    "%" SCNu8 ","
                    "%" SCNi16 ","
-                   "%f,"
-                   "%f,",
-                   &r_enableinverter,
-                   &r_reseterror,
-                   &r_ascallowed,
-                   &r_currentcontrol,
-                   &r_ackerr,
-                   &r_speedsetpoint,
-                   &r_torquelimitpositive,
-                   &r_torquelimitnegative);
+                   "%f"
+                   ","
+                   "%f"
+                   ",",
+                   &r_enable_inverter,
+                   &r_reset_error,
+                   &r_asc_allowed,
+                   &r_current_control,
+                   &r_ack_err,
+                   &r_speed_setpoint,
+                   &r_torque_limit_positive,
+                   &r_torque_limit_negative);
 
-            tmp.ephorusinverter2setpoints.enableinverter =
-                (uint8_t)r_enableinverter;
-            tmp.ephorusinverter2setpoints.reseterror =
-                (uint8_t)r_reseterror;
-            tmp.ephorusinverter2setpoints.ascallowed =
-                (uint8_t)r_ascallowed;
-            tmp.ephorusinverter2setpoints.currentcontrol =
-                (uint8_t)r_currentcontrol;
-            tmp.ephorusinverter2setpoints.ackerr =
-                (uint8_t)r_ackerr;
-            tmp.ephorusinverter2setpoints.speedsetpoint =
-                (int16_t)r_speedsetpoint;
-            tmp.ephorusinverter2setpoints.torquelimitpositive =
-                (float)r_torquelimitpositive;
-            tmp.ephorusinverter2setpoints.torquelimitnegative =
-                (float)r_torquelimitnegative;
+            tmp.ephorusinverter2setpoints.enable_inverter =
+                (enum CanInvertersEphorusinverter2setpointsEnableInverter)r_enable_inverter;
+            tmp.ephorusinverter2setpoints.reset_error =
+                (enum CanInvertersEphorusinverter2setpointsResetError)r_reset_error;
+            tmp.ephorusinverter2setpoints.asc_allowed =
+                (enum CanInvertersEphorusinverter2setpointsAscAllowed)r_asc_allowed;
+            tmp.ephorusinverter2setpoints.current_control =
+                (enum CanInvertersEphorusinverter2setpointsCurrentControl)r_current_control;
+            tmp.ephorusinverter2setpoints.ack_err =
+                (enum CanInvertersEphorusinverter2setpointsAckErr)r_ack_err;
+            tmp.ephorusinverter2setpoints.speed_setpoint =
+                (int16_t)r_speed_setpoint;
+            tmp.ephorusinverter2setpoints.torque_limit_positive =
+                (float)r_torque_limit_positive;
+            tmp.ephorusinverter2setpoints.torque_limit_negative =
+                (float)r_torque_limit_negative;
             *size = (size_t)can_inverters_byte_size_ephorusinverter2setpoints;
             return can_inverters_api_serialize_from_index(CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER2SETPOINTS, &tmp, data);
         }
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1SETPOINTS: {
-            union CanInvertersMessages tmp;
-            uint8_t r_enableinverter;
-            uint8_t r_reseterror;
-            uint8_t r_ascallowed;
-            uint8_t r_currentcontrol;
-            uint8_t r_ackerr;
-            int16_t r_speedsetpoint;
-            float r_torquelimitpositive;
-            float r_torquelimitnegative;
+            union CanInvertersMessage tmp;
+            uint8_t r_enable_inverter;
+            uint8_t r_reset_error;
+            uint8_t r_asc_allowed;
+            uint8_t r_current_control;
+            uint8_t r_ack_err;
+            int16_t r_speed_setpoint;
+            float r_torque_limit_positive;
+            float r_torque_limit_negative;
 
             sscanf(s,
                    "%" SCNu8 ","
@@ -1540,33 +1585,35 @@ int inverters_serialize_from_string(enum CanInvertersMessageFrameId id, char *s,
                    "%" SCNu8 ","
                    "%" SCNu8 ","
                    "%" SCNi16 ","
-                   "%f,"
-                   "%f,",
-                   &r_enableinverter,
-                   &r_reseterror,
-                   &r_ascallowed,
-                   &r_currentcontrol,
-                   &r_ackerr,
-                   &r_speedsetpoint,
-                   &r_torquelimitpositive,
-                   &r_torquelimitnegative);
+                   "%f"
+                   ","
+                   "%f"
+                   ",",
+                   &r_enable_inverter,
+                   &r_reset_error,
+                   &r_asc_allowed,
+                   &r_current_control,
+                   &r_ack_err,
+                   &r_speed_setpoint,
+                   &r_torque_limit_positive,
+                   &r_torque_limit_negative);
 
-            tmp.ephorusinverter1setpoints.enableinverter =
-                (uint8_t)r_enableinverter;
-            tmp.ephorusinverter1setpoints.reseterror =
-                (uint8_t)r_reseterror;
-            tmp.ephorusinverter1setpoints.ascallowed =
-                (uint8_t)r_ascallowed;
-            tmp.ephorusinverter1setpoints.currentcontrol =
-                (uint8_t)r_currentcontrol;
-            tmp.ephorusinverter1setpoints.ackerr =
-                (uint8_t)r_ackerr;
-            tmp.ephorusinverter1setpoints.speedsetpoint =
-                (int16_t)r_speedsetpoint;
-            tmp.ephorusinverter1setpoints.torquelimitpositive =
-                (float)r_torquelimitpositive;
-            tmp.ephorusinverter1setpoints.torquelimitnegative =
-                (float)r_torquelimitnegative;
+            tmp.ephorusinverter1setpoints.enable_inverter =
+                (enum CanInvertersEphorusinverter1setpointsEnableInverter)r_enable_inverter;
+            tmp.ephorusinverter1setpoints.reset_error =
+                (enum CanInvertersEphorusinverter1setpointsResetError)r_reset_error;
+            tmp.ephorusinverter1setpoints.asc_allowed =
+                (enum CanInvertersEphorusinverter1setpointsAscAllowed)r_asc_allowed;
+            tmp.ephorusinverter1setpoints.current_control =
+                (enum CanInvertersEphorusinverter1setpointsCurrentControl)r_current_control;
+            tmp.ephorusinverter1setpoints.ack_err =
+                (enum CanInvertersEphorusinverter1setpointsAckErr)r_ack_err;
+            tmp.ephorusinverter1setpoints.speed_setpoint =
+                (int16_t)r_speed_setpoint;
+            tmp.ephorusinverter1setpoints.torque_limit_positive =
+                (float)r_torque_limit_positive;
+            tmp.ephorusinverter1setpoints.torque_limit_negative =
+                (float)r_torque_limit_negative;
             *size = (size_t)can_inverters_byte_size_ephorusinverter1setpoints;
             return can_inverters_api_serialize_from_index(CAN_INVERTERS_MESSAGE_INDEX_EPHORUSINVERTER1SETPOINTS, &tmp, data);
         }
@@ -1618,56 +1665,56 @@ int inverters_fields_types_from_id(enum CanInvertersMessageFrameId id, int *fiel
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSERROR:
             if (fields_types_size < 50)
                 return 0;
-            fields_types[0] = e_inverters_ephoruserror_controldisabled;
-            fields_types[1] = e_inverters_ephoruserror_lvsupply;
-            fields_types[2] = e_inverters_ephoruserror_inverter12dcundervoltage;
-            fields_types[3] = e_inverters_ephoruserror_inverter34dcundervoltage;
-            fields_types[4] = e_inverters_ephoruserror_inverter12dcovervoltage;
-            fields_types[5] = e_inverters_ephoruserror_inverter34dcovervoltage;
-            fields_types[6] = e_inverters_ephoruserror_inverter1timeoutcomm;
-            fields_types[7] = e_inverters_ephoruserror_inverter2timeoutcomm;
-            fields_types[8] = e_inverters_ephoruserror_inverter3timeoutcomm;
-            fields_types[9] = e_inverters_ephoruserror_inverter4timeoutcomm;
-            fields_types[10] = e_inverters_ephoruserror_inverter1disableunderload;
-            fields_types[11] = e_inverters_ephoruserror_inverter2disableunderload;
-            fields_types[12] = e_inverters_ephoruserror_inverter3disableunderload;
-            fields_types[13] = e_inverters_ephoruserror_inverter4disableunderload;
-            fields_types[14] = e_inverters_ephoruserror_inverter1positionsensor;
-            fields_types[15] = e_inverters_ephoruserror_inverter2positionsensor;
-            fields_types[16] = e_inverters_ephoruserror_inverter3positionsensor;
-            fields_types[17] = e_inverters_ephoruserror_inverter4positionsensor;
-            fields_types[18] = e_inverters_ephoruserror_inverter1motortemperature;
-            fields_types[19] = e_inverters_ephoruserror_inverter2motortemperature;
-            fields_types[20] = e_inverters_ephoruserror_inverter3motortemperature;
-            fields_types[21] = e_inverters_ephoruserror_inverter4motortemperature;
-            fields_types[22] = e_inverters_ephoruserror_inverter1overtemperature;
-            fields_types[23] = e_inverters_ephoruserror_inverter2overtemperature;
-            fields_types[24] = e_inverters_ephoruserror_inverter3overtemperature;
-            fields_types[25] = e_inverters_ephoruserror_inverter4overtemperature;
-            fields_types[26] = e_inverters_ephoruserror_inverter1overspeed;
-            fields_types[27] = e_inverters_ephoruserror_inverter2overspeed;
-            fields_types[28] = e_inverters_ephoruserror_inverter3overspeed;
-            fields_types[29] = e_inverters_ephoruserror_inverter4overspeed;
-            fields_types[30] = e_inverters_ephoruserror_inverter1controlerror;
-            fields_types[31] = e_inverters_ephoruserror_inverter2controlerror;
-            fields_types[32] = e_inverters_ephoruserror_inverter3controlerror;
-            fields_types[33] = e_inverters_ephoruserror_inverter4controlerror;
-            fields_types[34] = e_inverters_ephoruserror_inverter1overcurrent;
-            fields_types[35] = e_inverters_ephoruserror_inverter2overcurrent;
-            fields_types[36] = e_inverters_ephoruserror_inverter3overcurrent;
-            fields_types[37] = e_inverters_ephoruserror_inverter4overcurrent;
-            fields_types[38] = e_inverters_ephoruserror_inverter1shortcircuit;
-            fields_types[39] = e_inverters_ephoruserror_inverter2shortcircuit;
-            fields_types[40] = e_inverters_ephoruserror_inverter3shortcircuit;
-            fields_types[41] = e_inverters_ephoruserror_inverter4shortcircuit;
-            fields_types[42] = e_inverters_ephoruserror_inverter1sumphasecurrents;
-            fields_types[43] = e_inverters_ephoruserror_inverter2sumphasecurrents;
-            fields_types[44] = e_inverters_ephoruserror_inverter3sumphasecurrents;
-            fields_types[45] = e_inverters_ephoruserror_inverter4sumphasecurrents;
-            fields_types[46] = e_inverters_ephoruserror_inverter1internalfault;
-            fields_types[47] = e_inverters_ephoruserror_inverter2internalfault;
-            fields_types[48] = e_inverters_ephoruserror_inverter3internalfault;
-            fields_types[49] = e_inverters_ephoruserror_inverter4internalfault;
+            fields_types[0] = e_inverters_ephoruserror_control_disabled;
+            fields_types[1] = e_inverters_ephoruserror_lv_supply;
+            fields_types[2] = e_inverters_ephoruserror_inverter12_dc_undervoltage;
+            fields_types[3] = e_inverters_ephoruserror_inverter34_dc_undervoltage;
+            fields_types[4] = e_inverters_ephoruserror_inverter12_dc_overvoltage;
+            fields_types[5] = e_inverters_ephoruserror_inverter34_dc_overvoltage;
+            fields_types[6] = e_inverters_ephoruserror_inverter1_timeout_comm;
+            fields_types[7] = e_inverters_ephoruserror_inverter2_timeout_comm;
+            fields_types[8] = e_inverters_ephoruserror_inverter3_timeout_comm;
+            fields_types[9] = e_inverters_ephoruserror_inverter4_timeout_comm;
+            fields_types[10] = e_inverters_ephoruserror_inverter1_disable_under_load;
+            fields_types[11] = e_inverters_ephoruserror_inverter2_disable_under_load;
+            fields_types[12] = e_inverters_ephoruserror_inverter3_disable_under_load;
+            fields_types[13] = e_inverters_ephoruserror_inverter4_disable_under_load;
+            fields_types[14] = e_inverters_ephoruserror_inverter1_position_sensor;
+            fields_types[15] = e_inverters_ephoruserror_inverter2_position_sensor;
+            fields_types[16] = e_inverters_ephoruserror_inverter3_position_sensor;
+            fields_types[17] = e_inverters_ephoruserror_inverter4_position_sensor;
+            fields_types[18] = e_inverters_ephoruserror_inverter1_motortemperature;
+            fields_types[19] = e_inverters_ephoruserror_inverter2_motortemperature;
+            fields_types[20] = e_inverters_ephoruserror_inverter3_motortemperature;
+            fields_types[21] = e_inverters_ephoruserror_inverter4_motortemperature;
+            fields_types[22] = e_inverters_ephoruserror_inverter1_overtemperature;
+            fields_types[23] = e_inverters_ephoruserror_inverter2_overtemperature;
+            fields_types[24] = e_inverters_ephoruserror_inverter3_overtemperature;
+            fields_types[25] = e_inverters_ephoruserror_inverter4_overtemperature;
+            fields_types[26] = e_inverters_ephoruserror_inverter1_overspeed;
+            fields_types[27] = e_inverters_ephoruserror_inverter2_overspeed;
+            fields_types[28] = e_inverters_ephoruserror_inverter3_overspeed;
+            fields_types[29] = e_inverters_ephoruserror_inverter4_overspeed;
+            fields_types[30] = e_inverters_ephoruserror_inverter1_control_error;
+            fields_types[31] = e_inverters_ephoruserror_inverter2_control_error;
+            fields_types[32] = e_inverters_ephoruserror_inverter3_control_error;
+            fields_types[33] = e_inverters_ephoruserror_inverter4_control_error;
+            fields_types[34] = e_inverters_ephoruserror_inverter1_overcurrent;
+            fields_types[35] = e_inverters_ephoruserror_inverter2_overcurrent;
+            fields_types[36] = e_inverters_ephoruserror_inverter3_overcurrent;
+            fields_types[37] = e_inverters_ephoruserror_inverter4_overcurrent;
+            fields_types[38] = e_inverters_ephoruserror_inverter1_short_circuit;
+            fields_types[39] = e_inverters_ephoruserror_inverter2_short_circuit;
+            fields_types[40] = e_inverters_ephoruserror_inverter3_short_circuit;
+            fields_types[41] = e_inverters_ephoruserror_inverter4_short_circuit;
+            fields_types[42] = e_inverters_ephoruserror_inverter1_sum_phase_currents;
+            fields_types[43] = e_inverters_ephoruserror_inverter2_sum_phase_currents;
+            fields_types[44] = e_inverters_ephoruserror_inverter3_sum_phase_currents;
+            fields_types[45] = e_inverters_ephoruserror_inverter4_sum_phase_currents;
+            fields_types[46] = e_inverters_ephoruserror_inverter1_internal_fault;
+            fields_types[47] = e_inverters_ephoruserror_inverter2_internal_fault;
+            fields_types[48] = e_inverters_ephoruserror_inverter3_internal_fault;
+            fields_types[49] = e_inverters_ephoruserror_inverter4_internal_fault;
             return 50;
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYB:
             if (fields_types_size < 5)
@@ -1699,9 +1746,9 @@ int inverters_fields_types_from_id(enum CanInvertersMessageFrameId id, int *fiel
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4TELEMETRYA:
             if (fields_types_size < 8)
                 return 0;
-            fields_types[0] = e_inverters_ephorusinverter4telemetrya_inverterstate;
-            fields_types[1] = e_inverters_ephorusinverter4telemetrya_inverterready;
-            fields_types[2] = e_inverters_ephorusinverter4telemetrya_deratingindication;
+            fields_types[0] = e_inverters_ephorusinverter4telemetrya_inverter_state;
+            fields_types[1] = e_inverters_ephorusinverter4telemetrya_inverter_ready;
+            fields_types[2] = e_inverters_ephorusinverter4telemetrya_derating_indication;
             fields_types[3] = e_inverters_float;
             fields_types[4] = e_inverters_float;
             fields_types[5] = e_inverters_float;
@@ -1711,9 +1758,9 @@ int inverters_fields_types_from_id(enum CanInvertersMessageFrameId id, int *fiel
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3TELEMETRYA:
             if (fields_types_size < 8)
                 return 0;
-            fields_types[0] = e_inverters_ephorusinverter3telemetrya_inverterstate;
-            fields_types[1] = e_inverters_ephorusinverter3telemetrya_inverterready;
-            fields_types[2] = e_inverters_ephorusinverter3telemetrya_deratingindication;
+            fields_types[0] = e_inverters_ephorusinverter3telemetrya_inverter_state;
+            fields_types[1] = e_inverters_ephorusinverter3telemetrya_inverter_ready;
+            fields_types[2] = e_inverters_ephorusinverter3telemetrya_derating_indication;
             fields_types[3] = e_inverters_float;
             fields_types[4] = e_inverters_float;
             fields_types[5] = e_inverters_float;
@@ -1723,9 +1770,9 @@ int inverters_fields_types_from_id(enum CanInvertersMessageFrameId id, int *fiel
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2TELEMETRYA:
             if (fields_types_size < 8)
                 return 0;
-            fields_types[0] = e_inverters_ephorusinverter2telemetrya_inverterstate;
-            fields_types[1] = e_inverters_ephorusinverter2telemetrya_inverterready;
-            fields_types[2] = e_inverters_ephorusinverter2telemetrya_deratingindication;
+            fields_types[0] = e_inverters_ephorusinverter2telemetrya_inverter_state;
+            fields_types[1] = e_inverters_ephorusinverter2telemetrya_inverter_ready;
+            fields_types[2] = e_inverters_ephorusinverter2telemetrya_derating_indication;
             fields_types[3] = e_inverters_float;
             fields_types[4] = e_inverters_float;
             fields_types[5] = e_inverters_float;
@@ -1738,10 +1785,10 @@ int inverters_fields_types_from_id(enum CanInvertersMessageFrameId id, int *fiel
             fields_types[0] = e_inverters_float;
             fields_types[1] = e_inverters_float;
             fields_types[2] = e_inverters_float;
-            fields_types[3] = e_inverters_ephorustelemetry_dclinkgood12;
-            fields_types[4] = e_inverters_ephorustelemetry_dclinkgood34;
-            fields_types[5] = e_inverters_ephorustelemetry_mirrorcontrolenable;
-            fields_types[6] = e_inverters_ephorustelemetry_mirrorcontroldisable;
+            fields_types[3] = e_inverters_ephorustelemetry_dc_link_good12;
+            fields_types[4] = e_inverters_ephorustelemetry_dc_link_good34;
+            fields_types[5] = e_inverters_ephorustelemetry_mirror_control_enable;
+            fields_types[6] = e_inverters_ephorustelemetry_mirror_control_disable;
             return 7;
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYB:
             if (fields_types_size < 5)
@@ -1755,9 +1802,9 @@ int inverters_fields_types_from_id(enum CanInvertersMessageFrameId id, int *fiel
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1TELEMETRYA:
             if (fields_types_size < 8)
                 return 0;
-            fields_types[0] = e_inverters_ephorusinverter1telemetrya_inverterstate;
-            fields_types[1] = e_inverters_ephorusinverter1telemetrya_inverterready;
-            fields_types[2] = e_inverters_ephorusinverter1telemetrya_deratingindication;
+            fields_types[0] = e_inverters_ephorusinverter1telemetrya_inverter_state;
+            fields_types[1] = e_inverters_ephorusinverter1telemetrya_inverter_ready;
+            fields_types[2] = e_inverters_ephorusinverter1telemetrya_derating_indication;
             fields_types[3] = e_inverters_float;
             fields_types[4] = e_inverters_float;
             fields_types[5] = e_inverters_float;
@@ -1767,11 +1814,11 @@ int inverters_fields_types_from_id(enum CanInvertersMessageFrameId id, int *fiel
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER4SETPOINTS:
             if (fields_types_size < 8)
                 return 0;
-            fields_types[0] = e_inverters_ephorusinverter4setpoints_enableinverter;
-            fields_types[1] = e_inverters_ephorusinverter4setpoints_reseterror;
-            fields_types[2] = e_inverters_ephorusinverter4setpoints_ascallowed;
-            fields_types[3] = e_inverters_ephorusinverter4setpoints_currentcontrol;
-            fields_types[4] = e_inverters_ephorusinverter4setpoints_ackerr;
+            fields_types[0] = e_inverters_ephorusinverter4setpoints_enable_inverter;
+            fields_types[1] = e_inverters_ephorusinverter4setpoints_reset_error;
+            fields_types[2] = e_inverters_ephorusinverter4setpoints_asc_allowed;
+            fields_types[3] = e_inverters_ephorusinverter4setpoints_current_control;
+            fields_types[4] = e_inverters_ephorusinverter4setpoints_ack_err;
             fields_types[5] = e_inverters_int16_t;
             fields_types[6] = e_inverters_float;
             fields_types[7] = e_inverters_float;
@@ -1779,11 +1826,11 @@ int inverters_fields_types_from_id(enum CanInvertersMessageFrameId id, int *fiel
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER3SETPOINTS:
             if (fields_types_size < 8)
                 return 0;
-            fields_types[0] = e_inverters_ephorusinverter3setpoints_enableinverter;
-            fields_types[1] = e_inverters_ephorusinverter3setpoints_reseterror;
-            fields_types[2] = e_inverters_ephorusinverter3setpoints_ascallowed;
-            fields_types[3] = e_inverters_ephorusinverter3setpoints_currentcontrol;
-            fields_types[4] = e_inverters_ephorusinverter3setpoints_ackerr;
+            fields_types[0] = e_inverters_ephorusinverter3setpoints_enable_inverter;
+            fields_types[1] = e_inverters_ephorusinverter3setpoints_reset_error;
+            fields_types[2] = e_inverters_ephorusinverter3setpoints_asc_allowed;
+            fields_types[3] = e_inverters_ephorusinverter3setpoints_current_control;
+            fields_types[4] = e_inverters_ephorusinverter3setpoints_ack_err;
             fields_types[5] = e_inverters_int16_t;
             fields_types[6] = e_inverters_float;
             fields_types[7] = e_inverters_float;
@@ -1791,11 +1838,11 @@ int inverters_fields_types_from_id(enum CanInvertersMessageFrameId id, int *fiel
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER2SETPOINTS:
             if (fields_types_size < 8)
                 return 0;
-            fields_types[0] = e_inverters_ephorusinverter2setpoints_enableinverter;
-            fields_types[1] = e_inverters_ephorusinverter2setpoints_reseterror;
-            fields_types[2] = e_inverters_ephorusinverter2setpoints_ascallowed;
-            fields_types[3] = e_inverters_ephorusinverter2setpoints_currentcontrol;
-            fields_types[4] = e_inverters_ephorusinverter2setpoints_ackerr;
+            fields_types[0] = e_inverters_ephorusinverter2setpoints_enable_inverter;
+            fields_types[1] = e_inverters_ephorusinverter2setpoints_reset_error;
+            fields_types[2] = e_inverters_ephorusinverter2setpoints_asc_allowed;
+            fields_types[3] = e_inverters_ephorusinverter2setpoints_current_control;
+            fields_types[4] = e_inverters_ephorusinverter2setpoints_ack_err;
             fields_types[5] = e_inverters_int16_t;
             fields_types[6] = e_inverters_float;
             fields_types[7] = e_inverters_float;
@@ -1803,11 +1850,11 @@ int inverters_fields_types_from_id(enum CanInvertersMessageFrameId id, int *fiel
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSINVERTER1SETPOINTS:
             if (fields_types_size < 8)
                 return 0;
-            fields_types[0] = e_inverters_ephorusinverter1setpoints_enableinverter;
-            fields_types[1] = e_inverters_ephorusinverter1setpoints_reseterror;
-            fields_types[2] = e_inverters_ephorusinverter1setpoints_ascallowed;
-            fields_types[3] = e_inverters_ephorusinverter1setpoints_currentcontrol;
-            fields_types[4] = e_inverters_ephorusinverter1setpoints_ackerr;
+            fields_types[0] = e_inverters_ephorusinverter1setpoints_enable_inverter;
+            fields_types[1] = e_inverters_ephorusinverter1setpoints_reset_error;
+            fields_types[2] = e_inverters_ephorusinverter1setpoints_asc_allowed;
+            fields_types[3] = e_inverters_ephorusinverter1setpoints_current_control;
+            fields_types[4] = e_inverters_ephorusinverter1setpoints_ack_err;
             fields_types[5] = e_inverters_int16_t;
             fields_types[6] = e_inverters_float;
             fields_types[7] = e_inverters_float;
@@ -1950,56 +1997,56 @@ int inverters_ephoruserror_to_string(struct CanInvertersEphoruserror message, ch
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.controldisabled,
-        message.lvsupply,
-        message.inverter12dcundervoltage,
-        message.inverter34dcundervoltage,
-        message.inverter12dcovervoltage,
-        message.inverter34dcovervoltage,
-        message.inverter1timeoutcomm,
-        message.inverter2timeoutcomm,
-        message.inverter3timeoutcomm,
-        message.inverter4timeoutcomm,
-        message.inverter1disableunderload,
-        message.inverter2disableunderload,
-        message.inverter3disableunderload,
-        message.inverter4disableunderload,
-        message.inverter1positionsensor,
-        message.inverter2positionsensor,
-        message.inverter3positionsensor,
-        message.inverter4positionsensor,
-        message.inverter1motortemperature,
-        message.inverter2motortemperature,
-        message.inverter3motortemperature,
-        message.inverter4motortemperature,
-        message.inverter1overtemperature,
-        message.inverter2overtemperature,
-        message.inverter3overtemperature,
-        message.inverter4overtemperature,
-        message.inverter1overspeed,
-        message.inverter2overspeed,
-        message.inverter3overspeed,
-        message.inverter4overspeed,
-        message.inverter1controlerror,
-        message.inverter2controlerror,
-        message.inverter3controlerror,
-        message.inverter4controlerror,
-        message.inverter1overcurrent,
-        message.inverter2overcurrent,
-        message.inverter3overcurrent,
-        message.inverter4overcurrent,
-        message.inverter1shortcircuit,
-        message.inverter2shortcircuit,
-        message.inverter3shortcircuit,
-        message.inverter4shortcircuit,
-        message.inverter1sumphasecurrents,
-        message.inverter2sumphasecurrents,
-        message.inverter3sumphasecurrents,
-        message.inverter4sumphasecurrents,
-        message.inverter1internalfault,
-        message.inverter2internalfault,
-        message.inverter3internalfault,
-        message.inverter4internalfault
+        message.control_disabled,
+        message.lv_supply,
+        message.inverter12_dc_undervoltage,
+        message.inverter34_dc_undervoltage,
+        message.inverter12_dc_overvoltage,
+        message.inverter34_dc_overvoltage,
+        message.inverter1_timeout_comm,
+        message.inverter2_timeout_comm,
+        message.inverter3_timeout_comm,
+        message.inverter4_timeout_comm,
+        message.inverter1_disable_under_load,
+        message.inverter2_disable_under_load,
+        message.inverter3_disable_under_load,
+        message.inverter4_disable_under_load,
+        message.inverter1_position_sensor,
+        message.inverter2_position_sensor,
+        message.inverter3_position_sensor,
+        message.inverter4_position_sensor,
+        message.inverter1_motortemperature,
+        message.inverter2_motortemperature,
+        message.inverter3_motortemperature,
+        message.inverter4_motortemperature,
+        message.inverter1_overtemperature,
+        message.inverter2_overtemperature,
+        message.inverter3_overtemperature,
+        message.inverter4_overtemperature,
+        message.inverter1_overspeed,
+        message.inverter2_overspeed,
+        message.inverter3_overspeed,
+        message.inverter4_overspeed,
+        message.inverter1_control_error,
+        message.inverter2_control_error,
+        message.inverter3_control_error,
+        message.inverter4_control_error,
+        message.inverter1_overcurrent,
+        message.inverter2_overcurrent,
+        message.inverter3_overcurrent,
+        message.inverter4_overcurrent,
+        message.inverter1_short_circuit,
+        message.inverter2_short_circuit,
+        message.inverter3_short_circuit,
+        message.inverter4_short_circuit,
+        message.inverter1_sum_phase_currents,
+        message.inverter2_sum_phase_currents,
+        message.inverter3_sum_phase_currents,
+        message.inverter4_sum_phase_currents,
+        message.inverter1_internal_fault,
+        message.inverter2_internal_fault,
+        message.inverter3_internal_fault,
+        message.inverter4_internal_fault
 
     );
 }
@@ -2116,56 +2163,56 @@ int inverters_ephoruserror_to_string_file(struct CanInvertersEphoruserror messag
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.controldisabled,
-        message.lvsupply,
-        message.inverter12dcundervoltage,
-        message.inverter34dcundervoltage,
-        message.inverter12dcovervoltage,
-        message.inverter34dcovervoltage,
-        message.inverter1timeoutcomm,
-        message.inverter2timeoutcomm,
-        message.inverter3timeoutcomm,
-        message.inverter4timeoutcomm,
-        message.inverter1disableunderload,
-        message.inverter2disableunderload,
-        message.inverter3disableunderload,
-        message.inverter4disableunderload,
-        message.inverter1positionsensor,
-        message.inverter2positionsensor,
-        message.inverter3positionsensor,
-        message.inverter4positionsensor,
-        message.inverter1motortemperature,
-        message.inverter2motortemperature,
-        message.inverter3motortemperature,
-        message.inverter4motortemperature,
-        message.inverter1overtemperature,
-        message.inverter2overtemperature,
-        message.inverter3overtemperature,
-        message.inverter4overtemperature,
-        message.inverter1overspeed,
-        message.inverter2overspeed,
-        message.inverter3overspeed,
-        message.inverter4overspeed,
-        message.inverter1controlerror,
-        message.inverter2controlerror,
-        message.inverter3controlerror,
-        message.inverter4controlerror,
-        message.inverter1overcurrent,
-        message.inverter2overcurrent,
-        message.inverter3overcurrent,
-        message.inverter4overcurrent,
-        message.inverter1shortcircuit,
-        message.inverter2shortcircuit,
-        message.inverter3shortcircuit,
-        message.inverter4shortcircuit,
-        message.inverter1sumphasecurrents,
-        message.inverter2sumphasecurrents,
-        message.inverter3sumphasecurrents,
-        message.inverter4sumphasecurrents,
-        message.inverter1internalfault,
-        message.inverter2internalfault,
-        message.inverter3internalfault,
-        message.inverter4internalfault
+        message.control_disabled,
+        message.lv_supply,
+        message.inverter12_dc_undervoltage,
+        message.inverter34_dc_undervoltage,
+        message.inverter12_dc_overvoltage,
+        message.inverter34_dc_overvoltage,
+        message.inverter1_timeout_comm,
+        message.inverter2_timeout_comm,
+        message.inverter3_timeout_comm,
+        message.inverter4_timeout_comm,
+        message.inverter1_disable_under_load,
+        message.inverter2_disable_under_load,
+        message.inverter3_disable_under_load,
+        message.inverter4_disable_under_load,
+        message.inverter1_position_sensor,
+        message.inverter2_position_sensor,
+        message.inverter3_position_sensor,
+        message.inverter4_position_sensor,
+        message.inverter1_motortemperature,
+        message.inverter2_motortemperature,
+        message.inverter3_motortemperature,
+        message.inverter4_motortemperature,
+        message.inverter1_overtemperature,
+        message.inverter2_overtemperature,
+        message.inverter3_overtemperature,
+        message.inverter4_overtemperature,
+        message.inverter1_overspeed,
+        message.inverter2_overspeed,
+        message.inverter3_overspeed,
+        message.inverter4_overspeed,
+        message.inverter1_control_error,
+        message.inverter2_control_error,
+        message.inverter3_control_error,
+        message.inverter4_control_error,
+        message.inverter1_overcurrent,
+        message.inverter2_overcurrent,
+        message.inverter3_overcurrent,
+        message.inverter4_overcurrent,
+        message.inverter1_short_circuit,
+        message.inverter2_short_circuit,
+        message.inverter3_short_circuit,
+        message.inverter4_short_circuit,
+        message.inverter1_sum_phase_currents,
+        message.inverter2_sum_phase_currents,
+        message.inverter3_sum_phase_currents,
+        message.inverter4_sum_phase_currents,
+        message.inverter1_internal_fault,
+        message.inverter2_internal_fault,
+        message.inverter3_internal_fault,
+        message.inverter4_internal_fault
 
     );
 }
@@ -2179,105 +2226,105 @@ int inverters_ephoruserror_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "controldisabled"
+        "control_disabled"
         ","
-        "lvsupply"
+        "lv_supply"
         ","
-        "inverter12dcundervoltage"
+        "inverter12_dc_undervoltage"
         ","
-        "inverter34dcundervoltage"
+        "inverter34_dc_undervoltage"
         ","
-        "inverter12dcovervoltage"
+        "inverter12_dc_overvoltage"
         ","
-        "inverter34dcovervoltage"
+        "inverter34_dc_overvoltage"
         ","
-        "inverter1timeoutcomm"
+        "inverter1_timeout_comm"
         ","
-        "inverter2timeoutcomm"
+        "inverter2_timeout_comm"
         ","
-        "inverter3timeoutcomm"
+        "inverter3_timeout_comm"
         ","
-        "inverter4timeoutcomm"
+        "inverter4_timeout_comm"
         ","
-        "inverter1disableunderload"
+        "inverter1_disable_under_load"
         ","
-        "inverter2disableunderload"
+        "inverter2_disable_under_load"
         ","
-        "inverter3disableunderload"
+        "inverter3_disable_under_load"
         ","
-        "inverter4disableunderload"
+        "inverter4_disable_under_load"
         ","
-        "inverter1positionsensor"
+        "inverter1_position_sensor"
         ","
-        "inverter2positionsensor"
+        "inverter2_position_sensor"
         ","
-        "inverter3positionsensor"
+        "inverter3_position_sensor"
         ","
-        "inverter4positionsensor"
+        "inverter4_position_sensor"
         ","
-        "inverter1motortemperature"
+        "inverter1_motortemperature"
         ","
-        "inverter2motortemperature"
+        "inverter2_motortemperature"
         ","
-        "inverter3motortemperature"
+        "inverter3_motortemperature"
         ","
-        "inverter4motortemperature"
+        "inverter4_motortemperature"
         ","
-        "inverter1overtemperature"
+        "inverter1_overtemperature"
         ","
-        "inverter2overtemperature"
+        "inverter2_overtemperature"
         ","
-        "inverter3overtemperature"
+        "inverter3_overtemperature"
         ","
-        "inverter4overtemperature"
+        "inverter4_overtemperature"
         ","
-        "inverter1overspeed"
+        "inverter1_overspeed"
         ","
-        "inverter2overspeed"
+        "inverter2_overspeed"
         ","
-        "inverter3overspeed"
+        "inverter3_overspeed"
         ","
-        "inverter4overspeed"
+        "inverter4_overspeed"
         ","
-        "inverter1controlerror"
+        "inverter1_control_error"
         ","
-        "inverter2controlerror"
+        "inverter2_control_error"
         ","
-        "inverter3controlerror"
+        "inverter3_control_error"
         ","
-        "inverter4controlerror"
+        "inverter4_control_error"
         ","
-        "inverter1overcurrent"
+        "inverter1_overcurrent"
         ","
-        "inverter2overcurrent"
+        "inverter2_overcurrent"
         ","
-        "inverter3overcurrent"
+        "inverter3_overcurrent"
         ","
-        "inverter4overcurrent"
+        "inverter4_overcurrent"
         ","
-        "inverter1shortcircuit"
+        "inverter1_short_circuit"
         ","
-        "inverter2shortcircuit"
+        "inverter2_short_circuit"
         ","
-        "inverter3shortcircuit"
+        "inverter3_short_circuit"
         ","
-        "inverter4shortcircuit"
+        "inverter4_short_circuit"
         ","
-        "inverter1sumphasecurrents"
+        "inverter1_sum_phase_currents"
         ","
-        "inverter2sumphasecurrents"
+        "inverter2_sum_phase_currents"
         ","
-        "inverter3sumphasecurrents"
+        "inverter3_sum_phase_currents"
         ","
-        "inverter4sumphasecurrents"
+        "inverter4_sum_phase_currents"
         ","
-        "inverter1internalfault"
+        "inverter1_internal_fault"
         ","
-        "inverter2internalfault"
+        "inverter2_internal_fault"
         ","
-        "inverter3internalfault"
+        "inverter3_internal_fault"
         ","
-        "inverter4internalfault"
+        "inverter4_internal_fault"
 
     );
 }
@@ -2291,105 +2338,105 @@ int inverters_ephoruserror_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "controldisabled"
+        "control_disabled"
         ","
-        "lvsupply"
+        "lv_supply"
         ","
-        "inverter12dcundervoltage"
+        "inverter12_dc_undervoltage"
         ","
-        "inverter34dcundervoltage"
+        "inverter34_dc_undervoltage"
         ","
-        "inverter12dcovervoltage"
+        "inverter12_dc_overvoltage"
         ","
-        "inverter34dcovervoltage"
+        "inverter34_dc_overvoltage"
         ","
-        "inverter1timeoutcomm"
+        "inverter1_timeout_comm"
         ","
-        "inverter2timeoutcomm"
+        "inverter2_timeout_comm"
         ","
-        "inverter3timeoutcomm"
+        "inverter3_timeout_comm"
         ","
-        "inverter4timeoutcomm"
+        "inverter4_timeout_comm"
         ","
-        "inverter1disableunderload"
+        "inverter1_disable_under_load"
         ","
-        "inverter2disableunderload"
+        "inverter2_disable_under_load"
         ","
-        "inverter3disableunderload"
+        "inverter3_disable_under_load"
         ","
-        "inverter4disableunderload"
+        "inverter4_disable_under_load"
         ","
-        "inverter1positionsensor"
+        "inverter1_position_sensor"
         ","
-        "inverter2positionsensor"
+        "inverter2_position_sensor"
         ","
-        "inverter3positionsensor"
+        "inverter3_position_sensor"
         ","
-        "inverter4positionsensor"
+        "inverter4_position_sensor"
         ","
-        "inverter1motortemperature"
+        "inverter1_motortemperature"
         ","
-        "inverter2motortemperature"
+        "inverter2_motortemperature"
         ","
-        "inverter3motortemperature"
+        "inverter3_motortemperature"
         ","
-        "inverter4motortemperature"
+        "inverter4_motortemperature"
         ","
-        "inverter1overtemperature"
+        "inverter1_overtemperature"
         ","
-        "inverter2overtemperature"
+        "inverter2_overtemperature"
         ","
-        "inverter3overtemperature"
+        "inverter3_overtemperature"
         ","
-        "inverter4overtemperature"
+        "inverter4_overtemperature"
         ","
-        "inverter1overspeed"
+        "inverter1_overspeed"
         ","
-        "inverter2overspeed"
+        "inverter2_overspeed"
         ","
-        "inverter3overspeed"
+        "inverter3_overspeed"
         ","
-        "inverter4overspeed"
+        "inverter4_overspeed"
         ","
-        "inverter1controlerror"
+        "inverter1_control_error"
         ","
-        "inverter2controlerror"
+        "inverter2_control_error"
         ","
-        "inverter3controlerror"
+        "inverter3_control_error"
         ","
-        "inverter4controlerror"
+        "inverter4_control_error"
         ","
-        "inverter1overcurrent"
+        "inverter1_overcurrent"
         ","
-        "inverter2overcurrent"
+        "inverter2_overcurrent"
         ","
-        "inverter3overcurrent"
+        "inverter3_overcurrent"
         ","
-        "inverter4overcurrent"
+        "inverter4_overcurrent"
         ","
-        "inverter1shortcircuit"
+        "inverter1_short_circuit"
         ","
-        "inverter2shortcircuit"
+        "inverter2_short_circuit"
         ","
-        "inverter3shortcircuit"
+        "inverter3_short_circuit"
         ","
-        "inverter4shortcircuit"
+        "inverter4_short_circuit"
         ","
-        "inverter1sumphasecurrents"
+        "inverter1_sum_phase_currents"
         ","
-        "inverter2sumphasecurrents"
+        "inverter2_sum_phase_currents"
         ","
-        "inverter3sumphasecurrents"
+        "inverter3_sum_phase_currents"
         ","
-        "inverter4sumphasecurrents"
+        "inverter4_sum_phase_currents"
         ","
-        "inverter1internalfault"
+        "inverter1_internal_fault"
         ","
-        "inverter2internalfault"
+        "inverter2_internal_fault"
         ","
-        "inverter3internalfault"
+        "inverter3_internal_fault"
         ","
-        "inverter4internalfault"
+        "inverter4_internal_fault"
 
     );
 }
@@ -2419,11 +2466,11 @@ int inverters_ephorusinverter4telemetryb_to_string(struct CanInvertersEphorusinv
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.idsetpoint,
-        message.idactual,
-        message.iqsetpoint,
-        message.iqactual,
-        message.speedactual
+        message.id_setpoint,
+        message.id_actual,
+        message.iq_setpoint,
+        message.iq_actual,
+        message.speed_actual
 
     );
 }
@@ -2454,11 +2501,11 @@ int inverters_ephorusinverter4telemetryb_to_string_file(struct CanInvertersEphor
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.idsetpoint,
-        message.idactual,
-        message.iqsetpoint,
-        message.iqactual,
-        message.speedactual
+        message.id_setpoint,
+        message.id_actual,
+        message.iq_setpoint,
+        message.iq_actual,
+        message.speed_actual
 
     );
 }
@@ -2472,15 +2519,15 @@ int inverters_ephorusinverter4telemetryb_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "idsetpoint"
+        "id_setpoint"
         ","
-        "idactual"
+        "id_actual"
         ","
-        "iqsetpoint"
+        "iq_setpoint"
         ","
-        "iqactual"
+        "iq_actual"
         ","
-        "speedactual"
+        "speed_actual"
 
     );
 }
@@ -2494,15 +2541,15 @@ int inverters_ephorusinverter4telemetryb_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "idsetpoint"
+        "id_setpoint"
         ","
-        "idactual"
+        "id_actual"
         ","
-        "iqsetpoint"
+        "iq_setpoint"
         ","
-        "iqactual"
+        "iq_actual"
         ","
-        "speedactual"
+        "speed_actual"
 
     );
 }
@@ -2532,11 +2579,11 @@ int inverters_ephorusinverter3telemetryb_to_string(struct CanInvertersEphorusinv
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.idsetpoint,
-        message.idactual,
-        message.iqsetpoint,
-        message.iqactual,
-        message.speedactual
+        message.id_setpoint,
+        message.id_actual,
+        message.iq_setpoint,
+        message.iq_actual,
+        message.speed_actual
 
     );
 }
@@ -2567,11 +2614,11 @@ int inverters_ephorusinverter3telemetryb_to_string_file(struct CanInvertersEphor
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.idsetpoint,
-        message.idactual,
-        message.iqsetpoint,
-        message.iqactual,
-        message.speedactual
+        message.id_setpoint,
+        message.id_actual,
+        message.iq_setpoint,
+        message.iq_actual,
+        message.speed_actual
 
     );
 }
@@ -2585,15 +2632,15 @@ int inverters_ephorusinverter3telemetryb_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "idsetpoint"
+        "id_setpoint"
         ","
-        "idactual"
+        "id_actual"
         ","
-        "iqsetpoint"
+        "iq_setpoint"
         ","
-        "iqactual"
+        "iq_actual"
         ","
-        "speedactual"
+        "speed_actual"
 
     );
 }
@@ -2607,15 +2654,15 @@ int inverters_ephorusinverter3telemetryb_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "idsetpoint"
+        "id_setpoint"
         ","
-        "idactual"
+        "id_actual"
         ","
-        "iqsetpoint"
+        "iq_setpoint"
         ","
-        "iqactual"
+        "iq_actual"
         ","
-        "speedactual"
+        "speed_actual"
 
     );
 }
@@ -2645,11 +2692,11 @@ int inverters_ephorusinverter2telemetryb_to_string(struct CanInvertersEphorusinv
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.idsetpoint,
-        message.idactual,
-        message.iqsetpoint,
-        message.iqactual,
-        message.speedactual
+        message.id_setpoint,
+        message.id_actual,
+        message.iq_setpoint,
+        message.iq_actual,
+        message.speed_actual
 
     );
 }
@@ -2680,11 +2727,11 @@ int inverters_ephorusinverter2telemetryb_to_string_file(struct CanInvertersEphor
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.idsetpoint,
-        message.idactual,
-        message.iqsetpoint,
-        message.iqactual,
-        message.speedactual
+        message.id_setpoint,
+        message.id_actual,
+        message.iq_setpoint,
+        message.iq_actual,
+        message.speed_actual
 
     );
 }
@@ -2698,15 +2745,15 @@ int inverters_ephorusinverter2telemetryb_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "idsetpoint"
+        "id_setpoint"
         ","
-        "idactual"
+        "id_actual"
         ","
-        "iqsetpoint"
+        "iq_setpoint"
         ","
-        "iqactual"
+        "iq_actual"
         ","
-        "speedactual"
+        "speed_actual"
 
     );
 }
@@ -2720,15 +2767,15 @@ int inverters_ephorusinverter2telemetryb_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "idsetpoint"
+        "id_setpoint"
         ","
-        "idactual"
+        "id_actual"
         ","
-        "iqsetpoint"
+        "iq_setpoint"
         ","
-        "iqactual"
+        "iq_actual"
         ","
-        "speedactual"
+        "speed_actual"
 
     );
 }
@@ -2765,14 +2812,14 @@ int inverters_ephorusinverter4telemetrya_to_string(struct CanInvertersEphorusinv
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.inverterstate,
-        message.inverterready,
-        message.deratingindication,
-        message.deratingcurrent,
-        message.torqueactual,
-        message.torquesetpoint,
-        message.temperaturemotor,
-        message.temperaturepowerswitches
+        message.inverter_state,
+        message.inverter_ready,
+        message.derating_indication,
+        message.derating_current,
+        message.torque_actual,
+        message.torque_setpoint,
+        message.temperature_motor,
+        message.temperature_power_switches
 
     );
 }
@@ -2810,14 +2857,14 @@ int inverters_ephorusinverter4telemetrya_to_string_file(struct CanInvertersEphor
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.inverterstate,
-        message.inverterready,
-        message.deratingindication,
-        message.deratingcurrent,
-        message.torqueactual,
-        message.torquesetpoint,
-        message.temperaturemotor,
-        message.temperaturepowerswitches
+        message.inverter_state,
+        message.inverter_ready,
+        message.derating_indication,
+        message.derating_current,
+        message.torque_actual,
+        message.torque_setpoint,
+        message.temperature_motor,
+        message.temperature_power_switches
 
     );
 }
@@ -2831,21 +2878,21 @@ int inverters_ephorusinverter4telemetrya_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "inverterstate"
+        "inverter_state"
         ","
-        "inverterready"
+        "inverter_ready"
         ","
-        "deratingindication"
+        "derating_indication"
         ","
-        "deratingcurrent"
+        "derating_current"
         ","
-        "torqueactual"
+        "torque_actual"
         ","
-        "torquesetpoint"
+        "torque_setpoint"
         ","
-        "temperaturemotor"
+        "temperature_motor"
         ","
-        "temperaturepowerswitches"
+        "temperature_power_switches"
 
     );
 }
@@ -2859,21 +2906,21 @@ int inverters_ephorusinverter4telemetrya_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "inverterstate"
+        "inverter_state"
         ","
-        "inverterready"
+        "inverter_ready"
         ","
-        "deratingindication"
+        "derating_indication"
         ","
-        "deratingcurrent"
+        "derating_current"
         ","
-        "torqueactual"
+        "torque_actual"
         ","
-        "torquesetpoint"
+        "torque_setpoint"
         ","
-        "temperaturemotor"
+        "temperature_motor"
         ","
-        "temperaturepowerswitches"
+        "temperature_power_switches"
 
     );
 }
@@ -2910,14 +2957,14 @@ int inverters_ephorusinverter3telemetrya_to_string(struct CanInvertersEphorusinv
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.inverterstate,
-        message.inverterready,
-        message.deratingindication,
-        message.deratingcurrent,
-        message.torqueactual,
-        message.torquesetpoint,
-        message.temperaturemotor,
-        message.temperaturepowerswitches
+        message.inverter_state,
+        message.inverter_ready,
+        message.derating_indication,
+        message.derating_current,
+        message.torque_actual,
+        message.torque_setpoint,
+        message.temperature_motor,
+        message.temperature_power_switches
 
     );
 }
@@ -2955,14 +3002,14 @@ int inverters_ephorusinverter3telemetrya_to_string_file(struct CanInvertersEphor
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.inverterstate,
-        message.inverterready,
-        message.deratingindication,
-        message.deratingcurrent,
-        message.torqueactual,
-        message.torquesetpoint,
-        message.temperaturemotor,
-        message.temperaturepowerswitches
+        message.inverter_state,
+        message.inverter_ready,
+        message.derating_indication,
+        message.derating_current,
+        message.torque_actual,
+        message.torque_setpoint,
+        message.temperature_motor,
+        message.temperature_power_switches
 
     );
 }
@@ -2976,21 +3023,21 @@ int inverters_ephorusinverter3telemetrya_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "inverterstate"
+        "inverter_state"
         ","
-        "inverterready"
+        "inverter_ready"
         ","
-        "deratingindication"
+        "derating_indication"
         ","
-        "deratingcurrent"
+        "derating_current"
         ","
-        "torqueactual"
+        "torque_actual"
         ","
-        "torquesetpoint"
+        "torque_setpoint"
         ","
-        "temperaturemotor"
+        "temperature_motor"
         ","
-        "temperaturepowerswitches"
+        "temperature_power_switches"
 
     );
 }
@@ -3004,21 +3051,21 @@ int inverters_ephorusinverter3telemetrya_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "inverterstate"
+        "inverter_state"
         ","
-        "inverterready"
+        "inverter_ready"
         ","
-        "deratingindication"
+        "derating_indication"
         ","
-        "deratingcurrent"
+        "derating_current"
         ","
-        "torqueactual"
+        "torque_actual"
         ","
-        "torquesetpoint"
+        "torque_setpoint"
         ","
-        "temperaturemotor"
+        "temperature_motor"
         ","
-        "temperaturepowerswitches"
+        "temperature_power_switches"
 
     );
 }
@@ -3055,14 +3102,14 @@ int inverters_ephorusinverter2telemetrya_to_string(struct CanInvertersEphorusinv
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.inverterstate,
-        message.inverterready,
-        message.deratingindication,
-        message.deratingcurrent,
-        message.torqueactual,
-        message.torquesetpoint,
-        message.temperaturemotor,
-        message.temperaturepowerswitches
+        message.inverter_state,
+        message.inverter_ready,
+        message.derating_indication,
+        message.derating_current,
+        message.torque_actual,
+        message.torque_setpoint,
+        message.temperature_motor,
+        message.temperature_power_switches
 
     );
 }
@@ -3100,14 +3147,14 @@ int inverters_ephorusinverter2telemetrya_to_string_file(struct CanInvertersEphor
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.inverterstate,
-        message.inverterready,
-        message.deratingindication,
-        message.deratingcurrent,
-        message.torqueactual,
-        message.torquesetpoint,
-        message.temperaturemotor,
-        message.temperaturepowerswitches
+        message.inverter_state,
+        message.inverter_ready,
+        message.derating_indication,
+        message.derating_current,
+        message.torque_actual,
+        message.torque_setpoint,
+        message.temperature_motor,
+        message.temperature_power_switches
 
     );
 }
@@ -3121,21 +3168,21 @@ int inverters_ephorusinverter2telemetrya_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "inverterstate"
+        "inverter_state"
         ","
-        "inverterready"
+        "inverter_ready"
         ","
-        "deratingindication"
+        "derating_indication"
         ","
-        "deratingcurrent"
+        "derating_current"
         ","
-        "torqueactual"
+        "torque_actual"
         ","
-        "torquesetpoint"
+        "torque_setpoint"
         ","
-        "temperaturemotor"
+        "temperature_motor"
         ","
-        "temperaturepowerswitches"
+        "temperature_power_switches"
 
     );
 }
@@ -3149,21 +3196,21 @@ int inverters_ephorusinverter2telemetrya_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "inverterstate"
+        "inverter_state"
         ","
-        "inverterready"
+        "inverter_ready"
         ","
-        "deratingindication"
+        "derating_indication"
         ","
-        "deratingcurrent"
+        "derating_current"
         ","
-        "torqueactual"
+        "torque_actual"
         ","
-        "torquesetpoint"
+        "torque_setpoint"
         ","
-        "temperaturemotor"
+        "temperature_motor"
         ","
-        "temperaturepowerswitches"
+        "temperature_power_switches"
 
     );
 }
@@ -3196,13 +3243,13 @@ int inverters_ephorustelemetry_to_string(struct CanInvertersEphorustelemetry mes
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.dclinkvoltage12actual,
-        message.dclinkvoltage34actual,
-        message.switchingfrequency,
-        message.dclinkgood12,
-        message.dclinkgood34,
-        message.mirrorcontrolenable,
-        message.mirrorcontroldisable
+        message.dc_link_voltage12_actual,
+        message.dc_link_voltage34_actual,
+        message.switching_frequency,
+        message.dc_link_good12,
+        message.dc_link_good34,
+        message.mirror_control_enable,
+        message.mirror_control_disable
 
     );
 }
@@ -3236,13 +3283,13 @@ int inverters_ephorustelemetry_to_string_file(struct CanInvertersEphorustelemetr
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.dclinkvoltage12actual,
-        message.dclinkvoltage34actual,
-        message.switchingfrequency,
-        message.dclinkgood12,
-        message.dclinkgood34,
-        message.mirrorcontrolenable,
-        message.mirrorcontroldisable
+        message.dc_link_voltage12_actual,
+        message.dc_link_voltage34_actual,
+        message.switching_frequency,
+        message.dc_link_good12,
+        message.dc_link_good34,
+        message.mirror_control_enable,
+        message.mirror_control_disable
 
     );
 }
@@ -3256,19 +3303,19 @@ int inverters_ephorustelemetry_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "dclinkvoltage12actual"
+        "dc_link_voltage12_actual"
         ","
-        "dclinkvoltage34actual"
+        "dc_link_voltage34_actual"
         ","
-        "switchingfrequency"
+        "switching_frequency"
         ","
-        "dclinkgood12"
+        "dc_link_good12"
         ","
-        "dclinkgood34"
+        "dc_link_good34"
         ","
-        "mirrorcontrolenable"
+        "mirror_control_enable"
         ","
-        "mirrorcontroldisable"
+        "mirror_control_disable"
 
     );
 }
@@ -3282,19 +3329,19 @@ int inverters_ephorustelemetry_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "dclinkvoltage12actual"
+        "dc_link_voltage12_actual"
         ","
-        "dclinkvoltage34actual"
+        "dc_link_voltage34_actual"
         ","
-        "switchingfrequency"
+        "switching_frequency"
         ","
-        "dclinkgood12"
+        "dc_link_good12"
         ","
-        "dclinkgood34"
+        "dc_link_good34"
         ","
-        "mirrorcontrolenable"
+        "mirror_control_enable"
         ","
-        "mirrorcontroldisable"
+        "mirror_control_disable"
 
     );
 }
@@ -3324,11 +3371,11 @@ int inverters_ephorusinverter1telemetryb_to_string(struct CanInvertersEphorusinv
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.idsetpoint,
-        message.idactual,
-        message.iqsetpoint,
-        message.iqactual,
-        message.speedactual
+        message.id_setpoint,
+        message.id_actual,
+        message.iq_setpoint,
+        message.iq_actual,
+        message.speed_actual
 
     );
 }
@@ -3359,11 +3406,11 @@ int inverters_ephorusinverter1telemetryb_to_string_file(struct CanInvertersEphor
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.idsetpoint,
-        message.idactual,
-        message.iqsetpoint,
-        message.iqactual,
-        message.speedactual
+        message.id_setpoint,
+        message.id_actual,
+        message.iq_setpoint,
+        message.iq_actual,
+        message.speed_actual
 
     );
 }
@@ -3377,15 +3424,15 @@ int inverters_ephorusinverter1telemetryb_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "idsetpoint"
+        "id_setpoint"
         ","
-        "idactual"
+        "id_actual"
         ","
-        "iqsetpoint"
+        "iq_setpoint"
         ","
-        "iqactual"
+        "iq_actual"
         ","
-        "speedactual"
+        "speed_actual"
 
     );
 }
@@ -3399,15 +3446,15 @@ int inverters_ephorusinverter1telemetryb_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "idsetpoint"
+        "id_setpoint"
         ","
-        "idactual"
+        "id_actual"
         ","
-        "iqsetpoint"
+        "iq_setpoint"
         ","
-        "iqactual"
+        "iq_actual"
         ","
-        "speedactual"
+        "speed_actual"
 
     );
 }
@@ -3444,14 +3491,14 @@ int inverters_ephorusinverter1telemetrya_to_string(struct CanInvertersEphorusinv
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.inverterstate,
-        message.inverterready,
-        message.deratingindication,
-        message.deratingcurrent,
-        message.torqueactual,
-        message.torquesetpoint,
-        message.temperaturemotor,
-        message.temperaturepowerswitches
+        message.inverter_state,
+        message.inverter_ready,
+        message.derating_indication,
+        message.derating_current,
+        message.torque_actual,
+        message.torque_setpoint,
+        message.temperature_motor,
+        message.temperature_power_switches
 
     );
 }
@@ -3489,14 +3536,14 @@ int inverters_ephorusinverter1telemetrya_to_string_file(struct CanInvertersEphor
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.inverterstate,
-        message.inverterready,
-        message.deratingindication,
-        message.deratingcurrent,
-        message.torqueactual,
-        message.torquesetpoint,
-        message.temperaturemotor,
-        message.temperaturepowerswitches
+        message.inverter_state,
+        message.inverter_ready,
+        message.derating_indication,
+        message.derating_current,
+        message.torque_actual,
+        message.torque_setpoint,
+        message.temperature_motor,
+        message.temperature_power_switches
 
     );
 }
@@ -3510,21 +3557,21 @@ int inverters_ephorusinverter1telemetrya_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "inverterstate"
+        "inverter_state"
         ","
-        "inverterready"
+        "inverter_ready"
         ","
-        "deratingindication"
+        "derating_indication"
         ","
-        "deratingcurrent"
+        "derating_current"
         ","
-        "torqueactual"
+        "torque_actual"
         ","
-        "torquesetpoint"
+        "torque_setpoint"
         ","
-        "temperaturemotor"
+        "temperature_motor"
         ","
-        "temperaturepowerswitches"
+        "temperature_power_switches"
 
     );
 }
@@ -3538,21 +3585,21 @@ int inverters_ephorusinverter1telemetrya_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "inverterstate"
+        "inverter_state"
         ","
-        "inverterready"
+        "inverter_ready"
         ","
-        "deratingindication"
+        "derating_indication"
         ","
-        "deratingcurrent"
+        "derating_current"
         ","
-        "torqueactual"
+        "torque_actual"
         ","
-        "torquesetpoint"
+        "torque_setpoint"
         ","
-        "temperaturemotor"
+        "temperature_motor"
         ","
-        "temperaturepowerswitches"
+        "temperature_power_switches"
 
     );
 }
@@ -3586,14 +3633,14 @@ int inverters_ephorusinverter4setpoints_to_string(struct CanInvertersEphorusinve
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.enableinverter,
-        message.reseterror,
-        message.ascallowed,
-        message.currentcontrol,
-        message.ackerr,
-        message.speedsetpoint,
-        message.torquelimitpositive,
-        message.torquelimitnegative
+        message.enable_inverter,
+        message.reset_error,
+        message.asc_allowed,
+        message.current_control,
+        message.ack_err,
+        message.speed_setpoint,
+        message.torque_limit_positive,
+        message.torque_limit_negative
 
     );
 }
@@ -3628,14 +3675,14 @@ int inverters_ephorusinverter4setpoints_to_string_file(struct CanInvertersEphoru
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.enableinverter,
-        message.reseterror,
-        message.ascallowed,
-        message.currentcontrol,
-        message.ackerr,
-        message.speedsetpoint,
-        message.torquelimitpositive,
-        message.torquelimitnegative
+        message.enable_inverter,
+        message.reset_error,
+        message.asc_allowed,
+        message.current_control,
+        message.ack_err,
+        message.speed_setpoint,
+        message.torque_limit_positive,
+        message.torque_limit_negative
 
     );
 }
@@ -3649,21 +3696,21 @@ int inverters_ephorusinverter4setpoints_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "enableinverter"
+        "enable_inverter"
         ","
-        "reseterror"
+        "reset_error"
         ","
-        "ascallowed"
+        "asc_allowed"
         ","
-        "currentcontrol"
+        "current_control"
         ","
-        "ackerr"
+        "ack_err"
         ","
-        "speedsetpoint"
+        "speed_setpoint"
         ","
-        "torquelimitpositive"
+        "torque_limit_positive"
         ","
-        "torquelimitnegative"
+        "torque_limit_negative"
 
     );
 }
@@ -3677,21 +3724,21 @@ int inverters_ephorusinverter4setpoints_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "enableinverter"
+        "enable_inverter"
         ","
-        "reseterror"
+        "reset_error"
         ","
-        "ascallowed"
+        "asc_allowed"
         ","
-        "currentcontrol"
+        "current_control"
         ","
-        "ackerr"
+        "ack_err"
         ","
-        "speedsetpoint"
+        "speed_setpoint"
         ","
-        "torquelimitpositive"
+        "torque_limit_positive"
         ","
-        "torquelimitnegative"
+        "torque_limit_negative"
 
     );
 }
@@ -3725,14 +3772,14 @@ int inverters_ephorusinverter3setpoints_to_string(struct CanInvertersEphorusinve
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.enableinverter,
-        message.reseterror,
-        message.ascallowed,
-        message.currentcontrol,
-        message.ackerr,
-        message.speedsetpoint,
-        message.torquelimitpositive,
-        message.torquelimitnegative
+        message.enable_inverter,
+        message.reset_error,
+        message.asc_allowed,
+        message.current_control,
+        message.ack_err,
+        message.speed_setpoint,
+        message.torque_limit_positive,
+        message.torque_limit_negative
 
     );
 }
@@ -3767,14 +3814,14 @@ int inverters_ephorusinverter3setpoints_to_string_file(struct CanInvertersEphoru
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.enableinverter,
-        message.reseterror,
-        message.ascallowed,
-        message.currentcontrol,
-        message.ackerr,
-        message.speedsetpoint,
-        message.torquelimitpositive,
-        message.torquelimitnegative
+        message.enable_inverter,
+        message.reset_error,
+        message.asc_allowed,
+        message.current_control,
+        message.ack_err,
+        message.speed_setpoint,
+        message.torque_limit_positive,
+        message.torque_limit_negative
 
     );
 }
@@ -3788,21 +3835,21 @@ int inverters_ephorusinverter3setpoints_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "enableinverter"
+        "enable_inverter"
         ","
-        "reseterror"
+        "reset_error"
         ","
-        "ascallowed"
+        "asc_allowed"
         ","
-        "currentcontrol"
+        "current_control"
         ","
-        "ackerr"
+        "ack_err"
         ","
-        "speedsetpoint"
+        "speed_setpoint"
         ","
-        "torquelimitpositive"
+        "torque_limit_positive"
         ","
-        "torquelimitnegative"
+        "torque_limit_negative"
 
     );
 }
@@ -3816,21 +3863,21 @@ int inverters_ephorusinverter3setpoints_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "enableinverter"
+        "enable_inverter"
         ","
-        "reseterror"
+        "reset_error"
         ","
-        "ascallowed"
+        "asc_allowed"
         ","
-        "currentcontrol"
+        "current_control"
         ","
-        "ackerr"
+        "ack_err"
         ","
-        "speedsetpoint"
+        "speed_setpoint"
         ","
-        "torquelimitpositive"
+        "torque_limit_positive"
         ","
-        "torquelimitnegative"
+        "torque_limit_negative"
 
     );
 }
@@ -3864,14 +3911,14 @@ int inverters_ephorusinverter2setpoints_to_string(struct CanInvertersEphorusinve
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.enableinverter,
-        message.reseterror,
-        message.ascallowed,
-        message.currentcontrol,
-        message.ackerr,
-        message.speedsetpoint,
-        message.torquelimitpositive,
-        message.torquelimitnegative
+        message.enable_inverter,
+        message.reset_error,
+        message.asc_allowed,
+        message.current_control,
+        message.ack_err,
+        message.speed_setpoint,
+        message.torque_limit_positive,
+        message.torque_limit_negative
 
     );
 }
@@ -3906,14 +3953,14 @@ int inverters_ephorusinverter2setpoints_to_string_file(struct CanInvertersEphoru
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.enableinverter,
-        message.reseterror,
-        message.ascallowed,
-        message.currentcontrol,
-        message.ackerr,
-        message.speedsetpoint,
-        message.torquelimitpositive,
-        message.torquelimitnegative
+        message.enable_inverter,
+        message.reset_error,
+        message.asc_allowed,
+        message.current_control,
+        message.ack_err,
+        message.speed_setpoint,
+        message.torque_limit_positive,
+        message.torque_limit_negative
 
     );
 }
@@ -3927,21 +3974,21 @@ int inverters_ephorusinverter2setpoints_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "enableinverter"
+        "enable_inverter"
         ","
-        "reseterror"
+        "reset_error"
         ","
-        "ascallowed"
+        "asc_allowed"
         ","
-        "currentcontrol"
+        "current_control"
         ","
-        "ackerr"
+        "ack_err"
         ","
-        "speedsetpoint"
+        "speed_setpoint"
         ","
-        "torquelimitpositive"
+        "torque_limit_positive"
         ","
-        "torquelimitnegative"
+        "torque_limit_negative"
 
     );
 }
@@ -3955,21 +4002,21 @@ int inverters_ephorusinverter2setpoints_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "enableinverter"
+        "enable_inverter"
         ","
-        "reseterror"
+        "reset_error"
         ","
-        "ascallowed"
+        "asc_allowed"
         ","
-        "currentcontrol"
+        "current_control"
         ","
-        "ackerr"
+        "ack_err"
         ","
-        "speedsetpoint"
+        "speed_setpoint"
         ","
-        "torquelimitpositive"
+        "torque_limit_positive"
         ","
-        "torquelimitnegative"
+        "torque_limit_negative"
 
     );
 }
@@ -4003,14 +4050,14 @@ int inverters_ephorusinverter1setpoints_to_string(struct CanInvertersEphorusinve
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.enableinverter,
-        message.reseterror,
-        message.ascallowed,
-        message.currentcontrol,
-        message.ackerr,
-        message.speedsetpoint,
-        message.torquelimitpositive,
-        message.torquelimitnegative
+        message.enable_inverter,
+        message.reset_error,
+        message.asc_allowed,
+        message.current_control,
+        message.ack_err,
+        message.speed_setpoint,
+        message.torque_limit_positive,
+        message.torque_limit_negative
 
     );
 }
@@ -4045,14 +4092,14 @@ int inverters_ephorusinverter1setpoints_to_string_file(struct CanInvertersEphoru
         message.timestamp,
 #endif // LIBCAN_TIMESTAMP
 
-        message.enableinverter,
-        message.reseterror,
-        message.ascallowed,
-        message.currentcontrol,
-        message.ackerr,
-        message.speedsetpoint,
-        message.torquelimitpositive,
-        message.torquelimitnegative
+        message.enable_inverter,
+        message.reset_error,
+        message.asc_allowed,
+        message.current_control,
+        message.ack_err,
+        message.speed_setpoint,
+        message.torque_limit_positive,
+        message.torque_limit_negative
 
     );
 }
@@ -4066,21 +4113,21 @@ int inverters_ephorusinverter1setpoints_fields(char *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "enableinverter"
+        "enable_inverter"
         ","
-        "reseterror"
+        "reset_error"
         ","
-        "ascallowed"
+        "asc_allowed"
         ","
-        "currentcontrol"
+        "current_control"
         ","
-        "ackerr"
+        "ack_err"
         ","
-        "speedsetpoint"
+        "speed_setpoint"
         ","
-        "torquelimitpositive"
+        "torque_limit_positive"
         ","
-        "torquelimitnegative"
+        "torque_limit_negative"
 
     );
 }
@@ -4094,26 +4141,26 @@ int inverters_ephorusinverter1setpoints_fields_file(FILE *buffer) {
         ","
 #endif // LIBCAN_TIMESTAMP
 
-        "enableinverter"
+        "enable_inverter"
         ","
-        "reseterror"
+        "reset_error"
         ","
-        "ascallowed"
+        "asc_allowed"
         ","
-        "currentcontrol"
+        "current_control"
         ","
-        "ackerr"
+        "ack_err"
         ","
-        "speedsetpoint"
+        "speed_setpoint"
         ","
-        "torquelimitpositive"
+        "torque_limit_positive"
         ","
-        "torquelimitnegative"
+        "torque_limit_negative"
 
     );
 }
 
-int inverters_to_string_from_id(enum CanInvertersMessageFrameId message_id, union CanInvertersMessages *messages, char *buffer) {
+int inverters_to_string_from_id(enum CanInvertersMessageFrameId message_id, union CanInvertersMessage *messages, char *buffer) {
     switch (message_id) {
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSERROR:
             return inverters_ephoruserror_to_string(messages->ephoruserror, buffer);
@@ -4149,7 +4196,7 @@ int inverters_to_string_from_id(enum CanInvertersMessageFrameId message_id, unio
     return -1;
 }
 
-int inverters_to_string_file_from_id(enum CanInvertersMessageFrameId message_id, union CanInvertersMessages *messages, FILE *buffer) {
+int inverters_to_string_file_from_id(enum CanInvertersMessageFrameId message_id, union CanInvertersMessage *messages, FILE *buffer) {
     switch (message_id) {
         case CAN_INVERTERS_MESSAGE_FRAME_ID_EPHORUSERROR:
             return inverters_ephoruserror_to_string_file(messages->ephoruserror, buffer);

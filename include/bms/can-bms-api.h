@@ -28,18 +28,18 @@ bool can_bms_api_index_is_valid(enum CanBmsMessageIndex index);
 /*!
  * \brief Converts a CAN message ID to its corresponding message index
  * \param id The CAN message ID to convert
- * \return The corresponding message index, or -1 if the ID is not valid
+ * \return The corresponding message index, or CAN_BMS_MESSAGE_INDEX_INVALID if the ID is not valid
  */
 [[nodiscard]]
-int can_bms_api_index_from_id(enum CanBmsMessageFrameId id);
+enum CanBmsMessageIndex can_bms_api_index_from_id(enum CanBmsMessageFrameId id);
 
 /*!
  * \brief Converts a message index to its corresponding CAN message ID
  * \param index The message index to convert
- * \return The corresponding CAN message ID, or -1 if the index is not valid
+ * \return The corresponding CAN message ID, or CAN_BMS_MESSAGE_FRAME_ID_INVALID if the index is not valid
  */
 [[nodiscard]]
-int can_bms_api_id_from_index(enum CanBmsMessageIndex index);
+enum CanBmsMessageFrameId can_bms_api_id_from_index(enum CanBmsMessageIndex index);
 
 /*!
  * \brief Serialize message from index to byte array
@@ -49,9 +49,9 @@ int can_bms_api_id_from_index(enum CanBmsMessageIndex index);
  * \return Number of bytes written, or -1 on error
  */
 [[nodiscard]]
-int can_bms_api_serialize_from_index(
+int8_t can_bms_api_serialize_from_index(
     enum CanBmsMessageIndex message_index,
-    union CanBmsMessages *data,
+    union CanBmsMessage *data,
     uint8_t *dst_p);
 
 /*!
@@ -62,10 +62,10 @@ int can_bms_api_serialize_from_index(
  * \return 0 on success, negative value on error
  */
 [[nodiscard]]
-int can_bms_api_deserialize_from_index(
+int8_t can_bms_api_deserialize_from_index(
     enum CanBmsMessageIndex message_index,
     uint8_t *data,
-    union CanBmsMessages *dst_p
+    union CanBmsMessage *dst_p
 #ifdef LIBCAN_TIMESTAMP
     ,
     uint64_t timestamp
@@ -81,9 +81,9 @@ int can_bms_api_deserialize_from_index(
  * \return Number of bytes written, or -1 on error
  */
 [[nodiscard]]
-int can_bms_api_serialize_from_id(
+int8_t can_bms_api_serialize_from_id(
     enum CanBmsMessageFrameId message_id,
-    union CanBmsMessages *data,
+    union CanBmsMessage *data,
     uint8_t *dst_p);
 
 /*!
@@ -94,10 +94,10 @@ int can_bms_api_serialize_from_id(
  * \return 0 on success, negative value on error
  */
 [[nodiscard]]
-int can_bms_api_deserialize_from_id(
+int8_t can_bms_api_deserialize_from_id(
     enum CanBmsMessageFrameId message_id,
     uint8_t *data,
-    union CanBmsMessages *dst_p
+    union CanBmsMessage *dst_p
 #ifdef LIBCAN_TIMESTAMP
     ,
     uint64_t timestamp

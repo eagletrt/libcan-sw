@@ -3,21 +3,24 @@
 #ifndef CAN_NETWORKS_H
 #define CAN_NETWORKS_H
 
+#include "bms/can-bms.h"
 #include "inverters/can-inverters.h"
 #include "primary/can-primary.h"
-#include "bms/can-bms.h"
+#include "secondary/can-secondary.h"
 
 enum CanNetworkName {
+    CAN_NETWORK_NAME_BMS,
     CAN_NETWORK_NAME_INVERTERS,
     CAN_NETWORK_NAME_PRIMARY,
-    CAN_NETWORK_NAME_BMS,
+    CAN_NETWORK_NAME_SECONDARY,
     CAN_NETWORK_NAME_COUNT
 };
 
 union CanNetworkMessage {
-    union CanInvertersMessages can_inverters_message;
-    union CanPrimaryMessages can_primary_message;
-    union CanBmsMessages can_bms_message;
+    union CanBmsMessage can_bms_message;
+    union CanInvertersMessage can_inverters_message;
+    union CanPrimaryMessage can_primary_message;
+    union CanSecondaryMessage can_secondary_message;
 };
 
 #endif // CAN_NETWORKS_H

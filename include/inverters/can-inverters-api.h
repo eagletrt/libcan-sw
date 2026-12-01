@@ -28,18 +28,18 @@ bool can_inverters_api_index_is_valid(enum CanInvertersMessageIndex index);
 /*!
  * \brief Converts a CAN message ID to its corresponding message index
  * \param id The CAN message ID to convert
- * \return The corresponding message index, or -1 if the ID is not valid
+ * \return The corresponding message index, or CAN_INVERTERS_MESSAGE_INDEX_INVALID if the ID is not valid
  */
 [[nodiscard]]
-int can_inverters_api_index_from_id(enum CanInvertersMessageFrameId id);
+enum CanInvertersMessageIndex can_inverters_api_index_from_id(enum CanInvertersMessageFrameId id);
 
 /*!
  * \brief Converts a message index to its corresponding CAN message ID
  * \param index The message index to convert
- * \return The corresponding CAN message ID, or -1 if the index is not valid
+ * \return The corresponding CAN message ID, or CAN_INVERTERS_MESSAGE_FRAME_ID_INVALID if the index is not valid
  */
 [[nodiscard]]
-int can_inverters_api_id_from_index(enum CanInvertersMessageIndex index);
+enum CanInvertersMessageFrameId can_inverters_api_id_from_index(enum CanInvertersMessageIndex index);
 
 /*!
  * \brief Serialize message from index to byte array
@@ -49,9 +49,9 @@ int can_inverters_api_id_from_index(enum CanInvertersMessageIndex index);
  * \return Number of bytes written, or -1 on error
  */
 [[nodiscard]]
-int can_inverters_api_serialize_from_index(
+int8_t can_inverters_api_serialize_from_index(
     enum CanInvertersMessageIndex message_index,
-    union CanInvertersMessages *data,
+    union CanInvertersMessage *data,
     uint8_t *dst_p);
 
 /*!
@@ -62,10 +62,10 @@ int can_inverters_api_serialize_from_index(
  * \return 0 on success, negative value on error
  */
 [[nodiscard]]
-int can_inverters_api_deserialize_from_index(
+int8_t can_inverters_api_deserialize_from_index(
     enum CanInvertersMessageIndex message_index,
     uint8_t *data,
-    union CanInvertersMessages *dst_p
+    union CanInvertersMessage *dst_p
 #ifdef LIBCAN_TIMESTAMP
     ,
     uint64_t timestamp
@@ -81,9 +81,9 @@ int can_inverters_api_deserialize_from_index(
  * \return Number of bytes written, or -1 on error
  */
 [[nodiscard]]
-int can_inverters_api_serialize_from_id(
+int8_t can_inverters_api_serialize_from_id(
     enum CanInvertersMessageFrameId message_id,
-    union CanInvertersMessages *data,
+    union CanInvertersMessage *data,
     uint8_t *dst_p);
 
 /*!
@@ -94,10 +94,10 @@ int can_inverters_api_serialize_from_id(
  * \return 0 on success, negative value on error
  */
 [[nodiscard]]
-int can_inverters_api_deserialize_from_id(
+int8_t can_inverters_api_deserialize_from_id(
     enum CanInvertersMessageFrameId message_id,
     uint8_t *data,
-    union CanInvertersMessages *dst_p
+    union CanInvertersMessage *dst_p
 #ifdef LIBCAN_TIMESTAMP
     ,
     uint64_t timestamp
