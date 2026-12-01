@@ -104,6 +104,7 @@ jobs:
             -o ../master/ \
             --prev-dbc /tmp/prev_dbc \
             --prev-version "$PREV_VERSION" \
+            --changelog \
             $FORCE_ARG
 
       - name: Commit and push changes
