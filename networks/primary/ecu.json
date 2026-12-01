@@ -7,38 +7,17 @@
     }
   ],
   "types": {
-    "VehicleStatus": {
+    "ASStatus": {
       "type": "enum",
       "items": [
         {
-          "name": "INIT"
-        },
-        {
-          "name": "IDLE"
-        },
-        {
-          "name": "PRECHARGE"
-        },
-        {
-          "name": "TSON"
-        },
-        {
-          "name": "DISCHARGE"
-        },
-        {
-          "name": "ASOFF"
+          "name": "AS_OFF"
         },
         {
           "name": "AS_READY"
         },
         {
           "name": "AS_DRIVING"
-        },
-        {
-          "name": "FATAL"
-        },
-        {
-          "name": "R2D"
         },
         {
           "name": "AS_R2D"
@@ -202,13 +181,13 @@
       ],
       "signals": [
         {
-          "name": "vehicle_status",
-          "type": "VehicleStatus",
+          "name": "as_status",
+          "type": "ASStatus",
           "unit": "enum",
           "attributes": [
             {
               "name": "StandardName",
-              "value": "VehicleState_Fsm_status_enum"
+              "value": "VehicleState_Fsm_asState_enum"
             }
           ]
         },

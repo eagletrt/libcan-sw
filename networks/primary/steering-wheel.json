@@ -35,6 +35,32 @@
           "name": "FLASH"
         }
       ]
+    },
+    "ASMissionsSet": {
+      "type": "enum",
+      "items": [
+        {
+          "name": "MANUAL"
+        },
+        {
+          "name": "ACCELERATION"
+        },
+        {
+          "name": "SKIDPAD"
+        },
+        {
+          "name": "TRACKDRIVE"
+        },
+        {
+          "name": "BRAKE_TEST"
+        },
+        {
+          "name": "AUTOCROSS"
+        },
+        {
+          "name": "INSPECTION"
+        }
+      ]
     }
   },
   "messages": [
@@ -57,6 +83,17 @@
             {
               "name": "StandardName",
               "value": "Kraken_SteeringWheelFsm_status_enum"
+            }
+          ]
+        },
+        {
+          "name": "mission",
+          "type": "ASMissionsSet",
+          "unit": "enum",
+          "attributes": [
+            {
+              "name": "StandardName",
+              "value": "Kraken_SteeringWheelFsm_mission_enum"
             }
           ]
         }
