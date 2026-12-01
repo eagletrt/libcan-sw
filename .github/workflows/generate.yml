@@ -59,12 +59,15 @@ jobs:
           rm -rf cangen-sw-tools
           git clone --branch dev --depth 1 git@github.com:eagletrt/cangen-sw-tools.git
 
-      - name: Install Poetry
-        run: pip install poetry==2.4.1
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.13"
+          enable-cache: true
 
       - name: Install dependencies
         working-directory: ./cangen-sw-tools
-        run: poetry install --no-interaction --no-root
+        run: uv sync --locked
 
       - name: Save previous version and DBC files
         run: |
@@ -96,7 +99,7 @@ jobs:
           FORCE="${{ github.event.inputs.force_bump || 'none' }}"
           FORCE_ARG=$( [ "$FORCE" != "none" ] && echo "--force-bump $FORCE" || echo "" )
 
-          python cangen.py run \
+          uv run python cangen.py run \
             -i ../generator/networks \
             -o ../master/ \
             --prev-dbc /tmp/prev_dbc \
