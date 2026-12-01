@@ -57,15 +57,30 @@ BO_ 1230 SuspensionRear: 4 DasRear
 
 CM_ BU_ DasFront "Front Das is a board that receives data from multiple sources and sends it resampled to the main network.";
 CM_ BU_ DasRear "Rear Das is a board that receives data from multiple sources and sends it resampled to the main network.";
+BA_DEF_ SG_  "StandardName" STRING ;
 BA_DEF_ SG_  "SignalTypeName" STRING ;
 BA_DEF_ SG_  "SignalType" STRING ;
 BA_DEF_ SG_  "Bitfield" STRING ;
+BA_DEF_ SG_  "EnumItemComments" STRING ;
 BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_DEF_  "StandardName" "";
 BA_DEF_DEF_  "SignalTypeName" "";
 BA_DEF_DEF_  "SignalType" "";
 BA_DEF_DEF_  "Bitfield" "false";
+BA_DEF_DEF_  "EnumItemComments" "";
 BA_DEF_DEF_  "GenMsgCycleTime" 0;
-
+BA_ "GenMsgCycleTime" BO_ 1227 100;
+BA_ "StandardName" SG_ 1227 front_left "Powertrain_TyreFL_temperature_degC";
+BA_ "StandardName" SG_ 1227 front_right "Powertrain_TyreFR_temperature_degC";
+BA_ "GenMsgCycleTime" BO_ 1228 3;
+BA_ "StandardName" SG_ 1228 roll "Suspensions_RollF_travel_mm";
+BA_ "StandardName" SG_ 1228 heave "Suspensions_HeaveF_travel_mm";
+BA_ "GenMsgCycleTime" BO_ 1229 100;
+BA_ "StandardName" SG_ 1229 rear_left "Powertrain_TyreRL_temperature_degC";
+BA_ "StandardName" SG_ 1229 rear_right "Powertrain_TyreRR_temperature_degC";
+BA_ "GenMsgCycleTime" BO_ 1230 3;
+BA_ "StandardName" SG_ 1230 roll "Suspensions_RollR_travel_mm";
+BA_ "StandardName" SG_ 1230 heave "Suspensions_HeaveR_travel_mm";
 
 
 

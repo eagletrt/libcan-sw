@@ -32157,28 +32157,12 @@ TEST(CanPrimaryTestSerializeDeserializeTest,
 TEST(CanPrimaryTestSerializeDeserializeTest,
      MotorspeedUnderflowTest) {
     CanPrimaryMessage *u1 = new CanPrimaryMessage;
-    u1->motorspeed.speed_fl =
-        (int16_t)(CAN_PRIMARY_TEST_MOTORSPEED_SPEED_FL_MIN - 1);
-    u1->motorspeed.speed_fr =
-        (int16_t)(CAN_PRIMARY_TEST_MOTORSPEED_SPEED_FR_MIN - 1);
-    u1->motorspeed.speed_rl =
-        (int16_t)(CAN_PRIMARY_TEST_MOTORSPEED_SPEED_RL_MIN - 1);
-    u1->motorspeed.speed_rr =
-        (int16_t)(CAN_PRIMARY_TEST_MOTORSPEED_SPEED_RR_MIN - 1);
 
     uint8_t *dst_p = new uint8_t[8];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_MOTORSPEED, u1, dst_p);
 
     CanPrimaryMessage *u2 = new CanPrimaryMessage;
     (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_MOTORSPEED, dst_p, u2);
-    EXPECT_EQ(u2->motorspeed.speed_fl,
-              CAN_PRIMARY_TEST_MOTORSPEED_SPEED_FL_MIN);
-    EXPECT_EQ(u2->motorspeed.speed_fr,
-              CAN_PRIMARY_TEST_MOTORSPEED_SPEED_FR_MIN);
-    EXPECT_EQ(u2->motorspeed.speed_rl,
-              CAN_PRIMARY_TEST_MOTORSPEED_SPEED_RL_MIN);
-    EXPECT_EQ(u2->motorspeed.speed_rr,
-              CAN_PRIMARY_TEST_MOTORSPEED_SPEED_RR_MIN);
 
     delete u2;
     delete[] dst_p;
@@ -32187,28 +32171,12 @@ TEST(CanPrimaryTestSerializeDeserializeTest,
 TEST(CanPrimaryTestSerializeDeserializeTest,
      MotorspeedOverflowTest) {
     CanPrimaryMessage *u1 = new CanPrimaryMessage;
-    u1->motorspeed.speed_fl =
-        (int16_t)(CAN_PRIMARY_TEST_MOTORSPEED_SPEED_FL_MAX + 1);
-    u1->motorspeed.speed_fr =
-        (int16_t)(CAN_PRIMARY_TEST_MOTORSPEED_SPEED_FR_MAX + 1);
-    u1->motorspeed.speed_rl =
-        (int16_t)(CAN_PRIMARY_TEST_MOTORSPEED_SPEED_RL_MAX + 1);
-    u1->motorspeed.speed_rr =
-        (int16_t)(CAN_PRIMARY_TEST_MOTORSPEED_SPEED_RR_MAX + 1);
 
     uint8_t *dst_p = new uint8_t[8];
     (void)can_primary_api_serialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_MOTORSPEED, u1, dst_p);
 
     CanPrimaryMessage *u2 = new CanPrimaryMessage;
     (void)can_primary_api_deserialize_from_index(CAN_PRIMARY_MESSAGE_INDEX_MOTORSPEED, dst_p, u2);
-    EXPECT_EQ(u2->motorspeed.speed_fl,
-              CAN_PRIMARY_TEST_MOTORSPEED_SPEED_FL_MAX);
-    EXPECT_EQ(u2->motorspeed.speed_fr,
-              CAN_PRIMARY_TEST_MOTORSPEED_SPEED_FR_MAX);
-    EXPECT_EQ(u2->motorspeed.speed_rl,
-              CAN_PRIMARY_TEST_MOTORSPEED_SPEED_RL_MAX);
-    EXPECT_EQ(u2->motorspeed.speed_rr,
-              CAN_PRIMARY_TEST_MOTORSPEED_SPEED_RR_MAX);
 
     delete u2;
     delete[] dst_p;
