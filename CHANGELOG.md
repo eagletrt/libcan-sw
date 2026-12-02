@@ -3,6 +3,10 @@
 All notable changes to the generated library are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com) and this project adheres to [Semantic Versioning](https://semver.org).
 
+## [20.1.1] - 2026-12-02
+
+_No DBC-level changes (version bumped manually)._
+
 ## [20.1.0] - 2026-12-01
 
 ### Minor

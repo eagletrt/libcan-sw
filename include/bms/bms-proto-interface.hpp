@@ -213,7 +213,7 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(TSACCELLBOARD1FSM, TSACCELLBOARD1FSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            bms_tsaccellboard1fsm_status_enum_to_string((CanBmsTsaccellboard1fsmStatus)currentMessage.status(), buffer);
+            bms_tsaccellboard1fsm_status_enum_to_string((CanBmsTsacCellboardStatus)currentMessage.status(), buffer);
             parseFunc(TSACCELLBOARD1FSM, TSACCELLBOARD1FSM_STATUS, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -639,7 +639,7 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(TSACCELLBOARD2FSM, TSACCELLBOARD2FSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            bms_tsaccellboard2fsm_status_enum_to_string((CanBmsTsaccellboard2fsmStatus)currentMessage.status(), buffer);
+            bms_tsaccellboard2fsm_status_enum_to_string((CanBmsTsacCellboardStatus)currentMessage.status(), buffer);
             parseFunc(TSACCELLBOARD2FSM, TSACCELLBOARD2FSM_STATUS, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -1065,7 +1065,7 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(TSACCELLBOARD3FSM, TSACCELLBOARD3FSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            bms_tsaccellboard3fsm_status_enum_to_string((CanBmsTsaccellboard3fsmStatus)currentMessage.status(), buffer);
+            bms_tsaccellboard3fsm_status_enum_to_string((CanBmsTsacCellboardStatus)currentMessage.status(), buffer);
             parseFunc(TSACCELLBOARD3FSM, TSACCELLBOARD3FSM_STATUS, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -1491,7 +1491,7 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(TSACCELLBOARD4FSM, TSACCELLBOARD4FSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            bms_tsaccellboard4fsm_status_enum_to_string((CanBmsTsaccellboard4fsmStatus)currentMessage.status(), buffer);
+            bms_tsaccellboard4fsm_status_enum_to_string((CanBmsTsacCellboardStatus)currentMessage.status(), buffer);
             parseFunc(TSACCELLBOARD4FSM, TSACCELLBOARD4FSM_STATUS, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -1917,7 +1917,7 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(TSACCELLBOARD5FSM, TSACCELLBOARD5FSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            bms_tsaccellboard5fsm_status_enum_to_string((CanBmsTsaccellboard5fsmStatus)currentMessage.status(), buffer);
+            bms_tsaccellboard5fsm_status_enum_to_string((CanBmsTsacCellboardStatus)currentMessage.status(), buffer);
             parseFunc(TSACCELLBOARD5FSM, TSACCELLBOARD5FSM_STATUS, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -2343,7 +2343,7 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(TSACCELLBOARD6FSM, TSACCELLBOARD6FSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            bms_tsaccellboard6fsm_status_enum_to_string((CanBmsTsaccellboard6fsmStatus)currentMessage.status(), buffer);
+            bms_tsaccellboard6fsm_status_enum_to_string((CanBmsTsacCellboardStatus)currentMessage.status(), buffer);
             parseFunc(TSACCELLBOARD6FSM, TSACCELLBOARD6FSM_STATUS, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -2641,15 +2641,15 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 case IVTMESSAGECOMMAND_MUX_ID_32: {
                     const bms::bms_ivtmessagecommand_mux_id_mux_32 &mux_ref = currentMessage.mux_id_mux32();
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_I_TRIGGER_MODE, static_cast<uint64_t>(mux_ref.config_message_result_i_trigger_mode()));
-                    bms_ivtmessagecommand_config_message_result_i_trigger_mode_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultITriggerMode)mux_ref.config_message_result_i_trigger_mode(), buffer);
+                    bms_ivtmessagecommand_config_message_result_i_trigger_mode_enum_to_string((CanBmsIvtTriggerMode)mux_ref.config_message_result_i_trigger_mode(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_I_TRIGGER_MODE, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_I_RESERVED, static_cast<double>(mux_ref.config_message_result_i_reserved()));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_I_REPORT_ERROR, static_cast<double>(mux_ref.config_message_result_i_report_error()));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_I_ENDIANNESS, static_cast<uint64_t>(mux_ref.config_message_result_i_endianness()));
-                    bms_ivtmessagecommand_config_message_result_i_endianness_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultIEndianness)mux_ref.config_message_result_i_endianness(), buffer);
+                    bms_ivtmessagecommand_config_message_result_i_endianness_enum_to_string((CanBmsIvtEndianness)mux_ref.config_message_result_i_endianness(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_I_ENDIANNESS, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_I_SIGN, static_cast<uint64_t>(mux_ref.config_message_result_i_sign()));
-                    bms_ivtmessagecommand_config_message_result_i_sign_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultISign)mux_ref.config_message_result_i_sign(), buffer);
+                    bms_ivtmessagecommand_config_message_result_i_sign_enum_to_string((CanBmsIvtSign)mux_ref.config_message_result_i_sign(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_I_SIGN, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_I_CYCLE_TIME, static_cast<double>(mux_ref.config_message_result_i_cycle_time()));
                     break;
@@ -2657,15 +2657,15 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 case IVTMESSAGECOMMAND_MUX_ID_33: {
                     const bms::bms_ivtmessagecommand_mux_id_mux_33 &mux_ref = currentMessage.mux_id_mux33();
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U1_TRIGGER_MODE, static_cast<uint64_t>(mux_ref.config_message_result_u1_trigger_mode()));
-                    bms_ivtmessagecommand_config_message_result_u1_trigger_mode_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultU1TriggerMode)mux_ref.config_message_result_u1_trigger_mode(), buffer);
+                    bms_ivtmessagecommand_config_message_result_u1_trigger_mode_enum_to_string((CanBmsIvtTriggerMode)mux_ref.config_message_result_u1_trigger_mode(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U1_TRIGGER_MODE, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U1_RESERVED, static_cast<double>(mux_ref.config_message_result_u1_reserved()));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U1_REPORT_ERROR, static_cast<double>(mux_ref.config_message_result_u1_report_error()));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U1_ENDIANNESS, static_cast<uint64_t>(mux_ref.config_message_result_u1_endianness()));
-                    bms_ivtmessagecommand_config_message_result_u1_endianness_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultU1Endianness)mux_ref.config_message_result_u1_endianness(), buffer);
+                    bms_ivtmessagecommand_config_message_result_u1_endianness_enum_to_string((CanBmsIvtEndianness)mux_ref.config_message_result_u1_endianness(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U1_ENDIANNESS, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U1_SIGN, static_cast<uint64_t>(mux_ref.config_message_result_u1_sign()));
-                    bms_ivtmessagecommand_config_message_result_u1_sign_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultU1Sign)mux_ref.config_message_result_u1_sign(), buffer);
+                    bms_ivtmessagecommand_config_message_result_u1_sign_enum_to_string((CanBmsIvtSign)mux_ref.config_message_result_u1_sign(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U1_SIGN, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U1_CYCLE_TIME, static_cast<double>(mux_ref.config_message_result_u1_cycle_time()));
                     break;
@@ -2673,15 +2673,15 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 case IVTMESSAGECOMMAND_MUX_ID_34: {
                     const bms::bms_ivtmessagecommand_mux_id_mux_34 &mux_ref = currentMessage.mux_id_mux34();
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U2_TRIGGER_MODE, static_cast<uint64_t>(mux_ref.config_message_result_u2_trigger_mode()));
-                    bms_ivtmessagecommand_config_message_result_u2_trigger_mode_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultU2TriggerMode)mux_ref.config_message_result_u2_trigger_mode(), buffer);
+                    bms_ivtmessagecommand_config_message_result_u2_trigger_mode_enum_to_string((CanBmsIvtTriggerMode)mux_ref.config_message_result_u2_trigger_mode(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U2_TRIGGER_MODE, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U2_RESERVED, static_cast<double>(mux_ref.config_message_result_u2_reserved()));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U2_REPORT_ERROR, static_cast<double>(mux_ref.config_message_result_u2_report_error()));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U2_ENDIANNESS, static_cast<uint64_t>(mux_ref.config_message_result_u2_endianness()));
-                    bms_ivtmessagecommand_config_message_result_u2_endianness_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultU2Endianness)mux_ref.config_message_result_u2_endianness(), buffer);
+                    bms_ivtmessagecommand_config_message_result_u2_endianness_enum_to_string((CanBmsIvtEndianness)mux_ref.config_message_result_u2_endianness(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U2_ENDIANNESS, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U2_SIGN, static_cast<uint64_t>(mux_ref.config_message_result_u2_sign()));
-                    bms_ivtmessagecommand_config_message_result_u2_sign_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultU2Sign)mux_ref.config_message_result_u2_sign(), buffer);
+                    bms_ivtmessagecommand_config_message_result_u2_sign_enum_to_string((CanBmsIvtSign)mux_ref.config_message_result_u2_sign(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U2_SIGN, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U2_CYCLE_TIME, static_cast<double>(mux_ref.config_message_result_u2_cycle_time()));
                     break;
@@ -2689,15 +2689,15 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 case IVTMESSAGECOMMAND_MUX_ID_35: {
                     const bms::bms_ivtmessagecommand_mux_id_mux_35 &mux_ref = currentMessage.mux_id_mux35();
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U3_TRIGGER_MODE, static_cast<uint64_t>(mux_ref.config_message_result_u3_trigger_mode()));
-                    bms_ivtmessagecommand_config_message_result_u3_trigger_mode_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultU3TriggerMode)mux_ref.config_message_result_u3_trigger_mode(), buffer);
+                    bms_ivtmessagecommand_config_message_result_u3_trigger_mode_enum_to_string((CanBmsIvtTriggerMode)mux_ref.config_message_result_u3_trigger_mode(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U3_TRIGGER_MODE, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U3_RESERVED, static_cast<double>(mux_ref.config_message_result_u3_reserved()));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U3_REPORT_ERROR, static_cast<double>(mux_ref.config_message_result_u3_report_error()));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U3_ENDIANNESS, static_cast<uint64_t>(mux_ref.config_message_result_u3_endianness()));
-                    bms_ivtmessagecommand_config_message_result_u3_endianness_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultU3Endianness)mux_ref.config_message_result_u3_endianness(), buffer);
+                    bms_ivtmessagecommand_config_message_result_u3_endianness_enum_to_string((CanBmsIvtEndianness)mux_ref.config_message_result_u3_endianness(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U3_ENDIANNESS, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U3_SIGN, static_cast<uint64_t>(mux_ref.config_message_result_u3_sign()));
-                    bms_ivtmessagecommand_config_message_result_u3_sign_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultU3Sign)mux_ref.config_message_result_u3_sign(), buffer);
+                    bms_ivtmessagecommand_config_message_result_u3_sign_enum_to_string((CanBmsIvtSign)mux_ref.config_message_result_u3_sign(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U3_SIGN, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_U3_CYCLE_TIME, static_cast<double>(mux_ref.config_message_result_u3_cycle_time()));
                     break;
@@ -2705,15 +2705,15 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 case IVTMESSAGECOMMAND_MUX_ID_36: {
                     const bms::bms_ivtmessagecommand_mux_id_mux_36 &mux_ref = currentMessage.mux_id_mux36();
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_T_TRIGGER_MODE, static_cast<uint64_t>(mux_ref.config_message_result_t_trigger_mode()));
-                    bms_ivtmessagecommand_config_message_result_t_trigger_mode_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultTTriggerMode)mux_ref.config_message_result_t_trigger_mode(), buffer);
+                    bms_ivtmessagecommand_config_message_result_t_trigger_mode_enum_to_string((CanBmsIvtTriggerMode)mux_ref.config_message_result_t_trigger_mode(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_T_TRIGGER_MODE, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_T_RESERVED, static_cast<double>(mux_ref.config_message_result_t_reserved()));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_T_REPORT_ERROR, static_cast<double>(mux_ref.config_message_result_t_report_error()));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_T_ENDIANNESS, static_cast<uint64_t>(mux_ref.config_message_result_t_endianness()));
-                    bms_ivtmessagecommand_config_message_result_t_endianness_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultTEndianness)mux_ref.config_message_result_t_endianness(), buffer);
+                    bms_ivtmessagecommand_config_message_result_t_endianness_enum_to_string((CanBmsIvtEndianness)mux_ref.config_message_result_t_endianness(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_T_ENDIANNESS, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_T_SIGN, static_cast<uint64_t>(mux_ref.config_message_result_t_sign()));
-                    bms_ivtmessagecommand_config_message_result_t_sign_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultTSign)mux_ref.config_message_result_t_sign(), buffer);
+                    bms_ivtmessagecommand_config_message_result_t_sign_enum_to_string((CanBmsIvtSign)mux_ref.config_message_result_t_sign(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_T_SIGN, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_T_CYCLE_TIME, static_cast<double>(mux_ref.config_message_result_t_cycle_time()));
                     break;
@@ -2721,15 +2721,15 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 case IVTMESSAGECOMMAND_MUX_ID_37: {
                     const bms::bms_ivtmessagecommand_mux_id_mux_37 &mux_ref = currentMessage.mux_id_mux37();
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_W_TRIGGER_MODE, static_cast<uint64_t>(mux_ref.config_message_result_w_trigger_mode()));
-                    bms_ivtmessagecommand_config_message_result_w_trigger_mode_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultWTriggerMode)mux_ref.config_message_result_w_trigger_mode(), buffer);
+                    bms_ivtmessagecommand_config_message_result_w_trigger_mode_enum_to_string((CanBmsIvtTriggerMode)mux_ref.config_message_result_w_trigger_mode(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_W_TRIGGER_MODE, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_W_RESERVED, static_cast<double>(mux_ref.config_message_result_w_reserved()));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_W_REPORT_ERROR, static_cast<double>(mux_ref.config_message_result_w_report_error()));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_W_ENDIANNESS, static_cast<uint64_t>(mux_ref.config_message_result_w_endianness()));
-                    bms_ivtmessagecommand_config_message_result_w_endianness_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultWEndianness)mux_ref.config_message_result_w_endianness(), buffer);
+                    bms_ivtmessagecommand_config_message_result_w_endianness_enum_to_string((CanBmsIvtEndianness)mux_ref.config_message_result_w_endianness(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_W_ENDIANNESS, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_W_SIGN, static_cast<uint64_t>(mux_ref.config_message_result_w_sign()));
-                    bms_ivtmessagecommand_config_message_result_w_sign_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultWSign)mux_ref.config_message_result_w_sign(), buffer);
+                    bms_ivtmessagecommand_config_message_result_w_sign_enum_to_string((CanBmsIvtSign)mux_ref.config_message_result_w_sign(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_W_SIGN, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_W_CYCLE_TIME, static_cast<double>(mux_ref.config_message_result_w_cycle_time()));
                     break;
@@ -2737,15 +2737,15 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 case IVTMESSAGECOMMAND_MUX_ID_38: {
                     const bms::bms_ivtmessagecommand_mux_id_mux_38 &mux_ref = currentMessage.mux_id_mux38();
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_AS_TRIGGER_MODE, static_cast<uint64_t>(mux_ref.config_message_result_as_trigger_mode()));
-                    bms_ivtmessagecommand_config_message_result_as_trigger_mode_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultAsTriggerMode)mux_ref.config_message_result_as_trigger_mode(), buffer);
+                    bms_ivtmessagecommand_config_message_result_as_trigger_mode_enum_to_string((CanBmsIvtTriggerMode)mux_ref.config_message_result_as_trigger_mode(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_AS_TRIGGER_MODE, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_AS_RESERVED, static_cast<double>(mux_ref.config_message_result_as_reserved()));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_AS_REPORT_ERROR, static_cast<double>(mux_ref.config_message_result_as_report_error()));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_AS_ENDIANNESS, static_cast<uint64_t>(mux_ref.config_message_result_as_endianness()));
-                    bms_ivtmessagecommand_config_message_result_as_endianness_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultAsEndianness)mux_ref.config_message_result_as_endianness(), buffer);
+                    bms_ivtmessagecommand_config_message_result_as_endianness_enum_to_string((CanBmsIvtEndianness)mux_ref.config_message_result_as_endianness(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_AS_ENDIANNESS, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_AS_SIGN, static_cast<uint64_t>(mux_ref.config_message_result_as_sign()));
-                    bms_ivtmessagecommand_config_message_result_as_sign_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultAsSign)mux_ref.config_message_result_as_sign(), buffer);
+                    bms_ivtmessagecommand_config_message_result_as_sign_enum_to_string((CanBmsIvtSign)mux_ref.config_message_result_as_sign(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_AS_SIGN, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_AS_CYCLE_TIME, static_cast<double>(mux_ref.config_message_result_as_cycle_time()));
                     break;
@@ -2753,22 +2753,22 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 case IVTMESSAGECOMMAND_MUX_ID_39: {
                     const bms::bms_ivtmessagecommand_mux_id_mux_39 &mux_ref = currentMessage.mux_id_mux39();
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_WH_TRIGGER_MODE, static_cast<uint64_t>(mux_ref.config_message_result_wh_trigger_mode()));
-                    bms_ivtmessagecommand_config_message_result_wh_trigger_mode_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultWhTriggerMode)mux_ref.config_message_result_wh_trigger_mode(), buffer);
+                    bms_ivtmessagecommand_config_message_result_wh_trigger_mode_enum_to_string((CanBmsIvtTriggerMode)mux_ref.config_message_result_wh_trigger_mode(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_WH_TRIGGER_MODE, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_WH_RESERVED, static_cast<double>(mux_ref.config_message_result_wh_reserved()));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_WH_REPORT_ERROR, static_cast<double>(mux_ref.config_message_result_wh_report_error()));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_WH_ENDIANNESS, static_cast<uint64_t>(mux_ref.config_message_result_wh_endianness()));
-                    bms_ivtmessagecommand_config_message_result_wh_endianness_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultWhEndianness)mux_ref.config_message_result_wh_endianness(), buffer);
+                    bms_ivtmessagecommand_config_message_result_wh_endianness_enum_to_string((CanBmsIvtEndianness)mux_ref.config_message_result_wh_endianness(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_WH_ENDIANNESS, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_WH_SIGN, static_cast<uint64_t>(mux_ref.config_message_result_wh_sign()));
-                    bms_ivtmessagecommand_config_message_result_wh_sign_enum_to_string((CanBmsIvtmessagecommandConfigMessageResultWhSign)mux_ref.config_message_result_wh_sign(), buffer);
+                    bms_ivtmessagecommand_config_message_result_wh_sign_enum_to_string((CanBmsIvtSign)mux_ref.config_message_result_wh_sign(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_CONFIG_MESSAGE_RESULT_WH_SIGN, static_cast<std::string>(buffer));
                     break;
                 }
                 case IVTMESSAGECOMMAND_MUX_ID_48: {
                     const bms::bms_ivtmessagecommand_mux_id_mux_48 &mux_ref = currentMessage.mux_id_mux48();
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_RESET_ITEM, static_cast<uint64_t>(mux_ref.reset_item()));
-                    bms_ivtmessagecommand_reset_item_enum_to_string((CanBmsIvtmessagecommandResetItem)mux_ref.reset_item(), buffer);
+                    bms_ivtmessagecommand_reset_item_enum_to_string((CanBmsIvtResetItem)mux_ref.reset_item(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_RESET_ITEM, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_RESET_BYTE, static_cast<double>(mux_ref.reset_byte()));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_RESET_SERIAL_NUMBER, static_cast<double>(mux_ref.reset_serial_number()));
@@ -2787,10 +2787,10 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 case IVTMESSAGECOMMAND_MUX_ID_52: {
                     const bms::bms_ivtmessagecommand_mux_id_mux_52 &mux_ref = currentMessage.mux_id_mux52();
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_MODE_ACTUAL, static_cast<uint64_t>(mux_ref.set_mode_actual()));
-                    bms_ivtmessagecommand_set_mode_actual_enum_to_string((CanBmsIvtmessagecommandSetModeActual)mux_ref.set_mode_actual(), buffer);
+                    bms_ivtmessagecommand_set_mode_actual_enum_to_string((CanBmsIvtOperationMode)mux_ref.set_mode_actual(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_MODE_ACTUAL, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_MODE_OPERATION, static_cast<uint64_t>(mux_ref.set_mode_operation()));
-                    bms_ivtmessagecommand_set_mode_operation_enum_to_string((CanBmsIvtmessagecommandSetModeOperation)mux_ref.set_mode_operation(), buffer);
+                    bms_ivtmessagecommand_set_mode_operation_enum_to_string((CanBmsIvtOperationMode)mux_ref.set_mode_operation(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_MODE_OPERATION, static_cast<std::string>(buffer));
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_SET_MODE_ACCESS_LEVEL_CODE, static_cast<double>(mux_ref.set_mode_access_level_code()));
                     break;
@@ -2825,14 +2825,14 @@ void bms_proto_interface_deserialize(bms::Pack *pack, const CallableT parseFunc,
                 case IVTMESSAGECOMMAND_MUX_ID_66: {
                     const bms::bms_ivtmessagecommand_mux_id_mux_66 &mux_ref = currentMessage.mux_id_mux66();
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_OVERALL_LOG_DATA_ERROR_ITEM, static_cast<uint64_t>(mux_ref.overall_log_data_error_item()));
-                    bms_ivtmessagecommand_overall_log_data_error_item_enum_to_string((CanBmsIvtmessagecommandOverallLogDataErrorItem)mux_ref.overall_log_data_error_item(), buffer);
+                    bms_ivtmessagecommand_overall_log_data_error_item_enum_to_string((CanBmsIvtLogData)mux_ref.overall_log_data_error_item(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_OVERALL_LOG_DATA_ERROR_ITEM, static_cast<std::string>(buffer));
                     break;
                 }
                 case IVTMESSAGECOMMAND_MUX_ID_67: {
                     const bms::bms_ivtmessagecommand_mux_id_mux_67 &mux_ref = currentMessage.mux_id_mux67();
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_LOGDATA_ERROR_ITEM, static_cast<uint64_t>(mux_ref.logdata_error_item()));
-                    bms_ivtmessagecommand_logdata_error_item_enum_to_string((CanBmsIvtmessagecommandLogdataErrorItem)mux_ref.logdata_error_item(), buffer);
+                    bms_ivtmessagecommand_logdata_error_item_enum_to_string((CanBmsIvtLogData)mux_ref.logdata_error_item(), buffer);
                     parseFunc(IVTMESSAGECOMMAND, IVTMESSAGECOMMAND_LOGDATA_ERROR_ITEM, static_cast<std::string>(buffer));
                     break;
                 }

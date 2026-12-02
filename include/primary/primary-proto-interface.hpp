@@ -253,7 +253,7 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(COOLINGFSM, COOLINGFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            primary_coolingfsm_status_enum_to_string((CanPrimaryCoolingfsmStatus)currentMessage.status(), buffer);
+            primary_coolingfsm_status_enum_to_string((CanPrimaryCoolingStatus)currentMessage.status(), buffer);
             parseFunc(COOLINGFSM, COOLINGFSM_STATUS, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -445,7 +445,7 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(DASFRONTFSM, DASFRONTFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            primary_dasfrontfsm_status_enum_to_string((CanPrimaryDasfrontfsmStatus)currentMessage.status(), buffer);
+            primary_dasfrontfsm_status_enum_to_string((CanPrimaryDasFrontStatus)currentMessage.status(), buffer);
             parseFunc(DASFRONTFSM, DASFRONTFSM_STATUS, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -572,7 +572,7 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(DASREARFSM, DASREARFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            primary_dasrearfsm_status_enum_to_string((CanPrimaryDasrearfsmStatus)currentMessage.status(), buffer);
+            primary_dasrearfsm_status_enum_to_string((CanPrimaryDasRearStatus)currentMessage.status(), buffer);
             parseFunc(DASREARFSM, DASREARFSM_STATUS, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -677,13 +677,13 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(ECUFSM, ECUFSM_AS_STATUS, static_cast<uint64_t>(currentMessage.as_status()));
-            primary_ecufsm_as_status_enum_to_string((CanPrimaryEcufsmAsStatus)currentMessage.as_status(), buffer);
+            primary_ecufsm_as_status_enum_to_string((CanPrimaryAsStatus)currentMessage.as_status(), buffer);
             parseFunc(ECUFSM, ECUFSM_AS_STATUS, static_cast<std::string>(buffer));
             parseFunc(ECUFSM, ECUFSM_KRAKEN_STATUS, static_cast<uint64_t>(currentMessage.kraken_status()));
-            primary_ecufsm_kraken_status_enum_to_string((CanPrimaryEcufsmKrakenStatus)currentMessage.kraken_status(), buffer);
+            primary_ecufsm_kraken_status_enum_to_string((CanPrimaryKrakenStatus)currentMessage.kraken_status(), buffer);
             parseFunc(ECUFSM, ECUFSM_KRAKEN_STATUS, static_cast<std::string>(buffer));
             parseFunc(ECUFSM, ECUFSM_MISSION, static_cast<uint64_t>(currentMessage.mission()));
-            primary_ecufsm_mission_enum_to_string((CanPrimaryEcufsmMission)currentMessage.mission(), buffer);
+            primary_ecufsm_mission_enum_to_string((CanPrimaryAsMissions)currentMessage.mission(), buffer);
             parseFunc(ECUFSM, ECUFSM_MISSION, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -788,7 +788,7 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(BMSSET, BMSSET_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            primary_bmsset_status_enum_to_string((CanPrimaryBmssetStatus)currentMessage.status(), buffer);
+            primary_bmsset_status_enum_to_string((CanPrimaryBmsSetStatus)currentMessage.status(), buffer);
             parseFunc(BMSSET, BMSSET_STATUS, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -986,16 +986,16 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
             parseFunc(INVERTERTELEMETRY, INVERTERTELEMETRY_DC_LINK, static_cast<double>(currentMessage.dc_link()));
             parseFunc(INVERTERTELEMETRY, INVERTERTELEMETRY_CONTROL_ENABLE, static_cast<double>(currentMessage.control_enable()));
             parseFunc(INVERTERTELEMETRY, INVERTERTELEMETRY_INVERTER1_STATUS, static_cast<uint64_t>(currentMessage.inverter1_status()));
-            primary_invertertelemetry_inverter1_status_enum_to_string((CanPrimaryInvertertelemetryInverter1Status)currentMessage.inverter1_status(), buffer);
+            primary_invertertelemetry_inverter1_status_enum_to_string((CanPrimaryInverterStatus)currentMessage.inverter1_status(), buffer);
             parseFunc(INVERTERTELEMETRY, INVERTERTELEMETRY_INVERTER1_STATUS, static_cast<std::string>(buffer));
             parseFunc(INVERTERTELEMETRY, INVERTERTELEMETRY_INVERTER2_STATUS, static_cast<uint64_t>(currentMessage.inverter2_status()));
-            primary_invertertelemetry_inverter2_status_enum_to_string((CanPrimaryInvertertelemetryInverter2Status)currentMessage.inverter2_status(), buffer);
+            primary_invertertelemetry_inverter2_status_enum_to_string((CanPrimaryInverterStatus)currentMessage.inverter2_status(), buffer);
             parseFunc(INVERTERTELEMETRY, INVERTERTELEMETRY_INVERTER2_STATUS, static_cast<std::string>(buffer));
             parseFunc(INVERTERTELEMETRY, INVERTERTELEMETRY_INVERTER3_STATUS, static_cast<uint64_t>(currentMessage.inverter3_status()));
-            primary_invertertelemetry_inverter3_status_enum_to_string((CanPrimaryInvertertelemetryInverter3Status)currentMessage.inverter3_status(), buffer);
+            primary_invertertelemetry_inverter3_status_enum_to_string((CanPrimaryInverterStatus)currentMessage.inverter3_status(), buffer);
             parseFunc(INVERTERTELEMETRY, INVERTERTELEMETRY_INVERTER3_STATUS, static_cast<std::string>(buffer));
             parseFunc(INVERTERTELEMETRY, INVERTERTELEMETRY_INVERTER4_STATUS, static_cast<uint64_t>(currentMessage.inverter4_status()));
-            primary_invertertelemetry_inverter4_status_enum_to_string((CanPrimaryInvertertelemetryInverter4Status)currentMessage.inverter4_status(), buffer);
+            primary_invertertelemetry_inverter4_status_enum_to_string((CanPrimaryInverterStatus)currentMessage.inverter4_status(), buffer);
             parseFunc(INVERTERTELEMETRY, INVERTERTELEMETRY_INVERTER4_STATUS, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -1628,7 +1628,7 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(LVACFSM, LVACFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            primary_lvacfsm_status_enum_to_string((CanPrimaryLvacfsmStatus)currentMessage.status(), buffer);
+            primary_lvacfsm_status_enum_to_string((CanPrimaryLvacStatus)currentMessage.status(), buffer);
             parseFunc(LVACFSM, LVACFSM_STATUS, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -1957,7 +1957,7 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(PEDALSFSM, PEDALSFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            primary_pedalsfsm_status_enum_to_string((CanPrimaryPedalsfsmStatus)currentMessage.status(), buffer);
+            primary_pedalsfsm_status_enum_to_string((CanPrimaryPedalsStatus)currentMessage.status(), buffer);
             parseFunc(PEDALSFSM, PEDALSFSM_STATUS, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -2066,7 +2066,7 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
             parseFunc(PEDALSTHROTTLE, PEDALSTHROTTLE_APPS3, static_cast<double>(currentMessage.apps3()));
             parseFunc(PEDALSTHROTTLE, PEDALSTHROTTLE_TRAVEL, static_cast<double>(currentMessage.travel()));
             parseFunc(PEDALSTHROTTLE, PEDALSTHROTTLE_PLAUSIBILITY, static_cast<uint64_t>(currentMessage.plausibility()));
-            primary_pedalsthrottle_plausibility_enum_to_string((CanPrimaryPedalsthrottlePlausibility)currentMessage.plausibility(), buffer);
+            primary_pedalsthrottle_plausibility_enum_to_string((CanPrimaryThrottlePlausibility)currentMessage.plausibility(), buffer);
             parseFunc(PEDALSTHROTTLE, PEDALSTHROTTLE_PLAUSIBILITY, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -2181,7 +2181,7 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(PIPOFSM, PIPOFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            primary_pipofsm_status_enum_to_string((CanPrimaryPipofsmStatus)currentMessage.status(), buffer);
+            primary_pipofsm_status_enum_to_string((CanPrimaryPipoStatus)currentMessage.status(), buffer);
             parseFunc(PIPOFSM, PIPOFSM_STATUS, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -2434,7 +2434,7 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(TELEMETRYFSM, TELEMETRYFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            primary_telemetryfsm_status_enum_to_string((CanPrimaryTelemetryfsmStatus)currentMessage.status(), buffer);
+            primary_telemetryfsm_status_enum_to_string((CanPrimaryTelemetryStatus)currentMessage.status(), buffer);
             parseFunc(TELEMETRYFSM, TELEMETRYFSM_STATUS, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -2583,7 +2583,7 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
             parseFunc(SECTORINFO, SECTORINFO_INDEX, static_cast<double>(currentMessage.index()));
             parseFunc(SECTORINFO, SECTORINFO_LAP, static_cast<double>(currentMessage.lap()));
             parseFunc(SECTORINFO, SECTORINFO_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            primary_sectorinfo_status_enum_to_string((CanPrimarySectorinfoStatus)currentMessage.status(), buffer);
+            primary_sectorinfo_status_enum_to_string((CanPrimarySectorStatus)currentMessage.status(), buffer);
             parseFunc(SECTORINFO, SECTORINFO_STATUS, static_cast<std::string>(buffer));
             parseFunc(SECTORINFO, SECTORINFO_TIME, static_cast<double>(currentMessage.time()));
             parseFunc(SECTORINFO, SECTORINFO_DELTA_BEST_LAP, static_cast<double>(currentMessage.delta_best_lap()));
@@ -2793,10 +2793,10 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(STEERINGWHEELFSM, STEERINGWHEELFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            primary_steeringwheelfsm_status_enum_to_string((CanPrimarySteeringwheelfsmStatus)currentMessage.status(), buffer);
+            primary_steeringwheelfsm_status_enum_to_string((CanPrimarySteeringWheelStatus)currentMessage.status(), buffer);
             parseFunc(STEERINGWHEELFSM, STEERINGWHEELFSM_STATUS, static_cast<std::string>(buffer));
             parseFunc(STEERINGWHEELFSM, STEERINGWHEELFSM_MISSION, static_cast<uint64_t>(currentMessage.mission()));
-            primary_steeringwheelfsm_mission_enum_to_string((CanPrimarySteeringwheelfsmMission)currentMessage.mission(), buffer);
+            primary_steeringwheelfsm_mission_enum_to_string((CanPrimaryAsMissionsSet)currentMessage.mission(), buffer);
             parseFunc(STEERINGWHEELFSM, STEERINGWHEELFSM_MISSION, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -2988,7 +2988,7 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(STEERINGFSM, STEERINGFSM_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            primary_steeringfsm_status_enum_to_string((CanPrimarySteeringfsmStatus)currentMessage.status(), buffer);
+            primary_steeringfsm_status_enum_to_string((CanPrimarySteeringStatus)currentMessage.status(), buffer);
             parseFunc(STEERINGFSM, STEERINGFSM_STATUS, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -3112,25 +3112,25 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(TSACSTATUS, TSACSTATUS_MAINBOARD_STATUS, static_cast<uint64_t>(currentMessage.mainboard_status()));
-            primary_tsacstatus_mainboard_status_enum_to_string((CanPrimaryTsacstatusMainboardStatus)currentMessage.mainboard_status(), buffer);
+            primary_tsacstatus_mainboard_status_enum_to_string((CanPrimaryTsacMainboardStatus)currentMessage.mainboard_status(), buffer);
             parseFunc(TSACSTATUS, TSACSTATUS_MAINBOARD_STATUS, static_cast<std::string>(buffer));
             parseFunc(TSACSTATUS, TSACSTATUS_CELLBOARD1_STATUS, static_cast<uint64_t>(currentMessage.cellboard1_status()));
-            primary_tsacstatus_cellboard1_status_enum_to_string((CanPrimaryTsacstatusCellboard1Status)currentMessage.cellboard1_status(), buffer);
+            primary_tsacstatus_cellboard1_status_enum_to_string((CanPrimaryTsacCellboardStatus)currentMessage.cellboard1_status(), buffer);
             parseFunc(TSACSTATUS, TSACSTATUS_CELLBOARD1_STATUS, static_cast<std::string>(buffer));
             parseFunc(TSACSTATUS, TSACSTATUS_CELLBOARD2_STATUS, static_cast<uint64_t>(currentMessage.cellboard2_status()));
-            primary_tsacstatus_cellboard2_status_enum_to_string((CanPrimaryTsacstatusCellboard2Status)currentMessage.cellboard2_status(), buffer);
+            primary_tsacstatus_cellboard2_status_enum_to_string((CanPrimaryTsacCellboardStatus)currentMessage.cellboard2_status(), buffer);
             parseFunc(TSACSTATUS, TSACSTATUS_CELLBOARD2_STATUS, static_cast<std::string>(buffer));
             parseFunc(TSACSTATUS, TSACSTATUS_CELLBOARD3_STATUS, static_cast<uint64_t>(currentMessage.cellboard3_status()));
-            primary_tsacstatus_cellboard3_status_enum_to_string((CanPrimaryTsacstatusCellboard3Status)currentMessage.cellboard3_status(), buffer);
+            primary_tsacstatus_cellboard3_status_enum_to_string((CanPrimaryTsacCellboardStatus)currentMessage.cellboard3_status(), buffer);
             parseFunc(TSACSTATUS, TSACSTATUS_CELLBOARD3_STATUS, static_cast<std::string>(buffer));
             parseFunc(TSACSTATUS, TSACSTATUS_CELLBOARD4_STATUS, static_cast<uint64_t>(currentMessage.cellboard4_status()));
-            primary_tsacstatus_cellboard4_status_enum_to_string((CanPrimaryTsacstatusCellboard4Status)currentMessage.cellboard4_status(), buffer);
+            primary_tsacstatus_cellboard4_status_enum_to_string((CanPrimaryTsacCellboardStatus)currentMessage.cellboard4_status(), buffer);
             parseFunc(TSACSTATUS, TSACSTATUS_CELLBOARD4_STATUS, static_cast<std::string>(buffer));
             parseFunc(TSACSTATUS, TSACSTATUS_CELLBOARD5_STATUS, static_cast<uint64_t>(currentMessage.cellboard5_status()));
-            primary_tsacstatus_cellboard5_status_enum_to_string((CanPrimaryTsacstatusCellboard5Status)currentMessage.cellboard5_status(), buffer);
+            primary_tsacstatus_cellboard5_status_enum_to_string((CanPrimaryTsacCellboardStatus)currentMessage.cellboard5_status(), buffer);
             parseFunc(TSACSTATUS, TSACSTATUS_CELLBOARD5_STATUS, static_cast<std::string>(buffer));
             parseFunc(TSACSTATUS, TSACSTATUS_CELLBOARD6_STATUS, static_cast<uint64_t>(currentMessage.cellboard6_status()));
-            primary_tsacstatus_cellboard6_status_enum_to_string((CanPrimaryTsacstatusCellboard6Status)currentMessage.cellboard6_status(), buffer);
+            primary_tsacstatus_cellboard6_status_enum_to_string((CanPrimaryTsacCellboardStatus)currentMessage.cellboard6_status(), buffer);
             parseFunc(TSACSTATUS, TSACSTATUS_CELLBOARD6_STATUS, static_cast<std::string>(buffer));
 
 #ifdef LIBCAN_TIMESTAMP
@@ -5313,7 +5313,7 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(TSACMAINBOARDIMD, TSACMAINBOARDIMD_STATUS, static_cast<uint64_t>(currentMessage.status()));
-            primary_tsacmainboardimd_status_enum_to_string((CanPrimaryTsacmainboardimdStatus)currentMessage.status(), buffer);
+            primary_tsacmainboardimd_status_enum_to_string((CanPrimaryTsacMainboardImdStatus)currentMessage.status(), buffer);
             parseFunc(TSACMAINBOARDIMD, TSACMAINBOARDIMD_STATUS, static_cast<std::string>(buffer));
             parseFunc(TSACMAINBOARDIMD, TSACMAINBOARDIMD_FREQUENCY, static_cast<double>(currentMessage.frequency()));
             parseFunc(TSACMAINBOARDIMD, TSACMAINBOARDIMD_DUTY_CYCLE, static_cast<double>(currentMessage.duty_cycle()));
@@ -5339,7 +5339,7 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
             parseFunc(TSACMAINBOARDSHUTDOWN, TSACMAINBOARDSHUTDOWN_INTERLOCK_TSAC_VOLTAGE, static_cast<double>(currentMessage.interlock_tsac_voltage()));
             parseFunc(TSACMAINBOARDSHUTDOWN, TSACMAINBOARDSHUTDOWN_AMS_VOLTAGE, static_cast<double>(currentMessage.ams_voltage()));
             parseFunc(TSACMAINBOARDSHUTDOWN, TSACMAINBOARDSHUTDOWN_IMD_STATUS, static_cast<uint64_t>(currentMessage.imd_status()));
-            primary_tsacmainboardshutdown_imd_status_enum_to_string((CanPrimaryTsacmainboardshutdownImdStatus)currentMessage.imd_status(), buffer);
+            primary_tsacmainboardshutdown_imd_status_enum_to_string((CanPrimaryTsacMainboardImdStatus)currentMessage.imd_status(), buffer);
             parseFunc(TSACMAINBOARDSHUTDOWN, TSACMAINBOARDSHUTDOWN_IMD_STATUS, static_cast<std::string>(buffer));
             parseFunc(TSACMAINBOARDSHUTDOWN, TSACMAINBOARDSHUTDOWN_IMD_VOLTAGE, static_cast<double>(currentMessage.imd_voltage()));
             parseFunc(TSACMAINBOARDSHUTDOWN, TSACMAINBOARDSHUTDOWN_AIRN_VOLTAGE, static_cast<double>(currentMessage.airn_voltage()));
@@ -6041,7 +6041,7 @@ void primary_proto_interface_deserialize(primary::Pack *pack, const CallableT pa
 #endif // LIBCAN_TIMESTAMP
 
             parseFunc(TSACMAINBOARDTSONFAILURE, TSACMAINBOARDTSONFAILURE_STATE, static_cast<uint64_t>(currentMessage.state()));
-            primary_tsacmainboardtsonfailure_state_enum_to_string((CanPrimaryTsacmainboardtsonfailureState)currentMessage.state(), buffer);
+            primary_tsacmainboardtsonfailure_state_enum_to_string((CanPrimaryTsacMainboardStatus)currentMessage.state(), buffer);
             parseFunc(TSACMAINBOARDTSONFAILURE, TSACMAINBOARDTSONFAILURE_STATE, static_cast<std::string>(buffer));
             parseFunc(TSACMAINBOARDTSONFAILURE, TSACMAINBOARDTSONFAILURE_CONDITION_AIRN_CLOSE_COMMANDED, static_cast<double>(currentMessage.condition_airn_close_commanded()));
             parseFunc(TSACMAINBOARDTSONFAILURE, TSACMAINBOARDTSONFAILURE_CONDITION_AIRN_CLOSED, static_cast<double>(currentMessage.condition_airn_closed()));
