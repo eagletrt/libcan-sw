@@ -49,22 +49,23 @@ jobs:
       - name: Set up Protobuf
         run: sudo apt-get install -y protobuf-compiler
 
-      - name: Configure SSH key
-        uses: webfactory/ssh-agent@v0.9.0
+      - name: Checkout cangen repository
+        uses: actions/checkout@v4
         with:
-          ssh-private-key: ${{ secrets.CANGEN_SSH_KEY }}
+          repository: eagletrt/cangen-sw-tools
+          ref: dev
+          ssh-key: ${{ secrets.CANGEN_SSH_KEY }}
+          path: cangen-sw-tools
 
-      - name: Clone cangen repository
-        run: |
-          rm -rf cangen-sw-tools
-          git clone --branch dev --depth 1 git@github.com:eagletrt/cangen-sw-tools.git
-
-      - name: Install Poetry
-        run: pip install poetry==2.4.1
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.13"
+          enable-cache: true
 
       - name: Install dependencies
         working-directory: ./cangen-sw-tools
-        run: poetry install --no-interaction --no-root
+        run: uv sync --locked
 
       - name: Save previous version and DBC files
         run: |
@@ -96,11 +97,12 @@ jobs:
           FORCE="${{ github.event.inputs.force_bump || 'none' }}"
           FORCE_ARG=$( [ "$FORCE" != "none" ] && echo "--force-bump $FORCE" || echo "" )
 
-          python cangen.py run \
+          uv run python cangen.py run \
             -i ../generator/networks \
             -o ../master/ \
             --prev-dbc /tmp/prev_dbc \
             --prev-version "$PREV_VERSION" \
+            --changelog \
             $FORCE_ARG
 
       - name: Commit and push changes
